@@ -1,6 +1,6 @@
 # TAC 投資早報 R3｜MASTER WORK RULES
 
-版本：1.8（2026-11-28｜Stage 5 治理相容續接、保留 Stage 1 原始快照）
+版本：1.9（2026-11-28｜Stage 5 治理相容續接、原子狀態持久化）
 正式分支：main
 規則來源：SIM-1.4 技術規範（正式生效版；來源 branch `simulation/tac-process-lab-2026-11-06`，來源 WR SHA `d60965f0a61159dd8a94c31d7a7f2b6d083e6363`）
 正式生效標示：SIM-1.4（正式生效版）｜ACTIVE／正式生效
@@ -110,10 +110,10 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 
 - Stage 1 的 `run-context.json`、`main_commit_sha` 與 `governance.blob_shas` 是不可變的原始版本證據；不得為了讓 Stage 5 通過而改寫舊 Run 的 SHA、回填新 SHA、重建 Stage 1 receipt，或把舊 Run 的資料複製成新 Run。
 - Stage 1–4 已 PASS 且輸入／輸出 SHA 完整的 Run，允許 Stage 5 在後續正式治理版本上續接，但**不是自動忽略版本差異**。唯一例外入口為 `production/config/governance-compatibility.json`。
-- 相容登記必須逐 Run 綁定原始 `run_id`、`main_commit_sha`，逐檔列出 Stage 1 pinned blob SHA 與目前 main blob SHA，並標示 `STAGE_5_ONLY`。必須有明確 Owner 核准紀錄及理由；只允許白名單中的 Stage 5 規則、Stage 5 WR 載入／治理比對程式及 Stage 5 互動 QA 規則變更。
+- 相容登記必須逐 Run 綁定原始 `run_id`、`main_commit_sha`，逐檔列出 Stage 1 pinned blob SHA 與目前 main blob SHA，並標示 `STAGE_5_ONLY`。必須有明確 Owner 核准紀錄及理由；只允許白名單中的 Stage 5 規則、Stage 5 WR 載入／治理比對程式、Stage 5 執行／receipt／state 持久化程式及 Stage 5 互動 QA 規則變更。
 - 相容清單必須與實際治理差異逐項完全相等；不得多列、少列、通配、忽略整類路徑或使用「接受目前 main」等寬鬆條件。任何 Stage 1–4 WR、行情／Observation／Fixture／Snapshot、行事曆／財報、Stage 4 編輯內容、母版、Manifest、Builder、QA Contract、Stage 6、Workflow 或其他未列明治理檔案差異，仍必須 FAIL-CLOSED。
 - 相容只表示已核准的 Stage 5 規則／QA 後繼版本可用於該 Run 的 Stage 5；不改變原 Run 的 Stage 1 provenance，也不代表任何 QA 已通過。Stage 5 仍須讀取目前完整 Stage 5 WR、執行四類必要 QA，並保存本次相容裁決及兩端 SHA 至 Stage 5 receipt。
-- Stage 5 開工前先完成治理相容判定，再取得 RUNNING lease；治理不相容時不得留下未到期的虛假 RUNNING lease。Stage 5 執行失敗時，必須保留完整 Run 工作產物及失敗紀錄；不得把失敗寫成 PASS，也不得阻止後續在修復後從最後有效階段續接。
+- Stage 5 開工前先完成治理相容判定，再取得 RUNNING lease；治理不相容時不得留下未到期的虛假 RUNNING lease。RUNNING 與 PASS／PARTIAL 狀態必須使用共用原子 JSON 寫入函式，禁止 append 或寫入字面跳脫字元造成 run-state.json 無法解析。Stage 5 執行失敗時，必須保留完整 Run 工作產物及失敗紀錄；不得把失敗寫成 PASS，也不得阻止後續在修復後從最後有效階段續接。
 - 相容登記本身不得改寫既有 Run 的任何輸入或證據；不得重新擷取 44 項行情、重新製作新聞、重新執行已 PASS 的 Stage 1–4，亦不得建立第二個同日期正式 Run。
 
 ## 11. 變更閉環
