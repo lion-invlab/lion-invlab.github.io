@@ -1,0 +1,472 @@
+{
+  "run_id": "TAC-2026-11-30-46145696903",
+  "report_date": "2026-11-30",
+  "trading_date": "2026-11-27",
+  "market_snapshot_sha256": "c374cc2b14e5347cabfe7dafb4f75b2927b853160f30ad9e12328ade806d667f",
+  "research_bundle_sha256": "cb187bca5b04bc51dc569d31e5dffb62d39b5af672abe435918c832bdee29aec",
+  "summary_title": "中國政策托底與AI反彈推升風險偏好，但Fed升息定價與AI融資壓力限制追價",
+  "summary_points": [
+    {
+      "label": "盤面主軸",
+      "text": "11/27美股在感恩節後縮短交易時段反彈，半導體與大型科技股領漲，標普500單日上漲1.60%、那斯達克上漲2.31%，費城半導體指數上漲4.69%；中國股市亦受國家隊穩市訊號帶動急彈。這是急跌後的風險回補，不等於AI投資回報、信用風險或全球需求已經反轉。"
+    },
+    {
+      "label": "政策與利率",
+      "text": "中國穩市措施有助短期信心，但官方製造業PMI預估仍在49.4，實體需求尚待驗證；美國第301條調查提出的關稅仍屬擬議措施，後續程序與實施時間未定。Fed現行目標區間為3.75%–4.00%；12月9日會議FedWatch定價為升息一碼至4.00%–4.25%機率95.8%、維持現行區間4.2%，市場主定價是升息而非維持。"
+    },
+    {
+      "label": "下週策略",
+      "text": "先控制高槓桿、融資依賴高且現金流回收尚未驗證的AI基建曝險，不因單日反彈追價；新增部位以獲利可見、資產負債表穩健的企業分批布局。週一觀察中國官方與RatingDog PMI，並追蹤美債殖利率、美元及信用利差；若Fed升息定價維持高檔且長端殖利率續升，應降低高估值長久期資產風險。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "中國官方承諾加大國家隊穩市角色，A股急彈",
+      "summary": "中國國務院釋出更明確的市場穩定訊號，中央匯金等國家隊投資者將扮演更積極角色。上證指數收漲約3.7%，科創與AI相關指數漲幅更大；但政策訊號不等於資金規模已確定，長期反彈仍取決於內需、企業獲利與後續措施。",
+      "url": "https://www.reuters.com/markets/europe/view-china-markets-surge-beijing-unleashes-national-team-2026-11-27/",
+      "published_at_tw": "2026-11-27 14:23",
+      "published_at_source": "2026-11-27 06:23 UTC",
+      "source_timezone": "UTC",
+      "source": "Reuters",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "2026-11-27",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "中國製造業PMI預估連續第二個月低於50",
+      "summary": "Reuters調查預估11月官方製造業PMI為49.4，略高於10月49.3，但仍落在收縮區間。出口仍有支撐，國內需求疲弱與生產成本偏高則限制製造商改善，週一公布的官方數據將檢驗政策托底是否開始傳導至實體經濟。",
+      "url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+      "published_at_tw": "2026-11-27 15:15",
+      "published_at_source": "2026-11-27 07:15 UTC",
+      "source_timezone": "UTC",
+      "source": "Reuters",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "2026-11-27",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "美股半日市收高，晶片股帶動標普創一年多最大單週漲幅",
+      "summary": "感恩節後美股恢復交易，標普500上漲1.60%、那斯達克上漲2.31%，費城半導體指數上漲4.69%。美光、邁威爾與SanDisk領漲，反彈擴及大型雲端與金融股；但AI資料中心資本支出的回報與融資成本仍是市場未解問題。",
+      "url": "https://news.cnyes.com/news/id/6674265",
+      "published_at_tw": "2026-11-28 03:30",
+      "published_at_source": "2026-11-28 03:30",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜優分析",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "2026-11-28 03:30",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "高盛示警股市反彈未解除AI融資與信用風險",
+      "summary": "高盛指出，AI相關交易集中度仍高，避險基金已降低AI淨曝險；股市回升之際，超大型雲端服務商CDS利差仍處高檔，反映股票與信用市場對風險的評價並不一致。後續應追蹤融資成本、再融資能力及現金流，而非只看指數反彈。",
+      "url": "https://news.cnyes.com/news/id/6674377",
+      "published_at_tw": "2026-11-28 15:10",
+      "published_at_source": "2026-11-28 15:10",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "2026-11-28 15:10",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "瑞銀評估美國AI晶片出口管制，供應鏈影響呈現分化",
+      "summary": "瑞銀認為，東南亞資料中心約占全球AI GPU運算量5%至10%，受限制的非美營運產能約3至4GW，整體直接影響可控，但品牌伺服器與部分代工廠曝險較高。美國新規仍會改變訂單流向、交付地點與算力融資條件，不能將需求強勁等同所有供應商受惠。",
+      "url": "https://news.cnyes.com/news/id/6674396",
+      "published_at_tw": "2026-11-28 18:10",
+      "published_at_source": "2026-11-28 18:10",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "2026-11-28 18:10",
+      "updated_at_tw": "原文未標示"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "美股盤前普漲，AI交易賣壓暫歇",
+      "summary": "那斯達克期貨一度上漲約2.8%，輝達、超微與記憶體股領漲；但市場仍在衡量資料中心大舉舉債後的收入回收速度。",
+      "url": "https://news.cnyes.com/news/id/6673963",
+      "published_at_tw": "2026-11-27 18:05",
+      "published_at_source": "2026-11-27 18:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "那斯達克100期貨漲近3%，AI晶片股盤前反彈",
+      "summary": "優分析報導美股感恩節休市後恢復交易，盤前買盤回流AI與半導體族群；市場焦點仍在估值修正後的反彈能否獲得企業獲利與資本支出回報支持。",
+      "url": "https://news.cnyes.com/news/id/6674065",
+      "published_at_tw": "2026-11-27 20:00",
+      "published_at_source": "2026-11-27 20:00",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜優分析",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "半導體、儲存與光通訊股盤前同步走強",
+      "summary": "記憶體、硬碟、光通訊與算力租賃概念股普遍上漲，顯示資金回補不只集中在大型晶片設計公司；仍需留意短線回補與基本面新增訂單的差別。",
+      "url": "https://news.cnyes.com/news/id/6674074",
+      "published_at_tw": "2026-11-27 20:05",
+      "published_at_source": "2026-11-27 20:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "美股開盤衝高後漲幅收窄，輝達一度轉跌",
+      "summary": "美股開盤初段主要指數走高，但輝達盤中轉跌、晶片股走勢分化，顯示市場並非單向追價；資金仍在重新評估AI交易的擁擠程度與個股風險。",
+      "url": "https://news.cnyes.com/news/id/6674200",
+      "published_at_tw": "2026-11-28 00:05",
+      "published_at_source": "2026-11-28 00:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "安森美半導體盤中走高，市場買盤擴及功率元件",
+      "summary": "鉅亨盤中速報顯示安森美股價上漲，反映半導體反彈擴散至功率元件；單一個股盤中漲幅不代表產業需求全面回升，仍須觀察訂單與庫存。",
+      "url": "https://news.cnyes.com/news/id/6674216",
+      "published_at_tw": "2026-11-28 00:49",
+      "published_at_source": "2026-11-28 00:49",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "那斯達克盤中V形回升，Anthropic與儲存股領漲",
+      "summary": "盤中科技股買盤回流，費城半導體指數漲幅擴大，Anthropic、SanDisk與光通訊股走強；盤中急彈顯示風險偏好改善，但價格波動仍大。",
+      "url": "https://news.cnyes.com/news/id/6674233",
+      "published_at_tw": "2026-11-28 02:05",
+      "published_at_source": "2026-11-28 02:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "美股盤後部分晶片股回吐漲幅",
+      "summary": "RootData整理的盤後交易顯示，邁威爾、應用材料與Arm等晶片股盤後下跌，提醒投資人區分正式收盤表現與盤後報價，避免將盤後波動混入日線收盤。",
+      "url": "https://news.cnyes.com/news/id/6674258",
+      "published_at_tw": "2026-11-28 03:00",
+      "published_at_source": "2026-11-28 03:00",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜RootData",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "Anthropic單日上漲近11%，大型科技股普遍收高",
+      "summary": "BlockBeats整理的美股收盤數據顯示Anthropic漲10.98%，SK海力士與博通亦上漲；個別新上市AI公司波動較大，不宜直接外推至整體AI商業化獲利。",
+      "url": "https://news.cnyes.com/news/id/6674359",
+      "published_at_tw": "2026-11-28 10:05",
+      "published_at_source": "2026-11-28 10:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "Datasection失去大型AI算力訂單，下修全年營收指引",
+      "summary": "日本雲算力服務商Datasection據報失去一筆與騰訊相關、價值約800億日圓的訂單，全年營收指引大幅下修。事件凸顯出口管制、客戶集中與融資條件如何傳導至資料中心營運商。",
+      "url": "https://news.cnyes.com/news/id/6674351",
+      "published_at_tw": "2026-11-28 10:05",
+      "published_at_source": "2026-11-28 10:05",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網｜律動財經",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "台積電A14設計套件就緒，量產時程仍在2028年下半年",
+      "summary": "台積電A14 PDK 0.9版準備就緒，客戶可啟動設計導入；公司規劃2027年下半年風險試產、2028年下半年量產。這是技術路線進度，不應誤讀為新製程已進入量產。",
+      "url": "https://news.cnyes.com/news/id/6674317",
+      "published_at_tw": "2026-11-28 10:57",
+      "published_at_source": "2026-11-28 10:57",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    },
+    {
+      "title": "OpenAI反訴蘋果，AI硬體市場競爭延伸至供應商與人才",
+      "summary": "OpenAI指控蘋果施壓供應商並限制人才流動，蘋果則對相關指控提出反駁；案件仍屬訴訟主張階段，後續須等待法院程序與雙方證據。",
+      "url": "https://news.cnyes.com/news/id/6674380",
+      "published_at_tw": "2026-11-28 12:10",
+      "published_at_source": "2026-11-28 12:10",
+      "source_timezone": "Asia/Taipei",
+      "source": "鉅亨網",
+      "checked_at_tw": "2026-11-28 19:40",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
+    }
+  ],
+  "sentiment": "市場情緒由急跌後避險轉向回補，亞洲、中國及美國科技股同步反彈，但風險偏好仍受利率與信用條件約束。VIX回落至23.81，顯示短線恐慌緩和；美國10年期殖利率卻升至4.934%，且FedWatch對12月9日升息一碼定價達95.8%。目前應判定為反彈修復、非全面風險偏好回歸。",
+  "market_sentiment": "市場情緒由急跌後避險轉向回補，亞洲、中國及美國科技股同步反彈，但風險偏好仍受利率與信用條件約束。VIX回落至23.81，顯示短線恐慌緩和；美國10年期殖利率卻升至4.934%，且FedWatch對12月9日升息一碼定價達95.8%。目前應判定為反彈修復、非全面風險偏好回歸。",
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美國貿易代表署對14個經濟體的結構性產能過剩調查作出認定並提出第301條擬議措施，涵蓋中國、台灣、日本、韓國、歐盟及東南亞部分經濟體。必須區分調查認定與關稅生效：現階段屬擬議措施，仍有公眾意見及後續程序，不能把擬議稅率直接當成已發生的企業成本。若落地，將先影響出口報價、提前拉貨與供應鏈配置，再傳導至毛利率及資本支出。",
+        "中國國務院公開要求國家隊投資者加強穩市角色，帶動中國股票急彈。政策訊號可改善流動性與短期信心，但公開承諾尚未等同已知的資金投入規模；若內需、消費與民間投資沒有跟進，市場支撐可能停留在估值與情緒層面。"
+      ],
+      "sources": [
+        {
+          "label": "USTR｜14個經濟體第301條調查認定與擬議措施",
+          "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+          "published_at": "2026-11-25",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "Reuters｜北京加強國家隊穩市角色",
+          "url": "https://www.reuters.com/markets/europe/view-china-markets-surge-beijing-unleashes-national-team-2026-11-27/",
+          "published_at": "2026-11-27 06:23 UTC",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "美國對AI晶片及半導體設備出口限制的政策討論，使供應鏈曝險更取決於客戶所在地、晶片取得資格、交付地點與融資能力。荷蘭首相預計在12月G20場合與美方討論MATCH Act，該法案仍屬提案，可能要求盟友對中國晶片設備出口採取更嚴格限制；若推進，ASML等設備商將面臨市場准入與政策協調的兩難，現階段不應視為已生效法規。",
+        "台積電A14設計套件就緒代表客戶可啟動設計導入，風險試產與量產仍在未來年度。這是技術路線的中長期進展，短期營收仍須經過設計定案、驗證、良率爬坡及客戶採用，不應提前計入當期獲利。AI產業鏈的投資判斷應由訂單能見度延伸至客戶融資、機櫃交付與現金流回收。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜荷蘭首相將與美方討論MATCH Act晶片設備出口管制",
+          "url": "https://www.reuters.com/technology/dutch-pm-discuss-match-act-chipmaking-export-controls-with-trump-g20-2026-11-27/",
+          "published_at": "2026-11-27",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "鉅亨網｜台積電A14 PDK就緒與量產時程",
+          "url": "https://news.cnyes.com/news/id/6674317",
+          "published_at": "2026-11-28 10:57 Asia/Taipei",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "中國11月官方製造業PMI的Reuters調查中位數預估為49.4，略高於10月49.3但仍低於50的景氣榮枯線；私人RatingDog PMI預估51.5，兩者可能呈現大型出口製造與內需傳統產業的分化。週一數據將檢驗國家隊穩市與政策支持能否轉化為實體需求改善。",
+        "Fed現行聯邦基金利率目標區間為3.75%–4.00%，已由10月28日FOMC官方聲明確認。FedWatch對12月9日會議的目標區間分布為4.00%–4.25%（升息一碼）95.8%、3.75%–4.00%（維持）4.2%；因此市場主定價是升息一碼。若升息預期維持，短端殖利率與美元可能受到支撐，長久期股票估值則面臨折現率壓力；若就業或通膨數據轉弱，才可能引發重新定價。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜中國11月製造業PMI預估與內需狀況",
+          "url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+          "published_at": "2026-11-27 07:15 UTC",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "Federal Reserve｜FOMC聲明（2026-10-28，現行目標區間）",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "published_at": "2026-10-28",
+          "checked_at": "2026-11-28 21:05",
+          "status": "官方政策聲明／已核對"
+        },
+        {
+          "label": "Investing.com｜Fed Rate Monitor，12月9日會議",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "published_at": "2026-11-28 13:35 Asia/Taipei",
+          "checked_at": "2026-11-28 21:05",
+          "status": "即時機率擷取／已核對"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "11/27美股縮短交易時段收高，標普500上漲1.60%、那斯達克上漲2.31%、費城半導體指數上漲4.69%；11個產業ETF全數上漲，科技與非必需消費領先。這顯示反彈不只限於單一權值股，但半日交易量偏低，仍需後續正常交易日確認廣度與持續性。",
+        "風險指標改善，VIX為23.81、MOVE為95.30；但美國2年、10年及30年期殖利率分別為4.704%、4.934%及5.323%，長端利率並未配合股市反彈下行。股票市場回補與債券市場對通膨／Fed緊縮的定價並存，代表折現率仍是成長股估值的主要限制。",
+        "AI產業的焦點已從晶片需求擴張延伸至資本支出融資、信用利差與回收期。Reuters及市場報導指出，AI相關信用風險仍受投資人關注；在沒有可比且同日的完整信用利差資料前，不應宣稱信用壓力已全面擴大或解除。應將個別融資壓力、信用重新定價與系統性風險分開。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網｜美股收盤與半導體反彈",
+          "url": "https://news.cnyes.com/news/id/6674265",
+          "published_at": "2026-11-28 03:30 Asia/Taipei",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "Investing.com｜美國公債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "published_at": "2026-11-27",
+          "checked_at": "2026-11-28 21:01",
+          "status": "Stage 2同Run行情觀察"
+        },
+        {
+          "label": "Investing.com｜Fed Rate Monitor Tool",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "published_at": "2026-11-28 13:35 Asia/Taipei",
+          "checked_at": "2026-11-28 21:05",
+          "status": "即時機率擷取／已核對"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "目前先維持核心部位，不因單日急彈追價；優先降低高槓桿、現金流尚未驗證且高度依賴外部融資的AI基建曝險。新增資金分批投入獲利能見度較高、資產負債表穩健的企業，並要求股價反彈同時伴隨市場廣度改善、殖利率穩定及信用風險未惡化。",
+        "基準情境是中國穩市措施支撐風險偏好，但實體需求改善仍待PMI確認；美國市場則在升息一碼定價下維持較高折現率。若PMI改善、VIX續降且長端殖利率回穩，可逐步增加優質半導體設備、平台與現金流穩健企業；若就業／通膨偏熱推升殖利率，應減少高本益比與長久期成長股，增加現金及防禦部位。",
+        "失效條件包括反彈僅由少數大型科技股支撐、10年期殖利率續創波段高點、或AI融資與信用利差惡化並開始影響訂單交付。遇到上述情況暫停加碼，優先降低槓桿與流動性風險。週一先檢視中國官方及RatingDog PMI，之後依美國就業與通膨數據重新評估Fed升息路徑。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網｜高盛示警AI交易與信用風險",
+          "url": "https://news.cnyes.com/news/id/6674377",
+          "published_at": "2026-11-28 15:10 Asia/Taipei",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "Reuters｜中國PMI與需求風險",
+          "url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+          "published_at": "2026-11-27 07:15 UTC",
+          "checked_at": "2026-11-28 19:40",
+          "status": "已發布／可查證"
+        },
+        {
+          "label": "Federal Reserve｜FOMC聲明及現行目標區間",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "published_at": "2026-10-28",
+          "checked_at": "2026-11-28 21:05",
+          "status": "官方政策聲明／已核對"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-11-28T21:05:00+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "findings": [
+      {
+        "title": "美國第301條調查提出14個經濟體擬議措施",
+        "domain": "us_policy",
+        "classification": "調查認定已公布；關稅為擬議措施，尚未生效",
+        "published_at": "2026-11-25",
+        "checked_at": "2026-11-28T19:40:00+08:00",
+        "source_url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+        "transmission": "若後續落地，將影響對美出口成本、供應鏈配置與企業資本支出；目前不得視為已生效關稅。"
+      },
+      {
+        "title": "美中競爭延伸至晶片製造設備出口規則",
+        "domain": "us_china",
+        "classification": "MATCH Act仍屬提案／政治協商階段",
+        "published_at": "2026-11-27",
+        "checked_at": "2026-11-28T19:40:00+08:00",
+        "source_url": "https://www.reuters.com/technology/dutch-pm-discuss-match-act-chipmaking-export-controls-with-trump-g20-2026-11-27/",
+        "transmission": "若盟友設備出口限制收緊，將影響ASML及半導體設備商對中國市場的可服務需求；法案尚未生效。"
+      },
+      {
+        "title": "中東、俄烏、台海與朝鮮半島未見本次新聞窗口內足以改變市場基準情境的已核實新措施",
+        "domain": "geopolitics",
+        "classification": "未發現可核實重大政策轉變；不以未證實消息推演",
+        "published_at": "2026-11-28",
+        "checked_at": "2026-11-28T21:05:00+08:00",
+        "source_url": "https://www.reuters.com/world/",
+        "transmission": "目前未建立新的油價、航運或軍事風險傳導假設；持續留意突發升級。"
+      },
+      {
+        "title": "美國貿易政策以產能過剩與出口管制為主軸",
+        "domain": "trade_sanctions",
+        "classification": "第301條擬議措施及MATCH Act提案，均非已生效新規",
+        "published_at": "2026-11-27",
+        "checked_at": "2026-11-28T19:40:00+08:00",
+        "source_url": "https://www.reuters.com/markets/europe/view-china-markets-surge-beijing-unleashes-national-team-2026-11-27/",
+        "transmission": "政策不確定性可能使企業提前拉貨、分散產能並提高合規成本。"
+      },
+      {
+        "title": "中國政策部門釋出穩市訊號；主要經濟體其他政策未見已核實重大轉向",
+        "domain": "major_economies",
+        "classification": "中國穩市承諾已公開；實際資金規模及後續措施未明",
+        "published_at": "2026-11-27",
+        "checked_at": "2026-11-28T19:40:00+08:00",
+        "source_url": "https://www.reuters.com/markets/europe/view-china-markets-surge-beijing-unleashes-national-team-2026-11-27/",
+        "transmission": "短期改善中國股市流動性與信心，長期仍取決於內需與企業獲利。"
+      },
+      {
+        "title": "能源與戰略資源風險仍須觀察OPEC+產量政策與中東供應",
+        "domain": "energy_resources",
+        "classification": "OPEC+政策會議前市場預期，尚非新決策",
+        "published_at": "2026-11-28",
+        "checked_at": "2026-11-28T21:05:00+08:00",
+        "source_url": "https://www.reuters.com/business/energy/",
+        "transmission": "若產量政策延長或供應中斷，將影響油價、通膨與利率預期；目前不將預期當成已宣布措施。"
+      }
+    ]
+  },
+  "core_observation": [
+    "中國穩市訊號帶動股市反彈，但週一官方製造業PMI是否仍低於50，是政策能否傳導至實體需求的第一項檢驗。",
+    "美國FedWatch主定價為12月9日升息一碼95.8%；若殖利率與美元續強，將限制高估值長久期資產。",
+    "半導體領漲及11個產業ETF全數收高，仍需正常交易日確認市場廣度與反彈延續性。",
+    "AI產業風險焦點在資本支出回報、融資成本、信用利差與再融資能力；不可把股價反彈等同信用風險解除。"
+  ],
+  "observation": [
+    "確認中國官方製造業PMI是否高於預期49.4，以及RatingDog與官方數據差距。",
+    "追蹤Fed升息一碼機率是否維持高檔，並觀察美國2年與10年期殖利率、美元同步反應。",
+    "觀察美股反彈是否延伸至非科技產業及中小型股，而非僅由半導體與大型科技股支撐。",
+    "追蹤AI資料中心融資條件、信用利差與訂單交付；若融資壓力傳導至採購與現金流，應重新降低曝險。"
+  ],
+  "key_levels": [
+    {
+      "name": "S&P 500",
+      "value": "7,297.49",
+      "context": "11/27收盤；觀察反彈能否延續並擴大市場廣度"
+    },
+    {
+      "name": "NASDAQ Composite",
+      "value": "24,129.50",
+      "context": "11/27收盤；追蹤AI與半導體反彈的持續性"
+    },
+    {
+      "name": "VIX",
+      "value": "23.81",
+      "context": "短線恐慌回落，但仍未回到低波動區"
+    },
+    {
+      "name": "US 10Y",
+      "value": "4.934%",
+      "context": "殖利率續升將加重長久期資產估值壓力"
+    },
+    {
+      "name": "FedWatch｜12/9升息一碼",
+      "value": "95.8%",
+      "context": "目標區間4.00%–4.25%；現行區間3.75%–4.00%"
+    }
+  ],
+  "market_comments": {
+    "overall": "急跌後反彈，風險偏好修復但尚未確認趨勢反轉；利率定價仍偏緊。",
+    "equities": "半導體與科技領漲，11個產業ETF全數上漲，但半日交易量限制廣度訊號的可靠度。",
+    "rates": "10年期美債殖利率升至4.934%；FedWatch主定價為12月升息一碼，折現率仍是估值約束。",
+    "credit": "AI融資成本、信用利差及再融資能力是反彈品質的重要觀察點；避免把個別壓力推論為系統性風險。",
+    "commodities": "WTI與Brent 11/27分別下跌2.17%及1.17%；需同時觀察OPEC+政策與地緣供應風險。"
+  },
+  "news_cutoff_taipei": "2026-11-28 21:05",
+  "news_window_taipei": "2026-11-27 12:00 – 2026-11-28 21:05",
+  "warning_note": "本報告新聞採用時間窗自2026/11/27 12:00至2026/11/28 21:05（台灣時間），依同一 Run research bundle cutoff。週末後續新聞不納入本次週一早報；若需更新須由人工明確決定。",
+  "quality_note": "FedWatch依同一Run Stage 2觀察：現行目標區間3.75%–4.00%，12/9會議升息至4.00%–4.25%機率95.8%，維持3.75%–4.00%機率4.2%；現行區間已由2026/10/28 Federal Reserve FOMC聲明核對。新聞窗口採research bundle cutoff 2026/11/28 21:05台灣時間。"
+}
