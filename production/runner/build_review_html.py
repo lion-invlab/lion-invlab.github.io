@@ -3162,11 +3162,6 @@ def main():
         if main_text is None:
             raise ValueError("core observation mother text slot missing")
         core_text = str(data["core_observation"].get("text", "")).strip()
-        detail_text = str(data["core_observation"].get("details", "")).strip()
-        if monday and detail_text:
-            # Monday has three weekly observations: keep them in the visible core tab,
-            # not only inside the collapsed disclosure, so readers and visual QA see them.
-            core_text = core_text + " " + detail_text
         disclosure = callout.select_one("details.compact-disclosure")
         if monday and disclosure is None:
             raise ValueError("Monday core-observation disclosure missing from approved mother template")
@@ -3219,7 +3214,8 @@ def main():
             ]
             if not first_texts:
                 raise ValueError("core observation disclosure primary text slot missing")
-            first_texts[0].replace_with("三項本週核心觀察已完整列於上方；此處保留母版原生補充區。")
+            detail_text = str(data["core_observation"].get("details", "")).strip()
+            first_texts[0].replace_with(detail_text or "本次未提供額外補充內容。")
             for extra_index, extra_text in enumerate(first_texts[1:]):
                 extra_text.replace_with(
                     "其餘補充資料已整併於上方。" if extra_index == 0
