@@ -1399,33 +1399,9 @@
       "browser_observation_record_sha256": "553e037f87da353d9819ff4a89e173b62913caa1e0c7afe6b571f118ee70ce32"
     }
   },
-  "key_levels": [
-    {
-      "name": "S&P 500",
-      "value": "7,297.49",
-      "context": "11/27收盤；觀察反彈能否延續並擴大市場廣度"
-    },
-    {
-      "name": "NASDAQ Composite",
-      "value": "24,129.50",
-      "context": "11/27收盤；追蹤AI與半導體反彈的持續性"
-    },
-    {
-      "name": "VIX",
-      "value": "23.81",
-      "context": "短線恐慌回落，但仍未回到低波動區"
-    },
-    {
-      "name": "US 10Y",
-      "value": "4.934%",
-      "context": "殖利率續升將加重長久期資產估值壓力"
-    },
-    {
-      "name": "FedWatch｜12/9升息一碼",
-      "value": "95.8%",
-      "context": "目標區間4.00%–4.25%；現行區間3.75%–4.00%"
-    }
-  ],
+  "key_levels": {
+    "items": []
+  },
   "core_observation": [
     "中國穩市訊號帶動股市反彈，但週一官方製造業PMI是否仍低於50，是政策能否傳導至實體需求的第一項檢驗。",
     "美國FedWatch主定價為12月9日升息一碼95.8%；若殖利率與美元續強，將限制高估值長久期資產。",
@@ -1700,5 +1676,32 @@
     "report_date": "2026-11-30",
     "trading_date": "2026-11-27",
     "observation_bundle_sha256": "c3957516a07106f74497c816ee80070ef716d92a4fabf49e8a2a561f4983f670"
-  }
+  },
+  "key_level_observations": [
+    {
+      "name": "S&P 500",
+      "value": "7,297.49",
+      "context": "11/27收盤；觀察反彈能否延續並擴大市場廣度"
+    },
+    {
+      "name": "NASDAQ Composite",
+      "value": "24,129.50",
+      "context": "11/27收盤；追蹤AI與半導體反彈的持續性"
+    },
+    {
+      "name": "VIX",
+      "value": "23.81",
+      "context": "短線恐慌回落，但仍未回到低波動區"
+    },
+    {
+      "name": "US 10Y",
+      "value": "4.934%",
+      "context": "殖利率續升將加重長久期資產估值壓力"
+    },
+    {
+      "name": "FedWatch｜12/9升息一碼",
+      "value": "95.8%",
+      "context": "目標區間4.00%–4.25%；現行區間3.75%–4.00%"
+    }
+  ]
 }
