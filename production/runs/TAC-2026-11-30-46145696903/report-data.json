@@ -1117,12 +1117,11 @@
     "reason": "Current target range 3.75 - 4.00 verified against the Federal Reserve FOMC statement dated 2026-10-28: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm (reader turn944622view0, lines 8-21; policy range stated on line 15).",
     "observation_sha256": "e53801139e04022d510f58a0a40155bb61660d0754ff8316cc7a1b78e738e27b"
   },
-  "observation": [
-    "確認中國官方製造業PMI是否高於預期49.4，以及RatingDog與官方數據差距。",
-    "追蹤Fed升息一碼機率是否維持高檔，並觀察美國2年與10年期殖利率、美元同步反應。",
-    "觀察美股反彈是否延伸至非科技產業及中小型股，而非僅由半導體與大型科技股支撐。",
-    "追蹤AI資料中心融資條件、信用利差與訂單交付；若融資壓力傳導至採購與現金流，應重新降低曝險。"
-  ],
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "確認中國官方製造業PMI是否高於預期49.4，以及RatingDog與官方數據差距。；追蹤Fed升息一碼機率是否維持高檔，並觀察美國2年與10年期殖利率、美元同步反應。；觀察美股反彈是否延伸至非科技產業及中小型股，而非僅由半導體與大型科技股支撐。；追蹤AI資料中心融資條件、信用利差與訂單交付；若融資壓力傳導至採購與現金流，應重新降低曝險。",
+    "points": []
+  },
   "calendar": {},
   "earnings": {},
   "summary_title": "中國政策托底與AI反彈，但升息定價限制追價",
