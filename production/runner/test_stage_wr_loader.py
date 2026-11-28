@@ -62,7 +62,8 @@ class StageWRLoaderTests(unittest.TestCase):
         target.write_text("# Stage 5 QA\n",encoding="utf-8")
         blob="a"*40
         context={"main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":{path:blob}}}
-        with patch.object(stage_wr_loader,"_git_blob",side_effect=[blob,blob]):
+        with patch.object(stage_wr_loader,"_git_blob",side_effect=[blob,blob]), \
+             patch.object(stage_wr_loader,"verify_governance_compatibility",return_value={"status":"BASELINE_MATCH","approved_paths":[]}):
             result=stage_wr_loader.load_stage_wr("STAGE_5",context)
         self.assertEqual(result["status"],"PASS")
         self.assertEqual(result["stage1_pinned_git_blob_sha"],blob)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import subprocess
 from pathlib import Path
+from governance_compatibility import verify_governance_compatibility
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE_WR_PATHS = {
@@ -79,8 +80,12 @@ def load_stage_wr(stage: str, context: dict | None = None, *, include_rules_text
             commit_blob = _git_blob(pinned_commit, path)
         except subprocess.CalledProcessError as exc:
             raise SystemExit(f"{stage}: WR absent from pinned Stage 1 commit: {path}") from exc
-        if commit_blob != pinned_blob or current_blob != pinned_blob:
+        if commit_blob != pinned_blob:
             raise SystemExit(f"{stage}: delivery WR differs from the Stage 1 pinned version: {path}")
+        compatibility = verify_governance_compatibility(context, ROOT)
+        if current_blob != pinned_blob and path not in compatibility.get("approved_paths", []):
+            raise SystemExit(f"{stage}: delivery WR differs from Stage 1 and is not covered by approved compatibility: {path}")
+        evidence["governance_compatibility"] = compatibility
     evidence.update({
         "status": "PASS",
         "wr_git_blob_sha": current_blob,

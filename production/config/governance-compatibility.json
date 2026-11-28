@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "status": "APPROVED",
+  "purpose": "Allow the immutable 2026-11-30 Run to continue Stage 5 under the corrected Stage 5 source policy and matching interaction QA, without rewriting Stage 1 provenance or Stage 1-4 artifacts.",
+  "entries": [
+    {
+      "run_id": "TAC-2026-11-30-46145696903",
+      "report_date": "2026-11-30",
+      "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/MASTER_WR.md",
+          "from_blob_sha": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+          "to_blob_sha": "ba1cdef3c4bb7db6d02469bcddab284900fbe77a",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Define explicit immutable-run Stage 5 governance compatibility."
+        },
+        {
+          "path": "production/stages/STAGE_5_RENDER_QA.md",
+          "from_blob_sha": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+          "to_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Allow Reuters/AP original reporting alongside Investing.com HK and Cnyes, while retaining source minimums."
+        },
+        {
+          "path": "production/runner/stage_wr_loader.py",
+          "from_blob_sha": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+          "to_blob_sha": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Use exact allowlisted compatibility decision for Stage 5/6 WR loading."
+        },
+        {
+          "path": "production/runner/builder_approval.py",
+          "from_blob_sha": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+          "to_blob_sha": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Accept only the exact owner-approved compatible successor SHA map."
+        },
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+          "to_blob_sha": "967fc6ec66ef7c3d584926c2201a5128a0000adc",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Align focus-news host QA with the Stage 5 rule; Reuters and AP are allowed original sources."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-11-28",
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above."
+      }
+    }
+  ],
+  "compatibility_module_blob_sha": "7be139af507fa45c9f45170bb98671333bf40657"
+}

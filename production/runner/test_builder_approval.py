@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from builder_approval import require_approved_builder, verify_governance_snapshot, GOVERNANCE_PATHS
+from governance_compatibility import evaluate_compatibility
 
 class BuilderApprovalTests(unittest.TestCase):
     def write(self, path, doc):
@@ -29,8 +30,8 @@ class BuilderApprovalTests(unittest.TestCase):
     def test_governance_snapshot_rejects_changed_file(self):
         pinned={path:"sha" for path in GOVERNANCE_PATHS}
         actual=dict(pinned); actual["production/MASTER_WR.md"]="changed"
-        with self.assertRaisesRegex(ValueError,"changed after Stage 1"):
-            verify_governance_snapshot({"main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}},actual_blobs=actual)
+        with self.assertRaisesRegex(ValueError,"No unique compatibility entry"):
+            verify_governance_snapshot({"main_commit_sha":"commit","run_id":"run-1","governance":{"commit_sha":"commit","blob_shas":pinned}},actual_blobs=actual)
     def test_approved_exact_sha_passes(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"approval.json"
@@ -40,5 +41,56 @@ class BuilderApprovalTests(unittest.TestCase):
             result=require_approved_builder(approval_path=p,actual_sha="abc")
             self.assertEqual(result["status"],"APPROVED_MAIN")
             self.assertEqual(result["builder_blob_sha"],"abc")
+
+
+    def test_exact_stage5_successor_is_accepted_without_changing_baseline(self):
+        pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
+        actual=dict(pinned)
+        allowed=[
+            "production/MASTER_WR.md",
+            "production/stages/STAGE_5_RENDER_QA.md",
+            "production/runner/stage_wr_loader.py",
+            "production/runner/builder_approval.py",
+            "production/runner/interaction_smoke.mjs",
+        ]
+        changes=[]
+        for path in allowed:
+            actual[path]="new-"+path
+            changes.append({"path":path,"from_blob_sha":pinned[path],"to_blob_sha":actual[path],"scope":"STAGE_5_ONLY","reason":"test"})
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
+        registry={"schema_version":"1.0","status":"APPROVED","entries":[{
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":changes,
+            "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"owner-approved exact mapping"}
+        }]}
+        result=evaluate_compatibility(context,actual,registry)
+        self.assertEqual(result["status"],"APPROVED_COMPATIBLE_SUCCESSOR")
+        self.assertEqual(set(result["approved_paths"]),set(allowed))
+        self.assertEqual(context["governance"]["blob_shas"],pinned)
+
+    def test_stage4_change_cannot_be_covered_by_stage5_compatibility(self):
+        pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
+        actual=dict(pinned)
+        actual["production/stages/STAGE_4_NEWS_ANALYSIS.md"]="new-stage4"
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
+        registry={"schema_version":"1.0","status":"APPROVED","entries":[{
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":[{
+                "path":"production/stages/STAGE_4_NEWS_ANALYSIS.md","from_blob_sha":pinned["production/stages/STAGE_4_NEWS_ANALYSIS.md"],
+                "to_blob_sha":"new-stage4","scope":"STAGE_5_ONLY"}],
+            "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"test"}
+        }]}
+        with self.assertRaisesRegex(ValueError,"out-of-scope path"):
+            evaluate_compatibility(context,actual,registry)
+
+    def test_compatibility_requires_exact_complete_mismatch_set(self):
+        pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
+        actual=dict(pinned)
+        actual["production/MASTER_WR.md"]="new-master"
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
+        registry={"schema_version":"1.0","status":"APPROVED","entries":[{
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":[],
+            "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"test"}
+        }]}
+        with self.assertRaisesRegex(ValueError,"does not exactly match"):
+            evaluate_compatibility(context,actual,registry)
 
 if __name__=="__main__": unittest.main()
