@@ -23,6 +23,9 @@ Stage 5 完整讀取本文件後，直接執行 Builder 與完整 QA。
 8. 四類 QA：資料／內容、HTML 結構、視覺／互動、Run／交付整合。不得把未測試寫成 PASS；不得新增重複檢核同一事實的冗餘 Gate。必要 QA 只執行一次，結果由 receipt 引用。
 9. 只有 main Builder 精確版本已核准、必要 Gate 全數通過、同一 Run provenance 完整時，才標 REVIEW_READY。非核心行情缺漏須明確呈現，可標 PARTIAL 並讓無依賴工作繼續；不可把缺值當 0，也不可將 PARTIAL 誤寫成 REVIEW_READY。 Stage 5 整體狀態必須由證據推導：Stage 2 非 PASS、仍有 pending_rows，或 fixture 尚有 pending_items，Stage 5 receipt 與 QA sidecar 一律標 `PARTIAL`；不得以 Builder 的 HTML review_ready 欄位覆蓋資料狀態。Workflow 必須保留 Run 產物並略過 Stage 6，不得交付 main/preview。只有 Stage 2 PASS 且無未解項目，且其餘必要 Gate 通過，才可標 `REVIEW_READY`。
 
+## 焦點新聞來源驗收
+- 焦點新聞固定 5 則；主要來源以 Investing.com 香港站及鉅亨網為主。依 Stage 4 新聞規範，重大國際事件可使用 Reuters、AP 等可靠原始報導，因此互動 QA 不得要求五則新聞全部來自 Investing.com／鉅亨網。來源驗收應確認五則均有有效 HTTPS 原文連結；Investing.com 與鉅亨網的整體最低連結數仍依本測試既有門檻執行。不得因合法 Reuters／AP 來源而判定失敗。
+
 ## 輸出
 當次 Run 的 review.html、render-manifest.json、QA sidecar、HTML SHA-256、四類 QA 報告、Stage 5 QA 結果及 receipt。
 
