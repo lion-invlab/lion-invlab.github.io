@@ -1,0 +1,6 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_stage2_receipt.py --report-date 2026-11-30 --data production/runs/TAC-2026-11-30-46145696903/report-data.json --audit-output production/runs/TAC-2026-11-30-46145696903/market-snapshot-audit.json --manifest production/runs/TAC-2026-11-30-46145696903/market-source-verification-manifest.json --observations production/runs/TAC-2026-11-30-46145696903/market-history-browser-observations.json --output production/runs/TAC-2026-11-30-46145696903/stage2-market-snapshot-qa.json --run-id TAC-2026-11-30-46145696903 --workflow-run-id 46145696903 --commit-sha b5bb178dc83bf7933dad0e00a5fe5be1db26c863 --branch main
+
+STDOUT:
+{"output": "production/runs/TAC-2026-11-30-46145696903/stage2-market-snapshot-qa.json", "status": "PASS", "batch_id": "ff74bbb1e6f3367417ba3361", "row_count": 44, "verified_count": 44, "pending_count": 0, "closed_count": 0, "sha256": "520ac8837861b474356014c6975649d17ca83844a3677cd74e6682f1d98de3ec"}
+
+STDERR:

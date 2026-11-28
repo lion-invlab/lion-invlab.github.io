@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-11-30-46145696903",
+  "report_date": "2026-11-30",
+  "trading_date": "2026-11-27",
+  "main_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+  "mother": {
+    "key": "monday",
+    "path": "production/templates/monday-mother-template.html",
+    "blob_sha": "710c944205ee05a86599ef5cd869f26c4a9ebde1"
+  },
+  "manifest_sha256": "abc5669705be705e344d31497a2712326d325b3eba45a7b19c2fef872d23ce15",
+  "builder_path": "production/runner/build_review_html.py",
+  "builder_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
+  "builder_approval": {
+    "status": "APPROVED_MAIN",
+    "builder_path": "production/runner/build_review_html.py",
+    "builder_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
+    "approved_at": "2026-11-27"
+  },
+  "governance_snapshot": {
+    "status": "PASS",
+    "file_count": 68,
+    "blob_shas": {
+      "production/MASTER_WR.md": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+      "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+      "production/stages/STAGE_1_CONTEXT.md": "6060d7037f0421cfc01afcc0088d28e820bb8391",
+      "production/stages/STAGE_2_MARKET.md": "886b5ef52b2afd5e2bb5b9357fd4620e34ba4475",
+      "production/stages/STAGE_3_CALENDAR.md": "4026c19083b4b4e21f43cdf3d70c98910de7785c",
+      "production/stages/STAGE_4_NEWS_ANALYSIS.md": "3652d1332aa8abbf12bfbde408696cf4835e7236",
+      "production/stages/STAGE_5_RENDER_QA.md": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+      "production/stages/STAGE_6_DELIVERY.md": "ac4631052a91f4c64168e3127bd6f10012711500",
+      "production/contracts/DATA_SCHEMA.md": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+      "production/contracts/HANDOFF_CONTRACT.md": "00e5bc0a2b71e42504dcb46196b29c75c49e8d68",
+      "production/contracts/HTML_BUILDER_CONTRACT.md": "bd9dbc9536cf28b269078a1a1b80efd89f54764b",
+      "production/contracts/MOTHER_TEMPLATE_QA.md": "aa3df9c273891c0b750f3ecac76cd566e5442005",
+      "production/contracts/PUBLISH_CONTRACT.md": "5a6d9e02061620c43425578025882dfe5dba06cb",
+      "production/contracts/QA_CONTRACT.md": "2a57a7471c3026a38cf72067fac81aea0814d9f2",
+      "production/contracts/RUN_CONTRACT.md": "7cf15005b150949d73f24e0d62b2dfcd9a812fc0",
+      "production/contracts/SOURCE_POLICY.md": "c64a25b0c103ec6f82771fa17e9e8ad46555bddc",
+      "production/contracts/STATUS_ENUM.json": "55b854c9ea6bc96237ba02429da174636c0d36f2",
+      "production/config/mother-template-manifest.json": "617de0b9ae915139ac93a74b61d26dbfe716d91b",
+      "production/config/report-data-template.json": "469e33d54a4b5606402b5dc29f94dfb6d3b3239c",
+      "production/input/market-screenshot-observations.schema.json": "3a13eec4a0db36c0d4ca730afb5c941b16ab0d96",
+      "production/config/builder-approval.json": "5d09aaa16752fcc6e62f394322683804dc8f9894",
+      "production/runner/PORT_MANIFEST.json": "0e84a2613bc07a66a1e1035edc409017ad93d566",
+      "production/runner/stage_wr_loader.py": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+      "production/runner/run_state.py": "6bbdb9e6f9e4d730b79a6fac6ef9726dcad0db1a",
+      "production/runner/accept_stage_submission.py": "d479e8d3d6c8a0a29afcefe5e9f4739c2f9dec3a",
+      "production/runner/test_accept_stage_submission.py": "1653ffb936b31c770d9e315b12185625eddbb457",
+      "production/runner/test_production_workflow_structure.py": "dba9b664d9b99cf3114f68d1cdd407fcb38d3675",
+      "production/runner/test_run_state.py": "2df8e4480fd128b6880b2db7a064b3979b69a6dd",
+      "production/runner/test_stage2_fedwatch.py": "b09535eeb9af552e1d053c270d59a67a4990211b",
+      "production/runner/test_stage2_field_provenance.py": "45a66bcf2609b911526f3bfd3b35a9b8541281f8",
+      "production/runner/verify_homepage_publication_lock.py": "11613cae291559163742987fdb791decf4bde91e",
+      "production/runner/test_homepage_publication_lock.py": "0856abf08b8306a8b6d8b732959de3310e2f9fb3",
+      "production/config/homepage-publication-lock.json": "9c65c7b7e0a8869c373890172d14925b6aec55f8",
+      ".github/workflows/archive_index.yml": "697b4f050ccd32604135a66ea659daa199094b0f",
+      "production/input/market-history-web-observations.schema.json": "37e72fad891db01e1819dfa676a4c71306c22746",
+      "production/runner/create_run_fixture.py": "59953e2117bcb78deef3aa0f9d37818b89215f59",
+      "production/runner/run_stage2.py": "41b159039eb90b1fd3d1f7955e789dfc5ecc6cae",
+      "production/runner/browser_verify_market_history.py": "72dbfd7706819ca6c8b7a8ed4715a85afb5072fa",
+      "production/runner/stage2_screenshot_inputs.py": "6e376ecbf862c1be090aaacab06dbc22e40f95aa",
+      "production/runner/stage2_market_fixture_bootstrap.py": "13df8c2313e49ffe4172474622294f238becf916",
+      "production/runner/validate_chatgpt_web_observations.py": "d9537336a6f03b76ad9133c1f8e312c2ef2a5e84",
+      "production/runner/build_stage2_receipt.py": "ec7f907cad9456c144149f1691974c8f8ae0b04f",
+      "production/runner/test_create_run_fixture.py": "22b518c5642583bfbb7ea52f6f72400be93c8530",
+      "production/runner/build_market_source_verification_manifest.py": "8c57b29b9f04e41316efbee404138708467bac83",
+      "production/runner/validate_market_snapshot.py": "f32b9a0866e2bde2ff213e1aa7a6f1335a8471c5",
+      "production/runner/stage2_move_retry.py": "1b6fb9f5741b15123f1a6b8c20d2e23b4131ba04",
+      "production/runner/handoff_sp500_to_chart3.py": "513b2424861cbc1046ca93adf935a9f00014a176",
+      "production/runner/run_stage3.py": "5bb075f9d98a52d8ea5dbe07add643ef2862df99",
+      "production/runner/calendar_source_guard.py": "ff829c47617ddc169782fdfb11618e4040c4669d",
+      "production/runner/earnings_judgment.py": "47a8ba3fdbd9f0a2cc61975d9a814adeaa5570f9",
+      "production/runner/audit_earnings_schema.py": "6d2f30e3da786e9a3b08c6223d81e13659c21a8f",
+      "production/runner/validate_earnings_v2.py": "67f4640981f43842de482e73992bef5e65017825",
+      "production/runner/collect_earnings_price_reactions.py": "7d70bfffa79af5cda4952535e0d9b5bebacc8abb",
+      "production/runner/consensus_snapshot_store.py": "3bdabe5a3e301777f022b07e0b89297964d5b8c8",
+      "production/runner/run_stage4.py": "9ca1414d366e9e464c032e1e3a12c4309d204d79",
+      "production/runner/prepare_stage4_research_bundle.py": "543403ec3732d98fdd776028c9f9478520863832",
+      "production/runner/run_stage5.py": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+      "production/runner/run_stage6.py": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
+      "production/runner/validate_mother_dom_contract.py": "3e8cb5d0e81c5c9f98492eb65904550f3f10bf2e",
+      "production/runner/validate_review_artifact.py": "bc9920452bf075e862cf257796d1abdf71525195",
+      "production/runner/visual_regression.mjs": "39a1483b34bceba1e3b17c4382dd74c9e996157b",
+      "production/runner/interaction_smoke.mjs": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+      "production/runner/build_review_html.py": "89cedbb36ec75628c813291adf1bd025c589266e",
+      "production/runner/builder_approval.py": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+      ".github/workflows/tac-production.yml": "4fe039be82cd5d172f85d219e6896474ef72d5a9",
+      ".github/workflows/tac-chart3-sp500-increment-merge.yml": "a060a9cc3e2e77b271ae32aeeee38b50c5730f6e",
+      ".github/workflows/tac-chart3-incremental.yml": "9f07d70ffade167a1e4914b26dc74bde7e69aebe",
+      ".github/workflows/pages.yml": "e7803a8661f72f029fa95cdc53347511f357af5b"
+    },
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-11-30-46145696903",
+      "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/builder_approval.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/stage_wr_loader.py",
+        "production/stages/STAGE_5_RENDER_QA.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+          "to": "b45a53d95e983067877eb9d028dfded9f157d7b4"
+        },
+        "production/stages/STAGE_5_RENDER_QA.md": {
+          "from": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+          "to": "86170e864846752736ad2e00e2d9588c97f96744"
+        },
+        "production/runner/stage_wr_loader.py": {
+          "from": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+          "to": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "to": "058444671dd3475128524e092f9ed0e66ba02c52"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+          "to": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d"
+        },
+        "production/runner/builder_approval.py": {
+          "from": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+          "to": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-11-28",
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
+      }
+    }
+  },
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7134,
+    "rules_text_loaded": true,
+    "wr_sha256": "e7fda4fad0bd158562a84ed9e2de5e3e19e934622dda822331826ea641d5f6e1",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-11-30-46145696903",
+      "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/builder_approval.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/stage_wr_loader.py",
+        "production/stages/STAGE_5_RENDER_QA.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+          "to": "b45a53d95e983067877eb9d028dfded9f157d7b4"
+        },
+        "production/stages/STAGE_5_RENDER_QA.md": {
+          "from": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+          "to": "86170e864846752736ad2e00e2d9588c97f96744"
+        },
+        "production/runner/stage_wr_loader.py": {
+          "from": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+          "to": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "to": "058444671dd3475128524e092f9ed0e66ba02c52"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+          "to": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d"
+        },
+        "production/runner/builder_approval.py": {
+          "from": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+          "to": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-11-28",
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
+      }
+    },
+    "wr_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+    "stage1_pinned_git_blob_sha": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+    "stage1_pinned_commit": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863"
+  },
+  "mother_blob_sha": "710c944205ee05a86599ef5cd869f26c4a9ebde1",
+  "master_wr_blob_sha": "b45a53d95e983067877eb9d028dfded9f157d7b4",
+  "qa_contract_blob_sha": "aa3df9c273891c0b750f3ecac76cd566e5442005",
+  "input_sha256": {
+    "report-data.json": "eede611c94fb3a02c2669b1ef7c52a7338ea19eee2bcbffa96f09bfcd8edce39",
+    "market-snapshot-audit.json": "2df5ecb3fe57afbae2241c40c98e732bd1bf9c6642598980d262c977c3a86f6b",
+    "market-source-verification-manifest.json": "4a128829a884888104d467cfc9e5313c8c050506459ee35bb709f3789af3b0d0",
+    "market-history-browser-observations.json": "c3957516a07106f74497c816ee80070ef716d92a4fabf49e8a2a561f4983f670",
+    "stage2-market-snapshot-receipt.json": "8529385e9ec8f13e2a8e05ae720314ff997db06112efa9796bde311f54952590",
+    "stage2-market-snapshot-qa.json": "520ac8837861b474356014c6975649d17ca83844a3677cd74e6682f1d98de3ec",
+    "stage2-run-summary.json": "45000dfb28d233ccfde07d3ccd76a9104186618bb3abb6ffee72fa60ec11ac5d",
+    "stage3-calendar-receipt.json": "65ea294cea71724d571a9875b0363a3a6cb51419fc99b625cad3285e488e1f7f",
+    "stage4-analysis-receipt.json": "a0aac2758f74778d017b24ac1b42a33ff57c5e2708087c810d9c5106c740221f"
+  },
+  "output": {
+    "path": "production/runs/TAC-2026-11-30-46145696903/review.html",
+    "sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e"
+  },
+  "visual_report_sha256": "7891250422fc108eb6c93a92f17a547e0b2af3bc6e404fcd7401f145b4b6b626",
+  "interaction_report_sha256": "6eb7b6ab7c44b0d8d4fbc7a5b69bab49807b462521605c76830ffed5aee1d2ce"
+}

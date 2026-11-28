@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-11-30-46145696903",
+  "report_date": "2026-11-30",
+  "trading_date": "2026-11-27",
+  "status": "REVIEW_READY",
+  "groups": {
+    "data_content": {
+      "status": "PASS",
+      "stage2_receipt_sha256": "520ac8837861b474356014c6975649d17ca83844a3677cd74e6682f1d98de3ec",
+      "stage2_handoff_receipt_sha256": "8529385e9ec8f13e2a8e05ae720314ff997db06112efa9796bde311f54952590",
+      "stage2_summary_sha256": "45000dfb28d233ccfde07d3ccd76a9104186618bb3abb6ffee72fa60ec11ac5d",
+      "stage3_receipt_sha256": "65ea294cea71724d571a9875b0363a3a6cb51419fc99b625cad3285e488e1f7f",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7134,
+        "rules_text_loaded": true,
+        "wr_sha256": "e7fda4fad0bd158562a84ed9e2de5e3e19e934622dda822331826ea641d5f6e1",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-11-30-46145696903",
+          "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+          "approved_paths": [
+            "production/MASTER_WR.md",
+            "production/runner/builder_approval.py",
+            "production/runner/interaction_smoke.mjs",
+            "production/runner/run_stage5.py",
+            "production/runner/stage_wr_loader.py",
+            "production/stages/STAGE_5_RENDER_QA.md"
+          ],
+          "mismatches": {
+            "production/MASTER_WR.md": {
+              "from": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+              "to": "b45a53d95e983067877eb9d028dfded9f157d7b4"
+            },
+            "production/stages/STAGE_5_RENDER_QA.md": {
+              "from": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+              "to": "86170e864846752736ad2e00e2d9588c97f96744"
+            },
+            "production/runner/stage_wr_loader.py": {
+              "from": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+              "to": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+              "to": "058444671dd3475128524e092f9ed0e66ba02c52"
+            },
+            "production/runner/interaction_smoke.mjs": {
+              "from": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+              "to": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d"
+            },
+            "production/runner/builder_approval.py": {
+              "from": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+              "to": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-11-28",
+            "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
+          }
+        },
+        "wr_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+        "stage1_pinned_git_blob_sha": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+        "stage1_pinned_commit": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863"
+      },
+      "stage4_receipt_sha256": "a0aac2758f74778d017b24ac1b42a33ff57c5e2708087c810d9c5106c740221f",
+      "chart3_handoff_status": "NOOP_IDENTICAL_OBSERVATION",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [],
+      "pending_items": [],
+      "editorial_content_status": "PASS",
+      "summary_points_count": 3,
+      "sentiment_char_count": 207,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "macro": 3,
+        "political": 2,
+        "strategy": 3,
+        "policy_industry": 2,
+        "markets": 3
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [
+        "調查認定已公布；關稅為擬議措施，尚未生效",
+        "MATCH Act仍屬提案／政治協商階段",
+        "未發現可核實重大政策轉變；不以未證實消息推演",
+        "第301條擬議措施及MATCH Act提案，均非已生效新規",
+        "中國穩市承諾已公開；實際資金規模及後續措施未明",
+        "OPEC+政策會議前市場預期，尚非新決策"
+      ],
+      "policy_transmission_completeness": 6,
+      "scenario_analysis_coverage": 3,
+      "scenario_analysis_status": "PASS",
+      "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified."
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-11-30｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/11/30（一）審核版｜行情資料基準 2026-11-27｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-11-30-46145696903/visual/visual-regression.json",
+      "interaction_report": "production/runs/TAC-2026-11-30-46145696903/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 12,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#last-week-calendar",
+          "#last-week-earnings",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": false
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": false
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 154,
+        "cnyes_links": 13,
+        "fear_greed_marker_test": {
+          "displayed_score": 25,
+          "rendered_position_pct": 25,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e",
+      "render_manifest_sha256": "e17b35695f1dc631fb891d91525b544dbf5eef929860c3f811663a72788742a2"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-11-30-46145696903/review.html",
+    "sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e"
+  },
+  "tested_at_utc": "2026-11-28T14:30:20.704547+00:00"
+}

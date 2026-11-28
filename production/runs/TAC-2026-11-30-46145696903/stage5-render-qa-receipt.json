@@ -1,0 +1,80 @@
+{
+  "status": "REVIEW_READY",
+  "run_id": "TAC-2026-11-30-46145696903",
+  "report_date": "2026-11-30",
+  "trading_date": "2026-11-27",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7134,
+    "rules_text_loaded": true,
+    "wr_sha256": "e7fda4fad0bd158562a84ed9e2de5e3e19e934622dda822331826ea641d5f6e1",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-11-30-46145696903",
+      "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/builder_approval.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/stage_wr_loader.py",
+        "production/stages/STAGE_5_RENDER_QA.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+          "to": "b45a53d95e983067877eb9d028dfded9f157d7b4"
+        },
+        "production/stages/STAGE_5_RENDER_QA.md": {
+          "from": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+          "to": "86170e864846752736ad2e00e2d9588c97f96744"
+        },
+        "production/runner/stage_wr_loader.py": {
+          "from": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+          "to": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "to": "058444671dd3475128524e092f9ed0e66ba02c52"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+          "to": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d"
+        },
+        "production/runner/builder_approval.py": {
+          "from": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+          "to": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-11-28",
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
+      }
+    },
+    "wr_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+    "stage1_pinned_git_blob_sha": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+    "stage1_pinned_commit": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863"
+  },
+  "stage4_receipt_sha256": "a0aac2758f74778d017b24ac1b42a33ff57c5e2708087c810d9c5106c740221f",
+  "stage2_qa_receipt_sha256": "520ac8837861b474356014c6975649d17ca83844a3677cd74e6682f1d98de3ec",
+  "stage2_handoff_receipt_sha256": "8529385e9ec8f13e2a8e05ae720314ff997db06112efa9796bde311f54952590",
+  "builder_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
+  "research_bundle_sha256": "cb187bca5b04bc51dc569d31e5dffb62d39b5af672abe435918c832bdee29aec",
+  "market_snapshot_sha256": "c374cc2b14e5347cabfe7dafb4f75b2927b853160f30ad9e12328ade806d667f",
+  "html_path": "production/runs/TAC-2026-11-30-46145696903/review.html",
+  "html_sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e",
+  "render_manifest_sha256": "e17b35695f1dc631fb891d91525b544dbf5eef929860c3f811663a72788742a2",
+  "qa_sidecar_sha256": "e0c31aa085845011412d87a853d1850d24805c959f6f693821b7f1e658c7ced6",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 30.398
+}

@@ -1,0 +1,6 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/validate_mother_dom_contract.py --mother production/templates/monday-mother-template.html --report production/runs/TAC-2026-11-30-46145696903/review.html --template monday
+
+STDOUT:
+PASS: mother-owned DOM contract unchanged (monday); style/script, ID inventory, summary, Fed, toolbar and disclosures verified
+
+STDERR:
