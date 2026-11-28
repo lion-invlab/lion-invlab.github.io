@@ -286,7 +286,7 @@ def main():
         state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="RUNNING",new_status="PASS",
             now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),input_sha256=hashlib.sha256((run_dir/"stage5-render-qa-receipt.json").read_bytes()).hexdigest(),
             output_sha256=sha(final_receipt_path.read_bytes()),receipt_path=str(final_receipt_path.relative_to(ROOT)))
-        state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        write_state_atomic(state_path,state)
         print(json.dumps(final_receipt,ensure_ascii=False,indent=2))
     finally:
         subprocess.run(["git","worktree","remove","--force",str(worktree)],cwd=ROOT,capture_output=True,text=True)
