@@ -5,6 +5,10 @@ workflow = Path(".github/workflows/tac-production.yml").read_text(encoding="utf-
 assert "  stage1-create-run:" in workflow
 assert "  stage2-and-stage3:" in workflow
 assert "  build-and-deliver:" in workflow
+assert "options: [new, validate, recover, rerun]" in workflow
+assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun')" in workflow
+assert 'if mode not in ("new","recover","rerun"):' in workflow
+assert 'if mode == "new":' in workflow
 stage1_start = workflow.index("  stage1-create-run:")
 stage2_start = workflow.index("  stage2-and-stage3:")
 build_start = workflow.index("  build-and-deliver:")
