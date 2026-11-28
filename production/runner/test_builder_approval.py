@@ -101,6 +101,8 @@ class BuilderApprovalTests(unittest.TestCase):
         source=Path(run_stage5.__file__).read_text(encoding="utf-8")
         self.assertEqual(source.count("write_state_atomic(state_path,state)"),2)
         self.assertNotIn("state_path.write_text",source)
+        self.assertEqual(run_stage6.expected_payload_changes("h","q","d",False),{"h","q","d"})
+        self.assertEqual(run_stage6.expected_payload_changes("h","q","d",True),{"q","d"})
 
 
     def test_shared_atomic_writer_emits_parseable_json_and_real_newline(self):
