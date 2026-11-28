@@ -482,18 +482,6 @@
     "other_493_eps_growth": "+34.7%",
     "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
   },
-  "pending_items": [
-    {
-      "item": "FedWatch 下次會議機率",
-      "status": "TOOL_READ_FAILURE",
-      "impact": "Investing.com Fed Rate Monitor 頁面可開啟，但機率元件無法由瀏覽器讀取；不填入升息／維持／降息機率。現行目標區間依 2026-10-28 FOMC 聲明確認為 3.75%–4.00%。"
-    },
-    {
-      "item": "下週財報 EPS／營收市場共識",
-      "status": "SOURCE_NOT_AVAILABLE",
-      "impact": "本 Run 的 13 家公司財報行事曆已投影，但共識欄位未取得；不推估 EPS 或營收預期差。"
-    }
-  ],
-  "warning_note": "FedWatch 機率元件未能讀取，本報不引用任何升息機率百分比；Fear & Greed 使用 FGScore 核准備援來源，非 CNN 官方即時頁。下週財報共識欄位未取得者保留空白。",
-  "quality_note": "本 Run 為全新 blank-first 生產：44/44 行情列有當次觀察，43 項主來源核實、Fear & Greed 使用核准備援；Stage 2 與 Stage 3 PASS。新聞時間窗為 2026-11-27 12:00 至 2026-11-28 20:24（台灣時間）。"
+  "warning_note": "FedWatch 機率元件未能讀取，報告卡片明確顯示待核實，不引用升息機率百分比；Fear & Greed 使用 FGScore 核准備援來源，非 CNN 官方即時頁。下週財報共識欄位未取得者在行事曆保留空白，不推估預期值。",
+  "quality_note": "本 Run 為全新 blank-first 生產：44/44 行情列有當次觀察，43 項主來源核實、Fear & Greed 使用核准備援；Stage 2 與 Stage 3 PASS。FedWatch 機率元件及下週財報共識未取得，但未以猜測值填補。新聞時間窗為 2026-11-27 12:00 至 2026-11-28 20:24（台灣時間）。"
 }
