@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from builder_approval import require_approved_builder, verify_governance_snapshot, GOVERNANCE_PATHS
 from governance_compatibility import evaluate_compatibility
+import run_stage5
 
 class BuilderApprovalTests(unittest.TestCase):
     def write(self, path, doc):
@@ -51,6 +52,7 @@ class BuilderApprovalTests(unittest.TestCase):
             "production/stages/STAGE_5_RENDER_QA.md",
             "production/runner/stage_wr_loader.py",
             "production/runner/builder_approval.py",
+            "production/runner/run_stage5.py",
             "production/runner/interaction_smoke.mjs",
         ]
         changes=[]
@@ -92,5 +94,11 @@ class BuilderApprovalTests(unittest.TestCase):
         }]}
         with self.assertRaisesRegex(ValueError,"does not exactly match"):
             evaluate_compatibility(context,actual,registry)
+
+
+    def test_stage5_state_transitions_use_shared_atomic_writer(self):
+        source=Path(run_stage5.__file__).read_text(encoding="utf-8")
+        self.assertEqual(source.count("write_state_atomic(state_path,state)"),2)
+        self.assertNotIn("state_path.write_text",source)
 
 if __name__=="__main__": unittest.main()
