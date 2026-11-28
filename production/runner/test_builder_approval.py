@@ -56,7 +56,7 @@ class BuilderApprovalTests(unittest.TestCase):
         changes=[]
         for path in allowed:
             actual[path]="new-"+path
-            changes.append({"path":path,"from_blob_sha":pinned[path],"to_blob_sha":actual[path],"scope":"STAGE_5_ONLY"})
+            changes.append({"path":path,"from_blob_sha":pinned[path],"to_blob_sha":actual[path],"scope":"STAGE_5_ONLY","reason":"test"})
         context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
         registry={"schema_version":"1.0","status":"APPROVED","entries":[{
             "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":changes,
