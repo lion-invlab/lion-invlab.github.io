@@ -146,7 +146,7 @@ class BuilderApprovalTests(unittest.TestCase):
     def test_stage6_runner_hashes_receipt_bytes_and_uses_atomic_state_writer(self):
         source=Path(run_stage6.__file__).read_text(encoding="utf-8")
         self.assertIn("sha(final_receipt_path.read_bytes())",source)
-        self.assertEqual(source.count("write_state_atomic(state_path,state)"),1)
+        self.assertEqual(source.count("write_state_atomic(state_path,state)"),2)
         self.assertNotIn("state_path.write_text",source)
 
 if __name__=="__main__": unittest.main()
