@@ -11,6 +11,7 @@ ALLOWED_STAGE5_PATHS = {
     "production/stages/STAGE_5_RENDER_QA.md",
     "production/runner/stage_wr_loader.py",
     "production/runner/builder_approval.py",
+    "production/runner/run_stage5.py",
     "production/runner/interaction_smoke.mjs",
 }
 GOVERNANCE_PATHS = (

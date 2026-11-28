@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from builder_approval import require_approved_builder, verify_governance_snapshot, GOVERNANCE_PATHS
 from governance_compatibility import evaluate_compatibility
+import run_stage5
+from accept_stage_submission import write_state_atomic
 
 class BuilderApprovalTests(unittest.TestCase):
     def write(self, path, doc):
@@ -51,6 +53,7 @@ class BuilderApprovalTests(unittest.TestCase):
             "production/stages/STAGE_5_RENDER_QA.md",
             "production/runner/stage_wr_loader.py",
             "production/runner/builder_approval.py",
+            "production/runner/run_stage5.py",
             "production/runner/interaction_smoke.mjs",
         ]
         changes=[]
@@ -92,5 +95,19 @@ class BuilderApprovalTests(unittest.TestCase):
         }]}
         with self.assertRaisesRegex(ValueError,"does not exactly match"):
             evaluate_compatibility(context,actual,registry)
+
+
+    def test_stage5_state_transitions_use_shared_atomic_writer(self):
+        source=Path(run_stage5.__file__).read_text(encoding="utf-8")
+        self.assertEqual(source.count("write_state_atomic(state_path,state)"),2)
+        self.assertNotIn("state_path.write_text",source)
+
+
+    def test_shared_atomic_writer_emits_parseable_json_and_real_newline(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"run-state.json"
+            write_state_atomic(path,{"status":"RUNNING","stage":"STAGE_5"})
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")),{"status":"RUNNING","stage":"STAGE_5"})
+            self.assertTrue(path.read_bytes().endswith(b"\n"))
 
 if __name__=="__main__": unittest.main()
