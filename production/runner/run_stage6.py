@@ -97,6 +97,11 @@ def validate_existing_preview_triplet(worktree:Path, report_path:str, qa_path:st
         raise SystemExit("existing QA delivery attestation is not same-Run/publicly verified; refusing replacement")
     return True
 
+def expected_payload_changes(report_path:str, qa_path:str, delivery_path:str, same_run_replacement:bool)->set[str]:
+    # A same-Run replacement has already verified identical HTML bytes, so
+    # Git correctly stages only the two refreshed sidecars.
+    return {qa_path,delivery_path} if same_run_replacement else {report_path,qa_path,delivery_path}
+
 def write_json(path:Path,data:dict):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
@@ -190,14 +195,15 @@ def main():
         write_json(worktree/delivery_path,delivery)
         git(["add","--",report_path,qa_path,delivery_path],worktree)
         staged=git(["diff","--cached","--name-only"],worktree).splitlines()
-        if set(staged)!=set((report_path,qa_path,delivery_path)) or len(staged)!=3:
-            raise SystemExit(f"Stage 6 payload path allowlist violation: {staged}")
+        expected_payload_paths=expected_payload_changes(report_path,qa_path,delivery_path,same_run_replacement)
+        if set(staged)!=expected_payload_paths or len(staged)!=len(expected_payload_paths):
+            raise SystemExit(f"Stage 6 payload path allowlist violation: {staged}; expected {sorted(expected_payload_paths)}")
         git(["commit","-m",f"docs(preview): deliver TAC review {report_date}"],worktree)
         payload_commit=git(["rev-parse","HEAD"],worktree)
         git(["push","origin","HEAD:main"],worktree)
         payload_changed=git(["diff","--name-only",base,payload_commit],worktree).splitlines()
-        if set(payload_changed)!=set((report_path,qa_path,delivery_path)) or len(payload_changed)!=3:
-            raise SystemExit(f"Stage 6 payload commit changed files outside allowlist: {payload_changed}")
+        if set(payload_changed)!=expected_payload_paths or len(payload_changed)!=len(expected_payload_paths):
+            raise SystemExit(f"Stage 6 payload commit changed files outside allowlist: {payload_changed}; expected {sorted(expected_payload_paths)}")
         for path,expected in ((report_path,html_raw),(qa_path,qa_bytes),(delivery_path,(worktree/delivery_path).read_bytes())):
             actual=subprocess.run(["git","show",f"{payload_commit}:{path}"],cwd=worktree,check=True,capture_output=True).stdout
             if actual!=expected:raise SystemExit(f"Payload commit bytes mismatch: {path}")
