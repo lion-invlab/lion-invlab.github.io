@@ -12,9 +12,9 @@
         {
           "path": "production/MASTER_WR.md",
           "from_blob_sha": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
-          "to_blob_sha": "ba1cdef3c4bb7db6d02469bcddab284900fbe77a",
+          "to_blob_sha": "b45a53d95e983067877eb9d028dfded9f157d7b4",
           "scope": "STAGE_5_ONLY",
-          "reason": "Define explicit immutable-run Stage 5 governance compatibility."
+          "reason": "Define immutable-run Stage 5 governance compatibility and require atomic state persistence."
         },
         {
           "path": "production/stages/STAGE_5_RENDER_QA.md",
@@ -43,13 +43,20 @@
           "to_blob_sha": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
           "scope": "STAGE_5_ONLY",
           "reason": "Allow Reuters/AP original reporting and handle weeks with zero verified Fed official events by validating the responsive empty state instead of dereferencing a missing row."
+        },
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "to_blob_sha": "058444671dd3475128524e092f9ed0e66ba02c52",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Replace the incorrectly escaped RUNNING-state newline and both direct writes with the shared atomic JSON writer."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-11-28",
-        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above."
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
       },
       "amendments": [
         {
@@ -59,9 +66,17 @@
           "new_to_blob_sha": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
           "scope": "STAGE_5_ONLY",
           "reason": "The 2026-11-30 current calendar week contains no verified Fed official event. The first successor QA correctly passed source validation but incorrectly assumed at least one event row; this amendment preserves the empty state and checks its responsive layout."
+        },
+        {
+          "date": "2026-11-28",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "new_to_blob_sha": "058444671dd3475128524e092f9ed0e66ba02c52",
+          "scope": "STAGE_5_ONLY",
+          "reason": "The Stage 5 QA had reached REVIEW_READY and all interaction checks passed, but the runner wrote a literal escaped newline to run-state.json before its final transition. Both Stage 5 state writes now use the shared atomic JSON writer."
         }
       ]
     }
   ],
-  "compatibility_module_blob_sha": "7be139af507fa45c9f45170bb98671333bf40657"
+  "compatibility_module_blob_sha": "76b4ef1a1b89be457af8315d41dfb2d5633baf2c"
 }
