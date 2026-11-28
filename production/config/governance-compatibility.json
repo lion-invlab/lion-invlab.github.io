@@ -40,9 +40,9 @@
         {
           "path": "production/runner/interaction_smoke.mjs",
           "from_blob_sha": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
-          "to_blob_sha": "967fc6ec66ef7c3d584926c2201a5128a0000adc",
+          "to_blob_sha": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
           "scope": "STAGE_5_ONLY",
-          "reason": "Align focus-news host QA with the Stage 5 rule; Reuters and AP are allowed original sources."
+          "reason": "Allow Reuters/AP original reporting and handle weeks with zero verified Fed official events by validating the responsive empty state instead of dereferencing a missing row."
         }
       ],
       "approval": {
@@ -50,7 +50,17 @@
         "approved_by_owner": true,
         "approved_at": "2026-11-28",
         "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above."
-      }
+      },
+      "amendments": [
+        {
+          "date": "2026-11-28",
+          "path": "production/runner/interaction_smoke.mjs",
+          "previous_to_blob_sha": "967fc6ec66ef7c3d584926c2201a5128a0000adc",
+          "new_to_blob_sha": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
+          "scope": "STAGE_5_ONLY",
+          "reason": "The 2026-11-30 current calendar week contains no verified Fed official event. The first successor QA correctly passed source validation but incorrectly assumed at least one event row; this amendment preserves the empty state and checks its responsive layout."
+        }
+      ]
     }
   ],
   "compatibility_module_blob_sha": "7be139af507fa45c9f45170bb98671333bf40657"
