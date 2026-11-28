@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-11-30-46143703136",
+  "report_date": "2026-11-30",
+  "trading_date": "2026-11-27",
+  "market_snapshot_sha256": "f816b0a3703e842babed9ad0d8e271ed5d9d14bce5302bbd7b7ae0819c22fb83",
+  "research_bundle_sha256": "e779afa550e18ec7cfb21b55299710a3f59f101e829efe179deaa0bd94de51a0",
+  "news_window_taipei": "2026-11-27 12:00–2026-11-28 20:24",
+  "news_cutoff_taipei": "2026-11-28 20:24",
+  "summary_title": "AI反彈帶動風險回補，利率與政策風險仍未解除",
+  "summary_points": [
+    {
+      "label": "上週市場回顧",
+      "text": "美股上週五強彈，標普 500 單日上漲 1.60%、那斯達克上漲 2.31%、費城半導體指數上漲 4.69%；標普單週上漲 5.6%，為 2025 年 4 月以來最大單週漲幅。VIX 回落 11.16% 至 23.81，MOVE 降至 95.30，顯示短線避險壓力緩和；但標普與那指仍面臨 2008 年以來最差 11 月的風險，週五反彈較像超跌回補，尚不能視為 AI 多頭趨勢全面恢復。"
+    },
+    {
+      "label": "本週核心矛盾",
+      "text": "AI 需求仍是全球成長與半導體獲利的重要支撐：台灣 2026 年 GDP 成長預測上修至 13.28%，出口預測上修至 46.67%。但美國 10 月商品進口創歷史新高、商品逆差擴大至 1,495 億美元，AI 資本財進口增加也可能抵銷部分 GDP 貢獻；中國官方製造業 PMI 預估僅 49.4，反映內需疲弱。AI 投資成長、貿易摩擦、融資成本與地緣能源風險同時存在，形成市場估值與企業現金流的拉鋸。"
+    },
+    {
+      "label": "本週操作重點",
+      "text": "本週先看中國官方與 RatingDog PMI、歐美製造業／服務業 PMI、美國 JOLTS、ADP 與 12 月 4 日非農；同時留意 Marvell、Snowflake、Salesforce 等財報。美債 10 年期殖利率已在 4.934%，美元指數上升，貴金屬卻同步走強，代表市場並非單一風險偏好交易。FedWatch 本次無可讀機率資料，故不引用升息百分比；策略上不追價，等待殖利率穩定、VIX 持續低於 25 且半導體漲勢擴散後再分批提高風險部位。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "中國官方製造業 PMI 預估續陷收縮，內需與成本壓力仍是主因",
+      "summary": "路透調查預估中國 11 月官方製造業 PMI 為 49.4，雖高於 10 月 49.3，仍低於 50 的景氣榮枯線，代表製造業可能連續第二個月收縮。內需疲弱、能源與生產成本偏高，抵銷電子與汽車出口動能；民間 RatingDog PMI 預估 51.5，與官方調查呈現明顯分歧。",
+      "url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+      "published_at_tw": "2026-11-27 15:15",
+      "published_at_source": "2026-11-27 07:15 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜China factory slump likely extends to November",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "AI 基建推升美國商品進口創高，10 月貿易逆差擴大 10.7%",
+      "summary": "美國 10 月商品貿易逆差擴大至 1,495 億美元，月增 10.7%；進口增加 6.1% 至 3,653 億美元，創 1992 年統計以來新高。AI 基礎建設帶動資本財進口增加 8.5%，顯示企業投資需求強，但進口在 GDP 核算中形成扣抵，AI 資本支出未必等比例轉化為美國本土產出。",
+      "url": "https://www.reuters.com/business/us-goods-trade-deficit-widens-sharply-october-2026-11-27/",
+      "published_at_tw": "2026-11-27 21:44",
+      "published_at_source": "2026-11-27 13:44 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜US goods trade deficit widens sharply in October",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "AI 需求帶動台灣 2026 年 GDP 成長預測上修至 13.28%",
+      "summary": "主計總處將 2026 年經濟成長預測由 11.05% 上修至 13.28%，為 1978 年以來最快；出口成長預測也上修至 46.67%。但官方同時提醒美國 AI 監管、出口管制、融資成本與關稅政策的不確定性，2027 年成長預測為 6.51%，顯示高成長仍高度依賴 AI 需求延續。",
+      "url": "https://www.reuters.com/world/asia-pacific/taiwans-economy-expected-grow-its-fastest-rate-nearly-50-years-due-ai-demand-2026-11-27/",
+      "published_at_tw": "2026-11-27 21:44",
+      "published_at_source": "2026-11-27 13:44 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜Taiwan GDP forecast raised to 13.28%",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "美國曾施壓委內瑞拉與伊拉克考慮退出 OPEC，能源外交風險升高",
+      "summary": "路透引述 10 名知情人士報導，美方今年曾鼓勵委內瑞拉與伊拉克考慮退出 OPEC，以增加產量與投資彈性；美國對委內瑞拉資金流向的控制，以及伊拉克石油收入經由紐約聯準銀行帳戶結算，形成政策槓桿。美國國務院則表示與伊拉克的高層對話重點是能源基礎建設，並非要求退出 OPEC，相關說法仍須區分匿名消息與官方回應。",
+      "url": "https://www.reuters.com/business/energy/us-pushed-venezuela-iraq-consider-leaving-opec-sources-say-2026-11-27/",
+      "published_at_tw": "2026-11-27 14:02",
+      "published_at_source": "2026-11-27 06:02:47 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜US pushed Venezuela, Iraq to consider leaving OPEC",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "12 月市場風險事件密集：美國就業、Fed、歐洲選舉與 OPEC+ 同時登場",
+      "summary": "路透整理下週關鍵風險：美國 11 月非農預估新增 9 萬人，強勁就業與通膨可能鞏固市場對 12 月 8–9 日 Fed 升息的預期；西班牙提前大選、印度央行政策會議與 OPEC+ 2027 年產量決策也將影響匯率、利率及能源風險。FedWatch 本次 Run 未能讀取機率元件，因此本文不引用未核實的升息機率。",
+      "url": "https://www.reuters.com/business/take-five/global-markets-themes-takealook-graphics-2026-11-27/",
+      "published_at_tw": "2026-11-27 16:40",
+      "published_at_source": "2026-11-27 08:40 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜Take Five: A December to remember",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "美股週五強彈，AI 權值與半導體股帶動週線回升",
+      "summary": "道瓊上漲 1.18%、標普 500 上漲 1.60%、那斯達克上漲 2.31%；標普單週上漲 5.6%，為 2025 年 4 月以來最大單週漲幅。路透指出，資金回補超跌 AI 股，但市場仍擔憂 AI 資本支出、企業借貸與投資報酬率，反彈尚不足以抹去 11 月跌幅。",
+      "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/",
+      "published_at_tw": "2026-11-27 15:34",
+      "published_at_source": "2026-11-27 07:34:16 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜Wall Street ends higher as battered AI stocks gain",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "中國國常會強化「國家隊」穩市作用，A 股午後反彈",
+      "summary": "中國國務院常務會議提出強化國家隊穩定市場功能，並優化中央匯金類平準基金作用、提供流動性支持。中央社指出，消息公布後 A 股三大指數反彈；政策托底有助穩定短線情緒，但持續性仍取決於消費、企業獲利與內需是否改善。",
+      "url": "https://www.cna.com.tw/news/acn/202611270128.aspx",
+      "published_at_tw": "2026-11-27 14:58",
+      "published_at_source": "2026-11-27 14:58 台灣時間",
+      "source_timezone": "Asia/Taipei",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "中央社｜中國加強國家隊穩股市",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "Binance 宣布全面恢復提款，少數網路仍因維護暫停",
+      "summary": "CoinDesk 報導，Binance 表示 10 月 6.3 億美元？更正：63 億美元安全事件後的提款限制已全面解除；少數鏈仍因維護或升級暫停，與駭客事件無關。平台稱客戶資產仍有足額支持，但事件凸顯交易所營運、資安與鏈上流動性風險。",
+      "url": "https://www.coindesk.com/markets/2026/11/27/binance-says-its-withdrawal-suspension-is-over-four-weeks-after-a-usd6-3-billion-hack",
+      "published_at_tw": "2026-11-27 12:45",
+      "published_at_source": "2026-11-26 11:45 p.m. EST",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "CoinDesk｜Binance says customer withdrawals are fully restored",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "Google 傳有意增加租用 SpaceX 算力，AI 基建競爭延伸至太空企業",
+      "summary": "馬斯克表示 Google 有意租用更多 SpaceX 計算容量，但未提供進一步細節。Reuters 指出，雙方既有多年雲端服務合約涵蓋約 11 萬顆 Nvidia GPU 等設備，Google 每月付款條款為 9.2 億美元；AI 算力需求持續推動大型資料中心與資本支出擴張。",
+      "url": "https://www.reuters.com/business/media-telecom/musk-says-google-is-interested-renting-more-computing-capacity-spacex-2026-11-28/",
+      "published_at_tw": "2026-11-28 17:18",
+      "published_at_source": "2026-11-28 09:18 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜Musk says Google interested in renting more SpaceX compute",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "S&P 下調法國主權評等展望至負向，財政與政治風險升高",
+      "summary": "S&P 維持法國 A+/A-1 評等，但將展望由穩定調降為負向，理由包括經濟成長疲弱、利息成本上升與預算赤字改善困難。法國 10 年期借款成本曾升至 5.14% 以上，創 2002 年以來高點；若預算整頓受政治分歧阻礙，歐洲主權債利差可能再度擴大。",
+      "url": "https://www.reuters.com/markets/currencies/sp-revises-france-outlook-negative-mounting-budget-pressures-weak-growth-2026-11-27/",
+      "published_at_tw": "2026-11-28 05:27",
+      "published_at_source": "2026-11-27 21:27:08 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜S&P cuts France outlook to negative",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "OPEC+ 傾向維持 2027 年第一季產量目標不變，供給與地緣風險拉鋸",
+      "summary": "Reuters 引述消息人士指出，OPEC+ 週日會議預計維持 2027 年第一季產量目標不變；伊朗戰事、荷姆茲海峽運輸風險與成員國產能評估分歧，使配額協商更複雜。Rystad Energy 預估 2027 年全球石油供給可能過剩約每日 500 萬桶，供給過剩與實體運輸中斷風險同時存在。",
+      "url": "https://www.brecorder.com/news/40451105",
+      "published_at_tw": "2026-11-28 13:09",
+      "published_at_source": "2026-11-28 02:09 PKT",
+      "source_timezone": "Asia/Karachi",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters via Business Recorder｜OPEC+ set to keep oil production targets steady",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "印度政府示警天候與供應不確定性可能推升通膨",
+      "summary": "印度政府月度經濟報告指出，天候與供應鏈不確定性可能使未來數月通膨升溫；油價回落與盧比走強則有助緩和壓力。這使印度央行 12 月政策會議面臨成長與物價權衡，亦可能影響新興市場利率與匯率資產。",
+      "url": "https://www.reuters.com/world/india/weather-supply-uncertainties-may-accelerate-india-inflation-report-says-2026-11-28/",
+      "published_at_tw": "2026-11-28 17:04",
+      "published_at_source": "2026-11-28 09:04:26 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜Weather and supply uncertainties may accelerate India inflation",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "Reuters：美國曾鼓勵委內瑞拉、伊拉克考慮退出 OPEC",
+      "summary": "報導指出，美方今年曾以產量與能源投資為由，鼓勵兩國重新評估 OPEC 會員身分；沙烏地王儲據報曾介入勸阻美方對委內瑞拉施壓。美國官方對伊拉克對話的說法有所保留，事件反映能源供給政策與地緣政治影響力交錯。",
+      "url": "https://www.reuters.com/business/energy/us-pushed-venezuela-iraq-consider-leaving-opec-sources-say-2026-11-27/",
+      "published_at_tw": "2026-11-27 14:02",
+      "published_at_source": "2026-11-27 06:02:47 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜US pushed Venezuela, Iraq to consider leaving OPEC",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "法國第三季 GDP 下修至季減 0.2%，經濟陷入技術性衰退",
+      "summary": "法國第三季 GDP 由初值季減 0.1% 下修至 -0.2%，第二季修正後僅成長 0.02%；產出連續兩季收縮，符合技術性衰退定義。內需停滯、企業投資下降與外貿拖累，使政府 2026 年 0.5% 成長目標更難達成，也增加財政整頓難度。",
+      "url": "https://www.reuters.com/markets/europe/french-economy-contracts-more-than-expected-third-quarter-2026-11-27/",
+      "published_at_tw": "2026-11-27 16:21",
+      "published_at_source": "2026-11-27 08:21:46 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜France in technical recession after quarterly revisions",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    },
+    {
+      "title": "OpenAI 反訴 Apple 竊取商業機密，AI 裝置與人才競爭升溫",
+      "summary": "Reuters 報導，OpenAI 在加州聯邦法院提出反訴，指控 Apple 取得其 AI 裝置與硬體路線圖機密，並妨礙供應商與 OpenAI 合作；Apple 否認指控，稱反訴意在轉移焦點。案件凸顯 AI 消費硬體、人才流動與專利／商業機密保護的競爭升高。",
+      "url": "https://www.reuters.com/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/",
+      "published_at_tw": "2026-11-28 02:28",
+      "published_at_source": "2026-11-27 18:28:36 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示",
+      "source": "Reuters｜OpenAI countersues Apple for stealing trade secrets",
+      "checked_at": "2026-11-28 20:24 Asia/Taipei"
+    }
+  ],
+  "sentiment": "短線風險偏好回升、整體仍屬審慎偏多。AI與半導體超跌回補帶動美股反彈，VIX與MOVE同步回落；但美債殖利率與美元走高、黃金白銀也上漲，顯示利率與地緣風險並未解除。這是波動中的戰術性反彈，不是全面風險解除。",
+  "market_sentiment": "短線風險偏好回升、整體仍屬審慎偏多。AI與半導體超跌回補帶動美股反彈，VIX與MOVE同步回落；但美債殖利率與美元走高、黃金白銀也上漲，顯示利率與地緣風險並未解除。這是波動中的戰術性反彈，不是全面風險解除。",
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美國對 14 個主要貿易夥伴提出新的關稅方案，政策設計不只針對中國商品，也透過第三國報告要求貿易夥伴限制中國進口與投資。若後續正式實施，影響將沿著電子零組件、伺服器、汽車與中間財供應鏈傳導；但目前仍屬提案與調查程序，不應當作已生效稅率。",
+        "中東衝突與荷姆茲海峽航運不確定性持續影響能源供給風險；同時，美國曾被報導鼓勵委內瑞拉與伊拉克重新評估 OPEC 會員身分，顯示能源政策與地緣政治槓桿交錯。下週西班牙提前大選也可能影響歐元與歐洲財政風險評價。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters via Investing.com｜Trump’s new tariffs aim to prise global trade from China’s grip",
+          "url": "https://www.investing.com/news/economy-news/analysistrumps-new-tariffs-aim-to-prise-global-trade-from-chinas-grip-5053032",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27 02:09 AM（Investing.com頁面顯示；時區未標示）",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜US pushed Venezuela, Iraq to consider leaving OPEC",
+          "url": "https://www.reuters.com/business/energy/us-pushed-venezuela-iraq-consider-leaving-opec-sources-say-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T06:02:47Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜Take Five: A December to remember",
+          "url": "https://www.reuters.com/business/take-five/global-markets-themes-takealook-graphics-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T08:40:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "AI 需求仍推升半導體、資料中心與雲端算力投資。台灣主計總處將 2026 年 GDP 成長預測上修至 13.28%，並將出口成長預測上修至 46.67%，反映 AI 晶片與伺服器供應鏈的強勁訂單；但官方同時提醒美國出口管制、AI 監管與融資成本可能成為 2027 年風險。",
+        "美國商品進口創新高，資本財進口月增 8.5%，顯示 AI 基建支出有相當部分透過進口設備實現，企業資本支出與美國國內 GDP 貢獻並非一比一。Google 擴大租用 SpaceX 算力的意向，也顯示大型雲端業者仍在競逐長期算力資源；投資評價應由訂單與資本支出進一步追蹤現金流回收。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜Taiwan GDP forecast raised to 13.28%",
+          "url": "https://www.reuters.com/world/asia-pacific/taiwans-economy-expected-grow-its-fastest-rate-nearly-50-years-due-ai-demand-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T13:44:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜US goods trade deficit widens sharply in October",
+          "url": "https://www.reuters.com/business/us-goods-trade-deficit-widens-sharply-october-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T13:44:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜Musk says Google interested in renting more SpaceX compute",
+          "url": "https://www.reuters.com/business/media-telecom/musk-says-google-is-interested-renting-more-computing-capacity-spacex-2026-11-28/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-28T09:18:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "中國官方製造業 PMI 11 月預估 49.4，低於 50 的榮枯線，可能連續第二個月處於收縮；民間 RatingDog PMI 預估 51.5，仍在擴張區間，兩者差異反映樣本與企業結構分化。內需疲弱與成本偏高，意味出口強勢尚未充分傳導至國內需求。",
+        "美國 10 月商品逆差擴大 10.7% 至 1,495 億美元，進口創紀錄 3,653 億美元，AI 資本財進口增幅尤其突出。台灣成長預測上修與美國進口擴張，呈現 AI 需求對亞洲出口的正面外溢；但中國製造業偏弱、法國第三季 GDP 下修至季減 0.2%，顯示全球景氣並不同步。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜China factory slump likely extends to November",
+          "url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T07:15:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜US goods trade deficit widens sharply in October",
+          "url": "https://www.reuters.com/business/us-goods-trade-deficit-widens-sharply-october-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T13:44:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜Taiwan GDP forecast raised to 13.28%",
+          "url": "https://www.reuters.com/world/asia-pacific/taiwans-economy-expected-grow-its-fastest-rate-nearly-50-years-due-ai-demand-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T13:44:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜France in technical recession after quarterly revisions",
+          "url": "https://www.reuters.com/markets/europe/french-economy-contracts-more-than-expected-third-quarter-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T08:21:46Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股上週五呈現高 Beta 領漲：標普 500 +1.60%、那斯達克 +2.31%、費城半導體 +4.69%，VIX 降至 23.81；週線標普上漲 5.6%。但美債 10 年期殖利率升至 4.934%、美元指數升至 104.01，黃金與白銀也分別上漲 2.10% 與 5.08%，股市反彈與避險資產走強並存，代表市場仍在重新定價利率、地緣與 AI 投資風險。",
+        "目前不能將單日風險指標下降解讀為波動環境已回歸低檔。MOVE 仍在 95.30，VIX 仍高於 20；而本 Run FedWatch 頁面未能讀取機率元件，故不提供升息概率。可確認的政策基準為聯邦基金目標區間 3.75%–4.00%，市場對 12 月政策的方向性預期需以後續可驗證的官方／期貨資料更新。"
+      ],
+      "sources": [
+        {
+          "label": "Investing.com｜S&P 500 Historical Data（2026-11-27）",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Investing.com｜VIX Historical Data（2026-11-27）",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Investing.com｜MOVE Historical Data（2026-11-27）",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "status": "VERIFIED",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Federal Reserve｜FOMC statement, 2026-10-28",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-10-28",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境：若中國 PMI 沒有進一步惡化、美國就業數據溫和降溫，且 10 年期殖利率未持續站上 5.0%，可將週五反彈視為修復行情；持有核心大型科技與半導體部位，但新增風險部位分批進場，並要求漲勢由少數大型股擴散至更多產業。",
+        "風險情境：若美國就業與通膨數據再度偏熱、10 年期殖利率持續高於 5.0%，或關稅政策由提案轉為正式實施，則估值折現率與供應鏈成本同時上升；應降低高估值、資本支出回收期長且現金流不足的 AI 基建曝險，並提高現金與短天期資產比重。",
+        "嚴重情境：若中東能源運輸受阻擴大、油價急升，同時 VIX 重返 28 以上且美股反彈失守本週低點，則可能形成能源通膨、利率上行與風險資產去槓桿的連鎖反應；優先控制槓桿與單一產業集中度，等待波動率回落、殖利率止升及市場廣度修復後再恢復風險部位。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜Take Five: A December to remember",
+          "url": "https://www.reuters.com/business/take-five/global-markets-themes-takealook-graphics-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T08:40:00Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters via Business Recorder｜OPEC+ set to keep oil production targets steady",
+          "url": "https://www.brecorder.com/news/40451105",
+          "status": "VERIFIED",
+          "published_at": "2026-11-28T02:09:00+05:00",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Reuters｜Wall Street ends higher as battered AI stocks gain",
+          "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-27T07:34:16Z",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        },
+        {
+          "label": "Investing.com｜10-Year US Treasury Yield Historical Data（2026-11-27）",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "checked_at": "2026-11-28 20:24 Asia/Taipei"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-11-28 20:24 Asia/Taipei",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "title": "美國提出對 14 個貿易夥伴的新關稅方案",
+        "classification": "announced_not_implemented",
+        "source_url": "https://www.investing.com/news/economy-news/analysistrumps-new-tariffs-aim-to-prise-global-trade-from-chinas-grip-5053032",
+        "published_at": "2026-11-27 02:09 AM（原文頁顯示；時區未標示）",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "若調查後正式實施，將提高進口成本並促使供應鏈轉單；目前仍是政策提案，不能當作已生效稅率。"
+      },
+      {
+        "domain": "us_china",
+        "title": "新關稅方案以中國為主要對象，並透過第三國貿易報告施壓",
+        "classification": "announced_not_implemented",
+        "source_url": "https://www.investing.com/news/economy-news/analysistrumps-new-tariffs-aim-to-prise-global-trade-from-chinas-grip-5053032",
+        "published_at": "2026-11-27 02:09 AM（原文頁顯示；時區未標示）",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "中國商品可能面臨額外關稅，第三國供應鏈亦可能被要求限制中國投入，影響電子、伺服器、汽車與中間財成本。"
+      },
+      {
+        "domain": "geopolitics",
+        "title": "中東戰事與荷姆茲海峽運輸不確定性仍是能源風險來源",
+        "classification": "market_expectation",
+        "source_url": "https://www.reuters.com/business/take-five/global-markets-themes-takealook-graphics-2026-11-27/",
+        "published_at": "2026-11-27T08:40:00Z",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "若航運或能源設施受阻擴大，油價與運輸成本可能上升，重新推高通膨預期與長天期殖利率。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "title": "美國關稅提案可能重塑第三國對中國商品的限制與投資審查",
+        "classification": "announced_not_implemented",
+        "source_url": "https://www.investing.com/news/economy-news/analysistrumps-new-tariffs-aim-to-prise-global-trade-from-chinas-grip-5053032",
+        "published_at": "2026-11-27 02:09 AM（原文頁顯示；時區未標示）",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "政策若正式落地，企業可能調整採購、產地與資本支出配置；政策落地前仍須追蹤調查結果與實際稅率。"
+      },
+      {
+        "domain": "major_economies",
+        "title": "中國製造業 PMI 預估續低於 50，台灣成長預測則因 AI 需求大幅上修",
+        "classification": "market_expectation",
+        "source_url": "https://www.reuters.com/markets/asia/chinas-factory-slump-likely-extends-november-despite-solid-exports-2026-11-27/",
+        "published_at": "2026-11-27T07:15:00Z",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "中國內需疲弱與台灣 AI 出口強勁形成區域分化，亞洲供應鏈受惠程度將取決於 AI 訂單能否擴散至傳統製造與消費。"
+      },
+      {
+        "domain": "energy_resources",
+        "title": "OPEC+ 預期維持 2027 年第一季產量目標不變，成員國產能分歧未解",
+        "classification": "market_expectation",
+        "source_url": "https://www.brecorder.com/news/40451105",
+        "published_at": "2026-11-28T02:09:00+05:00",
+        "checked_at": "2026-11-28 20:24 Asia/Taipei",
+        "transmission": "供給過剩預期限制油價上行空間，但中東實體供應中斷風險可能抵銷配額維持不變的效果，油價仍易受地緣消息推動。"
+      }
+    ]
+  },
+  "core_observation": [
+    "美股反彈幅度大，但標普單週 +5.6% 仍未消除 11 月回撤；目前較像超跌回補，需觀察市場廣度與後續財報驗證。",
+    "AI 需求推升台灣出口與美國資本財進口，但美國商品逆差擴大，顯示 AI 投資對 GDP 的國內附加價值與進口依賴仍須分開評估。",
+    "美債 10 年期殖利率 4.934%、美元指數 104.01 同步走高，黃金白銀亦上漲，反映市場同時交易成長、利率與地緣避險。",
+    "本週中國 PMI、美國 JOLTS／ADP／非農、ISM 與 Marvell 財報是反彈能否延續的主要驗證點；FedWatch 本次無可讀機率，不引用升息百分比。"
+  ],
+  "observation": [
+    "風險偏好短線修復，並非波動風險解除。",
+    "AI 資本支出仍強，但投資回報、進口依賴與出口管制是三項核心約束。",
+    "政策與地緣事件可能透過關稅、能源與利率三條路徑影響資產價格。",
+    "以分批與風險預算控制曝險，避免追逐單日急彈。"
+  ],
+  "key_levels": [],
+  "market_comments": "本週市場重點不是單日漲幅，而是 AI 資本支出能否轉化為營收與自由現金流，以及長天期利率是否再度上行。VIX/MOVE 回落提供短線喘息，但美元與美債殖利率走高、貴金屬同步上漲，顯示資金仍在配置避險。",
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "pending_items": [
+    {
+      "item": "FedWatch 下次會議機率",
+      "status": "TOOL_READ_FAILURE",
+      "impact": "Investing.com Fed Rate Monitor 頁面可開啟，但機率元件無法由瀏覽器讀取；不填入升息／維持／降息機率。現行目標區間依 2026-10-28 FOMC 聲明確認為 3.75%–4.00%。"
+    },
+    {
+      "item": "下週財報 EPS／營收市場共識",
+      "status": "SOURCE_NOT_AVAILABLE",
+      "impact": "本 Run 的 13 家公司財報行事曆已投影，但共識欄位未取得；不推估 EPS 或營收預期差。"
+    }
+  ],
+  "warning_note": "FedWatch 機率元件未能讀取，本報不引用任何升息機率百分比；Fear & Greed 使用 FGScore 核准備援來源，非 CNN 官方即時頁。下週財報共識欄位未取得者保留空白。",
+  "quality_note": "本 Run 為全新 blank-first 生產：44/44 行情列有當次觀察，43 項主來源核實、Fear & Greed 使用核准備援；Stage 2 與 Stage 3 PASS。新聞時間窗為 2026-11-27 12:00 至 2026-11-28 20:24（台灣時間）。"
+}
