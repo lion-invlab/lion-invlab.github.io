@@ -1651,6 +1651,8 @@
     "web_reader_ref": "turn744324view2",
     "web_line_start": 0,
     "web_line_end": 21,
-    "reason": "Fed Rate Monitor page opened but the widget content was not exposed by the browser reader (iframe placeholder only); no meeting date or outcome probabilities were readable. Current target range independently identified from Federal Reserve official FOMC rate history: 2026-09-17 level 3.75%-4.00% (https://www.federalreserve.gov/monetarypolicy/openmarket.htm, lines 25-30). No FedWatch probability is inferred."
+    "reason": "Fed Rate Monitor page opened but the widget content was not exposed by the browser reader (iframe placeholder only); no meeting date or outcome probabilities were readable. Current target range independently verified against the latest official FOMC statement dated 2026-10-28: maintained at 3-3/4 to 4 percent (https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm). No FedWatch probabilities are inferred.",
+    "current_target_range_source_date": "2026-10-28",
+    "current_target_range_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
   }
 }
