@@ -639,7 +639,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLE",
       "source_url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
       "target_date": "2026-11-27",
@@ -676,7 +676,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLF",
       "source_url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
       "target_date": "2026-11-27",
@@ -713,7 +713,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLK",
       "source_url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
       "target_date": "2026-11-27",
@@ -750,7 +750,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLI",
       "source_url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
       "target_date": "2026-11-27",
@@ -787,7 +787,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLC",
       "source_url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
       "target_date": "2026-11-27",
@@ -824,7 +824,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLB",
       "source_url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
       "target_date": "2026-11-27",
@@ -861,7 +861,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLU",
       "source_url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
       "target_date": "2026-11-27",
@@ -898,7 +898,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLRE",
       "source_url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
       "target_date": "2026-11-27",
@@ -935,7 +935,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLY",
       "source_url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
       "target_date": "2026-11-27",
@@ -972,7 +972,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLP",
       "source_url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
       "target_date": "2026-11-27",
@@ -1009,7 +1009,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLV",
       "source_url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
       "target_date": "2026-11-27",
@@ -1376,7 +1376,7 @@
       "source_type": "INVESTING_HISTORICAL_PAGE"
     },
     {
-      "group": "commodities",
+      "group": "energy",
       "name": "WTI原油期貨",
       "source_url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
       "target_date": "2026-11-27",
@@ -1414,7 +1414,7 @@
       "contract_label": "WTI原油期貨 - 2027年1月 (OIL)"
     },
     {
-      "group": "commodities",
+      "group": "energy",
       "name": "Brent原油期貨",
       "source_url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
       "target_date": "2026-11-27",
@@ -1452,7 +1452,7 @@
       "contract_label": "倫敦布倫特原油期貨 - 2027年1月 (LCOG7)"
     },
     {
-      "group": "commodities",
+      "group": "metals",
       "name": "黃金期貨 GC",
       "source_url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
       "target_date": "2026-11-27",
@@ -1490,7 +1490,7 @@
       "contract_label": "黃金期貨 - 2027年1月 (GCZ6)"
     },
     {
-      "group": "commodities",
+      "group": "metals",
       "name": "白銀期貨 SI",
       "source_url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
       "target_date": "2026-11-27",
