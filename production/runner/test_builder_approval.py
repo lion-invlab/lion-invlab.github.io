@@ -85,9 +85,9 @@ class BuilderApprovalTests(unittest.TestCase):
         pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
         actual=dict(pinned)
         actual["production/MASTER_WR.md"]="new-master"
-        context={"run_id":"run-1","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
         registry={"schema_version":"1.0","status":"APPROVED","entries":[{
-            "run_id":"run-1","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":[],
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":[],
             "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"test"}
         }]}
         with self.assertRaisesRegex(ValueError,"does not exactly match"):
