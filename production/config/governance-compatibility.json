@@ -52,5 +52,6 @@
         "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above."
       }
     }
-  ]
+  ],
+  "compatibility_module_blob_sha": "7be139af507fa45c9f45170bb98671333bf40657"
 }
