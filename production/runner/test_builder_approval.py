@@ -108,6 +108,6 @@ class BuilderApprovalTests(unittest.TestCase):
             path=Path(td)/"run-state.json"
             write_state_atomic(path,{"status":"RUNNING","stage":"STAGE_5"})
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")),{"status":"RUNNING","stage":"STAGE_5"})
-            self.assertTrue(path.read_bytes().endswith(b"\\n"))
+            self.assertTrue(path.read_bytes().endswith(b"\n"))
 
 if __name__=="__main__": unittest.main()
