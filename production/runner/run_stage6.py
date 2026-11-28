@@ -267,8 +267,8 @@ def main():
             actual=subprocess.run(["git","show",f"{final_receipt_commit}:{path}"],cwd=worktree,check=True,capture_output=True).stdout
             if actual!=expected:raise SystemExit(f"Final remote readback bytes mismatch: {path}")
         changed=git(["diff","--name-only",base,final_receipt_commit],worktree).splitlines()
-        if set(changed)!={report_path,qa_path,delivery_path} or len(changed)!=3:
-            raise SystemExit(f"Final delivery commit range changed files outside three-file allowlist: {changed}")
+        if set(changed)!=expected_payload_paths or len(changed)!=len(expected_payload_paths):
+            raise SystemExit(f"Final delivery commit range changed files outside allowlist: {changed}; expected {sorted(expected_payload_paths)}")
         for path,expected in protected_before.items():
             if git(["rev-parse",f"{final_receipt_commit}:{path}"],worktree)!=expected:
                 raise SystemExit(f"Protected path changed during Stage 6: {path}")

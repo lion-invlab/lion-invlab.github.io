@@ -54,16 +54,16 @@
         {
           "path": "production/runner/run_stage6.py",
           "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
-          "to_blob_sha": "cf73be4fb742f4fddcf7944f019079db9af79366",
+          "to_blob_sha": "b0a8007a5113d03f412385d6b9ada490ca15de46",
           "scope": "STAGE_6_ONLY",
-          "reason": "Hash final receipt bytes, use atomic RUNNING/PASS state writes, and permit only exact sidecar-only Git changes when the same-Run HTML bytes are already identical and all three preview files are verified."
+          "reason": "Hash final receipt bytes, use atomic RUNNING/PASS state writes, and allow exactly two sidecars for verified same-Run replacement when HTML is unchanged across both payload and final commit-range checks."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-11-28",
-        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility. This entry is restricted to this exact Run and exact allowlisted blob transitions. Stage 5 uses the shared atomic writer. A separate Stage 6-only approval covers final receipt hashing, atomic state writes and exact same-Run idempotent sidecar refresh; Stage 6 does not modify or re-run Stage 1–5."
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility. This entry is restricted to this exact Run and exact allowlisted blob transitions. Stage 5 uses the shared atomic writer. A separate Stage 6-only approval covers final receipt hashing, atomic state writes, and exact same-Run sidecar-only refresh at both payload and final commit-range checks; Stage 6 does not modify or re-run Stage 1–5."
       },
       "amendments": [
         {
@@ -97,6 +97,14 @@
           "new_to_blob_sha": "cf73be4fb742f4fddcf7944f019079db9af79366",
           "scope": "STAGE_6_ONLY",
           "reason": "The existing same-Run preview HTML was byte-identical, so Git correctly staged only the QA and Delivery sidecars. The payload allowlist now permits exactly those two sidecars for verified same-Run replacement while still checking all three files and their SHA."
+        },
+        {
+          "date": "2026-11-28",
+          "path": "production/runner/run_stage6.py",
+          "from_blob_sha": "cf73be4fb742f4fddcf7944f019079db9af79366",
+          "new_to_blob_sha": "b0a8007a5113d03f412385d6b9ada490ca15de46",
+          "scope": "STAGE_6_ONLY",
+          "reason": "The final delivery commit range check still assumed three changed paths. For a verified same-Run replacement the HTML is unchanged and Git correctly records only QA/Delivery sidecars. The final commit check now uses the same exact expected path set while continuing to read back all three files."
         }
       ]
     }
