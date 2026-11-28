@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-11-30-46145696903",
+  "report_date": "2026-11-30",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3628,
+    "rules_text_loaded": true,
+    "wr_sha256": "47272b7306edb90ecc1d8c21c5a98c200baf35d617b2aa988b344e47c0838d18",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-11-30-46145696903",
+      "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/builder_approval.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/run_stage6.py",
+        "production/runner/stage_wr_loader.py",
+        "production/stages/STAGE_5_RENDER_QA.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
+          "to": "bd8fe7886c50b9bb809bcc51a49cff6cc2f80345"
+        },
+        "production/stages/STAGE_5_RENDER_QA.md": {
+          "from": "0f041681a3202a3017e0fd5a9fe0388cfb5a7e96",
+          "to": "86170e864846752736ad2e00e2d9588c97f96744"
+        },
+        "production/runner/stage_wr_loader.py": {
+          "from": "0c4ecc3b94be4219c31a5f48b5416e1d9c57854a",
+          "to": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "6d1b508ad0d4906974599f6376dcf75a16d9e5a0",
+          "to": "058444671dd3475128524e092f9ed0e66ba02c52"
+        },
+        "production/runner/run_stage6.py": {
+          "from": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
+          "to": "b0a8007a5113d03f412385d6b9ada490ca15de46"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4bec3fcf016f755d4b5ea6216800cc41863fedb5",
+          "to": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d"
+        },
+        "production/runner/builder_approval.py": {
+          "from": "c3ebb3a0839f84169cfcce27d382377ea14a81cd",
+          "to": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-11-28",
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility. This entry is restricted to this exact Run and exact allowlisted blob transitions. Stage 5 uses the shared atomic writer. A separate Stage 6-only approval covers final receipt hashing, atomic state writes, and exact same-Run sidecar-only refresh at both payload and final commit-range checks; Stage 6 does not modify or re-run Stage 1–5."
+      }
+    },
+    "wr_git_blob_sha": "ac4631052a91f4c64168e3127bd6f10012711500",
+    "stage1_pinned_git_blob_sha": "ac4631052a91f4c64168e3127bd6f10012711500",
+    "stage1_pinned_commit": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863"
+  },
+  "payload_commit_sha": "b9ff1de37c74fb497632cc9058a38bb42fba48b8",
+  "pages_deployment_commit_sha": "b9ff1de37c74fb497632cc9058a38bb42fba48b8",
+  "final_receipt_commit_sha": "53a0fdf90b839055dff774ae98b40016ed093420",
+  "pages_workflow_run_id": 46157270237,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-11-30-rerun-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "303debd305b30605673e7f667362b3d4738c217dae3013ea4c14af0f6dfa5b4e",
+  "qa_sha256": "954a3baf2cf609ce75a47e640b2ed0ec7c6e5fe2afccfe31e0ab5739cb1c0905",
+  "delivery_receipt_sha256": "b63c0b93c21df429ac67d8f26d0cce00a4c9931b202add7480766f10ef93fb60",
+  "delivered_at_utc": "2026-11-28T14:58:24.805146+00:00",
+  "overall_status": "AWAITING_APPROVAL"
+}
