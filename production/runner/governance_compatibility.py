@@ -115,8 +115,10 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     if len(matches) != 1:
         raise ValueError("No unique compatibility entry exists for this exact Run")
     entry = matches[0]
-    if entry.get("baseline_commit_sha") != baseline_commit or entry.get("scope") != "STAGE_5_ONLY":
-        raise ValueError("Compatibility entry does not match this Run baseline or Stage 5-only scope")
+    if (entry.get("baseline_commit_sha") != baseline_commit
+            or entry.get("report_date") != context.get("report_date")
+            or entry.get("scope") != "STAGE_5_ONLY"):
+        raise ValueError("Compatibility entry does not match this Run baseline/date or Stage 5-only scope")
     approval = entry.get("approval") or {}
     if approval.get("status") != "APPROVED" or approval.get("approved_by_owner") is not True:
         raise ValueError("Stage 5 compatibility entry lacks explicit owner approval")
@@ -132,6 +134,8 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
             raise ValueError("Compatibility entry contains a duplicate or out-of-scope path")
         if item.get("scope") != "STAGE_5_ONLY":
             raise ValueError(f"Compatibility scope is not Stage 5-only for {path}")
+        if not str(item.get("reason") or "").strip():
+            raise ValueError(f"Compatibility reason is missing for {path}")
         approved[path] = {"from": item.get("from_blob_sha"), "to": item.get("to_blob_sha")}
     if set(approved) != set(mismatches):
         raise ValueError("Governance compatibility list does not exactly match changed governance files")
@@ -156,4 +160,7 @@ def verify_governance_compatibility(context: dict, root: Path, actual_blobs: dic
         registry = {}
     else:
         registry = json.loads(registry_file.read_text(encoding="utf-8"))
+    module_sha = _git_blob(root, "HEAD", "production/runner/governance_compatibility.py")
+    if registry.get("compatibility_module_blob_sha") != module_sha:
+        raise ValueError("Governance compatibility module SHA is not pinned by its registry")
     return evaluate_compatibility(context, actual, registry)
