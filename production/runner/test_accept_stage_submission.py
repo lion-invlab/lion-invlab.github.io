@@ -115,6 +115,36 @@ class AcceptStageSubmissionTests(unittest.TestCase):
         self.assertEqual(result["status"], "SUBMITTED")
         self.assertEqual(state["stages"]["STAGE_4"]["status"], "SUBMITTED")
 
+    def test_stage4_corrected_submission_can_be_reaccepted_before_processing(self):
+        mark_stage2_and_stage3_pass(self.run)
+        artifact = self.run / "stage4-editorial-content.json"
+        payload = {"run_id": self.context["run_id"],
+                   "report_date": self.context["report_date"],
+                   "trading_date": self.context["trading_date"]}
+        put(artifact, payload)
+        acceptor.accept_stage_submission(self.run, "STAGE_4")
+        payload["revision"] = 2
+        put(artifact, payload)
+        result = acceptor.accept_stage_submission(self.run, "STAGE_4")
+        state = json.loads((self.run / "run-state.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "SUBMITTED")
+        self.assertEqual(state["stages"]["STAGE_4"]["status"], "SUBMITTED")
+        self.assertEqual(state["stages"]["STAGE_4"]["attempt"], 2)
+
+    def test_stage4_corrected_submission_is_rejected_after_analysis_receipt(self):
+        mark_stage2_and_stage3_pass(self.run)
+        artifact = self.run / "stage4-editorial-content.json"
+        payload = {"run_id": self.context["run_id"],
+                   "report_date": self.context["report_date"],
+                   "trading_date": self.context["trading_date"]}
+        put(artifact, payload)
+        acceptor.accept_stage_submission(self.run, "STAGE_4")
+        put(self.run / "stage4-analysis-receipt.json", {"status": "PASS"})
+        payload["revision"] = 2
+        put(artifact, payload)
+        with self.assertRaisesRegex(ValueError, "not safely recoverable"):
+            acceptor.accept_stage_submission(self.run, "STAGE_4")
+
     def test_stage4_rejects_wrong_run_identity(self):
         mark_stage2_and_stage3_pass(self.run)
         put(self.run / "stage4-editorial-content.json", {
