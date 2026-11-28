@@ -68,9 +68,19 @@ def _transition_to_submitted(state: dict, stage: str, context: dict,
         # A Stage 2 worker may submit a corrected Run-bound observation packet
         # only when the previous submission failed before a snapshot receipt
         # or summary was persisted. The serialized GitHub Runner owns this reset.
-        if (stage == "STAGE_2"
-                and not (artifact_path.parent / "stage2-market-snapshot-receipt.json").exists()
-                and not (artifact_path.parent / "stage2-run-summary.json").exists()):
+        stage2_unprocessed = (
+            stage == "STAGE_2"
+            and not (artifact_path.parent / "stage2-market-snapshot-receipt.json").exists()
+            and not (artifact_path.parent / "stage2-run-summary.json").exists()
+        )
+        stage4_unprocessed = (
+            stage == "STAGE_4"
+            and not (artifact_path.parent / "stage4-analysis-receipt.json").exists()
+        )
+        # A corrected worker handoff is safe only before the stage runner has
+        # persisted its immutable output receipt. Once a receipt exists, the
+        # submitted artifact is frozen and must never be replaced.
+        if stage2_unprocessed or stage4_unprocessed:
             state = transition_state(state, stage=stage,
                 expected_version=state["state_version"], expected_status="SUBMITTED",
                 new_status="READY", recovery=True)
