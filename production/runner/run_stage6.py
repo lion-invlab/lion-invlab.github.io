@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 
 from stage_wr_loader import load_stage_wr
 from run_state import transition_state, validate_state
+from accept_stage_submission import write_state_atomic
 
 ROOT=Path(__file__).resolve().parents[2]
 REPO="lion-invlab/lion-invlab.github.io"
@@ -128,7 +129,7 @@ def main():
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),lease_owner="github-actions-stage6",
         lease_expires_at=(datetime.now(timezone.utc)+timedelta(minutes=30)).isoformat().replace("+00:00","Z"),
         input_sha256=hashlib.sha256((run_dir/"stage5-render-qa-receipt.json").read_bytes()).hexdigest())
-    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write_state_atomic(state_path,state)
     stage5=json.loads((run_dir/"stage5-render-qa-receipt.json").read_text(encoding="utf-8"))
     report_date=context["report_date"]
     html=run_dir/"review.html";qa=run_dir/"qa-sidecar.json"
@@ -284,8 +285,8 @@ def main():
         state=json.loads(state_path.read_text(encoding="utf-8"))
         state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="RUNNING",new_status="PASS",
             now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),input_sha256=hashlib.sha256((run_dir/"stage5-render-qa-receipt.json").read_bytes()).hexdigest(),
-            output_sha256=sha(final_receipt_path),receipt_path=str(final_receipt_path.relative_to(ROOT)))
-        state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            output_sha256=sha(final_receipt_path.read_bytes()),receipt_path=str(final_receipt_path.relative_to(ROOT)))
+        write_state_atomic(state_path,state)
         print(json.dumps(final_receipt,ensure_ascii=False,indent=2))
     finally:
         subprocess.run(["git","worktree","remove","--force",str(worktree)],cwd=ROOT,capture_output=True,text=True)
