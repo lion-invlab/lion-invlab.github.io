@@ -10,6 +10,7 @@ RUNNER=Path(__file__).resolve().parent
 from builder_approval import require_approved_builder, verify_governance_snapshot
 from stage_wr_loader import load_stage_wr
 from run_state import transition_state, validate_state
+from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
@@ -109,7 +110,7 @@ def main():
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),lease_owner="github-actions-stage5",
         lease_expires_at=(datetime.now(timezone.utc)+timedelta(minutes=30)).isoformat().replace("+00:00","Z"),
         input_sha256=hashlib.sha256((run_dir/"stage4-analysis-receipt.json").read_bytes()).hexdigest())
-    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    write_state_atomic(state_path,state)
     try:
         governance_snapshot=verify_governance_snapshot(context,ROOT)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
@@ -309,7 +310,7 @@ def main():
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=hashlib.sha256((sha(stage4)+sha(stage2)+sha(fixture)).encode()).hexdigest(),
         output_sha256=sha(receipt_path),receipt_path=str(receipt_path.relative_to(ROOT)))
-    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write_state_atomic(state_path,state)
     print(json.dumps(receipt,ensure_ascii=False,indent=2))
 
 if __name__=="__main__":main()
