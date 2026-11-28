@@ -54,9 +54,9 @@
         {
           "path": "production/runner/run_stage6.py",
           "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
-          "to_blob_sha": "dede73a3fd11461ab9262230559969c5f2e2226d",
+          "to_blob_sha": "53bd0ab1c36488c63a5f39833d0523dcd964fb19",
           "scope": "STAGE_6_ONLY",
-          "reason": "Hash the final Stage 6 receipt from its file bytes and use the shared atomic writer for the Stage 6 PASS state transition."
+          "reason": "Hash the final Stage 6 receipt from its file bytes and use the shared atomic JSON writer for both RUNNING and PASS state transitions."
         }
       ],
       "approval": {
@@ -86,9 +86,9 @@
           "date": "2026-11-28",
           "path": "production/runner/run_stage6.py",
           "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
-          "new_to_blob_sha": "dede73a3fd11461ab9262230559969c5f2e2226d",
+          "new_to_blob_sha": "53bd0ab1c36488c63a5f39833d0523dcd964fb19",
           "scope": "STAGE_6_ONLY",
-          "reason": "The Stage 6 preview triplet was committed and publicly verified, but final receipt state transition failed because sha() received a Path instead of bytes. The runner now hashes read_bytes() and persists the final state through write_state_atomic."
+          "reason": "The Stage 6 preview triplet was committed and publicly verified, but final receipt state transition failed because sha() received a Path instead of bytes. The runner now hashes read_bytes() and uses write_state_atomic for both RUNNING and PASS state transitions."
         }
       ]
     }
