@@ -1,6 +1,6 @@
 # TAC 投資早報 R3｜MASTER WORK RULES
 
-版本：1.7（2026-11-28｜單一 Run Stage 1–6 串接、Run-state v1.3、無 push 觸發依賴、Main Preview 隔離）
+版本：1.8（2026-11-28｜Stage 5 治理相容續接、保留 Stage 1 原始快照）
 正式分支：main
 規則來源：SIM-1.4 技術規範（正式生效版；來源 branch `simulation/tac-process-lab-2026-11-06`，來源 WR SHA `d60965f0a61159dd8a94c31d7a7f2b6d083e6363`）
 正式生效標示：SIM-1.4（正式生效版）｜ACTIVE／正式生效
@@ -105,6 +105,16 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 - Stage 3 僅做既有資料庫唯讀投影，目標 5 分鐘內完成；不得因單一行情狀態未核實而停止其他已具備證據的工作。
 - 30 分鐘為整體效率目標，不得以犧牲正確性換取。
 - 不要求使用者逐步輸入「繼續」；除必要決策／授權外自動推進。
+
+## 10A. Stage 5 治理版本相容與既有 Run 續接
+
+- Stage 1 的 `run-context.json`、`main_commit_sha` 與 `governance.blob_shas` 是不可變的原始版本證據；不得為了讓 Stage 5 通過而改寫舊 Run 的 SHA、回填新 SHA、重建 Stage 1 receipt，或把舊 Run 的資料複製成新 Run。
+- Stage 1–4 已 PASS 且輸入／輸出 SHA 完整的 Run，允許 Stage 5 在後續正式治理版本上續接，但**不是自動忽略版本差異**。唯一例外入口為 `production/config/governance-compatibility.json`。
+- 相容登記必須逐 Run 綁定原始 `run_id`、`main_commit_sha`，逐檔列出 Stage 1 pinned blob SHA 與目前 main blob SHA，並標示 `STAGE_5_ONLY`。必須有明確 Owner 核准紀錄及理由；只允許白名單中的 Stage 5 規則、Stage 5 WR 載入／治理比對程式及 Stage 5 互動 QA 規則變更。
+- 相容清單必須與實際治理差異逐項完全相等；不得多列、少列、通配、忽略整類路徑或使用「接受目前 main」等寬鬆條件。任何 Stage 1–4 WR、行情／Observation／Fixture／Snapshot、行事曆／財報、Stage 4 編輯內容、母版、Manifest、Builder、QA Contract、Stage 6、Workflow 或其他未列明治理檔案差異，仍必須 FAIL-CLOSED。
+- 相容只表示已核准的 Stage 5 規則／QA 後繼版本可用於該 Run 的 Stage 5；不改變原 Run 的 Stage 1 provenance，也不代表任何 QA 已通過。Stage 5 仍須讀取目前完整 Stage 5 WR、執行四類必要 QA，並保存本次相容裁決及兩端 SHA 至 Stage 5 receipt。
+- Stage 5 開工前先完成治理相容判定，再取得 RUNNING lease；治理不相容時不得留下未到期的虛假 RUNNING lease。Stage 5 執行失敗時，必須保留完整 Run 工作產物及失敗紀錄；不得把失敗寫成 PASS，也不得阻止後續在修復後從最後有效階段續接。
+- 相容登記本身不得改寫既有 Run 的任何輸入或證據；不得重新擷取 44 項行情、重新製作新聞、重新執行已 PASS 的 Stage 1–4，亦不得建立第二個同日期正式 Run。
 
 ## 11. 變更閉環
 每次改規則／欄位／模板／程式／Workflow／排程，必須回頭檢查所有上下游：Stage WR、contracts、Manifest、Builder selector、Schema、測試、唯一寫入者、Workflow 觸發、Pages、archive、排程及 Chart 3。寫入後回讀 GitHub，核對 commit、blob SHA 及內容。未測試不得宣稱通過。
