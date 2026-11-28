@@ -571,7 +571,7 @@
       "target_date": "2026-11-27",
       "observed_date": "2026-11-27",
       "page_title": "法國CAC40指數 (FCHI)",
-      "instrument_identity": "France 40",
+      "instrument_identity": "CAC 40 (FCHI)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
