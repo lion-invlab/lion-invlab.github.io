@@ -7,12 +7,17 @@ from pathlib import Path
 
 REGISTRY_PATH = "production/config/governance-compatibility.json"
 ALLOWED_STAGE5_PATHS = {
-    "production/MASTER_WR.md",
     "production/stages/STAGE_5_RENDER_QA.md",
     "production/runner/stage_wr_loader.py",
     "production/runner/builder_approval.py",
     "production/runner/run_stage5.py",
     "production/runner/interaction_smoke.mjs",
+}
+ALLOWED_STAGE6_PATHS = {
+    "production/runner/run_stage6.py",
+}
+ALLOWED_SHARED_PATHS = {
+    "production/MASTER_WR.md",
 }
 GOVERNANCE_PATHS = (
  "production/MASTER_WR.md",
@@ -131,18 +136,29 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     approved = {}
     for item in changes:
         path = item.get("path")
-        if path not in ALLOWED_STAGE5_PATHS or path in approved:
+        scope = item.get("scope")
+        allowed = (
+            (scope == "STAGE_5_ONLY" and path in ALLOWED_STAGE5_PATHS)
+            or (scope == "STAGE_6_ONLY" and path in ALLOWED_STAGE6_PATHS)
+            or (scope == "STAGE_5_AND_STAGE_6" and path in ALLOWED_SHARED_PATHS)
+        )
+        if not allowed or path in approved:
             raise ValueError("Compatibility entry contains a duplicate or out-of-scope path")
-        if item.get("scope") != "STAGE_5_ONLY":
-            raise ValueError(f"Compatibility scope is not Stage 5-only for {path}")
         if not str(item.get("reason") or "").strip():
             raise ValueError(f"Compatibility reason is missing for {path}")
-        approved[path] = {"from": item.get("from_blob_sha"), "to": item.get("to_blob_sha")}
+        approved[path] = {"from": item.get("from_blob_sha"), "to": item.get("to_blob_sha"), "scope": scope}
     if set(approved) != set(mismatches):
         raise ValueError("Governance compatibility list does not exactly match changed governance files")
     for path, pair in mismatches.items():
-        if approved[path] != pair:
+        registered = approved[path]
+        if {"from": registered["from"], "to": registered["to"]} != pair:
             raise ValueError(f"Governance compatibility SHA mismatch for {path}")
+    scopes = {value["scope"] for value in approved.values()}
+    if entry_scope == "STAGE_5_ONLY" and scopes != {"STAGE_5_ONLY"}:
+        raise ValueError("Stage 5-only compatibility entry contains another stage scope")
+    if entry_scope == "STAGE_5_AND_STAGE_6":
+        if "STAGE_6_ONLY" not in scopes or "STAGE_5_AND_STAGE_6" not in scopes:
+            raise ValueError("Combined compatibility entry must contain explicit Stage 6 and shared-policy scopes")
     return {
         "status": "APPROVED_COMPATIBLE_SUCCESSOR",
         "run_id": run_id,
