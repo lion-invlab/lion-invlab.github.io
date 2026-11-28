@@ -9,6 +9,7 @@ on:
       - "history/**"
       - "research/**"
       - "interactive-charts/**"
+      - "preview/main/**"
       - "index.html"
       - "special-reports.html"
       - "scripts/build-special-reports-index.py"
