@@ -5,6 +5,7 @@ from pathlib import Path
 from builder_approval import require_approved_builder, verify_governance_snapshot, GOVERNANCE_PATHS
 from governance_compatibility import evaluate_compatibility
 import run_stage5
+import run_stage6
 from accept_stage_submission import write_state_atomic
 
 class BuilderApprovalTests(unittest.TestCase):
@@ -49,7 +50,6 @@ class BuilderApprovalTests(unittest.TestCase):
         pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
         actual=dict(pinned)
         allowed=[
-            "production/MASTER_WR.md",
             "production/stages/STAGE_5_RENDER_QA.md",
             "production/runner/stage_wr_loader.py",
             "production/runner/builder_approval.py",
@@ -109,5 +109,44 @@ class BuilderApprovalTests(unittest.TestCase):
             write_state_atomic(path,{"status":"RUNNING","stage":"STAGE_5"})
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")),{"status":"RUNNING","stage":"STAGE_5"})
             self.assertTrue(path.read_bytes().endswith(b"\n"))
+
+
+    def test_stage6_successor_requires_separate_stage6_scope(self):
+        pinned={path:"old-"+str(i) for i,path in enumerate(GOVERNANCE_PATHS)}
+        actual=dict(pinned)
+        stage5_paths=[
+            "production/stages/STAGE_5_RENDER_QA.md",
+            "production/runner/stage_wr_loader.py",
+            "production/runner/builder_approval.py",
+            "production/runner/run_stage5.py",
+            "production/runner/interaction_smoke.mjs",
+        ]
+        changes=[]
+        for path in stage5_paths:
+            actual[path]="new-"+path
+            changes.append({"path":path,"from_blob_sha":pinned[path],"to_blob_sha":actual[path],
+                            "scope":"STAGE_5_ONLY","reason":"Stage 5 test"})
+        actual["production/MASTER_WR.md"]="new-master"
+        changes.append({"path":"production/MASTER_WR.md","from_blob_sha":pinned["production/MASTER_WR.md"],
+                        "to_blob_sha":"new-master","scope":"STAGE_5_AND_STAGE_6","reason":"Shared governance policy"})
+        actual["production/runner/run_stage6.py"]="new-stage6"
+        changes.append({"path":"production/runner/run_stage6.py","from_blob_sha":pinned["production/runner/run_stage6.py"],
+                        "to_blob_sha":"new-stage6","scope":"STAGE_6_ONLY","reason":"Stage 6 delivery finalization"})
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit",
+                 "governance":{"commit_sha":"commit","blob_shas":pinned}}
+        registry={"schema_version":"1.0","status":"APPROVED","entries":[{
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit",
+            "scope":"STAGE_5_AND_STAGE_6","changes":changes,
+            "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"owner-approved exact Stage 5 and Stage 6 scopes"}
+        }]}
+        result=evaluate_compatibility(context,actual,registry)
+        self.assertEqual(result["status"],"APPROVED_COMPATIBLE_SUCCESSOR")
+        self.assertEqual(set(result["approved_paths"]),set(stage5_paths+["production/MASTER_WR.md","production/runner/run_stage6.py"]))
+
+    def test_stage6_runner_hashes_receipt_bytes_and_uses_atomic_state_writer(self):
+        source=Path(run_stage6.__file__).read_text(encoding="utf-8")
+        self.assertIn("sha(final_receipt_path.read_bytes())",source)
+        self.assertEqual(source.count("write_state_atomic(state_path,state)"),1)
+        self.assertNotIn("state_path.write_text",source)
 
 if __name__=="__main__": unittest.main()
