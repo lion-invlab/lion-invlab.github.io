@@ -7,14 +7,14 @@
       "run_id": "TAC-2026-11-30-46145696903",
       "report_date": "2026-11-30",
       "baseline_commit_sha": "b5bb178dc83bf7933dad0e00a5fe5be1db26c863",
-      "scope": "STAGE_5_ONLY",
+      "scope": "STAGE_5_AND_STAGE_6",
       "changes": [
         {
           "path": "production/MASTER_WR.md",
           "from_blob_sha": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
-          "to_blob_sha": "b45a53d95e983067877eb9d028dfded9f157d7b4",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Define immutable-run Stage 5 governance compatibility and require atomic state persistence."
+          "to_blob_sha": "5aebbd4b46069550a8d030f5fea8b3b48cd39687",
+          "scope": "STAGE_5_AND_STAGE_6",
+          "reason": "Define both the previously approved Stage 5 compatibility and a separate, tightly scoped Stage 6 delivery-finalization compatibility."
         },
         {
           "path": "production/stages/STAGE_5_RENDER_QA.md",
@@ -50,13 +50,20 @@
           "to_blob_sha": "058444671dd3475128524e092f9ed0e66ba02c52",
           "scope": "STAGE_5_ONLY",
           "reason": "Replace the incorrectly escaped RUNNING-state newline and both direct writes with the shared atomic JSON writer."
+        },
+        {
+          "path": "production/runner/run_stage6.py",
+          "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
+          "to_blob_sha": "dede73a3fd11461ab9262230559969c5f2e2226d",
+          "scope": "STAGE_6_ONLY",
+          "reason": "Hash the final Stage 6 receipt from its file bytes and use the shared atomic writer for the Stage 6 PASS state transition."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-11-28",
-        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner."
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility; scope is restricted to this exact Run and the five exact blob transitions listed above. The owner-authorized Stage 5 state repair reuses the existing atomic writer and is explicitly limited to the Stage 5 runner. A separate Stage 6-only approval is included for the exact run_stage6.py transition; Stage 6 does not modify or re-run Stage 1–5."
       },
       "amendments": [
         {
@@ -74,9 +81,17 @@
           "new_to_blob_sha": "058444671dd3475128524e092f9ed0e66ba02c52",
           "scope": "STAGE_5_ONLY",
           "reason": "The Stage 5 QA had reached REVIEW_READY and all interaction checks passed, but the runner wrote a literal escaped newline to run-state.json before its final transition. Both Stage 5 state writes now use the shared atomic JSON writer."
+        },
+        {
+          "date": "2026-11-28",
+          "path": "production/runner/run_stage6.py",
+          "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
+          "new_to_blob_sha": "dede73a3fd11461ab9262230559969c5f2e2226d",
+          "scope": "STAGE_6_ONLY",
+          "reason": "The Stage 6 preview triplet was committed and publicly verified, but final receipt state transition failed because sha() received a Path instead of bytes. The runner now hashes read_bytes() and persists the final state through write_state_atomic."
         }
       ]
     }
   ],
-  "compatibility_module_blob_sha": "76b4ef1a1b89be457af8315d41dfb2d5633baf2c"
+  "compatibility_module_blob_sha": "b60edfe5eb78173f3ac423acaa88edbdff33808c"
 }
