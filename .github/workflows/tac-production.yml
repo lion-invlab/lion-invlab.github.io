@@ -38,7 +38,7 @@ on:
         required: true
         default: validate
         type: choice
-        options: [validate, recover, rerun]
+        options: [new, validate, recover, rerun]
       report_date:
         description: "台灣報告日期 YYYY-MM-DD"
         required: false
@@ -238,7 +238,7 @@ jobs:
       report_date: ${{ steps.resolve.outputs.report_date }}
       run_dir: ${{ steps.resolve.outputs.run_dir }}
     needs: [schedule-window]
-    if: ${{ github.ref == 'refs/heads/main' && always() && ((github.event_name == 'schedule' && needs['schedule-window'].outputs.should_run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'recover' || inputs.mode == 'rerun'))) }}
+    if: ${{ github.ref == 'refs/heads/main' && always() && ((github.event_name == 'schedule' && needs['schedule-window'].outputs.should_run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -345,9 +345,16 @@ jobs:
                       raise SystemExit("No stateful Run exists to recover; legacy Runs are read-only and never reused.")
                   print("")
                   sys.exit(0)
-              if mode not in ("recover","rerun"):
-                  raise SystemExit(f"A stateful Run already exists for {target}; explicit recover/rerun mode is required.")
-              if mode == "recover":
+              if mode not in ("new","recover","rerun"):
+                  raise SystemExit(f"A stateful Run already exists for {target}; choose new, recover, or rerun explicitly.")
+              if mode == "new":
+                  # A new production attempt always receives a fresh workflow-scoped Run ID.
+                  # Preserve the latest active prior Run as immutable evidence; Stage 1
+                  # creates a blank-first fixture and never copies its market/calendar/news data.
+                  if len(stateful)>1:
+                      raise SystemExit(f"New Run requires at most one unsuperseded prior Run; found {len(stateful)}.")
+                  prior=stateful[0]
+              elif mode == "recover":
                   eligible=[]
                   for candidate in stateful:
                       state=json.loads((candidate/"run-state.json").read_text(encoding="utf-8"))
