@@ -1061,7 +1061,7 @@
           "https://staging.fcontext.com/en/fear-and-greed"
         ],
         "source_page_fetched": true,
-        "close_value": 25.0,
+        "close_value": 25,
         "daily_change_percent": null,
         "history_close": 25,
         "score_value": 25,
@@ -1125,7 +1125,7 @@
   ],
   "calendar": {},
   "earnings": {},
-  "summary_title": "中國政策托底與AI反彈推升風險偏好，但Fed升息定價與AI融資壓力限制追價",
+  "summary_title": "中國政策托底與AI反彈，但升息定價限制追價",
   "market_comments": {
     "overall": "急跌後反彈，風險偏好修復但尚未確認趨勢反轉；利率定價仍偏緊。",
     "equities": "半導體與科技領漲，11個產業ETF全數上漲，但半日交易量限制廣度訊號的可靠度。",
