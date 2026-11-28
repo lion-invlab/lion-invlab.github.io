@@ -30,7 +30,7 @@ class BuilderApprovalTests(unittest.TestCase):
     def test_governance_snapshot_rejects_changed_file(self):
         pinned={path:"sha" for path in GOVERNANCE_PATHS}
         actual=dict(pinned); actual["production/MASTER_WR.md"]="changed"
-        with self.assertRaisesRegex(ValueError,"no approved compatibility registry"):
+        with self.assertRaisesRegex(ValueError,"No unique compatibility entry"):
             verify_governance_snapshot({"main_commit_sha":"commit","run_id":"run-1","governance":{"commit_sha":"commit","blob_shas":pinned}},actual_blobs=actual)
     def test_approved_exact_sha_passes(self):
         with tempfile.TemporaryDirectory() as td:
@@ -57,9 +57,9 @@ class BuilderApprovalTests(unittest.TestCase):
         for path in allowed:
             actual[path]="new-"+path
             changes.append({"path":path,"from_blob_sha":pinned[path],"to_blob_sha":actual[path],"scope":"STAGE_5_ONLY"})
-        context={"run_id":"run-1","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
+        context={"run_id":"run-1","report_date":"2026-11-30","main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":pinned}}
         registry={"schema_version":"1.0","status":"APPROVED","entries":[{
-            "run_id":"run-1","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":changes,
+            "run_id":"run-1","report_date":"2026-11-30","baseline_commit_sha":"commit","scope":"STAGE_5_ONLY","changes":changes,
             "approval":{"status":"APPROVED","approved_by_owner":True,"evidence":"owner-approved exact mapping"}
         }]}
         result=evaluate_compatibility(context,actual,registry)
