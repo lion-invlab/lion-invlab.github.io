@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit, owner-approved Stage 5-only governance compatibility for immutable Runs."""
+"""Explicit, owner-approved Stage 5/6 scoped governance compatibility for immutable Runs."""
 from __future__ import annotations
 import json
 import subprocess
@@ -121,13 +121,14 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     if len(matches) != 1:
         raise ValueError("No unique compatibility entry exists for this exact Run")
     entry = matches[0]
+    entry_scope = entry.get("scope")
     if (entry.get("baseline_commit_sha") != baseline_commit
             or entry.get("report_date") != context.get("report_date")
-            or entry.get("scope") != "STAGE_5_ONLY"):
-        raise ValueError("Compatibility entry does not match this Run baseline/date or Stage 5-only scope")
+            or entry_scope not in {"STAGE_5_ONLY", "STAGE_5_AND_STAGE_6"}):
+        raise ValueError("Compatibility entry does not match this Run baseline/date or approved Stage 5/6 scope")
     approval = entry.get("approval") or {}
     if approval.get("status") != "APPROVED" or approval.get("approved_by_owner") is not True:
-        raise ValueError("Stage 5 compatibility entry lacks explicit owner approval")
+        raise ValueError("Stage 5/6 compatibility entry lacks explicit owner approval")
     if not str(approval.get("evidence") or "").strip():
         raise ValueError("Stage 5 compatibility approval evidence is missing")
     changes = entry.get("changes")
@@ -157,8 +158,8 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     if entry_scope == "STAGE_5_ONLY" and scopes != {"STAGE_5_ONLY"}:
         raise ValueError("Stage 5-only compatibility entry contains another stage scope")
     if entry_scope == "STAGE_5_AND_STAGE_6":
-        if "STAGE_6_ONLY" not in scopes or "STAGE_5_AND_STAGE_6" not in scopes:
-            raise ValueError("Combined compatibility entry must contain explicit Stage 6 and shared-policy scopes")
+        if not {"STAGE_5_ONLY", "STAGE_6_ONLY", "STAGE_5_AND_STAGE_6"}.issubset(scopes):
+            raise ValueError("Combined compatibility entry must contain explicit Stage 5, Stage 6 and shared-policy scopes")
     return {
         "status": "APPROVED_COMPATIBLE_SUCCESSOR",
         "run_id": run_id,
