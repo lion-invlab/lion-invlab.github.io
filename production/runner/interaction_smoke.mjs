@@ -275,40 +275,64 @@ try {
     const metrics = await agenda.evaluate(node => {
       const rect = node.getBoundingClientRect();
       const row = node.querySelector('.fc-fomc-weekly-event:not([data-fed-event-template="true"])');
-      const rowRect = row.getBoundingClientRect();
-      const date = row.querySelector(".fc-fomc-weekly-event-date");
-      const content = row.querySelector(":scope > div:last-child");
-      const dateRect = date.getBoundingClientRect();
-      const contentRect = content.getBoundingClientRect();
-      return {
+      const empty = node.querySelector(".fc-fomc-weekly-events-empty");
+      const emptyRect = empty?.getBoundingClientRect();
+      const base = {
         viewport_width: window.innerWidth,
         document_width: document.documentElement.scrollWidth,
         agenda_left: rect.left,
         agenda_right: rect.right,
         agenda_width: rect.width,
+        has_event_row: Boolean(row),
+        empty_width: emptyRect?.width || 0,
+        empty_client_width: empty?.clientWidth || 0,
+        empty_scroll_width: empty?.scrollWidth || 0
+      };
+      // A verified week may legitimately have no Fed speaker events. In that
+      // case the approved empty state is the content to measure; never
+      // dereference a missing event row or fabricate a placeholder event.
+      if (!row) return base;
+      const rowRect = row.getBoundingClientRect();
+      const date = row.querySelector(".fc-fomc-weekly-event-date");
+      const content = row.querySelector(":scope > div:last-child");
+      const dateRect = date?.getBoundingClientRect();
+      const contentRect = content?.getBoundingClientRect();
+      return {
+        ...base,
         row_width: rowRect.width,
         row_client_width: row.clientWidth,
         row_scroll_width: row.scrollWidth,
-        date_right: dateRect.right,
-        date_bottom: dateRect.bottom,
-        content_left: contentRect.left,
-        content_top: contentRect.top,
-        content_width: contentRect.width,
-        content_client_width: content.clientWidth,
-        content_scroll_width: content.scrollWidth
+        date_right: dateRect?.right || 0,
+        date_bottom: dateRect?.bottom || 0,
+        content_left: contentRect?.left || 0,
+        content_top: contentRect?.top || 0,
+        content_width: contentRect?.width || 0,
+        content_client_width: content?.clientWidth || 0,
+        content_scroll_width: content?.scrollWidth || 0
       };
     });
     if (metrics.document_width > width + 1 || metrics.agenda_right > width + 1) {
       throw new Error(`Fed agenda overflows viewport ${width}px: ${JSON.stringify(metrics)}`);
     }
-    const stackedAtNarrowWidth = width <= 412;
-    const dateContentOrderValid = stackedAtNarrowWidth
-      ? metrics.date_bottom <= metrics.content_top + 1 && metrics.content_width >= 150
-      : metrics.date_right <= metrics.content_left + 1;
-    if (metrics.row_scroll_width > metrics.row_client_width + 1 ||
-        metrics.content_scroll_width > metrics.content_client_width + 1 ||
-        !dateContentOrderValid || metrics.content_width < 50) {
-      throw new Error(`Fed agenda columns are squeezed or overflow at ${width}px: ${JSON.stringify(metrics)}`);
+    if (expectedFedEvents.length === 0) {
+      const empty = agenda.locator(".fc-fomc-weekly-events-empty");
+      if (metrics.has_event_row || !(await empty.isVisible())) {
+        throw new Error(`Fed agenda should preserve its verified empty state at ${width}px: ${JSON.stringify(metrics)}`);
+      }
+      if (metrics.empty_width < 50 || metrics.empty_scroll_width > metrics.empty_client_width + 1) {
+        throw new Error(`Fed agenda empty state is squeezed or overflows at ${width}px: ${JSON.stringify(metrics)}`);
+      }
+    } else {
+      if (!metrics.has_event_row) throw new Error(`Fed agenda event row missing at ${width}px`);
+      const stackedAtNarrowWidth = width <= 412;
+      const dateContentOrderValid = stackedAtNarrowWidth
+        ? metrics.date_bottom <= metrics.content_top + 1 && metrics.content_width >= 150
+        : metrics.date_right <= metrics.content_left + 1;
+      if (metrics.row_scroll_width > metrics.row_client_width + 1 ||
+          metrics.content_scroll_width > metrics.content_client_width + 1 ||
+          !dateContentOrderValid || metrics.content_width < 50) {
+        throw new Error(`Fed agenda columns are squeezed or overflow at ${width}px: ${JSON.stringify(metrics)}`);
+      }
     }
     await page.screenshot({ path: `${visualDir}/fed-fomc-${width}.png`, fullPage: true });
     fedAgendaLayouts.push(metrics);
