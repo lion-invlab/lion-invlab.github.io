@@ -12,9 +12,9 @@
         {
           "path": "production/MASTER_WR.md",
           "from_blob_sha": "93a6a1778a19c488795d39d23c6e10e3d6dbb3af",
-          "to_blob_sha": "5aebbd4b46069550a8d030f5fea8b3b48cd39687",
+          "to_blob_sha": "bd8fe7886c50b9bb809bcc51a49cff6cc2f80345",
           "scope": "STAGE_5_AND_STAGE_6",
-          "reason": "Define both the previously approved Stage 5 compatibility and the separate Stage 6 delivery-finalization scope."
+          "reason": "Define separate Stage 5/6 scopes and the exact same-Run sidecar-only replacement exception when HTML bytes are unchanged."
         },
         {
           "path": "production/stages/STAGE_5_RENDER_QA.md",
@@ -54,16 +54,16 @@
         {
           "path": "production/runner/run_stage6.py",
           "from_blob_sha": "cd81c22f04dd749cea0c2bd70e5ed7544c2121d9",
-          "to_blob_sha": "53bd0ab1c36488c63a5f39833d0523dcd964fb19",
+          "to_blob_sha": "cf73be4fb742f4fddcf7944f019079db9af79366",
           "scope": "STAGE_6_ONLY",
-          "reason": "Hash the final Stage 6 receipt from its file bytes and use the shared atomic JSON writer for both RUNNING and PASS state transitions."
+          "reason": "Hash final receipt bytes, use atomic RUNNING/PASS state writes, and permit only exact sidecar-only Git changes when the same-Run HTML bytes are already identical and all three preview files are verified."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-11-28",
-        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility. This entry is restricted to this exact Run and exact allowlisted blob transitions. The Stage 5 state repair reuses the existing atomic writer. A separate Stage 6-only approval covers the exact run_stage6.py final-receipt/state transition; Stage 6 does not modify or re-run Stage 1–5."
+        "evidence": "User explicitly authorized the Main rebuild and the current handover directs preserving the corrected Stage 5 source rule while adding formal governance compatibility. This entry is restricted to this exact Run and exact allowlisted blob transitions. Stage 5 uses the shared atomic writer. A separate Stage 6-only approval covers final receipt hashing, atomic state writes and exact same-Run idempotent sidecar refresh; Stage 6 does not modify or re-run Stage 1–5."
       },
       "amendments": [
         {
@@ -89,6 +89,14 @@
           "new_to_blob_sha": "53bd0ab1c36488c63a5f39833d0523dcd964fb19",
           "scope": "STAGE_6_ONLY",
           "reason": "The Stage 6 preview triplet was committed and publicly verified, but final receipt state transition failed because sha() received a Path instead of bytes. The runner now hashes read_bytes() and uses write_state_atomic for both RUNNING and PASS state transitions."
+        },
+        {
+          "date": "2026-11-28",
+          "path": "production/runner/run_stage6.py",
+          "from_blob_sha": "dede73a3fd11461ab9262230559969c5f2e2226d",
+          "new_to_blob_sha": "cf73be4fb742f4fddcf7944f019079db9af79366",
+          "scope": "STAGE_6_ONLY",
+          "reason": "The existing same-Run preview HTML was byte-identical, so Git correctly staged only the QA and Delivery sidecars. The payload allowlist now permits exactly those two sidecars for verified same-Run replacement while still checking all three files and their SHA."
         }
       ]
     }
