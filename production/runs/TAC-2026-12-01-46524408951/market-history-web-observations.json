@@ -493,7 +493,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "FTSE 100 (FTSE)",
-      "instrument_identity": "FTSE",
+      "instrument_identity": "FTSE 100 (FTSE)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
@@ -604,7 +604,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "STOXX 600 (STOXX)",
-      "instrument_identity": "STOXX",
+      "instrument_identity": "STOXX 600",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
@@ -641,7 +641,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "United States 2-Year Bond Yield",
-      "instrument_identity": "US 2Y Treasury Yield",
+      "instrument_identity": "United States 2-Year Bond Yield",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
@@ -678,7 +678,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "United States 10-Year Bond Yield",
-      "instrument_identity": "US 10Y Treasury Yield",
+      "instrument_identity": "United States 10-Year Bond Yield",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
@@ -715,7 +715,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "United States 30-Year Bond Yield",
-      "instrument_identity": "US 30Y Treasury Yield",
+      "instrument_identity": "United States 30-Year Bond Yield",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Price",
       "observed_change_field": "Change %",
@@ -974,7 +974,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "WTI原油期貨 - 2027年1月 (OIL)",
-      "instrument_identity": "WTI January 2027 (OIL)",
+      "instrument_identity": "WTI Crude Oil Futures January 2027 (OIL)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "收市",
       "observed_change_field": "升跌（%）",
@@ -1012,7 +1012,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "倫敦布倫特原油期貨 - 2027年1月 (LCOG7)",
-      "instrument_identity": "Brent January 2027 (LCOG7)",
+      "instrument_identity": "Brent Oil Futures January 2027 (LCOG7)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "收市",
       "observed_change_field": "升跌（%）",
@@ -1050,7 +1050,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "黃金期貨 - 2027年1月 (GCG7)",
-      "instrument_identity": "Gold January 2027 (GCG7)",
+      "instrument_identity": "Gold Futures January 2027 (GCG7)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "收市",
       "observed_change_field": "升跌（%）",
@@ -1088,7 +1088,7 @@
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "白銀期貨 - 2027年1月 (SIH7)",
-      "instrument_identity": "Silver January 2027 (SIH7)",
+      "instrument_identity": "Silver Futures January 2027 (SIH7)",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "收市",
       "observed_change_field": "升跌（%）",
@@ -1166,25 +1166,22 @@
       "instrument_identity": "CNN Fear & Greed Index",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Score",
-      "observed_change_field": "Change to now",
+      "observed_change_field": "Band",
       "observed_headers": [
-        "Date",
-        "Price",
-        "Open",
-        "High",
-        "Low",
-        "Vol.",
-        "Change %"
+        "When",
+        "Score",
+        "Change to now",
+        "Band"
       ],
       "observed_row_text": "As of Nov 30, 2026 UTC; Now | 30 | — | Fear; 1 day ago | 30 | ±0 | Fear",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 30,
-      "observed_change": null,
+      "observed_change": "Fear",
       "captured_at_utc": "2026-11-30T22:29:11Z",
       "finished_at_utc": "2026-11-30T22:29:11Z",
       "web_reader_ref": "turn732738view2",
-      "web_line_start": 17,
-      "web_line_end": 17,
+      "web_line_start": 11,
+      "web_line_end": 19,
       "source_role": "BACKUP_1",
       "source_type": "FGSCORE_HISTORICAL_PAGE",
       "provenance": "DIRECT_WEB_PAGE_READ_FOR_CURRENT_RUN",
@@ -1267,7 +1264,7 @@
       ]
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLE",
       "source_url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
       "target_date": "2026-11-30",
@@ -1304,7 +1301,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLF",
       "source_url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
       "target_date": "2026-11-30",
@@ -1341,7 +1338,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLK",
       "source_url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
       "target_date": "2026-11-30",
@@ -1378,7 +1375,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLI",
       "source_url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
       "target_date": "2026-11-30",
@@ -1415,7 +1412,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLC",
       "source_url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
       "target_date": "2026-11-30",
@@ -1452,7 +1449,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLB",
       "source_url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
       "target_date": "2026-11-30",
@@ -1489,7 +1486,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLU",
       "source_url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
       "target_date": "2026-11-30",
@@ -1526,7 +1523,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLRE",
       "source_url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
       "target_date": "2026-11-30",
@@ -1563,7 +1560,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLY",
       "source_url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
       "target_date": "2026-11-30",
@@ -1600,7 +1597,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLP",
       "source_url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
       "target_date": "2026-11-30",
@@ -1637,7 +1634,7 @@
       "field_mapping_status": "VERIFIED"
     },
     {
-      "group": "sector_etf",
+      "group": "sectors",
       "name": "XLV",
       "source_url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
       "target_date": "2026-11-30",
