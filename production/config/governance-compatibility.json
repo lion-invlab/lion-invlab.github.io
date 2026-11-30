@@ -141,13 +141,20 @@
           "to_blob_sha": "26733efe27485ef1238f50b92c019bbad41fab3a",
           "scope": "STAGE_5_ONLY",
           "reason": "Create an isolated Stage 5 Builder input copy that normalizes the legacy observation list into the Builder's object contract; preserve the original Stage 1-4 report-data.json and record the adapted input SHA in the render manifest."
+        },
+        {
+          "path": "production/runner/build_review_html.py",
+          "from_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+          "to_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-approved Builder repair: treat a compatibility observation object with no structured points as text-only and remove unused weekday mother slots, aligning Builder DOM assembly with the original legacy-list fixture and existing validator contract."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-01",
-        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized."
+        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution."
       }
     }
   ],
