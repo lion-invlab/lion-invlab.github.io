@@ -5,7 +5,7 @@
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
   "created_at": "2026-11-28T04:30:42+08:00",
-  "updated_at": "2026-12-01T04:32:42+08:00",
+  "updated_at": "2026-12-01T04:38:00+08:00",
   "source_report_date": "2026-12-01",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -52,24 +52,22 @@
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 4 星：加拿大 9 月 GDP 與第三季 GDP（初值更新） 為本週主要宏觀數據，影響主要央行政策、景氣或全球風險資產定價。",
-        "previous": "第二季 GDP 年化增長 4.1%（修訂值）；9月 advance estimate 原估月減 0.1%",
+        "previous": "第二季實質 GDP 季增 1.0%（由原估 0.8% 上修）；9月 advance estimate 原估月減 0.1%",
         "forecast": null,
-        "actual": "第三季實質 GDP 季增 0.5%（年化增長 2.2%）；9月實質 GDP 月減 0.3%",
+        "actual": "第三季實質 GDP 季增 0.5%；9月實質 GDP 月減 0.3%；10月實質 GDP advance estimate 月增 0.2%",
         "status": "released",
-        "impact_judgment": "第三季 GDP 季增 0.5%、年化 2.2%，高於加拿大央行 2.0% 的預測但低於第二季修訂後的年化 4.1%；9月 GDP 月減 0.3%，為 2022 年 12 月以來最大月度收縮。季度成長仍正，但季末動能轉弱；加拿大央行政策判讀須同時看 12 月就業與通膨。",
+        "impact_judgment": "第三季實質 GDP 季增 0.5%，低於第二季修訂後的 1.0%；9月 GDP by industry 月減 0.3%，但10月 advance estimate 初估月增 0.2%，顯示月度活動在9月收縮後略有回穩。季度成長放緩與月度反彈需分開觀察；本輪未取得可核實市場共識。",
         "source": {
           "name": "Statistics Canada｜GDP by Industry September 2026；GDP Income and Expenditure Q3 2026",
           "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
           "publisher": "Statistics Canada",
-          "published_at": "2026-11-30T08:30:00-05:00",
-          "observed_at": "2026-12-01T04:32:42+08:00",
-          "notes": "Statistics Canada 於 2026-11-30 08:30 ET 發布。官方 Q3 實質 GDP 季增 0.5%；同日 GDP by industry 顯示 9 月月減 0.3%。Reuters 報導 Q3 年化增長 2.2%、第二季修訂為 4.1%；本輪未取得可核實市場共識，forecast 保持 null。",
+          "published_at": "2026-11-30",
+          "observed_at": "2026-12-01T04:38:00+08:00",
+          "notes": "官方 Q3 GDP 發布指出第三季實質 GDP 季增 0.5%，並將第二季季增由 0.8% 修訂為 1.0%。同日 GDP by industry 顯示 9月月減 0.3%，10月 advance estimate 月增 0.2%。本輪未取得可核實市場共識，forecast 保持 null；只採用 Statistics Canada 明確公布的季度／月度序列。",
           "secondary_refs": [
             "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
-            "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.html",
             "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
-            "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm",
-            "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/"
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm"
           ]
         },
         "previous_applicable": true,
@@ -5494,7 +5492,6 @@
         "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
         "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
         "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.html",
-        "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/",
         "https://www.investing.com/economic-calendar/chinese-caixinmanufacturing-pmi-753",
         "https://www.bls.gov/schedule/2026/12_sched_list.htm",
         "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
@@ -5503,7 +5500,7 @@
         "https://forexfundamentals.com/economic-calendar/eur-cpi/2026-12-01",
         "https://1trader.com/en/ez-cpi-2026-12-01/"
       ],
-      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。",
+      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。\n\n2026-12-01 04:38 +08 更正：加拿大 GDP 欄位改以 Statistics Canada 原始季度／產業發布為準。Q3 實質 GDP 季增 0.5%；Q2 季增由 0.8% 修訂為 1.0%；9月產業 GDP 月減 0.3%；10月 advance estimate 月增 0.2%。移除未能在本輪官方原始頁面核實的年化轉述及非必要 Reuters URL；forecast 仍為 null。",
       "forecast_available": 6,
       "forecast_missing_numeric": 16,
       "forecast_applicable": 22,
@@ -5889,180 +5886,88 @@
         "coverage_incomplete_truthfully_retained": true,
         "only_w49_week_json_modified": true
       }
+    },
+    {
+      "at": "2026-12-01T04:38:00+08:00",
+      "action": "Correction: align Canada GDP event with Statistics Canada primary release values",
+      "week": "2026-W49",
+      "event_id": "current-ca-gdp-202609",
+      "before": {
+        "actual": "第三季實質 GDP 季增 0.5%（年化增長 2.2%）；9月實質 GDP 月減 0.3%",
+        "previous": "第二季 GDP 年化增長 4.1%（修訂值）；9月 advance estimate 原估月減 0.1%",
+        "forecast": null,
+        "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+        "secondary_refs": [
+          "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
+          "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.html",
+          "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+          "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm",
+          "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/"
+        ]
+      },
+      "after": {
+        "actual": "第三季實質 GDP 季增 0.5%；9月實質 GDP 月減 0.3%；10月實質 GDP advance estimate 月增 0.2%",
+        "previous": "第二季實質 GDP 季增 1.0%（由原估 0.8% 上修）；9月 advance estimate 原估月減 0.1%",
+        "forecast": null,
+        "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+        "published_at": "2026-11-30"
+      },
+      "reason": "Primary Statistics Canada pages explicitly state Q3 real GDP +0.5% q/q, Q2 revised from +0.8% to +1.0%, September GDP by industry -0.3% m/m, and October advance estimate +0.2% m/m. The earlier annualized wording and Reuters URL were not needed for the canonical event fields and were removed.",
+      "source_refs": [
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm"
+      ],
+      "files_modified": [
+        "data/calendar/weeks/2026-W49.json"
+      ],
+      "preservation_checks": {
+        "schema_version_1_retained": true,
+        "event_id_unchanged": true,
+        "old_audit_preserved": true,
+        "only_w49_json_modified": true
+      }
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-01T04:32:42+08:00",
-    "action": "W49 2026-12-01 weekday incremental calendar and earnings consensus update",
+    "at": "2026-12-01T04:38:00+08:00",
+    "action": "Correction: align Canada GDP event with Statistics Canada primary release values",
     "week": "2026-W49",
-    "report_date": "2026-12-01",
+    "event_id": "current-ca-gdp-202609",
     "before": {
-      "path": "data/calendar/weeks/2026-W49.json",
-      "blob_sha": "5a0ffcc9992bc74daf3a73395cda6b01bcc36bab",
-      "main_head": "60428caa7cc54071f913aef554ff64f556fae5fb",
-      "economic_events": 22,
-      "earnings_events": 13,
-      "eps_attempts_total_before": 52,
-      "revenue_attempts_total_before": 52,
-      "schema_version": 1
-    },
-    "after": {
-      "path": "data/calendar/weeks/2026-W49.json",
-      "economic_events": 22,
-      "earnings_events": 13,
-      "economic_released": 2,
-      "economic_upcoming": 20,
-      "economic_forecast_applicable": 22,
-      "economic_forecast_available": 6,
-      "economic_forecast_missing": 16,
-      "eps_attempts_added": 52,
-      "revenue_attempts_added": 52,
-      "eps_attempts_total": 104,
-      "revenue_attempts_total": 104,
-      "eps_adopted": 0,
-      "revenue_adopted": 0,
-      "eps_snapshots_added": 0,
-      "revenue_snapshots_added": 0,
-      "updated_at": "2026-12-01T04:32:42+08:00",
-      "schema_version": 1
-    },
-    "economic_actuals_updated": [
-      "current-cn-nbs-pmi-202611",
-      "current-ca-gdp-202609"
-    ],
-    "economic_event_status_updates": [
-      {
-        "id": "current-cn-nbs-pmi-202611",
-        "from": "upcoming",
-        "to": "released"
-      },
-      {
-        "id": "current-ca-gdp-202609",
-        "from": "upcoming",
-        "to": "released"
-      }
-    ],
-    "economic_event_time_or_field_updates": [
-      {
-        "id": "current-cn-ratingdog-manufacturing-202611",
-        "event_date": "2026-12-01T09:45:00+08:00",
-        "forecast": "51.5",
-        "previous": "52.0"
-      },
-      {
-        "id": "current-jp-unemployment-202610",
-        "forecast": "2.4%",
-        "previous": "2.4%"
-      },
-      {
-        "id": "current-us-spglobal-manufacturing-202611",
-        "event_date": "2026-12-01T22:45:00+08:00",
-        "previous": "54.9",
-        "forecast": null
-      },
-      {
-        "id": "current-eurozone-hicp-flash-202611",
-        "renamed": "歐元區 11 月季節調整 HICP 閃估（ECB）",
-        "previous": null,
-        "forecast": null
-      }
-    ],
-    "economic_forecast_coverage": {
-      "total_events": 22,
-      "forecast_applicable": 22,
-      "forecast_available": 6,
-      "forecast_missing_numeric": 16,
-      "forecast_not_applicable": 0,
-      "released": 2,
-      "upcoming": 20
-    },
-    "earnings_consensus_recheck": {
-      "companies": 13,
-      "eps_attempts_added": 52,
-      "revenue_attempts_added": 52,
-      "eps_attempts_total": 104,
-      "revenue_attempts_total": 104,
-      "per_metric_source_level_counts": {
-        "1": 13,
-        "2": 13,
-        "3": 13,
-        "4": 13
-      },
-      "per_metric_outcomes": {
-        "level1_unreadable": 13,
-        "level2_missing_required_fields": 10,
-        "level2_unreadable": 3,
-        "level3_unavailable": 13,
-        "level4_unavailable": 13
-      },
-      "investing_values_captured": 10,
-      "investing_pages_unreadable": [
-        "RBRK",
-        "DG",
-        "ULTA"
-      ],
-      "adopted": {
-        "eps": 0,
-        "revenue": 0
-      },
-      "unresolved_tickers": [
-        "RBRK",
-        "MRVL",
-        "GTLB",
-        "MDB",
-        "OKTA",
-        "NTAP",
-        "SNOW",
-        "CRM",
-        "KR",
-        "DG",
-        "ULTA",
-        "VEEV",
-        "DOCU"
+      "actual": "第三季實質 GDP 季增 0.5%（年化增長 2.2%）；9月實質 GDP 月減 0.3%",
+      "previous": "第二季 GDP 年化增長 4.1%（修訂值）；9月 advance estimate 原估月減 0.1%",
+      "forecast": null,
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+      "secondary_refs": [
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
+        "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.html",
+        "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm",
+        "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/"
       ]
     },
-    "pit_snapshot": {
-      "eps_added": 0,
-      "revenue_added": 0,
-      "reason": "Browser page extraction did not expose original response bytes; raw_response_sha256 cannot be computed from retrieved content. No hash or snapshot was fabricated."
+    "after": {
+      "actual": "第三季實質 GDP 季增 0.5%；9月實質 GDP 月減 0.3%；10月實質 GDP advance estimate 月增 0.2%",
+      "previous": "第二季實質 GDP 季增 1.0%（由原估 0.8% 上修）；9月 advance estimate 原估月減 0.1%",
+      "forecast": null,
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+      "published_at": "2026-11-30"
     },
-    "wr_provenance": {
-      "main_version": "5.20（2026-11-27｜Main 排程權威與 Chart 3 非阻塞交接）",
-      "main_blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc",
-      "main_branch_head": "60428caa7cc54071f913aef554ff64f556fae5fb",
-      "main_read_at": "2026-12-01T04:32:42+08:00",
-      "simulation_version": "SIM-1.4（正式生效版）",
-      "simulation_blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363",
-      "simulation_branch": "simulation/tac-process-lab-2026-11-06",
-      "simulation_read_at": "2026-12-01T04:32:42+08:00",
-      "simulation_note": "First Available Wins 順位：Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates；EPS／Revenue 分開查找。實際採用仍依本次使用者指示的 data_as_of、期間及 basis／definition 比較條件。"
-    },
-    "schema_provenance": {
-      "main_calendar_schema": "main 分支沒有獨立 calendar schema 檔；依 main WR v5.20 與本週 W49 schema_version=1 的既有根結構及 events/coverage/audit 欄位更新。",
-      "main_source_registry": "coverage.economic.source_refs、coverage.earnings.source_refs 及各 event source／secondary_refs。",
-      "market_snapshot_schema_blob_sha": "f891725f1403e53038042e562d2dc36553778761",
-      "schema_version_retained": 1
-    },
+    "reason": "Primary Statistics Canada pages explicitly state Q3 real GDP +0.5% q/q, Q2 revised from +0.8% to +1.0%, September GDP by industry -0.3% m/m, and October advance estimate +0.2% m/m. The earlier annualized wording and Reuters URL were not needed for the canonical event fields and were removed.",
+    "source_refs": [
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm"
+    ],
     "files_modified": [
       "data/calendar/weeks/2026-W49.json"
     ],
-    "run_status": "W49 incremental update completed; two economic actuals updated; all 13 earnings events rechecked independently; no consensus adopted; no PIT snapshot added.",
     "preservation_checks": {
       "schema_version_1_retained": true,
-      "economic_event_ids_unique": true,
-      "earnings_event_ids_unique": true,
-      "economic_event_order_sorted": true,
-      "all_existing_economic_events_preserved": true,
-      "all_existing_earnings_events_preserved": true,
-      "all_earnings_attempts_appended_only": true,
-      "each_metric_last_four_attempts_ordered_1_to_4": true,
-      "no_selected_consensus_source_without_adopted_attempt": true,
-      "no_estimate_fields_populated_without_valid_source": true,
-      "no_new_pit_snapshots": true,
-      "no_beat_miss_inline_recalculation": true,
-      "no_judgment_engine_version_written": true,
-      "coverage_incomplete_truthfully_retained": true,
-      "only_w49_week_json_modified": true
+      "event_id_unchanged": true,
+      "old_audit_preserved": true,
+      "only_w49_json_modified": true
     }
   }
 }
