@@ -2,24 +2,29 @@
   "schema_version": "1.0",
   "status": "APPROVED_MAIN",
   "builder_path": "production/runner/build_review_html.py",
-  "builder_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
+  "builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
   "source_sim_builder_blob_sha": "6bf6eb2f5ae29774addf696c541c5b806953c7a3",
   "mother_manifest_path": "production/config/mother-template-manifest.json",
   "validation_evidence": {
+    "status": "PENDING_STAGE5_RUNTIME_QA",
+    "approved_builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+    "note": "Owner approved this exact Builder blob for Stage 5-only use in Run TAC-2026-12-01-46524408951. Historical validation evidence above applies only to the prior Builder SHA 89cedbb36ec75628c813291adf1bd025c589266e. This approval does not waive Stage 5 build, content, interaction, visual, or QA checks."
+  },
+  "approved_by_owner": true,
+  "approved_at": "2026-12-01",
+  "owner_approval_record": {
+    "decision": "APPROVED",
+    "approved_builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+    "approval_scope": "Exact Builder blob approval for Stage 5-only execution in Run TAC-2026-12-01-46524408951. Does not authorize Stage 6, publishing, or bypass any Stage 5 QA gate.",
+    "approved_at": "2026-12-01",
+    "evidence": "Explicit user approval in the conversation on 2026-12-01."
+  },
+  "previous_validation_evidence": {
     "workflow_run_id": 46001434146,
     "head_sha": "ba4322db2cd4ff5fe4a204e56deb2eef3dbb529e",
     "result": "PASS",
     "scope": "Main validate-main-production completed successfully for the exact current Builder blob SHA 89cedbb36ec75628c813291adf1bd025c589266e. Passed production-module compilation, browser QA syntax checks, SHA-locked mother/manifest validation, Stage 2 and pre-build deterministic tests, Builder and earnings tests, Stage 5 scenario QA tests, isolated candidate Builder validation, and mother-owned DOM contract verification.",
     "url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/46001434146",
     "limitation": "This is Main code-validation evidence only. It does not establish a same-Run live market-data E2E or Stage 4–6 production acceptance."
-  },
-  "approved_by_owner": true,
-  "approved_at": "2026-11-27",
-  "owner_approval_record": {
-    "decision": "APPROVED",
-    "approved_builder_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
-    "approval_scope": "Owner explicitly approved the exact current Main production Builder blob SHA 89cedbb36ec75628c813291adf1bd025c589266e in the conversation on 2026-11-27. Approval covers this exact Builder blob only; it does not approve later Builder changes or waive mandatory validation and production QA gates.",
-    "approved_at": "2026-11-27",
-    "evidence": "Explicit user approval in the conversation following the exact SHA approval request."
   }
 }
