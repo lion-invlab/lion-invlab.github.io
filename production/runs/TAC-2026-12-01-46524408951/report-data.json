@@ -1441,28 +1441,9 @@
       "browser_observation_record_sha256": "2c9c42172c8c29510a45750a4ff0c0b41f172c6785fd9652f37287ef4545953a"
     }
   },
-  "key_levels": [
-    {
-      "name": "標普 500",
-      "value": "7,337.48",
-      "context": "11/30 收盤；觀察能否守住反彈日低點及後續廣度。"
-    },
-    {
-      "name": "那斯達克綜合指數",
-      "value": "24,479.21",
-      "context": "11/30 收盤；科技股領漲延續與否的觀察基準。"
-    },
-    {
-      "name": "費城半導體指數",
-      "value": "9,438.8",
-      "context": "11/30 收盤；若半導體轉弱且跌破反彈日低點，反彈可能失效。"
-    },
-    {
-      "name": "美國 2 年期公債殖利率",
-      "value": "4.760%",
-      "context": "11/30；短端利率對 Fed 預期較敏感。"
-    }
-  ],
+  "key_levels": {
+    "items": []
+  },
   "core_observation": [
     {
       "title": "科技領漲是否擴散",
@@ -1777,5 +1758,27 @@
     "trading_date": "2026-11-30",
     "observation_bundle_sha256": "3e04169e8807a456fec2b7a933d57b9483b6b768d4c33c1ec0e55d356bbb71f9"
   },
-  "earnings_health_note": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。"
+  "earnings_health_note": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。",
+  "key_levels_observed": [
+    {
+      "name": "標普 500",
+      "value": "7,337.48",
+      "context": "11/30 收盤；觀察能否守住反彈日低點及後續廣度。"
+    },
+    {
+      "name": "那斯達克綜合指數",
+      "value": "24,479.21",
+      "context": "11/30 收盤；科技股領漲延續與否的觀察基準。"
+    },
+    {
+      "name": "費城半導體指數",
+      "value": "9,438.8",
+      "context": "11/30 收盤；若半導體轉弱且跌破反彈日低點，反彈可能失效。"
+    },
+    {
+      "name": "美國 2 年期公債殖利率",
+      "value": "4.760%",
+      "context": "11/30；短端利率對 Fed 預期較敏感。"
+    }
+  ]
 }
