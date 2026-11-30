@@ -222,7 +222,7 @@ def main():
             "points":[]
         }
         builder_fixture=run_dir/"stage5-builder-data.json"
-        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         builder_observation_adapter={
             "status":"APPLIED",
             "source_path":str(fixture.relative_to(ROOT)),
