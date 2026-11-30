@@ -2,22 +2,22 @@
   "schema_version": "1.0",
   "status": "APPROVED_MAIN",
   "builder_path": "production/runner/build_review_html.py",
-  "builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+  "builder_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
   "source_sim_builder_blob_sha": "6bf6eb2f5ae29774addf696c541c5b806953c7a3",
   "mother_manifest_path": "production/config/mother-template-manifest.json",
   "validation_evidence": {
     "status": "PENDING_STAGE5_RUNTIME_QA",
-    "approved_builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
-    "note": "Owner approved this exact Builder blob for Stage 5-only use in Run TAC-2026-12-01-46524408951. Historical validation evidence above applies only to the prior Builder SHA 89cedbb36ec75628c813291adf1bd025c589266e. This approval does not waive Stage 5 build, content, interaction, visual, or QA checks."
+    "approved_builder_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+    "note": "Owner explicitly approved the Builder normalization repair for Stage 5-only use in Run TAC-2026-12-01-46524408951. The change makes text-only observation objects remove unused weekday mother slots, matching the legacy-list rendering and validator contract. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized."
   },
   "approved_by_owner": true,
   "approved_at": "2026-12-01",
   "owner_approval_record": {
     "decision": "APPROVED",
-    "approved_builder_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
-    "approval_scope": "Exact Builder blob approval for Stage 5-only execution in Run TAC-2026-12-01-46524408951. Does not authorize Stage 6, publishing, or bypass any Stage 5 QA gate.",
+    "approved_builder_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+    "approval_scope": "Exact repaired Builder blob approved for Stage 5-only execution in Run TAC-2026-12-01-46524408951. Does not authorize Stage 6, publishing, rewriting Stage 1-4 artifacts, or bypassing any Stage 5 QA gate.",
     "approved_at": "2026-12-01",
-    "evidence": "Explicit user approval in the conversation on 2026-12-01."
+    "evidence": "Explicit user approval in the conversation on 2026-12-01 to modify the Builder and register the successor SHA for this Run's Stage 5-only use."
   },
   "previous_validation_evidence": {
     "workflow_run_id": 46001434146,
