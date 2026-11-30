@@ -1502,7 +1502,22 @@
     "Rubrik（RBRK）排定 12/1 06:00 台北時間，bundle 仍標示 upcoming，EPS／營收實際值與共識均未入庫，不推定已公布。"
   ],
   "review_ready_blockers": [],
-  "earnings_health": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。",
+  "earnings_health": {
+    "source": "FactSet 快照未取得｜數值待核實",
+    "source_url": "https://www.factset.com/",
+    "as_of_date": "2026-12-01",
+    "period": "Q3 2026",
+    "reported_pct": "待核實",
+    "eps_beat_pct": "待核實",
+    "revenue_beat_pct": "待核實",
+    "blended_eps_yoy": "待核實",
+    "blended_revenue_yoy": "待核實",
+    "eps_surprise": "待核實",
+    "forward_pe": "待核實",
+    "interpretation": "本 Run 未取得可驗證的 FactSet S&P 500 財報健康快照；混合 EPS／營收成長、優於預期比率、平均超預期幅度及 Forward P/E 均不填入推估值，待取得來源原始資料後更新。",
+    "data_status": "NOT_AVAILABLE",
+    "note": "所有欄位均明確標示待核實，並非 FactSet 已發布數據。"
+  },
   "report_layer_earnings_actuals": [],
   "news_cutoff_taipei": "2026-12-01 06:31",
   "report_layer_earnings_status": [],
@@ -1761,5 +1776,6 @@
     "report_date": "2026-12-01",
     "trading_date": "2026-11-30",
     "observation_bundle_sha256": "3e04169e8807a456fec2b7a933d57b9483b6b768d4c33c1ec0e55d356bbb71f9"
-  }
+  },
+  "earnings_health_note": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。"
 }
