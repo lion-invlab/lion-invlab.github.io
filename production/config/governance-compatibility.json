@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED",
-  "purpose": "Allow the immutable 2026-11-30 Run to continue Stage 5 under the corrected Stage 5 source policy and matching interaction QA, without rewriting Stage 1 provenance or Stage 1-4 artifacts.",
+  "purpose": "Allow the immutable 2026-11-30 Run to continue Stage 5 under the corrected Stage 5 source policy and matching interaction QA, without rewriting Stage 1 provenance or Stage 1-4 artifacts. A separate exact-run Stage 5-only entry covers the 2026-12-01 Run and does not authorize Stage 6.",
   "entries": [
     {
       "run_id": "TAC-2026-11-30-46145696903",
@@ -107,7 +107,42 @@
           "reason": "The final delivery commit range check still assumed three changed paths. For a verified same-Run replacement the HTML is unchanged and Git correctly records only QA/Delivery sidecars. The final commit check now uses the same exact expected path set while continuing to read back all three files."
         }
       ]
+    },
+    {
+      "run_id": "TAC-2026-12-01-46524408951",
+      "report_date": "2026-12-01",
+      "baseline_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/validate_review_artifact.py",
+          "from_blob_sha": "bc9920452bf075e862cf257796d1abdf71525195",
+          "to_blob_sha": "a7a7b4e4d6ac46132503b3cf07550c525853cc13",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Use the corrected Stage 5 observation-shape handling for this exact Run; retain all other artifact validation requirements."
+        },
+        {
+          "path": "production/runner/build_review_html.py",
+          "from_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
+          "to_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner approved this exact Builder blob for Stage 5-only use in this Run; the normal Builder, content, visual, interaction and QA checks remain mandatory."
+        },
+        {
+          "path": "production/config/builder-approval.json",
+          "from_blob_sha": "5d09aaa16752fcc6e62f394322683804dc8f9894",
+          "to_blob_sha": "759e312b47f4b5246fb6a378010c3dbf8ae71334",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Record explicit owner approval of the exact Builder blob for this Run only; validation evidence for the previous Builder SHA is retained as historical and is not represented as validation of the new SHA."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-01",
+        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized."
+      }
     }
   ],
-  "compatibility_module_blob_sha": "2d601d7d033b047330e10f07809063492615549d"
+  "compatibility_module_blob_sha": "6932f7dc6c5522fd5d6adfdbfb62374dc2f71363"
 }
