@@ -227,6 +227,46 @@ def main():
     assert mixed_dow["target_date"] == "2026-11-19"
     assert mixed_dow["observed_date"] == "2026-11-19"
     assert mixed_result["trading_date"] == mixed_data["trading_date"]
+
+    # A two-pass same-source retry must survive normalization with both attempts
+    # and must not be silently rewritten to attempt_count=1 / verification_round=1.
+    retry_audit_bundle = copy.deepcopy(bundle)
+    retry_row = next(x for x in retry_audit_bundle["observations"] if x["name"] == "道瓊工業指數")
+    retry_row["attempts"] = [
+        {
+            "attempt_number": 1,
+            "source_url": retry_row["source_url"],
+            "started_at_utc": "2026-11-24T21:00:00Z",
+            "finished_at_utc": "2026-11-24T21:00:10Z",
+            "read_status": "SOURCE_NO_DATA",
+            "observed_date": None,
+            "observed_row_text": "Latest visible row: 2026-11-21",
+            "web_reader_ref": "FIRST_PASS_REF",
+            "web_line_start": 40,
+            "web_line_end": 44,
+        },
+        {
+            "attempt_number": 2,
+            "source_url": retry_row["source_url"],
+            "started_at_utc": "2026-11-24T21:02:00Z",
+            "finished_at_utc": "2026-11-24T21:02:10Z",
+            "read_status": "PAGE_CONTENT_READ_SUCCESS",
+            "observed_date": retry_row["observed_date"],
+            "observed_row_text": retry_row["observed_row_text"],
+            "web_reader_ref": retry_row["web_reader_ref"],
+            "web_line_start": retry_row["web_line_start"],
+            "web_line_end": retry_row["web_line_end"],
+        },
+    ]
+    retry_row["attempt_count"] = 2
+    retry_row["verification_round"] = 2
+    retry_normalized = validate_bundle(data, "2026-11-24", retry_audit_bundle)
+    retry_dow = next(x for x in retry_normalized["observations"] if x["name"] == "道瓊工業指數")
+    assert retry_dow["attempt_count"] == 2
+    assert retry_dow["verification_round"] == 2
+    assert len(retry_dow["attempts"]) == 2
+    assert retry_dow["attempts"][0]["web_reader_ref"] == "FIRST_PASS_REF"
+    assert retry_dow["web_reader_ref"] == retry_dow["attempts"][-1]["web_reader_ref"]
     # A delayed retry may replace only MOVE; the other 43 frozen observations
     # must remain byte-for-byte equivalent after canonical JSON serialization.
     pending_base = copy.deepcopy(bundle)
