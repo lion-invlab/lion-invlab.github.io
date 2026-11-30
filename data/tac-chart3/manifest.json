@@ -9,20 +9,20 @@
       "series_id": "VIXCLS",
       "artifact_id": 13859041307,
       "artifact_sha256": "6d653f79661a8dbf169b402e27dbb84c4d606d9004332e97854fee98df5faf65",
-      "current_rows": 9628,
+      "current_rows": 9629,
       "current_span": {
         "first": "1990-01-02",
-        "last": "2026-11-26"
+        "last": "2026-11-27"
       },
-      "initial_release_rows": 4147,
+      "initial_release_rows": 4148,
       "initial_release_span": {
         "first": "2010-11-22",
-        "last": "2026-11-26"
+        "last": "2026-11-27"
       },
-      "vintage_dates": 3982,
+      "vintage_dates": 3983,
       "vintage_span": {
         "first": "2010-11-22",
-        "last": "2026-11-25"
+        "last": "2026-11-27"
       },
       "chunk_files": 320,
       "chunk_grid_expected": 320,
@@ -33,15 +33,15 @@
       "raw_observation_rows": 28023,
       "vintage_columns_seen": 3970,
       "missing_vintage_columns": 0,
-      "event_rows": 9650,
+      "event_rows": 9651,
       "source_missing_value_events": 305,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "7cdbccb1d3c7b45bd5f10d275b02c97a84c3bddc647ba2cdede3b5745a727743",
-      "current_sha256": "dfe58f7df6b339627a85abb6adcde5177f88d849d764e3ab1b8397d3db49ad7e",
-      "initial_release_sha256": "15ebd95dbff7584eecfeac7a38103d2a928477ae273f279db820b97959a4a34b",
-      "valid_rows": 9326,
+      "event_sha256": "d503c0c77a2239253433f094d793363a8beef986f903abd8b7137f6e73778996",
+      "current_sha256": "dbbbe49287339dc6e445aa2d01c387dd76a968dbc441810f17a3052038478193",
+      "initial_release_sha256": "d60acc9c3a22c02b2263a2636aeb05ad6304ba30ca0ec1424abb3da71361be1a",
+      "valid_rows": 9327,
       "missing_rows": 302
     },
     {
@@ -3521,25 +3521,25 @@
     "forward_fill": false,
     "license_status": "review_required_before_redistribution"
   },
-  "last_incremental_at": "2026-11-28T08:14:12+00:00",
+  "last_incremental_at": "2026-11-30T21:45:27+00:00",
   "last_incremental_results": [
     {
       "series_id": "VIXCLS",
       "new_vintage_dates": 1,
       "queried_vintage_dates": 6,
       "new_event_rows_fetched": 7,
-      "added_event_rows": 2,
-      "overlap_duplicate_rows": 5,
-      "current_rows": 9628,
-      "current_sha256": "dfe58f7df6b339627a85abb6adcde5177f88d849d764e3ab1b8397d3db49ad7e",
-      "event_count": 9650,
-      "events_sha256": "7cdbccb1d3c7b45bd5f10d275b02c97a84c3bddc647ba2cdede3b5745a727743",
-      "initial_release_rows": 4147,
-      "initial_release_sha256": "15ebd95dbff7584eecfeac7a38103d2a928477ae273f279db820b97959a4a34b",
-      "initial_release_added_rows": 2,
-      "vintage_date_count": 3982,
-      "vintage_dates_sha256": "28f8ba374816cfe38e2e6b04250fbf60f42193e0b54d8320b1e51e2f250d0099",
-      "latest_vintage_date": "2026-11-25",
+      "added_event_rows": 1,
+      "overlap_duplicate_rows": 6,
+      "current_rows": 9629,
+      "current_sha256": "dbbbe49287339dc6e445aa2d01c387dd76a968dbc441810f17a3052038478193",
+      "event_count": 9651,
+      "events_sha256": "d503c0c77a2239253433f094d793363a8beef986f903abd8b7137f6e73778996",
+      "initial_release_rows": 4148,
+      "initial_release_sha256": "d60acc9c3a22c02b2263a2636aeb05ad6304ba30ca0ec1424abb3da71361be1a",
+      "initial_release_added_rows": 1,
+      "vintage_date_count": 3983,
+      "vintage_dates_sha256": "2df300e40e8dbf517afcced4d8bea91f0aa05762703c5f39c512750103d40c8b",
+      "latest_vintage_date": "2026-11-27",
       "changed": true
     },
     {
@@ -3603,11 +3603,11 @@
   "overall_status": "PASS",
   "chart_dataset": {
     "file": "chart3_market_stress.json",
-    "sha256": "df74706d0fdd98cd12b9af58bb563701ce86a0895f2df3e404085de0845ce2f1",
-    "bytes": 1494593,
+    "sha256": "230af6433ecf0f73c4b8af5ee8352758fa3b6d3776ea7254bf7c648ce75374cb",
+    "bytes": 1494680,
     "qa_file": "chart3_market_stress_qa.json",
     "status": "PASS",
-    "generated_at": "2026-11-28T08:14:12+00:00"
+    "generated_at": "2026-11-30T21:45:27+00:00"
   },
   "source_branch": "simulation/tac-process-lab-2026-11-06",
   "deployment_branch": "main",
@@ -3734,9 +3734,9 @@
       "frequency": "daily close",
       "span": [
         "1990-01-02",
-        "2026-11-26"
+        "2026-11-27"
       ],
-      "valid_observations": 9326,
+      "valid_observations": 9327,
       "null_observations": 302,
       "source_missing_value_events": 305,
       "missing_event_resolution": "Three previously missing events were later revised to values; no interpolation or forward-fill.",
