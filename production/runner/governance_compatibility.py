@@ -12,6 +12,9 @@ ALLOWED_STAGE5_PATHS = {
     "production/runner/builder_approval.py",
     "production/runner/run_stage5.py",
     "production/runner/interaction_smoke.mjs",
+    "production/runner/build_review_html.py",
+    "production/runner/validate_review_artifact.py",
+    "production/config/builder-approval.json",
 }
 ALLOWED_STAGE6_PATHS = {
     "production/runner/run_stage6.py",
