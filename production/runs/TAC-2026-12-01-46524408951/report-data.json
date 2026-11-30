@@ -13,7 +13,12 @@
       "published_at": "2026-11-30T14:21:00+08:00",
       "published_timezone": "Asia/Shanghai",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn454827view2"
+      "evidence": "turn454827view2",
+      "published_at_tw": "2026-11-30 14:21",
+      "published_at_source": "2026-11-30 14:21:00+08:00",
+      "source_timezone": "Asia/Shanghai",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "加拿大第三季 GDP 季增 0.5%，9 月月度 GDP 下滑 0.3%",
@@ -23,7 +28,12 @@
       "published_at": "2026-11-30T08:30:00-05:00",
       "published_timezone": "America/Toronto",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn779591view1"
+      "evidence": "turn779591view1",
+      "published_at_tw": "2026-11-30 21:30",
+      "published_at_source": "2026-11-30 08:30:00-05:00",
+      "source_timezone": "America/Toronto",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "義大利 11 月 HICP 年增維持 5.6%，核心通膨放緩",
@@ -33,7 +43,12 @@
       "published_at": "2026-11-30T10:28:00Z",
       "published_timezone": "UTC",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search8"
+      "evidence": "turn836544search8",
+      "published_at_tw": "2026-11-30 18:28",
+      "published_at_source": "2026-11-30 10:28:00 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "美國發布企業在中國營運風險警示，聚焦資產、智財與人員風險",
@@ -43,7 +58,12 @@
       "published_at": "2026-11-30T15:09:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view0"
+      "evidence": "turn665749view0",
+      "published_at_tw": "2026-12-01 04:09",
+      "published_at_source": "2026-11-30 15:09:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "輝達加強晶片追蹤與出口合規，國會審查升高治理壓力",
@@ -53,7 +73,12 @@
       "published_at": "2026-11-30T14:06:00Z",
       "published_timezone": "UTC",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view6"
+      "evidence": "turn270687view6",
+      "published_at_tw": "2026-11-30 22:06",
+      "published_at_source": "2026-11-30 14:06:00 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     }
   ],
   "headlines": [
@@ -65,7 +90,12 @@
       "published_at": "2026-11-30T03:23:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn779591view3"
+      "evidence": "turn779591view3",
+      "published_at_tw": "2026-11-30 16:23",
+      "published_at_source": "2026-11-30 03:23:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "亞股收盤：台股大漲 4.61%、韓股政策支撐下強彈",
@@ -75,7 +105,12 @@
       "published_at": "2026-11-30T15:00:00+08:00",
       "published_timezone": "Asia/Taipei",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view3"
+      "evidence": "turn270687view3",
+      "published_at_tw": "2026-11-30 15:00",
+      "published_at_source": "2026-11-30 15:00:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "美股早盤 AI 股續彈，費半領漲但 11 月仍面臨月線重挫",
@@ -85,7 +120,12 @@
       "published_at": "2026-11-30T22:40:00+08:00",
       "published_timezone": "Asia/Taipei",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn605792search12"
+      "evidence": "turn605792search12",
+      "published_at_tw": "2026-11-30 22:40",
+      "published_at_source": "2026-11-30 22:40:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "美國 Cyber Monday 線上消費預估達 152 億至 157 億美元",
@@ -95,7 +135,12 @@
       "published_at": "2026-11-30T08:17:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view1"
+      "evidence": "turn665749view1",
+      "published_at_tw": "2026-11-30 21:17",
+      "published_at_source": "2026-11-30 08:17:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "德國 10 月零售銷售僅月增 0.5%，低於市場預期",
@@ -105,7 +150,12 @@
       "published_at": "2026-11-30T03:47:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search1"
+      "evidence": "turn836544search1",
+      "published_at_tw": "2026-11-30 16:47",
+      "published_at_source": "2026-11-30 03:47:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "巴西 10 月公債餘額增加 1.25%，利息支出為主要推力",
@@ -115,7 +165,12 @@
       "published_at": "2026-11-30T13:07:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search3"
+      "evidence": "turn836544search3",
+      "published_at_tw": "2026-12-01 02:07",
+      "published_at_source": "2026-11-30 13:07:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "義大利 11 月通膨：HICP 年增 5.6%，核心通膨回落至 1.8%",
@@ -125,7 +180,12 @@
       "published_at": "2026-11-30T10:28:00Z",
       "published_timezone": "UTC",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search8"
+      "evidence": "turn836544search8",
+      "published_at_tw": "2026-11-30 18:28",
+      "published_at_source": "2026-11-30 10:28:00 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "美國對中國商業環境發出警示，未同步宣布新制裁",
@@ -135,7 +195,12 @@
       "published_at": "2026-11-30T15:09:00-05:00",
       "published_timezone": "America/New_York",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view0"
+      "evidence": "turn665749view0",
+      "published_at_tw": "2026-12-01 04:09",
+      "published_at_source": "2026-11-30 15:09:00-05:00",
+      "source_timezone": "America/New_York",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "輝達強化晶片位置追蹤，AI 算力跨境使用監管延伸至部署後",
@@ -145,7 +210,12 @@
       "published_at": "2026-11-30T14:06:00Z",
       "published_timezone": "UTC",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view6"
+      "evidence": "turn270687view6",
+      "published_at_tw": "2026-11-30 22:06",
+      "published_at_source": "2026-11-30 14:06:00 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     },
     {
       "title": "原油 11 月仍將錄得 6 月以來首次月跌，供應與地緣風險拉鋸",
@@ -155,7 +225,12 @@
       "published_at": "2026-11-30T16:29:00Z",
       "published_timezone": "UTC",
       "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn698125search1"
+      "evidence": "turn698125search1",
+      "published_at_tw": "2026-12-01 00:29",
+      "published_at_source": "2026-11-30 16:29:00 UTC",
+      "source_timezone": "UTC",
+      "updated_at_source": "原文未標示",
+      "updated_at_tw": "原文未標示"
     }
   ],
   "global_markets": {
@@ -1413,7 +1488,7 @@
   "market_sentiment": "市場情緒仍偏審慎，雖然 VIX 單日回落至 21.96，顯示短線避險需求降溫，但 CNN Fear & Greed 經 FGScore 備援核實為 30，仍落在 Fear 區間；科技股反彈集中於大型成長與半導體，Russell 2000 未同步跟漲，代表投資人尚未全面擴大風險承擔。MOVE 本次仍待核實，因此不能據此推論債券市場波動同步下降。",
   "quality_note": "Research bundle 建立時間為 2026-12-01 06:31:35（台北時間），晚於其設定的最新允許截稿 05:55；本稿依 bundle 實際建立時間作為新聞截止，並保留逾時註記。新聞發布時間均依原始頁面或 Reuters 時區轉換；無法核實發布時間者不納入。",
   "report_cutoff_taipei": "2026-12-01 05:25",
-  "news_window_taipei": "2026-11-30T12:00:00+08:00 至 2026-12-01T06:31:35+08:00",
+  "news_window_taipei": "2026-11-30 12:00–2026-12-01 06:31（台灣時間）",
   "key_levels_overrides": [],
   "review_notice": "本頁為Simulation隔離區審核版，非正式首頁；需使用者核准後才可進行任何正式發布。",
   "pending_items": [
@@ -1424,7 +1499,7 @@
   "review_ready_blockers": [],
   "earnings_health": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。",
   "report_layer_earnings_actuals": [],
-  "news_cutoff_taipei": "2026-12-01T06:31:35+08:00",
+  "news_cutoff_taipei": "2026-12-01 06:31",
   "report_layer_earnings_status": [],
   "last_week_economic_overrides": [],
   "last_week_earnings_actuals": [],
