@@ -207,6 +207,29 @@ def main():
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
+    # The current Main Builder accepts a normalized observation object. Keep the
+    # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
+    builder_fixture=fixture
+    builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
+    if isinstance(fixture_doc.get("observation"),list):
+        observation_items=[str(item).strip() for item in fixture_doc["observation"] if str(item).strip()]
+        if not observation_items:
+            raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
+        builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
+        builder_fixture_doc["observation"]={
+            "heading":"盤面觀察重點",
+            "text":"；".join(observation_items),
+            "points":[]
+        }
+        builder_fixture=run_dir/"stage5-builder-data.json"
+        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        builder_observation_adapter={
+            "status":"APPLIED",
+            "source_path":str(fixture.relative_to(ROOT)),
+            "builder_input_path":str(builder_fixture.relative_to(ROOT)),
+            "original_item_count":len(observation_items),
+            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
+        }
     summary_points=fixture_doc.get("summary_points") or []
     if len(summary_points)!=3:
         raise SystemExit("Stage 5 editorial QA requires exactly three summary paragraphs")
@@ -233,7 +256,7 @@ def main():
     output=run_dir/"review.html"
     expected_master_sha=context["mother"]["blob_sha"]
     builder_cmd=[sys.executable,str(RUNNER/"build_review_html.py"),
-        "--data",str(fixture.relative_to(ROOT)),
+        "--data",str(builder_fixture.relative_to(ROOT)),
         "--market-source-manifest",str(manifest.relative_to(ROOT)),
         "--output",str(output.relative_to(ROOT)),
         "--expected-master-sha",expected_master_sha]
@@ -312,12 +335,13 @@ def main():
       "manifest_sha256":context["manifest"]["sha256"],"builder_path":"production/runner/build_review_html.py",
       "builder_blob_sha":git_blob("production/runner/build_review_html.py"),
       "builder_approval":builder_approval,
+      "builder_observation_adapter":builder_observation_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
       "master_wr_blob_sha":git_blob("production/MASTER_WR.md"),
       "qa_contract_blob_sha":git_blob("production/contracts/MOTHER_TEMPLATE_QA.md"),
-      "input_sha256":{p.name:sha(p) for p in (fixture,audit,manifest,observations,stage2_handoff,stage2,stage2_summary,stage3,stage4)},
+      "input_sha256":{p.name:sha(p) for p in (fixture,builder_fixture,audit,manifest,observations,stage2_handoff,stage2,stage2_summary,stage3,stage4)},
       "output":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
       "visual_report_sha256":sha(visual_report),"interaction_report_sha256":sha(interaction_json)
     }
