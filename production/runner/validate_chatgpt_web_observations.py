@@ -556,8 +556,27 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             raw["finished_at_tw"] = captured.astimezone(timezone(timedelta(hours=8))).isoformat()
         raw["capture_session"] = bundle.get("capture_session", "TAC-CHATGPT-WEB-READ")
         raw["prior_observation_reused"] = False
-        raw["attempt_count"] = 1
-        raw["verification_round"] = 1
+        attempts = raw.get("attempts")
+        if attempts is None:
+            raw["attempt_count"] = raw.get("attempt_count", 1)
+            raw["verification_round"] = raw.get("verification_round", raw["attempt_count"])
+        else:
+            if not isinstance(attempts, list) or not attempts:
+                raise ValueError(f"{group}/{name}: attempts must be a non-empty array when supplied")
+            if len(attempts) > 2:
+                raise ValueError(f"{group}/{name}: at most two same-source read attempts are permitted")
+            for index, attempt in enumerate(attempts, start=1):
+                if not isinstance(attempt, dict) or attempt.get("attempt_number") != index:
+                    raise ValueError(f"{group}/{name}: attempts must be sequentially numbered from 1")
+                for field in ("source_url", "started_at_utc", "finished_at_utc", "read_status"):
+                    if not isinstance(attempt.get(field), str) or not attempt[field].strip():
+                        raise ValueError(f"{group}/{name}: attempt {index} requires {field}")
+            final_attempt = attempts[-1]
+            for field in ("source_url", "read_status", "observed_date", "web_reader_ref"):
+                if final_attempt.get(field) != raw.get(field):
+                    raise ValueError(f"{group}/{name}: top-level {field} must match the final attempt")
+            raw["attempt_count"] = len(attempts)
+            raw["verification_round"] = len(attempts)
         canonical = json.dumps(
             {k: v for k, v in raw.items() if k != "observation_record_sha256"},
             ensure_ascii=False, sort_keys=True, separators=(",", ":"),
