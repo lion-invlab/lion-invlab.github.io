@@ -1,5 +1,5 @@
 # Stage 2｜44 項行情及獨立 FedWatch
-版本：Main E2E v1.3（2026-11-28）
+版本：Main E2E v1.4（2026-12-01｜未更新歷史列單次重讀）
 
 ## 開工前讀取本階段 WR
 - 開始本階段工作前，完整讀取本文件（UTF-8）；確認內容可讀即可。
@@ -32,6 +32,17 @@ Stage 1 run-context、`production/MASTER_WR.md`、`production/contracts/SOURCE_P
 3. 對仍需讀取的項目，瀏覽器直接開啟核准來源的 Historical Data 頁，讀取實際歷史數據表格及指定交易日列。44 項（含日經225）一律依 Fixture／SOURCE_POLICY 指定的 Investing.com 商品 Historical Data 頁讀取；日經225使用 Investing.com Nikkei 225 Historical Data（https://www.investing.com/indices/japan-ni225-historical-data），讀取該頁實際顯示的商品名稱、日期、Price、Open、High、Low、Change % 欄位。不得改用 Nikkei Indexes 官方頁、Daily Summary、搜尋摘要、Yahoo Finance、第三方 API 或其他未核准來源；不得繞過 Cloudflare。必須如實記錄 Investing.com 頁面所標示的商品口徑，不得將 CFD／衍生報價宣稱為交易所官方現貨指數；若商品名稱或口徑與 Fixture 指定身分不符，按商品身分不符狀態記錄，不得自行換源。
 4. 同時最多開啟 4 個不同歷史資料頁（concurrency=4）。每頁獨立記錄商品／合約、日期、Close／Price、Change／Change %、必要 OHLC、URL、查核時間、讀取方法與狀態。不得縮短 timeout 或提高並行數規避限制。已完整由截圖提供欄位的頁面不開啟。
 5. 第一輪完整掃描 44 項；符合標的、交易日、欄位、口徑及證據者立即鎖定。後續只刷新 PENDING／缺欄／有具體疑義項目；不重抓已鎖定值。頁面表格可讀但無目標日期列為 SOURCE_NO_DATA；工具無法讀取頁面／表格列為 TOOL_READ_FAILURE。只有同時附上指定交易日、官方交易日曆來源 URL、官方來源類型及可回查證據，才可標記 MARKET_CLOSED；單憑歷史表格沒有該日期列，或只回傳 MARKET_CLOSED 字串，不得推定休市。正式休市列的數值欄顯示「-」，變動欄顯示「休市」；不得兩欄都顯示休市。
+
+5a. **未更新歷史列的強制第二輪讀取（本規則適用全部 44 項；MOVE 備援另依專屬規則）：**
+   - 第一輪頁面已成功載入，但歷史表格沒有目標日期列，或第一輪工具／頁面讀取失敗時，該列先列入「待重讀清單」；第一輪結果不得直接成為最終 SOURCE_NO_DATA／TOOL_READ_FAILURE。
+   - 第一輪 44 項掃描完成後，對待重讀清單執行且僅執行一次第二輪：等待至少 60 秒，再以全新頁面導覽重新開啟同一個核准來源 URL，重新等待頁面及歷史表格載入，重新確認商品／合約身分、目標日期列、Close／Price、Change % 與必要 OHLC。不得只重看舊分頁、沿用第一輪頁面文字或沿用第一輪搜尋結果。
+   - 第二輪必須使用相同的原始來源 URL；不得添加未核准 query parameter、cache-busting token、代理、登入、API、Cloudflare bypass 或其他方式規避來源限制。正常重新導覽／重新載入及等待頁面更新是允許的。
+   - 第二輪若讀到正確目標日期列，採第二輪當次讀取證據，該列可依完整欄位／身分／口徑規則 VERIFIED；第一輪未更新的結果保留在 attempts 歷程中，不得刪除或覆寫歷史紀錄。
+   - 第二輪仍可讀取表格但沒有目標日期列，最終狀態才可為 SOURCE_NO_DATA；第二輪仍無法讀取頁面／表格，最終狀態才可為 TOOL_READ_FAILURE。若兩輪狀態不同，最終狀態依第二輪實際結果判定，並保留兩輪差異。
+   - 每筆曾重讀的 Observation 必須記錄 attempt_count=2，並保留 attempts 陣列；每次 attempt 至少記錄 attempt_number、source_url、started_at_utc、finished_at_utc、read_status、observed_date、observed_row_text、web_reader_ref 及可用的 line range。頂層欄位與 web_reader_ref 必須指向最終採用的那次讀取；不得把第一輪時間或 reader ref 假裝成第二輪證據。
+   - 第二輪只處理第一輪待重讀列；第一輪已 VERIFIED 或已由有效使用者截圖完整提供的項目不得重抓。第二輪完成後即停止，不得無限輪詢；未完成項目如實交付，不得為了補齊 44 項而犧牲來源規則或 Stage 3–6 時間。
+   - MOVE 若第二輪仍無目標日期列／頁面不可讀，再依 MOVE 專屬規則判斷 TradingView 備援；其他 43 項不得套用 MOVE 備援。
+
 6. 建立 44 列 Observation、source manifest、metadata audit、fixture 及 Stage 2 receipt，綁定 workflow_run_id、attempt、report/trading date、batch_id 與 SHA-256。各列狀態計數必須完整覆蓋 44 項且總數等於 44；不得把 PENDING、MISSING、CLOSED、TOOL_READ_FAILURE 或 SOURCE_NO_DATA 併記成 VERIFIED。Observation SHA 是標準化觀察紀錄 SHA，不得冒充原始 HTTP response SHA。
 7. FedWatch 獨立讀取 Investing.com Fed Rate Monitor，記錄當下時間、會議日期、現行利率區間、各目標區間機率及來源；CME 僅作方法／交叉核對。
 7a. **FedWatch 現行利率基準與情境對應（強制）：** `current_target_range` 不得只從 Fed Rate Monitor 的 outcome 標籤反推；必須先以最近一次聯準會 FOMC 官方政策聲明核實當前聯邦基金利率目標區間，記錄官方公告日期與 URL，再與 Fed Rate Monitor 顯示的各 `rate_range` 對照。與現行區間完全相同者才標記 `hold`；高一碼（+0.25 個百分點）標記 `hike`；低一碼（-0.25 個百分點）標記 `cut`。若頁面 outcome 標籤、區間與官方現行基準互相矛盾，保留頁面原始 outcome／range／probability，不得竄改原始 observation；另在正規化欄位依區間差異重新分類並註明衝突。必須檢查所有機率合計 100%，並清楚區分「現行政策區間」與「下次會議結果區間」。
