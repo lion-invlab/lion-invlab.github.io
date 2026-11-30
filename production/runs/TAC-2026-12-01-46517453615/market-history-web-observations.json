@@ -1093,7 +1093,7 @@
     },
     {
       "group": "risk",
-      "name": "VIX",
+      "name": "vix",
       "source_url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
@@ -1129,7 +1129,7 @@
     },
     {
       "group": "risk",
-      "name": "MOVE",
+      "name": "move",
       "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
       "target_date": "2026-11-30",
       "observed_date": null,
@@ -1165,7 +1165,7 @@
     },
     {
       "group": "risk",
-      "name": "CNN Fear & Greed",
+      "name": "fear_greed",
       "source_url": "https://fgscore.com/en/markets/sp500",
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
