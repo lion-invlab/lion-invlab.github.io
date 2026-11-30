@@ -1659,14 +1659,14 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": null,
+      "observed_row_text": "Historical Data table range: 2026-10-30 to 2026-11-30; latest available row is Nov 27, 2026 | 95.30 | 96.51 | 96.51 | 95.20 | — | -2.30%; no Nov 30, 2026 row is present.",
       "read_status": "SOURCE_NO_DATA",
       "observed_value": null,
       "observed_change": null,
       "captured_at_utc": "2026-11-30T23:19:45.402Z",
       "finished_at_utc": "2026-11-30T23:19:45.402Z",
       "started_at_utc": "2026-11-30T23:19:45.402Z",
-      "web_reader_ref": "turn176169view0",
+      "web_reader_ref": "turn748288view0",
       "web_line_start": 45,
       "web_line_end": 49,
       "source_role": "PRIMARY",
@@ -1685,7 +1685,7 @@
           "finished_at_utc": "2026-11-30T23:19:45.402Z",
           "read_status": "SOURCE_NO_DATA",
           "observed_date": null,
-          "observed_row_text": "Historical table range ends 2026-11-30 but latest displayed row is Nov 27, 2026 | 95.30 | 96.51 | 96.51 | 95.20 | — | -2.30%",
+          "observed_row_text": "Latest row Nov 27, 2026 | 95.30 | 96.51 | 96.51 | 95.20 | — | -2.30%; no Nov 30 row.",
           "web_reader_ref": "turn680840view3",
           "web_line_start": 45,
           "web_line_end": 49
@@ -1697,8 +1697,8 @@
           "finished_at_utc": "2026-11-30T23:19:45.402Z",
           "read_status": "SOURCE_NO_DATA",
           "observed_date": null,
-          "observed_row_text": "Second read unchanged: latest row Nov 27, 2026; no Nov 30 row.",
-          "web_reader_ref": "turn176169view0",
+          "observed_row_text": "Historical Data table range: 2026-10-30 to 2026-11-30; latest available row is Nov 27, 2026 | 95.30 | 96.51 | 96.51 | 95.20 | — | -2.30%; no Nov 30, 2026 row is present.",
+          "web_reader_ref": "turn748288view0",
           "web_line_start": 45,
           "web_line_end": 49
         }
@@ -1708,7 +1708,7 @@
         "source_role": "BACKUP_1",
         "read_status": "SOURCE_NO_DATA",
         "observed_date": null,
-        "observed_row_text": "TradingView shows no dated historical row; page displays 94.3668 and 1-day -0.58% without a Nov 30 date field.",
+        "observed_row_text": "TradingView identifies ICE BofAML U.S. Bond Market Option Volatility Estimate Index and displays no dated historical daily row; page says No trades, and its 1-day performance/current value do not expose the Nov 30 date.",
         "web_reader_ref": "turn176228view0",
         "web_line_start": 13,
         "web_line_end": 27
