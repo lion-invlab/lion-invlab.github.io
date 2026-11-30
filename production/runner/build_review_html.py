@@ -715,9 +715,13 @@ def set_market_observation(node, title, value):
     text_slot.replace_with(raw)
 
     point_slots = [item for item in node.find_all("b") if item is not heading]
-    # The weekday mother has five additional labeled slots; Monday's mother
-    # intentionally has only the single summary slot.
-    if point_slots and isinstance(value, list):
+    # Both legacy list input and a compatibility object with no structured
+    # points represent a text-only observation. Remove unused weekday slots
+    # in either case; never leave stale mother-template labels visible.
+    text_only_observation = isinstance(value, list) or (
+        isinstance(value, dict) and not points
+    )
+    if point_slots and text_only_observation:
         for label_node in point_slots:
             content = label_node.next_sibling
             if getattr(content, "name", None) == "br":
