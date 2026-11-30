@@ -1171,7 +1171,7 @@
       "observed_date": "2026-11-30",
       "page_title": "US stocks · CNN Fear & Greed Index",
       "instrument_identity": "CNN Fear & Greed Index (provider index)",
-      "read_method": "CNN_OFFICIAL_CURRENT_DASHBOARD",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "observed_value_field": "Score",
       "observed_change_field": "Band",
       "observed_headers": [
