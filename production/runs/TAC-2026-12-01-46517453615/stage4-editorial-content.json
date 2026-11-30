@@ -3,12 +3,12 @@
   "run_id": "TAC-2026-12-01-46517453615",
   "report_date": "2026-12-01",
   "trading_date": "2026-11-30",
-  "market_snapshot_sha256": "34c369e7bdfcd6c5b927a6cf2b4a5e7e0b4d6f87d9f9d18a9c6f0a4f2f6a7b18",
-  "research_bundle_sha256": "1f7738a9b44b1f8b8fbd47a9a2f7e0d1c2b6f2d9c8e1a4b7d9c0e1f2a3b4c5d6",
+  "market_snapshot_sha256": "34c36995326a082a73480472487093369ac97ba51779491753f6375e590547f2",
+  "research_bundle_sha256": "1f77387189536f168b296aee772f58930c196bb111fd9bbb09d256574b9cd8a8",
   "generated_at_utc": "2026-12-01T05:34:24+08:00",
   "news_window_start": "2026/11/30 12:00",
   "news_window_start_taipei": "2026/11/30 12:00",
-  "news_cutoff_taipei": "2026/12/01 05:34",
+  "news_cutoff_taipei": "2026-12-01 05:34:24+08:00",
   "news_window_label": "2026/11/30 12:00–2026/12/01 05:34（台灣時間）",
   "summary_title": "AI反彈尚未擴散，升息定價限制追價空間",
   "summary_points": [
@@ -89,8 +89,8 @@
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
           "status": "VERIFIED",
-          "published_at_source": "2026-11-30 06:23 EST",
-          "source_timezone": "America/New_York (EST)",
+          "published_at_source": "2026-11-30T10:39:00Z",
+          "source_timezone": "UTC",
           "checked_at_taipei": "2026/12/01 05:34",
           "evidence_summary": "西班牙選舉結果與組閣協商，政策尚未落地。"
         },
@@ -159,9 +159,9 @@
         },
         {
           "source_name": "中國國家統計局",
-          "source_url": "https://www.stats.gov.cn/english/PressRelease/202611/t20261130_195...html",
+          "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261130_1965955.html",
           "status": "VERIFIED",
-          "published_at_source": "2026-11-30 09:30 Asia/Shanghai",
+          "published_at_source": "2026-11-30T09:30:00+08:00",
           "source_timezone": "Asia/Shanghai",
           "checked_at_taipei": "2026/12/01 05:34",
           "evidence_summary": "製造業PMI 49.4、非製造業PMI 49.7、綜合PMI 50.0。"
@@ -306,7 +306,7 @@
         "title": "西班牙選舉結果改變組閣方向",
         "classification": "formally_effective",
         "source_url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
-        "published_at": "2026-11-30T11:23:00Z",
+        "published_at": "2026-11-30T10:39:00Z",
         "source_timezone": "UTC",
         "checked_at": "2026-12-01T05:34:24+08:00",
         "transmission": "人民黨與Vox組閣協商可能改變移民、能源與財政政策方向；在新政府組成前，政策承諾仍未生效。"
@@ -329,55 +329,45 @@
       "summary": "加拿大第三季GDP年化成長2.2%，低於第二季修正後的4.1%，但高於加拿大央行先前預估的2%。政府支出仍是主要支撐，企業設備投資轉弱；9月GDP月減0.3%，10月初值預估回升0.2%。整體呈現成長降溫而非衰退，市場開始提高12月升息機率。",
       "url": "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 13:36 UTC",
+      "published_at_source": "2026-11-30T13:36:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 21:36",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 21:36"
     },
     {
       "title": "美國發布中國商業風險警示，企業營運與供應鏈盡職調查成本上升",
       "summary": "美國國務院、國土安全部及美國貿易代表辦公室聯合警示，指出中國自4月以來發布的六項規定提高企業遭刑事追訴、資產查封及出入境限制的風險。美方明確表示本次並未同步祭出新制裁，性質是官方風險提示；企業需重新評估智慧財產保護、供應鏈與人員往來。",
       "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 20:08 UTC",
+      "published_at_source": "2026-11-30T20:08:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/12/01 04:08",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/12/01 04:08"
     },
     {
       "title": "西班牙選舉改變組閣版圖，人民黨可能尋求與Vox合作",
       "summary": "西班牙人民黨在國會選舉取得最多席次，預期將與右翼Vox協商組閣；社會黨領袖桑切斯宣布辭去黨魁職務。組閣尚未完成，移民、能源、財政及氣候政策是否轉向仍待談判，現階段應視為政治版圖變化，而非新政策已生效。",
       "url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 06:23 EST",
-      "source_timezone": "America/New_York (EST)",
-      "published_at_tw": "2026/11/30 19:23",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_source": "2026-11-30T10:39:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 18:39"
     },
     {
       "title": "俄軍攻擊烏克蘭六州能源設施，冬季電網與東歐安全風險升溫",
       "summary": "烏克蘭官員表示，俄軍攻擊六個地區的能源設施，高壓變電設備受損，九個地區出現停電；波蘭亦因邊境附近無人機事件啟動防空警戒。此事提高冬季電力供應與區域安全風險，但目前不能直接推論全球原油或天然氣供應中斷。",
       "url": "https://www.reuters.com/business/energy/russia-hits-energy-sites-six-ukrainian-regions-officials-say-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 13:17 UTC",
+      "published_at_source": "2026-11-30T13:17:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 21:17",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 21:17"
     },
     {
       "title": "Cyber Monday網購預估成長7%至10%，消費韌性與信用依賴並存",
       "summary": "Adobe Analytics預估美國Cyber Monday線上消費達152億至157億美元，年增7%至10%；先買後付交易額預估超過10億美元。總額顯示促銷季需求仍具韌性，但消費成長同時依賴折扣與分期工具，需留意中低收入家庭購買力及信用消費品質。",
       "url": "https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 13:17 UTC",
+      "published_at_source": "2026-11-30T13:17:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 21:17",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 21:17"
     }
   ],
   "headlines": [
@@ -386,110 +376,90 @@
       "summary": "Alphabet大漲帶動AI相關股票回升，費城半導體指數上漲約2.7%，Anthropic股價上漲16%。但標普500十一大產業中仍有六個收跌，顯示資金回流集中於科技與AI鏈，尚非全面風險偏好擴散。",
       "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 10:34 UTC",
+      "published_at_source": "2026-11-30T10:34:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 18:34",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 18:34"
     },
     {
       "title": "Nvidia強化晶片追蹤與合規管理，出口管制壓力升高",
       "summary": "Nvidia推出Fleet Intelligence追蹤工具，並調整合規與安全主管架構，目標是掌握部署中的GPU流向。黃仁勳本週將接受美國國會閉門問詢及公開聽證；這反映出口管制與晶片轉運議題升溫，不代表已證實公司違法。",
       "url": "https://news.cnyes.com/news/id/6676181",
       "source_name": "鉅亨網",
-      "published_at_source": "2026-11-30 23:12 台北時間",
+      "published_at_source": "2026-11-30T23:12:00+08:00",
       "source_timezone": "Asia/Taipei",
-      "published_at_tw": "2026/11/30 23:12",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 23:12"
     },
     {
       "title": "韓國KOSPI單日大漲6.21%，市場穩定措施支撐科技股反彈",
       "summary": "韓國股市大幅反彈，KOSPI收高6.21%，半導體及大型權值股領漲。政府市場穩定措施與前期急跌後的回補共同推升指數；單日急彈不等於資金面風險完全解除，仍須觀察外資流向與後續成交量。",
       "url": "https://en.yna.co.kr/view/AEN20261130008200320",
       "source_name": "韓聯社",
-      "published_at_source": "2026-11-30 15:35 KST",
+      "published_at_source": "2026-11-30T15:35:00+09:00",
       "source_timezone": "Asia/Seoul (KST)",
-      "published_at_tw": "2026/11/30 14:35",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 14:35"
     },
     {
       "title": "SpaceX與Tesla因合併傳聞走高，尚無正式交易確認",
       "summary": "Reuters報導，兩家公司股價因週末媒體傳出可能接近合併的消息而上漲逾3%。目前仍屬媒體報導與市場傳聞，未見正式交易公告；即使提出方案，仍涉及估值、治理、股東及監管審查，不應當作已簽約交易。",
       "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 10:34 UTC",
+      "published_at_source": "2026-11-30T10:34:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 18:34",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 18:34"
     },
     {
       "title": "Lindblad Expeditions同意以32億美元出售予Advance",
       "summary": "Advance提出全現金收購，企業價值約32億美元，每股41美元，較11月27日收盤溢價26%。董事會已一致通過，但交易仍須股東及監管批准，預計2027年春季完成；未完成前仍存在交易條件與價格落差風險。",
       "url": "https://www.prnewswire.com/news-releases/lindblad-expeditions-announces-agreement-to-be-acquired-by-advance-302952474.html",
       "source_name": "PR Newswire",
-      "published_at_source": "2026-11-30 07:00 ET",
+      "published_at_source": "2026-11-30T07:00:00-05:00",
       "source_timezone": "America/New_York (EST)",
-      "published_at_tw": "2026/11/30 20:00",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 20:00"
     },
     {
       "title": "英國建商Vistry股價重挫75%，擬募資5億英鎊並下修獲利",
       "summary": "Vistry表示將透過約5億英鎊增資降低負債，並警告年度稅前虧損將高於原先預期，主因英國住宅市場急速放緩。股價大跌反映房市需求、資產負債表及再融資風險同時惡化，也拖累同業表現。",
       "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/",
       "source_name": "Reuters",
-      "published_at_source": "2026-11-30 08:21 UTC",
+      "published_at_source": "2026-11-30T08:21:00Z",
       "source_timezone": "UTC",
-      "published_at_tw": "2026/11/30 16:21",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 16:21"
     },
     {
       "title": "CoreWeave籌43億美元Meta合約GPU擔保貸款，母公司信用風險仍高",
       "summary": "CoreWeave安排六年期擔保貸款，利率為基準加325個基點，並以履行Meta合約所部署的GPU作抵押，貸款預期可取得投資級評等。但其2032年公司債價格已低於面額75%、殖利率約16.7%，顯示資產與長約可支撐專案融資，卻未消除母公司槓桿與再融資風險。",
       "url": "https://m.cnyes.com/news/id/6676139",
       "source_name": "鉅亨網",
-      "published_at_source": "2026-11-30 22:12 台北時間",
+      "published_at_source": "2026-11-30T22:12:00+08:00",
       "source_timezone": "Asia/Taipei",
-      "published_at_tw": "2026/11/30 22:12",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 22:12"
     },
     {
       "title": "黃金面臨第三個月下跌，美元與升息預期形成壓力",
       "summary": "Reuters報導現貨金在11月30日一度下跌0.3%至每盎司3,644.16美元，11月累計跌幅約6%。美元走強及市場對美國利率再上調的預期壓抑無息資產；此為新聞報導的盤中現貨行情，並未替代本次Investing.com商品歷史表格缺值。",
       "url": "https://ca.marketscreener.com/news/gold-heads-for-third-monthly-decline-as-interest-rate-outlook-weighs-ce7851dedf8ef02d",
       "source_name": "原始來源",
-      "published_at_source": "2026-11-30 08:52 EST",
+      "published_at_source": "2026-11-30T08:52:00-05:00",
       "source_timezone": "America/New_York (EST)",
-      "published_at_tw": "2026/11/30 21:52",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/11/30 21:52"
     },
     {
-      "title": "Summit Therapeutics肺癌三期試驗達標，股價盤中大漲",
-      "summary": "Summit公布HARMONi-3第三期試驗鱗狀非小細胞肺癌隊列結果，ivonescimab合併化療較Keytruda合併化療延長中位無惡化存活期4個月，風險比0.70。整體存活期仍在追蹤，藥物尚未取得美國及歐洲核准，試驗結果不等於已獲FDA批准。",
-      "url": "https://www.businesswire.com/news/home/20261130005123/en/Ivonescimab-Plus-Chemo-Demonstrates-Statistically-Significant-Clinically-Meaningful-PFS-Improvement",
-      "source_name": "Business Wire",
-      "published_at_source": "2026-11-30 07:00 ET",
-      "source_timezone": "America/New_York (EST)",
-      "published_at_tw": "2026/11/30 20:00",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "title": "歐洲股市11月小幅收黑，AI投資回報疑慮仍壓抑風險偏好",
+      "summary": "STOXX 600週一收在643.92點，11月累計下跌0.4%；晶片股反彈但投資人仍擔心AI資本支出回報與Nvidia國會聽證帶來的監管風險。歐洲相對美股抗跌，但政治與科技估值不確定性仍在。",
+      "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T08:21:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 16:21"
     },
     {
       "title": "WLFI代幣暴跌後，USD1流動性池出現提款壓力",
       "summary": "Yahoo Finance報導，WLFI治理代幣週末跌逾五成，相關USD1借貸池約1.05億美元存款一度幾乎沒有可立即提領流動性；USD1曾短暫跌至0.94美元後回升。發行方稱儲備仍足額，但鏈上數據無法獨立驗證鏈外儲備，屬個別項目抵押品與流動性風險，不能直接外推為整體穩定幣系統性風險。",
       "url": "https://finance.yahoo.com/markets/crypto/articles/trump-backed-wlfi-plunges-usd1-164200301.html",
       "source_name": "Yahoo Finance",
-      "published_at_source": "2026-11-30 11:42 EST",
+      "published_at_source": "2026-11-30T11:42:00-05:00",
       "source_timezone": "America/New_York (EST)",
-      "published_at_tw": "2026/12/01 00:42",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
+      "published_at_tw": "2026/12/01 00:42"
     }
   ],
   "data_quality_notice": "Stage 2 已提交44項觀察，25項可核實、19項來源頁未出現2026-11-30目標日期列；缺值不得以舊日期、其他來源或估值補入。Stage 5應依此狀態評估並保留PARTIAL。",
@@ -513,5 +483,8 @@
     "XLY",
     "XLP",
     "XLV"
-  ]
+  ],
+  "news_window_taipei": "2026-11-30T12:00:00+08:00/2026-12-01T05:34:24+08:00",
+  "warning_note": "Stage 2 PARTIAL：44項行情中25項核實、19項缺少11/30目標日期列。未核實欄位保留空值，不使用舊值或未核准來源補入。",
+  "quality_note": "Stage 4已完成同一Run的新聞與分析；市場資料完整度受19項SOURCE_NO_DATA限制，Stage 5須依Main QA契約如實判定，不得將PARTIAL改寫為PASS。"
 }
