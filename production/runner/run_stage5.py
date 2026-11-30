@@ -23,6 +23,47 @@ def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
     return "REVIEW_READY"
 
 
+def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
+    """Disclose an already verified CNN Fear & Greed backup in Stage 5's rendered text."""
+    record=((fixture_doc.get("risk") or {}).get("fear_greed") or {})
+    source=record.get("source") or {}
+    if str(source.get("verification_status","")).upper()!="BACKUP_VERIFIED":
+        return {"status":"NOT_REQUIRED","reason":"Fear & Greed is not marked BACKUP_VERIFIED"}
+    url=str(source.get("url") or "")
+    role=str(source.get("source_role") or "").upper()
+    if "fgscore.com" in url:
+        provider="FGScore"
+        expected_role="BACKUP_1"
+    elif "fcontext.com" in url:
+        provider="Financial Context"
+        expected_role="BACKUP_2"
+    else:
+        raise ValueError("Stage 5 compatibility adapter found an unapproved Fear & Greed backup URL")
+    if role!=expected_role or provider not in str(source.get("name") or ""):
+        raise ValueError("Stage 5 compatibility adapter found inconsistent Fear & Greed backup identity")
+    raw_score=source.get("backup_source_score_value")
+    if raw_score is None:
+        raise ValueError("Stage 5 compatibility adapter requires the verified backup score")
+    score=str(int(float(raw_score)+0.5))
+    if str(record.get("display") or "").strip()!=score:
+        raise ValueError("Stage 5 compatibility adapter found a backup score/display mismatch")
+    disclosure=f"CNN Fear & Greed 採用{provider}備援，分數{score}"
+    sentiment=str(fixture_doc.get("sentiment") or "")
+    if provider not in sentiment or "備援" not in sentiment or score not in sentiment:
+        fixture_doc["sentiment"]=(sentiment.rstrip()+"；"+disclosure).strip("；")
+    markets=((fixture_doc.get("market_analysis") or {}).get("markets") or {})
+    paragraphs=markets.get("paragraphs")
+    if not isinstance(paragraphs,list) or not paragraphs:
+        raise ValueError("Stage 5 compatibility adapter requires market-analysis paragraphs")
+    if not any("Fear & Greed" in str(p) and provider in str(p) and "備援" in str(p) and score in str(p) for p in paragraphs):
+        target=next((i for i,p in enumerate(paragraphs) if "Fear & Greed" in str(p)),0)
+        paragraphs[target]=str(paragraphs[target]).rstrip()+"；"+disclosure
+    fixture_path.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    return {"status":"APPLIED","provider":provider,"source_role":role,"score":score,
+            "fields":["sentiment","market_analysis.markets.paragraphs"],
+            "source_url":url,"reason":"Render disclosure for an already verified Stage 2 backup observation."}
+
+
 def evaluate_scenario_qa(fixture_doc:dict, strategy_paragraphs:list, builder_scan_receipt:dict, artifact_validation:dict)->dict:
     """Require three scenarios when political findings exist; allow evidenced N/A on a no-material-change scan."""
     scan=fixture_doc.get("political_scan") or {}
@@ -165,6 +206,7 @@ def main():
     except ValueError as exc:
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
+    stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
     summary_points=fixture_doc.get("summary_points") or []
     if len(summary_points)!=3:
         raise SystemExit("Stage 5 editorial QA requires exactly three summary paragraphs")
@@ -285,7 +327,7 @@ def main():
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
-        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
+        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
         "visual_interaction":{"status":"PASS","visual_report":str(visual_report.relative_to(ROOT)),"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
@@ -296,7 +338,7 @@ def main():
     qa_path=run_dir/"qa-sidecar.json"
     qa_path.write_text(json.dumps(qa,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt={"status":stage5_status,"run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
-      "stage_wr_loaded":wr_loaded,
+      "stage_wr_loaded":wr_loaded,"stage5_input_compatibility":stage5_input_compatibility,
       "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding["research_bundle_sha256"],
       "market_snapshot_sha256":editorial_binding["market_snapshot_sha256"],"html_path":str(output.relative_to(ROOT)),"html_sha256":html_sha,
       "render_manifest_sha256":sha(render_path),"qa_sidecar_sha256":sha(qa_path),
