@@ -6,7 +6,6 @@
   "run_id": "TAC-2026-12-01-46517453615",
   "stage1_fixture_sha256": "87b2994b81736b11778b3b3992ed348002e4ab09930cd9c15d0f9de1a3d57ee8",
   "run_context_sha256": "d5e410beb1f65b95fb04476f4781df7c22b54c8a348a8cc3d4351e302f87a5ee8",
-  "stage1_receipt_sha256": "b31c98137c8a68bbf1ab61553eecc4964fe695ef",
   "observations": [
     {
       "group": "global_markets",
