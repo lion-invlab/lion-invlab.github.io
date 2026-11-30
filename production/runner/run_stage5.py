@@ -58,7 +58,7 @@ def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
     if not any("Fear & Greed" in str(p) and provider in str(p) and "備援" in str(p) and score in str(p) for p in paragraphs):
         target=next((i for i,p in enumerate(paragraphs) if "Fear & Greed" in str(p)),0)
         paragraphs[target]=str(paragraphs[target]).rstrip()+"；"+disclosure
-    fixture_path.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    fixture_path.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return {"status":"APPLIED","provider":provider,"source_role":role,"score":score,
             "fields":["sentiment","market_analysis.markets.paragraphs"],
             "source_url":url,"reason":"Render disclosure for an already verified Stage 2 backup observation."}
