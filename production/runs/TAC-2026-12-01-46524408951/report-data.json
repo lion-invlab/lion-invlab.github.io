@@ -1494,7 +1494,9 @@
     "forward_pe": "待核實",
     "interpretation": "本 Run 未取得可驗證的 FactSet S&P 500 財報健康快照；混合 EPS／營收成長、優於預期比率、平均超預期幅度及 Forward P/E 均不填入推估值，待取得來源原始資料後更新。",
     "data_status": "NOT_AVAILABLE",
-    "note": "所有欄位均明確標示待核實，並非 FactSet 已發布數據。"
+    "note": "所有欄位均明確標示待核實，並非 FactSet 已發布數據。 Mag 7 與其他 493 家公司 EPS 成長率亦無可驗證快照，明確標示待核實。",
+    "mag7_eps_growth": "待核實",
+    "other_493_eps_growth": "待核實"
   },
   "report_layer_earnings_actuals": [],
   "news_cutoff_taipei": "2026-12-01 06:31",
