@@ -134,6 +134,13 @@
           "to_blob_sha": "759e312b47f4b5246fb6a378010c3dbf8ae71334",
           "scope": "STAGE_5_ONLY",
           "reason": "Record explicit owner approval of the exact Builder blob for this Run only; validation evidence for the previous Builder SHA is retained as historical and is not represented as validation of the new SHA."
+        },
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "69449e7c8128deb140b5d35d132846bc793f29a1",
+          "to_blob_sha": "26733efe27485ef1238f50b92c019bbad41fab3a",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Create an isolated Stage 5 Builder input copy that normalizes the legacy observation list into the Builder's object contract; preserve the original Stage 1-4 report-data.json and record the adapted input SHA in the render manifest."
         }
       ],
       "approval": {
