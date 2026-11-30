@@ -671,6 +671,11 @@ def set_market_observation(node, title, value):
         title = str(value.get("heading") or title)
         raw = str(value.get("text") or "").strip()
         points = value.get("points") or []
+    elif isinstance(value, list):
+        # Legacy Main fixture contract: a list of current focus observations.
+        # Render as one joined text block and remove unused mother-template slots.
+        raw = "；".join(str(item).strip() for item in value if str(item).strip())
+        points = []
     else:
         raw = str(value or "").strip()
         points = []
@@ -712,7 +717,17 @@ def set_market_observation(node, title, value):
     point_slots = [item for item in node.find_all("b") if item is not heading]
     # The weekday mother has five additional labeled slots; Monday's mother
     # intentionally has only the single summary slot.
-    if point_slots and points:
+    if point_slots and isinstance(value, list):
+        for label_node in point_slots:
+            content = label_node.next_sibling
+            if getattr(content, "name", None) == "br":
+                content = content.next_sibling
+            while isinstance(content, NavigableString) and not str(content).strip():
+                content = content.next_sibling
+            if isinstance(content, NavigableString):
+                content.extract()
+            label_node.extract()
+    elif point_slots and points:
         if len(point_slots) != len(points):
             raise ValueError(f"market observation point count {len(points)} does not match mother slots {len(point_slots)}")
         for label_node, point in zip(point_slots, points):
