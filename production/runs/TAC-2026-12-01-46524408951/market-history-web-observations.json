@@ -1687,7 +1687,7 @@
     "probabilities": [],
     "reason": "The exact Investing.com Fed Rate Monitor URL was opened twice. Both reads exposed only an iframe shell and no readable target meeting, current target range, Taiwan update time, or probability table. No substitute source was used.",
     "web_reader_ref": "turn732738view3",
-    "web_line_start": 0,
-    "web_line_end": 1
+    "web_line_start": null,
+    "web_line_end": null
   }
 }
