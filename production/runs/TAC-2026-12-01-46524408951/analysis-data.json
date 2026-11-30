@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-01-46524408951",
+  "report_date": "2026-12-01",
+  "market_snapshot_sha256": "f0f1deadcd41fc592d85682c1af9dcce1e86298716ea4ce187c2bd8ffe79dd54",
+  "research_bundle_sha256": "f3fe5af5401adeb713464321027c009d79555c95fd5380c14f0637a1176613c5",
+  "summary_points": [
+    {
+      "label": "科技反彈領跑，但不是全面風險偏好回歸",
+      "text": "11/30 美股以科技與半導體領漲：那斯達克綜合指數上漲 1.45%、費半上漲 2.74%，標普 500 上漲 0.55%；道瓊僅漲 0.13%，羅素 2000 微跌 0.04%。產業 ETF 中 XLK 上漲 1.06%，但必需消費 XLP 下跌 1.59%，顯示資金集中於成長與 AI 相關族群，市場廣度尚未確認。"
+    },
+    {
+      "label": "景氣數據呈現供給改善、需求仍弱的分化",
+      "text": "中國 11 月製造業 PMI 為 49.4，生產指數回到 50.5，但新訂單仍為 49.4；加拿大第三季 GDP 季增 0.5%，低於前季修訂後的 1.0%，9 月月度 GDP 亦下滑 0.3%。市場本週將轉向美國 ISM、JOLTS、ADP 與週五非農，確認成長韌性是否足以支撐更高利率。"
+    },
+    {
+      "label": "維持選擇性風險承擔，不追價；利率與資料缺口要列入風控",
+      "text": "VIX 降至 21.96，但 CNN Fear & Greed 僅 30、仍處 Fear；MOVE 在本 Run 快照中仍為待核實，FedWatch 讀取失敗，沒有可用的會議機率。聯準會現行目標區間經官方核實為 3.75%–4.00%，下次會議為 12/8–9。策略以保留核心部位、等待市場廣度與就業數據確認後分批調整為主。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "中國官方製造業 PMI 仍在收縮區間，生產回到擴張但新訂單未改善",
+      "summary": "11 月製造業 PMI 為 49.4，較前月僅升 0.1；生產指數回升至 50.5，但新訂單維持 49.4，非製造業商務活動指數為 49.7。訊號偏向供給端改善，內需與訂單仍弱，不能將單月生產回升解讀為全面復甦。",
+      "source": "中國政府網／新華社（轉述國家統計局）",
+      "url": "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
+      "published_at": "2026-11-30T14:21:00+08:00",
+      "published_timezone": "Asia/Shanghai",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn454827view2"
+    },
+    {
+      "title": "加拿大第三季 GDP 季增 0.5%，9 月月度 GDP 下滑 0.3%",
+      "summary": "加拿大第三季實質 GDP 季增 0.5%，低於第二季修訂後的 1.0%；9 月產業 GDP 月減 0.3%，10 月初估則月增 0.2%。季度放緩與 10 月初步反彈並存，不能單憑一個月數據判定景氣重新加速。",
+      "source": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+      "published_at": "2026-11-30T08:30:00-05:00",
+      "published_timezone": "America/Toronto",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn779591view1"
+    },
+    {
+      "title": "義大利 11 月 HICP 年增維持 5.6%，核心通膨放緩",
+      "summary": "義大利調和消費者物價指數 11 月月減 0.3%，年增率維持 5.6%，符合 Reuters 調查中位數；排除能源與生鮮食品的核心 HICP 年增由 2.0% 降至 1.8%。整體通膨仍高，但核心壓力略為緩和，需與歐元區其他國家數據合併判讀。",
+      "source": "Reuters（Yahoo News Malaysia 同步刊載）",
+      "url": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
+      "published_at": "2026-11-30T10:28:00Z",
+      "published_timezone": "UTC",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn836544search8"
+    },
+    {
+      "title": "美國發布企業在中國營運風險警示，聚焦資產、智財與人員風險",
+      "summary": "美國國務院、國土安全部及美國貿易代表署聯合警示，指出中國自 4 月以來的六項法令可能提高外商實體與智慧財產權、企業高層及員工面臨的風險。此舉不是新制裁，但會提高企業在中國供應鏈、盡職調查、智財保護及人員派駐的合規成本。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+      "published_at": "2026-11-30T15:09:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn665749view0"
+    },
+    {
+      "title": "輝達加強晶片追蹤與出口合規，國會審查升高治理壓力",
+      "summary": "輝達表示將要求部分美國境外 AI 雲端業者使用 Fleet Intelligence，核驗晶片身分與部署位置，並新增法遵、資安及國家安全職務；Reuters 指出相關職務將向執行長及董事會匯報。措施顯示出口管制正由出貨許可延伸至部署後追蹤，對跨境算力供應與雲端業者增加合規要求。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+      "published_at": "2026-11-30T14:06:00Z",
+      "published_timezone": "UTC",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn270687view6"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "歐股收平、11 月小幅收低；西班牙選後政治組合牽動銀行與房市",
+      "summary": "Reuters 報導 STOXX 600 收在 643.92，11 月跌 0.4%；西班牙人民黨勝選後可能與 Vox 組閣，市場關注銀行暴利稅與政策方向。英國建商 Vistry 因擬募資約 5 億英鎊並下修展望，股價重挫約 75%，顯示融資壓力仍在個別房市與企業資產負債表中發酵。",
+      "source": "Reuters（Investing.com 刊載）",
+      "url": "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
+      "published_at": "2026-11-30T03:23:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn779591view3"
+    },
+    {
+      "title": "亞股收盤：台股大漲 4.61%、韓股政策支撐下強彈",
+      "summary": "鉅亨網報導台灣加權指數上漲 4.61%，日經重返 6 萬點，韓國 KOSPI 大漲；韓國主管機關與金融業同意擴大市場穩定基金，但擴大後金額尚未公布，也不能將承諾出資等同基金已進場。台股尾盤大量亦須與 MSCI 權重調整分開判讀，不能直接推論外資淨流入。",
+      "source": "鉅亨網／優分析",
+      "url": "https://news.cnyes.com/news/id/6675510",
+      "published_at": "2026-11-30T15:00:00+08:00",
+      "published_timezone": "Asia/Taipei",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn270687view3"
+    },
+    {
+      "title": "美股早盤 AI 股續彈，費半領漲但 11 月仍面臨月線重挫",
+      "summary": "鉅亨網 22:40 台北時間報導，道瓊、那斯達克、標普與費半盤初同步走高；市場同時關注本週美國就業數據與 Fed 路徑。報導提及 Amazon 黑五消費與 Tesla／SpaceX 合併傳聞，後者屬媒體引述消息人士的未確認報導，不應當作已簽約交易。",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6675733",
+      "published_at": "2026-11-30T22:40:00+08:00",
+      "published_timezone": "Asia/Taipei",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn605792search12"
+    },
+    {
+      "title": "美國 Cyber Monday 線上消費預估達 152 億至 157 億美元",
+      "summary": "Adobe Analytics 預估美國 Cyber Monday 線上消費年增 7% 至 10%，高於先前預估；五天感恩節購物期支出可能超過 475 億美元。消費總量仍有韌性，但 Reuters 指出高收入家庭與低中收入家庭的消費體感分化，不能只用總額推論所有消費族群均強。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/",
+      "published_at": "2026-11-30T08:17:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn665749view1"
+    },
+    {
+      "title": "德國 10 月零售銷售僅月增 0.5%，低於市場預期",
+      "summary": "Reuters 調查原預期月增 1.5%，實際僅 0.5%，部分抵銷 9 月 1.8% 跌幅；非食品零售回升較明顯，食品零售則下降。數據顯示德國家庭消費仍謹慎，聖誕購物季能否轉化為更廣泛內需復甦仍待觀察。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/",
+      "published_at": "2026-11-30T03:47:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn836544search1"
+    },
+    {
+      "title": "巴西 10 月公債餘額增加 1.25%，利息支出為主要推力",
+      "summary": "巴西公共債務升至 9.501 兆雷亞爾，月增 1.25%；當月利息支出 1,132 億雷亞爾，是債務增加的主要因素。此事凸顯高利率環境對財政利息負擔的累積效果，需觀察債務成本與融資需求是否進一步壓縮財政空間。",
+      "source": "Reuters（Yahoo Finance 刊載）",
+      "url": "https://finance.yahoo.com/economy/policy/articles/brazils-public-debt-october-interest-180750067.html",
+      "published_at": "2026-11-30T13:07:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn836544search3"
+    },
+    {
+      "title": "義大利 11 月通膨：HICP 年增 5.6%，核心通膨回落至 1.8%",
+      "summary": "義大利 HICP 年增率與前月持平，核心通膨略降；數據可作為歐元區通膨分布的一部分，但不是整個歐元區的總體讀數。投資人仍需等待歐元區整體數據及各國差異，評估 ECB 後續利率路徑。",
+      "source": "Reuters（Yahoo News Malaysia 刊載）",
+      "url": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
+      "published_at": "2026-11-30T10:28:00Z",
+      "published_timezone": "UTC",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn836544search8"
+    },
+    {
+      "title": "美國對中國商業環境發出警示，未同步宣布新制裁",
+      "summary": "美方列出企業資產、智慧財產權及人員往返風險，並稱將與受影響企業及其他政府溝通。短期影響主要是風險揭露與企業合規、供應鏈配置成本上升，尚不能直接等同新一輪關稅或出口禁令。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+      "published_at": "2026-11-30T15:09:00-05:00",
+      "published_timezone": "America/New_York",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn665749view0"
+    },
+    {
+      "title": "輝達強化晶片位置追蹤，AI 算力跨境使用監管延伸至部署後",
+      "summary": "Fleet Intelligence 將核驗境外資料中心晶片的真實性與位置，輝達稱目前追蹤超過 10 萬顆 AI 晶片。這不是單純的新品發布，而是出口管制執行機制深化；雲端服務商與跨境算力供應鏈可能面臨更高合規成本。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+      "published_at": "2026-11-30T14:06:00Z",
+      "published_timezone": "UTC",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn270687view6"
+    },
+    {
+      "title": "原油 11 月仍將錄得 6 月以來首次月跌，供應與地緣風險拉鋸",
+      "summary": "Reuters 報導中東產油國持續出口，儘管荷姆茲海峽船舶事件與沙烏地能源設施風險升高，市場仍評估短期供應流量未明顯中斷；油價因此面臨需求／供應寬鬆與地緣風險溢價拉鋸。注意此篇反映盤中及月度趨勢，與本 Run 期貨結算價不同口徑。",
+      "source": "Reuters（Yahoo News Malaysia 刊載）",
+      "url": "https://malaysia.news.yahoo.com/oil-gains-but-heads-first-monthly-loss-041909534.html",
+      "published_at": "2026-11-30T16:29:00Z",
+      "published_timezone": "UTC",
+      "checked_at": "2026-12-01T07:02:00+08:00",
+      "evidence": "turn698125search1"
+    }
+  ],
+  "market_analysis": {
+    "political": "美中科技與商業規則摩擦升高。美國政府對企業在中國營運風險發出正式警示，列出資產、智財與人員風險，但本次並未同步宣布新制裁；輝達晶片流向中國的國會調查，將出口管制與企業治理推到政策焦點。歐洲方面，西班牙人民黨勝選後可能與 Vox 組成多數，市場關注銀行稅與財政政策方向；目前仍屬組閣協商，不能視為政策已落地。中東方面，荷姆茲海峽與沙烏地能源設施風險仍在，但截至新聞截點，已查到的報導同時指出區域產油國仍持續出口，尚無證據可宣稱全球供應已實質中斷。",
+    "policy_industry": "美國晶片出口監管正由出口許可延伸至部署後追蹤。輝達提出 Fleet Intelligence，要求部分境外 AI 雲端業者核驗晶片身分與位置，並新增法遵、資安及國家安全管理職務；可能增加 neocloud、資料中心與跨境算力供應鏈的合規成本，也使晶片供應、雲端租用與資料中心部署更受地緣政策限制。中國 PMI 顯示高技術製造業仍擴張，但整體製造業新訂單未改善；政策投資可支撐生產，尚未證明終端需求已同步復甦。企業層面，需追蹤 AI 資本支出是否轉化為可持續收入、現金流與融資能力；目前資料不足以推論整個 AI 融資鏈已發生系統性問題。",
+    "macro": "中國製造業 PMI 49.4 仍低於 50，生產回升至 50.5 但新訂單 49.4，反映供給端改善快於需求。加拿大第三季 GDP 季增 0.5%，第二季修訂為 1.0%，9 月產業 GDP 月減 0.3%，10 月初估月增 0.2%，景氣呈現先弱後回穩。義大利 HICP 年增 5.6% 持平，核心 HICP 降至 1.8%，歐洲通膨分項不一。美國本週焦點為 ISM 製造業、JOLTS、ADP 與 11 月非農；若就業與價格分項再度偏強，將提高市場對高利率維持更久的敏感度。Fed 官方現行目標區間為 3.75%–4.00%，下一次會議 12/8–9；本 Run 的 FedWatch iframe 無法讀取，故不提供維持、升息或降息機率，也不以其他市場估值替代官方工具讀數。",
+    "markets": "11/30 美股上漲由科技股帶動：Nasdaq +1.45%、SOX +2.74%、S&P 500 +0.55%，但 Russell 2000 -0.04%，顯示中小型股未同步確認。11 個產業 ETF 中 XLK +1.06%、XLC +1.66%、XLI +0.84%、XLE +0.89%，而 XLP -1.59%、XLRE -1.02%、XLF -0.51%，輪動仍偏向成長與景氣敏感族群。美債 2 年殖利率 4.760%（+4.6bp），10 年 4.956%（+1.4bp），30 年 5.337%（+0.9bp），短端升幅較大；美元指數 +0.37%，美元兌日圓 159.61。VIX -7.77% 至 21.96，但 Fear & Greed 為 30（Fear）；MOVE 未核實，不能宣稱債券波動同步下降。WTI -0.54%、Brent +0.61%，金銀下跌，反映商品分化而非單一通膨交易。",
+    "strategy": "採取「保留核心、控制追價、等待廣度確認」策略。第一，已有大型科技與半導體核心部位者，以持有並設定單一個股／產業曝險上限為主，不因單日反彈追買高波動標的。第二，若 Nasdaq 與 SOX 延續相對強勢、上漲家數擴大且 Russell 2000 開始跟漲，再分批增加風險資產；若指數上漲但等權／小型股持續落後，維持低於滿倉的風險預算。第三，週五非農與本週 ISM、JOLTS 若顯示就業或價格壓力再升，優先降低高估值、長久期及高槓桿部位，避免把短端殖利率上行視為無關訊號。第四，若科技股跌破 11/30 反彈日低點且半導體領跌，視為反彈失效訊號，先降低高 beta 曝險；若回檔時成交量收斂、廣度改善且殖利率回落，再分段恢復。FedWatch 與 MOVE 尚有資料缺口，相關債券波動與政策機率不得作為已確認交易訊號。"
+  },
+  "political_scan": {
+    "us_policy": "美國政府對在中國營運企業發布風險警示，涉及資產、智慧財產權與人員風險；該公告未伴隨新制裁。輝達晶片出口與國會調查仍在進行，週二閉門訪談、週四參院銀行委員會聽證是後續政策觀察點。",
+    "us_china": "美中科技摩擦由晶片出口許可延伸到第三地雲端存取、部署後追蹤及企業在中國的法律風險。美方警示是風險揭露，不等於新關稅或禁令；後續需確認是否轉化為正式法規、國會立法或執法行動。",
+    "geopolitics": "中東荷姆茲海峽航運及沙烏地能源設施仍有安全風險，市場同時觀察產油國實際出口流量；目前不把攻擊報導直接等同供應中斷。俄烏、台海與朝鮮半島在本次截稿窗口未取得足以確認重大新政策變化的資料。",
+    "trade_sanctions": "美方三個部門聯合警示中國營商風險，重點為六項中國法令、企業資產與智財權、人員往返及遵守美國出口管制可能引發的風險；本次沒有宣布新的對中制裁。輝達提出晶片追蹤措施，顯示出口管制監督機制更細化。",
+    "major_economies": "西班牙選舉後人民黨與 Vox 的組閣談判可能影響銀行稅及財政政策，但尚未形成新政府政策。中國 PMI 仍低於 50；加拿大 Q3 GDP 成長放慢；義大利 HICP 持平而核心通膨回落。日本央行政策訊號有市場關注，但本報告新聞窗口內未採用窗口外的植田發言報導。",
+    "energy_resources": "中東產油國持續出口、荷姆茲海峽事件風險與沙烏地能源設施安全形成供需拉鋸。WTI 下跌而 Brent 上漲，不能只用單一油價推論供應衝擊。中國官方 PMI 顯示原材料購進價格與出廠價格指數下降，仍須追蹤能源與金屬成本是否傳導至工業品價格。"
+  },
+  "core_observation": [
+    {
+      "title": "科技領漲是否擴散",
+      "signal": "Nasdaq 與 SOX 強於 Dow、Russell 2000；XLK、XLC 上漲而 XLP、XLRE 下跌。",
+      "confirm": "後續交易日 Russell 2000、等權指數與上漲家數同步改善。",
+      "invalidation": "科技指數轉弱且小型股仍落後，代表反彈缺乏廣度。"
+    },
+    {
+      "title": "短端利率與 Fed 數據風險",
+      "signal": "2 年殖利率上升 4.6bp，高於 10 年與 30 年；本週美國就業及製造業數據密集。",
+      "confirm": "就業與 ISM 價格分項降溫，短端殖利率回落。",
+      "invalidation": "就業／價格數據再度偏強，短端殖利率續升。"
+    },
+    {
+      "title": "風險情緒是否真正修復",
+      "signal": "VIX 降至 21.96，但 Fear & Greed 僅 30；MOVE 仍待核實。",
+      "confirm": "恐懼指數回升、VIX 續降且債券波動資料補齊。",
+      "invalidation": "股市再度回檔或波動指標反彈，顯示情緒修復短暫。"
+    },
+    {
+      "title": "美中科技管制落地程度",
+      "signal": "美方企業風險警示與輝達晶片追蹤措施同步升高。",
+      "confirm": "國會聽證後出現正式法案、BIS 規則或明確執法要求。",
+      "invalidation": "若後續僅停留在聲明與企業自律，實際供應鏈影響可能低於市場擔憂。"
+    }
+  ],
+  "observation": [
+    "Nasdaq、SOX 是否延續領先，並由 Russell 2000 與等權指數確認市場廣度。",
+    "2 年期美債殖利率是否因 ISM、JOLTS、ADP 與非農而續升或回落。",
+    "中國 PMI 新訂單與非製造業活動能否回到 50 以上，確認需求端改善。",
+    "MOVE 與 FedWatch 本次未取得可讀資料，相關欄位保留待核實，不以推估值填補。"
+  ],
+  "key_levels": [
+    {
+      "name": "標普 500",
+      "value": "7,337.48",
+      "context": "11/30 收盤；觀察能否守住反彈日低點及後續廣度。"
+    },
+    {
+      "name": "那斯達克綜合指數",
+      "value": "24,479.21",
+      "context": "11/30 收盤；科技股領漲延續與否的觀察基準。"
+    },
+    {
+      "name": "費城半導體指數",
+      "value": "9,438.8",
+      "context": "11/30 收盤；若半導體轉弱且跌破反彈日低點，反彈可能失效。"
+    },
+    {
+      "name": "美國 2 年期公債殖利率",
+      "value": "4.760%",
+      "context": "11/30；短端利率對 Fed 預期較敏感。"
+    }
+  ],
+  "market_comments": {
+    "overall": "科技與半導體領漲的修復盤，尚未形成全面風險偏好回歸。",
+    "equities": "大型科技強於小型股，產業輪動偏向成長與景氣敏感族群。",
+    "rates": "短端殖利率升幅較大；FedWatch 未讀取，不提供政策機率。",
+    "fx": "美元指數上升，美元兌日圓維持高位；留意美日政策分歧與干預風險。",
+    "commodities": "WTI 與 Brent 方向分歧，金銀下跌，商品未形成單向通膨訊號。",
+    "risk": "VIX 下滑但 Fear & Greed 仍在 Fear；MOVE 未核實。"
+  },
+  "earnings_health": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。",
+  "news_cutoff_taipei": "2026-12-01T06:31:35+08:00",
+  "news_window_taipei": "2026-11-30T12:00:00+08:00 至 2026-12-01T06:31:35+08:00"
+}
