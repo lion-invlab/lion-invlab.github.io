@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-01-46517453615",
+  "report_date": "2026-12-01",
+  "market_snapshot_sha256": "34c36995326a082a73480472487093369ac97ba51779491753f6375e590547f2",
+  "research_bundle_sha256": "1f77387189536f168b296aee772f58930c196bb111fd9bbb09d256574b9cd8a8",
+  "summary_points": [
+    {
+      "label": "盤面主軸",
+      "text": "AI與半導體帶動美股反彈，但漲勢仍集中在大型科技股；羅素2000接近平盤，標普產業內部仍有多數類股下跌，資金回流尚未形成全面擴散。"
+    },
+    {
+      "label": "核心矛盾",
+      "text": "短天期美債殖利率上行、長端回落，美元對歐元與英鎊偏強；FedWatch對12月9日會議幾乎完全定價升息，市場情緒改善但折現率壓力仍在。"
+    },
+    {
+      "label": "操作立場",
+      "text": "中國製造業PMI仍在收縮區，加拿大成長降速，出口管制與地緣風險未退。以高品質核心持倉為主，不追單日反彈；本次19項行情缺少11月30日歷史列，未核實項目不補值。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "加拿大第三季GDP年化成長2.2%，較前季明顯降速",
+      "summary": "加拿大第三季GDP年化成長2.2%，低於第二季修正後的4.1%，但高於加拿大央行先前預估的2%。政府支出仍是主要支撐，企業設備投資轉弱；9月GDP月減0.3%，10月初值預估回升0.2%。整體呈現成長降溫而非衰退，市場開始提高12月升息機率。",
+      "url": "https://www.reuters.com/world/americas/canadas-third-quarter-gdp-grows-22-led-by-government-business-spending-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T13:36:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 21:36"
+    },
+    {
+      "title": "美國發布中國商業風險警示，企業營運與供應鏈盡職調查成本上升",
+      "summary": "美國國務院、國土安全部及美國貿易代表辦公室聯合警示，指出中國自4月以來發布的六項規定提高企業遭刑事追訴、資產查封及出入境限制的風險。美方明確表示本次並未同步祭出新制裁，性質是官方風險提示；企業需重新評估智慧財產保護、供應鏈與人員往來。",
+      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T20:08:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/12/01 04:08"
+    },
+    {
+      "title": "西班牙選舉改變組閣版圖，人民黨可能尋求與Vox合作",
+      "summary": "西班牙人民黨在國會選舉取得最多席次，預期將與右翼Vox協商組閣；社會黨領袖桑切斯宣布辭去黨魁職務。組閣尚未完成，移民、能源、財政及氣候政策是否轉向仍待談判，現階段應視為政治版圖變化，而非新政策已生效。",
+      "url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T10:39:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 18:39"
+    },
+    {
+      "title": "俄軍攻擊烏克蘭六州能源設施，冬季電網與東歐安全風險升溫",
+      "summary": "烏克蘭官員表示，俄軍攻擊六個地區的能源設施，高壓變電設備受損，九個地區出現停電；波蘭亦因邊境附近無人機事件啟動防空警戒。此事提高冬季電力供應與區域安全風險，但目前不能直接推論全球原油或天然氣供應中斷。",
+      "url": "https://www.reuters.com/business/energy/russia-hits-energy-sites-six-ukrainian-regions-officials-say-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T13:17:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 21:17"
+    },
+    {
+      "title": "Cyber Monday網購預估成長7%至10%，消費韌性與信用依賴並存",
+      "summary": "Adobe Analytics預估美國Cyber Monday線上消費達152億至157億美元，年增7%至10%；先買後付交易額預估超過10億美元。總額顯示促銷季需求仍具韌性，但消費成長同時依賴折扣與分期工具，需留意中低收入家庭購買力及信用消費品質。",
+      "url": "https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T13:17:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 21:17"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "美股AI與大型科技股反彈，但標普產業廣度仍偏窄",
+      "summary": "Alphabet大漲帶動AI相關股票回升，費城半導體指數上漲約2.7%，Anthropic股價上漲16%。但標普500十一大產業中仍有六個收跌，顯示資金回流集中於科技與AI鏈，尚非全面風險偏好擴散。",
+      "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T10:34:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 18:34"
+    },
+    {
+      "title": "Nvidia強化晶片追蹤與合規管理，出口管制壓力升高",
+      "summary": "Nvidia推出Fleet Intelligence追蹤工具，並調整合規與安全主管架構，目標是掌握部署中的GPU流向。黃仁勳本週將接受美國國會閉門問詢及公開聽證；這反映出口管制與晶片轉運議題升溫，不代表已證實公司違法。",
+      "url": "https://news.cnyes.com/news/id/6676181",
+      "source_name": "鉅亨網",
+      "published_at_source": "2026-11-30T23:12:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "published_at_tw": "2026/11/30 23:12"
+    },
+    {
+      "title": "韓國KOSPI單日大漲6.21%，市場穩定措施支撐科技股反彈",
+      "summary": "韓國股市大幅反彈，KOSPI收高6.21%，半導體及大型權值股領漲。政府市場穩定措施與前期急跌後的回補共同推升指數；單日急彈不等於資金面風險完全解除，仍須觀察外資流向與後續成交量。",
+      "url": "https://en.yna.co.kr/view/AEN20261130008200320",
+      "source_name": "韓聯社",
+      "published_at_source": "2026-11-30T15:35:00+09:00",
+      "source_timezone": "Asia/Seoul (KST)",
+      "published_at_tw": "2026/11/30 14:35"
+    },
+    {
+      "title": "SpaceX與Tesla因合併傳聞走高，尚無正式交易確認",
+      "summary": "Reuters報導，兩家公司股價因週末媒體傳出可能接近合併的消息而上漲逾3%。目前仍屬媒體報導與市場傳聞，未見正式交易公告；即使提出方案，仍涉及估值、治理、股東及監管審查，不應當作已簽約交易。",
+      "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T10:34:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 18:34"
+    },
+    {
+      "title": "Lindblad Expeditions同意以32億美元出售予Advance",
+      "summary": "Advance提出全現金收購，企業價值約32億美元，每股41美元，較11月27日收盤溢價26%。董事會已一致通過，但交易仍須股東及監管批准，預計2027年春季完成；未完成前仍存在交易條件與價格落差風險。",
+      "url": "https://www.prnewswire.com/news-releases/lindblad-expeditions-announces-agreement-to-be-acquired-by-advance-302952474.html",
+      "source_name": "PR Newswire",
+      "published_at_source": "2026-11-30T07:00:00-05:00",
+      "source_timezone": "America/New_York (EST)",
+      "published_at_tw": "2026/11/30 20:00"
+    },
+    {
+      "title": "英國建商Vistry股價重挫75%，擬募資5億英鎊並下修獲利",
+      "summary": "Vistry表示將透過約5億英鎊增資降低負債，並警告年度稅前虧損將高於原先預期，主因英國住宅市場急速放緩。股價大跌反映房市需求、資產負債表及再融資風險同時惡化，也拖累同業表現。",
+      "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T08:21:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 16:21"
+    },
+    {
+      "title": "CoreWeave籌43億美元Meta合約GPU擔保貸款，母公司信用風險仍高",
+      "summary": "CoreWeave安排六年期擔保貸款，利率為基準加325個基點，並以履行Meta合約所部署的GPU作抵押，貸款預期可取得投資級評等。但其2032年公司債價格已低於面額75%、殖利率約16.7%，顯示資產與長約可支撐專案融資，卻未消除母公司槓桿與再融資風險。",
+      "url": "https://m.cnyes.com/news/id/6676139",
+      "source_name": "鉅亨網",
+      "published_at_source": "2026-11-30T22:12:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "published_at_tw": "2026/11/30 22:12"
+    },
+    {
+      "title": "黃金面臨第三個月下跌，美元與升息預期形成壓力",
+      "summary": "Reuters報導現貨金在11月30日一度下跌0.3%至每盎司3,644.16美元，11月累計跌幅約6%。美元走強及市場對美國利率再上調的預期壓抑無息資產；此為新聞報導的盤中現貨行情，並未替代本次Investing.com商品歷史表格缺值。",
+      "url": "https://ca.marketscreener.com/news/gold-heads-for-third-monthly-decline-as-interest-rate-outlook-weighs-ce7851dedf8ef02d",
+      "source_name": "原始來源",
+      "published_at_source": "2026-11-30T08:52:00-05:00",
+      "source_timezone": "America/New_York (EST)",
+      "published_at_tw": "2026/11/30 21:52"
+    },
+    {
+      "title": "歐洲股市11月小幅收黑，AI投資回報疑慮仍壓抑風險偏好",
+      "summary": "STOXX 600週一收在643.92點，11月累計下跌0.4%；晶片股反彈但投資人仍擔心AI資本支出回報與Nvidia國會聽證帶來的監管風險。歐洲相對美股抗跌，但政治與科技估值不確定性仍在。",
+      "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/",
+      "source_name": "Reuters",
+      "published_at_source": "2026-11-30T08:21:00Z",
+      "source_timezone": "UTC",
+      "published_at_tw": "2026/11/30 16:21"
+    },
+    {
+      "title": "WLFI代幣暴跌後，USD1流動性池出現提款壓力",
+      "summary": "Yahoo Finance報導，WLFI治理代幣週末跌逾五成，相關USD1借貸池約1.05億美元存款一度幾乎沒有可立即提領流動性；USD1曾短暫跌至0.94美元後回升。發行方稱儲備仍足額，但鏈上數據無法獨立驗證鏈外儲備，屬個別項目抵押品與流動性風險，不能直接外推為整體穩定幣系統性風險。",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/trump-backed-wlfi-plunges-usd1-164200301.html",
+      "source_name": "Yahoo Finance",
+      "published_at_source": "2026-11-30T11:42:00-05:00",
+      "source_timezone": "America/New_York (EST)",
+      "published_at_tw": "2026/12/01 00:42"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美國政府對企業發布中國營運風險警示，列出刑事追訴、資產查封及人員出入境限制等風險。美方明確表示這次沒有新增制裁，應理解為官方風險提示與政策訊號，而不是新的法律禁令；企業將面臨更高的法遵、盡職調查與供應鏈配置成本。",
+        "西班牙選舉使人民黨與Vox組閣協商成為焦點，若右派合作成形，移民、能源及財政政策可能轉向，但政府尚未組成、政策尚未實施。歐洲市場對政治風險的反應仍以預期與風險溢價為主，不應提前把競選承諾視為已生效政策。",
+        "俄軍攻擊烏克蘭能源設施，使冬季電網與東歐安全風險升高。這會增加區域電力供應、重建支出與安全風險溢價；但現有資料未證實全球原油或天然氣供應中斷，且本次能源期貨歷史列缺漏，不能把地緣風險直接換算成商品價格結論。"
+      ],
+      "sources": [
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 20:08 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "美國官方商業風險警示；明確未伴隨新制裁。"
+        },
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30T10:39:00Z",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "西班牙選舉結果與組閣協商，政策尚未落地。"
+        },
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/business/energy/russia-hits-energy-sites-six-ukrainian-regions-officials-say-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 13:17 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "烏克蘭能源設施遭攻擊，屬已報導安全事件。"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "美國國會本週將就Nvidia對中出口、晶片轉運及國安風險問詢黃仁勳；Nvidia也強化GPU流向追蹤與合規管理。這反映政策審查正從出口許可延伸至部署後的終端用途與流向，可能提高雲端業者及跨國客戶的稽核成本，但目前不等於所有高階GPU出口許可已被撤銷。",
+        "AI資料中心資本支出正進入融資結構檢驗階段。CoreWeave以Meta長約下部署的GPU作抵押籌措43億美元六年期貸款，利差約325bp，預期可取得投資級評等；但母公司2032年債券價格低於面額75%、殖利率約16.7%，顯示專案抵押品與客戶合約信用，和母公司整體信用風險可以明顯分化。",
+        "對半導體、雲端與資料中心供應鏈，關鍵不只是GPU出貨或訂單金額，而是客戶承諾是否具約束力、預付款及最低採購條款、GPU殘值與折舊、資料中心利用率、債務償還覆蓋率及再融資成本。若長約現金流足以覆蓋專案融資，資產層融資仍可運作；若客戶延後部署或GPU利用率下降，抵押品價值與債務服務能力會同步承壓。"
+      ],
+      "sources": [
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/world/china/nvidias-rough-and-tumble-reputation-washington-wont-help-it-with-lawmakers-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 20:34 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "黃仁勳本週將面對國會問詢與聽證，出口管制及晶片轉運成焦點。"
+        },
+        {
+          "source_name": "鉅亨網",
+          "source_url": "https://news.cnyes.com/news/id/6676181",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 23:12 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "Nvidia強化GPU流向追蹤與內部合規治理。"
+        },
+        {
+          "source_name": "鉅亨網",
+          "source_url": "https://m.cnyes.com/news/id/6676139",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 22:12 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "CoreWeave以Meta合約與GPU抵押取得專案融資，母公司信用仍受壓。"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "中國11月製造業PMI為49.4，仍低於50的榮枯線；生產分項50.5仍在擴張，但新訂單49.4顯示需求不足，非製造業PMI49.7亦低於50，綜合PMI50.0僅在臨界點。這表示供給端尚有韌性，但內需與訂單改善不夠全面。",
+        "加拿大第三季GDP年化成長2.2%，低於前季4.1%，雖高於央行先前預估，月度9月GDP仍下降0.3%，10月初值預估回升0.2%。家庭儲蓄率降至3%，反映部分消費仍靠動用儲蓄支撐，成長韌性與家庭財務緩衝減弱同時存在。",
+        "FedWatch顯示12月9日會議對現行3.75%-4.00%目標區間的結果，98.8%定價至4.00%-4.25%，1.2%定價至4.25%-4.50%；即市場已完全定價至少升息一碼。這是期貨市場隱含機率，不是聯準會承諾；週五美國就業數據將是檢驗升息幅度與後續路徑的重要變數。"
+      ],
+      "sources": [
+        {
+          "source_name": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 08:30 EST",
+          "source_timezone": "America/Toronto (EST)",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "第三季GDP季增0.5%，年化2.2%；9月月減0.3%，10月初值+0.2%。"
+        },
+        {
+          "source_name": "中國國家統計局",
+          "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261130_1965955.html",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30T09:30:00+08:00",
+          "source_timezone": "Asia/Shanghai",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "製造業PMI 49.4、非製造業PMI 49.7、綜合PMI 50.0。"
+        },
+        {
+          "source_name": "Investing.com Fed Rate Monitor",
+          "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "status": "VERIFIED",
+          "published_at_source": "2026-12-01 04:45 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "12月9日會議市場機率：升息25bp 98.8%、升息50bp 1.2%。"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股由AI與半導體帶動反彈，Nasdaq及SOX表現領先，Dow與S&P 500同步收高，但Russell 2000接近平盤；Reuters指出標普十一個產業中六個收跌，顯示指數上漲與市場廣度並不一致。亞洲市場則由KOSPI與台股領漲，區域強度高於歐洲已核實指數。",
+        "利率市場並非單方向變動：2年期殖利率上升而10年、30年期下降，短端反映升息定價，長端則未同步上行。美元對歐元、英鎊及澳幣走強，但對新台幣及日圓略弱，匯市並非單一美元趨勢；VIX下降但Fear & Greed仍在Fear區間，顯示情緒修復有限。",
+        "本次44項行情中25項取得11/30有效觀察、19項來源頁未出現目標日期列，包含四個全球市場指數、四項能源與金屬商品、MOVE及十檔產業ETF。缺值保留未核實狀態；因此不對完整產業輪動、商品方向或債市波動作超出證據的結論。"
+      ],
+      "sources": [
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 10:34 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "AI反彈帶動美股，但標普十一產業有六個收跌。"
+        },
+        {
+          "source_name": "Investing.com Historical Data",
+          "source_url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "PARTIAL",
+          "published_at_source": "2026-12-01 05:32 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "本次Run已提交的44項觀察；25項可核實、19項缺少11/30列。"
+        },
+        {
+          "source_name": "Investing.com Fed Rate Monitor",
+          "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "status": "VERIFIED",
+          "published_at_source": "2026-12-01 04:45 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "現行聯邦基金目標區間3.75%-4.00%，下次會議升息機率100%。"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境｜Fed升息一碼已被完全定價，若美國就業數據溫和、短端殖利率停止上行、VIX續降且上漲家數擴大，維持高品質核心持倉，不追逐單日急漲；只有在AI企業能證明收入轉換、現金流與長約履約能力後，才分批增加半導體與雲端基礎設施曝險。若市場廣度未改善或2年期殖利率再創高，暫停加碼。",
+        "風險情境｜若就業數據強於預期、Fed升息幅度或後續指引偏鷹，短端利率與美元可能再走高，高估值科技股的折現率壓力增加。觸發條件為2年期殖利率續升、VIX反彈且AI股轉弱；行動是降低高Beta與未獲利AI基建曝險、提高現金及短天期資產，等待估值與融資條件重新平衡。若就業轉弱且利率回落，則重新評估而非機械式減碼。",
+        "嚴重情境｜若AI基建長約延後、GPU利用率或殘值下降，專案現金流無法覆蓋債務服務，且母公司債券利差持續擴大、再融資受阻，資產層投資級貸款也可能無法隔離母公司風險。觸發條件包括DSCR下滑、客戶集中度惡化、抵押品折價擴大及信用違約保護成本再創高；行動是降低高槓桿雲端基建供應商曝險、優先持有現金流可驗證的晶片與設備商，並避免把Meta長約誤讀為Meta對CoreWeave債務提供保證。"
+      ],
+      "sources": [
+        {
+          "source_name": "鉅亨網",
+          "source_url": "https://m.cnyes.com/news/id/6676139",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 22:12 Asia/Taipei",
+          "source_timezone": "Asia/Taipei",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "CoreWeave 43億美元Meta合約GPU擔保融資、母公司債券殖利率約16.7%。"
+        },
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 10:34 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "AI股反彈與標普產業廣度仍窄，市場等待就業數據與Fed決策。"
+        },
+        {
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at_source": "2026-11-30 13:17 UTC",
+          "source_timezone": "UTC",
+          "checked_at_taipei": "2026/12/01 05:34",
+          "evidence_summary": "美國網購消費預估成長7%-10%，BNPL使用額也升高。"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-01T05:34:24+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "title": "Nvidia國會問詢與出口管制監督升級",
+        "classification": "political_statement",
+        "source_url": "https://www.reuters.com/world/china/nvidias-rough-and-tumble-reputation-washington-wont-help-it-with-lawmakers-2026-11-30/",
+        "published_at": "2026-11-30T20:34:00Z",
+        "source_timezone": "UTC",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "國會審查可能影響對中晶片出口許可、終端用途稽核及企業法遵成本；目前是聽證與政策審查，不等同已通過新禁令。"
+      },
+      {
+        "domain": "us_china",
+        "title": "美國對中國商業環境發布官方風險警示",
+        "classification": "political_statement",
+        "source_url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+        "published_at": "2026-11-30T20:08:00Z",
+        "source_timezone": "UTC",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "企業可能提高中國資產、智慧財產、人員往來及供應鏈盡職調查成本；美方已明確說明本次未新增制裁。"
+      },
+      {
+        "domain": "geopolitics",
+        "title": "俄軍攻擊烏克蘭能源設施，冬季安全風險升高",
+        "classification": "political_statement",
+        "source_url": "https://www.reuters.com/business/energy/russia-hits-energy-sites-six-ukrainian-regions-officials-say-2026-11-30/",
+        "published_at": "2026-11-30T13:17:00Z",
+        "source_timezone": "UTC",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "電網受損提高烏克蘭冬季能源供應及東歐安全風險，但未證實全球油氣供應中斷。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "title": "Nvidia加強GPU追蹤及內部合規管理",
+        "classification": "announced_not_implemented",
+        "source_url": "https://news.cnyes.com/news/id/6676181",
+        "published_at": "2026-11-30T23:12:00+08:00",
+        "source_timezone": "Asia/Taipei",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "GPU流向追蹤與國會審查可能提高AI雲端業者及跨國客戶的終端用途證明與稽核成本，影響部分供應鏈交付節奏。"
+      },
+      {
+        "domain": "major_economies",
+        "title": "西班牙選舉結果改變組閣方向",
+        "classification": "political_statement",
+        "source_url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
+        "published_at": "2026-11-30T10:39:00Z",
+        "source_timezone": "UTC",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "人民黨與Vox組閣協商可能改變移民、能源與財政政策方向；在新政府組成前，政策承諾仍未生效。"
+      },
+      {
+        "domain": "energy_resources",
+        "title": "烏克蘭能源設施遭攻擊，區域電網與冬季能源韌性承壓",
+        "classification": "political_statement",
+        "source_url": "https://www.reuters.com/business/energy/russia-hits-energy-sites-six-ukrainian-regions-officials-say-2026-11-30/",
+        "published_at": "2026-11-30T13:17:00Z",
+        "source_timezone": "UTC",
+        "checked_at": "2026-12-01T05:34:24+08:00",
+        "transmission": "主要傳導是烏克蘭電力供應、維修及重建成本；由於本次WTI與Brent歷史列缺值，沒有證據支持對全球油價作方向性判斷。"
+      }
+    ]
+  },
+  "core_observation": {
+    "heading": "盤面觀察重點",
+    "text": "AI反彈與市場廣度背離；利率市場仍偏緊，風險情緒改善但尚未轉為全面樂觀。",
+    "points": [
+      {
+        "label": "AI資金回流",
+        "text": "SOX上漲2.74%、Nasdaq上漲1.55%，但Russell 2000微跌0.04%，資金偏向大型科技與半導體。"
+      },
+      {
+        "label": "利率訊號分歧",
+        "text": "美債2年期殖利率上升約2.7bp，10年與30年期分別下降約1.3bp及1.5bp，短端升息定價與長端走勢並不同步。"
+      },
+      {
+        "label": "風險情緒未解除",
+        "text": "VIX回落7.48%至22.03，但Fear & Greed仍為30、落在Fear區間，市場仍需確認反彈延續性。"
+      },
+      {
+        "label": "資料完整性限制",
+        "text": "44項行情中25項核實、19項缺少11/30歷史列；11大產業ETF僅XLE可核實，不能做完整產業強弱排名。"
+      }
+    ]
+  },
+  "observation": {
+    "text": "本輪是AI與大型科技領漲的技術性修復，並非所有風險資產同步轉強。升息已被市場高度定價，若短端利率再升、美元續強或AI融資成本擴大，反彈可能再度分化。"
+  },
+  "key_levels": {
+    "items": [],
+    "note": "本次未提供經核實的技術支撐／壓力位；不得以圖表目測或舊資料補值。"
+  },
+  "market_comments": {
+    "global_markets": [
+      "美股：S&P 500 +0.67%、Nasdaq +1.55%、Dow +0.43%、SOX +2.74%，Russell 2000 -0.04%；科技領漲但小型股未跟進。",
+      "亞洲：KOSPI +6.21%、台灣加權 +4.61%、深證成指 +3.14%、上證 +1.89%、日經 +0.57%、恆生 +0.92%；新加坡與澳洲當日歷史列未取得。",
+      "歐洲：FTSE 100 -0.01%、STOXX Europe 600 +0.01%；DAX與CAC 40缺少11/30歷史列，歐洲整體僅能判斷已核實市場接近平盤。"
+    ],
+    "sectors": "11大產業ETF僅XLE取得11/30歷史列，收市62.46、上漲1.27%；其餘10檔均缺少目標日期列，暫不排序產業強弱，也不以新聞行情代替正式ETF數據。",
+    "bonds": "美債2年期殖利率4.741%（日變動+0.57%，約+2.7bp），10年期4.929%（-0.26%，約-1.3bp），30年期5.313%（-0.29%，約-1.5bp）。短端上行、長端回落，呈現曲線趨平，不宜概括為全曲線同步升息。",
+    "fx": "DXY 104.45（+0.37%）；USD/TWD 32.854（-0.45%）、EUR/USD -0.45%、GBP/USD -0.42%、AUD/USD -0.51%、USD/JPY -0.04%。美元對歐元、英鎊及澳幣偏強，但對新台幣及日圓並非全面走強。",
+    "energy": "WTI與Brent歷史頁未出現11/30目標列，狀態保留SOURCE_NO_DATA；不引用其他來源填入商品表格，也不推論當日能源期貨收盤方向。",
+    "metals": "Gold與Silver歷史頁未出現11/30目標列，商品表格不補值。Reuters盤中現貨金報導僅作新聞背景，不取代Investing.com正式歷史列。",
+    "risk": "VIX 22.03、日跌7.48%；CNN Fear & Greed 30（Fear）。MOVE歷史頁缺少11/30列，未取得可核實數值。"
+  },
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "news_cutoff_taipei": "2026-12-01 05:34:24+08:00",
+  "news_window_taipei": "2026-11-30T12:00:00+08:00/2026-12-01T05:34:24+08:00"
+}
