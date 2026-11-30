@@ -1232,22 +1232,6 @@
       "source_page_fetched": true,
       "instrument_identity_status": "VERIFIED",
       "field_mapping_status": "VERIFIED",
-      "attempts": [
-        {
-          "attempt": 1,
-          "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
-          "web_reader_ref": "turn752811view1",
-          "target_date_row_found": false,
-          "latest_date_visible": "2026-11-27"
-        },
-        {
-          "attempt": 2,
-          "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
-          "web_reader_ref": "turn732738view0",
-          "target_date_row_found": false,
-          "latest_date_visible": "2026-11-27"
-        }
-      ],
       "backup_attempts": [
         {
           "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
@@ -1260,6 +1244,34 @@
           "web_reader_ref": "turn732738view4",
           "result": "TOOL_READ_FAILURE",
           "reason": "TradingView full chart restricted to the web reader; no daily table could be read"
+        }
+      ],
+      "attempt_count": 2,
+      "verification_round": 2,
+      "primary_attempts": [
+        {
+          "attempt_number": 1,
+          "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "target_date": "2026-11-30",
+          "observed_date": null,
+          "read_status": "SOURCE_NO_DATA",
+          "source_page_fetched": true,
+          "web_reader_ref": "turn752811view1",
+          "web_line_start": 45,
+          "web_line_end": 49,
+          "target_date_row_found": false
+        },
+        {
+          "attempt_number": 2,
+          "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "target_date": "2026-11-30",
+          "observed_date": null,
+          "read_status": "SOURCE_NO_DATA",
+          "source_page_fetched": true,
+          "web_reader_ref": "turn732738view0",
+          "web_line_start": 45,
+          "web_line_end": 49,
+          "target_date_row_found": false
         }
       ]
     },
