@@ -316,14 +316,22 @@ def main():
     # while leaving old mother-template market text is not an acceptable review.
     focus_market = soup.select_one(".focus-panel.focus-market .key")
     observation = fixture.get("observation") or {}
-    observation_text = str(observation.get("text") or "").strip()
-    observation_heading = str(observation.get("heading") or "盤面觀察重點").strip()
+    if isinstance(observation, list):
+        observation_text = "；".join(str(item).strip() for item in observation if str(item).strip())
+        observation_heading = "盤面觀察重點"
+        observation_points = []
+    else:
+        observation_text = str(observation.get("text") or "").strip()
+        observation_heading = str(observation.get("heading") or "盤面觀察重點").strip()
+        observation_points = observation.get("points") or []
     if focus_market is None or not observation_text:
         raise SystemExit("盤面觀察重點 focus panel or current summary text missing")
     bold_slots = focus_market.find_all("b")
     point_slots = max(0, len(bold_slots) - 1)
-    observation_points = observation.get("points") or []
-    if point_slots and len(observation_points) != point_slots:
+    if isinstance(observation, list):
+        if point_slots != 0:
+            raise SystemExit("legacy observation list must clear all unused mother point slots")
+    elif point_slots and len(observation_points) != point_slots:
         raise SystemExit(f"focus panel point count {len(observation_points)} does not match mother slots {point_slots}")
     expected_focus_parts = [observation_heading + " ｜", observation_text]
     if point_slots:
