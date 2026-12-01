@@ -122,13 +122,6 @@
           "reason": "Use the corrected Stage 5 observation-shape handling for this exact Run; retain all other artifact validation requirements."
         },
         {
-          "path": "production/runner/build_review_html.py",
-          "from_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
-          "to_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Owner approved this exact Builder blob for Stage 5-only use in this Run; the normal Builder, content, visual, interaction and QA checks remain mandatory."
-        },
-        {
           "path": "production/config/builder-approval.json",
           "from_blob_sha": "5d09aaa16752fcc6e62f394322683804dc8f9894",
           "to_blob_sha": "759e312b47f4b5246fb6a378010c3dbf8ae71334",
@@ -144,10 +137,10 @@
         },
         {
           "path": "production/runner/build_review_html.py",
-          "from_blob_sha": "06d151eb69016613530b6ed23c5702d3a8a916f6",
+          "from_blob_sha": "89cedbb36ec75628c813291adf1bd025c589266e",
           "to_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
           "scope": "STAGE_5_ONLY",
-          "reason": "Owner-approved Builder repair: treat a compatibility observation object with no structured points as text-only and remove unused weekday mother slots, aligning Builder DOM assembly with the original legacy-list fixture and existing validator contract."
+          "reason": "Owner approved the exact Builder successor chain for this Run: initial Stage 5-compatible Builder 06d151eb69016613530b6ed23c5702d3a8a916f6 followed by the text-only observation slot cleanup repair 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec. Register the net baseline-to-final blob transition once; retain all Stage 5 QA."
         }
       ],
       "approval": {
