@@ -150,10 +150,10 @@ def main():
                 "captured_at":"2026-11-24T06:38:00+08:00",
                 "fields":{
                     "close":{"value":"22,383.74","field_name":"價格","captured_at":"2026-11-24T06:38:00+08:00"},
-                    "open":{"value":"22,168.19","field_name":"開市","evidence_path":"hangseng-a.png","evidence_sha256":sha_a,"captured_at":"2026-11-24T06:38:00+08:00"},
-                    "high":{"value":"22,436.18","field_name":"高","evidence_path":"hangseng-a.png","evidence_sha256":sha_a,"captured_at":"2026-11-24T06:38:00+08:00"},
+                    "open":{"value":"22,168.19","field_name":"開市","captured_at":"2026-11-24T06:38:00+08:00"},
+                    "high":{"value":"22,436.18","field_name":"高","captured_at":"2026-11-24T06:38:00+08:00"},
                     "low":{"value":"21,998.05","field_name":"低","captured_at":"2026-11-24T06:38:00+08:00"},
-                    "change":{"value":"-0.12%","field_name":"升跌率 %","evidence_path":"hangseng-b.png","evidence_sha256":sha_b,"captured_at":"2026-11-24T06:38:00+08:00"},
+                    "change":{"value":"-0.12%","field_name":"升跌率 %","captured_at":"2026-11-24T06:38:00+08:00"},
                 },
             }],
         }
@@ -175,10 +175,10 @@ def main():
         "captured_at":"2026-11-26T06:47:00+08:00",
         "fields":{
             "close":{"value":"97.54","field_name":"Price","captured_at":"2026-11-26T06:47:00+08:00"},
-            "change":{"value":"-1.32%","field_name":"Change %","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
-            "open":{"value":"99.32","field_name":"Open","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
-            "high":{"value":"102.73","field_name":"High","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
-            "low":{"value":"97.40","field_name":"Low","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
+            "change":{"value":"-1.32%","field_name":"Change %","captured_at":"2026-11-26T06:47:00+08:00"},
+            "open":{"value":"99.32","field_name":"Open","captured_at":"2026-11-26T06:47:00+08:00"},
+            "high":{"value":"102.73","field_name":"High","captured_at":"2026-11-26T06:47:00+08:00"},
+            "low":{"value":"97.40","field_name":"Low","captured_at":"2026-11-26T06:47:00+08:00"},
         },
     }
     apply_screenshot_values_to_fixture(screenshot_fixture,{("risk","move"):move_screenshot})
@@ -197,8 +197,7 @@ def main():
         "field_mapping_status":"VERIFIED","observed_value":"97.54","observed_change":"-1.32",
         "observed_value_field":"Price","observed_change_field":"Change %",
         "field_evidence":{
-            key:{"source_type":"USER_PROVIDED_SCREENSHOT","evidence_path":"screenshots/move.png",
-                 "evidence_sha256":"a"*64,"value":value["value"],"field_name":value["field_name"]}
+            key:{"source_type":"USER_PROVIDED_SCREENSHOT","value":value["value"],"field_name":value["field_name"]}
             for key,value in move_screenshot["fields"].items()
         },
     })
