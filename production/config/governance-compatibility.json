@@ -117,9 +117,9 @@
         {
           "path": "production/runner/validate_review_artifact.py",
           "from_blob_sha": "bc9920452bf075e862cf257796d1abdf71525195",
-          "to_blob_sha": "a7a7b4e4d6ac46132503b3cf07550c525853cc13",
+          "to_blob_sha": "0027a6a3754d8ce717e352a85c6e83d4eacf08ed",
           "scope": "STAGE_5_ONLY",
-          "reason": "Use the corrected Stage 5 observation-shape handling for this exact Run; retain all other artifact validation requirements."
+          "reason": "Retain corrected Stage 5 observation-shape handling and validate previous-week calendar provenance only for Monday templates; weekdays validate current-week provenance only. All other artifact QA requirements remain mandatory."
         },
         {
           "path": "production/config/builder-approval.json",
@@ -147,7 +147,7 @@
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-01",
-        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution."
+        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution. The owner subsequently authorized Stage 5 continuation and the validator was corrected after the live weekday run exposed an unconditional previous-week calendar lookup (calendar_previous_path=null). The fix is limited to skipping previous-week file loading for weekday templates; Monday still requires and validates the prior-week database. Full artifact QA remains mandatory."
       }
     }
   ],
