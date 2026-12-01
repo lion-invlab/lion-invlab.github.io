@@ -91,7 +91,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 - 正式 Chart 3 資料路徑為 `data/tac-chart3/`，不可另建 `data/chart3/`。
 - Stage 2 是 S&P 500 每日增量唯一早報寫入者；Chart 3 S&P500 merge workflow 在 Main production workflow 結束後，依唯一 workflow_run_id 與 Stage 2/3 receipt 驗證結果讀取非空增量帳並合併，與 Stage 4–6 不並行。FRED/ALFRED 更新只負責其既有宏觀序列；Chart 3 自己的資料維護鎖只序列化 Chart 3 工作，不得阻塞早報 Stage 4–6。
 - Calendar updater 是週 JSON 唯一 writer；Stage 3 唯讀。
-- Stage 5 是本次 HTML 唯一 writer；Stage 6 是交付 sidecar 唯一 writer。
+- Stage 5 是本次 HTML 唯一 writer；Stage 6 是交付 sidecar 唯一 writer。Stage 5 PARTIAL 不得阻止 Stage 6 將已組裝且缺漏明確標示的 HTML 交付至 Main Preview，供使用者檢視與修正。
 
 ## 10. Run、恢復與效率
 - 每次唯一 Run ID 固定為 TAC-{report_date}-{workflow_run_id}，不得包含 workflow_run_attempt。綁定 report_date、Asia/Taipei、起始 main commit，以及 MASTER／六份 Stage WR／contracts／schemas／Manifest／母版／QA／Builder approval／Builder／Stage runners／依賴／Workflow 的 governance blob SHA。Retry／Resume 沿用原 Run ID；只有明確 rerun（新 workflow_run_id）才建立新 Run。Stage 5 必須比對全清單，禁止跨版本 Run。
@@ -118,7 +118,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 
 ## 10B. Stage 6 專用治理相容與交付續接
 
-- Stage 6 相容是獨立範圍，只能在同一 Run 的 Stage 5 已 PASS、Stage 5 receipt／HTML／QA sidecar SHA 綁定完整後使用；不得藉此改動或重跑 Stage 1–5。
+- Stage 6 相容是獨立範圍，只能在同一 Run 的 Stage 5 已 PASS 或 PARTIAL、Stage 5 receipt／HTML／QA sidecar SHA 綁定完整後使用；不得藉此改動或重跑 Stage 1–5。
 - Stage 6-only 白名單僅允許 `production/runner/run_stage6.py` 的交付收尾／狀態持久化修正。共享的 `production/MASTER_WR.md` 可使用 `STAGE_5_AND_STAGE_6` scope；其他 Stage 5 檔案仍須標記 `STAGE_5_ONLY`。每個檔案必須逐一綁定 Stage 1 pinned SHA 與目前 SHA，並有同一 Run 的 Owner 核准紀錄。
 - Stage 6 若發現同一 Run 已存在 Preview 三檔，必須先驗證 Run ID、報告日期、HTML SHA、QA sidecar、公開部署狀態及正式首頁／封存保護狀態完全一致，才可冪等續接；不得覆寫其他 Run 或不同內容。同 Run 重送時若 HTML bytes 完全相同，Git 允許只更新 QA／Delivery 兩個 sidecar；此時變更路徑必須恰為這兩個 sidecar，但仍須逐一驗證三個檔案的完整 bytes 與 SHA。首次交付則必須恰為 HTML／QA／Delivery 三檔。
 - Stage 6 必須先完成 Pages HTTP 200、report-date、Run ID provenance、公開 HTML SHA 與三檔 allowlist 驗證，再建立最終 delivery receipt。receipt SHA 必須由實際檔案 bytes 計算；Stage 6 RUNNING／PASS 狀態必須使用共用原子 JSON 寫入函式。
@@ -160,12 +160,12 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 
 - 每個 Run 只有一個權威狀態檔：production/runs/<run_id>/run-state.json；不另建第二套 state DB、日期共用 lock DB 或重複 receipt ledger。正式切換前，既有 Automation 任務提示詞必須更新為 production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md 的完整內容，並核對其版本／SHA；此分支只建立提示詞文件，不修改線上任務或排程。
 - 初始狀態由 Stage 1 與 run-context、fixture、Stage 1 receipt 同一 commit 提交：Stage 1=PASS、Stage 2=READY、Stage 3–6=NOT_STARTED。
-- 每階段狀態：NOT_STARTED、READY、RUNNING、SUBMITTED、PASS、DEFERRED、PARTIAL、FAILED、SKIPPED。只有 Stage 2/4 ChatGPT submission 可用 SUBMITTED；只有 Stage 2/5 可用 PARTIAL，且 PARTIAL 是終態，不得重新開啟。整體狀態：RUNNING、PARTIAL、FAILED、REVIEW_READY、AWAITING_APPROVAL、PUBLISHED。Stage 5 PASS=REVIEW_READY；Stage 6 PASS=AWAITING_APPROVAL；DELIVERED_AND_PUBLICLY_VERIFIED 僅為 Stage 6 receipt status。
+- 每階段狀態：NOT_STARTED、READY、RUNNING、SUBMITTED、PASS、DEFERRED、PARTIAL、FAILED、SKIPPED。只有 Stage 2/4 ChatGPT submission 可用 SUBMITTED；只有 Stage 2/5 可用 PARTIAL，且 PARTIAL 是終態，不得重新開啟。整體狀態：RUNNING、PARTIAL、FAILED、REVIEW_READY、AWAITING_APPROVAL、PUBLISHED。Stage 5 PASS=REVIEW_READY；Stage 5 PARTIAL 保留 PARTIAL 並同樣解鎖 Stage 6；Stage 6 PASS=交付完成，overall_status 依 Stage 2／5 狀態決定（任一 PARTIAL 則整體仍為 PARTIAL，兩者皆 PASS 才為 AWAITING_APPROVAL）；DELIVERED_AND_PUBLICLY_VERIFIED 僅為 Stage 6 receipt status。
 - Stage 2 ChatGPT worker 僅提交 production/runs/<run_id>/market-history-web-observations.json 與必要 sidecar，不得 claim 或修改 run-state.json。GitHub workflow 的 accept_stage_submission.py 驗證 exact Run／Stage 1／WR／44 rows／FedWatch／SHA 後，由唯一 state writer 將 Stage 2 READY → RUNNING → SUBMITTED；Stage 2 Runner 依同一 Run 的 44 項資料及狀態完成行情快照，然後改為 PASS/PARTIAL。
 - Stage 3 只在 Stage 2 PASS/PARTIAL 後啟動；完成後將 Stage 3 改 PASS、Stage 4 設 READY。
 - Stage 4 編輯內容唯一位置為 production/runs/<run_id>/stage4-editorial-content.json，必須綁定 run_id、report_date、trading_date、market_snapshot_sha256 與 research_bundle_sha256。ChatGPT worker 僅提交完整內容並回讀 SHA，不得 claim 或修改 run-state.json；同一正式 workflow run 的 build-and-deliver job 呼叫 accept_stage_submission.py，由唯一 state writer 將 Stage 4 READY → RUNNING → SUBMITTED，再由 GitHub Runner 驗證後改 Stage 4 PASS、Stage 5 READY。Marker 僅作可選稽核標籤，不觸發 Workflow。
-- Stage 5 PASS 對應 QA receipt REVIEW_READY，Stage 5 PARTIAL 必須使 Stage 6=SKIPPED。Stage 2 PARTIAL 不得被 Stage 5 或 HTML Builder 覆蓋為 PASS。
-- Stage 6 只接受 Stage 5 PASS；公開 Preview 驗證成功後改 Stage 6 PASS、overall_status=AWAITING_APPROVAL。這不代表已獲准更新 index.html 或正式 history。
+- Stage 5 PASS 對應 QA receipt REVIEW_READY；Stage 5 PARTIAL 對應 QA receipt PARTIAL。兩者均必須使 Stage 6=READY 並交付 Main Preview 審核版。PARTIAL 代表存在未解資料／內容項目，不代表不得提供可檢視的 HTML。Stage 2 PARTIAL 不得被 Stage 5 或 HTML Builder 覆蓋為 PASS。
+- Stage 6 接受同一 Run 的 Stage 5 PASS／REVIEW_READY 或 PARTIAL；兩種狀態均須完成三檔 Main Preview 交付及 Pages 公開驗證。Stage 5 PARTIAL 交付後，Stage 6 可為 PASS，但 overall_status 必須維持 PARTIAL；只有 Stage 5 PASS 且 Stage 2 PASS 時，Stage 6 PASS 才使 overall_status=AWAITING_APPROVAL。兩者均不代表已獲准更新 index.html 或正式 history。
 - 每次狀態更新必須帶 expected state_version、expected previous status、input/output SHA 與 receipt path。Main production workflow 是唯一 run-state writer，依 workflow concurrency 序列化各階段狀態更新，並以原子檔案替換及 fast-forward-only git push 持久化；ChatGPT worker 僅寫入各自 Run-scoped artifact。若未來引入第二個 state writer，必須使用已讀取 blob SHA compare-and-swap。遇到 stale state version 或 non-fast-forward，重新讀取狀態後決定，不得 force-push 或盲目覆寫。
 - RUNNING 必須記錄 lease_owner 與 lease_expires_at。未到期 lease 不可被其他 worker 接管；逾期恢復前先核對該 Run 最後一個 receipt 與實際產物。DEFERRED 不是 FAILED，不得停用 automation。
 - Stage 1 是唯一正常 Run creator。Stage 1 必須先以標準函式庫建立並提交完整 handoff，再安裝重型依賴。相同 workflow retry 沿用相同 Run ID；recover 沿用既有 Run ID；只有明確 rerun 建立新 Run。ChatGPT worker 不建立 Run，也不寫 run-state.json。 Stage 1 必須是獨立短時 job：先完整讀取 Stage 1 WR，再做 report_date／Run resolution；提交及回讀 handoff 後立即退出。Stage 1 job 不等待 Stage 2、不安裝 Stage 2–6 依賴；Stage 2/3 是另一個 downstream job。
