@@ -345,9 +345,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
-          "to_blob_sha": "118992409cf28c0a862d45b5bb6f9d3eb7e24f68",
+          "to_blob_sha": "56c003effe33cee25f83dc69f156e827e2cbe66e",
           "scope": "STAGE_5_ONLY",
-          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization."
+          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization. Successive Stage 5-only adapter repair in PR #392 is recorded as an amendment; this change map is the exact net baseline-to-final blob transition required by the compatibility evaluator."
         }
       ],
       "approval": {
