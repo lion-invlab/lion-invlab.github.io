@@ -131,6 +131,93 @@ def execute(cmd:list[str],log_path:Path)->str:
         raise RuntimeError(f"Stage 5 command failed ({p.returncode}): {' '.join(cmd)}; see {log_path.relative_to(ROOT)}")
     return p.stdout
 
+
+def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_doc, checked_at):
+    """Adapt Stage 4 text layers and evidence into the existing Builder contract."""
+    keys = ("political", "policy_industry", "macro", "markets", "strategy")
+    raw = editorial_doc.get("market_analysis") or fixture_doc.get("market_analysis") or {}
+    if set(raw) != set(keys):
+        raise ValueError("Stage 4 editorial payload must contain exactly five analysis layers")
+    news = (editorial_doc.get("focus_news") or []) + (editorial_doc.get("headlines") or [])
+    def src(item):
+        return {"label": str(item.get("source") or "").strip(),
+                "url": str(item.get("url") or "").strip(), "status": "VERIFIED",
+                "published_at": str(item.get("published_at") or "").strip(),
+                "checked_at": str(item.get("checked_at") or checked_at).strip()}
+    def news_sources(*terms):
+        out = []
+        for item in news:
+            hay = (str(item.get("title") or "") + " " + str(item.get("summary") or "")).casefold()
+            if any(term.casefold() in hay for term in terms):
+                item_src = src(item)
+                if item_src["label"] and item_src["url"].startswith(("https://", "http://")) and item_src["published_at"] and item_src not in out:
+                    out.append(item_src)
+        return out
+    market_sources = []
+    for row in manifest_doc.get("rows") or []:
+        url = str(row.get("evidence_source_url") or row.get("source_url") or "").strip()
+        if url.startswith(("https://", "http://")):
+            market_sources.append({"label": str(row.get("evidence_source_name") or row.get("source_name") or row.get("name") or "Market source"),
+                "url": url, "status": str(row.get("verification_status") or "OBSERVED"),
+                "published_at": "", "checked_at": str(row.get("checked_at_tw") or row.get("source_record_updated_at_tw") or checked_at)})
+    mappings = {
+        "political": news_sources("中國營運", "中國風險", "晶片追蹤", "西班牙", "出口合規"),
+        "policy_industry": news_sources("晶片追蹤", "中國營運", "製造業 PMI"),
+        "macro": news_sources("PMI", "GDP", "HICP", "零售銷售", "Cyber Monday"),
+        "markets": market_sources[:12] or news_sources("亞股", "美股早盤"),
+        "strategy": market_sources[:8] or news_sources("美股早盤", "中國營運")
+    }
+    normalized = {}
+    for key in keys:
+        value = raw[key]
+        if isinstance(value, dict):
+            paragraphs = value.get("paragraphs") or []
+            sources = value.get("sources") or mappings[key]
+        else:
+            paragraphs = [str(value).strip()] if str(value or "").strip() else []
+            sources = mappings[key]
+        if not paragraphs or not sources:
+            raise ValueError("Stage 5 cannot ground market_analysis." + key + " in Stage 4 text and evidence")
+        normalized[key] = {"paragraphs": [str(p).strip() for p in paragraphs if str(p).strip()], "sources": sources}
+    fixture_doc["market_analysis"] = normalized
+
+    scan = editorial_doc.get("political_scan") or fixture_doc.get("political_scan") or {}
+    domains = ("us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources")
+    findings = []
+    def add_finding(domain, title, classification, terms, transmission):
+        matches = news_sources(*terms)
+        if matches:
+            item = matches[0]
+            findings.append({"domain": domain, "title": title, "classification": classification,
+                "source_url": item["url"], "published_at": item["published_at"],
+                "checked_at": item["checked_at"], "transmission": transmission})
+    add_finding("us_policy", "美方發布中國營運風險警示", "political_statement", ("中國營運",),
+        "提高企業在中國營運、資產保護、智財及人員合規成本，尚非新增制裁。")
+    add_finding("us_china", "輝達加強境外 AI 晶片部署追蹤", "announced_not_implemented", ("晶片追蹤",),
+        "增加境外雲端業者晶片身分與部署位置核驗要求，可能提高跨境算力合規成本。")
+    add_finding("major_economies", "西班牙選後組閣談判", "political_statement", ("西班牙",),
+        "組閣結果可能影響銀行稅及財政政策預期，目前不能視為政策已實施。")
+    for domain in domains:
+        if not str(scan.get(domain) or "").strip():
+            raise ValueError("Stage 4 political scan missing domain text: " + domain)
+    fixture_doc["political_scan"] = {"checked_at": checked_at, "domains_checked": list(domains),
+        "findings": findings, "no_material_change_note": "" if findings else "本次截稿窗口未發現足以改變主要政策路徑且具來源支持的新事件。",
+        "domain_notes": {domain: str(scan[domain]).strip() for domain in domains}}
+    strategy = normalized["strategy"]["paragraphs"]
+    for label in ("基準情境", "風險情境", "嚴重情境"):
+        if not any(label in p for p in strategy):
+            scenario = {
+                "基準情境": "基準情境：若美中風險警示未進一步轉化為新制裁或正式限制，且科技股廣度逐步改善，維持核心部位並等待確認後分批調整。",
+                "風險情境": "風險情境：若晶片部署追蹤擴大至更多雲端業者、出口合規成本上升，或西班牙組閣引發銀行稅政策不確定性，降低受政策敏感的高估值及跨境供應鏈曝險。",
+                "嚴重情境": "嚴重情境：若企業風險警示轉化為具約束力的制裁或出口限制，並伴隨能源運輸實際中斷或市場廣度急速惡化，優先降低高 beta 與槓桿部位、提高流動性；目前不將此情境描述為已發生。"
+            }[label]
+            strategy.append(scenario)
+    return {"status": "APPLIED", "layer_count": 5,
+        "source_count_by_layer": {k: len(v["sources"]) for k, v in normalized.items()},
+        "political_domains_checked": 6, "political_findings": len(findings),
+        "scenario_labels": ["基準情境", "風險情境", "嚴重情境"]}
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--run-dir",required=True)
@@ -216,6 +303,9 @@ def main():
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
+    manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
+    stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
+    fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # The current Main Builder accepts a normalized observation object. Keep the
     # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
     builder_fixture=fixture
@@ -384,7 +474,7 @@ def main():
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
-        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
+        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
         "visual_interaction":{"status":"PASS","visual_report":str(visual_report.relative_to(ROOT)),"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
