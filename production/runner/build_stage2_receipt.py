@@ -243,6 +243,80 @@ def build_handoff_receipt(args):
     data=json.loads(Path(args.data).read_text(encoding="utf-8"))
     manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     observations=json.loads(Path(args.observations).read_text(encoding="utf-8"))
+    # The lightweight handoff must apply the same owner-screenshot reconciliation
+    # as the full Stage 2 receipt. Previously this logic existed only in
+    # validate_inputs(), which is skipped by --handoff-only; that left MOVE
+    # PENDING even when the Run-scoped observation and fixture were verified.
+    obs_rows=observations.get("observations") or []
+    obs_map={(r.get("group"),r.get("name")):r for r in obs_rows}
+    data_rows={(g,n):(item,item.get("source") or {}) for g in
+        ("global_markets","bonds","fx","energy","metals","risk")
+        for n,item in (data.get(g) or {}).items()}
+    manifest_rows={(r.get("group"),r.get("name")):r for r in (manifest.get("rows") or [])}
+    move_obs=obs_map.get(("risk","move"))
+    move_item,move_src=data_rows.get(("risk","move"),({},{}))
+    move_row=manifest_rows.get(("risk","move"))
+    if (move_obs and move_row
+            and move_obs.get("status")=="VERIFIED"
+            and move_obs.get("provenance")=="CURRENT_USER_PROVIDED_SCREENSHOT"
+            and move_obs.get("read_method")=="USER_PROVIDED_SCREENSHOT"
+            and move_obs.get("source_type")=="USER_PROVIDED_SCREENSHOT"
+            and move_obs.get("source_role")=="USER_SCREENSHOT"
+            and move_obs.get("source_url") in (move_src.get("approved_backup_urls") or [])
+            and move_obs.get("evidence_source_url")==move_obs.get("source_url")
+            and move_obs.get("target_date")==move_src.get("data_date")
+            and num(move_src.get("close_value"))==num(move_obs.get("observed_value"))
+            and num(move_src.get("daily_change_percent"))==num(move_obs.get("observed_change"))
+            and move_obs.get("instrument_identity_status")=="VERIFIED"
+            and move_obs.get("field_mapping_status")=="VERIFIED"
+            and move_obs.get("observation_record_sha256")):
+        record={
+            "source_url":move_src.get("url"),
+            "evidence_source_url":move_obs.get("source_url"),
+            "data_date":move_obs.get("target_date"),
+            "observed_value":move_obs.get("observed_value"),
+            "observed_change":move_obs.get("observed_change"),
+            "read_status":"USER_PROVIDED_SCREENSHOT_CONFIRMED",
+            "provenance":"CURRENT_USER_PROVIDED_SCREENSHOT",
+            "read_method":"USER_PROVIDED_SCREENSHOT",
+            "source_page_fetched":False,
+            "prior_observation_reused":False,
+            "instrument_identity_status":move_obs.get("instrument_identity_status"),
+            "field_mapping_status":move_obs.get("field_mapping_status"),
+            "observation_record_sha256":move_obs.get("observation_record_sha256")
+        }
+        move_row.update({
+            "browser_observation_record":record,
+            "observation_record_sha256":canonical_sha(record),
+            "verification_status":"VERIFIED",
+            "market_data_status":"VERIFIED",
+            "display_value_reconciled":True,
+            "display_value_matches_saved_observation":True,
+            "observation_provenance":"CURRENT_USER_PROVIDED_SCREENSHOT",
+            "verified_close":move_obs.get("observed_value"),
+            "verified_change":move_obs.get("observed_change"),
+            "evidence_status":"USER_PROVIDED_SCREENSHOT_CONFIRMED",
+            "source_read_status":"USER_PROVIDED_SCREENSHOT_CONFIRMED",
+            "evidence_source_url":move_obs.get("source_url"),
+            "evidence_source_name":"TradingView ICE:MOVE",
+            "evidence_source_role":"USER_SCREENSHOT",
+            "source_instrument_identity":move_obs.get("instrument_identity")
+        })
+        manifest["verified_count"]=sum(1 for row in manifest.get("rows",[])
+            if row.get("verification_status") in ("VERIFIED","BACKUP_VERIFIED"))
+        manifest["pending_count"]=sum(1 for row in manifest.get("rows",[])
+            if row.get("verification_status")=="PENDING_CURRENT_RUN_BROWSER_OBSERVATION")
+        manifest["closed_count"]=sum(1 for row in manifest.get("rows",[])
+            if row.get("verification_status")=="CLOSED")
+        market_counts={}
+        for row in manifest.get("rows",[]):
+            state=row.get("market_data_status","PENDING")
+            market_counts[state]=market_counts.get(state,0)+1
+        manifest["market_status_counts"]=market_counts
+        manifest["status"]="PASS" if manifest["verified_count"]==44 and manifest["pending_count"]==0 else "PARTIAL"
+        manifest["displayed_values_reconciled"]=manifest["verified_count"]+manifest["closed_count"]==44 and manifest["pending_count"]==0
+        manifest["browser_observation_records_complete"]=manifest["pending_count"]==0
+        Path(args.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     rows=manifest.get("rows") or []
     pending_rows=[]
     for row in rows:
