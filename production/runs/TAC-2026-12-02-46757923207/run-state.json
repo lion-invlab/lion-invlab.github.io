@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 12,
+  "state_version": 13,
   "run_id": "TAC-2026-12-02-46757923207",
   "report_date": "2026-12-02",
   "production_date": "2026-12-02",
@@ -8,9 +8,9 @@
   "main_commit_sha": "32d00beb61073bcb05b0e745e5650fb6468b081e",
   "workflow_run_id": "46757923207",
   "created_at": "2026-12-01T22:16:31.152492Z",
-  "updated_at": "2026-12-01T23:47:34.347092Z",
-  "current_stage": "STAGE_4",
-  "last_passed_stage": "STAGE_3",
+  "updated_at": "2026-12-01T23:47:36.123282Z",
+  "current_stage": "STAGE_5",
+  "last_passed_stage": "STAGE_4",
   "overall_status": "PARTIAL",
   "stages": {
     "STAGE_1": {
@@ -50,19 +50,19 @@
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "SUBMITTED",
+      "status": "PASS",
       "attempt": 2,
       "started_at": "2026-12-01T23:47:34.346979Z",
-      "completed_at": "2026-12-01T23:47:34.347092Z",
-      "input_sha256": null,
-      "output_sha256": "9c9b1bab4327a916a5f269485540ecb54e6cdbe6cd002b52078d55fb3821084c",
-      "receipt_path": "production/runs/TAC-2026-12-02-46757923207/stage4-editorial-content.json",
+      "completed_at": "2026-12-01T23:47:36.123282Z",
+      "input_sha256": "9c9b1bab4327a916a5f269485540ecb54e6cdbe6cd002b52078d55fb3821084c",
+      "output_sha256": "e917e5b67466ed79f66ee023f8e70f175c1881e914b5a123046ad27c0a803190",
+      "receipt_path": "production/runs/TAC-2026-12-02-46757923207/stage4-analysis-receipt.json",
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "NOT_STARTED",
+      "status": "READY",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,

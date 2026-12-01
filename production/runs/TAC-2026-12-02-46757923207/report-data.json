@@ -161,6 +161,26 @@
       "published_timezone": "Calendar date; page publication hour not supplied",
       "published_at_taipei": "2026-12-01（頁面未提供發布時分）",
       "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "美國警告企業在中國營運風險升高，供應鏈審查持續",
+      "summary": "Reuters 11/30 報導美國發布企業風險提示，提醒企業評估在中國經營所面臨的監管、資料與供應鏈風險。此為政府風險提示，不是新制裁或全面禁令；投資含意在於跨國企業的合規成本、供應鏈備援及市場進入策略可能持續受影響。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+      "published_at": "2026-11-30T14:00:00Z",
+      "published_timezone": "UTC (原文精確時間待核，日期為 11/30)",
+      "published_at_taipei": "2026-11-30（原文未確認精確時分）",
+      "checked_at_taipei": "2026-12-02 07:30"
+    },
+    {
+      "title": "NVIDIA 部署晶片追蹤工具，以降低受管制晶片轉運風險",
+      "summary": "Reuters 11/30 報導 NVIDIA 正部署工具追蹤 AI 晶片流向，回應美國對受管制產品遭轉運的疑慮。此屬企業合規與監控措施，不代表已發現新一輪違規或全面出口禁令；可能增加供應鏈追蹤成本並影響特定市場交付。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+      "published_at": "2026-11-30",
+      "published_timezone": "UTC (原文未顯示時分)",
+      "published_at_taipei": "2026-11-30（原文未提供時分）",
+      "checked_at_taipei": "2026-12-02 07:30"
     }
   ],
   "global_markets": {
@@ -1541,10 +1561,11 @@
         "【其他主要經濟體】日本升息預期來自 Bloomberg 引述匿名官員，並非日本央行正式政策決定；本新聞窗口內未確認中國、歐洲或其他主要經濟體有足以立即改變既有政策框架的新正式措施。"
       ],
       "sources": [
+        "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+        "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
         "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
         "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
-        "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e",
-        "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/"
+        "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e"
       ]
     },
     "policy_industry": {
@@ -1556,10 +1577,10 @@
         "AI 融資方面，現有證據足以說明市場關注循環融資、資本支出回報與大型併購稀釋風險，卻不足以證明私募信貸、資料中心租約或長約承購已出現系統性違約。應逐家檢查長約期限、預付款、融資成本、自由現金流及再融資到期，不將資本支出規模大直接等同融資鏈失靈。"
       ],
       "sources": [
+        "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+        "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
         "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
-        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/",
-        "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
-        "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/"
+        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/"
       ]
     },
     "macro": {
