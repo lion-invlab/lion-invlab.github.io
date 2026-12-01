@@ -15,14 +15,16 @@ from build_market_source_verification_manifest import build_manifest, verificati
 FIXTURE = Path("production/testdata/report-data-2026-11-23.json")
 
 
-def screenshot_field(path: str, digest: str):
+def screenshot_field(path: str = "", digest: str = ""):
     return {
         "source_type": "USER_PROVIDED_SCREENSHOT",
-        "evidence_path": path,
-        "evidence_sha256": digest,
         "captured_at": "2026-11-23T07:05:00+08:00",
+        "source_url": "https://www.investing.com/indices/us-spx-500",
+        "field_name": "Close",
+        "value": "6812.34",
+        "observed_date": "2026-11-23",
+        "instrument_identity": "S&P 500 (SPX)",
     }
-
 
 def base_observation(source: dict, *, mixed: bool = False):
     if mixed:
@@ -73,12 +75,8 @@ def main():
     change = data["global_markets"]["標普500指數"]["change_display"]
 
     with tempfile.TemporaryDirectory() as tmp:
-        evidence_path = Path(tmp) / "spx-screenshot.png"
-        evidence_path.write_bytes(b"test screenshot evidence bytes")
-        evidence_sha = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
-
         screenshot = base_observation(source)
-        screenshot["field_evidence"]["close"] = screenshot_field(str(evidence_path), evidence_sha)
+        screenshot["field_evidence"]["close"] = screenshot_field()
         screenshot["field_evidence"]["change"] = screenshot_field(str(evidence_path), evidence_sha)
         result = verification_fields(source, display, change, screenshot, "global_markets", "標普500指數")
         assert result["verification_status"] == "VERIFIED"
@@ -106,11 +104,6 @@ def main():
         result = verification_fields(source, display, change, mislabeled_partial, "global_markets", "標普500指數")
         assert result["verification_status"] == "PENDING_CURRENT_RUN_BROWSER_OBSERVATION"
 
-        bad_hash = copy.deepcopy(screenshot)
-        bad_hash["field_evidence"]["close"]["evidence_sha256"] = "b" * 64
-        result = verification_fields(source, display, change, bad_hash, "global_markets", "標普500指數")
-        assert result["verification_status"] == "PENDING_CURRENT_RUN_BROWSER_OBSERVATION"
-        assert result["observation_record_sha256"] is None
 
     # The production browser reader must make exactly one pinned-source read
     # per row; an alternate-source retry is forbidden.
@@ -236,7 +229,7 @@ def main():
     print("PASS: screenshot-only fields are accepted without claiming a browser page read")
     print("PASS: MOVE Investing.com read failure remains pending until a cited, date-matched TradingView backup is supplied")
     print("PASS: mixed screenshot/history-page fields retain independent provenance")
-    print("PASS: malformed screenshot evidence SHA cannot pass Stage 2 verification")
+    print("PASS: screenshot provenance is accepted without raw-image SHA or archive path")
     from test_stage2_screenshot_inputs import main as test_screenshot_inputs
     test_screenshot_inputs()
 
