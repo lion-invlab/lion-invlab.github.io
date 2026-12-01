@@ -2,237 +2,10 @@
   "report_date": "2026-12-01",
   "timezone": "Asia/Taipei",
   "trading_date": "2026-11-30",
-  "summary": "科技反彈領跑，但不是全面風險偏好回歸｜11/30 美股以科技與半導體領漲：那斯達克綜合指數上漲 1.45%、費半上漲 2.74%，標普 500 上漲 0.55%；道瓊僅漲 0.13%，羅素 2000 微跌 0.04%。產業 ETF 中 XLK 上漲 1.06%，但必需消費 XLP 下跌 1.59%，顯示資金集中於成長與 AI 相關族群，市場廣度尚未確認。\\n\\n景氣數據呈現供給改善、需求仍弱的分化｜中國 11 月製造業 PMI 為 49.4，生產指數回到 50.5，但新訂單仍為 49.4；加拿大第三季 GDP 季增 0.5%，低於前季修訂後的 1.0%，9 月月度 GDP 亦下滑 0.3%。市場本週將轉向美國 ISM、JOLTS、ADP 與週五非農，確認成長韌性是否足以支撐更高利率。\\n\\n維持選擇性風險承擔，不追價；利率與資料缺口要列入風控｜VIX 降至 21.96，但 CNN Fear & Greed 僅 30、仍處 Fear；MOVE 在本 Run 快照中仍為待核實，FedWatch 讀取失敗，沒有可用的會議機率。聯準會現行目標區間經官方核實為 3.75%–4.00%，下次會議為 12/8–9。策略以保留核心部位、等待市場廣度與就業數據確認後分批調整為主。",
-  "sentiment": "市場情緒仍偏審慎，雖然 VIX 單日回落至 21.96，顯示短線避險需求降溫，但 CNN Fear & Greed 經 FGScore 備援核實為 30，仍落在 Fear 區間；科技股反彈集中於大型成長與半導體，Russell 2000 未同步跟漲，代表投資人尚未全面擴大風險承擔。MOVE 本次仍待核實，因此不能據此推論債券市場波動同步下降。",
-  "focus_news": [
-    {
-      "title": "中國官方製造業 PMI 仍在收縮區間，生產回到擴張但新訂單未改善",
-      "summary": "11 月製造業 PMI 為 49.4，較前月僅升 0.1；生產指數回升至 50.5，但新訂單維持 49.4，非製造業商務活動指數為 49.7。訊號偏向供給端改善，內需與訂單仍弱，不能將單月生產回升解讀為全面復甦。",
-      "source": "中國政府網／新華社（轉述國家統計局）",
-      "url": "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
-      "published_at": "2026-11-30T14:21:00+08:00",
-      "published_timezone": "Asia/Shanghai",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn454827view2",
-      "published_at_tw": "2026-11-30 14:21",
-      "published_at_source": "2026-11-30 14:21",
-      "source_timezone": "Asia/Shanghai",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "加拿大第三季 GDP 季增 0.5%，9 月月度 GDP 下滑 0.3%",
-      "summary": "加拿大第三季實質 GDP 季增 0.5%，低於第二季修訂後的 1.0%；9 月產業 GDP 月減 0.3%，10 月初估則月增 0.2%。季度放緩與 10 月初步反彈並存，不能單憑一個月數據判定景氣重新加速。",
-      "source": "Statistics Canada",
-      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
-      "published_at": "2026-11-30T08:30:00-05:00",
-      "published_timezone": "America/Toronto",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn779591view1",
-      "published_at_tw": "2026-11-30 21:30",
-      "published_at_source": "2026-11-30 08:30",
-      "source_timezone": "America/Toronto",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "義大利 11 月 HICP 年增維持 5.6%，核心通膨放緩",
-      "summary": "義大利調和消費者物價指數 11 月月減 0.3%，年增率維持 5.6%，符合 Reuters 調查中位數；排除能源與生鮮食品的核心 HICP 年增由 2.0% 降至 1.8%。整體通膨仍高，但核心壓力略為緩和，需與歐元區其他國家數據合併判讀。",
-      "source": "Reuters（Yahoo News Malaysia 同步刊載）",
-      "url": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
-      "published_at": "2026-11-30T10:28:00Z",
-      "published_timezone": "UTC",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search8",
-      "published_at_tw": "2026-11-30 18:28",
-      "published_at_source": "2026-11-30 10:28",
-      "source_timezone": "UTC",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "美國發布企業在中國營運風險警示，聚焦資產、智財與人員風險",
-      "summary": "美國國務院、國土安全部及美國貿易代表署聯合警示，指出中國自 4 月以來的六項法令可能提高外商實體與智慧財產權、企業高層及員工面臨的風險。此舉不是新制裁，但會提高企業在中國供應鏈、盡職調查、智財保護及人員派駐的合規成本。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-      "published_at": "2026-11-30T15:09:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view0",
-      "published_at_tw": "2026-12-01 04:09",
-      "published_at_source": "2026-11-30 15:09",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "輝達加強晶片追蹤與出口合規，國會審查升高治理壓力",
-      "summary": "輝達表示將要求部分美國境外 AI 雲端業者使用 Fleet Intelligence，核驗晶片身分與部署位置，並新增法遵、資安及國家安全職務；Reuters 指出相關職務將向執行長及董事會匯報。措施顯示出口管制正由出貨許可延伸至部署後追蹤，對跨境算力供應與雲端業者增加合規要求。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-      "published_at": "2026-11-30T14:06:00Z",
-      "published_timezone": "UTC",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view6",
-      "published_at_tw": "2026-11-30 22:06",
-      "published_at_source": "2026-11-30 14:06",
-      "source_timezone": "UTC",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    }
-  ],
-  "headlines": [
-    {
-      "title": "歐股收平、11 月小幅收低；西班牙選後政治組合牽動銀行與房市",
-      "summary": "Reuters 報導 STOXX 600 收在 643.92，11 月跌 0.4%；西班牙人民黨勝選後可能與 Vox 組閣，市場關注銀行暴利稅與政策方向。英國建商 Vistry 因擬募資約 5 億英鎊並下修展望，股價重挫約 75%，顯示融資壓力仍在個別房市與企業資產負債表中發酵。",
-      "source": "Reuters（Investing.com 刊載）",
-      "url": "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
-      "published_at": "2026-11-30T03:23:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn779591view3",
-      "published_at_tw": "2026-11-30 16:23",
-      "published_at_source": "2026-11-30 03:23",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "亞股收盤：台股大漲 4.61%、韓股政策支撐下強彈",
-      "summary": "鉅亨網報導台灣加權指數上漲 4.61%，日經重返 6 萬點，韓國 KOSPI 大漲；韓國主管機關與金融業同意擴大市場穩定基金，但擴大後金額尚未公布，也不能將承諾出資等同基金已進場。台股尾盤大量亦須與 MSCI 權重調整分開判讀，不能直接推論外資淨流入。",
-      "source": "鉅亨網／優分析",
-      "url": "https://news.cnyes.com/news/id/6675510",
-      "published_at": "2026-11-30T15:00:00+08:00",
-      "published_timezone": "Asia/Taipei",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view3",
-      "published_at_tw": "2026-11-30 15:00",
-      "published_at_source": "2026-11-30 15:00",
-      "source_timezone": "Asia/Taipei",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "美股早盤 AI 股續彈，費半領漲但 11 月仍面臨月線重挫",
-      "summary": "鉅亨網 22:40 台北時間報導，道瓊、那斯達克、標普與費半盤初同步走高；市場同時關注本週美國就業數據與 Fed 路徑。報導提及 Amazon 黑五消費與 Tesla／SpaceX 合併傳聞，後者屬媒體引述消息人士的未確認報導，不應當作已簽約交易。",
-      "source": "鉅亨網",
-      "url": "https://news.cnyes.com/news/id/6675733",
-      "published_at": "2026-11-30T22:40:00+08:00",
-      "published_timezone": "Asia/Taipei",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn605792search12",
-      "published_at_tw": "2026-11-30 22:40",
-      "published_at_source": "2026-11-30 22:40",
-      "source_timezone": "Asia/Taipei",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "美國 Cyber Monday 線上消費預估達 152 億至 157 億美元",
-      "summary": "Adobe Analytics 預估美國 Cyber Monday 線上消費年增 7% 至 10%，高於先前預估；五天感恩節購物期支出可能超過 475 億美元。消費總量仍有韌性，但 Reuters 指出高收入家庭與低中收入家庭的消費體感分化，不能只用總額推論所有消費族群均強。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/",
-      "published_at": "2026-11-30T08:17:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view1",
-      "published_at_tw": "2026-11-30 21:17",
-      "published_at_source": "2026-11-30 08:17",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "德國 10 月零售銷售僅月增 0.5%，低於市場預期",
-      "summary": "Reuters 調查原預期月增 1.5%，實際僅 0.5%，部分抵銷 9 月 1.8% 跌幅；非食品零售回升較明顯，食品零售則下降。數據顯示德國家庭消費仍謹慎，聖誕購物季能否轉化為更廣泛內需復甦仍待觀察。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/",
-      "published_at": "2026-11-30T03:47:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search1",
-      "published_at_tw": "2026-11-30 16:47",
-      "published_at_source": "2026-11-30 03:47",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "巴西 10 月公債餘額增加 1.25%，利息支出為主要推力",
-      "summary": "巴西公共債務升至 9.501 兆雷亞爾，月增 1.25%；當月利息支出 1,132 億雷亞爾，是債務增加的主要因素。此事凸顯高利率環境對財政利息負擔的累積效果，需觀察債務成本與融資需求是否進一步壓縮財政空間。",
-      "source": "Reuters（Yahoo Finance 刊載）",
-      "url": "https://finance.yahoo.com/economy/policy/articles/brazils-public-debt-october-interest-180750067.html",
-      "published_at": "2026-11-30T13:07:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search3",
-      "published_at_tw": "2026-12-01 02:07",
-      "published_at_source": "2026-11-30 13:07",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "義大利 11 月通膨：HICP 年增 5.6%，核心通膨回落至 1.8%",
-      "summary": "義大利 HICP 年增率與前月持平，核心通膨略降；數據可作為歐元區通膨分布的一部分，但不是整個歐元區的總體讀數。投資人仍需等待歐元區整體數據及各國差異，評估 ECB 後續利率路徑。",
-      "source": "Reuters（Yahoo News Malaysia 刊載）",
-      "url": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
-      "published_at": "2026-11-30T10:28:00Z",
-      "published_timezone": "UTC",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn836544search8",
-      "published_at_tw": "2026-11-30 18:28",
-      "published_at_source": "2026-11-30 10:28",
-      "source_timezone": "UTC",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "美國對中國商業環境發出警示，未同步宣布新制裁",
-      "summary": "美方列出企業資產、智慧財產權及人員往返風險，並稱將與受影響企業及其他政府溝通。短期影響主要是風險揭露與企業合規、供應鏈配置成本上升，尚不能直接等同新一輪關稅或出口禁令。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-      "published_at": "2026-11-30T15:09:00-05:00",
-      "published_timezone": "America/New_York",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn665749view0",
-      "published_at_tw": "2026-12-01 04:09",
-      "published_at_source": "2026-11-30 15:09",
-      "source_timezone": "America/New_York",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "輝達強化晶片位置追蹤，AI 算力跨境使用監管延伸至部署後",
-      "summary": "Fleet Intelligence 將核驗境外資料中心晶片的真實性與位置，輝達稱目前追蹤超過 10 萬顆 AI 晶片。這不是單純的新品發布，而是出口管制執行機制深化；雲端服務商與跨境算力供應鏈可能面臨更高合規成本。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-      "published_at": "2026-11-30T14:06:00Z",
-      "published_timezone": "UTC",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn270687view6",
-      "published_at_tw": "2026-11-30 22:06",
-      "published_at_source": "2026-11-30 14:06",
-      "source_timezone": "UTC",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    },
-    {
-      "title": "原油 11 月仍將錄得 6 月以來首次月跌，供應與地緣風險拉鋸",
-      "summary": "Reuters 報導中東產油國持續出口，儘管荷姆茲海峽船舶事件與沙烏地能源設施風險升高，市場仍評估短期供應流量未明顯中斷；油價因此面臨需求／供應寬鬆與地緣風險溢價拉鋸。注意此篇反映盤中及月度趨勢，與本 Run 期貨結算價不同口徑。",
-      "source": "Reuters（Yahoo News Malaysia 刊載）",
-      "url": "https://malaysia.news.yahoo.com/oil-gains-but-heads-first-monthly-loss-041909534.html",
-      "published_at": "2026-11-30T16:29:00Z",
-      "published_timezone": "UTC",
-      "checked_at": "2026-12-01T07:02:00+08:00",
-      "evidence": "turn698125search1",
-      "published_at_tw": "2026-12-01 00:29",
-      "published_at_source": "2026-11-30 16:29",
-      "source_timezone": "UTC",
-      "updated_at_source": "原文未標示",
-      "updated_at_tw": "原文未標示"
-    }
-  ],
+  "summary": "",
+  "sentiment": "",
+  "focus_news": [],
+  "headlines": [],
   "global_markets": {
     "道瓊工業指數": {
       "display": "50,843.05",
@@ -251,12 +24,12 @@
         "history_close": 50843.05,
         "history_change": 0.13,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 50843.05,
         "observed_change": 0.13,
-        "browser_observation_record_sha256": "fd9d17ea3dac7a1bf2c9e59fa7a2169069b4a8dc4f12923453cfc548a6cad4c6"
+        "browser_observation_record_sha256": "a2a96004012dd133be439d0b19d15b36babcf792209654562743699599e7d9e1"
       }
     },
     "標普500指數": {
@@ -277,12 +50,12 @@
         "history_close": 7337.48,
         "history_change": 0.55,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 7337.48,
         "observed_change": 0.55,
-        "browser_observation_record_sha256": "c92aadf3683edd10afa73726be0429d1307d6c3215e9eb9fbdde0076c063e908"
+        "browser_observation_record_sha256": "38fa99963deef77e7c1bfc92c9bba58ac197e2c6222980b6526b1be009644f34"
       }
     },
     "那斯達克綜合指數": {
@@ -302,12 +75,12 @@
         "history_close": 24479.21,
         "history_change": 1.45,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 24479.21,
         "observed_change": 1.45,
-        "browser_observation_record_sha256": "5c98b1907d08add85942b4f9a5b198308bf36eb5744a7010c4a1cab8a208ba56"
+        "browser_observation_record_sha256": "a9774dd0b43451866cd1f54f04122cc9a073779007325f3b4fe02fe2a25b7509"
       }
     },
     "羅素2000指數": {
@@ -327,12 +100,12 @@
         "history_close": 2749.23,
         "history_change": -0.04,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 2749.23,
         "observed_change": -0.04,
-        "browser_observation_record_sha256": "94ef4b993a00e5033326c169814891e87de72efbd02ee8bd8706f1c648204dc6"
+        "browser_observation_record_sha256": "1aed983bfa5968377803e57bd387e675e3e454a9038ae5cc86c873b6fd5c896c"
       }
     },
     "費城半導體指數": {
@@ -352,12 +125,12 @@
         "history_close": 9438.8,
         "history_change": 2.74,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 9438.8,
         "observed_change": 2.74,
-        "browser_observation_record_sha256": "725c18502a811f307d8e9c7733206ef1c59a5e2505c61a8250df425790cdf4f0"
+        "browser_observation_record_sha256": "eb2a90edea1f7bae8ad50976afdd88a6b8885a0b8707707751edd01161f8cf24"
       }
     },
     "日經225": {
@@ -378,12 +151,12 @@
         "history_close": 60070.75,
         "history_change": 0.57,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 60070.75,
         "observed_change": 0.57,
-        "browser_observation_record_sha256": "54945eb2eca3019a1a760ce536317494558bda3a7e1261c6c06b7ebbdafa8e98"
+        "browser_observation_record_sha256": "3f59304283661c9de64305c93b800c2fda458aa630d51b9f1d5528da50c226c2"
       }
     },
     "韓國 KOSPI": {
@@ -403,12 +176,12 @@
         "history_close": 5221.17,
         "history_change": 6.21,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 5221.17,
         "observed_change": 6.21,
-        "browser_observation_record_sha256": "0f8e2901aa6d63b6f76cf96f32f94043c9564d397f0cdfa867445ce71c9a76fc"
+        "browser_observation_record_sha256": "59c7718179af1b0952a106b17eb25ef537bd0150087df84e3c3ff65de7bc61fe"
       }
     },
     "台灣加權指數": {
@@ -428,12 +201,12 @@
         "history_close": 41119.55,
         "history_change": 4.61,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 41119.55,
         "observed_change": 4.61,
-        "browser_observation_record_sha256": "3ae8ff281485a4a30afc9269083f12bd2956c6d0133524b361e3c324ee3779b9"
+        "browser_observation_record_sha256": "2899db75753a67d90d7f680ef19aad13fd96b0e877f0c94bd712edeabe4b02c6"
       }
     },
     "新加坡海峽時報指數 STI": {
@@ -453,12 +226,12 @@
         "history_close": 4988.56,
         "history_change": -0.13,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 4988.56,
         "observed_change": -0.13,
-        "browser_observation_record_sha256": "4b79d7f1019fc891f99c266a117329ddf669fd7a9aa540d012483d378064a362"
+        "browser_observation_record_sha256": "f8ede6f2d9171e4b398130bafedd8d0637c088480c47c50973992bd1233de829"
       }
     },
     "澳洲 S&P/ASX 200": {
@@ -473,17 +246,17 @@
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "AXJO",
         "source_page_fetched": true,
-        "close_value": 8929,
+        "close_value": 8929.0,
         "daily_change_percent": 1.08,
-        "history_close": 8929,
+        "history_close": 8929.0,
         "history_change": 1.08,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 8929,
         "observed_change": 1.08,
-        "browser_observation_record_sha256": "3079b725f93d34b3d28ebfa5728afe44d3a4b3df6e340a1090b136e16aa103f2"
+        "browser_observation_record_sha256": "aee3beadf5b9afc5f42807afedc0edc69527cf2560a7c0655857a7dc6b801df1"
       }
     },
     "上海綜合指數": {
@@ -503,12 +276,12 @@
         "history_close": 3674.49,
         "history_change": 1.89,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 3674.49,
         "observed_change": 1.89,
-        "browser_observation_record_sha256": "212436058d1c61c98334cf29ddff6b09bee4c3b54513a49a0608d7914de7cf99"
+        "browser_observation_record_sha256": "e7729e2c39565da2e5aeb2ee18d25ea792c132b83a2b78bda956cf965db2e36b"
       }
     },
     "深證成指": {
@@ -528,12 +301,12 @@
         "history_close": 11153.74,
         "history_change": 3.14,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 11153.74,
         "observed_change": 3.14,
-        "browser_observation_record_sha256": "690a769c8499f6e571f48783c3cd91d3c5bc61f80298c09bd337c498ffbaac92"
+        "browser_observation_record_sha256": "3bc97c5c19b41eaa695dbf028a8d395c43bfa50cdee28910ee7e3d1ce5bb2930"
       }
     },
     "香港恆生指數": {
@@ -554,12 +327,12 @@
         "history_close": 22902.43,
         "history_change": 0.92,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 22902.43,
         "observed_change": 0.92,
-        "browser_observation_record_sha256": "70f3edca1870bf6c5609e686a51cfb3f4a15e5c3cab795bfabf47e2ebcc8fd9f"
+        "browser_observation_record_sha256": "1465f2733c1267167427a8911670e177883d28d3d46a70a9a42bdcaf9c829a51"
       }
     },
     "英國 FTSE 100": {
@@ -580,12 +353,12 @@
         "history_close": 10698.02,
         "history_change": -0.01,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 10698.02,
         "observed_change": -0.01,
-        "browser_observation_record_sha256": "a24df5cb4a9b8452bb6f028c0efe8948a4ae46078b0284e5dcaf1e38fd1fd92a"
+        "browser_observation_record_sha256": "fc719a7fdba6f3849ba26988a00dd713c87a176eef4131bb50eecfa9d5a324ae"
       }
     },
     "德國 DAX": {
@@ -606,12 +379,12 @@
         "history_close": 25373.68,
         "history_change": -0.27,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 25373.68,
         "observed_change": -0.27,
-        "browser_observation_record_sha256": "f0686bf0e88562be97b4024eac99d0f2997434a11c28e946ec3d9a49d21f1103"
+        "browser_observation_record_sha256": "14a38d0ed62b42ba0dd4d000df394d607054e9f6e8b79e3d5b5cfbadcb2645e4"
       }
     },
     "法國 CAC 40": {
@@ -631,12 +404,12 @@
         "history_close": 8150.11,
         "history_change": -0.07,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 8150.11,
         "observed_change": -0.07,
-        "browser_observation_record_sha256": "06ce3033c026e6ef52d3e0776a37631d715acd5db2d332d70bb9d8afc7d9a5da"
+        "browser_observation_record_sha256": "3f18e119f73e668e58ea46bf79687f9728c284f4be3651019b49b8391efff20e"
       }
     },
     "STOXX Europe 600": {
@@ -657,12 +430,12 @@
         "history_close": 643.92,
         "history_change": 0.01,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 643.92,
         "observed_change": 0.01,
-        "browser_observation_record_sha256": "a838a3ae77baed9cb044e38740ed2a7584bbaf1f17b9198d4e1a1784d54e8dc9"
+        "browser_observation_record_sha256": "a77fdb0c0787d4f4b9bf95ed36f602463071e9df0d6d6684e35311b79206e0f3"
       }
     }
   },
@@ -697,12 +470,12 @@
         "history_close": 4.76,
         "history_change": 0.97,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 4.76,
         "observed_change": 0.97,
-        "browser_observation_record_sha256": "3f946998d4a3bb434c53b1b519d5ed51b521480827542139bca4c15698f2279b"
+        "browser_observation_record_sha256": "ed339775afa6ddcc9bc0cee541c7e68c5e0ddbd249407188bdc91d8e032290df"
       },
       "change_display": "+4.6 bp"
     },
@@ -723,12 +496,12 @@
         "history_close": 4.956,
         "history_change": 0.28,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 4.956,
         "observed_change": 0.28,
-        "browser_observation_record_sha256": "7f14642678a31ec7ec1772c6cb930fa87277eb3429ad75f3a688df5707933526"
+        "browser_observation_record_sha256": "bb05c596d94ea125c0f4febebb7813e75ca3329c93b9bdfe0d3def6d354b868d"
       },
       "change_display": "+1.4 bp"
     },
@@ -749,12 +522,12 @@
         "history_close": 5.337,
         "history_change": 0.16,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 5.337,
         "observed_change": 0.16,
-        "browser_observation_record_sha256": "f05c2e3605481233f89844b74240c70ff8934c616213148d464b7549a683be19"
+        "browser_observation_record_sha256": "cad5938bff1696bcfac87f28e9a38ca79ec6bba2cb87f3b9ac196fcd20ecb1e7"
       },
       "change_display": "+0.9 bp"
     }
@@ -777,12 +550,12 @@
         "history_close": 104.44,
         "history_change": 0.37,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 104.44,
         "observed_change": 0.37,
-        "browser_observation_record_sha256": "b3a8a67a12cbaa9f64a2c2ba23deaed5ad9e2809b59fd624dc240a59c0a9fd33"
+        "browser_observation_record_sha256": "232235373f40fa0356394e652879e4872fd4ecf612902ad8d4dcb9e2e0bb2e8c"
       }
     },
     "美元／新台幣": {
@@ -802,12 +575,12 @@
         "history_close": 32.854,
         "history_change": -0.45,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 32.854,
         "observed_change": -0.45,
-        "browser_observation_record_sha256": "8f8440a278c49d15b376626efe1bbabb3d9d3775c37a0ddeeadea2fe81196f74"
+        "browser_observation_record_sha256": "788fbc75b4cc9db173b9d92a79404b48fe8dbf0ac7f8443691e57e7328864a73"
       }
     },
     "歐元／美元": {
@@ -827,12 +600,12 @@
         "history_close": 1.0884,
         "history_change": -0.45,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 1.0884,
         "observed_change": -0.45,
-        "browser_observation_record_sha256": "0eba137fca4a0239dea50cdb6ab3faf00265c512c1f5574cb57cad295eb7c5ad"
+        "browser_observation_record_sha256": "0b12ca90781218cc110f71bdbebfb021af05db7752aab6fe35ae797b114fdc61"
       }
     },
     "英鎊／美元": {
@@ -852,12 +625,12 @@
         "history_close": 1.3041,
         "history_change": -0.42,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 1.3041,
         "observed_change": -0.42,
-        "browser_observation_record_sha256": "b1726f54592d010d68e9300514a58423e29d5ca2284785d168f6ffa20c8fea9d"
+        "browser_observation_record_sha256": "83093e8333311cf86d8b41f8ac35d67cdc5d69aec1abc5a4166abd5bf5ea22be"
       }
     },
     "澳幣／美元": {
@@ -877,12 +650,12 @@
         "history_close": 0.6613,
         "history_change": -0.51,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 0.6613,
         "observed_change": -0.51,
-        "browser_observation_record_sha256": "272d44133831973191ef2611b3ef1061dca5aa3297e488e84721d2c2cb86df95"
+        "browser_observation_record_sha256": "5690e9eb8321188e59929786c75e4a8e3d20823f70ad0b7a9bfed436768585af"
       }
     },
     "美元／日圓": {
@@ -902,12 +675,12 @@
         "history_close": 159.61,
         "history_change": 0.03,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 159.61,
         "observed_change": 0.03,
-        "browser_observation_record_sha256": "26265ce88d5c5ba4c0e6ecfafbf9f26d897f95c3750efe0509cecc03bb457c02"
+        "browser_observation_record_sha256": "635cdfcbad4006377df3e776ec76e58619fea6898888a1fc4ab114cc588ffac0"
       }
     }
   },
@@ -930,12 +703,12 @@
         "history_close": "82.63",
         "history_change": "-0.54%",
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 82.63,
         "observed_change": -0.54,
-        "browser_observation_record_sha256": "3d6a0e35fcca1e4facb5ffb63db769381aba2351caf1de40d00af7dc73c9d788"
+        "browser_observation_record_sha256": "554f73ebfe01270622d2334830679db8d20909b9d971c85b9a8bf5136a2e74ed"
       },
       "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
       "display_name": "WTI 原油期貨",
@@ -959,12 +732,12 @@
         "history_close": "95.62",
         "history_change": "+0.61%",
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 95.62,
         "observed_change": 0.61,
-        "browser_observation_record_sha256": "afdae14c2478f73a20c6019682b0cab5b16533dda00fb7583bd546c4d12b9dd2"
+        "browser_observation_record_sha256": "2676d3e603b93d20538eaa5acb57aba5018213c673850d1c0e9293f3a86b1f93"
       },
       "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
       "display_name": "Brent 原油期貨",
@@ -990,12 +763,12 @@
         "history_close": "3,640.20",
         "history_change": "-0.41%",
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 3640.2,
         "observed_change": -0.41,
-        "browser_observation_record_sha256": "6584bb9bd8a4306aa6c0b3929d0154bcb1b04c34af62e0f902ac207e38c9d7ed"
+        "browser_observation_record_sha256": "7d099e849adfcf1dfd6c7646a4b6cadb51e16e8a1397554dddc3b27fe6c3aafb"
       },
       "instrument_url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
       "display_name": "黃金期貨",
@@ -1019,12 +792,12 @@
         "history_close": "42.905",
         "history_change": "-1.07%",
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 42.905,
         "observed_change": -1.07,
-        "browser_observation_record_sha256": "702909ae5b6686ac472334d223c01198c4504b9ead2b73070e577201c4b7af70"
+        "browser_observation_record_sha256": "4babdaeeb840c31f9584d985fbfa951982fca50b5e00b9a02538b8637874ec30"
       },
       "instrument_url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
       "display_name": "白銀期貨",
@@ -1049,47 +822,40 @@
         "history_close": 21.96,
         "history_change": -7.77,
         "source_role": "PRIMARY",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 21.96,
         "observed_change": -7.77,
-        "browser_observation_record_sha256": "e3ba16c7e18fcd5d1630976cbfba3585982eb0e125a9b3a1d2ebbc2b325e228f"
+        "browser_observation_record_sha256": "17928ff88806555a1ef49e1996000a0aa15da8a8a4ee2180a3184586ba3337fe"
       }
     },
     "move": {
-      "display": "待核實",
-      "change_display": "待核實",
+      "display": "94.37",
+      "change_display": "-0.97%",
       "source": {
         "name": "Investing.com｜ICE BofAML MOVE 歷史資料",
         "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
         "data_date": "2026-11-30",
         "quote_type": "displayed_close",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
-        "verification_status": "PENDING",
-        "instrument_identity": "ICE BofAML MOVE (MOVE)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
+        "verification_status": "VERIFIED",
+        "instrument_identity": "ICE BofAML U.S. Bond Market Option Volatility Estimate Index (ICE:MOVE)",
         "approved_backup_urls": [
           "https://www.tradingview.com/symbols/ICE-MOVE/"
         ],
-        "source_role": "PRIMARY",
-        "source_page_fetched": true,
-        "read_status": "SOURCE_NO_DATA"
+        "source_role": "USER_PROVIDED_SCREENSHOT",
+        "source_page_fetched": false,
+        "close_value": 94.37,
+        "daily_change_percent": -0.97,
+        "history_close": 94.37,
+        "history_change": -0.97,
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
+        "read_method": "USER_PROVIDED_SCREENSHOT",
+        "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
+        "observed_value": 94.37,
+        "observed_change": -0.97,
+        "browser_observation_record_sha256": "7807c2a23915ba0713cf45adf7bf271c2abc3e7a0fc565552722a762b8bb965f"
       }
     },
     "fear_greed": {
@@ -1113,7 +879,7 @@
           "https://staging.fcontext.com/en/fear-and-greed"
         ],
         "source_page_fetched": true,
-        "close_value": 30,
+        "close_value": 30.0,
         "daily_change_percent": null,
         "history_close": 30,
         "score_value": 30,
@@ -1123,16 +889,16 @@
         "history_change": null,
         "verified_source_role": "BACKUP_1",
         "evidence_source_url": "https://fgscore.com/en/markets/sp500",
-        "checked_at_tw": "2026-12-01T06:29:11+08:00",
+        "checked_at_tw": "2026-12-01T15:45:00+08:00",
         "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
         "read_status": "PAGE_CONTENT_READ_SUCCESS",
         "observed_value": 30,
         "observed_change": "Fear",
-        "browser_observation_record_sha256": "a74c4151c2a6a5c64a3e56f17ba9e6c535b25282c6e22a31647afdb3330a6cbc",
+        "browser_observation_record_sha256": "15b523f2499af3ec574bb4d8ba48f499e733566661b6513baaffabac14e41cd3",
         "score_band": "Fear",
         "observation_record_status": "VERIFIED",
         "display_value_matches_saved_observation": true,
-        "verified_at_tw": "2026-12-01T06:29:11+08:00",
+        "verified_at_tw": "2026-12-01T15:45:00+08:00",
         "backup_source_score_value": 30,
         "cross_check": {
           "status": "DATE_MAPPING_UNRESOLVED",
@@ -1158,45 +924,15 @@
     "reason": "The exact Investing.com Fed Rate Monitor URL was opened twice. Both reads exposed only an iframe shell and no readable target meeting, current target range, Taiwan update time, or probability table. No substitute source was used.",
     "observation_sha256": "7c3286e276367d3bd7e4951bd7571065ca59ea0a10f063b20f27128e439dcf3a"
   },
-  "observation": [
-    "Nasdaq、SOX 是否延續領先，並由 Russell 2000 與等權指數確認市場廣度。",
-    "2 年期美債殖利率是否因 ISM、JOLTS、ADP 與非農而續升或回落。",
-    "中國 PMI 新訂單與非製造業活動能否回到 50 以上，確認需求端改善。",
-    "MOVE 與 FedWatch 本次未取得可讀資料，相關欄位保留待核實，不以推估值填補。"
-  ],
+  "observation": {},
   "calendar": {},
   "earnings": {},
-  "summary_title": "科技領漲的修復盤，市場廣度與利率風險仍待確認",
-  "market_comments": {
-    "overall": "科技與半導體領漲的修復盤，尚未形成全面風險偏好回歸。",
-    "equities": "大型科技強於小型股，產業輪動偏向成長與景氣敏感族群。",
-    "rates": "短端殖利率升幅較大；FedWatch 未讀取，不提供政策機率。",
-    "fx": "美元指數上升，美元兌日圓維持高位；留意美日政策分歧與干預風險。",
-    "commodities": "WTI 與 Brent 方向分歧，金銀下跌，商品未形成單向通膨訊號。",
-    "risk": "VIX 下滑但 Fear & Greed 仍在 Fear；MOVE 未核實。",
-    "global_markets": [
-      "美股：標普 500 7,337.48、那斯達克 24,479.21、費半 9,438.8；科技與半導體領漲，但羅素 2000 2,749.23 未同步，反彈廣度仍不足。",
-      "亞股：日經 225 60,070.75（+0.57%）、韓國 KOSPI 5,221.17、台灣加權 41,119.55；韓台漲幅領先，市場風險偏好回升，但需留意各市場政策與資金因素差異。",
-      "歐股：英國 FTSE 100 10,698.02、德國 DAX 25,373.68、法國 CAC 40 8,150.11、STOXX Europe 600 643.92；主要市場表現分歧，歐洲整體未形成同步上行。"
-    ]
-  },
+  "summary_title": "",
+  "market_comments": "",
   "last_week_calendar": {},
   "last_week_earnings": {},
-  "summary_points": [
-    {
-      "label": "科技反彈領跑，但不是全面風險偏好回歸",
-      "text": "11/30 美股以科技與半導體領漲：那斯達克綜合指數上漲 1.45%、費半上漲 2.74%，標普 500 上漲 0.55%；道瓊僅漲 0.13%，羅素 2000 微跌 0.04%。產業 ETF 中 XLK 上漲 1.06%，但必需消費 XLP 下跌 1.59%，顯示資金集中於成長與 AI 相關族群，市場廣度尚未確認。"
-    },
-    {
-      "label": "景氣數據呈現供給改善、需求仍弱的分化",
-      "text": "中國 11 月製造業 PMI 為 49.4，生產指數回到 50.5，但新訂單仍為 49.4；加拿大第三季 GDP 季增 0.5%，低於前季修訂後的 1.0%，9 月月度 GDP 亦下滑 0.3%。市場本週將轉向美國 ISM、JOLTS、ADP 與週五非農，確認成長韌性是否足以支撐更高利率。"
-    },
-    {
-      "label": "維持選擇性風險承擔，不追價；利率與資料缺口要列入風控",
-      "text": "VIX 降至 21.96，但 CNN Fear & Greed 僅 30、仍處 Fear；MOVE 在本 Run 快照中仍為待核實，FedWatch 讀取失敗，沒有可用的會議機率。聯準會現行目標區間經官方核實為 3.75%–4.00%，下次會議為 12/8–9。策略以保留核心部位、等待市場廣度與就業數據確認後分批調整為主。"
-    }
-  ],
-  "warning_note": "本 Run 的 MOVE 仍為 PENDING、FedWatch 為 TOOL_READ_FAILURE；Stage 2 狀態為 PARTIAL。相關數值及政策機率不得當作已核實資料。",
+  "summary_points": [],
+  "warning_note": "",
   "sector_sources": {
     "XLE": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1213,12 +949,12 @@
       "history_change": 0.89,
       "change_display": "+0.89%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 62.22,
       "observed_change": 0.89,
-      "browser_observation_record_sha256": "94989a09edfcf1261c9594fc3d62b25b7bd98339337958a56b9df21a5b9f12e8"
+      "browser_observation_record_sha256": "f5a8695d9b7d27e71b62e0511e011534df115bcc2dc482e799bf4ee1fcdb570d"
     },
     "XLF": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1235,12 +971,12 @@
       "history_change": -0.51,
       "change_display": "-0.51%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 56.87,
       "observed_change": -0.51,
-      "browser_observation_record_sha256": "6a08010dd06f4c8fd8e9f5367875c262eb78b2db819f858222bbb7c8591fab64"
+      "browser_observation_record_sha256": "ed55885418963e0370093c6c612fcaa56607e8cb5ad161afc0a59247577c805a"
     },
     "XLK": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1257,12 +993,12 @@
       "history_change": 1.06,
       "change_display": "+1.06%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 161.85,
       "observed_change": 1.06,
-      "browser_observation_record_sha256": "5a827dfefe970e4bbbdd3524012e75855da8b7998aaafc15ac5cec3b93c9df09"
+      "browser_observation_record_sha256": "59bb175ae99e38515d5d473c10e281e6f5b95a66547293186f884d76bce5f5b8"
     },
     "XLI": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1279,12 +1015,12 @@
       "history_change": 0.84,
       "change_display": "+0.84%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 166.95,
       "observed_change": 0.84,
-      "browser_observation_record_sha256": "7624e8eb6cc9832d59733e721764f61d0a31e451d4019c685d70ee21df774444"
+      "browser_observation_record_sha256": "757ab0b2af7751ec0667f546419c2e046606309f89190daaa8c09f430b10781a"
     },
     "XLC": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1301,12 +1037,12 @@
       "history_change": 1.66,
       "change_display": "+1.66%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 109.26,
       "observed_change": 1.66,
-      "browser_observation_record_sha256": "d960f47fefb4e8398330c674e3f59d9aba4046383662090768accb1eb66a5b17"
+      "browser_observation_record_sha256": "6e0387081baf8a4cdeed68dacb5953929e426f37ab3fe37c3fa0e51478515723"
     },
     "XLB": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1323,12 +1059,12 @@
       "history_change": -0.59,
       "change_display": "-0.59%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 51.84,
       "observed_change": -0.59,
-      "browser_observation_record_sha256": "5b9a1a7b28ec9dedadcf6239b709e35c2e1d71a341803370370c9c665ab49573"
+      "browser_observation_record_sha256": "70c7aaa434186741faa6166441aced3abd09f193a480b47afd06d3170efddffd"
     },
     "XLU": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1345,12 +1081,12 @@
       "history_change": -0.39,
       "change_display": "-0.39%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 43.56,
       "observed_change": -0.39,
-      "browser_observation_record_sha256": "d34b37c0b088b2a61c6b3237c0f9ce763b71d17d6c062a96ae4bbe59fc7486c4"
+      "browser_observation_record_sha256": "9f5b6b6bd0573d7c105b54e7ffe9568e6547ff66d7cf3b6e57b83d83e3b8e86d"
     },
     "XLRE": {
       "name": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
@@ -1367,12 +1103,12 @@
       "history_change": -1.02,
       "change_display": "-1.02%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 43.69,
       "observed_change": -1.02,
-      "browser_observation_record_sha256": "b6a2155cd4f94dc9dfc0bf29685a98c9de15abedb38232cbeb9237f0021be046"
+      "browser_observation_record_sha256": "6887fec87abdb8b03bcdd69141ea8e72c9d1e7647e2dcce5979775c6010222c5"
     },
     "XLY": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1389,12 +1125,12 @@
       "history_change": 0.27,
       "change_display": "+0.27%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 120.29,
       "observed_change": 0.27,
-      "browser_observation_record_sha256": "9c6b9212059de11f8108669246d5ec29ac3e04b8e74a4739cea497cf9d438612"
+      "browser_observation_record_sha256": "49fc97be8e6578086118f66c692bf0054d4912af99e33214fbc092e311e1edb8"
     },
     "XLP": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1411,12 +1147,12 @@
       "history_change": -1.59,
       "change_display": "-1.59%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 91.21,
       "observed_change": -1.59,
-      "browser_observation_record_sha256": "c18e37daf8584e9d32836607f2d61d910b3151deb321792b6915f05486db347d"
+      "browser_observation_record_sha256": "d5244ec5dfb75263212a426167297eeccced936c15db0737631eb1fc8e44bcfc"
     },
     "XLV": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1433,303 +1169,84 @@
       "history_change": -0.49,
       "change_display": "-0.49%",
       "source_role": "PRIMARY",
-      "checked_at_tw": "2026-12-01T06:29:11+08:00",
+      "checked_at_tw": "2026-12-01T15:45:00+08:00",
       "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 183.3,
       "observed_change": -0.49,
-      "browser_observation_record_sha256": "2c9c42172c8c29510a45750a4ff0c0b41f172c6785fd9652f37287ef4545953a"
+      "browser_observation_record_sha256": "94b8e2835ff21465043ef768af6eff55b440467d977f93117fbc8c7a47e7fa76"
     }
   },
-  "key_levels": {
-    "items": []
-  },
-  "core_observation": {
-    "heading": "今日核心觀察",
-    "text": "市場反彈仍由大型科技與半導體領漲，廣度、短端利率及風險情緒能否同步改善，將決定反彈是否具有延續性。",
-    "points": [
-      {
-        "label": "科技領漲是否擴散",
-        "text": "訊號：Nasdaq 與 SOX 強於 Dow、Russell 2000；XLK、XLC 上漲而 XLP、XLRE 下跌。；確認條件：後續交易日 Russell 2000、等權指數與上漲家數同步改善。；失效條件：科技指數轉弱且小型股仍落後，代表反彈缺乏廣度。"
-      },
-      {
-        "label": "短端利率與 Fed 數據風險",
-        "text": "訊號：2 年殖利率上升 4.6bp，高於 10 年與 30 年；本週美國就業及製造業數據密集。；確認條件：就業與 ISM 價格分項降溫，短端殖利率回落。；失效條件：就業／價格數據再度偏強，短端殖利率續升。"
-      },
-      {
-        "label": "風險情緒是否真正修復",
-        "text": "訊號：VIX 降至 21.96，但 Fear & Greed 僅 30；MOVE 仍待核實。；確認條件：恐懼指數回升、VIX 續降且債券波動資料補齊。；失效條件：股市再度回檔或波動指標反彈，顯示情緒修復短暫。"
-      },
-      {
-        "label": "美中科技管制落地程度",
-        "text": "訊號：美方企業風險警示與輝達晶片追蹤措施同步升高。；確認條件：國會聽證後出現正式法案、BIS 規則或明確執法要求。；失效條件：若後續僅停留在聲明與企業自律，實際供應鏈影響可能低於市場擔憂。"
-      }
-    ],
-    "source_content_preserved": true
-  },
+  "key_levels": {},
+  "core_observation": "",
   "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
-  "market_sentiment": "市場情緒仍偏審慎，雖然 VIX 單日回落至 21.96，顯示短線避險需求降溫，但 CNN Fear & Greed 經 FGScore 備援核實為 30，仍落在 Fear 區間；科技股反彈集中於大型成長與半導體，Russell 2000 未同步跟漲，代表投資人尚未全面擴大風險承擔。MOVE 本次仍待核實，因此不能據此推論債券市場波動同步下降。",
-  "quality_note": "Research bundle 建立時間為 2026-12-01 06:31:35（台北時間），晚於其設定的最新允許截稿 05:55；本稿依 bundle 實際建立時間作為新聞截止，並保留逾時註記。新聞發布時間均依原始頁面或 Reuters 時區轉換；無法核實發布時間者不納入。",
+  "market_sentiment": {},
+  "quality_note": "",
   "report_cutoff_taipei": "2026-12-01 05:25",
-  "news_window_taipei": "2026-11-30 12:00–2026-12-01 06:31（台灣時間）",
+  "news_window_taipei": "",
   "key_levels_overrides": [],
   "review_notice": "本頁為Simulation隔離區審核版，非正式首頁；需使用者核准後才可進行任何正式發布。",
-  "pending_items": [
-    "MOVE：Stage 2 快照為 PENDING，未納入 94.37 截圖修正，因該截圖未進入本 Run 冻結的 research bundle。",
-    "FedWatch：Investing.com 頁面兩次均僅顯示 iframe 外殼，目標會議、機率與更新時間未讀取。",
-    "Rubrik（RBRK）排定 12/1 06:00 台北時間，bundle 仍標示 upcoming，EPS／營收實際值與共識均未入庫，不推定已公布。"
-  ],
+  "pending_items": [],
   "review_ready_blockers": [],
   "earnings_health": {
-    "source": "FactSet 快照未取得｜數值待核實",
-    "source_url": "https://www.factset.com/",
-    "as_of_date": "2026-12-01",
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
     "period": "Q3 2026",
-    "reported_pct": "待核實",
-    "eps_beat_pct": "待核實",
-    "revenue_beat_pct": "待核實",
-    "blended_eps_yoy": "待核實",
-    "blended_revenue_yoy": "待核實",
-    "eps_surprise": "待核實",
-    "forward_pe": "待核實",
-    "interpretation": "本 Run 未取得可驗證的 FactSet S&P 500 財報健康快照；混合 EPS／營收成長、優於預期比率、平均超預期幅度及 Forward P/E 均不填入推估值，待取得來源原始資料後更新。",
-    "data_status": "NOT_AVAILABLE",
-    "note": "所有欄位均明確標示待核實，並非 FactSet 已發布數據。 Mag 7 與其他 493 家公司 EPS 成長率亦無可驗證快照，明確標示待核實。",
-    "mag7_eps_growth": "待核實",
-    "other_493_eps_growth": "待核實"
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
   },
   "report_layer_earnings_actuals": [],
-  "news_cutoff_taipei": "2026-12-01 06:31",
+  "news_cutoff_taipei": "",
   "report_layer_earnings_status": [],
   "last_week_economic_overrides": [],
   "last_week_earnings_actuals": [],
   "market_analysis": {
     "political": {
-      "paragraphs": [
-        "美中科技與商業規則摩擦升高。美國政府對企業在中國營運風險發出正式警示，列出資產、智財與人員風險，但本次並未同步宣布新制裁；輝達晶片流向中國的國會調查，將出口管制與企業治理推到政策焦點。",
-        "歐洲方面，西班牙人民黨勝選後可能與 Vox 組閣，市場關注銀行稅與財政政策方向；目前仍屬組閣協商，不能視為政策已落地。中東方面，荷姆茲海峽與沙烏地能源設施風險仍在，但報導同時指出區域產油國仍持續出口，尚無證據可宣稱全球供應已實質中斷。"
-      ],
-      "sources": [
-        {
-          "label": "Reuters｜美國對中國營商風險警示",
-          "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T15:09:00-05:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Reuters｜輝達晶片出口治理與國會調查",
-          "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T14:06:00Z",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Reuters｜西班牙選舉與歐股反應",
-          "url": "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T03:23:00-05:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        }
-      ]
+      "paragraphs": [],
+      "sources": []
     },
     "policy_industry": {
-      "paragraphs": [
-        "美國晶片出口監管正由出口許可延伸至部署後追蹤。輝達提出 Fleet Intelligence，要求部分境外 AI 雲端業者核驗晶片身分與位置，並新增法遵、資安及國家安全管理職務；可能增加 neocloud、資料中心與跨境算力供應鏈的合規成本，也使晶片供應、雲端租用與資料中心部署更受地緣政策限制。",
-        "中國 PMI 顯示高技術製造業仍擴張，但整體製造業新訂單未改善；政策投資可支撐生產，尚未證明終端需求已同步復甦。企業層面，需追蹤 AI 資本支出是否轉化為可持續收入、現金流與融資能力；目前資料不足以推論整個 AI 融資鏈已發生系統性問題。"
-      ],
-      "sources": [
-        {
-          "label": "Reuters｜輝達 Fleet Intelligence 與晶片追蹤",
-          "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T14:06:00Z",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Reuters｜美國對中國營商風險警示",
-          "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T15:09:00-05:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "中國政府網／新華社｜11 月製造業 PMI",
-          "url": "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T14:21:00+08:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        }
-      ]
+      "paragraphs": [],
+      "sources": []
     },
     "macro": {
-      "paragraphs": [
-        "中國製造業 PMI 49.4 仍低於 50，生產回升至 50.5 但新訂單 49.4，反映供給端改善快於需求。加拿大第三季 GDP 季增 0.5%，第二季修訂為 1.0%，9 月產業 GDP 月減 0.3%，10 月初估月增 0.2%，景氣呈現先弱後回穩。",
-        "義大利 HICP 年增 5.6% 持平，核心 HICP 降至 1.8%，歐洲通膨分項不一。美國本週焦點為 ISM 製造業、JOLTS、ADP 與 11 月非農；若就業與價格分項再度偏強，將提高市場對高利率維持更久的敏感度。Fed 官方現行目標區間為 3.75%–4.00%，下一次會議 12/8–9；本 Run 的 FedWatch iframe 無法讀取，故不提供維持、升息或降息機率。"
-      ],
-      "sources": [
-        {
-          "label": "中國政府網／新華社｜11 月製造業 PMI",
-          "url": "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T14:21:00+08:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Statistics Canada｜第三季 GDP",
-          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T08:30:00-05:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Reuters｜義大利 11 月 HICP",
-          "url": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T10:28:00Z",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Federal Reserve｜FOMC 政策與利率資料",
-          "url": "https://www.federalreserve.gov/monetarypolicy.htm",
-          "status": "VERIFIED",
-          "published_at": "2026-10-28T14:00:00-04:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Federal Reserve｜2026 年 12 月行事曆",
-          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
-          "status": "VERIFIED",
-          "published_at": "2026-12-01T07:08:00+08:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        }
-      ]
+      "paragraphs": [],
+      "sources": []
     },
     "markets": {
-      "paragraphs": [
-        "11/30 美股上漲由科技股帶動：Nasdaq +1.45%、SOX +2.74%、S&P 500 +0.55%，但 Russell 2000 -0.04%，顯示中小型股未同步確認。11 個產業 ETF 中 XLK +1.06%、XLC +1.66%、XLI +0.84%、XLE +0.89%，而 XLP -1.59%、XLRE -1.02%、XLF -0.51%，輪動仍偏向成長與景氣敏感族群。",
-        "美債 2 年殖利率 4.760%（+4.6bp），10 年 4.956%（+1.4bp），30 年 5.337%（+0.9bp），短端升幅較大；美元指數 +0.37%，美元兌日圓 159.61。VIX -7.77% 至 21.96，但 Fear & Greed 為 30（Fear）；MOVE 未核實，不能宣稱債券波動同步下降。WTI -0.54%、Brent +0.61%，金銀下跌，反映商品分化而非單一通膨交易。；CNN Fear & Greed 採用FGScore備援，分數30"
-      ],
-      "sources": [
-        {
-          "label": "Investing.com｜S&P 500 歷史資料",
-          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Investing.com HK｜費城半導體指數歷史資料",
-          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Investing.com｜VIX 歷史資料",
-          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "FGScore｜CNN Fear & Greed 備援指數",
-          "url": "https://fgscore.com/en/markets/sp500",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        }
-      ]
+      "paragraphs": [],
+      "sources": []
     },
     "strategy": {
-      "paragraphs": [
-        "操作原則：保留大型科技與半導體核心部位，設定單一個股及產業曝險上限，不因單日反彈追買高波動標的。若 Nasdaq 與 SOX 延續相對強勢、上漲家數擴大且 Russell 2000 開始跟漲，再分批增加風險資產；若指數上漲但等權／小型股持續落後，維持低於滿倉的風險預算。",
-        "週五非農與本週 ISM、JOLTS 若顯示就業或價格壓力再升，優先降低高估值、長久期及高槓桿部位；若科技股跌破 11/30 反彈日低點且半導體領跌，視為反彈失效訊號，先降低高 beta 曝險。若回檔時成交量收斂、廣度改善且殖利率回落，再分段恢復。FedWatch 與 MOVE 尚有資料缺口，相關債券波動與政策機率不得作為已確認交易訊號。",
-        "基準情境：美國就業與製造業數據大致符合預期，短端殖利率不再急升，科技股維持相對強勢但市場廣度逐步擴大；採核心持有、分批調整，不追價。",
-        "風險情境：非農、JOLTS 或 ISM 價格分項偏強，2 年期殖利率續升，科技股估值承壓且 Russell 2000 持續落後；降低高估值、高 beta 與槓桿部位，保留流動性。",
-        "嚴重情境：美中晶片管制快速升級，或中東航運事件實際造成原油供應中斷，並與美債殖利率急升同時發生；優先降低集中曝險與槓桿，提升現金比重，待供應、政策與利率訊號穩定後再評估恢復。"
-      ],
-      "sources": [
-        {
-          "label": "Federal Reserve｜FOMC 政策資料",
-          "url": "https://www.federalreserve.gov/monetarypolicy.htm",
-          "status": "VERIFIED",
-          "published_at": "2026-10-28T14:00:00-04:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Federal Reserve｜12 月 FOMC 日期",
-          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
-          "status": "VERIFIED",
-          "published_at": "2026-12-01T07:08:00+08:00",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        },
-        {
-          "label": "Reuters｜美國市場與科技股風險觀察",
-          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-11-30/",
-          "status": "VERIFIED",
-          "published_at": "2026-11-30T00:59:00Z",
-          "checked_at": "2026-12-01T07:08:00+08:00"
-        }
-      ]
+      "paragraphs": [],
+      "sources": []
     }
   },
   "political_scan": {
-    "checked_at": "2026-12-01T07:08:00+08:00",
-    "domains_checked": [
-      "us_policy",
-      "us_china",
-      "geopolitics",
-      "trade_sanctions",
-      "major_economies",
-      "energy_resources"
-    ],
-    "findings": [
-      {
-        "title": "美國對企業在中國營運發布風險警示",
-        "domain": "us_china",
-        "classification": "political_statement",
-        "source_url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-        "published_at": "2026-11-30T15:09:00-05:00",
-        "checked_at": "2026-12-01T07:08:00+08:00",
-        "transmission": "官方警示不是新制裁或新禁令，但會提高外商在中國的智財、資產、人員及出口合規成本，可能影響供應鏈配置、投資審查與企業風險溢酬。"
-      },
-      {
-        "title": "輝達提出境外 AI 晶片追蹤與出口合規措施",
-        "domain": "trade_sanctions",
-        "classification": "announced_not_implemented",
-        "source_url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-        "published_at": "2026-11-30T14:06:00Z",
-        "checked_at": "2026-12-01T07:08:00+08:00",
-        "transmission": "晶片位置與身分追蹤將出口管制延伸至部署後，可能提高跨境 AI 雲端、資料中心與 neocloud 的合規成本，並影響算力供應地點及商業模式。"
-      },
-      {
-        "title": "西班牙人民黨勝選，後續組閣可能牽動財政與銀行政策",
-        "domain": "major_economies",
-        "classification": "formally_effective",
-        "source_url": "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
-        "published_at": "2026-11-30T03:23:00-05:00",
-        "checked_at": "2026-12-01T07:08:00+08:00",
-        "transmission": "選舉結果已公布，但組閣與政策仍未落地；若與 Vox 組成聯盟，市場可能重新評估銀行稅、財政方向與西班牙公債風險溢酬。"
-      },
-      {
-        "title": "荷姆茲海峽及沙烏地能源設施安全風險與原油供應流量拉鋸",
-        "domain": "energy_resources",
-        "classification": "market_expectation",
-        "source_url": "https://malaysia.news.yahoo.com/oil-gains-but-heads-first-monthly-loss-041909534.html",
-        "published_at": "2026-11-30T16:29:00Z",
-        "checked_at": "2026-12-01T07:08:00+08:00",
-        "transmission": "地緣事件可能增加運輸保險與風險溢價，但報導同時指出產油國仍持續出口；只有實際出口量下降或航運受阻，才會將事件風險轉為實質供給衝擊。"
-      }
-    ],
-    "domain_notes": {
-      "us_policy": "已檢視美國企業風險警示與輝達出口合規措施；目前為官方警示及企業宣布，未見本窗口內新制裁生效。",
-      "us_china": "美中科技摩擦延伸至境外雲端存取、晶片位置追蹤及企業在中國營運風險。",
-      "geopolitics": "檢視中東航運、荷姆茲海峽及能源設施風險；本窗口內沒有足夠證據將風險升級定性為全球供應已中斷。",
-      "trade_sanctions": "晶片出口管制監督方式更細化；企業措施已宣布，仍須觀察後續法規與執法。",
-      "major_economies": "西班牙選舉結果已公布但組閣未定；中國 PMI、加拿大 GDP 與義大利通膨顯示主要經濟體成長及價格走勢分化。",
-      "energy_resources": "油價反映供應流量與地緣風險溢價拉鋸；WTI、Brent 本日方向不同，不能以單一價格判定供應衝擊。"
-    }
+    "domains_checked": [],
+    "findings": [],
+    "checked_at": ""
   },
   "news_window": {},
   "run_metadata": {
@@ -1745,39 +1262,14 @@
   },
   "last_week_calendar_impact_overrides": [],
   "stage2_market_bootstrap": {
-    "status": "PARTIAL",
+    "status": "POPULATED",
     "preexisting_market_values_used": false,
     "row_count": 44,
-    "verified_count": 43,
-    "pending_count": 1,
-    "pending_rows": [
-      "risk/move"
-    ],
+    "verified_count": 44,
+    "pending_count": 0,
+    "pending_rows": [],
     "report_date": "2026-12-01",
     "trading_date": "2026-11-30",
-    "observation_bundle_sha256": "3e04169e8807a456fec2b7a933d57b9483b6b768d4c33c1ec0e55d356bbb71f9"
-  },
-  "earnings_health_note": "本週財報行事曆列有 RBRK、MRVL、GTLB、MDB、OKTA、NTAP、SNOW、CRM、KR、DG、ULTA、VEEV、DOCU 等；本 Run bundle 多數 EPS／營收實際值及共識未齊，不將排定發布時間視為已取得財報結果。",
-  "key_levels_observed": [
-    {
-      "name": "標普 500",
-      "value": "7,337.48",
-      "context": "11/30 收盤；觀察能否守住反彈日低點及後續廣度。"
-    },
-    {
-      "name": "那斯達克綜合指數",
-      "value": "24,479.21",
-      "context": "11/30 收盤；科技股領漲延續與否的觀察基準。"
-    },
-    {
-      "name": "費城半導體指數",
-      "value": "9,438.8",
-      "context": "11/30 收盤；若半導體轉弱且跌破反彈日低點，反彈可能失效。"
-    },
-    {
-      "name": "美國 2 年期公債殖利率",
-      "value": "4.760%",
-      "context": "11/30；短端利率對 Fed 預期較敏感。"
-    }
-  ]
+    "observation_bundle_sha256": "a376a6543ff5d2b1d3816bfcccf9d3c948bb5d024e260b57dfbd6587cb848909"
+  }
 }

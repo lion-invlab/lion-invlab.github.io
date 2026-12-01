@@ -4,14 +4,13 @@
   "trading_date": "2026-11-30",
   "capture_method": "CHATGPT_DIRECT_WEB_PAGE_READ",
   "capture_session": "TAC-CHATGPT-WEB-READ",
-  "captured_at_utc": "2026-11-30T22:29:11Z",
+  "captured_at_utc": "2026-12-01T07:45:00Z",
   "status_counts": {
-    "VERIFIED": 43,
-    "OBSERVED_PENDING_VALIDATION": 1
+    "VERIFIED": 44
   },
-  "verified_count": 43,
-  "source_pages_fetched": true,
-  "displayed_values_independently_reconciled": false,
+  "verified_count": 44,
+  "source_pages_fetched": false,
+  "displayed_values_independently_reconciled": true,
   "prior_observation_reused_count": 0,
   "observations": [
     {
@@ -89,11 +88,11 @@
           "value": 0.28
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "7f14642678a31ec7ec1772c6cb930fa87277eb3429ad75f3a688df5707933526"
+      "observation_record_sha256": "bb05c596d94ea125c0f4febebb7813e75ca3329c93b9bdfe0d3def6d354b868d"
     },
     {
       "group": "bonds",
@@ -170,11 +169,11 @@
           "value": 0.97
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "3f946998d4a3bb434c53b1b519d5ed51b521480827542139bca4c15698f2279b"
+      "observation_record_sha256": "ed339775afa6ddcc9bc0cee541c7e68c5e0ddbd249407188bdc91d8e032290df"
     },
     {
       "group": "bonds",
@@ -251,11 +250,11 @@
           "value": 0.16
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "f05c2e3605481233f89844b74240c70ff8934c616213148d464b7549a683be19"
+      "observation_record_sha256": "cad5938bff1696bcfac87f28e9a38ca79ec6bba2cb87f3b9ac196fcd20ecb1e7"
     },
     {
       "group": "energy",
@@ -333,11 +332,11 @@
           "value": 0.61
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "afdae14c2478f73a20c6019682b0cab5b16533dda00fb7583bd546c4d12b9dd2"
+      "observation_record_sha256": "2676d3e603b93d20538eaa5acb57aba5018213c673850d1c0e9293f3a86b1f93"
     },
     {
       "group": "energy",
@@ -415,11 +414,11 @@
           "value": -0.54
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "3d6a0e35fcca1e4facb5ffb63db769381aba2351caf1de40d00af7dc73c9d788"
+      "observation_record_sha256": "554f73ebfe01270622d2334830679db8d20909b9d971c85b9a8bf5136a2e74ed"
     },
     {
       "group": "fx",
@@ -496,11 +495,11 @@
           "value": -0.45
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "0eba137fca4a0239dea50cdb6ab3faf00265c512c1f5574cb57cad295eb7c5ad"
+      "observation_record_sha256": "0b12ca90781218cc110f71bdbebfb021af05db7752aab6fe35ae797b114fdc61"
     },
     {
       "group": "fx",
@@ -577,11 +576,11 @@
           "value": -0.51
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "272d44133831973191ef2611b3ef1061dca5aa3297e488e84721d2c2cb86df95"
+      "observation_record_sha256": "5690e9eb8321188e59929786c75e4a8e3d20823f70ad0b7a9bfed436768585af"
     },
     {
       "group": "fx",
@@ -658,11 +657,11 @@
           "value": 0.37
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "b3a8a67a12cbaa9f64a2c2ba23deaed5ad9e2809b59fd624dc240a59c0a9fd33"
+      "observation_record_sha256": "232235373f40fa0356394e652879e4872fd4ecf612902ad8d4dcb9e2e0bb2e8c"
     },
     {
       "group": "fx",
@@ -739,11 +738,11 @@
           "value": -0.45
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "8f8440a278c49d15b376626efe1bbabb3d9d3775c37a0ddeeadea2fe81196f74"
+      "observation_record_sha256": "788fbc75b4cc9db173b9d92a79404b48fe8dbf0ac7f8443691e57e7328864a73"
     },
     {
       "group": "fx",
@@ -820,11 +819,11 @@
           "value": 0.03
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "26265ce88d5c5ba4c0e6ecfafbf9f26d897f95c3750efe0509cecc03bb457c02"
+      "observation_record_sha256": "635cdfcbad4006377df3e776ec76e58619fea6898888a1fc4ab114cc588ffac0"
     },
     {
       "group": "fx",
@@ -901,11 +900,11 @@
           "value": -0.42
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "b1726f54592d010d68e9300514a58423e29d5ca2284785d168f6ffa20c8fea9d"
+      "observation_record_sha256": "83093e8333311cf86d8b41f8ac35d67cdc5d69aec1abc5a4166abd5bf5ea22be"
     },
     {
       "group": "global_markets",
@@ -982,11 +981,11 @@
           "value": 0.01
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "a838a3ae77baed9cb044e38740ed2a7584bbaf1f17b9198d4e1a1784d54e8dc9"
+      "observation_record_sha256": "a77fdb0c0787d4f4b9bf95ed36f602463071e9df0d6d6684e35311b79206e0f3"
     },
     {
       "group": "global_markets",
@@ -1063,11 +1062,11 @@
           "value": 1.89
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "212436058d1c61c98334cf29ddff6b09bee4c3b54513a49a0608d7914de7cf99"
+      "observation_record_sha256": "e7729e2c39565da2e5aeb2ee18d25ea792c132b83a2b78bda956cf965db2e36b"
     },
     {
       "group": "global_markets",
@@ -1144,11 +1143,11 @@
           "value": 4.61
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "3ae8ff281485a4a30afc9269083f12bd2956c6d0133524b361e3c324ee3779b9"
+      "observation_record_sha256": "2899db75753a67d90d7f680ef19aad13fd96b0e877f0c94bd712edeabe4b02c6"
     },
     {
       "group": "global_markets",
@@ -1225,11 +1224,11 @@
           "value": -0.27
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "f0686bf0e88562be97b4024eac99d0f2997434a11c28e946ec3d9a49d21f1103"
+      "observation_record_sha256": "14a38d0ed62b42ba0dd4d000df394d607054e9f6e8b79e3d5b5cfbadcb2645e4"
     },
     {
       "group": "global_markets",
@@ -1306,11 +1305,11 @@
           "value": -0.13
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "4b79d7f1019fc891f99c266a117329ddf669fd7a9aa540d012483d378064a362"
+      "observation_record_sha256": "f8ede6f2d9171e4b398130bafedd8d0637c088480c47c50973992bd1233de829"
     },
     {
       "group": "global_markets",
@@ -1387,11 +1386,11 @@
           "value": 0.57
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "54945eb2eca3019a1a760ce536317494558bda3a7e1261c6c06b7ebbdafa8e98"
+      "observation_record_sha256": "3f59304283661c9de64305c93b800c2fda458aa630d51b9f1d5528da50c226c2"
     },
     {
       "group": "global_markets",
@@ -1468,11 +1467,11 @@
           "value": 0.55
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "c92aadf3683edd10afa73726be0429d1307d6c3215e9eb9fbdde0076c063e908"
+      "observation_record_sha256": "38fa99963deef77e7c1bfc92c9bba58ac197e2c6222980b6526b1be009644f34"
     },
     {
       "group": "global_markets",
@@ -1549,11 +1548,11 @@
           "value": -0.07
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "06ce3033c026e6ef52d3e0776a37631d715acd5db2d332d70bb9d8afc7d9a5da"
+      "observation_record_sha256": "3f18e119f73e668e58ea46bf79687f9728c284f4be3651019b49b8391efff20e"
     },
     {
       "group": "global_markets",
@@ -1630,11 +1629,11 @@
           "value": 3.14
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "690a769c8499f6e571f48783c3cd91d3c5bc61f80298c09bd337c498ffbaac92"
+      "observation_record_sha256": "3bc97c5c19b41eaa695dbf028a8d395c43bfa50cdee28910ee7e3d1ce5bb2930"
     },
     {
       "group": "global_markets",
@@ -1711,11 +1710,11 @@
           "value": 1.08
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "3079b725f93d34b3d28ebfa5728afe44d3a4b3df6e340a1090b136e16aa103f2"
+      "observation_record_sha256": "aee3beadf5b9afc5f42807afedc0edc69527cf2560a7c0655857a7dc6b801df1"
     },
     {
       "group": "global_markets",
@@ -1792,11 +1791,11 @@
           "value": -0.04
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "94ef4b993a00e5033326c169814891e87de72efbd02ee8bd8706f1c648204dc6"
+      "observation_record_sha256": "1aed983bfa5968377803e57bd387e675e3e454a9038ae5cc86c873b6fd5c896c"
     },
     {
       "group": "global_markets",
@@ -1873,11 +1872,11 @@
           "value": -0.01
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "a24df5cb4a9b8452bb6f028c0efe8948a4ae46078b0284e5dcaf1e38fd1fd92a"
+      "observation_record_sha256": "fc719a7fdba6f3849ba26988a00dd713c87a176eef4131bb50eecfa9d5a324ae"
     },
     {
       "group": "global_markets",
@@ -1954,11 +1953,11 @@
           "value": 2.74
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "725c18502a811f307d8e9c7733206ef1c59a5e2505c61a8250df425790cdf4f0"
+      "observation_record_sha256": "eb2a90edea1f7bae8ad50976afdd88a6b8885a0b8707707751edd01161f8cf24"
     },
     {
       "group": "global_markets",
@@ -2035,11 +2034,11 @@
           "value": 0.13
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "fd9d17ea3dac7a1bf2c9e59fa7a2169069b4a8dc4f12923453cfc548a6cad4c6"
+      "observation_record_sha256": "a2a96004012dd133be439d0b19d15b36babcf792209654562743699599e7d9e1"
     },
     {
       "group": "global_markets",
@@ -2116,11 +2115,11 @@
           "value": 1.45
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "5c98b1907d08add85942b4f9a5b198308bf36eb5744a7010c4a1cab8a208ba56"
+      "observation_record_sha256": "a9774dd0b43451866cd1f54f04122cc9a073779007325f3b4fe02fe2a25b7509"
     },
     {
       "group": "global_markets",
@@ -2197,11 +2196,11 @@
           "value": 6.21
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "0f8e2901aa6d63b6f76cf96f32f94043c9564d397f0cdfa867445ce71c9a76fc"
+      "observation_record_sha256": "59c7718179af1b0952a106b17eb25ef537bd0150087df84e3c3ff65de7bc61fe"
     },
     {
       "group": "global_markets",
@@ -2278,11 +2277,11 @@
           "value": 0.92
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "70f3edca1870bf6c5609e686a51cfb3f4a15e5c3cab795bfabf47e2ebcc8fd9f"
+      "observation_record_sha256": "1465f2733c1267167427a8911670e177883d28d3d46a70a9a42bdcaf9c829a51"
     },
     {
       "group": "metals",
@@ -2360,11 +2359,11 @@
           "value": -1.07
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "702909ae5b6686ac472334d223c01198c4504b9ead2b73070e577201c4b7af70"
+      "observation_record_sha256": "4babdaeeb840c31f9584d985fbfa951982fca50b5e00b9a02538b8637874ec30"
     },
     {
       "group": "metals",
@@ -2442,11 +2441,11 @@
           "value": -0.41
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "6584bb9bd8a4306aa6c0b3929d0154bcb1b04c34af62e0f902ac207e38c9d7ed"
+      "observation_record_sha256": "7d099e849adfcf1dfd6c7646a4b6cadb51e16e8a1397554dddc3b27fe6c3aafb"
     },
     {
       "group": "risk",
@@ -2527,46 +2526,41 @@
           "value": "Fear"
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "a74c4151c2a6a5c64a3e56f17ba9e6c535b25282c6e22a31647afdb3330a6cbc"
+      "observation_record_sha256": "15b523f2499af3ec574bb4d8ba48f499e733566661b6513baaffabac14e41cd3"
     },
     {
       "group": "risk",
       "name": "move",
-      "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+      "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
       "target_date": "2026-11-30",
-      "observed_date": null,
-      "page_title": "ICE BofAML MOVE (MOVE)",
-      "instrument_identity": "ICE BofAML MOVE Index",
-      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
-      "observed_value_field": "Price",
+      "observed_date": "2026-11-30",
+      "page_title": "TradingView｜ICE BofAML MOVE",
+      "instrument_identity": "ICE BofAML U.S. Bond Market Option Volatility Estimate Index (ICE:MOVE)",
+      "read_method": "USER_PROVIDED_SCREENSHOT",
+      "observed_value_field": "Close",
       "observed_change_field": "Change %",
       "observed_headers": [
-        "Date",
-        "Price",
-        "Open",
-        "High",
-        "Low",
-        "Vol.",
+        "Close",
         "Change %"
       ],
-      "observed_row_text": "No 2026-11-30 row is present. Latest displayed row: Nov 27, 2026 | 95.30 | 96.51 | 96.51 | 95.20 | — | -2.30%.",
-      "read_status": "SOURCE_NO_DATA",
-      "observed_value": null,
-      "observed_change": null,
-      "captured_at_utc": "2026-11-30T22:29:11Z",
-      "finished_at_utc": "2026-11-30T22:29:11Z",
-      "web_reader_ref": "turn732738view0",
-      "web_line_start": 45,
-      "web_line_end": 49,
-      "source_role": "PRIMARY",
-      "source_type": "INVESTING_HISTORICAL_PAGE",
-      "provenance": "CURRENT_CHATGPT_WEB_OPEN_OBSERVATION",
+      "observed_row_text": "2026-11-30 | Close 94.37 | Change -0.93 (-0.97%) | Open 95.30 | High 98.72 | Low 94.36 | Previous close 95.30 | quote timestamp 4:17 PM GMT-5",
+      "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
+      "observed_value": 94.37,
+      "observed_change": -0.97,
+      "captured_at_utc": "2026-12-01T07:45:00Z",
+      "finished_at_utc": "2026-12-01T07:45:00Z",
+      "web_reader_ref": null,
+      "web_line_start": null,
+      "web_line_end": null,
+      "source_role": "USER_SCREENSHOT",
+      "source_type": "USER_PROVIDED_SCREENSHOT",
+      "provenance": "CURRENT_USER_PROVIDED_SCREENSHOT",
       "prior_observation_reused": false,
-      "source_page_fetched": true,
+      "source_page_fetched": false,
       "instrument_identity_status": "VERIFIED",
       "field_mapping_status": "VERIFIED",
       "backup_attempts": [
@@ -2583,8 +2577,8 @@
           "reason": "TradingView full chart restricted to the web reader; no daily table could be read"
         }
       ],
-      "attempt_count": 2,
-      "verification_round": 2,
+      "attempt_count": 1,
+      "verification_round": 1,
       "primary_attempts": [
         {
           "attempt_number": 1,
@@ -2611,18 +2605,133 @@
           "target_date_row_found": false
         }
       ],
-      "http_status": null,
+      "screenshot_fields": {
+        "close": {
+          "value": 94.37,
+          "field_name": "Close",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "change": {
+          "value": -0.93,
+          "field_name": "Change",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "change_percent": {
+          "value": -0.97,
+          "field_name": "Change %",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "open": {
+          "value": 95.3,
+          "field_name": "Open",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "high": {
+          "value": 98.72,
+          "field_name": "High",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "low": {
+          "value": 94.36,
+          "field_name": "Low",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "previous_close": {
+          "value": 95.3,
+          "field_name": "Previous close",
+          "captured_at": "2026-12-01T07:45:00Z"
+        },
+        "quote_timestamp": "4:17 PM GMT-5"
+      },
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "started_at_utc": "2026-12-01T07:45:00Z",
+          "finished_at_utc": "2026-12-01T07:45:00Z",
+          "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
+          "observed_date": "2026-11-30",
+          "web_reader_ref": null,
+          "observed_row_text": "2026-11-30 | Close 94.37 | Change -0.93 (-0.97%) | Open 95.30 | High 98.72 | Low 94.36 | Previous close 95.30 | quote timestamp 4:17 PM GMT-5"
+        }
+      ],
+      "evidence_source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+      "field_evidence": {
+        "close": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Close",
+          "value": 94.37,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "change": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Change",
+          "value": -0.93,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "change_percent": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Change %",
+          "value": -0.97,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "open": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Open",
+          "value": 95.3,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "high": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "High",
+          "value": 98.72,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "low": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Low",
+          "value": 94.36,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        },
+        "previous_close": {
+          "source_type": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "field_name": "Previous close",
+          "value": 95.3,
+          "observed_date": "2026-11-30",
+          "quote_timestamp": "4:17 PM GMT-5",
+          "captured_at_utc": "2026-12-01T07:45:00Z"
+        }
+      },
       "preexisting_value_comparison": "NOT_PERFORMED_BLANK_INPUT",
       "expected_display_value": null,
       "expected_source_raw_value": null,
-      "raw_source_value_match": false,
+      "raw_source_value_match": true,
       "expected_change_display": null,
-      "display_value_match": false,
-      "display_change_match": false,
-      "status": "OBSERVED_PENDING_VALIDATION",
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "display_value_match": true,
+      "display_change_match": true,
+      "status": "VERIFIED",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
-      "observation_record_sha256": "fbd0b384aaabfe62fefa356f53ba0d4a0d20f0bd05fcd469371ffad0af08a3e7"
+      "observation_record_sha256": "7807c2a23915ba0713cf45adf7bf271c2abc3e7a0fc565552722a762b8bb965f"
     },
     {
       "group": "risk",
@@ -2699,11 +2808,11 @@
           "value": -7.77
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "e3ba16c7e18fcd5d1630976cbfba3585982eb0e125a9b3a1d2ebbc2b325e228f"
+      "observation_record_sha256": "17928ff88806555a1ef49e1996000a0aa15da8a8a4ee2180a3184586ba3337fe"
     },
     {
       "group": "sectors",
@@ -2780,11 +2889,11 @@
           "value": -0.59
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "5b9a1a7b28ec9dedadcf6239b709e35c2e1d71a341803370370c9c665ab49573"
+      "observation_record_sha256": "70c7aaa434186741faa6166441aced3abd09f193a480b47afd06d3170efddffd"
     },
     {
       "group": "sectors",
@@ -2861,11 +2970,11 @@
           "value": 1.66
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "d960f47fefb4e8398330c674e3f59d9aba4046383662090768accb1eb66a5b17"
+      "observation_record_sha256": "6e0387081baf8a4cdeed68dacb5953929e426f37ab3fe37c3fa0e51478515723"
     },
     {
       "group": "sectors",
@@ -2942,11 +3051,11 @@
           "value": 0.89
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "94989a09edfcf1261c9594fc3d62b25b7bd98339337958a56b9df21a5b9f12e8"
+      "observation_record_sha256": "f5a8695d9b7d27e71b62e0511e011534df115bcc2dc482e799bf4ee1fcdb570d"
     },
     {
       "group": "sectors",
@@ -3023,11 +3132,11 @@
           "value": -0.51
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "6a08010dd06f4c8fd8e9f5367875c262eb78b2db819f858222bbb7c8591fab64"
+      "observation_record_sha256": "ed55885418963e0370093c6c612fcaa56607e8cb5ad161afc0a59247577c805a"
     },
     {
       "group": "sectors",
@@ -3104,11 +3213,11 @@
           "value": 0.84
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "7624e8eb6cc9832d59733e721764f61d0a31e451d4019c685d70ee21df774444"
+      "observation_record_sha256": "757ab0b2af7751ec0667f546419c2e046606309f89190daaa8c09f430b10781a"
     },
     {
       "group": "sectors",
@@ -3185,11 +3294,11 @@
           "value": 1.06
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "5a827dfefe970e4bbbdd3524012e75855da8b7998aaafc15ac5cec3b93c9df09"
+      "observation_record_sha256": "59bb175ae99e38515d5d473c10e281e6f5b95a66547293186f884d76bce5f5b8"
     },
     {
       "group": "sectors",
@@ -3266,11 +3375,11 @@
           "value": -1.59
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "c18e37daf8584e9d32836607f2d61d910b3151deb321792b6915f05486db347d"
+      "observation_record_sha256": "d5244ec5dfb75263212a426167297eeccced936c15db0737631eb1fc8e44bcfc"
     },
     {
       "group": "sectors",
@@ -3347,11 +3456,11 @@
           "value": -1.02
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "b6a2155cd4f94dc9dfc0bf29685a98c9de15abedb38232cbeb9237f0021be046"
+      "observation_record_sha256": "6887fec87abdb8b03bcdd69141ea8e72c9d1e7647e2dcce5979775c6010222c5"
     },
     {
       "group": "sectors",
@@ -3428,11 +3537,11 @@
           "value": -0.39
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "d34b37c0b088b2a61c6b3237c0f9ce763b71d17d6c062a96ae4bbe59fc7486c4"
+      "observation_record_sha256": "9f5b6b6bd0573d7c105b54e7ffe9568e6547ff66d7cf3b6e57b83d83e3b8e86d"
     },
     {
       "group": "sectors",
@@ -3509,11 +3618,11 @@
           "value": -0.49
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "2c9c42172c8c29510a45750a4ff0c0b41f172c6785fd9652f37287ef4545953a"
+      "observation_record_sha256": "94b8e2835ff21465043ef768af6eff55b440467d977f93117fbc8c7a47e7fa76"
     },
     {
       "group": "sectors",
@@ -3590,11 +3699,11 @@
           "value": 0.27
         }
       },
-      "finished_at_tw": "2026-12-01T06:29:11+08:00",
+      "finished_at_tw": "2026-12-01T15:45:00+08:00",
       "capture_session": "TAC-CHATGPT-WEB-READ",
       "attempt_count": 1,
       "verification_round": 1,
-      "observation_record_sha256": "9c6b9212059de11f8108669246d5ec29ac3e04b8e74a4739cea497cf9d438612"
+      "observation_record_sha256": "49fc97be8e6578086118f66c692bf0054d4912af99e33214fbc092e311e1edb8"
     }
   ],
   "row_count": 44
