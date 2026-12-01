@@ -171,9 +171,19 @@ def populate_fixture(data, payload):
             group == "risk" and name == "move"
             and observed_source_url == "https://www.tradingview.com/symbols/ICE-MOVE/"
             and observed_source_url in approved_backup_urls
-            and obs.get("source_role") == "BACKUP_1"
-            and obs.get("source_type") == "TRADINGVIEW_HISTORICAL_PAGE"
-            and obs.get("evidence_source_url") == observed_source_url
+            and (
+                (
+                    obs.get("source_role") == "BACKUP_1"
+                    and obs.get("source_type") == "TRADINGVIEW_HISTORICAL_PAGE"
+                    and obs.get("evidence_source_url") == observed_source_url
+                )
+                or (
+                    obs.get("read_method") == "USER_PROVIDED_SCREENSHOT"
+                    and obs.get("source_role") == "USER_SCREENSHOT"
+                    and obs.get("source_type") == "USER_PROVIDED_SCREENSHOT"
+                    and obs.get("evidence_source_url") == observed_source_url
+                )
+            )
         )
         if observed_source_url != src.get("url") and not is_move_tradingview_backup:
             raise ValueError(f"{group}/{name}: observation source URL mismatch")
