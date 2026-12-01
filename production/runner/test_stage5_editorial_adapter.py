@@ -65,6 +65,26 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         self.assertEqual(receipt["source_count_by_layer"], {
             "political": 3, "policy_industry": 2, "macro": 4, "markets": 27, "strategy": 4,
         })
+        expected_news_urls = {
+            "political": {
+                "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+                "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+                "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
+            },
+            "policy_industry": {
+                "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+                "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+            },
+            "macro": {
+                "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
+                "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+                "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
+                "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/",
+            },
+        }
+        for layer, expected_urls in expected_news_urls.items():
+            actual_urls = {source["url"] for source in fixture["market_analysis"][layer]["sources"]}
+            self.assertEqual(actual_urls, expected_urls, layer)
 
     def test_every_layer_source_has_a_real_url_status_and_timestamp(self):
         fixture, _ = self.build()
