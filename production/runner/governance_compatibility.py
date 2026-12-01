@@ -75,8 +75,6 @@ GOVERNANCE_PATHS = (
  "production/runner/test_stage2_fedwatch.py",
  "production/runner/test_stage2_field_provenance.py",
 
- "production/runner/test_homepage_publication_lock.py",
- "production/config/homepage-publication-lock.json",
  ".github/workflows/archive_index.yml",
  "production/input/market-history-web-observations.schema.json",
  "production/runner/create_run_fixture.py",
