@@ -1086,12 +1086,12 @@
     "updated_at_tw": "2026-12-01 12:25",
     "probabilities": [
       {
-        "outcome": "hike",
+        "outcome": "升息25個基點",
         "rate_range": "4.00%–4.25%",
         "probability": 98.5
       },
       {
-        "outcome": "hike",
+        "outcome": "升息50個基點",
         "rate_range": "4.25%–4.50%",
         "probability": 1.5
       }
