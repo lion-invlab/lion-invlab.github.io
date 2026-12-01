@@ -155,6 +155,13 @@
           "to_blob_sha": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
           "scope": "STAGE_5_ONLY",
           "reason": "Correct Stage 5 visual QA to honor the distinct approved weekday core-observation format: validate the lead heading, four populated mother-owned topic slots, and signal/confirmation/invalidation markers; retain the Monday three-focus heading and ①②③ requirements. No content or QA gate is waived."
+        },
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
+          "to_blob_sha": "ff9225a3a428fb717ecba18036a9975b986d2571",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Attempt 23 interaction smoke selected the published earnings tab even though the current week had zero published cards, then queried the first accordion in the hidden Today tab. Select the first populated current-week earnings tab and scope the accordion interaction to that tab; no report content, mother template, Stage 1-4 evidence, or QA gate is changed."
         }
       ],
       "approval": {
