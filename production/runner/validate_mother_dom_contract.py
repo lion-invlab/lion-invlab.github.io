@@ -86,17 +86,19 @@ def main():
             left_compare, right_compare = copy.deepcopy(left), copy.deepcopy(right)
             for dynamic in left_compare.select(".market-analysis-content") + right_compare.select(".market-analysis-content"):
                 dynamic.clear()
-        if selector == "#overview > section.grid.two > article.card.bluf > p":
-            # The approved mother owns one summary paragraph container. Its
-            # editorial line breaks are dynamic (all reports use three
-            # connected summary sections); compare the mother-owned container
-            # itself, not its variable <br> children or text.
-            summary_shell = lambda node: (
+        if selector in {
+            "#overview > section.grid.two > article.card.bluf > p",
+            "#view .focus-panel.focus-market .key",
+        }:
+            # These mother-owned containers retain their exact tag and attributes.
+            # Their editorial text and line-break count are data-driven and may
+            # legitimately differ between reports; do not freeze old copy/paragraphs.
+            shell = lambda node: (
                 node.name,
                 tuple(sorted((key, tuple(value) if isinstance(value, list) else str(value))
                              for key, value in node.attrs.items()))
             )
-            same_shape = summary_shell(left_compare) == summary_shell(right_compare)
+            same_shape = shell(left_compare) == shell(right_compare)
         else:
             same_shape = shape(left_compare, omit_dynamic_fed_rows=omit, include_style=include_style) == shape(right_compare, omit_dynamic_fed_rows=omit, include_style=include_style)
         if not same_shape:
