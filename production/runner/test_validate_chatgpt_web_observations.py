@@ -263,6 +263,55 @@ def main():
     assert len(retry_dow["attempts"]) == 2
     assert retry_dow["attempts"][0]["web_reader_ref"] == "FIRST_PASS_REF"
     assert retry_dow["web_reader_ref"] == retry_dow["attempts"][-1]["web_reader_ref"]
+    # The WR allows one initial read plus four fresh retries (five total).
+    five_pass_bundle = copy.deepcopy(bundle)
+    five_pass_row = next(x for x in five_pass_bundle["observations"] if x["name"] == "道瓊工業指數")
+    five_attempts = []
+    for attempt_number in range(1, 6):
+        final = attempt_number == 5
+        five_attempts.append({
+            "attempt_number": attempt_number,
+            "source_url": five_pass_row["source_url"],
+            "started_at_utc": f"2026-11-24T21:0{attempt_number}:00Z",
+            "finished_at_utc": f"2026-11-24T21:0{attempt_number}:10Z",
+            "read_status": "PAGE_CONTENT_READ_SUCCESS" if final else "SOURCE_NO_DATA",
+            "observed_date": five_pass_row["observed_date"] if final else None,
+            "observed_row_text": five_pass_row["observed_row_text"] if final else f"Retry {attempt_number}: target row not yet published",
+            "web_reader_ref": five_pass_row["web_reader_ref"] if final else f"RETRY_{attempt_number}_REF",
+            "web_line_start": five_pass_row["web_line_start"] if final else 40 + attempt_number,
+            "web_line_end": five_pass_row["web_line_end"] if final else 44 + attempt_number,
+        })
+    five_pass_row["attempts"] = five_attempts
+    five_pass_row["attempt_count"] = 5
+    five_pass_row["verification_round"] = 5
+    five_normalized = validate_bundle(data, "2026-11-24", five_pass_bundle)
+    five_dow = next(x for x in five_normalized["observations"] if x["name"] == "道瓊工業指數")
+    assert five_dow["attempt_count"] == 5
+    assert five_dow["verification_round"] == 5
+    assert len(five_dow["attempts"]) == 5
+    assert five_dow["web_reader_ref"] == five_dow["attempts"][-1]["web_reader_ref"]
+
+    # The literal Chinese Investing.com labels visible in screenshots are valid
+    # source headers and must not be rejected by the screenshot-only path.
+    screenshot_bundle = copy.deepcopy(bundle)
+    screenshot_row = next(x for x in screenshot_bundle["observations"] if x["name"] == "道瓊工業指數")
+    screenshot_row.update({
+        "source_type": "USER_PROVIDED_SCREENSHOT",
+        "source_role": "USER_SCREENSHOT",
+        "read_method": "USER_PROVIDED_SCREENSHOT",
+        "target_date": screenshot_row["target_date"],
+        "observed_date": screenshot_row["target_date"],
+        "instrument_identity": "Dow Jones Industrial Average (DJI)",
+        "screenshot_fields": {
+            "close": {"value": "47,000.00", "field_name": "價格"},
+            "change_percent": {"value": "+0.10%", "field_name": "升跌率 %"},
+        },
+    })
+    screenshot_normalized = validate_bundle(data, "2026-11-24", screenshot_bundle)
+    screenshot_dow = next(x for x in screenshot_normalized["observations"] if x["name"] == "道瓊工業指數")
+    assert screenshot_dow["read_method"] == "USER_PROVIDED_SCREENSHOT"
+    assert screenshot_dow["screenshot_fields"]["close"]["field_name"] == "價格"
+
     # A delayed retry may replace only MOVE; the other 43 frozen observations
     # must remain byte-for-byte equivalent after canonical JSON serialization.
     pending_base = copy.deepcopy(bundle)
