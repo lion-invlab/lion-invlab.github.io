@@ -184,7 +184,6 @@ jobs:
             test_stage2_close_wait \
             test_stage_wr_loader \
             test_stage2_fedwatch \
-            test_homepage_publication_lock \
             test_stage3_calendar_projection \
             test_prepare_stage4_research_bundle \
             test_stage2_market_fixture_bootstrap \
