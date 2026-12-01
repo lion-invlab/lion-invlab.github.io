@@ -437,9 +437,11 @@ def main():
     except ValueError as exc:
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
-    stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
     manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
     stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
+    # Apply verified backup disclosures after editorial normalization so the
+    # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
+    stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
     fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # Builder receives a Stage 5-only copy; Stage 1-4 source fixture remains immutable.
     builder_fixture=run_dir/"stage5-builder-data.json"
