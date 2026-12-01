@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "stage": "STAGE_2_MARKET",
+  "market_snapshot_sha256": "3cfb31f3d62da6997eab8362bf663935be000e696c4052869d1e33354603e4b9",
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "stage1_fixture_sha256": "304437cee37f87f72e4ba9143fb182d30a1f84bed9f2f8f513d21eb5f5c38d6a",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_2",
+    "wr_path": "production/stages/STAGE_2_MARKET.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 19419,
+    "rules_text_loaded": true
+  },
+  "fedwatch_status": "VERIFIED",
+  "fedwatch_observation_sha256": "e105110e4f722187c5aacb06ef26640e7c7d1b48d1504eaae45cba1d30519520",
+  "fedwatch_target_meeting": "2026-12-09",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "input_mode": "RUN_SCOPED_CHATGPT_WEB_OBSERVATIONS",
+  "concurrency": 4,
+  "timeout_ms": 15000,
+  "elapsed_seconds": 0.14,
+  "stage2_handoff": {
+    "status": "PARTIAL",
+    "run_id": "TAC-2026-12-02-46757923207",
+    "report_date": "2026-12-02",
+    "trading_date": "2026-12-01",
+    "receipt_path": "production/runs/TAC-2026-12-02-46757923207/stage2-market-snapshot-receipt.json",
+    "receipt_sha256": "cc5b345996292af651ced067a903786fe0f064c965a90e674c25c01cd1d22280"
+  },
+  "web_observation_bundle_sha256": "0d910b8ebf117b2b7422c1b82db2733a7890f33b2f5905dc667214d16b7796c1",
+  "cnn_observation_sha256": "fd2cc45066756102ba9832844a171b9d1f9a5f903b41a8ca337d29bdda5dbf7d",
+  "historical_page_read_count": null,
+  "screenshot_only_count": null,
+  "mixed_field_count": null,
+  "status_counts": {
+    "OBSERVED_PENDING_VALIDATION": 8,
+    "VERIFIED": 36
+  },
+  "verified_count": 36,
+  "pending_count": 8,
+  "closed_count": 0,
+  "market_status_counts": {
+    "PENDING": 8,
+    "VERIFIED": 35,
+    "BACKUP_VERIFIED": 1
+  },
+  "chart3_handoff": {
+    "status": "SKIPPED_UNVERIFIED",
+    "reason": "S&P 500 cash-index close is not VERIFIED; no Chart 3 increment is written."
+  },
+  "outputs": {
+    "report-data.json": {
+      "path": "production/runs/TAC-2026-12-02-46757923207/report-data.json",
+      "sha256": "e858aa1a3be675515cdadfe06cf941b654692a500ab124ed6a84ed3f75ea4d39"
+    },
+    "market-history-browser-observations.json": {
+      "path": "production/runs/TAC-2026-12-02-46757923207/market-history-browser-observations.json",
+      "sha256": "e81e93938eb6797da2eff0ee9ed686f74ae550eed5a2c697611ff71937e5583e"
+    },
+    "market-source-verification-manifest.json": {
+      "path": "production/runs/TAC-2026-12-02-46757923207/market-source-verification-manifest.json",
+      "sha256": "dd2712f1acef9e9e2675871b3fe5f5585d1d5622d5477c640c00abda7e76ac40"
+    },
+    "stage2-market-snapshot-receipt.json": {
+      "path": "production/runs/TAC-2026-12-02-46757923207/stage2-market-snapshot-receipt.json",
+      "sha256": "cc5b345996292af651ced067a903786fe0f064c965a90e674c25c01cd1d22280"
+    },
+    "run-state.json": {
+      "path": "production/runs/TAC-2026-12-02-46757923207/run-state.json",
+      "sha256": "4e3f51171047f2961c5b4bbdf7ef402f8c2906e276f7a1e2b0e626f8e0de75e6"
+    }
+  },
+  "run_state": {
+    "state_version": 4,
+    "stage2_status": "PARTIAL",
+    "next_stage": "STAGE_3"
+  }
+}
