@@ -1199,38 +1199,36 @@
     {
       "group": "risk",
       "name": "move",
-      "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+      "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "TradingView｜ICE BofAML MOVE",
       "instrument_identity": "ICE BofAML U.S. Bond Market Option Volatility Estimate Index (ICE:MOVE)",
-      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_method": "USER_PROVIDED_SCREENSHOT",
       "observed_value_field": "Close",
-      "observed_change_field": "Change",
+      "observed_change_field": "Change %",
       "observed_headers": [
-        "Date",
         "Close",
+        "Change %",
         "Open",
         "High",
         "Low",
-        "Change",
-        "Change %",
-        "Quote timestamp"
+        "Previous close"
       ],
-      "observed_row_text": "2026-11-30 | Close 94.37 | Open 95.30 | High 98.72 | Low 94.36 | Change -0.93 (-0.97%) | Previous close 95.30 | Quote timestamp 4:17 PM GMT-5",
-      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_row_text": "2026-11-30 | Close 94.37 | Change -0.93 (-0.97%) | Open 95.30 | High 98.72 | Low 94.36 | Previous close 95.30 | quote timestamp 4:17 PM GMT-5",
+      "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
       "observed_value": 94.37,
       "observed_change": -0.97,
       "captured_at_utc": "2026-12-01T07:45:00Z",
       "finished_at_utc": "2026-12-01T07:45:00Z",
-      "web_reader_ref": "turn732738view0",
-      "web_line_start": 45,
-      "web_line_end": 49,
+      "web_reader_ref": null,
+      "web_line_start": null,
+      "web_line_end": null,
       "source_role": "USER_SCREENSHOT",
-      "source_type": "USER_SCREENSHOT",
-      "provenance": "CURRENT_CONVERSATION_USER_SCREENSHOT_DIRECT_TRANSCRIPTION",
+      "source_type": "USER_PROVIDED_SCREENSHOT",
+      "provenance": "CURRENT_USER_PROVIDED_SCREENSHOT",
       "prior_observation_reused": false,
-      "source_page_fetched": true,
+      "source_page_fetched": false,
       "instrument_identity_status": "VERIFIED",
       "field_mapping_status": "VERIFIED",
       "backup_attempts": [
@@ -1247,8 +1245,8 @@
           "reason": "TradingView full chart restricted to the web reader; no daily table could be read"
         }
       ],
-      "attempt_count": 2,
-      "verification_round": 2,
+      "attempt_count": 1,
+      "verification_round": 1,
       "primary_attempts": [
         {
           "attempt_number": 1,
@@ -1278,46 +1276,54 @@
       "screenshot_fields": {
         "close": {
           "value": 94.37,
-          "field_name": "Close"
+          "field_name": "Close",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "change": {
           "value": -0.93,
-          "field_name": "Change"
+          "field_name": "Change",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "change_percent": {
           "value": -0.97,
-          "field_name": "Change %"
+          "field_name": "Change %",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "open": {
           "value": 95.3,
-          "field_name": "Open"
+          "field_name": "Open",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "high": {
           "value": 98.72,
-          "field_name": "High"
+          "field_name": "High",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "low": {
           "value": 94.36,
-          "field_name": "Low"
+          "field_name": "Low",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "previous_close": {
           "value": 95.3,
-          "field_name": "Previous close"
+          "field_name": "Previous close",
+          "captured_at": "2026-12-01T07:45:00Z"
         },
         "quote_timestamp": "4:17 PM GMT-5"
       },
       "attempts": [
         {
           "attempt_number": 1,
-          "source_url": "USER_PROVIDED_SCREENSHOT",
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
           "started_at_utc": "2026-12-01T07:45:00Z",
           "finished_at_utc": "2026-12-01T07:45:00Z",
-          "read_status": "PAGE_CONTENT_READ_SUCCESS",
+          "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
           "observed_date": "2026-11-30",
-          "observed_row_text": "TradingView ICE:MOVE screenshot: Close 94.37; Open 95.30; High 98.72; Low 94.36; Change -0.93 (-0.97%); quote timestamp 4:17 PM GMT-5.",
-          "web_reader_ref": null
+          "web_reader_ref": null,
+          "observed_row_text": "2026-11-30 | Close 94.37 | Change -0.93 (-0.97%) | Open 95.30 | High 98.72 | Low 94.36 | Previous close 95.30 | quote timestamp 4:17 PM GMT-5"
         }
-      ]
+      ],
+      "evidence_source_url": "https://www.tradingview.com/symbols/ICE-MOVE/"
     },
     {
       "group": "sectors",
