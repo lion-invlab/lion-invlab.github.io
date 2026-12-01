@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import copy
 import json
+import tempfile
 from pathlib import Path
 
 from build_market_source_verification_manifest import build_manifest, verification_fields
