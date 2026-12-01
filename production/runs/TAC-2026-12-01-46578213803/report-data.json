@@ -2,10 +2,147 @@
   "report_date": "2026-12-01",
   "timezone": "Asia/Taipei",
   "trading_date": "2026-11-30",
-  "summary": "",
-  "sentiment": "",
-  "focus_news": [],
-  "headlines": [],
+  "summary": "盤勢主軸｜11月最後一個交易日，美股由大型科技與半導體領軍反彈，標普500收7,344.73點、上漲0.65%，那斯達克上漲1.45%、費半上漲2.74%；但標普11月仍下跌3.1%、那指下跌3.8%，且標普11大類股仍有六類收黑。這是月底回補與AI題材反彈，不宜直接視為市場風險偏好全面反轉。\\n\\n核心矛盾｜市場同時面對美國經濟數據韌性與聯準會升息定價：本次FedWatch顯示現行目標區間3.75%–4.00%，12月9日會議有98.5%機率升至4.00%–4.25%，另有1.5%機率升至4.25%–4.50%。美元指數104.39、美債10年期殖利率4.926%，代表折現率壓力尚在；VIX降至21.96、MOVE為94.37，風險緩和但未回到低波動環境。\\n\\n操作立場｜短線不追逐單日AI反彈，先保留核心部位並控制高估值科技與長久期資產曝險；優先觀察本週美國就業、ISM及聯準會升息路徑是否再度推高殖利率與美元。若長債殖利率回落、科技股漲勢擴散且市場廣度改善，再分批增加風險部位；若殖利率續升、美元走強而市場廣度轉弱，應先降低槓桿與高波動持股。",
+  "sentiment": "風險情緒由極度緊張區間回穩，但尚未轉為全面風險偏好。VIX 21.96、單日下降7.77%，MOVE 94.37、下降0.98%，CNN Fear & Greed備援指標為29（Fear）；波動率回落與恐懼讀數並存，代表短線賣壓緩解但投資人仍保留防禦。市場另一個主導變數是FedWatch對12月9日會議的升息定價：現行3.75%–4.00%，98.5%指向升至4.00%–4.25%，1.5%指向升至4.25%–4.50%。",
+  "focus_news": [
+    {
+      "title": "美股收高但11月仍收黑，科技與半導體領漲月底反彈",
+      "source": "鉅亨網",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+      "published_at": "2026-11-30 17:00",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "11月30日美股收高，Alphabet、Anthropic及半導體股帶動科技股反彈；那斯達克上漲1.45%、費半上漲近3%。但標普、那指及道瓊11月仍分別下跌3.1%、3.8%及1.8%，顯示月底反彈尚未扭轉月線弱勢。"
+    },
+    {
+      "title": "油價11月重挫近兩成，OPEC+將2027年產量基準決策延後",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6676215",
+      "published_at": "2026-12-01 04:40",
+      "source_timezone": "台灣時間（頁面顯示）",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "11月Brent與WTI分別下跌近19%及21%，中東出口恢復與供應增加預期壓過地緣政治風險。OPEC+維持第一季現行產量目標，2027年產量基準決策延至2027年6月6日；荷姆茲海峽及能源設施風險仍是油價上行的不確定因素。"
+    },
+    {
+      "title": "美國本週經濟數據密集，非農與ISM將左右升息定價",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
+      "published_at": "Nov 30, 2026 03:21 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "本週美國將公布製造業、服務業及就業相關數據，市場已高度反映12月升息一碼。芝加哥PMI報57.4，高於市場預期54.2，若後續ISM與就業數據持續偏強，殖利率及美元可能再獲支撐。"
+    },
+    {
+      "title": "中國官方製造業PMI連續第二個月低於榮枯線",
+      "source": "Investing.com／Reuters",
+      "url": "https://www.investing.com/news/economy-news/chinas-factory-activity-remains-in-contraction-in-november-5054803",
+      "published_at": "Nov 29, 2026 08:38 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "中國11月官方製造業PMI為49.4，略高於10月49.3，但仍低於50；新訂單與新出口訂單連續第二個月下滑，非製造業PMI維持49.7。內需疲弱與成本壓力仍限制景氣修復。"
+    },
+    {
+      "title": "中國民間製造業仍擴張，但增速降至三個月低點",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/china-factory-activity-expands-at-slowest-pace-in-3-months-private-pmi-shows-5057262",
+      "published_at": "Nov 30, 2026 08:48 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "RatingDog中國製造業PMI由52.0降至51.6，仍高於50但低於市場預期附近的51.5；新訂單及出口銷售增速放緩，就業轉弱。官方與民間調查共同指向需求復甦不均，需留意外需與AI電子出口能否持續抵銷內需疲弱。"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Alphabet領漲大型科技股，通訊服務類股成標普主要支撐",
+      "source": "鉅亨網",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+      "published_at": "2026-11-30 17:00",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "Alphabet大漲帶動通訊服務類股走強，但標普11大類股仍有六類收跌。科技權值股領漲並未同步轉化為全面市場廣度改善，後續須觀察漲勢是否擴散至金融、工業及中小型股。"
+    },
+    {
+      "title": "半導體股反彈，費城半導體指數單日上漲2.74%",
+      "source": "鉅亨網",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+      "published_at": "2026-11-30 17:00",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "費半上漲2.74%，成為美股反彈主力之一；但11月AI相關股票曾出現劇烈修正，單日反彈仍不足以確認資金重新全面流入半導體供應鏈。"
+    },
+    {
+      "title": "Anthropic股價反彈，AI題材仍面臨估值與融資疑慮",
+      "source": "鉅亨網",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+      "published_at": "2026-11-30 17:00",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "Anthropic與AI概念股反彈，但市場仍在重新評估資料中心資本支出、融資成本與商業化回報。後續焦點不只在股價動能，更在大型科技公司投資承諾能否轉化為現金流。"
+    },
+    {
+      "title": "中國11月官方製造業PMI為49.4，需求端仍偏弱",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/chinas-factory-activity-remains-in-contraction-in-november-5054803",
+      "published_at": "Nov 29, 2026 08:38 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "製造業PMI連續第二個月低於50，新訂單與出口訂單連續下滑；生產回升至50.5但未帶動需求同步改善，反映供需修復仍不平衡。"
+    },
+    {
+      "title": "中國民間製造業PMI降至51.6，就業與新訂單動能放緩",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/china-factory-activity-expands-at-slowest-pace-in-3-months-private-pmi-shows-5057262",
+      "published_at": "Nov 30, 2026 08:48 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "民間調查仍處擴張區間，但新訂單與出口銷售增速降至數月低點，就業亦轉為收縮。官方與民間PMI分歧不大，均顯示製造業景氣尚未形成強勁且全面的需求循環。"
+    },
+    {
+      "title": "OPEC+未能敲定2027年產量基準，決策延至明年6月",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6676215",
+      "published_at": "2026-12-01 04:40",
+      "source_timezone": "台灣時間（頁面顯示）",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "成員國對產能評估及配額分配仍有分歧，2027年產量基準決策延後。短期產量目標維持不變，但政策不確定性使中長期供給預期難以錨定。"
+    },
+    {
+      "title": "Brent與WTI 11月跌幅接近兩成，供應增加預期壓過地緣風險",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6676215",
+      "published_at": "2026-12-01 04:40",
+      "source_timezone": "台灣時間（頁面顯示）",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "中東出口回升及全球供應可能增加，令油價11月大幅回落；但荷姆茲海峽航運、沙烏地能源設施與俄烏能源基礎設施仍構成供應中斷風險。"
+    },
+    {
+      "title": "美元維持強勢，市場聚焦美國就業數據與聯準會政策",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/analysis/us-dollar-and-equities-bid-at-monthend-200692545",
+      "published_at": "11/30/2026 07:31 AM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "美元走強除反映利率預期，也可能受到月底資金需求支持。美元指數與美債殖利率若續升，將提高非美貨幣及高估值股票的壓力。"
+    },
+    {
+      "title": "美國本週製造業、服務業與就業數據密集，市場升息預期高度敏感",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
+      "published_at": "Nov 30, 2026 03:21 PM",
+      "source_timezone": "頁面顯示時間；未標示時區",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "芝加哥PMI明顯優於預期，接下來ISM製造業、服務業及非農就業將成為檢驗經濟韌性的關鍵。若數據再度偏熱，市場可能進一步評估升息幅度及2027年政策路徑。"
+    },
+    {
+      "title": "台灣、韓國股市強勢收高，區域市場反映科技股風險偏好回升",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-11-30/",
+      "published_at": "November 30, 2026 12:59 AM UTC",
+      "source_timezone": "UTC",
+      "checked_at": "2026-12-01T09:00:00+08:00",
+      "summary": "Reuters報導韓國KOSPI上漲6.2%，台灣加權指數上漲4.61%；不過不同市場表現並不一致，仍須分辨科技權值股帶動的指數反彈與整體市場資金廣度。"
+    }
+  ],
   "global_markets": {
     "道瓊工業指數": {
       "display": "50,823.73",
@@ -935,15 +1072,39 @@
     "reason": null,
     "observation_sha256": "39389682e03eb36a84b65935f05e4d7b50618be5ee76264d74b175f9eef8620a"
   },
-  "observation": {},
+  "observation": [
+    "先看美國ISM製造業與非農就業是否支持市場已定價的12月升息一碼。",
+    "觀察10年期美債殖利率是否自4.93%附近回落，以及美元指數能否停止走強。",
+    "確認科技股反彈是否擴散至標普多數產業，而非僅由少數大型科技股支撐。",
+    "追蹤OPEC+延期決策後的實際產量、出口與荷姆茲海峽航運狀況。"
+  ],
   "calendar": {},
   "earnings": {},
-  "summary_title": "",
-  "market_comments": "",
+  "summary_title": "月線重挫後的科技反彈，升息定價與AI投資風險仍未解除",
+  "market_comments": {
+    "title": "市場情緒觀察",
+    "paragraphs": [
+      "VIX與MOVE同步回落，顯示股債市場短線壓力緩和；但Fear & Greed為29、仍處Fear區間，風險偏好尚未完成修復。",
+      "FedWatch幾乎完全定價12月升息一碼，市場需要更強的經濟數據才能支持進一步鷹派重估；若數據僅符合預期，反而可能因升息已充分反映而出現殖利率回落。"
+    ]
+  },
   "last_week_calendar": {},
   "last_week_earnings": {},
-  "summary_points": [],
-  "warning_note": "",
+  "summary_points": [
+    {
+      "label": "盤勢主軸",
+      "text": "11月最後一個交易日，美股由大型科技與半導體領軍反彈，標普500收7,344.73點、上漲0.65%，那斯達克上漲1.45%、費半上漲2.74%；但標普11月仍下跌3.1%、那指下跌3.8%，且標普11大類股仍有六類收黑。這是月底回補與AI題材反彈，不宜直接視為市場風險偏好全面反轉。"
+    },
+    {
+      "label": "核心矛盾",
+      "text": "市場同時面對美國經濟數據韌性與聯準會升息定價：本次FedWatch顯示現行目標區間3.75%–4.00%，12月9日會議有98.5%機率升至4.00%–4.25%，另有1.5%機率升至4.25%–4.50%。美元指數104.39、美債10年期殖利率4.926%，代表折現率壓力尚在；VIX降至21.96、MOVE為94.37，風險緩和但未回到低波動環境。"
+    },
+    {
+      "label": "操作立場",
+      "text": "短線不追逐單日AI反彈，先保留核心部位並控制高估值科技與長久期資產曝險；優先觀察本週美國就業、ISM及聯準會升息路徑是否再度推高殖利率與美元。若長債殖利率回落、科技股漲勢擴散且市場廣度改善，再分批增加風險部位；若殖利率續升、美元走強而市場廣度轉弱，應先降低槓桿與高波動持股。"
+    }
+  ],
+  "warning_note": "FedWatch：現行目標區間3.75%–4.00%；12/09會議市場主定價為升息一碼至4.00%–4.25%（98.5%），升息兩碼至4.25%–4.50%（1.5%）。Fear & Greed本次使用核准備援來源FGScore，非CNN官方頁面直接讀值。",
   "sector_sources": {
     "XLE": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
@@ -1188,13 +1349,89 @@
       "browser_observation_record_sha256": "b12353d6328fe441609ad7c7d847151e3e94f97cf5f073678b7e5c3e3c1bffb1"
     }
   },
-  "key_levels": {},
-  "core_observation": "",
+  "key_levels": [
+    {
+      "name": "美國10年期公債殖利率",
+      "level": "4.926%",
+      "watch": "若續升，高估值與長久期資產折現壓力增加"
+    },
+    {
+      "name": "美元指數",
+      "level": "104.39",
+      "watch": "美元續強將增加非美資產及新興市場金融條件壓力"
+    },
+    {
+      "name": "VIX",
+      "level": "21.96",
+      "watch": "回升並伴隨市場廣度轉弱，代表避險需求再起"
+    },
+    {
+      "name": "WTI",
+      "level": "82.35美元",
+      "watch": "觀察供應增加與中東運輸風險的拉鋸"
+    }
+  ],
+  "core_observation": [
+    {
+      "label": "升息定價",
+      "signal": "12月9日FOMC升息一碼機率98.5%",
+      "confirm": "美國ISM與非農數據若持續偏強，市場可能再評估更長時間緊縮",
+      "invalidate": "就業明顯降溫且殖利率回落"
+    },
+    {
+      "label": "反彈廣度",
+      "signal": "科技與半導體領漲，但標普11大類股六類收跌",
+      "confirm": "金融、工業及中小型股同步轉強",
+      "invalidate": "漲勢再度集中少數大型科技股"
+    },
+    {
+      "label": "債匯壓力",
+      "signal": "10年期美債殖利率4.926%、美元指數104.39",
+      "confirm": "殖利率與美元同步走高並壓抑高估值資產",
+      "invalidate": "殖利率回落且美元轉弱"
+    },
+    {
+      "label": "風險情緒",
+      "signal": "VIX 21.96下降，但Fear & Greed 29仍為Fear",
+      "confirm": "VIX續降且情緒指標改善",
+      "invalidate": "VIX重新上行、信用與市場廣度轉弱"
+    }
+  ],
   "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
-  "market_sentiment": {},
-  "quality_note": "",
+  "market_sentiment": {
+    "title": "風險情緒回穩，政策定價仍偏鷹",
+    "status": "CAUTIOUS",
+    "summary": "波動率下降但恐懼指標仍低，且市場幾乎完全定價12月升息一碼；短線反彈不等於風險已解除。",
+    "indicators": [
+      {
+        "name": "VIX",
+        "value": "21.96",
+        "change": "-7.77%",
+        "interpretation": "股市隱含波動率下降，短線避險需求緩和"
+      },
+      {
+        "name": "MOVE",
+        "value": "94.37",
+        "change": "-0.98%",
+        "interpretation": "債市波動率小幅回落，仍須留意殖利率方向"
+      },
+      {
+        "name": "Fear & Greed",
+        "value": "29｜Fear",
+        "change": "備援來源",
+        "interpretation": "情緒仍偏恐懼；本次採核准備援指標，非CNN官方頁面直接讀值"
+      },
+      {
+        "name": "FedWatch",
+        "value": "98.5%升息一碼",
+        "change": "12/09 FOMC",
+        "interpretation": "市場主定價為升至4.00%–4.25%"
+      }
+    ]
+  },
+  "quality_note": "新聞發布時間以來源頁面原始顯示為準；來源未標示時區者不自行換算。Reuters 2026-11-30 00:59 UTC報導早於本Run新聞窗口起點，未納入焦點新聞及頭條。市場情緒中的Fear & Greed為核准備援指標，已揭露來源限制。",
   "report_cutoff_taipei": "2026-12-01 05:25",
-  "news_window_taipei": "",
+  "news_window_taipei": "2026-11-30 12:00 至 2026-12-01 05:25（Asia/Taipei）",
   "key_levels_overrides": [],
   "review_notice": "本頁為Simulation隔離區審核版，非正式首頁；需使用者核准後才可進行任何正式發布。",
   "pending_items": [],
@@ -1228,36 +1465,156 @@
     "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
   },
   "report_layer_earnings_actuals": [],
-  "news_cutoff_taipei": "",
+  "news_cutoff_taipei": "2026-12-01T05:25:00+08:00",
   "report_layer_earnings_status": [],
   "last_week_economic_overrides": [],
   "last_week_earnings_actuals": [],
   "market_analysis": {
     "political": {
-      "paragraphs": [],
-      "sources": []
+      "title": "政治與地緣政治局勢",
+      "paragraphs": [
+        "本次新聞窗口內，未取得足以確認美國政策、美中競爭、中東／俄烏／台海／朝鮮半島、貿易制裁、主要經濟體政治及能源戰略資源出現新增重大政策轉折的完整原始證據。對已知事件維持追蹤，不把市場傳聞或尚未落地的政治表態寫成正式政策。",
+        "能源方面，OPEC+對2027年產量基準的決策延後，屬供給政策不確定性而非已宣布減產；現行第一季目標維持不變。中東航運與能源設施風險仍可能形成油價風險溢價，但本次油價月線下跌顯示市場更重視出口恢復與供應增加。"
+      ],
+      "sources": [
+        {
+          "source": "鉅亨網",
+          "title": "油價11月重挫近兩成，OPEC+決策延至明年6月",
+          "url": "https://news.cnyes.com/news/id/6676215",
+          "published_at": "2026-12-01 04:40"
+        }
+      ]
     },
     "policy_industry": {
-      "paragraphs": [],
-      "sources": []
+      "title": "政策傳導與企業／產業鏈影響",
+      "paragraphs": [
+        "美國本週經濟數據密集，芝加哥PMI 57.4高於預期54.2，強勢數據提高市場對聯準會持續緊縮的敏感度。若ISM與非農同步偏強，短端利率及美元可能上行，企業融資成本與高估值科技股折現率將承壓；若就業降溫，升息後續路徑才有重新定價空間。",
+        "AI產業鏈的評價重心已由單純營收成長轉向資本支出回報、融資來源及現金流。半導體反彈有利短期風險偏好，但必須持續檢查雲端業者資料中心投資、長約承諾、供應商應收款及再融資能力；目前資料不足以推論產業融資鏈已出現系統性問題。"
+      ],
+      "sources": [
+        {
+          "source": "Investing.com",
+          "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
+          "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
+          "published_at": "Nov 30, 2026 03:21 PM"
+        },
+        {
+          "source": "鉅亨網",
+          "title": "美股盤後：AI股強彈難救11月",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+          "published_at": "2026-11-30 17:00"
+        }
+      ]
     },
     "macro": {
-      "paragraphs": [],
-      "sources": []
+      "title": "宏觀經濟傳導",
+      "paragraphs": [
+        "美國景氣數據呈現韌性，市場焦點集中在本週ISM及非農。FedWatch顯示12月9日會議升息一碼機率98.5%，現行3.75%–4.00%將主要定價為4.00%–4.25%；這不是維持利率，而是市場已幾乎完全押注升息。若數據再度偏熱，升息幅度或2027年路徑可能進一步偏鷹。",
+        "中國官方製造業PMI 49.4，連續第二個月低於50；民間PMI 51.6仍在擴張，但增速降至三個月低點。兩組調查共同顯示製造業供給端尚有韌性、需求與就業動能卻不強，對原物料、出口導向企業及亞洲製造業的拉動效果仍需觀察。"
+      ],
+      "sources": [
+        {
+          "source": "Investing.com",
+          "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
+          "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
+          "published_at": "Nov 30, 2026 03:21 PM"
+        },
+        {
+          "source": "Reuters／Investing.com",
+          "title": "China factory activity remains in contraction in November",
+          "url": "https://www.investing.com/news/economy-news/chinas-factory-activity-remains-in-contraction-in-november-5054803",
+          "published_at": "Nov 29, 2026 08:38 PM"
+        },
+        {
+          "source": "Reuters／Investing.com",
+          "title": "China factory activity expands at slowest pace in 3 months",
+          "url": "https://www.investing.com/news/economy-news/china-factory-activity-expands-at-slowest-pace-in-3-months-private-pmi-shows-5057262",
+          "published_at": "Nov 30, 2026 08:48 PM"
+        }
+      ]
     },
     "markets": {
-      "paragraphs": [],
-      "sources": []
+      "title": "金融市場定價、情緒與風險",
+      "paragraphs": [
+        "美股11月30日收高，標普500上漲0.65%、那斯達克上漲1.45%、費半上漲2.74%，但標普11月仍跌3.1%、那指跌3.8%。標普11大產業中六個收跌，顯示反彈集中於科技與通訊服務，市場廣度尚未確認改善。",
+        "美債殖利率維持高位：2年期4.735%、10年期4.926%、30年期5.302%；美元指數104.39、美元兌日圓159.60。WTI 82.35美元、Brent 95.66美元；黃金3,634.40美元、白銀42.860美元。VIX降至21.96但Fear & Greed為29（Fear），呈現波動回落與情緒偏弱並存。"
+      ],
+      "sources": [
+        {
+          "source": "Stage 2 同一Run行情快照",
+          "title": "2026-11-30市場收盤資料",
+          "url": "https://www.investing.com/"
+        },
+        {
+          "source": "鉅亨網",
+          "title": "美股盤後：AI股強彈難救11月",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+          "published_at": "2026-11-30 17:00"
+        }
+      ]
     },
     "strategy": {
-      "paragraphs": [],
-      "sources": []
+      "title": "機構資金動向與投資策略",
+      "paragraphs": [
+        "現階段較合理的解讀是月底空頭回補與科技權值股反彈，尚非新一輪全面風險偏好週期。策略上維持核心資產，避免追高單日漲幅較大的AI與半導體標的；對高估值、依賴外部融資及資本支出回收期較長的企業，優先檢視自由現金流與負債期限。",
+        "加碼條件：美國就業與ISM未再推升利率預期、10年期殖利率自4.93%附近回落、美元不再創高，且標普上漲擴散至多數產業。防禦條件：10年期殖利率持續突破近期高位、美元續強、VIX反彈且市場廣度惡化；屆時降低高Beta持股與槓桿，保留現金等待重新定價。"
+      ],
+      "sources": [
+        {
+          "source": "Stage 2 同一Run行情快照",
+          "title": "FedWatch及全球市場收盤資料",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
+          "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
+          "published_at": "Nov 30, 2026 03:21 PM"
+        }
+      ]
     }
   },
   "political_scan": {
-    "domains_checked": [],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "label": "美國政策與政治",
+        "status": "NO_MATERIAL_CHANGE_VERIFIED",
+        "note": "本次新聞窗口內未取得可確認新增重大政策已生效的原始資料；持續關注AI晶片出口監管及國會聽證。"
+      },
+      {
+        "domain": "us_china",
+        "label": "美中競爭",
+        "status": "NO_MATERIAL_CHANGE_VERIFIED",
+        "note": "未確認本窗口內新增正式生效的關稅、制裁或出口管制措施；中國製造業數據顯示需求仍偏弱。"
+      },
+      {
+        "domain": "geopolitics",
+        "label": "中東／俄烏／台海／朝鮮半島",
+        "status": "MONITORING_NO_NEW_VERIFIED_POLICY",
+        "note": "能源設施與航運風險持續，但本窗口資料不足以確認新的重大政策或衝突升級結果。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "label": "貿易、關稅、制裁與出口管制",
+        "status": "NO_MATERIAL_CHANGE_VERIFIED",
+        "note": "未取得窗口內正式生效的新措施；既有AI晶片管制爭議列為後續觀察，不將政治討論視為新規定。"
+      },
+      {
+        "domain": "major_economies",
+        "label": "日本／歐洲／中國及主要經濟體政治",
+        "status": "NO_MATERIAL_CHANGE_VERIFIED",
+        "note": "本窗口內未確認新的重大政策轉折；市場仍評估歐洲財政與中國內需風險。"
+      },
+      {
+        "domain": "energy_resources",
+        "label": "能源與戰略資源",
+        "status": "POLICY_UNCERTAINTY",
+        "note": "OPEC+維持第一季既有目標，2027年產量基準決策延至2027年6月；這是決策延期而非已宣布減產。"
+      }
+    ],
     "findings": [],
-    "checked_at": ""
+    "no_material_change_note": "已完成六領域掃描。本次窗口內可核實的主要變化集中在OPEC+延後2027年產量基準決策，屬政策不確定性而非新減產措施；其餘五領域未取得足以確認新增重大政策已生效的原始證據。AI晶片出口監管爭議及地緣能源風險持續列入監測，但不作為本窗口新政策事件。"
   },
   "news_window": {},
   "run_metadata": {
