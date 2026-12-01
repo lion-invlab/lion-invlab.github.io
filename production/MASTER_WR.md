@@ -119,7 +119,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 ## 10B. Stage 6 專用治理相容與交付續接
 
 - Stage 6 相容是獨立範圍，只能在同一 Run 的 Stage 5 已 PASS 或 PARTIAL、Stage 5 receipt／HTML／QA sidecar SHA 綁定完整後使用；不得藉此改動或重跑 Stage 1–5。
-- Stage 6-only 白名單僅允許 `production/runner/run_stage6.py` 的交付收尾／狀態持久化修正。共享的 `production/MASTER_WR.md` 可使用 `STAGE_5_AND_STAGE_6` scope；其他 Stage 5 檔案仍須標記 `STAGE_5_ONLY`。每個檔案必須逐一綁定 Stage 1 pinned SHA 與目前 SHA，並有同一 Run 的 Owner 核准紀錄。
+- Stage 6-only 白名單允許 `production/stages/STAGE_6_DELIVERY.md` 的交付規則及 `production/runner/run_stage6.py` 的交付執行／狀態持久化修正。共享的 `production/MASTER_WR.md` 可使用 `STAGE_5_AND_STAGE_6` scope；其他 Stage 5 檔案仍須標記 `STAGE_5_ONLY`。每個檔案必須逐一綁定 Stage 1 pinned SHA 與目前 SHA，並有同一 Run 的 Owner 核准紀錄。
 - Stage 6 若發現同一 Run 已存在 Preview 三檔，必須先驗證 Run ID、報告日期、HTML SHA、QA sidecar、公開部署狀態及正式首頁／封存保護狀態完全一致，才可冪等續接；不得覆寫其他 Run 或不同內容。同 Run 重送時若 HTML bytes 完全相同，Git 允許只更新 QA／Delivery 兩個 sidecar；此時變更路徑必須恰為這兩個 sidecar，但仍須逐一驗證三個檔案的完整 bytes 與 SHA。首次交付則必須恰為 HTML／QA／Delivery 三檔。
 - Stage 6 必須先完成 Pages HTTP 200、report-date、Run ID provenance、公開 HTML SHA 與三檔 allowlist 驗證，再建立最終 delivery receipt。receipt SHA 必須由實際檔案 bytes 計算；Stage 6 RUNNING／PASS 狀態必須使用共用原子 JSON 寫入函式。
 - Stage 6-only 相容不得改動 Stage 6 WR、Stage 5 receipt、Preview HTML／QA 內容、正式首頁 `index.html`、歷史封存或行事曆資料庫。任何不符合上述條件的差異均 FAIL-CLOSED。
