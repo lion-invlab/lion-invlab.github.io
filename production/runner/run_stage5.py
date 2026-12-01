@@ -160,18 +160,16 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         if source and source["published_at"]:
             news_by_url[source["url"]] = source
 
-    def news_sources(token_groups):
+    def news_sources(exact_urls):
+        """Resolve only the exact Stage 4 source URLs approved for this layer."""
         output = []
-        seen = set()
-        for item in news_items:
-            haystack = (str(item.get("title") or "") + " " + str(item.get("summary") or "")).casefold()
-            if not any(token.casefold() in haystack for token in token_groups):
-                continue
-            url = str(item.get("url") or "").strip()
+        for url in exact_urls:
             source = news_by_url.get(url)
-            if source and url not in seen:
-                output.append(dict(source))
-                seen.add(url)
+            if source is None:
+                raise ValueError("Stage 5 is missing an exact Stage 4 news source URL: " + url)
+            if not source.get("published_at") or not source.get("checked_at"):
+                raise ValueError("Stage 4 news evidence is missing publication/check time: " + url)
+            output.append(dict(source))
         return output
 
     rows_by_key = {}
@@ -198,23 +196,30 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
                     output.append(dict(source))
         return output
 
+    news_url_map = {
+        "us_china_business_risk": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+        "nvidia_chip_tracking": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+        "spain_election_market_expectation": "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
+        "china_manufacturing_pmi": "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html",
+        "canada_gdp": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm",
+        "italy_hicp": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
+        "germany_retail": "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/",
+    }
     mapped_sources = {
         "political": news_sources((
-            "美國發布企業在中國營運風險警示",
-            "美國對中國商業環境發出警示",
-            "輝達加強晶片追蹤",
-            "西班牙選後政治組合",
+            news_url_map["us_china_business_risk"],
+            news_url_map["nvidia_chip_tracking"],
+            news_url_map["spain_election_market_expectation"],
         )),
         "policy_industry": news_sources((
-            "輝達加強晶片追蹤",
-            "輝達強化晶片位置追蹤",
-            "中國官方製造業 pmi",
+            news_url_map["nvidia_chip_tracking"],
+            news_url_map["us_china_business_risk"],
         )),
         "macro": news_sources((
-            "中國官方製造業 pmi",
-            "加拿大第三季 gdp",
-            "義大利 11 月 hicp",
-            "德國 10 月零售",
+            news_url_map["china_manufacturing_pmi"],
+            news_url_map["canada_gdp"],
+            news_url_map["italy_hicp"],
+            news_url_map["germany_retail"],
         )),
         "markets": market_sources((
             ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "標普500指數", "羅素2000指數")),
@@ -286,33 +291,27 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
     if missing:
         raise ValueError("Stage 4 political scan missing domain text: " + ", ".join(missing))
 
-    def first_news(token_groups):
-        for tokens in token_groups:
-            matches = news_sources(tokens)
-            if matches:
-                return matches[0]
-        return None
-
     findings = []
     event_specs = (
         ("us_policy", "美方發布中國營運風險警示", "political_statement",
-         (("美國發布企業在中國營運風險警示",), ("美國對中國商業環境發出警示",)),
+         news_url_map["us_china_business_risk"],
          "美方風險揭露提高企業在中國營運、資產保護、智財及人員合規成本；Stage 4 指出本次未伴隨新制裁。"),
         ("us_china", "輝達提出晶片部署後追蹤措施", "announced_not_implemented",
-         (("輝達加強晶片追蹤",), ("輝達強化晶片位置追蹤",)),
+         news_url_map["nvidia_chip_tracking"],
          "Fleet Intelligence 將晶片身分及部署位置核驗延伸至部分境外雲端業者，可能提高跨境算力合規成本；不等同正式出口禁令。"),
         ("major_economies", "西班牙選後組閣及銀行稅政策預期", "market_expectation",
-         (("西班牙選後政治組合",),),
+         news_url_map["spain_election_market_expectation"],
          "組閣談判可能影響銀行稅與財政政策預期；Stage 4 明確指出尚未形成新政府政策。"),
     )
-    for domain, title, classification, token_groups, transmission in event_specs:
-        source = first_news(token_groups)
-        if source:
-            findings.append({
-                "domain": domain, "title": title, "classification": classification,
-                "source_url": source["url"], "published_at": source["published_at"],
-                "checked_at": source["checked_at"], "transmission": transmission,
-            })
+    for domain, title, classification, exact_url, transmission in event_specs:
+        source = news_by_url.get(exact_url)
+        if source is None:
+            raise ValueError("Political event lacks its exact Stage 4 source URL: " + exact_url)
+        findings.append({
+            "domain": domain, "title": title, "classification": classification,
+            "source_url": source["url"], "published_at": source["published_at"],
+            "checked_at": source["checked_at"], "transmission": transmission,
+        })
     fixture_doc["political_scan"] = {
         "checked_at": checked_at,
         "domains_checked": list(domains),
