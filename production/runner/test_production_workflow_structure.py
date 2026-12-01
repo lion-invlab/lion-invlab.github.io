@@ -15,7 +15,7 @@ assert 'inputs.mode != \'amend\' && inputs.mode != \'continue\'' in workflow
 assert "prepare_stage_amendment.py --run-dir \"$RUN_DIR\" --stage \"$AMEND_STAGE\" --reason \"$AMEND_REASON\"" in workflow
 assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun' || inputs.mode == 'amend' || inputs.mode == 'continue')" in workflow
 assert 'if mode not in ("new","recover","rerun"):' in workflow
-assert 'if [ "$DISPATCH_MODE" = "amend" ]; then' in workflow
+assert 'if [ "$DISPATCH_MODE" = "amend" ] || [ "$DISPATCH_MODE" = "continue" ]; then' in workflow
 assert 'AMEND_STAGE: ${{ inputs.stage }}' in workflow
 assert 'Stage 5-6 continuation requires Stage 1-4 PASS' in workflow
 assert 'Stage 4 already PASS for this exact Run; preserving its accepted receipt.' in workflow
