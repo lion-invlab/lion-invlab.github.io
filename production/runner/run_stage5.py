@@ -11,6 +11,7 @@ from builder_approval import require_approved_builder, verify_governance_snapsho
 from stage_wr_loader import load_stage_wr
 from run_state import transition_state, validate_state
 from accept_stage_submission import write_state_atomic
+from stage4_stage5_contract import normalize_builder_input, validate_handoff
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
@@ -207,29 +208,33 @@ def main():
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
-    # The current Main Builder accepts a normalized observation object. Keep the
-    # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
-    builder_fixture=fixture
+    # Validate and normalize the canonical Stage 4 -> Stage 5 contract before Builder.
+    # All deterministic compatibility changes are isolated to stage5-builder-data.json.
+    builder_fixture_doc=normalize_builder_input(fixture_doc)
+    contract_errors=validate_handoff(builder_fixture_doc,context)
+    if contract_errors:
+        (run_dir/"stage4-stage5-contract-errors.json").write_text(
+            json.dumps({"status":"FAIL","errors":contract_errors},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        raise SystemExit("Stage 4 -> Stage 5 handoff contract failed: "+"; ".join(contract_errors[:12]))
+    builder_fixture=run_dir/"stage5-builder-data.json"
     builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
-    if isinstance(fixture_doc.get("observation"),list):
-        observation_items=[str(item).strip() for item in fixture_doc["observation"] if str(item).strip()]
+    if isinstance(builder_fixture_doc.get("observation"),list):
+        observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
         if not observation_items:
             raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
-        builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
         builder_fixture_doc["observation"]={
             "heading":"盤面觀察重點",
             "text":"；".join(observation_items),
             "points":[]
         }
-        builder_fixture=run_dir/"stage5-builder-data.json"
-        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         builder_observation_adapter={
             "status":"APPLIED",
             "source_path":str(fixture.relative_to(ROOT)),
             "builder_input_path":str(builder_fixture.relative_to(ROOT)),
             "original_item_count":len(observation_items),
-            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
+            "reason":"Normalize the legacy observation list in a Stage 5-only copy."
         }
+    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     summary_points=fixture_doc.get("summary_points") or []
     if len(summary_points)!=3:
         raise SystemExit("Stage 5 editorial QA requires exactly three summary paragraphs")
