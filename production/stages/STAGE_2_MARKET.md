@@ -28,7 +28,7 @@ Stage 1 run-context、`production/MASTER_WR.md`、`production/contracts/SOURCE_P
 
 ## 執行順序
 1. 建立本輪 blank-first market fixture：清除所有舊 close/change/score/OHLC、舊 Observation、截圖紀錄與含舊數字的備註；保留欄位身分、來源 URL、quote_type、日期及非行情內容。不得沿用舊 fixture 數值。
-2. 當次截圖 sidecar 固定路徑為 `production/runs/<run_id>/market-screenshot-observations.json`；原始圖片封存在 `production/runs/<run_id>/screenshots/`。先讀取 sidecar 並驗證 report_date、trading_date、run_id、同一 Run 身分、商品身分、正式 Investing.com URL、欄位標籤、圖片路徑與 SHA-256。不得讀取日期共用 sidecar 或其他 Run 的截圖。使用者提供且可辨識商品、日期及數值的截圖優先於全部 44 項行情，不限 MOVE。已提供欄位直接採用，不重抓、不覆蓋；缺欄才補讀。
+2. 直接讀取當次對話中使用者提供的截圖；只要商品身分、交易日期及欄位數值可辨識，即將已辨識欄位直接寫入同一 Run 的 Observation，來源類型標記 `USER_SCREENSHOT`。不要求原圖另行上傳 GitHub、建立 sidecar、封存路徑或 SHA-256。不得因圖片封存／雜湊程序阻擋 Stage 2。截圖提供的欄位直接採用，不重抓、不覆蓋；缺欄才補讀。商品身分或日期無法辨識時，該欄維持 PENDING，不得猜值。
 3. 對仍需讀取的項目，瀏覽器直接開啟核准來源的 Historical Data 頁，讀取實際歷史數據表格及指定交易日列。44 項（含日經225）一律依 Fixture／SOURCE_POLICY 指定的 Investing.com 商品 Historical Data 頁讀取；日經225使用 Investing.com Nikkei 225 Historical Data（https://www.investing.com/indices/japan-ni225-historical-data），讀取該頁實際顯示的商品名稱、日期、Price、Open、High、Low、Change % 欄位。不得改用 Nikkei Indexes 官方頁、Daily Summary、搜尋摘要、Yahoo Finance、第三方 API 或其他未核准來源；不得繞過 Cloudflare。必須如實記錄 Investing.com 頁面所標示的商品口徑，不得將 CFD／衍生報價宣稱為交易所官方現貨指數；若商品名稱或口徑與 Fixture 指定身分不符，按商品身分不符狀態記錄，不得自行換源。
 4. 同時最多開啟 4 個不同歷史資料頁（concurrency=4）。每頁獨立記錄商品／合約、日期、Close／Price、Change／Change %、必要 OHLC、URL、查核時間、讀取方法與狀態。不得縮短 timeout 或提高並行數規避限制。已完整由截圖提供欄位的頁面不開啟。
 5. 第一輪完整掃描 44 項；符合標的、交易日、欄位、口徑及證據者立即鎖定。後續只刷新 PENDING／缺欄／有具體疑義項目；不重抓已鎖定值。頁面表格可讀但無目標日期列為 SOURCE_NO_DATA；工具無法讀取頁面／表格列為 TOOL_READ_FAILURE。只有同時附上指定交易日、官方交易日曆來源 URL、官方來源類型及可回查證據，才可標記 MARKET_CLOSED；單憑歷史表格沒有該日期列，或只回傳 MARKET_CLOSED 字串，不得推定休市。正式休市列的數值欄顯示「-」，變動欄顯示「休市」；不得兩欄都顯示休市。
@@ -56,8 +56,8 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 ## 驗收與交接
 44 項逐項有值或明確狀態；未核實值不得進入分析當成事實；PENDING 不得讓 Runner crash；Stage 3–6 對行情快照唯讀。首次 concurrency=4 真實早報測試須記錄起訖、總耗時、實際網頁讀取數及各狀態數。
 
-## 截圖 sidecar 必要欄位
-固定路徑：`production/runs/<run_id>/market-screenshot-observations.json`；原始圖片封存於 `production/runs/<run_id>/screenshots/`。JSON 根層欄位為 `schema_version=1.1`、`run_id`、`report_date`、`trading_date`、`captured_at_utc`、`observations`。每筆 observation 含 `group`、`name`、`data_date`、`source_url`、`instrument_identity`、`fields`。fields 是欄位名稱對應物件，key 限 `close`、`change`、`open`、`high`、`low`、`score`、`band`；每個欄位物件必含 `value`、`field_name`、`evidence_path`、`evidence_sha256`、`captured_at`，可含 `quote_timestamp`。source_url 必須與該 fixture 指標來源 URL 完全一致；data_date 必須等於該商品 observation 的 target_date；不得要求等於共用 trading_date。圖片 SHA-256 由 Runner 重新計算；不得只填看似有效的 SHA 字串。聊天附件不會自動出現在 GitHub Runner checkout，必須先封存原圖與 sidecar 才能由排程讀取。
+## 截圖輸入規則
+使用者截圖由 ChatGPT 直接辨識並轉錄至本輪 Observation，不再要求獨立 sidecar 或原圖封存。最小欄位為 `group`、`name`、`data_date`、`source_url`、`instrument_identity`、`fields`；欄位物件包含 `value`、`field_name`、`captured_at`，可含 `quote_timestamp`。不得要求 `evidence_path`、`evidence_sha256` 或 GitHub 原圖。保留商品身分、日期、核准來源 URL 與欄位標籤的基本判讀；無法辨識者標 PENDING。
 
 
 ## 官方休市 Observation 證據契約（Main）
