@@ -109,9 +109,9 @@ def _derive(state: dict) -> None:
     failed = [s for s in STAGES if stages[s]["status"] == "FAILED"]
     state["current_stage"] = active[0] if active else (failed[0] if failed else None)
     if stages["STAGE_6"]["status"] == "PASS":
-        if stages["STAGE_2"]["status"] != "PASS" or stages["STAGE_5"]["status"] != "PASS":
-            raise ValueError("Stage 6 delivery requires complete Stage 2 and Stage 5 PASS")
-        state["overall_status"] = "AWAITING_APPROVAL"
+        if stages["STAGE_2"]["status"] not in {"PASS", "PARTIAL"} or stages["STAGE_5"]["status"] not in {"PASS", "PARTIAL"}:
+            raise ValueError("Stage 6 delivery requires Stage 2 and Stage 5 PASS or PARTIAL")
+        state["overall_status"] = ("PARTIAL" if stages["STAGE_2"]["status"] == "PARTIAL" or stages["STAGE_5"]["status"] == "PARTIAL" else "AWAITING_APPROVAL")
     elif any(stages[s]["status"] == "FAILED" for s in STAGES):
         state["overall_status"] = "FAILED"
     elif any(stages[s]["status"] == "PARTIAL" for s in STAGES):
@@ -171,6 +171,8 @@ def transition_state(
     allowed = set(_ALLOWED[expected_status])
     if recovery and expected_status in {"FAILED", "SUBMITTED"}:
         allowed.add("READY")
+    if recovery and stage == "STAGE_6" and expected_status == "SKIPPED":
+        allowed.add("READY")
     # Editorial Stage 4 may be amended after PASS only via the audited
     # revision path in accept_stage_submission.py.
     if recovery and stage == "STAGE_4" and expected_status == "PASS":
@@ -224,8 +226,6 @@ def transition_state(
     result["state_version"] += 1
     result["updated_at"] = timestamp
     _make_next_ready(result, stage, new_status)
-    if stage == "STAGE_5" and new_status == "PARTIAL":
-        result["stages"]["STAGE_6"]["status"] = "SKIPPED"
     _derive(result)
     validate_state(result, expected_run_id=current["run_id"])
     return result
@@ -257,20 +257,16 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
         "STAGE_3": {"STAGE_2": {"PASS", "PARTIAL"}},
         "STAGE_4": {"STAGE_3": {"PASS"}},
         "STAGE_5": {"STAGE_2": {"PASS"}, "STAGE_4": {"PASS"}},
-        "STAGE_6": {"STAGE_2": {"PASS"}, "STAGE_5": {"PASS"}},
+        "STAGE_6": {"STAGE_2": {"PASS", "PARTIAL"}, "STAGE_5": {"PASS", "PARTIAL"}},
     }
     for downstream, requirements in dependencies.items():
         downstream_status = stages[downstream]["status"]
         if downstream_status != "NOT_STARTED":
             for upstream, allowed_statuses in requirements.items():
                 upstream_status = stages[upstream]["status"]
-                skipped_after_partial = downstream == "STAGE_6" and downstream_status == "SKIPPED" and upstream_status == "PARTIAL"
                 stage5_partial = downstream == "STAGE_5" and downstream_status in {"READY", "RUNNING", "DEFERRED", "PARTIAL", "FAILED"} and upstream == "STAGE_2" and upstream_status == "PARTIAL"
-                stage6_skip_after_partial_market = downstream == "STAGE_6" and downstream_status == "SKIPPED" and upstream == "STAGE_2" and upstream_status == "PARTIAL"
-                if upstream_status not in allowed_statuses and not skipped_after_partial and not stage5_partial and not stage6_skip_after_partial_market:
+                if upstream_status not in allowed_statuses and not stage5_partial:
                     raise ValueError(f"{downstream} cannot advance before {upstream} reaches {sorted(allowed_statuses)}")
-    if stages["STAGE_5"]["status"] == "PARTIAL" and stages["STAGE_6"]["status"] != "SKIPPED":
-        raise ValueError("Stage 5 PARTIAL must explicitly skip Stage 6")
     running = []
     for stage in STAGES:
         item = stages[stage]
