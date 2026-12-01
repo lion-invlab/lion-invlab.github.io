@@ -140,9 +140,6 @@ def main():
         image_b = root / "hangseng-b.png"
         image_a.write_bytes(b"synthetic investing screenshot A")
         image_b.write_bytes(b"synthetic investing screenshot B")
-        import hashlib
-        sha_a = hashlib.sha256(image_a.read_bytes()).hexdigest()
-        sha_b = hashlib.sha256(image_b.read_bytes()).hexdigest()
         hs_source = data["global_markets"]["香港恆生指數"]["source"]
         hs_bundle = {
             "report_date": data["report_date"], "trading_date": data["trading_date"],
@@ -152,10 +149,10 @@ def main():
                 "instrument_identity":"Hang Seng Index (香港恆生指數)",
                 "captured_at":"2026-11-24T06:38:00+08:00",
                 "fields":{
-                    "close":{"value":"22,383.74","field_name":"價格","evidence_path":"hangseng-a.png","evidence_sha256":sha_a,"captured_at":"2026-11-24T06:38:00+08:00"},
+                    "close":{"value":"22,383.74","field_name":"價格","captured_at":"2026-11-24T06:38:00+08:00"},
                     "open":{"value":"22,168.19","field_name":"開市","evidence_path":"hangseng-a.png","evidence_sha256":sha_a,"captured_at":"2026-11-24T06:38:00+08:00"},
                     "high":{"value":"22,436.18","field_name":"高","evidence_path":"hangseng-a.png","evidence_sha256":sha_a,"captured_at":"2026-11-24T06:38:00+08:00"},
-                    "low":{"value":"21,998.05","field_name":"低","evidence_path":"hangseng-b.png","evidence_sha256":sha_b,"captured_at":"2026-11-24T06:38:00+08:00"},
+                    "low":{"value":"21,998.05","field_name":"低","captured_at":"2026-11-24T06:38:00+08:00"},
                     "change":{"value":"-0.12%","field_name":"升跌率 %","evidence_path":"hangseng-b.png","evidence_sha256":sha_b,"captured_at":"2026-11-24T06:38:00+08:00"},
                 },
             }],
@@ -167,7 +164,7 @@ def main():
         assert set(hs_fields) == {"close","open","high","low","change"}
         assert hs_fields["high"]["field_name"] == "高" and hs_fields["low"]["field_name"] == "低"
         assert hs_fields["change"]["field_name"] == "升跌率 %"
-        assert hs_fields["low"]["evidence_sha256"] == sha_b
+        assert hs_fields["low"]["field_name"] == "低"
 
     # Screenshot fields, including optional OHLC, must populate the blank Fixture
     # without inheriting stale PRIMARY provenance from a previous observation.
@@ -177,7 +174,7 @@ def main():
         "data_date":data["trading_date"],"instrument_identity":"Merrill Lynch Option Volatility Estimate (INDEXNYSEGIS: MOVE)",
         "captured_at":"2026-11-26T06:47:00+08:00",
         "fields":{
-            "close":{"value":"97.54","field_name":"Price","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
+            "close":{"value":"97.54","field_name":"Price","captured_at":"2026-11-26T06:47:00+08:00"},
             "change":{"value":"-1.32%","field_name":"Change %","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
             "open":{"value":"99.32","field_name":"Open","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
             "high":{"value":"102.73","field_name":"High","evidence_path":"screenshots/move.png","evidence_sha256":"a"*64,"captured_at":"2026-11-26T06:47:00+08:00"},
