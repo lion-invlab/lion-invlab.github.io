@@ -148,13 +148,20 @@
           "to_blob_sha": "0d470585f72151b8c66ec5038aad24357de1648b",
           "scope": "STAGE_5_ONLY",
           "reason": "Owner-authorized Stage 5 DOM QA correction: Today Focus market observation text and line-break count are report data, so validate the approved .key container tag/attributes while allowing dynamic editorial contents. All other DOM, content, source, market and interaction QA remains mandatory."
+        },
+        {
+          "path": "production/runner/visual_regression.mjs",
+          "from_blob_sha": "39a1483b34bceba1e3b17c4382dd74c9e996157b",
+          "to_blob_sha": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Correct Stage 5 visual QA to honor the distinct approved weekday core-observation format: validate the lead heading, four populated mother-owned topic slots, and signal/confirmation/invalidation markers; retain the Monday three-focus heading and ①②③ requirements. No content or QA gate is waived."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-01",
-        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution. The owner subsequently authorized Stage 5 continuation and the validator was corrected after the live weekday run exposed an unconditional previous-week calendar lookup (calendar_previous_path=null). The fix is limited to skipping previous-week file loading for weekday templates; Monday still requires and validates the prior-week database. Full artifact QA remains mandatory. The owner authorized continued Stage 5 repair after Attempt 19 showed the approved weekday Today Focus market observation container was incorrectly compared including stale mother-template editorial children; the validator now compares only the container shell while retaining the full remaining QA suite. This exact-run Stage 5-only correction does not authorize Stage 6 or publication."
+        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution. The owner subsequently authorized Stage 5 continuation and the validator was corrected after the live weekday run exposed an unconditional previous-week calendar lookup (calendar_previous_path=null). The fix is limited to skipping previous-week file loading for weekday templates; Monday still requires and validates the prior-week database. Full artifact QA remains mandatory. The owner authorized continued Stage 5 repair after Attempt 19 showed the approved weekday Today Focus market observation container was incorrectly compared including stale mother-template editorial children; the validator now compares only the container shell while retaining the full remaining QA suite. This exact-run Stage 5-only correction does not authorize Stage 6 or publication. The owner authorized continued Stage 5-only repair; Attempt 21 demonstrated that visual QA incorrectly applied Monday weekly-focus headings/markers to the weekday mother. This exact-run correction validates the weekday's lead plus four labeled slots and signal/confirmation/invalidation content while retaining the Monday-specific checks and all other QA."
       }
     }
   ],
