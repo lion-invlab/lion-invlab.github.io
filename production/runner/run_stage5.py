@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 5: main Builder, complete QA, and immutable review artifact."""
 from __future__ import annotations
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -304,7 +304,6 @@ def main():
     execute(builder_cmd,run_dir/"qa-builder.log")
     if not output.is_file():raise SystemExit("Builder did not create review.html")
     from bs4 import BeautifulSoup,Comment
-    import re
     soup=BeautifulSoup(output.read_text(encoding="utf-8"),"html.parser")
     provenance_comment=next((str(x) for x in soup.find_all(string=lambda x:isinstance(x,Comment) and "TAC_BUILD_PROVENANCE" in str(x))),"")
     match=re.search(r"TAC_BUILD_PROVENANCE\s+(\{.*\})",provenance_comment,re.S)
