@@ -1,0 +1,91 @@
+name: TAC ChatGPT launch dispatcher
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+concurrency:
+  group: tac-chatgpt-launch-dispatcher
+  cancel-in-progress: false
+
+jobs:
+  dispatch-production-run:
+    if: >-
+      ${{ github.event.issue.number == 386 &&
+          github.event.issue.pull_request == null &&
+          github.event.comment.user.login == 'lion-invlab' &&
+          github.event.comment.author_association == 'OWNER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Parse the exact launch command
+        id: command
+        shell: bash
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          from datetime import date
+          body=os.environ.get("COMMENT_BODY","").strip()
+          match=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
+          if not match:
+              raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
+          report_date=match.group(1)
+          date.fromisoformat(report_date)
+          print(f"report_date={report_date}")
+          PY
+
+      - name: Checkout Main to protect existing Runs
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Refuse to create a second Run for the same report date
+        env:
+          REPORT_DATE: ${{ steps.command.outputs.report_date }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          target=os.environ["REPORT_DATE"]
+          matches=[]
+          for path in Path("production/runs").glob("TAC-*/run-context.json"):
+              if not path.is_file():
+                  continue
+              try:
+                  context=json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  raise SystemExit(f"Cannot safely inspect {path}: {exc}")
+              if context.get("report_date")==target:
+                  matches.append(path.parent.name)
+          if matches:
+              raise SystemExit(
+                  "Launch refused: a Run already exists for "
+                  + target + ": " + ", ".join(sorted(matches))
+                  + ". ChatGPT must resume the exact existing Run; do not dispatch mode=new."
+              )
+          print(f"PASS: no existing Run context for {target}; launch may proceed.")
+          PY
+
+      - name: Dispatch the existing Main production workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_DATE: ${{ steps.command.outputs.report_date }}
+        run: |
+          set -euo pipefail
+          test -n "$REPORT_DATE"
+          gh workflow run .github/workflows/tac-production.yml \
+            --repo lion-invlab/lion-invlab.github.io \
+            --ref main \
+            -f mode=new \
+            -f report_date="$REPORT_DATE"
+          echo "Dispatched tac-production.yml for Taiwan report date $REPORT_DATE."
