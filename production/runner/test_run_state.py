@@ -72,7 +72,7 @@ class RunStateTests(unittest.TestCase):
                      receipt_path="stage4-analysis-receipt.json", output_sha256="1" * 64)
         self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
 
-    def test_stage5_partial_skips_stage6_and_keeps_run_partial(self):
+    def test_stage5_partial_unlocks_stage6_preview_delivery_and_keeps_run_partial(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
         state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
@@ -92,7 +92,13 @@ class RunStateTests(unittest.TestCase):
         state = step(state, "STAGE_5", "RUNNING", "PARTIAL",
                      receipt_path="stage5-receipt.json", output_sha256="2" * 64)
         self.assertEqual(state["overall_status"], "PARTIAL")
-        self.assertEqual(state["stages"]["STAGE_6"]["status"], "SKIPPED")
+        self.assertEqual(state["stages"]["STAGE_6"]["status"], "READY")
+        state = step(state, "STAGE_6", "READY", "RUNNING",
+                     lease_owner="github-stage6", lease_expires_at="2026-11-28T01:00:00Z")
+        state = step(state, "STAGE_6", "RUNNING", "PASS",
+                     receipt_path="stage6-delivery-receipt.json", output_sha256="3" * 64)
+        self.assertEqual(state["stages"]["STAGE_6"]["status"], "PASS")
+        self.assertEqual(state["overall_status"], "PARTIAL")
 
     def test_stage6_pass_means_delivered_awaiting_approval_not_published(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
