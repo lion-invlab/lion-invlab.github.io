@@ -508,6 +508,20 @@ def main():
             "editorial_note_preserved":bool(editorial_earnings_note),
             "reason":"Stage 4's narrative note occupied the structured earnings_health field; restore the unchanged, source-linked Stage 1 snapshot for the Builder dashboard and preserve the Stage 4 note separately."
         }
+    builder_key_levels_adapter={"status":"NOT_REQUIRED"}
+    raw_key_levels=builder_fixture_doc.get("key_levels")
+    if isinstance(raw_key_levels,list):
+        # Stage 4's four descriptive reference levels are not five OHLC pivot
+        # records. Preserve them separately and let the Builder render its
+        # explicit pending state rather than fabricate support/resistance.
+        builder_fixture_doc["key_levels_reference_items"]=raw_key_levels
+        builder_fixture_doc["key_levels"]={"items":[]}
+        builder_key_levels_adapter={
+            "status":"NORMALIZED_TO_PENDING_PIVOT_STATE",
+            "source_item_count":len(raw_key_levels),
+            "preserved_as":"key_levels_reference_items",
+            "reason":"Stage 4 supplied descriptive reference levels, not five OHLC pivot records; Builder receives the expected object schema with empty items so pivot values remain visibly pending."
+        }
     if isinstance(builder_fixture_doc.get("observation"),list):
         observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
         if not observation_items:
@@ -706,6 +720,7 @@ def main():
       "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
       "builder_news_publication_adapter":builder_news_publication_adapter,
       "builder_earnings_health_adapter":builder_earnings_health_adapter,
+      "builder_key_levels_adapter":builder_key_levels_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
