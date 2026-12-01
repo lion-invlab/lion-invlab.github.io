@@ -74,7 +74,7 @@ GOVERNANCE_PATHS = (
  "production/runner/test_run_state.py",
  "production/runner/test_stage2_fedwatch.py",
  "production/runner/test_stage2_field_provenance.py",
- "production/runner/verify_homepage_publication_lock.py",
+
  "production/runner/test_homepage_publication_lock.py",
  "production/config/homepage-publication-lock.json",
  ".github/workflows/archive_index.yml",
