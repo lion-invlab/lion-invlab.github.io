@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Main Stage 5 editorial adapter regression against the captured 2026-12-01 Run."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import unittest
+
+from run_stage5 import normalize_stage4_editorial_for_builder
+
+ROOT = Path(__file__).resolve().parents[2]
+RUN_ID = "TAC-2026-12-01-46524408951"
+RUN_DIR = ROOT / "production" / "runs" / RUN_ID
+CHECKED_AT = "2026-12-01T09:30:00Z"
+LAYERS = ("political", "policy_industry", "macro", "markets", "strategy")
+DOMAINS = (
+    "us_policy", "us_china", "geopolitics",
+    "trade_sanctions", "major_economies", "energy_resources",
+)
+
+
+class Stage5EditorialAdapterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        required = (
+            "report-data.json",
+            "stage4-editorial-content.json",
+            "market-source-verification-manifest.json",
+            "market-history-browser-observations.json",
+        )
+        for name in required:
+            if not (RUN_DIR / name).is_file():
+                raise RuntimeError(f"Missing same-Run Stage 5 adapter fixture: {name}")
+        cls.fixture = json.loads((RUN_DIR / "report-data.json").read_text(encoding="utf-8"))
+        cls.editorial = json.loads((RUN_DIR / "stage4-editorial-content.json").read_text(encoding="utf-8"))
+        cls.manifest = json.loads((RUN_DIR / "market-source-verification-manifest.json").read_text(encoding="utf-8"))
+        cls.observations = json.loads((RUN_DIR / "market-history-browser-observations.json").read_text(encoding="utf-8"))
+
+    def build(self):
+        fixture = copy.deepcopy(self.fixture)
+        editorial_before = copy.deepcopy(self.editorial)
+        manifest_before = copy.deepcopy(self.manifest)
+        observations_before = copy.deepcopy(self.observations)
+        receipt = normalize_stage4_editorial_for_builder(
+            fixture, self.editorial, self.manifest, CHECKED_AT, self.observations
+        )
+        self.assertEqual(self.editorial, editorial_before)
+        self.assertEqual(self.manifest, manifest_before)
+        self.assertEqual(self.observations, observations_before)
+        return fixture, receipt
+
+    def test_same_run_identity_and_five_layer_original_text_are_preserved(self):
+        self.assertEqual(self.editorial["run_id"], RUN_ID)
+        self.assertEqual(self.editorial["report_date"], "2026-12-01")
+        self.assertEqual(self.editorial["trading_date"], "2026-11-30")
+        fixture, receipt = self.build()
+        self.assertEqual(set(fixture["market_analysis"]), set(LAYERS))
+        for key in LAYERS:
+            self.assertEqual(
+                fixture["market_analysis"][key]["paragraphs"][0],
+                self.editorial["market_analysis"][key].strip(),
+            )
+            self.assertTrue(fixture["market_analysis"][key]["sources"], key)
+        self.assertEqual(receipt["source_count_by_layer"], {
+            "political": 3, "policy_industry": 2, "macro": 4, "markets": 27, "strategy": 4,
+        })
+
+    def test_every_layer_source_has_a_real_url_status_and_timestamp(self):
+        fixture, _ = self.build()
+        allowed_status = {
+            "VERIFIED", "BACKUP_VERIFIED", "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+        }
+        for layer, payload in fixture["market_analysis"].items():
+            for index, source in enumerate(payload["sources"]):
+                self.assertTrue(source["label"], (layer, index))
+                self.assertTrue(source["url"].startswith("https://"), (layer, index, source))
+                self.assertIn(source["status"], allowed_status, (layer, index, source))
+                self.assertTrue(source["published_at"] or source["checked_at"], (layer, index, source))
+
+    def test_move_and_fear_greed_states_are_not_promoted(self):
+        fixture, receipt = self.build()
+        market_sources = fixture["market_analysis"]["markets"]["sources"]
+        move = [source for source in market_sources if "tradingview.com/symbols/ICE-MOVE/" in source["url"]]
+        fear_greed = [source for source in market_sources if "fgscore.com" in source["url"]]
+        self.assertEqual(len(move), 1)
+        self.assertEqual(move[0]["status"], "PENDING_CURRENT_RUN_BROWSER_OBSERVATION")
+        self.assertEqual(len(fear_greed), 1)
+        self.assertEqual(fear_greed[0]["status"], "BACKUP_VERIFIED")
+        self.assertEqual(receipt["screenshot_evidence"]["move"], "USER_PROVIDED_SCREENSHOT")
+        self.assertEqual(receipt["screenshot_evidence"]["fedwatch"], "USER_PROVIDED_SCREENSHOT_NO_URL")
+        # No URL exists for the user-provided FedWatch screenshot; never fabricate one.
+        all_urls = [source["url"].lower() for payload in fixture["market_analysis"].values() for source in payload["sources"]]
+        self.assertFalse(any("fedwatch" in url for url in all_urls))
+
+    def test_political_findings_have_supported_classifications_and_six_domains(self):
+        fixture, receipt = self.build()
+        scan = fixture["political_scan"]
+        self.assertEqual(scan["domains_checked"], list(DOMAINS))
+        self.assertEqual(receipt["political_domains_checked"], 6)
+        findings = scan["findings"]
+        self.assertEqual([item["classification"] for item in findings], [
+            "political_statement", "announced_not_implemented", "market_expectation",
+        ])
+        self.assertEqual(len(findings), 3)
+        for item in findings:
+            self.assertTrue(item["source_url"].startswith("https://"))
+            self.assertTrue(item["published_at"])
+            self.assertTrue(item["checked_at"])
+            self.assertTrue(item["transmission"])
+
+    def test_three_scenarios_exist_only_in_stage5_fixture_copy(self):
+        fixture, receipt = self.build()
+        strategy = fixture["market_analysis"]["strategy"]["paragraphs"]
+        for label in ("基準情境", "風險情境", "嚴重情境"):
+            self.assertTrue(any(label in paragraph for paragraph in strategy), label)
+        self.assertEqual(receipt["scenario_labels"], ["基準情境", "風險情境", "嚴重情境"])
+        # The accepted Stage 4 text remains untouched and is not rewritten with new labels.
+        original = self.editorial["market_analysis"]["strategy"]
+        self.assertIsInstance(original, str)
+        self.assertFalse(any(label in original for label in ("基準情境", "風險情境", "嚴重情境")))
+
+    def test_original_stage1_to_stage4_files_are_not_modified(self):
+        before = {
+            name: (RUN_DIR / name).read_bytes()
+            for name in (
+                "report-data.json",
+                "stage4-editorial-content.json",
+                "market-source-verification-manifest.json",
+                "market-history-browser-observations.json",
+            )
+        }
+        self.build()
+        for name, raw in before.items():
+            self.assertEqual((RUN_DIR / name).read_bytes(), raw, name)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
