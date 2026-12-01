@@ -26,7 +26,9 @@
   5. Stage 5 PASS → Stage 6 READY → RUNNING → PASS; Stage 5 PARTIAL → Stage 6 SKIPPED.
 - Every transition increments state_version and records the exact input/output SHA and receipt path. A consumer cannot start until its required upstream stage has a valid receipt and the state transition has made it READY.
 - A RUNNING claim includes lease_owner and lease_expires_at. Expired leases may be reclaimed only after checking the last worker attempt and exact Run artifacts; a live lease cannot be stolen. DEFERRED means prerequisites are absent or a worker is not yet eligible; it is not a failure and must not disable the worker.
-- Recovery from FAILED requires an explicit recovery transition to READY for that same Run. PARTIAL is a terminal outcome and cannot be reopened. PASS stages are immutable and are never repeated. Retry/resume preserves run_id; explicit rerun creates a new run_id.
+- Recovery from FAILED requires an explicit recovery transition to READY for that same Run. PARTIAL is a terminal outcome and cannot be reopened. Retry/resume preserves run_id; explicit rerun creates a new run_id.
+- **Audited editorial amendment:** Stage 4 may accept a revised Run-scoped editorial artifact after Stage 4 PASS when Stage 5 has not begun processing (Stage 5 is NOT_STARTED/READY and Stage 6 is NOT_STARTED/READY). The workflow archives the previous Stage 4 receipt and artifact SHA in `stage4-revisions/`, records the revision in run-state.revision_history, transitions Stage 4 PASS → READY → SUBMITTED, and reruns Stage 4 before Stage 5. Stage 1–3 receipts and frozen market/calendar inputs remain unchanged. A revision is never silently written over a completed receipt.
+- Stage 4 amendment is rejected once Stage 5/6 processing has advanced beyond READY. Future downstream recovery must explicitly reopen only affected stages while retaining all prior receipts; it must never recreate the Run or repeat Stage 1–3. Formal publication remains a separate approval boundary.
 
 ## Stage WR reading and handoffs
 
