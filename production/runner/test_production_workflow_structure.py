@@ -17,7 +17,9 @@ assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rer
 assert 'if mode not in ("new","recover","rerun"):' in workflow
 assert 'if [ "$DISPATCH_MODE" = "amend" ] || [ "$DISPATCH_MODE" = "continue" ]; then' in workflow
 assert "AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || 'STAGE_2' }}" in workflow
-assert 'Stage 5-6 continuation requires Stage 1-4 PASS' in workflow
+assert 'Stage 5-6 continuation requires Stage 1, 3, 4 PASS' in workflow
+assert "Stage 5 continuation requires Stage 2 PASS or PARTIAL" in workflow
+assert "stages['STAGE_2']['status'] not in ('PASS','PARTIAL')" in workflow
 assert 'Stage 4 already PASS for this exact Run; preserving its accepted receipt.' in workflow
 assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow
