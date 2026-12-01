@@ -86,6 +86,39 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
             actual_urls = {source["url"] for source in fixture["market_analysis"][layer]["sources"]}
             self.assertEqual(actual_urls, expected_urls, layer)
 
+    def test_explicit_layer_sources_do_not_require_legacy_default_news_urls(self):
+        editorial = copy.deepcopy(self.editorial)
+        macro_url = "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/"
+        # The explicit Stage 4 layer payload is authoritative. Remove the URL
+        # from the news list to prove Stage 5 does not eagerly resolve legacy
+        # hard-coded news defaults before honoring the explicit source list.
+        editorial["headlines"] = [
+            item for item in editorial.get("headlines", [])
+            if item.get("url") != macro_url
+        ]
+        editorial["focus_news"] = [
+            item for item in editorial.get("focus_news", [])
+            if item.get("url") != macro_url
+        ]
+        editorial["market_analysis"]["macro"] = {
+            "paragraphs": [str(editorial["market_analysis"]["macro"]).strip()],
+            "sources": [{
+                "label": "Germany retail sales release",
+                "url": macro_url,
+                "status": "VERIFIED",
+                "published_at": "2026-11-30T07:00:00Z",
+                "checked_at": CHECKED_AT,
+            }],
+        }
+        fixture = copy.deepcopy(self.fixture)
+        normalize_stage4_editorial_for_builder(
+            fixture, editorial, self.manifest, CHECKED_AT, self.observations
+        )
+        self.assertEqual(
+            fixture["market_analysis"]["macro"]["sources"],
+            editorial["market_analysis"]["macro"]["sources"],
+        )
+
     def test_every_layer_source_has_a_real_url_status_and_timestamp(self):
         fixture, _ = self.build()
         allowed_status = {
