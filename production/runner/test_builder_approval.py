@@ -25,6 +25,18 @@ class BuilderApprovalTests(unittest.TestCase):
                           "builder_path":"production/runner/build_review_html.py","builder_blob_sha":"old"})
             with self.assertRaisesRegex(ValueError,"exact current Builder blob SHA"):
                 require_approved_builder(approval_path=p,actual_sha="new")
+    def test_governance_paths_all_exist_in_current_main_commit(self):
+        import subprocess
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[2]
+        missing=[]
+        for path in GOVERNANCE_PATHS:
+            result=subprocess.run(["git","cat-file","-e",f"HEAD:{path}"],cwd=root,
+                                  capture_output=True,text=True)
+            if result.returncode:
+                missing.append(path)
+        self.assertEqual(missing,[],f"Governance paths missing from HEAD: {missing}")
+
     def test_governance_snapshot_requires_every_pinned_file(self):
         context={"main_commit_sha":"commit","governance":{"commit_sha":"commit","blob_shas":{path:"sha" for path in GOVERNANCE_PATHS}}}
         result=verify_governance_snapshot(context,actual_blobs={path:"sha" for path in GOVERNANCE_PATHS})
