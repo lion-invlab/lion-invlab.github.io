@@ -337,5 +337,5 @@
       "purpose": "Allow the immutable 2026-12-01 Run to continue its existing Stage 5 PARTIAL artifact through Stage 6 Main Preview delivery. Stage 1-4 inputs remain immutable; Stage 5 PARTIAL and overall PARTIAL are preserved after Preview verification."
     }
   ],
-  "compatibility_module_blob_sha": "ae8c8856a9d54dc77df7a78083679c26e72e1801"
+  "compatibility_module_blob_sha": "1ed5d32f02d51cc1a636872da2b6f1581ac7a2d5"
 }
