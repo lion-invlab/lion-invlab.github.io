@@ -18,6 +18,8 @@ assert 'if mode not in ("new","recover","rerun"):' in workflow
 assert 'if [ "$DISPATCH_MODE" = "amend" ]; then' in workflow
 assert 'AMEND_STAGE: ${{ inputs.stage }}' in workflow
 assert 'Stage 5-6 continuation requires Stage 1-4 PASS' in workflow
+assert 'Stage 4 already PASS for this exact Run; preserving its accepted receipt.' in workflow
+assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow
 assert 'Run already delivered; no continuation required.' in workflow
 assert 'RESUME_EXISTING=true' in workflow
