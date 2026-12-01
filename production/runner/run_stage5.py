@@ -324,7 +324,7 @@ def main():
     interaction_json=run_dir/"interaction-smoke.json"
     os.environ["TEMPLATE_KEY"]="monday" if template_key=="monday" else "weekday"
     execute(["node",str(RUNNER/"interaction_smoke.mjs"),report_arg,
-        str(interaction_json.relative_to(ROOT))],run_dir/"qa-interaction.log")
+        str(interaction_json.relative_to(ROOT)),str((run_dir/"stage4-editorial-content.json").relative_to(ROOT))],run_dir/"qa-interaction.log")
     if sha(output)!=html_sha:raise SystemExit("Review HTML bytes changed during QA")
     visual_report=visual_dir/"visual-regression.json"
     if not visual_report.is_file():raise SystemExit("Visual regression report missing")
