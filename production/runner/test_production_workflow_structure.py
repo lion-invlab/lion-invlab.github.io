@@ -13,7 +13,7 @@ assert "Prepare audited same-Run amendment" in workflow
 assert 'inputs.mode == \'amend\'' in workflow
 assert 'inputs.mode != \'amend\'' in workflow
 assert "prepare_stage_amendment.py --run-dir \"$RUN_DIR\" --stage \"$AMEND_STAGE\" --reason \"$AMEND_REASON\"" in workflow
-assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun')" in workflow
+assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun' || inputs.mode == 'amend')" in workflow
 assert 'if mode not in ("new","recover","rerun"):' in workflow
 assert 'if [ "$DISPATCH_MODE" = "amend" ]; then' in workflow
 assert 'AMEND_STAGE: ${{ inputs.stage }}' in workflow
