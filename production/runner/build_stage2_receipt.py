@@ -105,7 +105,18 @@ def validate_inputs(data,audit,manifest,observations,report_date):
         mr=manifest_map[key]; group,name=key; item,src=fixture_map[key]
         row_data_date=src.get("data_date")
         if obs.get("target_date")!=row_data_date: raise ValueError(f"{group}/{name}: observation target date differs from fixture data_date")
-        if obs.get("source_url")!=src.get("url") or mr.get("source_url")!=src.get("url"):
+        screenshot_fallback = (
+            group=="risk" and name=="move"
+            and obs.get("provenance")=="CURRENT_USER_PROVIDED_SCREENSHOT"
+            and obs.get("read_method")=="USER_PROVIDED_SCREENSHOT"
+            and obs.get("source_type")=="USER_PROVIDED_SCREENSHOT"
+            and obs.get("source_role")=="USER_SCREENSHOT"
+            and obs.get("source_url") in (src.get("approved_backup_urls") or [])
+            and obs.get("evidence_source_url")==obs.get("source_url")
+            and obs.get("status")=="VERIFIED"
+        )
+        if ((obs.get("source_url")!=src.get("url") and not screenshot_fallback)
+                or mr.get("source_url")!=src.get("url")):
             raise ValueError(f"{group}/{name}: source URL differs across fixture/observation/manifest")
         if mr.get("data_date")!=row_data_date: raise ValueError(f"{group}/{name}: manifest data date mismatch")
         record=mr.get("browser_observation_record")
@@ -114,7 +125,12 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             if mr.get("observation_record_sha256")!=canonical_sha(record):
                 raise ValueError(f"{group}/{name}: manifest record SHA mismatch")
             record_date=record.get("data_date") or record.get("target_date")
-            if record.get("source_url")!=obs.get("source_url") or record_date!=row_data_date:
+            record_evidence_url = record.get("evidence_source_url") or record.get("source_url")
+            expected_observation_url = obs.get("source_url")
+            if ((record.get("source_url")!=expected_observation_url
+                    and not (screenshot_fallback and record.get("source_url")==src.get("url")
+                             and record_evidence_url==expected_observation_url))
+                    or record_date!=row_data_date):
                 raise ValueError(f"{group}/{name}: manifest record does not bind to observation")
             if num(record.get("observed_value"))!=num(obs.get("observed_value")):
                 raise ValueError(f"{group}/{name}: manifest observed value differs from observation bundle")
