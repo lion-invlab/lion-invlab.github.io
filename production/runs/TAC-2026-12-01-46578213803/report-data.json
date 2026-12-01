@@ -1481,7 +1481,9 @@
           "source": "鉅亨網",
           "title": "油價11月重挫近兩成，OPEC+決策延至明年6月",
           "url": "https://news.cnyes.com/news/id/6676215",
-          "published_at": "2026-12-01 04:40"
+          "published_at": "2026-12-01 04:40",
+          "label": "鉅亨網",
+          "status": "REFERENCE"
         }
       ]
     },
@@ -1496,13 +1498,17 @@
           "source": "Investing.com",
           "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
           "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
-          "published_at": "Nov 30, 2026 03:21 PM"
+          "published_at": "Nov 30, 2026 03:21 PM",
+          "label": "Investing.com",
+          "status": "REFERENCE"
         },
         {
           "source": "鉅亨網",
           "title": "美股盤後：AI股強彈難救11月",
           "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
-          "published_at": "2026-11-30 17:00"
+          "published_at": "2026-11-30 17:00",
+          "label": "鉅亨網",
+          "status": "REFERENCE"
         }
       ]
     },
@@ -1517,19 +1523,25 @@
           "source": "Investing.com",
           "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
           "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
-          "published_at": "Nov 30, 2026 03:21 PM"
+          "published_at": "Nov 30, 2026 03:21 PM",
+          "label": "Investing.com",
+          "status": "REFERENCE"
         },
         {
           "source": "Reuters／Investing.com",
           "title": "China factory activity remains in contraction in November",
           "url": "https://www.investing.com/news/economy-news/chinas-factory-activity-remains-in-contraction-in-november-5054803",
-          "published_at": "Nov 29, 2026 08:38 PM"
+          "published_at": "Nov 29, 2026 08:38 PM",
+          "label": "Reuters／Investing.com",
+          "status": "REFERENCE"
         },
         {
           "source": "Reuters／Investing.com",
           "title": "China factory activity expands at slowest pace in 3 months",
           "url": "https://www.investing.com/news/economy-news/china-factory-activity-expands-at-slowest-pace-in-3-months-private-pmi-shows-5057262",
-          "published_at": "Nov 30, 2026 08:48 PM"
+          "published_at": "Nov 30, 2026 08:48 PM",
+          "label": "Reuters／Investing.com",
+          "status": "REFERENCE"
         }
       ]
     },
@@ -1543,13 +1555,18 @@
         {
           "source": "Stage 2 同一Run行情快照",
           "title": "2026-11-30市場收盤資料",
-          "url": "https://www.investing.com/"
+          "url": "https://www.investing.com/",
+          "label": "Stage 2 同一Run行情快照",
+          "status": "REFERENCE",
+          "checked_at": "2026-12-01T12:47:11.531811+08:00"
         },
         {
           "source": "鉅亨網",
           "title": "美股盤後：AI股強彈難救11月",
           "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
-          "published_at": "2026-11-30 17:00"
+          "published_at": "2026-11-30 17:00",
+          "label": "鉅亨網",
+          "status": "REFERENCE"
         }
       ]
     },
@@ -1563,13 +1580,18 @@
         {
           "source": "Stage 2 同一Run行情快照",
           "title": "FedWatch及全球市場收盤資料",
-          "url": "https://www.investing.com/central-banks/fed-rate-monitor"
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "label": "Stage 2 同一Run行情快照",
+          "status": "REFERENCE",
+          "checked_at": "2026-12-01T12:47:11.531811+08:00"
         },
         {
           "source": "Investing.com",
           "title": "Key economic data to watch the week of Nov 30–Dec 4, 2026",
           "url": "https://www.investing.com/news/stock-market-news/key-economic-data-to-watch-the-week-of-nov-30dec-4-2026-93CH-5056669",
-          "published_at": "Nov 30, 2026 03:21 PM"
+          "published_at": "Nov 30, 2026 03:21 PM",
+          "label": "Investing.com",
+          "status": "REFERENCE"
         }
       ]
     }
