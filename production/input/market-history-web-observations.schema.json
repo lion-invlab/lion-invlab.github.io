@@ -305,7 +305,8 @@
         "read_method": {
           "enum": [
             "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
-            "CNN_OFFICIAL_CURRENT_DASHBOARD"
+            "CNN_OFFICIAL_CURRENT_DASHBOARD",
+            "USER_PROVIDED_SCREENSHOT"
           ]
         },
         "observed_value_field": {
@@ -329,7 +330,8 @@
             "SOURCE_NO_DATA",
             "MARKET_CLOSED",
             "SOURCE_UPDATE_PENDING",
-            "TOOL_READ_FAILURE"
+            "TOOL_READ_FAILURE",
+            "USER_PROVIDED_SCREENSHOT_CONFIRMED"
           ]
         },
         "observed_value": {
