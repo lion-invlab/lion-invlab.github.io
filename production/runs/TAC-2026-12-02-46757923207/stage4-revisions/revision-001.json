@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "report_date": "2026-12-02",
+  "stage": "STAGE_4",
+  "revision": 1,
+  "reason": "Stage 5 failed because the runner was incompatible with the current Stage 4 editorial sources and political_scan schema. Apply the audited Stage 4 amendment after merging PR #391, preserving original Stage 1–3 receipts.",
+  "created_at": "2026-12-01T23:46:02.527858Z",
+  "previous_state_version": 9,
+  "new_state_version": 10,
+  "previous_stage_states": {
+    "STAGE_4": {
+      "status": "PASS",
+      "attempt": 1,
+      "started_at": "2026-12-01T23:29:33.190485Z",
+      "completed_at": "2026-12-01T23:29:34.679290Z",
+      "input_sha256": "6b73fc299465500954e771ddad336e68ad24614219c4ba885d9ad55c0184a3f3",
+      "output_sha256": "c9c40ee8b16a3e49af816c2ed3d8d422aa3e3d5dbe4d0183caf0fbaeced3eb1a",
+      "receipt_path": "production/runs/TAC-2026-12-02-46757923207/stage4-analysis-receipt.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "READY",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  },
+  "archived_files": [
+    {
+      "path": "stage4-analysis-receipt.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-analysis-receipt.json",
+      "sha256": "c9c40ee8b16a3e49af816c2ed3d8d422aa3e3d5dbe4d0183caf0fbaeced3eb1a",
+      "size_bytes": 2051
+    },
+    {
+      "path": "stage4-editorial-content.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-editorial-content.json",
+      "sha256": "9c9b1bab4327a916a5f269485540ecb54e6cdbe6cd002b52078d55fb3821084c",
+      "size_bytes": 36453
+    }
+  ],
+  "archive_dir": "production/runs/TAC-2026-12-02-46757923207/stage4-revisions/revision-001-artifacts"
+}
