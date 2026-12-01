@@ -36,6 +36,7 @@ ALLOWED_STAGE5_PATHS = {
 }
 ALLOWED_STAGE6_PATHS = {
     "production/runner/run_stage6.py",
+    "production/stages/STAGE_6_DELIVERY.md",
 }
 ALLOWED_SHARED_PATHS = {
     "production/MASTER_WR.md",
