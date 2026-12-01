@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "market_snapshot_sha256": "3cfb31f3d62da6997eab8362bf663935be000e696c4052869d1e33354603e4b9",
+  "research_bundle_sha256": "a17d7927430129ab8de060b973057dac781a4a225869c2d038b9533779cdd343",
+  "news_window_taipei": "2026-12-01 12:00 至 2026-12-02 05:25（台灣時間；使用原始發布時間篩選）",
+  "news_cutoff_taipei": "2026-12-02T05:25",
+  "summary_title": "AI 反彈遇上利率再定價，油價風險溢價推高市場分歧",
+  "summary_points": [
+    {
+      "label": "盤勢主軸",
+      "text": "12/1 風險偏好延續修復，但領漲集中在科技與半導體：Nasdaq +1.31%、SOX +4.71%，XLK +2.28%、XLI +1.84%；台股、韓股與日股同步收高。這是 AI 相關資產自 11 月修正後的第三個反彈交易日，代表部位與信心回補，尚不足以證明估值及融資疑慮已解除。"
+    },
+    {
+      "label": "核心矛盾",
+      "text": "美國 10 月職缺維持 770 萬、11 月製造業 PMI 55.4，顯示需求仍具韌性，市場因此提高對利率維持高檔及升息的定價。Run 內 FedWatch 對 12/9 會議顯示，升至 4.00%–4.25% 的機率為 92.2%，另有 7.8% 指向 4.25%–4.50%；現行區間是 3.75%–4.00%，所以主情境是升息一碼，不是維持利率。荷姆茲航運事件同時推升油價，WTI 1 月期貨 +4.81%、Brent 2 月期貨 +4.72%，成為通膨風險的第二條傳導線。"
+    },
+    {
+      "label": "投資立場",
+      "text": "維持審慎偏多、避免追價。核心部位優先選擇營收能轉為現金流、負債及資本支出回收期可控的科技與工業企業；AI 基建供應鏈須把需求成長與融資風險分開檢驗。若利率再上行、油價風險溢價延續，先降低高 Beta 與長久期曝險；待 12/9 FOMC 及後續就業數據釐清後，再分批加碼。S&P 500、10 年／30 年美債、DXY、USD/TWD、EUR/USD、AUD/USD、黃金共 8 項仍待核，相關價格與匯率不作定量推論。"
+    }
+  ],
+  "sentiment": "審慎偏多但脆弱：科技與半導體反彈、VIX/MOVE 回落，惟 Fear & Greed 仍為 Fear；利率升息定價與油價／航運風險壓抑全面 risk-on。",
+  "market_sentiment": "審慎偏多｜價格修復快於信心修復；避免追價，保留現金與風險緩衝。",
+  "focus_news": [
+    {
+      "title": "AI 股連三個交易日反彈，美國經濟數據推升殖利率",
+      "summary": "Reuters 報導全球股市 12/1 上漲，AI 相關股票延續第三個交易日反彈；NVIDIA 上漲，半導體與大型科技股帶動美股收高。另一方面，職缺與製造業數據強於預期，推升美債殖利率及升息押注。市場仍在消化 11 月 AI 股修正所暴露的循環融資、公司治理與資本支出回報疑慮，反彈不等於風險解除。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+      "published_at": "2026-12-01T12:27:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-01 20:27",
+      "checked_at_taipei": "2026-12-02 07:28",
+      "source_type": "news"
+    },
+    {
+      "title": "伊朗革命衛隊稱三艘油輪在荷姆茲海峽觸雷，航運風險升溫",
+      "summary": "Reuters 報導伊朗革命衛隊海軍稱三艘油輪試圖離開荷姆茲海峽時觸雷並發生爆炸或起火；第三艘船據稱在阿曼穆桑代姆半島以北起火。伊方未公布船名、船旗、船員狀況或傷亡。Reuters 同時指出，海事安全機構記錄的區域船舶事件較少，且不總是與革命衛隊說法一致，因此這是重要風險訊號，但不能把全部細節視為已獨立證實。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+      "published_at": "2026-12-01T11:31:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-01 19:31",
+      "checked_at_taipei": "2026-12-02 07:28",
+      "source_type": "news"
+    },
+    {
+      "title": "美國 10 月 JOLTS 職缺維持 770 萬，聘僱與離職變化有限",
+      "summary": "美國勞工統計局於 12/1 10:00 ET 公布，10 月職缺約 770 萬，聘僱 540 萬、離職總數 520 萬，均變化不大。職缺仍處高檔，顯示勞動需求沒有急速降溫；但單月資料不足以證明工資或服務通膨重新加速，仍須與後續薪資及非農就業數據交叉判讀。",
+      "source": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/jolts.htm",
+      "published_at": "2026-12-01T15:00:00Z",
+      "published_timezone": "ET (10:00 a.m. EST)",
+      "published_at_taipei": "2026-12-01 23:00",
+      "checked_at_taipei": "2026-12-02 07:28",
+      "source_type": "official_release"
+    },
+    {
+      "title": "美國 11 月 ISM 製造業 PMI 為 55.4，價格指數仍偏高",
+      "summary": "ISM 11 月製造業 PMI 報 55.4，連續第 11 個月擴張；新訂單 56.9、就業 54.2，價格指數 70.2。新訂單與就業分項顯示需求及工廠用工仍有支撐，但價格指數雖由 10 月 75.2 回落，仍明顯高於 50，代表投入成本壓力尚未消失。",
+      "source": "Institute for Supply Management（PR Newswire 發布）",
+      "url": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+      "published_at": "2026-12-01T15:00:00Z",
+      "published_timezone": "ET (10:00 a.m. EST)",
+      "published_at_taipei": "2026-12-01 23:00",
+      "checked_at_taipei": "2026-12-02 07:28",
+      "source_type": "official_release"
+    },
+    {
+      "title": "Fed 監管副主席 Bowman 出席眾院聽證，焦點在監理制度與壓力測試",
+      "summary": "Fed 官方資料確認 Bowman 於 12/1 出席眾院金融服務委員會，說明監理與法規現代化、壓力測試框架修訂及監理職能重整。這是銀行監理政策訊號，不是 FOMC 利率決議；不能將監理改革直接解讀為貨幣政策轉向。",
+      "source": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/newsevents/testimony/bowman20261201a.htm",
+      "published_at": "2026-12-01T15:00:00Z",
+      "published_timezone": "ET (testimony scheduled for 10:00 a.m. EST)",
+      "published_at_taipei": "2026-12-01 23:00",
+      "checked_at_taipei": "2026-12-02 07:28",
+      "source_type": "official_testimony"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "NVIDIA 執行長黃仁勳向眾院說明：否認知悉涉案人士為間諜",
+      "summary": "AP 於閉門聽證開始前報導，黃仁勳準備向眾院表示，他不認為 Alice Huang 是中國間諜，也否認曾向其提供 NVIDIA 機密；這是當事人準備陳述，不是調查結論。市場關注點在於先進晶片出口管制、公司合規及美國國會後續監督，而非將未證實指控視為企業違法。",
+      "source": "Associated Press（Local 10 syndication）",
+      "url": "https://www.local10.com/business/2026/12/01/nvidias-jensen-huang-tells-house-panels-he-did-not-believe-woman-with-whom-he-had-affair-was-a-spy/",
+      "published_at": "2026-12-01T15:05:00Z",
+      "published_timezone": "ET (10:05 a.m. EST)",
+      "published_at_taipei": "2026-12-01 23:05",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "亞洲股市進入 12 月漲跌互見，美元受利率預期支撐",
+      "summary": "Reuters 指出亞洲市場 12/1 表現分歧，韓國與台灣科技股較強，日本科技股相對疲弱；美債殖利率上升使美元維持支撐。報導反映 AI 交易、Fed 政策與美國勞動數據成為跨市場共同變數，不能把半導體反彈直接等同整個亞洲市場同步走強。",
+      "source": "Reuters（MarketScreener syndication）",
+      "url": "https://www.marketscreener.com/news/stocks-start-december-higher-as-dollar-eases-fed-and-ai-in-focus-ce7851dfda8af621",
+      "published_at": "2026-12-01T09:26:00Z",
+      "published_timezone": "EST (04:26 a.m.)",
+      "published_at_taipei": "2026-12-01 17:26",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "歐股由銀行與資源股領漲，科技股仍受 AI 估值疑慮牽制",
+      "summary": "Reuters 報導歐洲 STOXX 600 早盤上漲，礦業與能源股分別走強，銀行股亦上揚；科技股則因 AI 交易及 NVIDIA 國安審查而落後。這反映歐洲市場的價值／循環板塊輪動，與美股科技股領漲並存，全球資產風格並非單一方向。",
+      "source": "Reuters（Yahoo Finance syndication）",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-gain-strength-banks-083006927.html",
+      "published_at": "2026-12-01T08:30:00Z",
+      "published_timezone": "EST (03:30 a.m.)",
+      "published_at_taipei": "2026-12-01 16:30",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "NVIDIA 財務長稱成長計畫未變，AI 需求仍高於供給",
+      "summary": "Reuters 報導 Colette Kress 在 UBS 全球科技與 AI 會議表示，儘管美國出口管制與領導層風波增加不確定性，公司成長計畫仍維持，需求持續高於供給。這是公司管理層展望，不等同訂單已全部轉為收入；後續仍要檢查產品組合、合規成本及客戶資本支出的可持續性。",
+      "source": "Reuters（Yahoo News syndication）",
+      "url": "https://malaysia.news.yahoo.com/nvidia-cfo-says-everything-intact-181825881.html",
+      "published_at": "2026-12-01T18:18:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-02 02:18",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "Amazon 推出 Ergo 開放權重模型與 Trainium3SR 推論晶片",
+      "summary": "Reuters 報導 Amazon 在年度大會推出面向代理式程式設計與專業工作的 Ergo 開放權重模型，以及專為推論設計的 Trainium3SR。公司稱模型可在 Bedrock 產生每秒逾 400 個輸出 token，並計畫擴充晶片容量。此舉顯示雲端商正以自研模型與晶片降低推論成本、增加平台黏著度，也加劇 AI 基礎設施競爭。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
+      "published_at": "2026-12-01T17:48:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-02 01:48",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "Marvell 資料中心營收年增 75%，上修全年展望但盤後股價回落",
+      "summary": "Reuters 於 12/2 台灣時間 05:12 報導 Marvell 第三季營收 31.55 億美元、年增 52%，資料中心營收年增 75%；公司預估第四季營收 39 億美元，並將 FY2028 營收目標上修至逾 220 億美元。不過，市場擔心以全股票方式收購 Lumentum 的監管延誤與稀釋成本，股價盤後下跌約 6%，顯示 AI 需求強勁仍須與併購資本配置一起評估。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/",
+      "published_at": "2026-12-01T21:12:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-02 05:12",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "美國眾院推進能源與基礎設施許可改革法案",
+      "summary": "Reuters 報導眾院以 213 比 210 票通過開啟《Bipartisan American Affordability and Jobs Act》辯論，法案朝最終表決前進，但該次投票不是最終通過成法。法案若後續完成立法，可能縮短能源、電網與大型基礎設施建設許可流程，對資料中心電力供應有中長期意義；環境團體則擔心保護機制被削弱。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+      "published_at": "2026-12-01T16:48:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-02 00:48",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "委內瑞拉 11 月原油出口月減 10%，連續第三個月下降",
+      "summary": "Reuters 根據油輪航運資料與 PDVSA 內部文件報導，委內瑞拉 11 月原油出口降至每日 96.9 萬桶，為 2 月以來低點；印度出貨回升，歐洲出貨明顯減少，Chevron 出口則創月紀錄。此為供應端背景資料，與荷姆茲事件不同，不能把兩者合併成單一中東供應中斷結論。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/",
+      "published_at": "2026-12-01T18:37:00Z",
+      "published_timezone": "UTC",
+      "published_at_taipei": "2026-12-02 02:37",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "日本央行 12 月升息預期升高，但消息仍屬匿名消息人士說法",
+      "summary": "The Japan Times 引述 Bloomberg 報導，日本央行官員認為 12/18 結束的會議升息可能性偏高，隔夜指數交換市場反映約 93% 升息機率。該消息並非央行正式決議，應觀察官方溝通與日圓實際走勢；若升息預期進一步推高日圓，可能影響日股出口股及全球套利部位。",
+      "source": "The Japan Times（Bloomberg）",
+      "url": "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/",
+      "published_at": "2026-12-01",
+      "published_timezone": "Publisher supplied date only; time not displayed",
+      "published_at_taipei": "2026-12-01（原文未提供時分）",
+      "checked_at_taipei": "2026-12-02 07:28"
+    },
+    {
+      "title": "12/1 美股盤後財報觀察：18 家公司列入當日財報日程",
+      "summary": "Earnings Whispers 的 12/1 日程頁列出 22 家公司，9 家盤前、13 家盤後；盤後名單包括 Marvell、Okta、Credo、MongoDB、NetApp、GitLab、Box、nCino、Trip.com 等。此項僅為財報日程名單，不代表所有公司已公布，也不代表實際財報結果或市場共識已核實；Marvell 結果另見前一則 Reuters 報導。",
+      "source": "Earnings Whispers",
+      "url": "https://www.earningswhispers.com/calendar/20261201",
+      "published_at": "2026-12-01",
+      "published_timezone": "Calendar date; page publication hour not supplied",
+      "published_at_taipei": "2026-12-01（頁面未提供發布時分）",
+      "checked_at_taipei": "2026-12-02 07:28"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "title": "一、政治與地緣政治局勢",
+      "paragraphs": [
+        "【已發生】荷姆茲海峽事件的公開來源是伊朗革命衛隊海軍聲稱三艘油輪觸雷，其中第三艘在阿曼穆桑代姆半島以北起火；但船名、船旗、船員與傷亡未明，Reuters 亦提醒海事安全機構的事件記錄較少，且不總與伊方說法吻合。這是航運風險升高的訊號，不是所有細節已被獨立確認的事實。",
+        "【政策進程】美國眾院已推進能源與基礎設施許可改革法案的辯論程序，213 比 210 的程序票並非最終立法。法案若成法，可能改變能源、輸電與資料中心項目的建設許可速度；目前仍應標示為立法進程，而非已生效政策。",
+        "【美中科技】NVIDIA 執行長黃仁勳向國會提出的否認與公司合規聲明均屬當事人陳述，調查尚未形成最終結論。國會監督與出口管制合規可能延長不確定性，但在未見新法案生效、許可撤銷或具體客戶禁售前，不應將聽證直接寫成企業違規或全面斷供。",
+        "【其他主要經濟體】日本升息預期來自 Bloomberg 引述匿名官員，並非日本央行正式政策決定；本新聞窗口內未確認中國、歐洲或其他主要經濟體有足以立即改變既有政策框架的新正式措施。"
+      ],
+      "sources": [
+        "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+        "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+        "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e",
+        "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/"
+      ]
+    },
+    "policy_industry": {
+      "title": "二、政策傳導與企業／產業鏈影響",
+      "paragraphs": [
+        "AI 供應鏈需求仍強，但企業競爭正從單純 GPU 供給延伸至開放權重模型、自研推論晶片、網路互連與電力基礎設施。Amazon 推出 Ergo 模型及 Trainium3SR；Marvell 資料中心營收年增 75%，並上修 FY2028 營收展望，顯示客戶採購仍旺。這些是公司公告或管理層展望，不代表所有 AI 投資案都有相同回報率。",
+        "出口管制與國會調查的傳導鏈是：許可與合規要求 → 可銷售產品及客戶覆蓋 → 產品組合、交付與合規成本 → 毛利率及資本支出配置。短期最可能出現的是部分型號與市場受限、客戶交付延後或追蹤成本增加；只有在正式禁令、許可撤銷及大額訂單取消出現時，才可判斷為更廣泛的需求衝擊。",
+        "美國能源許可改革若完成立法，可能縮短電網、發電及能源基建的行政時程，對 AI 資料中心的電力瓶頸有中長期正面影響，但環境審查與地方阻力仍可能限制實際落地。這項政策尚在國會程序，不可提前計入已確定的新增供電能力。",
+        "AI 融資方面，現有證據足以說明市場關注循環融資、資本支出回報與大型併購稀釋風險，卻不足以證明私募信貸、資料中心租約或長約承購已出現系統性違約。應逐家檢查長約期限、預付款、融資成本、自由現金流及再融資到期，不將資本支出規模大直接等同融資鏈失靈。"
+      ],
+      "sources": [
+        "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
+        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/",
+        "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+        "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/"
+      ]
+    },
+    "macro": {
+      "title": "三、宏觀經濟傳導",
+      "paragraphs": [
+        "美國 10 月職缺約 770 萬，聘僱 540 萬、離職 520 萬，顯示勞動市場沒有急速冷卻；11 月製造業 PMI 55.4、新訂單 56.9、就業 54.2，亦支持實體需求與工廠用工仍在擴張。另一方面，ISM 價格指數 70.2 雖較 10 月 75.2 回落，仍處於高位，代表投入成本壓力尚未消失。",
+        "目前聯邦基金利率目標區間為 3.75%–4.00%，聯準會 10/28 官方聲明確認維持該區間。Run 內 FedWatch 對 12/9 會議的兩個顯示結果分別為升至 4.00%–4.25% 的 92.2%，以及升至 4.25%–4.50% 的 7.8%；兩項合計 100%，都屬升息情境，沒有維持現行區間的選項。市場主定價為升息一碼。",
+        "若需求維持強勢而價格指數未顯著回落，市場會降低對快速寬鬆的期待，短端殖利率與股市折現率可能承壓；若荷姆茲航運風險延續，油價可能透過燃料、運輸及化工成本推高通膨風險溢價。不過委內瑞拉 11 月出口亦因商業利潤與運費壓力下降，顯示全球原油供給並非只有單向收縮，必須分辨局部航運中斷與整體供需。",
+        "12/4 美國非農就業報告及 12/9 FOMC 是後續兩個主要驗證點。若就業再度偏熱，升息主定價可能延續；若招聘放緩且價格指標下行，市場可能重新評估利率路徑。"
+      ],
+      "sources": [
+        "https://www.bls.gov/news.release/jolts.htm",
+        "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "https://www.investing.com/central-banks/fed-rate-monitor",
+        "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
+      ]
+    },
+    "markets": {
+      "title": "四、金融市場定價、情緒與風險",
+      "paragraphs": [
+        "已核實行情呈現科技與半導體領漲：Dow +0.22%、Nasdaq +1.31%、SOX +4.71%；日經 +0.47%、KOSPI +1.21%、台股 +1.02%。產業 ETF 方面 XLK +2.28%、XLI +1.84%、XLC +1.49%、XLE +1.40%，而 XLV -1.37%、XLP -0.76%，顯示成長與部分循環板塊領先，醫療及必需消費相對落後。S&P 500 現金指數本 Run 尚待核實，不使用其他來源報價替代。",
+        "波動指標回落：VIX 19.26、跌 12.30%；MOVE 90.56、跌 4.05%。但 CNN Fear & Greed 為 35，仍在 Fear 區間，表示價格反彈快於整體信心修復。若殖利率再次急升、油價續漲或 AI 融資事件惡化，波動可能重新擴大。",
+        "能源是當日重要風險因子：WTI 2027 年 1 月期貨收 86.36、+4.81%；Brent 2027 年 2 月期貨收 94.71、+4.72%。委內瑞拉出口下降與荷姆茲風險提供不同方向的供給訊號，後續應觀察油輪實際通行、保險費率、運費及庫存，而非將單日漲幅外推為長期供應短缺。",
+        "S&P 500、10 年／30 年美債殖利率、DXY、USD/TWD、EUR/USD、AUD/USD 及黃金共八項仍標示待核實；因此不提供這些項目的正式收盤價、匯率方向或黃金避險定量結論。"
+      ],
+      "sources": [
+        "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+        "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+        "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+        "https://fgscore.com/en/markets/sp500",
+        "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
+      ]
+    },
+    "strategy": {
+      "title": "五、機構資金動向與投資策略",
+      "paragraphs": [
+        "FactSet 11/26 最新 Q3 更新顯示，91% 的 S&P 500 公司已公布，84% EPS 優於預期；但整體 EPS surprise 僅 +3.1%，低於五年平均 +7.5% 與十年平均 +8.0%。同一更新指出，Q4 bottom-up EPS 預估自 9/30 上修 1.1% 至 94.49 美元，45/78 家提供指引的公司給出正向指引，比例 58%，高於五年平均 40% 與十年平均 41%。獲利方向仍具韌性，但超預期幅度較歷史常態弱，市場更需重視指引品質與現金流。",
+        "配置上保留具定價能力、訂單可見度與自由現金流的半導體、網通及大型科技核心持倉；對高資本支出、依賴外部融資或併購稀釋顯著的 AI 基建鏈，不因單日反彈而追價。能源可作為有限的地緣風險對沖，但油價急漲後避免追買事件溢價。",
+        "操作順序：第一，先檢視高 Beta、估值高度依賴長端利率的持倉，必要時降低槓桿與集中度；第二，等待 12/9 FOMC 與 12/4 非農數據確認利率路徑，再分批增加資產負債表健全、獲利能轉為現金流的企業；第三，若油輪通行惡化、運費與油價風險溢價持續擴大，重新提高能源及防禦型配置。反之，若航運風險消退且製造業價格分項持續下降，才考慮擴大風險曝險。",
+        "失效條件：若後續數據顯示通膨重新加速、Fed 實際政策路徑高於市場預期，或大型 AI 客戶下修資本支出／供應商訂單，則審慎偏多立場需轉為防禦；若升息預期回落、企業指引持續上修且現金流跟上資本支出，才有條件提高成長股配置。"
+      ],
+      "sources": [
+        "https://insight.factset.com/market-is-punishing-negative-eps-surprises-less-than-average-for-sp-500-companies-for-q3",
+        "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/"
+      ]
+    }
+  },
+  "political_scan": {
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "status": "confirmed_development",
+        "finding": "美國眾院 213 比 210 通過開啟能源與基礎設施許可改革法案辯論；該票不是最終通過法案或正式生效。",
+        "sources": [
+          "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/"
+        ]
+      },
+      {
+        "domain": "us_china",
+        "status": "ongoing_scrutiny",
+        "finding": "NVIDIA 執行長出席眾院閉門聽證；當事人否認知悉涉案人士為間諜或分享機密，調查未形成最終結論。",
+        "sources": [
+          "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+          "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e"
+        ]
+      },
+      {
+        "domain": "geopolitics",
+        "status": "claim_not_independently_confirmed",
+        "finding": "伊朗革命衛隊聲稱三艘油輪在荷姆茲海峽觸雷；船舶識別、船員狀況及事件細節尚未獲獨立完整核實。",
+        "sources": [
+          "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/"
+        ]
+      },
+      {
+        "domain": "trade_sanctions",
+        "status": "ongoing_policy_scrutiny",
+        "finding": "美國對先進 AI 晶片出口與轉運合規的國會監督延續；本窗口未確認新的全面禁令已生效。",
+        "sources": [
+          "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+          "https://malaysia.news.yahoo.com/nvidia-cfo-says-everything-intact-181825881.html"
+        ]
+      },
+      {
+        "domain": "major_economies",
+        "status": "market_expectation_not_official_decision",
+        "finding": "日本 12/18 會議升息預期升溫的消息來自 Bloomberg 引述匿名官員，非日本央行正式決議；本窗口未確認其他主要經濟體重大新政策已生效。",
+        "sources": [
+          "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/"
+        ]
+      },
+      {
+        "domain": "energy_resources",
+        "status": "multiple_supply_signals",
+        "finding": "荷姆茲海峽航運事件增加風險溢價；另一方面，Reuters 航運資料顯示委內瑞拉 11 月原油出口月減 10% 至每日 96.9 萬桶，需分開判讀區域運輸風險與全球供需。",
+        "sources": [
+          "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+          "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
+        ]
+      }
+    ],
+    "checked_at": "2026-12-02T07:28:05+08:00"
+  },
+  "core_observation": [
+    {
+      "title": "AI 反彈是否有獲利與現金流支持",
+      "signal": "Nasdaq +1.31%、SOX +4.71%，Marvell 資料中心營收年增 75%，FactSet 顯示 Q4 EPS 預估較 9/30 上修 1.1%。",
+      "confirm_condition": "後續業績指引、現金流與資料中心訂單持續支持資本支出。",
+      "invalidation_condition": "大型客戶下修資本支出、供應商訂單下修，或融資成本升高導致投資回收期惡化。"
+    },
+    {
+      "title": "升息定價是否進一步壓縮估值",
+      "signal": "Run 內 FedWatch 對 12/9 會議顯示升息一碼機率 92.2%；2 年期美債殖利率收 4.849%，單日上升 11.4 bp。",
+      "confirm_condition": "12/4 非農與後續通膨數據延續韌性，Fed 維持偏緊訊號。",
+      "invalidation_condition": "就業明顯降溫、價格分項持續回落，市場重新下修升息機率。"
+    },
+    {
+      "title": "油價上漲是事件溢價還是持續性供應衝擊",
+      "signal": "WTI +4.81%、Brent +4.72%；荷姆茲事件細節尚未獨立完整核實，委內瑞拉出口同時下降。",
+      "confirm_condition": "實際航運受阻、保險費率與運費持續升高，且庫存或出口數據確認供給收縮。",
+      "invalidation_condition": "船舶通行正常化、事件未擴大，油價快速回吐地緣風險溢價。"
+    },
+    {
+      "title": "市場信心是否跟上價格反彈",
+      "signal": "VIX 19.26、MOVE 90.56 均回落，但 CNN Fear & Greed 仍為 35（Fear）。",
+      "confirm_condition": "波動指標維持回落、上漲擴散至更多產業且市場情緒改善。",
+      "invalidation_condition": "殖利率與油價同步再升、波動指標反彈或科技股再度集中下跌。"
+    }
+  ],
+  "observation": {
+    "title": "盤面觀察重點",
+    "items": [
+      "12/4 美國非農就業：確認勞動需求是否仍強到支撐升息主定價。",
+      "12/9 FOMC：核對實際政策決議與 3.75%–4.00% 現行區間的變化。",
+      "荷姆茲海峽：觀察船舶識別、航運通行、保險費率及運費是否出現持續性異常。",
+      "AI 資本支出：追蹤大型雲端商指引、Marvell 等供應商訂單與現金流轉換。"
+    ]
+  },
+  "key_levels": {
+    "status": "PENDING_VERIFIED_PRICE_LEVELS",
+    "items": [],
+    "note": "本 Run 的 S&P 500 現金指數與部分利率／匯率／黃金列仍待核；不以未核收盤價建立技術支撐壓力或精確關鍵價位。"
+  },
+  "market_comments": {
+    "main_tone": "科技領漲、波動回落，但升息與能源風險限制全面風險偏好。",
+    "sector_rotation": "XLK、XLI、XLC、XLE 相對強勢；XLV、XLP 相對落後，呈現成長與部分循環板塊領先。",
+    "risk_metrics": "VIX 及 MOVE 回落，Fear & Greed 仍為 Fear，反映信心修復落後價格。",
+    "rates_and_fx": "2 年期美債殖利率已核實上升 11.4 bp；10 年／30 年與 DXY、主要匯率列仍待核。",
+    "energy": "WTI 與 Brent 單日上漲約 5%，須分辨荷姆茲事件風險溢價與全球供需變化。"
+  },
+  "earnings_health": {
+    "source": "FactSet｜Q3 2026 Earnings Update（11/26）＋ Earnings Insight（11/20）",
+    "source_url": "https://insight.factset.com/market-is-punishing-negative-eps-surprises-less-than-average-for-sp-500-companies-for-q3",
+    "additional_source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+    "as_of_date": "2026-11-26",
+    "period": "Q3 2026",
+    "reported_pct": "91%（11/26）",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%（11/20 Earnings Insight；11/26 note 未更新此欄）",
+    "blended_eps_yoy": "+32.9%（11/20 Earnings Insight；11/26 note 未更新此欄）",
+    "blended_revenue_yoy": "+14.6%（11/20 Earnings Insight；11/26 note 未更新此欄）",
+    "eps_surprise": "+3.1%（11/26）",
+    "revenue_surprise": "+2.2%（11/20 Earnings Insight）",
+    "forward_pe": "17.1 倍（11/20 Earnings Insight）",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "q4_bottom_up_eps_estimate": "94.49 美元；較 2026-09-30 的 93.49 美元上修 1.1%",
+    "q4_positive_guidance": "45/78 家提供指引的公司給出正向 EPS 指引（58%）；高於 5 年平均 40% 與 10 年平均 41%",
+    "positive_surprise_price_reaction": "+1.1%（高於 5 年平均 +0.9%）",
+    "negative_surprise_price_reaction": "-1.1%（跌幅小於 5 年平均 -3.1%）",
+    "interpretation": "Q3 EPS beat 比例仍高，但截至 11/26 的 EPS surprise 僅 +3.1%，明顯低於歷史平均，代表獲利超預期幅度收斂。正向指引占比 58%、Q4 EPS 預估較季初上修 1.1%，提供後續獲利支撐；策略上應重視指引、自由現金流及估值，而非只看 beat rate。"
+  },
+  "pending_items": [
+    {
+      "group": "global_markets",
+      "name": "標普500指數",
+      "reason": "當輪來源值與既有交接基準不一致，保留待核。"
+    },
+    {
+      "group": "bonds",
+      "name": "10年期美債殖利率",
+      "reason": "來源歷史列與交接基準不一致，保留待核。"
+    },
+    {
+      "group": "bonds",
+      "name": "30年期美債殖利率",
+      "reason": "來源歷史列與交接基準不一致，保留待核。"
+    },
+    {
+      "group": "fx",
+      "name": "美元指數",
+      "reason": "來源歷史列與交接基準不一致，保留待核。"
+    },
+    {
+      "group": "fx",
+      "name": "美元／新台幣",
+      "reason": "來源列有小幅差異，保留待核。"
+    },
+    {
+      "group": "fx",
+      "name": "歐元／美元",
+      "reason": "來源收盤與日變動與交接基準不一致，保留待核。"
+    },
+    {
+      "group": "fx",
+      "name": "澳幣／美元",
+      "reason": "來源收盤與日變動與交接基準不一致，保留待核。"
+    },
+    {
+      "group": "metals",
+      "name": "黃金期貨 GC",
+      "reason": "使用者交接月份與 Run pinned fixture 合約別名不一致，保留待核。"
+    }
+  ],
+  "warning_note": "Stage 2 正式狀態為 PARTIAL（36 VERIFIED、8 PENDING）。未核實列在報表中維持「待核實」，不得以其他來源值覆蓋；S&P 500 未 VERIFIED，因此 Chart 3 增量更新 SKIPPED_UNVERIFIED。",
+  "quality_note": "新聞截稿窗口依同一 Run research bundle 固定為 2026-12-02 05:25 Asia/Taipei；僅納入該時間前可確認發布的內容。個別來源未提供發布時分者明確標示時間未提供，不以頁面更新時間代替。FedWatch 以本 Run 06:35 台灣時間擷取值為準，並以 10/28 FOMC 官方聲明確認現行區間。"
+}
