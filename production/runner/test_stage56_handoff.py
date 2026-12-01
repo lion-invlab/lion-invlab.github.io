@@ -62,6 +62,14 @@ class Stage56HandoffTests(unittest.TestCase):
         s4=stage4()
         validate_stage5_handoff(s5,qa,render,CONTEXT,"c"*64,"e"*64,s4,"1"*64)
 
+    def test_stage6_accepts_partial_stage5_for_preview_review(self):
+        s5=stage5()
+        s5["status"]="PARTIAL"
+        qa={"status":"PARTIAL","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
+        render={"run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"],
+                "output":{"sha256":"c"*64},"builder_blob_sha":"f"*40}
+        validate_stage5_handoff(s5,qa,render,CONTEXT,"c"*64,"e"*64,stage4(),"1"*64)
+
     def test_stage6_rejects_cross_run_qa(self):
         s5=stage5()
         qa={"status":"REVIEW_READY","run_id":"OTHER-RUN","report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
