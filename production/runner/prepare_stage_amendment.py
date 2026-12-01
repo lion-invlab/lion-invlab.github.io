@@ -129,6 +129,8 @@ def prepare_amendment(run_dir: str | Path, stage: str, reason: str) -> dict:
     created_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     previous_state = copy.deepcopy(state)
     moved = []
+    record_path = revision_root / f"revision-{revision_number:03d}.json"
+    record_written = False
     archive_dir.mkdir()
     try:
         for source in candidates:
@@ -190,11 +192,13 @@ def prepare_amendment(run_dir: str | Path, stage: str, reason: str) -> dict:
             "archived_files": moved,
             "archive_dir": archive_dir.relative_to(ROOT).as_posix(),
         }
-        record_path = revision_root / f"revision-{revision_number:03d}.json"
         atomic_json(record_path, record)
+        record_written = True
         atomic_json(state_path, state)
     except Exception:
-        # Roll back moved artifacts if state/revision persistence fails.
+        # Roll back moved artifacts and any incomplete revision record if persistence fails.
+        if record_written or record_path.exists():
+            record_path.unlink(missing_ok=True)
         for item in reversed(moved):
             archived = run / item["archive_path"]
             original = run / item["path"]
