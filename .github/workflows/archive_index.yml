@@ -12,8 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: tac-history-archive
@@ -40,7 +38,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r"<title>\s*TAC 投資早報[｜|]\s*(20\\d{2})/(\\d{2})/(\\d{2})\s*</title>", html, re.I)
+          match = re.search(r"<title>\s*TAC 投資早報[｜|]\s*(20\d{2})/(\d{2})/(\d{2})\s*</title>", html, re.I)
           if not match:
               raise SystemExit("ERROR: Cannot identify TAC report date from homepage title.")
           date = "-".join(match.groups())
@@ -88,7 +86,7 @@ jobs:
               if (history / f"index_{date}.html").is_file()
               and (history / f"index_{date}.html").stat().st_size > 0
           ], reverse=True)
-          index_file.write_text(json.dumps({"reports": valid}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          index_file.write_text(json.dumps({"reports": valid}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           for date in valid:
               assert (history / f"index_{date}.html").stat().st_size > 0
           print(f"History index updated: {len(valid)} reports")
@@ -104,16 +102,3 @@ jobs:
           git commit -m "Archive TAC report ${ARCHIVE_DATE}"
           git push origin main
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload site with archived report
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-          name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Deploy site with updated history
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
