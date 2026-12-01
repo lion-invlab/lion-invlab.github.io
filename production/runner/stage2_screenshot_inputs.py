@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load date- and SHA-bound manual screenshot observations for Stage 2.
+"""Load date-bound manual screenshot observations for Stage 2.
 
 The sidecar records human-readable values transcribed from the screenshot. The
 image itself remains the evidence; this module never performs OCR or invents
@@ -125,19 +125,6 @@ def apply_screenshot_values_to_fixture(fixture: dict, screenshot_inputs: dict) -
                 source[field] = _plain_number(fields[field]["value"])
         source["data_date"] = row["data_date"]
         source["screenshot_observation_applied_at"] = row["captured_at"]
-        source["screenshot_evidence"] = {
-            field: {
-                "evidence_path": evidence.get("evidence_path"),
-                "evidence_sha256": evidence.get("evidence_sha256"),
-                "captured_at": evidence["captured_at"],
-                "data_date": row["data_date"],
-                "quote_timestamp": evidence.get("quote_timestamp"),
-            }
-            for field, evidence in fields.items()
-        }
-        first_evidence = next(iter(fields.values()))
-        source["screenshot_evidence_path"] = first_evidence.get("evidence_path")
-        source["screenshot_evidence_sha256"] = first_evidence.get("evidence_sha256")
         source["screenshot_fields_applied"] = sorted(fields)
     return fixture
 

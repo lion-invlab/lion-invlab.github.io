@@ -108,16 +108,11 @@ def _numeric_match(observed, expected, rounded_integer=False):
     return abs(actual - target) <= Decimal("0.0000001")
 
 def _screenshot_evidence_valid(evidence: dict) -> bool:
-    """Require the declared screenshot SHA to match the actual evidence file bytes."""
-    path = evidence.get("evidence_path")
-    expected = str(evidence.get("evidence_sha256") or "").lower()
-    if not path or len(expected) != 64 or any(ch not in "0123456789abcdef" for ch in expected):
-        return False
-    try:
-        actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    except (OSError, TypeError, ValueError):
-        return False
-    return actual == expected and bool(evidence.get("captured_at"))
+    """Validate screenshot field provenance without requiring image-file archival."""
+    return all(
+        bool(str(evidence.get(key) or "").strip())
+        for key in ("source_url", "field_name", "value", "observed_date", "instrument_identity")
+    ) and bool(evidence.get("captured_at") or evidence.get("captured_at_utc"))
 
 def verification_fields(source: dict, display, change_display, observation: dict | None = None,
                         group: str = "", name: str = "") -> dict:

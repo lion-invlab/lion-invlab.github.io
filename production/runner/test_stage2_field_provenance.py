@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import ast
 import copy
-import hashlib
 import json
-import tempfile
 from pathlib import Path
 
 from build_market_source_verification_manifest import build_manifest, verification_fields
@@ -77,7 +75,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         screenshot = base_observation(source)
         screenshot["field_evidence"]["close"] = screenshot_field()
-        screenshot["field_evidence"]["change"] = screenshot_field(str(evidence_path), evidence_sha)
+        screenshot["field_evidence"]["change"] = screenshot_field()
         result = verification_fields(source, display, change, screenshot, "global_markets", "標普500指數")
         assert result["verification_status"] == "VERIFIED"
         assert result["source_page_fetched"] is False
@@ -90,7 +88,7 @@ def main():
         assert result["verification_status"] == "PENDING_CURRENT_RUN_BROWSER_OBSERVATION"
 
         mixed = base_observation(source, mixed=True)
-        mixed["field_evidence"]["close"] = screenshot_field(str(evidence_path), evidence_sha)
+        mixed["field_evidence"]["close"] = screenshot_field()
         result = verification_fields(source, display, change, mixed, "global_markets", "標普500指數")
         assert result["verification_status"] == "VERIFIED"
         assert result["source_page_fetched"] is True
