@@ -191,11 +191,11 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
             findings.append({"domain": domain, "title": title, "classification": classification,
                 "source_url": item["url"], "published_at": item["published_at"],
                 "checked_at": item["checked_at"], "transmission": transmission})
-    add_finding("us_policy", "美方發布中國營運風險警示", "正式政府風險警示；非新制裁", ("中國營運",),
+    add_finding("us_policy", "美方發布中國營運風險警示", "political_statement", ("中國營運",),
         "提高企業在中國營運、資產保護、智財及人員合規成本，尚非新增制裁。")
-    add_finding("us_china", "輝達加強境外 AI 晶片部署追蹤", "企業宣布的出口合規措施；非新法規", ("晶片追蹤",),
+    add_finding("us_china", "輝達加強境外 AI 晶片部署追蹤", "announced_not_implemented", ("晶片追蹤",),
         "增加境外雲端業者晶片身分與部署位置核驗要求，可能提高跨境算力合規成本。")
-    add_finding("major_economies", "西班牙選後組閣談判", "選後政治協商；政策尚未落地", ("西班牙",),
+    add_finding("major_economies", "西班牙選後組閣談判", "political_statement", ("西班牙",),
         "組閣結果可能影響銀行稅及財政政策預期，目前不能視為政策已實施。")
     for domain in domains:
         if not str(scan.get(domain) or "").strip():
