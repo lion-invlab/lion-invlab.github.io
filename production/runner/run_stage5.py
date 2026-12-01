@@ -482,6 +482,32 @@ def main():
     # carry an ISO-8601 offset timestamp; the legacy Builder contract is Taipei
     # wall-clock text (YYYY-MM-DD HH:MM). Preserve the instant and timezone.
     builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
+    builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
+    if not isinstance(builder_fixture_doc.get("earnings_health"),dict):
+        editorial_earnings_note=str(builder_fixture_doc.get("earnings_health") or "").strip()
+        stage1_fixture_path=run_dir/"stage1-fixture.json"
+        if not stage1_fixture_path.is_file():
+            raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
+        stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
+        pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
+        required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
+            "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation","source_url")
+        if not isinstance(pinned_earnings_health,dict) or any(
+                not str(pinned_earnings_health.get(key) or "").strip() for key in required_earnings_health):
+            raise SystemExit("Stage 5 pinned Stage 1 earnings-health snapshot is incomplete; refusing to fabricate FactSet metrics")
+        if not str(pinned_earnings_health.get("source_url") or "").startswith("https://"):
+            raise SystemExit("Stage 5 pinned earnings-health snapshot has no HTTPS source")
+        builder_fixture_doc["earnings_health"]=pinned_earnings_health
+        if editorial_earnings_note:
+            builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
+        builder_earnings_health_adapter={
+            "status":"RESTORED_PINNED_STAGE1_SNAPSHOT",
+            "source_path":str(stage1_fixture_path.relative_to(ROOT)),
+            "as_of_date":pinned_earnings_health.get("as_of_date"),
+            "source_url":pinned_earnings_health.get("source_url"),
+            "editorial_note_preserved":bool(editorial_earnings_note),
+            "reason":"Stage 4's narrative note occupied the structured earnings_health field; restore the unchanged, source-linked Stage 1 snapshot for the Builder dashboard and preserve the Stage 4 note separately."
+        }
     if isinstance(builder_fixture_doc.get("observation"),list):
         observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
         if not observation_items:
@@ -679,6 +705,7 @@ def main():
       "builder_observation_adapter":builder_observation_adapter,
       "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
       "builder_news_publication_adapter":builder_news_publication_adapter,
+      "builder_earnings_health_adapter":builder_earnings_health_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
