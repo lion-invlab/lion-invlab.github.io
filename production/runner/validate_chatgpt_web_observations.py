@@ -18,8 +18,8 @@ from build_market_source_verification_manifest import (
     _decimal_value, _expected_change, _expected_value, _identity_matches, _numeric_match,
 )
 
-VALUE_FIELDS = {"Price", "Close", "收市", "收盤", "收盤價", "Score", "Current Score"}
-CHANGE_FIELDS = {"Change %", "升跌（%）", "漲跌（%）", "變動%", "Band", "Current Band"}
+VALUE_FIELDS = {"Price", "Close", "收市", "收盤", "收盤價", "價格", "Score", "Current Score"}
+CHANGE_FIELDS = {"Change %", "升跌（%）", "漲跌（%）", "變動%", "升跌率 %", "升跌率%", "Band", "Current Band"}
 
 
 def expected_sources(data: dict) -> dict:
@@ -617,8 +617,8 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         else:
             if not isinstance(attempts, list) or not attempts:
                 raise ValueError(f"{group}/{name}: attempts must be a non-empty array when supplied")
-            if len(attempts) > 2:
-                raise ValueError(f"{group}/{name}: at most two same-source read attempts are permitted")
+            if len(attempts) > 5:
+                raise ValueError(f"{group}/{name}: at most five same-source read attempts are permitted")
             for index, attempt in enumerate(attempts, start=1):
                 if not isinstance(attempt, dict) or attempt.get("attempt_number") != index:
                     raise ValueError(f"{group}/{name}: attempts must be sequentially numbered from 1")
