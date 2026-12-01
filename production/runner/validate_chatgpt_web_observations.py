@@ -69,8 +69,6 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
         screenshot_evidence[key] = {
             "source_type": "USER_PROVIDED_SCREENSHOT",
             "source_url": source_url,
-            "evidence_path": item["evidence_path"],
-            "evidence_sha256": item["evidence_sha256"],
             "captured_at": item["captured_at"],
             "quote_timestamp": item.get("quote_timestamp"),
             "field_name": item["field_name"],
@@ -123,8 +121,6 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
             "web_line_start": None,
             "web_line_end": None,
             "field_evidence": screenshot_evidence,
-            "screenshot_evidence_path": screenshot.get("evidence_path"),
-            "screenshot_evidence_sha256": screenshot.get("evidence_sha256"),
             "finished_at_utc": screenshot.get("captured_at"),
             "finished_at_tw": screenshot.get("captured_at"),
         })
