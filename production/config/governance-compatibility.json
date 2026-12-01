@@ -335,6 +335,28 @@
         }
       ],
       "purpose": "Allow the immutable 2026-12-01 Run to continue its existing Stage 5 PARTIAL artifact through Stage 6 Main Preview delivery. Stage 1-4 inputs remain immutable; Stage 5 PARTIAL and overall PARTIAL are preserved after Preview verification."
+    },
+    {
+      "run_id": "TAC-2026-12-02-46757923207",
+      "report_date": "2026-12-02",
+      "baseline_commit_sha": "32d00beb61073bcb05b0e745e5650fb6468b081e",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
+          "to_blob_sha": "118992409cf28c0a862d45b5bb6f9d3eb7e24f68",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry."
+      },
+      "purpose": "Permit the exact 2026-12-02 Run to execute Stage 5 using the merged Stage 4 schema compatibility adapter while preserving its immutable Stage 1-4 evidence and all QA gates."
     }
   ],
   "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
