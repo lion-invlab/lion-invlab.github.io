@@ -1256,7 +1256,7 @@
     {
       "group": "fx",
       "name": "澳幣／美元",
-      "source_url": "https://www.investing.com/currencies/aud-usd-historical-data",
+      "source_url": "https://hk.investing.com/currencies/aud-usd-historical-data",
       "target_date": "2026-11-30",
       "observed_date": "2026-11-30",
       "page_title": "AUD/USD Historical Data",
@@ -1273,15 +1273,15 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Nov 30, 2026 | 0.6615 | 0.6646 | 0.6658 | 0.6593 | | -0.48%",
+      "observed_row_text": "2026年11月30日 | 0.6615 | 0.6646 | 0.6658 | 0.6593 | | -0.48%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 0.6615,
       "observed_change": -0.48,
       "captured_at_utc": "2026-12-01T05:12:43Z",
       "finished_at_utc": "2026-12-01T05:12:43Z",
-      "web_reader_ref": "turn213319view0",
-      "web_line_start": 128,
-      "web_line_end": 128,
+      "web_reader_ref": "turn722465view0",
+      "web_line_start": 120,
+      "web_line_end": 122,
       "source_role": "PRIMARY",
       "source_type": "INVESTING_HISTORICAL_PAGE",
       "source_page_fetched": true,
@@ -1293,15 +1293,15 @@
       "attempts": [
         {
           "attempt_number": 1,
-          "source_url": "https://www.investing.com/currencies/aud-usd-historical-data",
+          "source_url": "https://hk.investing.com/currencies/aud-usd-historical-data",
           "started_at_utc": "2026-12-01T05:12:43Z",
           "finished_at_utc": "2026-12-01T05:12:43Z",
           "read_status": "PAGE_CONTENT_READ_SUCCESS",
           "observed_date": "2026-11-30",
           "observed_row_text": "Nov 30, 2026 | 0.6615 | 0.6646 | 0.6658 | 0.6593 | | -0.48%",
-          "web_reader_ref": "turn213319view0",
-          "web_line_start": 128,
-          "web_line_end": 128
+          "web_reader_ref": "turn722465view0",
+          "web_line_start": 120,
+          "web_line_end": 122
         }
       ]
     },
