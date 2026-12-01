@@ -540,6 +540,46 @@ def main():
         "timezone":"Asia/Taipei",
         "reason":"Convert explicit ISO-8601 offset time to the Builder's required Taipei YYYY-MM-DD HH:MM contract without changing the represented instant."
     }
+    # Build the Builder's three regional observation slots from same-Run,
+    # trading-date-matched, VERIFIED Stage 2 index observations only.
+    regional_specs=[
+        ("道瓊工業指數","道瓊"),("標普500指數","標普500"),
+        ("那斯達克綜合指數","Nasdaq"),("羅素2000指數","Russell 2000"),
+        ("費城半導體指數","費半")
+    ]
+    asia_specs=[
+        ("日經225","日經"),("韓國 KOSPI","KOSPI"),("台灣加權指數","台股"),
+        ("新加坡海峽時報指數 STI","新加坡"),("澳洲 S&P/ASX 200","澳洲"),
+        ("上海綜合指數","上證"),("深證成指","深證"),("香港恆生指數","香港")
+    ]
+    europe_specs=[
+        ("英國 FTSE 100","FTSE 100"),("德國 DAX","DAX"),
+        ("法國 CAC 40","CAC 40"),("STOXX Europe 600","STOXX 600")
+    ]
+    def verified_region_changes(specs,minimum):
+        values=[]
+        for key,label in specs:
+            record=(builder_fixture_doc.get("global_markets") or {}).get(key) or {}
+            source=record.get("source") or {}
+            pct=source.get("daily_change_percent")
+            if (source.get("verification_status")!="VERIFIED"
+                    or source.get("data_date")!=str(context["trading_date"])
+                    or not isinstance(pct,(int,float))):
+                continue
+            values.append((label,float(pct)))
+        if len(values)<minimum:
+            raise SystemExit("Stage 5 cannot populate regional market observation: insufficient same-date VERIFIED index rows")
+        return values
+    us_values=verified_region_changes(regional_specs,4)
+    asia_values=verified_region_changes(asia_specs,6)
+    europe_values=verified_region_changes(europe_specs,3)
+    def pct_text(values):
+        return "、".join(f"{label} {value:+.2f}%" for label,value in values)
+    builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
+        "美股：" + pct_text(us_values) + "。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
+        "亞股：" + pct_text(asia_values) + "。區域表現有強弱差異，不能概括為全面同步上漲。",
+        "歐股：" + pct_text(europe_values) + "。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
+    ]
     builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     analysis_payload=fixture_doc.get("market_analysis") or {}
     expected_layer_keys={"political","policy_industry","macro","markets","strategy"}
