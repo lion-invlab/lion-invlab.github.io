@@ -839,10 +839,6 @@ jobs:
           else
             echo "Playwright Chromium restored from cache."
           fi
-          if [ "${{ steps.node-playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            npm install --no-save playwright
-          fi
-          npx playwright install chromium
       - name: Resolve exact Run and accept Stage 4 worker submission
         id: resolve
         shell: bash
