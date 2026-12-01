@@ -1,0 +1,57 @@
+name: TAC ChatGPT launch dispatcher
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+concurrency:
+  group: tac-chatgpt-launch-dispatcher
+  cancel-in-progress: false
+
+jobs:
+  dispatch-production-run:
+    if: >-
+      ${{ github.event.issue.number == 386 &&
+          github.event.issue.pull_request == null &&
+          github.event.comment.user.login == 'lion-invlab' &&
+          github.event.comment.author_association == 'OWNER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Parse the exact launch command
+        id: command
+        shell: bash
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          body=os.environ.get("COMMENT_BODY","").strip()
+          match=re.fullmatch(r"/tac-start (\\d{4}-\\d{2}-\\d{2})", body)
+          if not match:
+              raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
+          from datetime import date
+          report_date=match.group(1)
+          date.fromisoformat(report_date)
+          print(f"report_date={report_date}")
+          PY
+
+      - name: Dispatch the existing Main production workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_DATE: ${{ steps.command.outputs.report_date }}
+        run: |
+          set -euo pipefail
+          test -n "$REPORT_DATE"
+          gh workflow run .github/workflows/tac-production.yml \
+            --repo lion-invlab/lion-invlab.github.io \
+            --ref main \
+            -f mode=new \
+            -f report_date="$REPORT_DATE"
+          echo "Dispatched tac-production.yml for Taiwan report date $REPORT_DATE."
