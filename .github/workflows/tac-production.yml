@@ -48,8 +48,9 @@ on:
         required: false
         type: string
       amend_stage:
-        description: "要修訂的階段（僅 amend 模式；請選 STAGE_2 或 STAGE_4）"
-        required: false
+        description: "要修訂的階段（僅 amend 模式；預設 STAGE_2）"
+        required: true
+        default: STAGE_2
         type: choice
         options: [STAGE_2, STAGE_4]
       reason:
@@ -326,7 +327,7 @@ jobs:
           REQUESTED_REPORT_DATE: ${{ inputs.report_date }}
           DISPATCH_MODE: ${{ inputs.mode || '' }}
           REQUESTED_RUN_ID: ${{ inputs.run_id }}
-          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || inputs.stage || github.event.inputs.stage || '' }}
+          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || 'STAGE_2' }}
           AMEND_REASON: ${{ inputs.reason }}
         run: |
           set -euo pipefail
@@ -516,7 +517,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'amend' }}
         shell: bash
         env:
-          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || inputs.stage || github.event.inputs.stage || '' }}
+          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || 'STAGE_2' }}
           AMEND_REASON: ${{ inputs.reason }}
         run: |
           set -euo pipefail
