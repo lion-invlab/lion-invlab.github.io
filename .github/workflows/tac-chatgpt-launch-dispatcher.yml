@@ -33,7 +33,7 @@ jobs:
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import os, re
           body=os.environ.get("COMMENT_BODY","").strip()
-          match=re.fullmatch(r"/tac-start (\\d{4}-\\d{2}-\\d{2})", body)
+          match=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
           if not match:
               raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
           from datetime import date
