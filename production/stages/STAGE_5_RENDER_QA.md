@@ -21,7 +21,7 @@ Stage 5 完整讀取本文件後，直接執行 Builder 與完整 QA。
 6. 使用真正 DOM parser，從核准母版完整複製後只更新核准槽位。不得 regex 改 HTML、重建 DOM、注入 CSS／JS、改 class／ID／屬性／父子結構或破壞互動。
 7. 依 MOTHER_TEMPLATE_QA 執行 DOM、ID、導航、收折、tabs、財報卡、Fed/FOMC、手機版及視覺測試。必要 viewport：360、390、412、768、1440 px。詳細檢查以 MOTHER_TEMPLATE_QA 為唯一清單，不在本文件複製第二份檢查表。
 8. 四類 QA：資料／內容、HTML 結構、視覺／互動、Run／交付整合。不得把未測試寫成 PASS；不得新增重複檢核同一事實的冗餘 Gate。必要 QA 只執行一次，結果由 receipt 引用。
-9. 只有 main Builder 精確版本已核准、必要 Gate 全數通過、同一 Run provenance 完整時，才標 REVIEW_READY。非核心行情缺漏須明確呈現，可標 PARTIAL 並讓無依賴工作繼續；不可把缺值當 0，也不可將 PARTIAL 誤寫成 REVIEW_READY。 Stage 5 整體狀態必須由證據推導：Stage 2 非 PASS、仍有 pending_rows，或 fixture 尚有 pending_items，Stage 5 receipt 與 QA sidecar 一律標 `PARTIAL`；不得以 Builder 的 HTML review_ready 欄位覆蓋資料狀態。Workflow 必須保留 Run 產物並略過 Stage 6，不得交付 main/preview。只有 Stage 2 PASS 且無未解項目，且其餘必要 Gate 通過，才可標 `REVIEW_READY`。
+9. 只有 main Builder 精確版本已核准、必要 Gate 全數通過、同一 Run provenance 完整時，才標 REVIEW_READY。非核心行情缺漏須明確呈現，可標 PARTIAL 並讓無依賴工作繼續；不可把缺值當 0，也不可將 PARTIAL 誤寫成 REVIEW_READY。 Stage 5 整體狀態必須由證據推導：Stage 2 非 PASS、仍有 pending_rows，或 fixture 尚有 pending_items，Stage 5 receipt 與 QA sidecar 一律標 `PARTIAL`；不得以 Builder 的 HTML review_ready 欄位覆蓋資料狀態。Workflow 必須保留 Run 產物並將 Stage 6 設為 READY，交付 PARTIAL Main Preview 供使用者審核；不得因 PARTIAL 跳過 Stage 6。只有 Stage 2 PASS 且無未解項目，且其餘必要 Gate 通過，才可標 `REVIEW_READY`。
 
 ## 焦點新聞來源驗收
 - 焦點新聞固定 5 則；主要來源以 Investing.com 香港站及鉅亨網為主。依 Stage 4 新聞規範，重大國際事件可使用 Reuters、AP 等可靠原始報導，因此互動 QA 不得要求五則新聞全部來自 Investing.com／鉅亨網。來源驗收應確認五則均有有效 HTTPS 原文連結；Investing.com 與鉅亨網的整體最低連結數仍依本測試既有門檻執行。不得因合法 Reuters／AP 來源而判定失敗。
@@ -38,7 +38,7 @@ Stage 5 不寫 preview、index.html、history、calendar JSON、母版或正式 
 
 ## Main Run state contract v1.2
 - Stage 5 必須確認同一 Run 的 Stage 4=PASS，且 Stage 5=READY；Stage 2/3/4 receipts、market snapshot、Research Bundle、editorial content、Builder approval 及母版 SHA 必須全部綁定相同 run_id。
-- Stage 5 Runner 先以 compare-and-swap 將 Stage 5 改為 RUNNING，完成 QA 後寫入 stage5-render-qa-receipt.json，再將 Stage 5 狀態更新為 PASS 或 PARTIAL，記錄 receipt SHA。
-- Stage 5 的 PASS 對應 QA receipt REVIEW_READY；PARTIAL 對應 QA receipt PARTIAL。若 Stage 2 為 PARTIAL，Stage 5 不得標 PASS，即使 HTML 可成功組裝也必須 PARTIAL，Stage 6 設為 SKIPPED。
+- Stage 5 Runner 先以 compare-and-swap 將 Stage 5 改為 RUNNING，完成 QA 後寫入 stage5-render-qa-receipt.json，再將 Stage 5 狀態更新為 PASS 或 PARTIAL，記錄 receipt SHA。PASS 時 Stage 6=READY；PARTIAL 時 Stage 6 同樣=READY，兩者均交由 Stage 6 產出審核版。
+- Stage 5 的 PASS 對應 QA receipt REVIEW_READY；PARTIAL 對應 QA receipt PARTIAL。若 Stage 2 為 PARTIAL，Stage 5 不得標 PASS，即使 HTML 可成功組裝也必須 PARTIAL；但 Stage 5 PARTIAL 仍必須解鎖 Stage 6，交付帶有清楚缺漏標示的 Main Preview 審核版。
 - Chart 3 S&P 500 增量是非阻塞下游支線；Chart 3 append／merge／監控失敗不得單獨阻止 Stage 5 QA 或早報交付。Stage 5 必須記錄 Chart 3 handoff 狀態，但不得把它列為 Stage 6 前置 Gate。
 - Stage 5 不建立 Run、不重抓行情、不讀日期共用 Stage 4 檔案、不改寫正式母版或 Manifest。
