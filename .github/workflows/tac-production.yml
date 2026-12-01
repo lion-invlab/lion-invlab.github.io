@@ -47,8 +47,8 @@ on:
         description: "既有 Run ID（僅 amend 模式）"
         required: false
         type: string
-      stage:
-        description: "要修訂的階段（僅 amend 模式）"
+      amend_stage:
+        description: "要修訂的階段（僅 amend 模式；請選 STAGE_2 或 STAGE_4）"
         required: false
         type: choice
         options: [STAGE_2, STAGE_4]
@@ -326,7 +326,7 @@ jobs:
           REQUESTED_REPORT_DATE: ${{ inputs.report_date }}
           DISPATCH_MODE: ${{ inputs.mode || '' }}
           REQUESTED_RUN_ID: ${{ inputs.run_id }}
-          AMEND_STAGE: ${{ inputs.stage }}
+          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || inputs.stage || github.event.inputs.stage || '' }}
           AMEND_REASON: ${{ inputs.reason }}
         run: |
           set -euo pipefail
