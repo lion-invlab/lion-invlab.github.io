@@ -273,8 +273,59 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         raw = dict(by_key[key])
         method = raw.get("read_method")
         approved_urls={source.get("url"),*(source.get("approved_primary_urls") or []),*(source.get("approved_backup_urls") or [])}
+        screenshot_only = (
+            raw.get("source_type") == "USER_PROVIDED_SCREENSHOT"
+            or raw.get("source_role") == "USER_SCREENSHOT"
+            or raw.get("read_method") == "USER_PROVIDED_SCREENSHOT"
+        )
         if raw.get("source_url") not in approved_urls:
             raise ValueError(f"{group}/{name}: source URL is not in the approved primary/backup list")
+        if screenshot_only:
+            # WR §2/§9: an identifiable current-conversation screenshot is direct
+            # evidence, not a browser-page read. It must bypass historical table
+            # header/reader-citation requirements while retaining date, identity,
+            # approved-source and field-level provenance checks.
+            if raw.get("observed_date") != raw.get("target_date"):
+                raise ValueError(f"{group}/{name}: screenshot date does not match target_date")
+            if not raw.get("instrument_identity") or not _identity_matches(group, name, raw.get("instrument_identity")):
+                raise ValueError(f"{group}/{name}: screenshot instrument identity is not matched")
+            screenshot_fields = raw.get("screenshot_fields") or {}
+            is_fg_screenshot = group == "risk" and name == "fear_greed"
+            value_key, change_key = ("score", "band") if is_fg_screenshot else ("close", "change_percent")
+            if value_key not in screenshot_fields or change_key not in screenshot_fields:
+                raise ValueError(f"{group}/{name}: screenshot must contain both required value and change fields")
+            value_field = str(screenshot_fields[value_key].get("field_name") or "")
+            change_field = str(screenshot_fields[change_key].get("field_name") or "")
+            if value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS:
+                raise ValueError(f"{group}/{name}: screenshot field labels are not supported")
+            raw["read_method"] = "USER_PROVIDED_SCREENSHOT"
+            raw["read_status"] = "USER_PROVIDED_SCREENSHOT_CONFIRMED"
+            raw["source_type"] = "USER_PROVIDED_SCREENSHOT"
+            raw["source_role"] = "USER_SCREENSHOT"
+            raw["evidence_source_url"] = raw["source_url"]
+            raw["source_page_fetched"] = False
+            raw["provenance"] = "CURRENT_USER_PROVIDED_SCREENSHOT"
+            raw["instrument_identity_status"] = "VERIFIED"
+            raw["field_mapping_status"] = "VERIFIED"
+            raw["field_evidence"] = {
+                key: {
+                    "source_type": "USER_PROVIDED_SCREENSHOT",
+                    "source_url": raw["source_url"],
+                    "field_name": item.get("field_name"),
+                    "value": item.get("value"),
+                    "observed_date": raw.get("observed_date"),
+                    "quote_timestamp": item.get("quote_timestamp") or raw.get("screenshot_fields", {}).get("quote_timestamp"),
+                    "captured_at_utc": raw.get("captured_at_utc") or bundle.get("captured_at_utc")
+                }
+                for key, item in screenshot_fields.items() if isinstance(item, dict)
+            }
+            raw["observed_value_field"] = value_field
+            raw["observed_change_field"] = change_field
+            raw["observed_headers"] = [value_field, change_field]
+            raw["observed_row_text"] = raw.get("observed_row_text") or (
+                f'{raw.get("observed_date")} | {value_field}: {screenshot_fields[value_key].get("value")} | '
+                f'{change_field}: {screenshot_fields[change_key].get("value")}'
+            )
         if group=="risk" and name=="fear_greed":
             if method=="CNN_OFFICIAL_CURRENT_DASHBOARD" and raw.get("source_url") not in (source.get("approved_primary_urls") or []):
                 raise ValueError("CNN current dashboard must use an approved CNN official URL")
@@ -331,7 +382,11 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             raw["observed_headers"] = list(raw.get("observed_headers") or [])
             raw["observed_row_text"] = str(raw.get("observed_row_text") or "")
 
-        if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
+        if screenshot_only:
+            # Screenshot fields were checked against WR labels above; do not
+            # require page-only columns or web-reader line citations.
+            pass
+        elif method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
             value_field = raw.get("observed_value_field")
             change_field = raw.get("observed_change_field")
             headers = set(raw.get("observed_headers") or [])
@@ -512,10 +567,12 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         # the Run's normalized bundle. The pre-build gate verifies these exact
         # fields; page title/row text alone is not a sufficient handoff.
         if raw["status"] == "VERIFIED" and method in (
-            "CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "CNN_OFFICIAL_CURRENT_DASHBOARD"
+            "CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "CNN_OFFICIAL_CURRENT_DASHBOARD", "USER_PROVIDED_SCREENSHOT"
         ):
             field_evidence = dict(raw.get("field_evidence") or {})
-            if method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
+            if method == "USER_PROVIDED_SCREENSHOT":
+                evidence_source_type = "USER_PROVIDED_SCREENSHOT"
+            elif method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
                 evidence_source_type = "CNN_OFFICIAL_CURRENT_DASHBOARD"
             elif group == "risk" and name == "fear_greed" and "fgscore" in str(raw.get("source_url") or "").lower():
                 evidence_source_type = "FGSCORE_CURRENT_DASHBOARD"
