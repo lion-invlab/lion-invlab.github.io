@@ -1,5 +1,5 @@
 # Stage 2｜44 項行情及獨立 FedWatch
-版本：Main E2E v1.4（2026-12-01｜未更新歷史列單次重讀）
+版本：Main E2E v1.5（2026-12-01｜未更新歷史列最多五次讀取）
 
 ## 開工前讀取本階段 WR
 - 開始本階段工作前，完整讀取本文件（UTF-8）；確認內容可讀即可。
@@ -33,14 +33,14 @@ Stage 1 run-context、`production/MASTER_WR.md`、`production/contracts/SOURCE_P
 4. 同時最多開啟 4 個不同歷史資料頁（concurrency=4）。每頁獨立記錄商品／合約、日期、Close／Price、Change／Change %、必要 OHLC、URL、查核時間、讀取方法與狀態。不得縮短 timeout 或提高並行數規避限制。已完整由截圖提供欄位的頁面不開啟。
 5. 第一輪完整掃描 44 項；符合標的、交易日、欄位、口徑及證據者立即鎖定。後續只刷新 PENDING／缺欄／有具體疑義項目；不重抓已鎖定值。頁面表格可讀但無目標日期列為 SOURCE_NO_DATA；工具無法讀取頁面／表格列為 TOOL_READ_FAILURE。只有同時附上指定交易日、官方交易日曆來源 URL、官方來源類型及可回查證據，才可標記 MARKET_CLOSED；單憑歷史表格沒有該日期列，或只回傳 MARKET_CLOSED 字串，不得推定休市。正式休市列的數值欄顯示「-」，變動欄顯示「休市」；不得兩欄都顯示休市。
 
-5a. **未更新歷史列的強制第二輪讀取（本規則適用全部 44 項；MOVE 備援另依專屬規則）：**
+5a. **未更新歷史列的重試讀取上限（本規則適用全部 44 項；MOVE 備援另依專屬規則）：**
    - 第一輪頁面已成功載入，但歷史表格沒有目標日期列，或第一輪工具／頁面讀取失敗時，該列先列入「待重讀清單」；第一輪結果不得直接成為最終 SOURCE_NO_DATA／TOOL_READ_FAILURE。
-   - 第一輪 44 項掃描完成後，對待重讀清單執行且僅執行一次第二輪：等待至少 60 秒，再以全新頁面導覽重新開啟同一個核准來源 URL，重新等待頁面及歷史表格載入，重新確認商品／合約身分、目標日期列、Close／Price、Change % 與必要 OHLC。不得只重看舊分頁、沿用第一輪頁面文字或沿用第一輪搜尋結果。
+   - 第一輪 44 項掃描完成後，對待重讀清單逐項重試；**單一項目的總讀取次數上限為 5 次（包含第一輪，亦即最多 4 次重讀）**。每次重讀前至少等待 60 秒，並以全新頁面導覽重新開啟同一個核准來源 URL，重新等待頁面及歷史表格載入，重新確認商品／合約身分、目標日期列、Close／Price、Change % 與必要 OHLC。不得只重看舊分頁、沿用舊頁面文字或沿用先前搜尋結果。每次重讀後若已取得符合日期、商品身分、欄位及口徑要求的完整資料，立即鎖定該列並停止重試；不得為了湊滿 5 次而重抓已核實資料。
    - 第二輪必須使用相同的原始來源 URL；不得添加未核准 query parameter、cache-busting token、代理、登入、API、Cloudflare bypass 或其他方式規避來源限制。正常重新導覽／重新載入及等待頁面更新是允許的。
-   - 第二輪若讀到正確目標日期列，採第二輪當次讀取證據，該列可依完整欄位／身分／口徑規則 VERIFIED；第一輪未更新的結果保留在 attempts 歷程中，不得刪除或覆寫歷史紀錄。
-   - 第二輪仍可讀取表格但沒有目標日期列，最終狀態才可為 SOURCE_NO_DATA；第二輪仍無法讀取頁面／表格，最終狀態才可為 TOOL_READ_FAILURE。若兩輪狀態不同，最終狀態依第二輪實際結果判定，並保留兩輪差異。
-   - 每筆曾重讀的 Observation 必須記錄 attempt_count=2，並保留 attempts 陣列；每次 attempt 至少記錄 attempt_number、source_url、started_at_utc、finished_at_utc、read_status、observed_date、observed_row_text、web_reader_ref 及可用的 line range。頂層欄位與 web_reader_ref 必須指向最終採用的那次讀取；不得把第一輪時間或 reader ref 假裝成第二輪證據。
-   - 第二輪只處理第一輪待重讀列；第一輪已 VERIFIED 或已由有效使用者截圖完整提供的項目不得重抓。第二輪完成後即停止，不得無限輪詢；未完成項目如實交付，不得為了補齊 44 項而犧牲來源規則或 Stage 3–6 時間。
+   - 任一重讀若取得正確目標日期列，採該次讀取證據；該列可依完整欄位／身分／口徑規則 VERIFIED。先前各次未更新或讀取失敗的結果均保留在 attempts 歷程中，不得刪除或覆寫。
+   - 達到第 5 次仍可讀取表格但沒有目標日期列，最終狀態才可為 SOURCE_NO_DATA；達到第 5 次仍無法讀取頁面／表格，最終狀態才可為 TOOL_READ_FAILURE。若各次狀態不同，最終狀態依最後一次實際讀取結果判定，並保留全部讀取差異；若中途已取得完整有效資料，則立即 VERIFIED 並停止，不必繼續讀滿 5 次。
+   - 每筆 Observation 必須記錄實際 attempt_count（1 至 5）並保留 attempts 陣列；每次 attempt 至少記錄 attempt_number、source_url、started_at_utc、finished_at_utc、read_status、observed_date、observed_row_text、web_reader_ref 及可用的 line range。頂層欄位與 web_reader_ref 必須指向最終採用的那次讀取；不得把先前時間或 reader ref 假裝成最後一次證據。
+   - 重讀只處理仍為 PENDING／缺欄／有具體疑義的列；已 VERIFIED 或已由有效使用者截圖完整提供的項目不得重抓。達到 5 次上限後即停止，不得無限輪詢；未完成項目如實交付，不得為了補齊 44 項而犧牲來源規則或 Stage 3–6 時間。
    - MOVE 若第二輪仍無目標日期列／頁面不可讀，再依 MOVE 專屬規則判斷 TradingView 備援；其他 43 項不得套用 MOVE 備援。
 
 6. 建立 44 列 Observation、source manifest、metadata audit、fixture 及 Stage 2 receipt，綁定 workflow_run_id、attempt、report/trading date、batch_id 與 SHA-256。各列狀態計數必須完整覆蓋 44 項且總數等於 44；不得把 PENDING、MISSING、CLOSED、TOOL_READ_FAILURE 或 SOURCE_NO_DATA 併記成 VERIFIED。Observation SHA 是標準化觀察紀錄 SHA，不得冒充原始 HTTP response SHA。
