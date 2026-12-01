@@ -106,6 +106,38 @@ class PrepareStageAmendmentTests(unittest.TestCase):
         self.assertEqual(state["stages"]["STAGE_5"]["status"], "NOT_STARTED")
         self.assertTrue((self.run / "stage4-revisions/revision-001-artifacts/stage5-render-qa-receipt.json").is_file())
 
+    def test_delivered_run_is_immutable(self):
+        stage4_pass(self.run)
+        state_path = self.run / "run-state.json"
+        state = json.loads(state_path.read_text())
+        state = pass_stage(state, "STAGE_5", f"production/runs/{self.run.name}/stage5-render-qa-receipt.json")
+        state = pass_stage(state, "STAGE_6", f"production/runs/{self.run.name}/stage6-delivery-receipt.json")
+        put(state_path, state)
+        with self.assertRaisesRegex(ValueError, "delivered Run is immutable"):
+            amendment.prepare_amendment(self.run, "STAGE_4", "late correction")
+
+    def test_rolls_back_archive_and_revision_record_when_state_write_fails(self):
+        stage4_pass(self.run)
+        artifact = self.run / "stage4-editorial-content.json"
+        put(artifact, {"revision": 1})
+        original_atomic_json = amendment.atomic_json
+        calls = {"count": 0}
+
+        def fail_second_write(path, value):
+            calls["count"] += 1
+            if calls["count"] == 2:
+                raise OSError("simulated state persistence failure")
+            return original_atomic_json(path, value)
+
+        with patch.object(amendment, "atomic_json", side_effect=fail_second_write):
+            with self.assertRaisesRegex(OSError, "simulated"):
+                amendment.prepare_amendment(self.run, "STAGE_4", "test rollback")
+        self.assertTrue(artifact.is_file())
+        self.assertFalse((self.run / "stage4-revisions/revision-001.json").exists())
+        self.assertFalse((self.run / "stage4-revisions/revision-001-artifacts").exists())
+        state = json.loads((self.run / "run-state.json").read_text())
+        self.assertEqual(state["stages"]["STAGE_4"]["status"], "PASS")
+
     def test_refuses_while_a_stage_is_running(self):
         state_path = self.run / "run-state.json"
         state = json.loads(state_path.read_text())
