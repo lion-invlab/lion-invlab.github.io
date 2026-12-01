@@ -15,6 +15,25 @@ from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
+def normalize_taipei_cutoff(raw_value:str)->str:
+    """Normalize a Taipei-local cutoff; naive values already represent Asia/Taipei wall time."""
+    raw=str(raw_value or "").strip()
+    if not raw:
+        raise ValueError("news cutoff is empty")
+    try:
+        parsed=datetime.fromisoformat(raw.replace("Z","+00:00"))
+    except ValueError:
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M"):
+            try:
+                return datetime.strptime(raw,fmt).strftime("%Y-%m-%d %H:%M")
+            except ValueError:
+                pass
+        raise
+    if parsed.tzinfo is not None:
+        parsed=parsed.astimezone(ZoneInfo("Asia/Taipei"))
+    return parsed.strftime("%Y-%m-%d %H:%M")
+
+
 def normalize_core_observation_records(records:list)->dict:
     """Map Stage 4 core-observation field aliases to the Builder contract without rewriting content."""
     if not isinstance(records, list) or not records:
@@ -625,16 +644,9 @@ def main():
     if not raw_news_cutoff:
         raise SystemExit("Stage 5 Builder input is missing news_cutoff_taipei/report_cutoff_taipei")
     try:
-        try:
-            cutoff_dt=datetime.strptime(raw_news_cutoff[:16],"%Y-%m-%d %H:%M")
-        except ValueError:
-            parsed=datetime.fromisoformat(raw_news_cutoff.replace("Z","+00:00"))
-            if parsed.tzinfo is None:
-                raise ValueError("ISO-8601 news cutoff must include an explicit UTC offset")
-            cutoff_dt=parsed.astimezone(ZoneInfo("Asia/Taipei")).replace(tzinfo=None)
+        normalized_news_cutoff=normalize_taipei_cutoff(raw_news_cutoff)
     except ValueError as exc:
         raise SystemExit("Stage 5 cannot normalize news_cutoff_taipei to Taipei wall-clock time: "+str(exc))
-    normalized_news_cutoff=cutoff_dt.strftime("%Y-%m-%d %H:%M")
     builder_fixture_doc["news_cutoff_taipei"]=normalized_news_cutoff
     builder_news_publication_adapter={"status":"NOT_REQUIRED","normalized_items":[]}
     for news_key in ("focus_news","headlines"):
