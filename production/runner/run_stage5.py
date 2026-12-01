@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -440,29 +441,9 @@ def main():
     manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
     stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
     fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    # The current Main Builder accepts a normalized observation object. Keep the
-    # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
-    builder_fixture=fixture
+    # Builder receives a Stage 5-only copy; Stage 1-4 source fixture remains immutable.
+    builder_fixture=run_dir/"stage5-builder-data.json"
     builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
-    if isinstance(fixture_doc.get("observation"),list):
-        observation_items=[str(item).strip() for item in fixture_doc["observation"] if str(item).strip()]
-        if not observation_items:
-            raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
-        builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
-        builder_fixture_doc["observation"]={
-            "heading":"盤面觀察重點",
-            "text":"；".join(observation_items),
-            "points":[]
-        }
-        builder_fixture=run_dir/"stage5-builder-data.json"
-        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        builder_observation_adapter={
-            "status":"APPLIED",
-            "source_path":str(fixture.relative_to(ROOT)),
-            "builder_input_path":str(builder_fixture.relative_to(ROOT)),
-            "original_item_count":len(observation_items),
-            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
-        }
     summary_points=fixture_doc.get("summary_points") or []
     if len(summary_points)!=3:
         raise SystemExit("Stage 5 editorial QA requires exactly three summary paragraphs")
@@ -497,6 +478,46 @@ def main():
             "reason":"Expanded the short Stage 4 sentiment headline into an evidence-backed synthesis using only existing Stage 4 market observations; the substantive/distinct QA threshold remains unchanged."}
     if len(sentiment_text)<80 or sentiment_text in summary_texts:
         raise SystemExit("Stage 5 editorial QA requires a substantive, distinct market-sentiment interpretation")
+    # Normalize only the Stage 5 Builder copy. The upstream editorial payload may
+    # carry an ISO-8601 offset timestamp; the legacy Builder contract is Taipei
+    # wall-clock text (YYYY-MM-DD HH:MM). Preserve the instant and timezone.
+    builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
+    if isinstance(builder_fixture_doc.get("observation"),list):
+        observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
+        if not observation_items:
+            raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
+        builder_fixture_doc["observation"]={
+            "heading":"盤面觀察重點","text":"；".join(observation_items),"points":[]
+        }
+        builder_observation_adapter={
+            "status":"APPLIED","source_path":str(fixture.relative_to(ROOT)),
+            "builder_input_path":str(builder_fixture.relative_to(ROOT)),
+            "original_item_count":len(observation_items),
+            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
+        }
+    raw_news_cutoff=str(builder_fixture_doc.get("news_cutoff_taipei") or builder_fixture_doc.get("report_cutoff_taipei") or "").strip()
+    if not raw_news_cutoff:
+        raise SystemExit("Stage 5 Builder input is missing news_cutoff_taipei/report_cutoff_taipei")
+    try:
+        try:
+            cutoff_dt=datetime.strptime(raw_news_cutoff[:16],"%Y-%m-%d %H:%M")
+        except ValueError:
+            parsed=datetime.fromisoformat(raw_news_cutoff.replace("Z","+00:00"))
+            if parsed.tzinfo is None:
+                raise ValueError("ISO-8601 news cutoff must include an explicit UTC offset")
+            cutoff_dt=parsed.astimezone(ZoneInfo("Asia/Taipei")).replace(tzinfo=None)
+    except ValueError as exc:
+        raise SystemExit("Stage 5 cannot normalize news_cutoff_taipei to Taipei wall-clock time: "+str(exc))
+    normalized_news_cutoff=cutoff_dt.strftime("%Y-%m-%d %H:%M")
+    builder_fixture_doc["news_cutoff_taipei"]=normalized_news_cutoff
+    builder_news_cutoff_adapter={
+        "status":"APPLIED" if normalized_news_cutoff!=raw_news_cutoff else "NOT_REQUIRED",
+        "source_value":raw_news_cutoff,
+        "builder_value":normalized_news_cutoff,
+        "timezone":"Asia/Taipei",
+        "reason":"Convert explicit ISO-8601 offset time to the Builder's required Taipei YYYY-MM-DD HH:MM contract without changing the represented instant."
+    }
+    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     analysis_payload=fixture_doc.get("market_analysis") or {}
     expected_layer_keys={"political","policy_industry","macro","markets","strategy"}
     if set(analysis_payload)!=expected_layer_keys:
@@ -593,6 +614,7 @@ def main():
       "builder_blob_sha":git_blob("production/runner/build_review_html.py"),
       "builder_approval":builder_approval,
       "builder_observation_adapter":builder_observation_adapter,
+      "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
