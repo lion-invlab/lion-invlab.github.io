@@ -3603,7 +3603,7 @@
   "overall_status": "PASS",
   "chart_dataset": {
     "file": "chart3_market_stress.json",
-    "sha256": "230af6433ecf0f73c4b8af5ee8352758fa3b6d3776ea7254bf7c648ce75374cb",
+    "sha256": "00cd9062f0070d7a0dfbe8e9dab8be4edd7b9fcbcbdb2368c6b3b79b851da3b1",
     "bytes": 1494680,
     "qa_file": "chart3_market_stress_qa.json",
     "status": "PASS",
