@@ -522,6 +522,28 @@ def main():
             "preserved_as":"key_levels_reference_items",
             "reason":"Stage 4 supplied descriptive reference levels, not five OHLC pivot records; Builder receives the expected object schema with empty items so pivot values remain visibly pending."
         }
+    builder_core_observation_adapter={"status":"NOT_REQUIRED"}
+    raw_core_observation=builder_fixture_doc.get("core_observation")
+    if isinstance(raw_core_observation,list):
+        if not raw_core_observation or any(
+                not str(item.get(key) or "").strip()
+                for item in raw_core_observation
+                for key in ("title","signal","confirm","invalidation")):
+            raise SystemExit("Stage 5 cannot normalize incomplete core-observation records")
+        builder_fixture_doc["core_observation"]={
+            "heading":"今日核心觀察",
+            "text":"今日四項核心觀察："+"、".join(str(item["title"]).strip() for item in raw_core_observation)+"。",
+            "points":[
+                {"label":str(item["title"]).strip(),
+                 "text":"訊號："+str(item["signal"]).strip()+"；確認："+str(item["confirm"]).strip()+"；失效："+str(item["invalidation"]).strip()}
+                for item in raw_core_observation
+            ]
+        }
+        builder_core_observation_adapter={
+            "status":"NORMALIZED_STRUCTURED_POINTS",
+            "source_item_count":len(raw_core_observation),
+            "reason":"Convert Stage 4's structured list of title/signal/confirm/invalidation records to the Builder's heading/text/points contract without changing the underlying analysis."
+        }
     if isinstance(builder_fixture_doc.get("observation"),list):
         observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
         if not observation_items:
@@ -721,6 +743,7 @@ def main():
       "builder_news_publication_adapter":builder_news_publication_adapter,
       "builder_earnings_health_adapter":builder_earnings_health_adapter,
       "builder_key_levels_adapter":builder_key_levels_adapter,
+      "builder_core_observation_adapter":builder_core_observation_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
