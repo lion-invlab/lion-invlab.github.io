@@ -205,7 +205,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
         _screenshot_evidence_valid(evidence) for evidence in screenshot_fields.values()
     )
     value_key = str(observation.get("observed_value_key") or "close")
-    change_key = str(observation.get("observed_change_key") or "change")
+    change_key = str(observation.get("observed_change_key") or ("change_percent" if str(observation.get("observed_change_field") or "").strip().casefold() == "change %" and "change_percent" in field_evidence else "change"))
     required_field_keys_present = value_key in field_evidence and change_key in field_evidence
     user_screenshot_ok = (
         provenance == "CURRENT_USER_PROVIDED_SCREENSHOT"
