@@ -299,6 +299,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             if value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS:
                 raise ValueError(f"{group}/{name}: screenshot field labels are not supported")
             raw["read_method"] = "USER_PROVIDED_SCREENSHOT"
+            method = "USER_PROVIDED_SCREENSHOT"
             raw["read_status"] = "USER_PROVIDED_SCREENSHOT_CONFIRMED"
             raw["source_type"] = "USER_PROVIDED_SCREENSHOT"
             raw["source_role"] = "USER_SCREENSHOT"
