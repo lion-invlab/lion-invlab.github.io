@@ -92,7 +92,45 @@ def _transition_to_submitted(state: dict, stage: str, context: dict,
         # input_sha256 remains the accepted ChatGPT artifact SHA.
         if state["stages"][stage].get("input_sha256") == artifact_sha:
             return state
-        raise ValueError(f"{stage} is already complete with a different artifact")
+        if stage != "STAGE_4" or current != "PASS":
+            raise ValueError(f"{stage} is already complete with a different artifact")
+        # Stage 4 editorial corrections may reuse the same Run after PASS,
+        # provided Stage 5 has not started consuming the previous revision.
+        # Preserve the prior Stage 4 receipt and SHA as immutable revision evidence.
+        stage5_status = state["stages"]["STAGE_5"]["status"]
+        stage6_status = state["stages"]["STAGE_6"]["status"]
+        if stage5_status not in {"NOT_STARTED", "READY"} or stage6_status not in {"NOT_STARTED", "READY"}:
+            raise ValueError("Stage 4 amendment is closed after Stage 5 processing starts; use an explicit downstream recovery")
+        receipt_path = ROOT / (state["stages"][stage]["receipt_path"] or "")
+        if not receipt_path.is_file() or receipt_path.is_symlink():
+            raise ValueError("Cannot amend Stage 4: the prior analysis receipt is missing")
+        revisions = artifact_path.parent / "stage4-revisions"
+        revisions.mkdir(exist_ok=True)
+        revision_number = len(list(revisions.glob("revision-*.json"))) + 1
+        archived = revisions / f"revision-{revision_number:03d}.json"
+        revision_record = {
+            "revision": revision_number,
+            "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "stage": "STAGE_4",
+            "previous_artifact_sha256": state["stages"][stage].get("input_sha256"),
+            "previous_receipt_sha256": state["stages"][stage].get("output_sha256"),
+            "previous_receipt_path": state["stages"][stage].get("receipt_path"),
+            "previous_receipt": json.loads(receipt_path.read_text(encoding="utf-8")),
+            "replacement_artifact_sha256": artifact_sha,
+        }
+        archived.write_text(json.dumps(revision_record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        state.setdefault("revision_history", []).append({
+            "stage": "STAGE_4",
+            "revision": revision_number,
+            "previous_artifact_sha256": state["stages"][stage].get("input_sha256"),
+            "replacement_artifact_sha256": artifact_sha,
+            "archived_receipt_path": str(archived.relative_to(ROOT)),
+            "created_at": revision_record["created_at"],
+        })
+        state = transition_state(state, stage=stage,
+            expected_version=state["state_version"], expected_status="PASS",
+            new_status="READY", recovery=True)
+        current = "READY"
     if current == "DEFERRED":
         state = transition_state(state, stage=stage,
             expected_version=state["state_version"], expected_status="DEFERRED",
