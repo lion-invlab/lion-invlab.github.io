@@ -162,6 +162,20 @@
           "to_blob_sha": "ff9225a3a428fb717ecba18036a9975b986d2571",
           "scope": "STAGE_5_ONLY",
           "reason": "Attempt 23 interaction smoke selected the published earnings tab even though the current week had zero published cards, then queried the first accordion in the hidden Today tab. Select the first populated current-week earnings tab and scope the accordion interaction to that tab; no report content, mother template, Stage 1-4 evidence, or QA gate is changed."
+        },
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "ff9225a3a428fb717ecba18036a9975b986d2571",
+          "to_blob_sha": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Attempt 24 exposed a source-domain allowlist narrower than WR E. The interaction QA now reads the exact Stage 4 focus-news manifest, requires each rendered URL to match its source-attributed record, and permits only the existing primary sources, the named official China/Canada domains, or Yahoo-hosted Reuters syndication when the editorial source explicitly attributes Reuters and Yahoo. This does not permit arbitrary domains or waive source checks."
+        },
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "26733efe27485ef1238f50b92c019bbad41fab3a",
+          "to_blob_sha": "0fae623ea8e719236ebc08ff3385e85488dfeea1",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Pass the immutable same-Run Stage 4 editorial content manifest to interaction smoke QA so rendered focus-news URLs can be checked against their explicit source attribution. No Stage 1–4 evidence is rewritten and no QA gate is removed."
         }
       ],
       "approval": {
