@@ -943,7 +943,17 @@ jobs:
             git fetch origin main
             git merge --ff-only origin/main
             if [ -s "$CONTENT_FILE" ]; then
-              python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
+              STAGE4_STATUS="$(python - "$RUN_DIR/run-state.json" <<'PY'
+          import json,sys
+          state=json.load(open(sys.argv[1],encoding="utf-8"))
+          print(state["stages"]["STAGE_4"]["status"])
+          PY
+          )"
+              if [ "$STAGE4_STATUS" != "PASS" ]; then
+                python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
+              else
+                echo "Stage 4 already PASS for this exact Run; preserving its accepted receipt."
+              fi
               READY=true
               break
             fi
