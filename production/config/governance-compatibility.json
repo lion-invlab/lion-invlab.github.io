@@ -173,9 +173,9 @@
         {
           "path": "production/contracts/RUN_CONTRACT.md",
           "from_blob_sha": "7cf15005b150949d73f24e0d62b2dfcd9a812fc0",
-          "to_blob_sha": "60e329bead661af4ac975c01d8671da240a8a484",
+          "to_blob_sha": "2cee31f5a47bdf6ecda4ff71d157a4faccd7203f",
           "scope": "STAGE_5_ONLY",
-          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+          "reason": "Align the Run state contract with the user-directed Stage 5 PARTIAL to Stage 6 Main Preview delivery transition while preserving PARTIAL overall status."
         },
         {
           "path": "production/input/market-history-web-observations.schema.json",
