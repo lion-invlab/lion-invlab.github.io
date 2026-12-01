@@ -81,12 +81,19 @@ jobs:
         shell: bash
         env:
           VALIDATION_BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
           EXPECTED_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           case "$VALIDATION_BRANCH" in
             main|refactor/*) ;;
-            *) echo "Production validation is limited to main and refactor branches." >&2; exit 1 ;;
+            fix/*)
+              if [ "$EVENT_NAME" != "pull_request" ]; then
+                echo "Fix branches are accepted for validation only through pull requests." >&2
+                exit 1
+              fi
+              ;;
+            *) echo "Production validation is limited to main, refactor branches, and fix/* pull requests." >&2; exit 1 ;;
           esac
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           if grep -RIlE 'simulation-lab/|simulation/tac-process-lab-2026-11-06' --include='*.py' --include='*.mjs' production/runner | grep -q .; then
