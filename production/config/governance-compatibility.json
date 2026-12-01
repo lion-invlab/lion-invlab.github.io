@@ -271,9 +271,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "69449e7c8128deb140b5d35d132846bc793f29a1",
-          "to_blob_sha": "8edae6b64c8a097cef459706e8888e2d9678458a",
+          "to_blob_sha": "93806ffff941150cc938705bc3c3e4a517d5e8a4",
           "scope": "STAGE_5_ONLY",
-          "reason": "Normalize this Run's text-only Stage 4 five-layer payload into the approved Main Builder contract using exact allowlisted Stage 4 news URLs and exact manifest instrument/group mappings; preserve original Stage 4 editorial bytes, source verification states, six political scan domains and three Stage 5-only scenarios. No Stage 1-4 rewrite, Builder/mother change or QA waiver. Stage 5-only adapter also converts the explicit ISO-8601 Taipei news cutoff to the Builder's required YYYY-MM-DD HH:MM format, records the normalization, and writes valid JSON newline bytes; no upstream Stage 1-4 evidence or QA threshold is changed."
+          "reason": "Normalize this Run's text-only Stage 4 five-layer payload into the approved Main Builder contract using exact allowlisted Stage 4 news URLs and exact manifest instrument/group mappings; preserve original Stage 4 editorial bytes, source verification states, six political scan domains and three Stage 5-only scenarios. No Stage 1-4 rewrite, Builder/mother change or QA waiver. Stage 5-only adapter also converts the explicit ISO-8601 Taipei news cutoff to the Builder's required YYYY-MM-DD HH:MM format, records the normalization, and writes valid JSON newline bytes; no upstream Stage 1-4 evidence or QA threshold is changed. The same Stage 5-only Builder copy now derives Taipei publication timestamps from explicit source-offset timestamps for focus_news/headlines and records source timezone plus normalized values; no missing source timestamp is fabricated."
         }
       ],
       "approval": {
