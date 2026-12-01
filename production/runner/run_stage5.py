@@ -217,8 +217,7 @@ def main():
         builder_fixture_doc["observation"]={
             "heading":"盤面觀察重點",
             "text":"；".join(observation_items),
-            "points":[]
-        }
+            "points":[]        }
     # The approved weekday mother has four follow-up slots. Stage 4 currently
     # supplies the lead signal as heading/text plus three additional signals;
     # normalize all four original signals into the four slots without inventing data.
@@ -234,7 +233,7 @@ def main():
     elif isinstance(core,dict) and isinstance(core.get("points"),list) and len(core["points"])!=4:
         raise SystemExit(f"Stage 5 core-observation adapter expected 3 source points or 4 normalized points; found {len(core['points'])}")
     builder_fixture=run_dir/"stage5-builder-data.json"
-    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     builder_observation_adapter={
         "status":"APPLIED",
         "source_path":str(fixture.relative_to(ROOT)),
