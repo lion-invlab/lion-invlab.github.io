@@ -24,6 +24,7 @@ ALLOWED_STAGE5_PATHS = {
     "production/input/market-screenshot-observations.schema.json",
     "production/runner/accept_stage_submission.py",
     "production/runner/build_market_source_verification_manifest.py",
+    "production/runner/build_stage2_receipt.py",
     "production/runner/run_state.py",
     "production/runner/stage2_market_fixture_bootstrap.py",
     "production/runner/stage2_screenshot_inputs.py",
