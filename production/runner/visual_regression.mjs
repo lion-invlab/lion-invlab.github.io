@@ -217,8 +217,24 @@ try {
         const contentForNeedles = item.id === "focus-tab-levels" && levelsPending ? levelsText : text;
         for (const needle of item.needles) if (!contentForNeedles.includes(needle)) invalid.push(item.id + ": missing expected content " + needle);
         if (text.trim().length < (item.minLength || 0)) invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
-        if (item.id === "focus-tab-core" && !["本週三大觀察焦點", "三項關鍵觀察"].some(heading => text.includes(heading))) invalid.push(item.id + ": valid core-observation heading missing");
-        if (item.id === "focus-tab-core" && !["①", "②", "③"].every(marker => text.includes(marker))) invalid.push(item.id + ": three weekly observation markers are incomplete");
+        if (item.id === "focus-tab-core") {
+          // Monday uses the approved three-weekly-focus disclosure format.
+          // Tue-Fri uses the weekday mother: one lead observation plus four
+          // labeled follow-up slots, each with signal/confirmation/invalidation.
+          const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
+          if (isWeekdayTemplate) {
+            const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
+            if (!text.includes("今日核心觀察：") || headings.length !== 5 || headings.slice(1).some(x => !x.endsWith("："))) {
+              invalid.push(item.id + ": weekday core-observation lead/four labeled slots are incomplete");
+            }
+            for (const marker of ["訊號：", "確認條件：", "失效條件："]) {
+              if (!text.includes(marker)) invalid.push(item.id + ": weekday core-observation missing " + marker);
+            }
+          } else {
+            if (!["本週三大觀察焦點", "三項關鍵觀察"].some(heading => text.includes(heading))) invalid.push(item.id + ": valid core-observation heading missing");
+            if (!["①", "②", "③"].every(marker => text.includes(marker))) invalid.push(item.id + ": three weekly observation markers are incomplete");
+          }
+        }
         if (item.id === "focus-tab-levels") {
           if (levelsPending) {
             if (/(第二支撐|第一支撐|中樞|第一壓力|第二壓力)\s*[：:|]?\s*-?\d/.test(text)) {
