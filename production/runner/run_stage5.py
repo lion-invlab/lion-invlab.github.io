@@ -206,36 +206,42 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         "italy_hicp": "https://malaysia.news.yahoo.com/italy-eu-harmonised-cpi-stable-102815408.html",
         "germany_retail": "https://www.reuters.com/markets/europe/german-retail-sales-rise-less-than-expected-october-2026-11-30/",
     }
-    mapped_sources = {
-        "political": news_sources((
-            news_url_map["us_china_business_risk"],
-            news_url_map["nvidia_chip_tracking"],
-            news_url_map["spain_election_market_expectation"],
-        )),
-        "policy_industry": news_sources((
-            news_url_map["nvidia_chip_tracking"],
-            news_url_map["us_china_business_risk"],
-        )),
-        "macro": news_sources((
-            news_url_map["china_manufacturing_pmi"],
-            news_url_map["canada_gdp"],
-            news_url_map["italy_hicp"],
-            news_url_map["germany_retail"],
-        )),
-        "markets": market_sources((
-            ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "標普500指數", "羅素2000指數")),
-            ("sectors", ("XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY")),
-            ("bonds", ("2年期美債殖利率", "10年期美債殖利率", "30年期美債殖利率")),
-            ("fx", ("美元指數", "美元／日圓")),
-            ("risk", ("vix", "fear_greed", "move")),
-            ("energy", ("WTI原油期貨", "Brent原油期貨")),
-            ("metals", ("黃金期貨 GC", "白銀期貨 SI")),
-        )),
-        "strategy": market_sources((
-            ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "羅素2000指數")),
-            ("bonds", ("2年期美債殖利率",)),
-        )),
-    }
+    def default_layer_sources(key):
+        """Resolve legacy defaults only when Stage 4 did not supply explicit sources."""
+        if key == "political":
+            return news_sources((
+                news_url_map["us_china_business_risk"],
+                news_url_map["nvidia_chip_tracking"],
+                news_url_map["spain_election_market_expectation"],
+            ))
+        if key == "policy_industry":
+            return news_sources((
+                news_url_map["nvidia_chip_tracking"],
+                news_url_map["us_china_business_risk"],
+            ))
+        if key == "macro":
+            return news_sources((
+                news_url_map["china_manufacturing_pmi"],
+                news_url_map["canada_gdp"],
+                news_url_map["italy_hicp"],
+                news_url_map["germany_retail"],
+            ))
+        if key == "markets":
+            return market_sources((
+                ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "標普500指數", "羅素2000指數")),
+                ("sectors", ("XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY")),
+                ("bonds", ("2年期美債殖利率", "10年期美債殖利率", "30年期美債殖利率")),
+                ("fx", ("美元指數", "美元／日圓")),
+                ("risk", ("vix", "fear_greed", "move")),
+                ("energy", ("WTI原油期貨", "Brent原油期貨")),
+                ("metals", ("黃金期貨 GC", "白銀期貨 SI")),
+            ))
+        if key == "strategy":
+            return market_sources((
+                ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "羅素2000指數")),
+                ("bonds", ("2年期美債殖利率",)),
+            ))
+        raise ValueError("Unknown Stage 4 editorial layer: " + str(key))
 
     normalized = {}
     for key in keys:
@@ -246,16 +252,15 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         )
         if not paragraphs:
             raise ValueError("Stage 5 cannot normalize empty Stage 4 layer: " + key)
-        sources = list(mapped_sources[key])
+        sources = []
         if isinstance(value, dict) and value.get("sources"):
-            supplied = []
             for item in value["sources"]:
                 source = make_source(item.get("label"), item.get("url"), item.get("status"),
                                      item.get("published_at"), item.get("checked_at"))
                 if source:
-                    supplied.append(source)
-            if supplied:
-                sources = supplied
+                    sources.append(source)
+        if not sources:
+            sources = list(default_layer_sources(key))
         # Include a market observation only when the exact instrument label is
         # explicitly present in that layer's text.
         layer_text = " ".join(paragraphs).casefold()
