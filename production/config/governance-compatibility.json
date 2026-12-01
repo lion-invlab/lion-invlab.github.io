@@ -278,9 +278,9 @@
         {
           "path": "production/MASTER_WR.md",
           "from_blob_sha": "bd8fe7886c50b9bb809bcc51a49cff6cc2f80345",
-          "to_blob_sha": "79e114e2e6131017f11a9ea06156f462ca96277b",
+          "to_blob_sha": "3942d7caeffd8e2723bb2fb5e049713d2f0cc0a9",
           "scope": "STAGE_5_AND_STAGE_6",
-          "reason": "User-directed policy correction: Stage 5 PARTIAL must continue to Stage 6 and produce a reviewable Main Preview while preserving overall PARTIAL."
+          "reason": "User-directed Stage 5 PARTIAL to Stage 6 delivery rule; combined Stage 5/6 compatibility scope and exact Stage 6 delivery-rule/runner scope."
         },
         {
           "path": "production/stages/STAGE_5_RENDER_QA.md",
