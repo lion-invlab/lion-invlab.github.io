@@ -208,9 +208,9 @@
         {
           "path": "production/runner/build_market_source_verification_manifest.py",
           "from_blob_sha": "8c57b29b9f04e41316efbee404138708467bac83",
-          "to_blob_sha": "ac152c350b43f35b55551640827fbf77c87b8353",
+          "to_blob_sha": "3997237cf92570fd8f8ec5c0c48ba75c346ac781",
           "scope": "STAGE_5_ONLY",
-          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+          "reason": "Owner-authorized Stage 5 compatibility repair: pass through the already accepted current-run MOVE screenshot evidence, exact percent-change field mapping, approved TradingView evidence URL, and preserve screenshot provenance; no upstream recapture or QA waiver."
         },
         {
           "path": "production/runner/run_state.py",
@@ -250,9 +250,9 @@
         {
           "path": "production/runner/test_stage2_field_provenance.py",
           "from_blob_sha": "45a66bcf2609b911526f3bfd3b35a9b8541281f8",
-          "to_blob_sha": "3d256a5bd07d20b7a6ea6c9e7ae87502d2da6f5d",
+          "to_blob_sha": "402b460ef66afafe66cc7655dbef2db565b22d74",
           "scope": "STAGE_5_ONLY",
-          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+          "reason": "Add regression coverage for the exact MOVE screenshot-to-manifest handoff, including source URL, role, evidence method and non-page-read provenance."
         },
         {
           "path": "production/runner/validate_chatgpt_web_observations.py",
