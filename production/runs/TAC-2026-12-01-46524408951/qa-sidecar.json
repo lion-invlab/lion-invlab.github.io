@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-01-46524408951",
+  "report_date": "2026-12-01",
+  "trading_date": "2026-11-30",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PARTIAL",
+      "stage2_receipt_sha256": "020083d0ef2886508d11b7e6ba8d5d1b3253c9c162bd36b8f5c121c85c32829c",
+      "stage2_handoff_receipt_sha256": "01911a9c21a9f155076d0f374b107a0ae887368c376dd9d8eb6fa5202e3dbebd",
+      "stage2_summary_sha256": "ac91ecc1f9efed9d418f83e0269335d89abe68c5d341310151e17eb71393009a",
+      "stage3_receipt_sha256": "882ca24cd277796f02c15d440236ad74dfbabf1f0be3b558b15c330e495cad30",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7134,
+        "rules_text_loaded": true,
+        "wr_sha256": "e7fda4fad0bd158562a84ed9e2de5e3e19e934622dda822331826ea641d5f6e1",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-12-01-46524408951",
+          "baseline_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
+          "approved_paths": [
+            "production/config/builder-approval.json",
+            "production/runner/build_review_html.py",
+            "production/runner/interaction_smoke.mjs",
+            "production/runner/run_stage5.py",
+            "production/runner/validate_mother_dom_contract.py",
+            "production/runner/validate_review_artifact.py",
+            "production/runner/visual_regression.mjs"
+          ],
+          "mismatches": {
+            "production/config/builder-approval.json": {
+              "from": "5d09aaa16752fcc6e62f394322683804dc8f9894",
+              "to": "6a3104ade29442f237ce175ddca42edb96acb08c"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "69449e7c8128deb140b5d35d132846bc793f29a1",
+              "to": "0fae623ea8e719236ebc08ff3385e85488dfeea1"
+            },
+            "production/runner/validate_mother_dom_contract.py": {
+              "from": "3e8cb5d0e81c5c9f98492eb65904550f3f10bf2e",
+              "to": "0d470585f72151b8c66ec5038aad24357de1648b"
+            },
+            "production/runner/validate_review_artifact.py": {
+              "from": "bc9920452bf075e862cf257796d1abdf71525195",
+              "to": "0027a6a3754d8ce717e352a85c6e83d4eacf08ed"
+            },
+            "production/runner/visual_regression.mjs": {
+              "from": "39a1483b34bceba1e3b17c4382dd74c9e996157b",
+              "to": "e28a50d1715dfc2b104234f5657bb2fc61f4e486"
+            },
+            "production/runner/interaction_smoke.mjs": {
+              "from": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
+              "to": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88"
+            },
+            "production/runner/build_review_html.py": {
+              "from": "89cedbb36ec75628c813291adf1bd025c589266e",
+              "to": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-12-01",
+            "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution. The owner subsequently authorized Stage 5 continuation and the validator was corrected after the live weekday run exposed an unconditional previous-week calendar lookup (calendar_previous_path=null). The fix is limited to skipping previous-week file loading for weekday templates; Monday still requires and validates the prior-week database. Full artifact QA remains mandatory. The owner authorized continued Stage 5 repair after Attempt 19 showed the approved weekday Today Focus market observation container was incorrectly compared including stale mother-template editorial children; the validator now compares only the container shell while retaining the full remaining QA suite. This exact-run Stage 5-only correction does not authorize Stage 6 or publication. The owner authorized continued Stage 5-only repair; Attempt 21 demonstrated that visual QA incorrectly applied Monday weekly-focus headings/markers to the weekday mother. This exact-run correction validates the weekday's lead plus four labeled slots and signal/confirmation/invalidation content while retaining the Monday-specific checks and all other QA."
+          }
+        },
+        "wr_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+        "stage1_pinned_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+        "stage1_pinned_commit": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d"
+      },
+      "stage4_receipt_sha256": "7bb15c6796b1f9566573581c06489926238aeada5065a222f6e067f79a44f37e",
+      "chart3_handoff_status": "FAILED_NON_BLOCKING",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [
+        {
+          "group": "risk",
+          "name": "move",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "SOURCE_NO_DATA"
+        }
+      ],
+      "pending_items": [
+        "MOVE：Stage 2 快照為 PENDING，未納入 94.37 截圖修正，因該截圖未進入本 Run 冻結的 research bundle。",
+        "FedWatch：Investing.com 頁面兩次均僅顯示 iframe 外殼，目標會議、機率與更新時間未讀取。",
+        "Rubrik（RBRK）排定 12/1 06:00 台北時間，bundle 仍標示 upcoming，EPS／營收實際值與共識均未入庫，不推定已公布。"
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "30",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 172,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "macro": 5,
+        "strategy": 3,
+        "political": 3,
+        "markets": 4,
+        "policy_industry": 3
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [
+        "political_statement",
+        "announced_not_implemented",
+        "formally_effective",
+        "market_expectation"
+      ],
+      "policy_transmission_completeness": 4,
+      "scenario_analysis_coverage": 3,
+      "scenario_analysis_status": "PASS",
+      "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified."
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-01｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/01（二）審核版｜行情資料基準 2026-11-30｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-01-46524408951/visual/visual-regression.json",
+      "interaction_report": "production/runs/TAC-2026-12-01-46524408951/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 114,
+        "cnyes_links": 2,
+        "fear_greed_marker_test": {
+          "displayed_score": 30,
+          "rendered_position_pct": 30,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "9aedd150208d38f0b291c43504026c51b0d8c9c8511e9d05feb4c55c84249bf2",
+      "render_manifest_sha256": "03996550fb87384a0b5c71305e78bb7e1c1849d728f3f610221aa9b245c65a27"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-01-46524408951/review.html",
+    "sha256": "9aedd150208d38f0b291c43504026c51b0d8c9c8511e9d05feb4c55c84249bf2"
+  },
+  "tested_at_utc": "2026-12-01T00:48:23.617639+00:00"
+}

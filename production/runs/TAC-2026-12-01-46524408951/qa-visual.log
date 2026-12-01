@@ -1,0 +1,6 @@
+$ node /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/visual_regression.mjs production/runs/TAC-2026-12-01-46524408951/review.html weekdays 2026-12-01 production/runs/TAC-2026-12-01-46524408951/visual
+
+STDOUT:
+視覺基準比對：PASS；視窗：1440 / 768 / 412 / 390 / 360 / 320；母版 SHA：ff051c0cd22cf9267420c41e3952fa3178f0e45d
+
+STDERR:

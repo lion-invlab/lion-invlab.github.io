@@ -1,0 +1,97 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-01-46524408951",
+  "report_date": "2026-12-01",
+  "trading_date": "2026-11-30",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7134,
+    "rules_text_loaded": true,
+    "wr_sha256": "e7fda4fad0bd158562a84ed9e2de5e3e19e934622dda822331826ea641d5f6e1",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-01-46524408951",
+      "baseline_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
+      "approved_paths": [
+        "production/config/builder-approval.json",
+        "production/runner/build_review_html.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/validate_mother_dom_contract.py",
+        "production/runner/validate_review_artifact.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/config/builder-approval.json": {
+          "from": "5d09aaa16752fcc6e62f394322683804dc8f9894",
+          "to": "6a3104ade29442f237ce175ddca42edb96acb08c"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "69449e7c8128deb140b5d35d132846bc793f29a1",
+          "to": "0fae623ea8e719236ebc08ff3385e85488dfeea1"
+        },
+        "production/runner/validate_mother_dom_contract.py": {
+          "from": "3e8cb5d0e81c5c9f98492eb65904550f3f10bf2e",
+          "to": "0d470585f72151b8c66ec5038aad24357de1648b"
+        },
+        "production/runner/validate_review_artifact.py": {
+          "from": "bc9920452bf075e862cf257796d1abdf71525195",
+          "to": "0027a6a3754d8ce717e352a85c6e83d4eacf08ed"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "39a1483b34bceba1e3b17c4382dd74c9e996157b",
+          "to": "e28a50d1715dfc2b104234f5657bb2fc61f4e486"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
+          "to": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88"
+        },
+        "production/runner/build_review_html.py": {
+          "from": "89cedbb36ec75628c813291adf1bd025c589266e",
+          "to": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-01",
+        "evidence": "User explicitly authorized Stage 5-only governance compatibility for TAC-2026-12-01-46524408951 and separately approved exact Builder blob 06d151eb69016613530b6ed23c5702d3a8a916f6. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized. On 2026-12-01 the owner explicitly approved the Builder normalization repair and exact successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec for this Run's Stage 5-only execution. The owner subsequently authorized Stage 5 continuation and the validator was corrected after the live weekday run exposed an unconditional previous-week calendar lookup (calendar_previous_path=null). The fix is limited to skipping previous-week file loading for weekday templates; Monday still requires and validates the prior-week database. Full artifact QA remains mandatory. The owner authorized continued Stage 5 repair after Attempt 19 showed the approved weekday Today Focus market observation container was incorrectly compared including stale mother-template editorial children; the validator now compares only the container shell while retaining the full remaining QA suite. This exact-run Stage 5-only correction does not authorize Stage 6 or publication. The owner authorized continued Stage 5-only repair; Attempt 21 demonstrated that visual QA incorrectly applied Monday weekly-focus headings/markers to the weekday mother. This exact-run correction validates the weekday's lead plus four labeled slots and signal/confirmation/invalidation content while retaining the Monday-specific checks and all other QA."
+      }
+    },
+    "wr_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+    "stage1_pinned_git_blob_sha": "86170e864846752736ad2e00e2d9588c97f96744",
+    "stage1_pinned_commit": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "30",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "7bb15c6796b1f9566573581c06489926238aeada5065a222f6e067f79a44f37e",
+  "stage2_qa_receipt_sha256": "020083d0ef2886508d11b7e6ba8d5d1b3253c9c162bd36b8f5c121c85c32829c",
+  "stage2_handoff_receipt_sha256": "01911a9c21a9f155076d0f374b107a0ae887368c376dd9d8eb6fa5202e3dbebd",
+  "builder_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+  "research_bundle_sha256": "f3fe5af5401adeb713464321027c009d79555c95fd5380c14f0637a1176613c5",
+  "market_snapshot_sha256": "f0f1deadcd41fc592d85682c1af9dcce1e86298716ea4ce187c2bd8ffe79dd54",
+  "html_path": "production/runs/TAC-2026-12-01-46524408951/review.html",
+  "html_sha256": "9aedd150208d38f0b291c43504026c51b0d8c9c8511e9d05feb4c55c84249bf2",
+  "render_manifest_sha256": "03996550fb87384a0b5c71305e78bb7e1c1849d728f3f610221aa9b245c65a27",
+  "qa_sidecar_sha256": "e541be1585574a6a0d20359e2ae51ee759f1ce63db051187be6f5a214a6acb51",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 26.492
+}
