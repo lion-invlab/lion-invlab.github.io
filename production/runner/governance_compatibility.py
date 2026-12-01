@@ -26,6 +26,7 @@ ALLOWED_STAGE5_PATHS = {
     "production/runner/build_market_source_verification_manifest.py",
     "production/runner/build_stage2_receipt.py",
     "production/runner/run_state.py",
+    "production/runner/test_run_state.py",
     "production/contracts/RUN_CONTRACT.md",
     "production/runner/stage2_market_fixture_bootstrap.py",
     "production/runner/stage2_screenshot_inputs.py",
