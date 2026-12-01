@@ -171,6 +171,10 @@ def transition_state(
     allowed = set(_ALLOWED[expected_status])
     if recovery and expected_status in {"FAILED", "SUBMITTED"}:
         allowed.add("READY")
+    # Editorial Stage 4 may be amended after PASS only via the audited
+    # revision path in accept_stage_submission.py.
+    if recovery and stage == "STAGE_4" and expected_status == "PASS":
+        allowed.add("READY")
     if new_status not in allowed:
         raise ValueError(f"Illegal stage transition: {stage} {expected_status} -> {new_status}")
     if new_status == "SUBMITTED" and stage not in {"STAGE_2", "STAGE_4"}:
