@@ -5,6 +5,13 @@ import { chromium } from "playwright";
 
 const htmlPath = path.resolve(process.argv[2] || "");
 const outputPath = path.resolve(process.argv[3] || "production/runs/test-output/interaction-smoke.json");
+const editorialPath = path.resolve(process.argv[4] || "");
+if (!fs.existsSync(editorialPath)) throw new Error(`Stage 4 editorial source manifest not found: ${editorialPath}`);
+const editorial = JSON.parse(fs.readFileSync(editorialPath, "utf8"));
+const editorialFocus = editorial.focus_news;
+if (!Array.isArray(editorialFocus) || editorialFocus.length !== 5) {
+  throw new Error("Stage 4 editorial source manifest must contain exactly five focus-news records");
+}
 if (!fs.existsSync(htmlPath)) throw new Error(`HTML review file not found: ${htmlPath}`);
 
 const browser = await chromium.launch({ headless: true });
@@ -189,17 +196,26 @@ try {
   if (!focusLinks.every(url => /^https:\/\//i.test(url) && !url.includes("undefined"))) {
     throw new Error("focus news contains an invalid HTTPS source URL");
   }
-  const allowedFocusSource = url => {
+  const allowedFocusSource = (url, record) => {
     try {
       const host = new URL(url).hostname.toLowerCase();
-      return host === "hk.investing.com" || host === "www.investing.com"
+      const source = String(record?.source || "").toLowerCase();
+      const primary = host === "hk.investing.com" || host === "www.investing.com"
         || host === "cnyes.com" || host.endsWith(".cnyes.com")
         || host === "reuters.com" || host.endsWith(".reuters.com")
         || host === "apnews.com" || host.endsWith(".apnews.com");
+      const officialChina = (host === "gov.cn" || host.endsWith(".gov.cn"))
+        && source.includes("中國政府網");
+      const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
+        && source.includes("statistics canada");
+      const reutersSyndication = (host === "yahoo.com" || host.endsWith(".yahoo.com"))
+        && source.includes("reuters") && source.includes("yahoo");
+      return primary || officialChina || officialCanada || reutersSyndication;
     } catch { return false; }
   };
-  if (!focusLinks.every(allowedFocusSource)) {
-    throw new Error("focus news contains an unapproved source domain");
+  if (!focusLinks.every((url, index) =>
+    url === editorialFocus[index]?.url && allowedFocusSource(url, editorialFocus[index]))) {
+    throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
   }
 
   const headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
