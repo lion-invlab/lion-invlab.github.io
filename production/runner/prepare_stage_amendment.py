@@ -109,6 +109,8 @@ def prepare_amendment(run_dir: str | Path, stage: str, reason: str) -> dict:
         raise ValueError("Cannot amend while any stage is RUNNING; stop the active workflow first")
     if state["stages"]["STAGE_1"]["status"] != "PASS":
         raise ValueError("Stage 1 must remain PASS")
+    if state["stages"]["STAGE_6"]["status"] == "PASS":
+        raise ValueError("A delivered Run is immutable; create a new Run instead of amending it")
 
     current = state["stages"][stage]["status"]
     if current not in {"PASS", "PARTIAL", "FAILED", "SUBMITTED"}:
