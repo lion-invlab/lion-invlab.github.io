@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 14,
+  "state_version": 15,
   "run_id": "TAC-2026-12-01-46524408951",
   "report_date": "2026-12-01",
   "production_date": "2026-12-01",
@@ -8,10 +8,10 @@
   "main_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
   "workflow_run_id": "46524408951",
   "created_at": "2026-11-30T22:10:58.553974Z",
-  "updated_at": "2026-12-01T00:48:23.619416Z",
-  "current_stage": null,
-  "last_passed_stage": "STAGE_4",
-  "overall_status": "PARTIAL",
+  "updated_at": "2026-12-01T07:30:48.702896Z",
+  "current_stage": "STAGE_2",
+  "last_passed_stage": "STAGE_1",
+  "overall_status": "RUNNING",
   "stages": {
     "STAGE_1": {
       "status": "PASS",
@@ -26,55 +26,55 @@
       "lease_expires_at": null
     },
     "STAGE_2": {
-      "status": "PARTIAL",
+      "status": "READY",
       "attempt": 2,
-      "started_at": "2026-11-30T22:31:31.097771Z",
-      "completed_at": "2026-11-30T22:31:33.533444Z",
-      "input_sha256": "0758905a3edb911b12ea153d28bda4b65db53e7019c7a1562a1add7ed0087319",
-      "output_sha256": "01911a9c21a9f155076d0f374b107a0ae887368c376dd9d8eb6fa5202e3dbebd",
-      "receipt_path": "production/runs/TAC-2026-12-01-46524408951/stage2-market-snapshot-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_3": {
-      "status": "PASS",
+      "status": "NOT_STARTED",
       "attempt": 1,
-      "started_at": "2026-11-30T22:31:35.432109Z",
-      "completed_at": "2026-11-30T22:31:35.452857Z",
-      "input_sha256": "01911a9c21a9f155076d0f374b107a0ae887368c376dd9d8eb6fa5202e3dbebd",
-      "output_sha256": "882ca24cd277796f02c15d440236ad74dfbabf1f0be3b558b15c330e495cad30",
-      "receipt_path": "production/runs/TAC-2026-12-01-46524408951/stage3-calendar-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "PASS",
+      "status": "NOT_STARTED",
       "attempt": 1,
-      "started_at": "2026-11-30T22:40:27.340584Z",
-      "completed_at": "2026-11-30T22:40:29.432711Z",
-      "input_sha256": "7fd30e0bacdce2242e8cf258a1714ccd89ba797e884a28b75a193ad9ae76d589",
-      "output_sha256": "7bb15c6796b1f9566573581c06489926238aeada5065a222f6e067f79a44f37e",
-      "receipt_path": "production/runs/TAC-2026-12-01-46524408951/stage4-analysis-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "PARTIAL",
+      "status": "NOT_STARTED",
       "attempt": 1,
-      "started_at": "2026-12-01T00:47:57.010683Z",
-      "completed_at": "2026-12-01T00:48:23.619416Z",
-      "input_sha256": "8fca0a1d0a8be757ee9b064ce151d70120cca6f73d7dc93d1cca0164b885ced3",
-      "output_sha256": "6bbe5d9201d9067791056c5c40db22c997544951975568567374848a5cc1e0c4",
-      "receipt_path": "production/runs/TAC-2026-12-01-46524408951/stage5-render-qa-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_6": {
-      "status": "SKIPPED",
+      "status": "NOT_STARTED",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,
@@ -85,5 +85,88 @@
       "lease_owner": null,
       "lease_expires_at": null
     }
-  }
+  },
+  "amendment_history": [
+    {
+      "stage": "STAGE_2",
+      "revision": 1,
+      "reason": "採用11/30 TradingView MOVE使用者截圖，修訂同一Run並重新執行下游階段",
+      "created_at": "2026-12-01T07:30:48.702896Z",
+      "archive_dir": "production/runs/TAC-2026-12-01-46524408951/stage2-revisions/revision-001-artifacts",
+      "archived_files": [
+        {
+          "path": "market-history-web-observations.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/market-history-web-observations.json",
+          "sha256": "0758905a3edb911b12ea153d28bda4b65db53e7019c7a1562a1add7ed0087319",
+          "size_bytes": 62794
+        },
+        {
+          "path": "stage2-market-snapshot-qa.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage2-market-snapshot-qa.json",
+          "sha256": "020083d0ef2886508d11b7e6ba8d5d1b3253c9c162bd36b8f5c121c85c32829c",
+          "size_bytes": 28064
+        },
+        {
+          "path": "stage2-market-snapshot-receipt.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage2-market-snapshot-receipt.json",
+          "sha256": "01911a9c21a9f155076d0f374b107a0ae887368c376dd9d8eb6fa5202e3dbebd",
+          "size_bytes": 191451
+        },
+        {
+          "path": "stage2-run-summary.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage2-run-summary.json",
+          "sha256": "ac91ecc1f9efed9d418f83e0269335d89abe68c5d341310151e17eb71393009a",
+          "size_bytes": 4362
+        },
+        {
+          "path": "stage3-calendar-receipt.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage3-calendar-receipt.json",
+          "sha256": "882ca24cd277796f02c15d440236ad74dfbabf1f0be3b558b15c330e495cad30",
+          "size_bytes": 1828
+        },
+        {
+          "path": "stage4-analysis-receipt.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage4-analysis-receipt.json",
+          "sha256": "7bb15c6796b1f9566573581c06489926238aeada5065a222f6e067f79a44f37e",
+          "size_bytes": 2052
+        },
+        {
+          "path": "stage4-editorial-content.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage4-editorial-content.json",
+          "sha256": "7fd30e0bacdce2242e8cf258a1714ccd89ba797e884a28b75a193ad9ae76d589",
+          "size_bytes": 23295
+        },
+        {
+          "path": "stage4-research-bundle-receipt.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage4-research-bundle-receipt.json",
+          "sha256": "3f578d3b33a0e6ef480a6af4fabcf58e5475a2476a4fc004d8a90ca6d928a7cf",
+          "size_bytes": 475
+        },
+        {
+          "path": "stage4-research-bundle.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage4-research-bundle.json",
+          "sha256": "f3fe5af5401adeb713464321027c009d79555c95fd5380c14f0637a1176613c5",
+          "size_bytes": 747754
+        },
+        {
+          "path": "stage4-work-instructions.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage4-work-instructions.json",
+          "sha256": "d0247d270b09954a5db49dfec662ed1ab0f69faf353115e9a26e67dcf6efe738",
+          "size_bytes": 10263
+        },
+        {
+          "path": "stage5-builder-data.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage5-builder-data.json",
+          "sha256": "bf2b04a96ef501930ffab4f056a4b256822ecbcd8587e262e32f50577c64f1ae",
+          "size_bytes": 93074
+        },
+        {
+          "path": "stage5-render-qa-receipt.json",
+          "archive_path": "stage2-revisions/revision-001-artifacts/stage5-render-qa-receipt.json",
+          "sha256": "6bbe5d9201d9067791056c5c40db22c997544951975568567374848a5cc1e0c4",
+          "size_bytes": 5893
+        }
+      ]
+    }
+  ]
 }
