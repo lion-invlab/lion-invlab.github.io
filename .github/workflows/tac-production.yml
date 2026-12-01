@@ -38,9 +38,22 @@ on:
         required: true
         default: validate
         type: choice
-        options: [new, validate, recover, rerun]
+        options: [new, validate, recover, rerun, amend]
       report_date:
         description: "台灣報告日期 YYYY-MM-DD"
+        required: false
+        type: string
+      run_id:
+        description: "既有 Run ID（僅 amend 模式）"
+        required: false
+        type: string
+      stage:
+        description: "要修訂的階段（僅 amend 模式）"
+        required: false
+        type: choice
+        options: [STAGE_2, STAGE_4]
+      reason:
+        description: "本次修訂原因（僅 amend 模式）"
         required: false
         type: string
 
@@ -273,7 +286,7 @@ jobs:
       report_date: ${{ steps.resolve.outputs.report_date }}
       run_dir: ${{ steps.resolve.outputs.run_dir }}
     needs: [schedule-window]
-    if: ${{ github.ref == 'refs/heads/main' && always() && ((github.event_name == 'schedule' && needs['schedule-window'].outputs.should_run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun'))) }}
+    if: ${{ github.ref == 'refs/heads/main' && always() && ((github.event_name == 'schedule' && needs['schedule-window'].outputs.should_run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun' || inputs.mode == 'amend'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -312,8 +325,38 @@ jobs:
         env:
           REQUESTED_REPORT_DATE: ${{ inputs.report_date }}
           DISPATCH_MODE: ${{ inputs.mode || '' }}
+          REQUESTED_RUN_ID: ${{ inputs.run_id }}
+          AMEND_STAGE: ${{ inputs.stage }}
+          AMEND_REASON: ${{ inputs.reason }}
         run: |
           set -euo pipefail
+          if [ "$DISPATCH_MODE" = "amend" ]; then
+            [ -n "${REQUESTED_RUN_ID:-}" ] || { echo "::error::amend requires run_id."; exit 1; }
+            [ "$AMEND_STAGE" = "STAGE_2" ] || [ "$AMEND_STAGE" = "STAGE_4" ] || { echo "::error::amend requires stage STAGE_2 or STAGE_4."; exit 1; }
+            [ -n "${AMEND_REASON//[[:space:]]/}" ] || { echo "::error::amend requires a non-empty reason."; exit 1; }
+            RUN_ID="$REQUESTED_RUN_ID"
+            RUN_DIR="production/runs/$RUN_ID"
+            test -s "$RUN_DIR/run-context.json"
+            REPORT_DATE="$(python - "$RUN_DIR" <<'PY'
+          import json,sys
+          from pathlib import Path
+          run=Path(sys.argv[1])
+          context=json.loads((run/'run-context.json').read_text(encoding='utf-8'))
+          if context.get('run_id') != run.name:
+              raise SystemExit('Run identity mismatch')
+          print(context['report_date'])
+          PY
+          )"
+            echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
+            echo "report_date=$REPORT_DATE" >> "$GITHUB_OUTPUT"
+            echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+            echo "run_dir=$RUN_DIR" >> "$GITHUB_OUTPUT"
+            echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+            echo "RUN_DIR=$RUN_DIR" >> "$GITHUB_ENV"
+            echo "SUPERSEDES_RUN_ID=" >> "$GITHUB_ENV"
+            echo "RESUME_EXISTING=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
           if [ "$DISPATCH_MODE" = "rerun" ] || { [ "$DISPATCH_MODE" = "recover" ] && [ -n "${REQUESTED_REPORT_DATE:-}" ]; }; then
             [ -n "${REQUESTED_REPORT_DATE:-}" ] || { echo "::error::Manual recovery/rerun requires an explicit Taiwan report_date (YYYY-MM-DD)."; exit 1; }
             REPORT_DATE="$REQUESTED_REPORT_DATE"
@@ -440,6 +483,7 @@ jobs:
           echo "SUPERSEDES_RUN_ID=$SUPERSEDES_RUN_ID" >> "$GITHUB_ENV"
           echo "RESUME_EXISTING=$RESUME_EXISTING" >> "$GITHUB_ENV"
       - name: Stage 1 — create or resume the exact Run
+        if: ${{ inputs.mode != 'amend' }}
         run: |
           set -euo pipefail
           if [ "$RESUME_EXISTING" = "true" ]; then
@@ -453,7 +497,31 @@ jobs:
           test -s "$RUN_DIR/report-data.json"
           test -s "$RUN_DIR/stage1-receipt.json"
           test -s "$RUN_DIR/run-state.json"
+      - name: Prepare audited same-Run amendment
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'amend' }}
+        shell: bash
+        env:
+          AMEND_STAGE: ${{ inputs.stage }}
+          AMEND_REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          python production/runner/prepare_stage_amendment.py --run-dir "$RUN_DIR" --stage "$AMEND_STAGE" --reason "$AMEND_REASON"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$RUN_DIR"
+          git diff --cached --quiet && { echo "::error::Amendment produced no persisted Run evidence."; exit 1; }
+          git commit -m "chore(tac): prepare $AMEND_STAGE amendment $RUN_ID"
+          git fetch origin main
+          git rebase origin/main
+          PUSHED=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then PUSHED=true; break; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          test "$PUSHED" = true
       - name: Publish Stage 1 handoff before Stage 2 starts
+        if: ${{ inputs.mode != 'amend' }}
         shell: bash
         run: |
           set -euo pipefail
