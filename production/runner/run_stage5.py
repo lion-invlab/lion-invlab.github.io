@@ -537,7 +537,7 @@ def main():
             "text":"今日四項核心觀察："+"、".join(str(item["title"]).strip() for item in raw_core_observation)+"。",
             "points":[
                 {"label":str(item["title"]).strip(),
-                 "text":"訊號："+str(item["signal"]).strip()+"；確認："+str(item["confirm"]).strip()+"；失效："+str(item["invalidation"]).strip()}
+                 "text":"訊號："+str(item["signal"]).strip()+"；確認條件："+str(item["confirm"]).strip()+"；失效條件："+str(item["invalidation"]).strip()}
                 for item in raw_core_observation
             ]
         }
