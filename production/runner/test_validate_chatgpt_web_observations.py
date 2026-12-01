@@ -303,8 +303,8 @@ def main():
         "observed_date": screenshot_row["target_date"],
         "instrument_identity": "Dow Jones Industrial Average (DJI)",
         "screenshot_fields": {
-            "close": {"value": "47,000.00", "field_name": "價格"},
-            "change_percent": {"value": "+0.10%", "field_name": "升跌率 %"},
+            "close": {"value": screenshot_row["observed_value"], "field_name": "價格"},
+            "change_percent": {"value": screenshot_row["observed_change"], "field_name": "升跌率 %"},
         },
     })
     screenshot_normalized = validate_bundle(data, "2026-11-24", screenshot_bundle)
