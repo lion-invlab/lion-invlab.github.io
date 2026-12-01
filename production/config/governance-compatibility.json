@@ -271,9 +271,9 @@
         {
           "path": "production/runner/build_stage2_receipt.py",
           "from_blob_sha": "ec7f907cad9456c144149f1691974c8f8ae0b04f",
-          "to_blob_sha": "28843819e51c32933948d5d92bd6f03de5eae35e",
+          "to_blob_sha": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
           "scope": "STAGE_5_ONLY",
-          "reason": "Accept only the exact owner-authorized MOVE screenshot fallback evidence URL while preserving the fixture's primary source URL and requiring manifest evidence URL binding; no upstream observations or QA gates are waived."
+          "reason": "Accept exact owner-provided MOVE screenshot fallback and reconcile its verified observation into the manifest only when current-run provenance, approved backup URL, trading date, close and change all match; all other Stage 2 rows and Stage 5 QA remain mandatory."
         }
       ],
       "approval": {
