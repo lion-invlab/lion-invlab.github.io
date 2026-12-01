@@ -51,16 +51,25 @@ def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
     sentiment=str(fixture_doc.get("sentiment") or "")
     if provider not in sentiment or "備援" not in sentiment or score not in sentiment:
         fixture_doc["sentiment"]=(sentiment.rstrip()+"；"+disclosure).strip("；")
-    markets=((fixture_doc.get("market_analysis") or {}).get("markets") or {})
-    paragraphs=markets.get("paragraphs")
-    if not isinstance(paragraphs,list) or not paragraphs:
-        raise ValueError("Stage 5 compatibility adapter requires market-analysis paragraphs")
-    if not any("Fear & Greed" in str(p) and provider in str(p) and "備援" in str(p) and score in str(p) for p in paragraphs):
-        target=next((i for i,p in enumerate(paragraphs) if "Fear & Greed" in str(p)),0)
-        paragraphs[target]=str(paragraphs[target]).rstrip()+"；"+disclosure
+    market_analysis=fixture_doc.get("market_analysis") or {}
+    markets=market_analysis.get("markets")
+    if isinstance(markets,str):
+        if "Fear & Greed" not in markets or provider not in markets or "備援" not in markets or score not in markets:
+            market_analysis["markets"]=markets.rstrip()+"；"+disclosure
+        field="market_analysis.markets"
+    elif isinstance(markets,dict):
+        paragraphs=markets.get("paragraphs")
+        if not isinstance(paragraphs,list) or not paragraphs:
+            raise ValueError("Stage 5 compatibility adapter requires market-analysis paragraphs")
+        if not any("Fear & Greed" in str(p) and provider in str(p) and "備援" in str(p) and score in str(p) for p in paragraphs):
+            target=next((i for i,p in enumerate(paragraphs) if "Fear & Greed" in str(p)),0)
+            paragraphs[target]=str(paragraphs[target]).rstrip()+"；"+disclosure
+        field="market_analysis.markets.paragraphs"
+    else:
+        raise ValueError("Stage 5 compatibility adapter requires market_analysis.markets text or paragraph object")
     fixture_path.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return {"status":"APPLIED","provider":provider,"source_role":role,"score":score,
-            "fields":["sentiment","market_analysis.markets.paragraphs"],
+            "fields":["sentiment",field],
             "source_url":url,"reason":"Render disclosure for an already verified Stage 2 backup observation."}
 
 
