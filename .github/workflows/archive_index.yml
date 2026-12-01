@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: tac-history-archive
@@ -101,3 +103,17 @@ jobs:
           fi
           git commit -m "Archive TAC report ${ARCHIVE_DATE}"
           git push origin main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site with archived report
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+          name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Deploy site with updated history
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
