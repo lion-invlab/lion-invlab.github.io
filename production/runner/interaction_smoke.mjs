@@ -161,10 +161,23 @@ try {
     return { selector, before, after, restored, ancestor_was_open: ancestorBefore };
   }
 
-  // The first published earnings accordion is intentionally hidden until its tab is selected.
-  await page.locator('#earnings label[for="week-earnings-published"]').click();
+  // Select the first earnings tab that actually contains a card. A valid
+  // production week may have zero published cards, so selecting that empty tab
+  // and then querying the first accordion would target a hidden card in another tab.
+  const earningsGroups = page.locator("#earnings .week-earnings-panels > .calendar-status-group");
+  const earningsTabIds = ["week-earnings-today", "week-earnings-upcoming", "week-earnings-published"];
+  let earningsAccordionSelector = null;
+  for (let i = 0; i < await earningsGroups.count(); i++) {
+    const group = earningsGroups.nth(i);
+    if (await group.locator("details.earnings-accordion").count() > 0) {
+      await page.locator(`#earnings label[for="${earningsTabIds[i]}"]`).click();
+      earningsAccordionSelector = `#earnings .week-earnings-panels > .calendar-status-group:nth-child(${i + 1}) details.earnings-accordion`;
+      break;
+    }
+  }
+  if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
   const detailsTests = [
-    await toggleDetails("details.earnings-accordion", ".earnings-accordion-toggle"),
+    await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"),
     await toggleDetails("details.econ-event", ".econ-toggle, .econ-event-toggle"),
     await toggleDetails("details.sector-collapse")
   ];
