@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "state_version": 1,
+  "run_id": "TAC-2026-12-01-46572463961",
+  "report_date": "2026-12-01",
+  "production_date": "2026-12-01",
+  "trading_date": "2026-11-30",
+  "main_commit_sha": "3b653f3b30c0abe3ee28f856a25be8070a65a79e",
+  "workflow_run_id": "46572463961",
+  "created_at": "2026-12-01T03:59:31.250388Z",
+  "updated_at": "2026-12-01T03:59:31.250388Z",
+  "current_stage": "STAGE_2",
+  "last_passed_stage": "STAGE_1",
+  "overall_status": "RUNNING",
+  "stages": {
+    "STAGE_1": {
+      "status": "PASS",
+      "attempt": 1,
+      "started_at": "2026-12-01T11:59:31.125629+08:00",
+      "completed_at": "2026-12-01T03:59:31.250388Z",
+      "input_sha256": null,
+      "output_sha256": "0a266efb93e0dcaa4622e9309e209e24cccd88235b2fa2a10aa7e4aef70a2433",
+      "receipt_path": "production/runs/TAC-2026-12-01-46572463961/stage1-receipt.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_2": {
+      "status": "READY",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_3": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_4": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  }
+}
