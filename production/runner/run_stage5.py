@@ -472,7 +472,7 @@ def main():
         expanded=(sentiment_text.rstrip("。； ")+"。"+evidence_text+
             " 整體判讀是反彈仍集中於大型科技，波動回落尚未獲市場廣度與情緒指標充分確認；在利率壓力仍在時，宜保留核心、避免追價，等待廣度與就業數據確認。")
         fixture_doc["sentiment"]=expanded
-        fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         sentiment_text=expanded
         sentiment_adapter={"status":"APPLIED","source":"market_analysis.markets",
             "reason":"Expanded the short Stage 4 sentiment headline into an evidence-backed synthesis using only existing Stage 4 market observations; the substantive/distinct QA threshold remains unchanged."}
@@ -517,7 +517,7 @@ def main():
         "timezone":"Asia/Taipei",
         "reason":"Convert explicit ISO-8601 offset time to the Builder's required Taipei YYYY-MM-DD HH:MM contract without changing the represented instant."
     }
-    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     analysis_payload=fixture_doc.get("market_analysis") or {}
     expected_layer_keys={"political","policy_industry","macro","markets","strategy"}
     if set(analysis_payload)!=expected_layer_keys:
