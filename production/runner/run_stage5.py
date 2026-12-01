@@ -305,7 +305,7 @@ def main():
     stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
     manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
     stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
-    fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # The current Main Builder accepts a normalized observation object. Keep the
     # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
     builder_fixture=fixture
