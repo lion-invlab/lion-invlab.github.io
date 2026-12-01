@@ -162,6 +162,111 @@
           "to_blob_sha": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88",
           "scope": "STAGE_5_ONLY",
           "reason": "Attempt 23 interaction smoke selected the published earnings tab even though the current week had zero published cards, then queried the first accordion in the hidden Today tab. Select the first populated current-week earnings tab and scope the accordion interaction to that tab; no report content, mother template, Stage 1-4 evidence, or QA gate is changed. Successive Stage 5-only repairs are recorded as one net baseline-to-final blob transition for this exact Run."
+        },
+        {
+          "path": ".github/workflows/tac-production.yml",
+          "from_blob_sha": "4fe039be82cd5d172f85d219e6896474ef72d5a9",
+          "to_blob_sha": "896c3efb5f62f4fdbc49ca91bd3d39d0552556af",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/contracts/HANDOFF_CONTRACT.md",
+          "from_blob_sha": "00e5bc0a2b71e42504dcb46196b29c75c49e8d68",
+          "to_blob_sha": "2602fe8f48433183ff19ba604ad51c218aeaa025",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/contracts/RUN_CONTRACT.md",
+          "from_blob_sha": "7cf15005b150949d73f24e0d62b2dfcd9a812fc0",
+          "to_blob_sha": "60e329bead661af4ac975c01d8671da240a8a484",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/input/market-history-web-observations.schema.json",
+          "from_blob_sha": "37e72fad891db01e1819dfa676a4c71306c22746",
+          "to_blob_sha": "427903b36b423e9d23a04fb7a9039360be1203b1",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/input/market-screenshot-observations.schema.json",
+          "from_blob_sha": "3a13eec4a0db36c0d4ca730afb5c941b16ab0d96",
+          "to_blob_sha": "9a97d296aa603dc3b23a9f04380209fd25318224",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/accept_stage_submission.py",
+          "from_blob_sha": "d479e8d3d6c8a0a29afcefe5e9f4739c2f9dec3a",
+          "to_blob_sha": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/build_market_source_verification_manifest.py",
+          "from_blob_sha": "8c57b29b9f04e41316efbee404138708467bac83",
+          "to_blob_sha": "ac152c350b43f35b55551640827fbf77c87b8353",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/run_state.py",
+          "from_blob_sha": "6bbdb9e6f9e4d730b79a6fac6ef9726dcad0db1a",
+          "to_blob_sha": "017fda5c6f1fe28e2ad551417ea026bfb9d42b2e",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/stage2_market_fixture_bootstrap.py",
+          "from_blob_sha": "13df8c2313e49ffe4172474622294f238becf916",
+          "to_blob_sha": "f0278b1d3a58d6960a6e3febec4c8f357d4cc164",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/stage2_screenshot_inputs.py",
+          "from_blob_sha": "6e376ecbf862c1be090aaacab06dbc22e40f95aa",
+          "to_blob_sha": "88c92a57445be05abcb12ba6e0db00bd07b4187f",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/test_accept_stage_submission.py",
+          "from_blob_sha": "1653ffb936b31c770d9e315b12185625eddbb457",
+          "to_blob_sha": "d247aea20e19e68cdd4deda96ab6ca34dbb0ee1d",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/test_production_workflow_structure.py",
+          "from_blob_sha": "dba9b664d9b99cf3114f68d1cdd407fcb38d3675",
+          "to_blob_sha": "542448439993f0d0f2ef2cb6deb2243a48437cd2",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/test_stage2_field_provenance.py",
+          "from_blob_sha": "45a66bcf2609b911526f3bfd3b35a9b8541281f8",
+          "to_blob_sha": "3d256a5bd07d20b7a6ea6c9e7ae87502d2da6f5d",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/runner/validate_chatgpt_web_observations.py",
+          "from_blob_sha": "47f36a3b078d7449ff0fe6326066a0e0d048373b",
+          "to_blob_sha": "8aff8bae125fde3acc45c9d1aa63a1edd3952992",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
+        },
+        {
+          "path": "production/stages/STAGE_2_MARKET.md",
+          "from_blob_sha": "69e9f1a7dd76a7066697263693a2bcc48fddc8a1",
+          "to_blob_sha": "9c4e16070ee271b9b2c7b1eb8a2ffff36a06973c",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-authorized upstream Stage 2 compatibility repair was executed and Stage 2/3 handoffs are already frozen for this exact Run; this Stage 5-only entry records the exact successor blobs without rerunning or rewriting Stage 1–4 evidence."
         }
       ],
       "approval": {
@@ -172,5 +277,5 @@
       }
     }
   ],
-  "compatibility_module_blob_sha": "8c4bcbcceb3a23e25b8b90f007b9603e37bcca12"
+  "compatibility_module_blob_sha": "e3520ddc7bf0d14175b39d6940dc4ec316eae123"
 }
