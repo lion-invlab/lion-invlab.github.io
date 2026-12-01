@@ -124,9 +124,9 @@
         {
           "path": "production/config/builder-approval.json",
           "from_blob_sha": "5d09aaa16752fcc6e62f394322683804dc8f9894",
-          "to_blob_sha": "759e312b47f4b5246fb6a378010c3dbf8ae71334",
+          "to_blob_sha": "6a3104ade29442f237ce175ddca42edb96acb08",
           "scope": "STAGE_5_ONLY",
-          "reason": "Record explicit owner approval of the exact Builder blob for this Run only; validation evidence for the previous Builder SHA is retained as historical and is not represented as validation of the new SHA."
+          "reason": "Register the final exact owner-approved builder-approval.json blob for this Run. The approval record includes the explicitly approved Builder successor SHA 2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec and keeps runtime validation evidence pending; Stage 5-only scope and all QA gates remain unchanged."
         },
         {
           "path": "production/runner/run_stage5.py",
