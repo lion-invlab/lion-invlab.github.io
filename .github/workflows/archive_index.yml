@@ -81,11 +81,11 @@ jobs:
           reports = set(data.get("reports", []))
           for file in history.glob("index_????-??-??.html"):
               reports.add(file.stem.removeprefix("index_"))
-          valid = sorted(
+          valid = sorted([
               date for date in reports
               if (history / f"index_{date}.html").is_file()
               and (history / f"index_{date}.html").stat().st_size > 0
-          , reverse=True)
+          ], reverse=True)
           index_file.write_text(json.dumps({"reports": valid}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           for date in valid:
               assert (history / f"index_{date}.html").stat().st_size > 0
