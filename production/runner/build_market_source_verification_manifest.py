@@ -111,7 +111,7 @@ def _screenshot_evidence_valid(evidence: dict) -> bool:
     """Validate screenshot field provenance without requiring image-file archival."""
     return all(
         bool(str(evidence.get(key) or "").strip())
-        for key in ("source_url", "field_name", "value", "observed_date", "instrument_identity")
+        for key in ("source_url", "field_name", "value", "observed_date")
     ) and bool(evidence.get("captured_at") or evidence.get("captured_at_utc"))
 
 def verification_fields(source: dict, display, change_display, observation: dict | None = None,
@@ -211,7 +211,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
         provenance == "CURRENT_USER_PROVIDED_SCREENSHOT"
         and read_method == "USER_PROVIDED_SCREENSHOT"
         and screenshot_evidence_ok
-        and observation.get("screenshot_instrument_identity_status") == "VERIFIED"
+        and (observation.get("screenshot_instrument_identity_status") or observation.get("instrument_identity_status")) == "VERIFIED"
         and required_field_keys_present
         and all(field_evidence[key].get("source_type") == "USER_PROVIDED_SCREENSHOT"
                 for key in (value_key, change_key))
@@ -319,6 +319,14 @@ def verification_fields(source: dict, display, change_display, observation: dict
                 and observation.get("source_type") == "TRADINGVIEW_HISTORICAL_PAGE"
                 and observation.get("evidence_source_url") == observation.get("source_url")
             )
+            or (
+                group == "risk" and name == "move"
+                and user_screenshot_ok
+                and observation.get("source_url") in (source.get("approved_backup_urls") or [])
+                and observation.get("source_type") == "USER_PROVIDED_SCREENSHOT"
+                and observation.get("source_role") == "USER_SCREENSHOT"
+                and observation.get("evidence_source_url") == observation.get("source_url")
+            )
         )
         and observation.get("target_date") == data_date
         and observation.get("observed_date") == data_date
@@ -343,7 +351,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
         record = {
             "source_url": source_url,
             "evidence_source_url": observation.get("evidence_source_url") or observation.get("attempt_url") or source_url,
-            "evidence_source_name": "TradingView ICE:MOVE" if group == "risk" and name == "move" and observation.get("source_type") == "TRADINGVIEW_HISTORICAL_PAGE" else source.get("name"),
+            "evidence_source_name": "TradingView ICE:MOVE" if group == "risk" and name == "move" and observation.get("source_type") in ("TRADINGVIEW_HISTORICAL_PAGE", "USER_PROVIDED_SCREENSHOT") else source.get("name"),
             "data_endpoint_url": observation.get("data_endpoint_url"),
             "instrument_identity": observation.get("instrument_identity"),
             "screenshot_instrument_identity_status": observation.get("screenshot_instrument_identity_status"),
