@@ -207,41 +207,29 @@ def main():
         raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
-    # Always build a Run-scoped Builder copy; never mutate Stage 1-4 source data.
-    builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
-    observation_items=[]
-    if isinstance(builder_fixture_doc.get("observation"),list):
-        observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
+    # The current Main Builder accepts a normalized observation object. Keep the
+    # Stage 1-4 fixture unchanged and adapt the legacy list only in a Stage 5 copy.
+    builder_fixture=fixture
+    builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
+    if isinstance(fixture_doc.get("observation"),list):
+        observation_items=[str(item).strip() for item in fixture_doc["observation"] if str(item).strip()]
         if not observation_items:
             raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
+        builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
         builder_fixture_doc["observation"]={
             "heading":"盤面觀察重點",
             "text":"；".join(observation_items),
-            "points":[]        }
-    # The approved weekday mother has four follow-up slots. Stage 4 currently
-    # supplies the lead signal as heading/text plus three additional signals;
-    # normalize all four original signals into the four slots without inventing data.
-    core = builder_fixture_doc.get("core_observation")
-    if isinstance(core,dict) and isinstance(core.get("points"),list) and len(core["points"])==3:
-        lead = {"label":str(core.get("heading") or "").strip(),
-                "text":str(core.get("text") or "").strip()}
-        if not lead["label"] or not lead["text"]:
-            raise SystemExit("Stage 5 cannot normalize an incomplete core-observation lead signal")
-        core["heading"] = "盤面觀察重點"
-        core["text"] = "月底科技股反彈尚未擴散，升息定價與高殖利率仍限制風險偏好。"
-        core["points"] = [lead] + core["points"]
-    elif isinstance(core,dict) and isinstance(core.get("points"),list) and len(core["points"])!=4:
-        raise SystemExit(f"Stage 5 core-observation adapter expected 3 source points or 4 normalized points; found {len(core['points'])}")
-    builder_fixture=run_dir/"stage5-builder-data.json"
-    builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    builder_observation_adapter={
-        "status":"APPLIED",
-        "source_path":str(fixture.relative_to(ROOT)),
-        "builder_input_path":str(builder_fixture.relative_to(ROOT)),
-        "original_item_count":len(observation_items),
-        "core_observation_points":len((builder_fixture_doc.get("core_observation") or {}).get("points") or []),
-        "reason":"Create a Stage 5-only Builder input copy and normalize the four original core-observation signals to the approved weekday mother slots."
-    }
+            "points":[]
+        }
+        builder_fixture=run_dir/"stage5-builder-data.json"
+        builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        builder_observation_adapter={
+            "status":"APPLIED",
+            "source_path":str(fixture.relative_to(ROOT)),
+            "builder_input_path":str(builder_fixture.relative_to(ROOT)),
+            "original_item_count":len(observation_items),
+            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
+        }
     summary_points=fixture_doc.get("summary_points") or []
     if len(summary_points)!=3:
         raise SystemExit("Stage 5 editorial QA requires exactly three summary paragraphs")
