@@ -15,6 +15,32 @@ from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
+def normalize_core_observation_records(records:list)->dict:
+    """Map Stage 4 core-observation field aliases to the Builder contract without rewriting content."""
+    if not isinstance(records, list) or not records:
+        raise ValueError("Stage 5 cannot normalize an empty core-observation record list")
+    normalized=[]
+    for index,item in enumerate(records):
+        if not isinstance(item,dict):
+            raise ValueError(f"Stage 5 core-observation record {index} must be an object")
+        title=str(item.get("title") or "").strip()
+        signal=str(item.get("signal") or "").strip()
+        confirm=str(item.get("confirm") or item.get("confirm_condition") or "").strip()
+        invalidation=str(item.get("invalidation") or item.get("invalidation_condition") or "").strip()
+        if not all((title,signal,confirm,invalidation)):
+            raise ValueError(f"Stage 5 cannot normalize incomplete core-observation record {index}")
+        normalized.append({"title":title,"signal":signal,"confirm":confirm,"invalidation":invalidation})
+    return {
+        "heading":"今日核心觀察",
+        "text":"今日四項核心觀察："+"、".join(item["title"] for item in normalized)+"。",
+        "points":[
+            {"label":item["title"],
+             "text":"訊號："+item["signal"]+"；確認條件："+item["confirm"]+"；失效條件："+item["invalidation"]}
+            for item in normalized
+        ]
+    }
+
+
 def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
     """Never promote unresolved market/editorial inputs to REVIEW_READY."""
     pending_rows=stage2_doc.get("pending_rows") or []
@@ -573,24 +599,14 @@ def main():
     builder_core_observation_adapter={"status":"NOT_REQUIRED"}
     raw_core_observation=builder_fixture_doc.get("core_observation")
     if isinstance(raw_core_observation,list):
-        if not raw_core_observation or any(
-                not str(item.get(key) or "").strip()
-                for item in raw_core_observation
-                for key in ("title","signal","confirm","invalidation")):
-            raise SystemExit("Stage 5 cannot normalize incomplete core-observation records")
-        builder_fixture_doc["core_observation"]={
-            "heading":"今日核心觀察",
-            "text":"今日四項核心觀察："+"、".join(str(item["title"]).strip() for item in raw_core_observation)+"。",
-            "points":[
-                {"label":str(item["title"]).strip(),
-                 "text":"訊號："+str(item["signal"]).strip()+"；確認條件："+str(item["confirm"]).strip()+"；失效條件："+str(item["invalidation"]).strip()}
-                for item in raw_core_observation
-            ]
-        }
+        try:
+            builder_fixture_doc["core_observation"]=normalize_core_observation_records(raw_core_observation)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
         builder_core_observation_adapter={
             "status":"NORMALIZED_STRUCTURED_POINTS",
             "source_item_count":len(raw_core_observation),
-            "reason":"Convert Stage 4's structured list of title/signal/confirm/invalidation records to the Builder's heading/text/points contract without changing the underlying analysis."
+            "reason":"Normalize Stage 4 title/signal plus confirm/invalidation field aliases into the Builder's heading/text/points contract without changing the underlying analysis."
         }
     if isinstance(builder_fixture_doc.get("observation"),list):
         observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
