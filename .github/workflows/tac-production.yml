@@ -87,13 +87,32 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/tac-production.yml
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.github/workflows/tac-production.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
 
       - name: Install Python dependencies
         run: |
           python -m pip install --disable-pip-version-check beautifulsoup4 lxml jsonschema pandas yfinance pandas-market-calendars playwright
 
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
+      - name: Install Chromium system dependencies and restore browser if needed
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+        run: |
+          python -m playwright install-deps chromium
+          if [ "$PLAYWRIGHT_CACHE_HIT" != "true" ]; then
+            python -m playwright install chromium
+          else
+            echo "Playwright Chromium restored from cache."
+          fi
 
       - name: Compile main production modules
         env:
@@ -475,6 +494,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/tac-production.yml
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.github/workflows/tac-production.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Refresh main after Stage 1 handoff
         run: |
           set -euo pipefail
@@ -499,9 +528,16 @@ jobs:
               "stage2":state["stages"]["STAGE_2"]["status"],"stage3":state["stages"]["STAGE_3"]["status"]},indent=2))
           PY
       - name: Install Stage 2-3 dependencies after Stage 1 handoff
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: |
           python -m pip install --disable-pip-version-check beautifulsoup4 lxml jsonschema pandas yfinance pandas-market-calendars playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install-deps chromium
+          if [ "$PLAYWRIGHT_CACHE_HIT" != "true" ]; then
+            python -m playwright install chromium
+          else
+            echo "Playwright Chromium restored from cache."
+          fi
       - name: Wait for exact Run-scoped Stage 2 worker handoff
         if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' }}
         shell: bash
@@ -709,14 +745,38 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/tac-production.yml
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.github/workflows/tac-production.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('.github/workflows/tac-production.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
       - name: Install production dependencies
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: |
           python -m pip install --disable-pip-version-check beautifulsoup4 lxml jsonschema pandas yfinance pandas-market-calendars playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install-deps chromium
+          if [ "$PLAYWRIGHT_CACHE_HIT" != "true" ]; then
+            python -m playwright install chromium
+          else
+            echo "Playwright Chromium restored from cache."
+          fi
           npm install --no-save playwright
           npx playwright install chromium
       - name: Resolve exact Run and accept Stage 4 worker submission
