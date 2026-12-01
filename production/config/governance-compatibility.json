@@ -159,7 +159,7 @@
         {
           "path": ".github/workflows/tac-production.yml",
           "from_blob_sha": "4fe039be82cd5d172f85d219e6896474ef72d5a9",
-          "to_blob_sha": "b916d545e06e681cec55ff01810be89f1d7fe8a3",
+          "to_blob_sha": "c1d1bd5fe3b0733db1fa019eecfe1c5ca3d305f2",
           "scope": "STAGE_5_ONLY",
           "reason": "Allow this exact Run's Stage 5 continuation when Stage 2 is PASS or PARTIAL while Stage 1/3/4 remain PASS; Stage 5 performs complete Stage 2 QA, derives PARTIAL, and skips Stage 6 when unresolved inputs remain. No schedule, branch allowlist, publication or QA-threshold change."
         },
