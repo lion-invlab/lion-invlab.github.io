@@ -183,7 +183,7 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
             row.get("evidence_source_name") or row.get("source_name") or name,
             url,
             row.get("verification_status") or row.get("market_data_status") or "OBSERVED",
-            row.get("published_at") or row.get("data_date"),
+            row.get("published_at"),
             row.get("checked_at_tw") or row.get("source_record_updated_at_tw") or checked_at,
         )
         if source:
@@ -228,7 +228,6 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         "strategy": market_sources((
             ("global_markets", ("那斯達克綜合指數", "費城半導體指數", "羅素2000指數")),
             ("bonds", ("2年期美債殖利率",)),
-            ("risk", ("vix", "fear_greed")),
         )),
     }
 
