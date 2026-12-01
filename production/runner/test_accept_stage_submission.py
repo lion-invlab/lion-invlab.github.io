@@ -131,7 +131,7 @@ class AcceptStageSubmissionTests(unittest.TestCase):
         self.assertEqual(state["stages"]["STAGE_4"]["status"], "SUBMITTED")
         self.assertEqual(state["stages"]["STAGE_4"]["attempt"], 2)
 
-    def test_stage4_corrected_submission_is_rejected_after_analysis_receipt(self):
+    def test_stage4_corrected_submission_after_pass_is_audited_and_reaccepted(self):
         mark_stage2_and_stage3_pass(self.run)
         artifact = self.run / "stage4-editorial-content.json"
         payload = {"run_id": self.context["run_id"],
@@ -139,11 +139,24 @@ class AcceptStageSubmissionTests(unittest.TestCase):
                    "trading_date": self.context["trading_date"]}
         put(artifact, payload)
         acceptor.accept_stage_submission(self.run, "STAGE_4")
-        put(self.run / "stage4-analysis-receipt.json", {"status": "PASS"})
+        receipt = self.run / "stage4-analysis-receipt.json"
+        put(receipt, {"status": "PASS", "revision": 1})
+        state_path = self.run / "run-state.json"
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        state = transition_state(state, stage="STAGE_4", expected_version=state["state_version"],
+            expected_status="SUBMITTED", new_status="PASS",
+            receipt_path=f"production/runs/{self.run.name}/stage4-analysis-receipt.json",
+            output_sha256="c"*64, now="2026-11-28T00:06:00Z")
+        put(state_path, state)
         payload["revision"] = 2
         put(artifact, payload)
-        with self.assertRaisesRegex(ValueError, "not safely recoverable"):
-            acceptor.accept_stage_submission(self.run, "STAGE_4")
+        result = acceptor.accept_stage_submission(self.run, "STAGE_4")
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "SUBMITTED")
+        self.assertEqual(state["stages"]["STAGE_4"]["status"], "SUBMITTED")
+        self.assertEqual(state["stages"]["STAGE_4"]["attempt"], 2)
+        self.assertEqual(len(state["revision_history"]), 1)
+        self.assertTrue((self.run / "stage4-revisions" / "revision-001.json").is_file())
 
     def test_stage4_rejects_wrong_run_identity(self):
         mark_stage2_and_stage3_pass(self.run)
