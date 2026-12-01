@@ -271,9 +271,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "69449e7c8128deb140b5d35d132846bc793f29a1",
-          "to_blob_sha": "bb94f96ff531ef57f30ce96f77f94903cc9970ba",
+          "to_blob_sha": "c7534b50d02884553196b7a876eb4cbda4cd19d0",
           "scope": "STAGE_5_ONLY",
-          "reason": "Normalize this Run's text-only Stage 4 five-layer payload into the approved Main Builder contract using directly mapped news and instrument evidence; preserve original Stage 4 editorial bytes, all source verification states, six political scan domains and three evidence-based scenarios in the Stage 5-only fixture. No Stage 1-4 rewrite, Builder/mother change or QA waiver."
+          "reason": "Normalize this Run's text-only Stage 4 five-layer payload into the approved Main Builder contract using exact allowlisted Stage 4 news URLs and exact manifest instrument/group mappings; preserve original Stage 4 editorial bytes, source verification states, six political scan domains and three Stage 5-only scenarios. No Stage 1-4 rewrite, Builder/mother change or QA waiver."
         }
       ],
       "approval": {
