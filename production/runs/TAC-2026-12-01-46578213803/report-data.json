@@ -383,9 +383,9 @@
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "S&P/ASX 200 (AXJO)",
         "source_page_fetched": true,
-        "close_value": 8929.0,
+        "close_value": 8929,
         "daily_change_percent": 1.08,
-        "history_close": 8929.0,
+        "history_close": 8929,
         "history_change": 1.08,
         "source_role": "PRIMARY",
         "checked_at_tw": "2026-12-01T13:12:43+08:00",
@@ -1016,7 +1016,7 @@
           "https://staging.fcontext.com/en/fear-and-greed"
         ],
         "source_page_fetched": true,
-        "close_value": 29.0,
+        "close_value": 29,
         "daily_change_percent": null,
         "history_close": 29,
         "score_value": 29,
@@ -1614,7 +1614,16 @@
       }
     ],
     "findings": [],
-    "no_material_change_note": "已完成六領域掃描。本次窗口內可核實的主要變化集中在OPEC+延後2027年產量基準決策，屬政策不確定性而非新減產措施；其餘五領域未取得足以確認新增重大政策已生效的原始證據。AI晶片出口監管爭議及地緣能源風險持續列入監測，但不作為本窗口新政策事件。"
+    "no_material_change_note": "已完成六領域掃描。本次窗口內可核實的主要變化集中在OPEC+延後2027年產量基準決策，屬政策不確定性而非新減產措施；其餘五領域未取得足以確認新增重大政策已生效的原始證據。AI晶片出口監管爭議及地緣能源風險持續列入監測，但不作為本窗口新政策事件。",
+    "checked_at": "2026-12-01T09:00:00+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ]
   },
   "news_window": {},
   "run_metadata": {
