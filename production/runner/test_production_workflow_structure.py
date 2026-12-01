@@ -5,9 +5,18 @@ workflow = Path(".github/workflows/tac-production.yml").read_text(encoding="utf-
 assert "  stage1-create-run:" in workflow
 assert "  stage2-and-stage3:" in workflow
 assert "  build-and-deliver:" in workflow
-assert "options: [new, validate, recover, rerun]" in workflow
-assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun')" in workflow
+assert "options: [new, validate, recover, rerun, amend]" in workflow
+assert "run_id:" in workflow
+assert "options: [STAGE_2, STAGE_4]" in workflow
+assert "reason:" in workflow
+assert "Prepare audited same-Run amendment" in workflow
+assert 'inputs.mode == \'amend\'' in workflow
+assert 'inputs.mode != \'amend\'' in workflow
+assert "prepare_stage_amendment.py --run-dir \"$RUN_DIR\" --stage \"$AMEND_STAGE\" --reason \"$AMEND_REASON\"" in workflow
+assert "(inputs.mode == 'new' || inputs.mode == 'recover' || inputs.mode == 'rerun' || inputs.mode == 'amend')" in workflow
 assert 'if mode not in ("new","recover","rerun"):' in workflow
+assert 'if [ "$DISPATCH_MODE" = "amend" ]; then' in workflow
+assert 'AMEND_STAGE: ${{ inputs.stage }}' in workflow
 assert 'if mode == "new":' in workflow
 stage1_start = workflow.index("  stage1-create-run:")
 stage2_start = workflow.index("  stage2-and-stage3:")

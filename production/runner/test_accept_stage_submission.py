@@ -5,6 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 import accept_stage_submission as acceptor
+import prepare_stage_amendment as amendment
 from run_state import initial_run_state, transition_state
 
 
@@ -61,8 +62,11 @@ class AcceptStageSubmissionTests(unittest.TestCase):
         self.run, self.context = make_run(self.root)
         self.patcher = patch.object(acceptor, "ROOT", self.root)
         self.patcher.start()
+        self.amendment_patcher = patch.object(amendment, 'ROOT', self.root)
+        self.amendment_patcher.start()
 
     def tearDown(self):
+        self.amendment_patcher.stop()
         self.patcher.stop()
         self.temp.cleanup()
 
@@ -148,6 +152,10 @@ class AcceptStageSubmissionTests(unittest.TestCase):
             receipt_path=f"production/runs/{self.run.name}/stage4-analysis-receipt.json",
             output_sha256="c"*64, now="2026-11-28T00:06:00Z")
         put(state_path, state)
+        amendment_result = amendment.prepare_amendment(
+            self.run, "STAGE_4", "correct editorial content after Stage 4 PASS"
+        )
+        self.assertEqual(amendment_result["reopened_stages"], ["STAGE_4", "STAGE_5", "STAGE_6"])
         payload["revision"] = 2
         put(artifact, payload)
         result = acceptor.accept_stage_submission(self.run, "STAGE_4")
@@ -155,7 +163,7 @@ class AcceptStageSubmissionTests(unittest.TestCase):
         self.assertEqual(result["status"], "SUBMITTED")
         self.assertEqual(state["stages"]["STAGE_4"]["status"], "SUBMITTED")
         self.assertEqual(state["stages"]["STAGE_4"]["attempt"], 2)
-        self.assertEqual(len(state["revision_history"]), 1)
+        self.assertEqual(len(state["amendment_history"]), 1)
         self.assertTrue((self.run / "stage4-revisions" / "revision-001.json").is_file())
 
     def test_stage4_rejects_wrong_run_identity(self):
