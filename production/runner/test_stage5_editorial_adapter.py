@@ -119,6 +119,47 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
             editorial["market_analysis"]["macro"]["sources"],
         )
 
+    def test_current_stage4_url_source_and_findings_schema_is_supported(self):
+        editorial = copy.deepcopy(self.editorial)
+        political_urls = [
+            "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+            "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+            "https://www.investing.com/news/stock-market-news/european-shares-gain-on-tech-boost-spain-election-optimism-5055112",
+        ]
+        editorial["market_analysis"]["political"] = {
+            "paragraphs": ["Current Stage 4 political analysis."],
+            "sources": political_urls,
+        }
+        editorial["political_scan"] = {
+            "domains_checked": list(DOMAINS),
+            "checked_at": CHECKED_AT,
+            "findings": [
+                {"domain": "us_policy", "status": "confirmed_development",
+                 "finding": "A legislative development remains pending final enactment.",
+                 "sources": [political_urls[0]]},
+                {"domain": "us_china", "status": "ongoing_scrutiny",
+                 "finding": "Congressional scrutiny continues.",
+                 "sources": [political_urls[1]]},
+                {"domain": "major_economies", "status": "market_expectation_not_official_decision",
+                 "finding": "This is a market expectation, not an official decision.",
+                 "sources": [political_urls[2]]},
+            ],
+        }
+        fixture = copy.deepcopy(self.fixture)
+        receipt = normalize_stage4_editorial_for_builder(
+            fixture, editorial, self.manifest, CHECKED_AT, self.observations
+        )
+        self.assertEqual(receipt["political_findings"], 3)
+        self.assertEqual(fixture["political_scan"]["domains_checked"], list(DOMAINS))
+        self.assertEqual(
+            {item["classification"] for item in fixture["political_scan"]["findings"]},
+            {"confirmed_development", "ongoing_scrutiny", "market_expectation_not_official_decision"},
+        )
+        self.assertEqual(
+            {item["source_url"] for item in fixture["political_scan"]["findings"]},
+            set(political_urls),
+        )
+
     def test_every_layer_source_has_a_real_url_status_and_timestamp(self):
         fixture, _ = self.build()
         allowed_status = {
