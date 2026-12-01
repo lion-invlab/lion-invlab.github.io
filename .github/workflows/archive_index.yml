@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: tac-history-archive
@@ -49,6 +51,7 @@ jobs:
           echo "report_date=$(cat /tmp/tac-report-date.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Update archive on latest main
+        id: archive
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,8 +100,27 @@ jobs:
           git add history/
           if git diff --cached --quiet; then
             echo "No archive changes required."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Archive TAC report ${ARCHIVE_DATE}"
           git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
+
+      - name: Configure GitHub Pages
+        if: steps.archive.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload site with archived report
+        if: steps.archive.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+          name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Deploy site with updated history
+        if: steps.archive.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
