@@ -516,7 +516,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'amend' }}
         shell: bash
         env:
-          AMEND_STAGE: ${{ inputs.stage }}
+          AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || inputs.stage || github.event.inputs.stage || '' }}
           AMEND_REASON: ${{ inputs.reason }}
         run: |
           set -euo pipefail
