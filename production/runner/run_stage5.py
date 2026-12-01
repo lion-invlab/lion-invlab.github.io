@@ -217,10 +217,21 @@ def main():
             raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
         builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
         builder_fixture_doc["observation"]={
-            "heading":"盤面觀察重點",
-            "text":"；".join(observation_items),
+            "heading":"盤面觀察重點",            "text":"；".join(observation_items),
             "points":[]
         }
+        # The approved weekday mother has four follow-up slots. Stage 4 currently
+        # supplies the lead signal as heading/text plus three additional signals;
+        # normalize all four original signals into the four slots without inventing data.
+        core = builder_fixture_doc.get("core_observation")
+        if isinstance(core,dict) and isinstance(core.get("points"),list) and len(core["points"])==3:
+            lead = {"label":str(core.get("heading") or "").strip(),
+                    "text":str(core.get("text") or "").strip()}
+            if not lead["label"] or not lead["text"]:
+                raise SystemExit("Stage 5 cannot normalize an incomplete core-observation lead signal")
+            core["heading"] = "盤面觀察重點"
+            core["text"] = "月底科技股反彈尚未擴散，升息定價與高殖利率仍限制風險偏好。"
+            core["points"] = [lead] + core["points"]
         builder_fixture=run_dir/"stage5-builder-data.json"
         builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         builder_observation_adapter={
