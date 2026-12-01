@@ -53,3 +53,7 @@ Stage 2 凍結行情與 FedWatch、Stage 3 行事曆／財報投影、同一 Run
 - 編輯內容至少包含 run_id、report_date、trading_date、market_snapshot_sha256、research_bundle_sha256。worker 提交同一 Run 的編輯內容後，由 Main GitHub workflow 呼叫 `accept_stage_submission.py --stage STAGE_4`，只確認 Stage 3 已完成及 Run／日期相符，隨即由唯一 state writer 將 Stage 4 更新為 SUBMITTED；快照／Research Bundle／內容完整性與品質檢查全部交由 Stage 5 QA，不在 Stage 4 acceptance 重複執行。檔案 SHA 可留作紀錄，不作額外交接 Gate。
 - Stage 4 editorial JSON commit message 可使用 `[tac-stage4-submit:<run_id>]` 作為稽核標籤，但它不是 Workflow 觸發器。正式排程的同一 workflow run 會在 Stage 3 完成後等待該檔案，並由 handoff acceptor 寫入 Stage 4 SUBMITTED 狀態及 SHA，再自動執行 Stage 4–6。
 - Stage 4 Runner 讀取本階段 WR，並處理研究包、行情快照及內容後，寫出 stage4-analysis-receipt.json，再將 Stage 4 由 SUBMITTED 改為 PASS、Stage 5 設為 READY。Stage 3 資料未交付或 Run／日期不符時，不得把不完整內容交給 Stage 5。ChatGPT worker 不得自行推進 PASS。
+
+
+## Stage 4 → Stage 5 固定交付契約（v1.0）
+開工前必須完整讀取 `production/contracts/STAGE4_STAGE5_HANDOFF.md`。該文件是 Stage 4 編輯 JSON 的唯一 canonical schema。開始新聞研究前，先建立符合 schema 的資料骨架；每則新聞都必須保留原始發布時間、來源時區、台北換算時間及查核時間。來源時區未標示時，`published_at_tw` 必須使用 `無法換算（原文未標示時區）`，不得自行推定。五層分析每筆來源必須使用 `label`、`url`、`status`，並具 `published_at` 或 `checked_at`。截止時間一律使用 `YYYY-MM-DD HH:MM` 台北時間。交付前逐欄確認 5 則焦點新聞、10 則頭條、三段總結、五層分析、政治掃描及 Run／SHA 綁定均符合契約；不得將 Builder 的欄位要求留待 Stage 5 才發現。
