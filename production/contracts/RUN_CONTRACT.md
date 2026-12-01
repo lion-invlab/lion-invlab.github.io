@@ -15,7 +15,7 @@
 - Exactly one authoritative file: production/runs/<run_id>/run-state.json.
 - run-state includes schema_version, state_version, run_id, production_date, report_date, trading_date, main_commit_sha, workflow_run_id, created_at, updated_at, current_stage, last_passed_stage, overall_status, and a six-entry stages object.
 - Each stage entry includes status, attempt, started_at, completed_at, input_sha256, output_sha256, receipt_path, error_code, lease_owner and lease_expires_at.
-- Stage statuses: NOT_STARTED, READY, RUNNING, SUBMITTED, PASS, DEFERRED, PARTIAL, FAILED, SKIPPED. Only Stage 2 and Stage 4 (ChatGPT-owned submissions) may use SUBMITTED. Only Stage 2 and Stage 5 may use PARTIAL. Stage 5 PARTIAL must set Stage 6 SKIPPED.
+- Stage statuses: NOT_STARTED, READY, RUNNING, SUBMITTED, PASS, DEFERRED, PARTIAL, FAILED, SKIPPED. Only Stage 2 and Stage 4 (ChatGPT-owned submissions) may use SUBMITTED. Only Stage 2 and Stage 5 may use PARTIAL. Stage 5 PARTIAL preserves its PARTIAL status and unlocks Stage 6 READY for Main Preview review delivery.
 - Overall statuses: RUNNING, PARTIAL, FAILED, REVIEW_READY, AWAITING_APPROVAL, PUBLISHED. Stage 5 PASS means REVIEW_READY; Stage 6 PASS means AWAITING_APPROVAL; it never means PUBLISHED. DELIVERED_AND_PUBLICLY_VERIFIED is the Stage 6 receipt status, not a separate overall state.
 - Initial state is created atomically with Stage 1 handoff: Stage 1=PASS, Stage 2=READY, Stage 3–6=NOT_STARTED.
 - Legal sequence:
@@ -23,7 +23,7 @@
   2. Stage 2 PASS/PARTIAL → Stage 3 READY → RUNNING → PASS.
   3. Stage 3 PASS → Stage 4 READY → RUNNING → SUBMITTED; Stage 4 assembles editorial content for Stage 5, then marks its handoff complete.
   4. Stage 4 PASS → Stage 5 READY → RUNNING → PASS or PARTIAL.
-  5. Stage 5 PASS → Stage 6 READY → RUNNING → PASS; Stage 5 PARTIAL → Stage 6 SKIPPED.
+  5. Stage 5 PASS or PARTIAL → Stage 6 READY → RUNNING → PASS. A Stage 5 PARTIAL delivery keeps QA and overall Run status PARTIAL; only Stage 5 PASS with Stage 2 PASS may result in overall AWAITING_APPROVAL.
 - Every transition increments state_version and records the exact input/output SHA and receipt path. A consumer cannot start until its required upstream stage has a valid receipt and the state transition has made it READY.
 - A RUNNING claim includes lease_owner and lease_expires_at. Expired leases may be reclaimed only after checking the last worker attempt and exact Run artifacts; a live lease cannot be stolen. DEFERRED means prerequisites are absent or a worker is not yet eligible; it is not a failure and must not disable the worker.
 - Recovery from FAILED requires an explicit recovery transition to READY for that same Run. PARTIAL is a terminal outcome and cannot be reopened. Retry/resume preserves run_id; explicit rerun creates a new run_id.
@@ -35,13 +35,13 @@
 - Stage 1–4 must each read the complete UTF-8 contents of their own Stage WR before beginning work. A missing, empty or unreadable WR prevents that Stage from starting.
 - Stage 1–4 do not perform cross-stage WR SHA pinning, WR receipt-chain verification, worker attestations, or repeated upstream SHA checks.
 - Stage 1–4 hand off the actual Run-scoped data files using run_id, report_date and trading_date. Missing data is carried forward with its real status for Stage 5 QA; it is not fabricated or silently replaced.
-- Stage 5 reads its complete WR and performs the single comprehensive data, content, HTML, visual and interaction QA. Stage 6 reads its complete WR and delivers only a Stage 5 REVIEW_READY artifact.
+- Stage 5 reads its complete WR and performs the single comprehensive data, content, HTML, visual and interaction QA. Stage 6 reads its complete WR and delivers same-Run Stage 5 REVIEW_READY or PARTIAL artifacts to Main Preview; PARTIAL must remain clearly marked and does not become approval-ready.
 - Stage receipts are concise records of the actual Stage result and output locations. They are not additional WR-preflight or cross-stage approval layers.
 - Run-scoped artifacts must never be reused across different Run IDs. User-provided screenshots are valid only for the current report date and exact Run; each image field retains its own evidence file and evidence hash.
 
 ## Run completion and publication
 
 - REVIEW_READY means report content and required QA passed.
-- Stage 6 receipt status DELIVERED_AND_PUBLICLY_VERIFIED means Stage 6 has committed the exact three Preview files, remote bytes and Git blob SHAs were verified, Pages deployment completed for the exact payload commit, and the public Preview URL was opened and checked. The overall Run state remains AWAITING_APPROVAL.
+- Stage 6 receipt status DELIVERED_AND_PUBLICLY_VERIFIED means Stage 6 has committed the exact three Preview files, remote bytes and Git blob SHAs were verified, Pages deployment completed for the exact payload commit, and the public Preview URL was opened and checked. The overall Run state is AWAITING_APPROVAL only when Stage 2 and Stage 5 are both PASS; if either is PARTIAL, the overall Run state remains PARTIAL.
 - AWAITING_APPROVAL is the final automated state. It is not authorization to update index.html or archive formal history.
 - PUBLISHED requires separate user approval for the exact report_date and Preview version, followed by formal homepage and archive completion.
