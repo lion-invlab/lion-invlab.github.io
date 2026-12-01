@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-01",
+  "run_id": "TAC-2026-12-01-46524408951",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-01-46524408951/review.html",
+    "workflow_run_id": "46524408951",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-01-rerun-review.html",
+    "qa": "preview/main/2026-12-01-rerun-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-01-rerun-review.delivery.json"
+  },
+  "html": {
+    "sha256": "12be36fc68a71fa120a191b0397e00c87e81e43eaf83d0bfd33b92433f3978aa",
+    "git_blob_sha": "a22a40de29b2139967ca30443d84b62051ba3b49"
+  },
+  "qa": {
+    "sha256": "b54bc350fd069dfd8e52a61d3cfa48d830cc1c9e40774751004f6dcbebb147c3",
+    "source_qa_sha256": "92e234bd0eeba6bc51202d6486380f5497300e05f400c8ea29a9e90c3eeadede"
+  },
+  "builder_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3812,
+    "rules_text_loaded": true,
+    "wr_sha256": "b0bb1c9602d5f6e8ec0bb00bdd401c016c65fdd8a8cd7d11727290b22efff9e2",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-01-46524408951",
+      "baseline_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/MASTER_WR.md",
+        "production/config/builder-approval.json",
+        "production/contracts/HANDOFF_CONTRACT.md",
+        "production/contracts/RUN_CONTRACT.md",
+        "production/input/market-history-web-observations.schema.json",
+        "production/input/market-screenshot-observations.schema.json",
+        "production/runner/accept_stage_submission.py",
+        "production/runner/build_market_source_verification_manifest.py",
+        "production/runner/build_review_html.py",
+        "production/runner/build_stage2_receipt.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/run_stage6.py",
+        "production/runner/run_state.py",
+        "production/runner/stage2_market_fixture_bootstrap.py",
+        "production/runner/stage2_screenshot_inputs.py",
+        "production/runner/test_accept_stage_submission.py",
+        "production/runner/test_production_workflow_structure.py",
+        "production/runner/test_run_state.py",
+        "production/runner/test_stage2_field_provenance.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/runner/validate_mother_dom_contract.py",
+        "production/runner/validate_review_artifact.py",
+        "production/runner/visual_regression.mjs",
+        "production/stages/STAGE_2_MARKET.md",
+        "production/stages/STAGE_5_RENDER_QA.md",
+        "production/stages/STAGE_6_DELIVERY.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "bd8fe7886c50b9bb809bcc51a49cff6cc2f80345",
+          "to": "3942d7caeffd8e2723bb2fb5e049713d2f0cc0a9"
+        },
+        "production/stages/STAGE_2_MARKET.md": {
+          "from": "69e9f1a7dd76a7066697263693a2bcc48fddc8a1",
+          "to": "9c4e16070ee271b9b2c7b1eb8a2ffff36a06973c"
+        },
+        "production/stages/STAGE_5_RENDER_QA.md": {
+          "from": "86170e864846752736ad2e00e2d9588c97f96744",
+          "to": "07f9a268bf80b667c3f3220a0550b9c82fee29f6"
+        },
+        "production/stages/STAGE_6_DELIVERY.md": {
+          "from": "ac4631052a91f4c64168e3127bd6f10012711500",
+          "to": "0aa2a694ee2751eff1ac0df35d6c6c1856316835"
+        },
+        "production/contracts/HANDOFF_CONTRACT.md": {
+          "from": "00e5bc0a2b71e42504dcb46196b29c75c49e8d68",
+          "to": "2602fe8f48433183ff19ba604ad51c218aeaa025"
+        },
+        "production/contracts/RUN_CONTRACT.md": {
+          "from": "7cf15005b150949d73f24e0d62b2dfcd9a812fc0",
+          "to": "2cee31f5a47bdf6ecda4ff71d157a4faccd7203f"
+        },
+        "production/input/market-screenshot-observations.schema.json": {
+          "from": "3a13eec4a0db36c0d4ca730afb5c941b16ab0d96",
+          "to": "9a97d296aa603dc3b23a9f04380209fd25318224"
+        },
+        "production/config/builder-approval.json": {
+          "from": "5d09aaa16752fcc6e62f394322683804dc8f9894",
+          "to": "6a3104ade29442f237ce175ddca42edb96acb08c"
+        },
+        "production/runner/run_state.py": {
+          "from": "6bbdb9e6f9e4d730b79a6fac6ef9726dcad0db1a",
+          "to": "5b0371e5d7ac766c907d465436a848e68be4c61e"
+        },
+        "production/runner/accept_stage_submission.py": {
+          "from": "d479e8d3d6c8a0a29afcefe5e9f4739c2f9dec3a",
+          "to": "4827efc3877ea12c5e91c5f39388a31bb91c3962"
+        },
+        "production/runner/test_accept_stage_submission.py": {
+          "from": "1653ffb936b31c770d9e315b12185625eddbb457",
+          "to": "d247aea20e19e68cdd4deda96ab6ca34dbb0ee1d"
+        },
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "dba9b664d9b99cf3114f68d1cdd407fcb38d3675",
+          "to": "3d160415d2d62ea9b13d6d2c636baa56660e388f"
+        },
+        "production/runner/test_run_state.py": {
+          "from": "2df8e4480fd128b6880b2db7a064b3979b69a6dd",
+          "to": "60f3bbd0f0fd6d97392e0c0592086a2ec45976db"
+        },
+        "production/runner/test_stage2_field_provenance.py": {
+          "from": "45a66bcf2609b911526f3bfd3b35a9b8541281f8",
+          "to": "faf43373ec35727ec8b91661e422bcb9cfa32b40"
+        },
+        "production/input/market-history-web-observations.schema.json": {
+          "from": "37e72fad891db01e1819dfa676a4c71306c22746",
+          "to": "427903b36b423e9d23a04fb7a9039360be1203b1"
+        },
+        "production/runner/stage2_screenshot_inputs.py": {
+          "from": "6e376ecbf862c1be090aaacab06dbc22e40f95aa",
+          "to": "88c92a57445be05abcb12ba6e0db00bd07b4187f"
+        },
+        "production/runner/stage2_market_fixture_bootstrap.py": {
+          "from": "13df8c2313e49ffe4172474622294f238becf916",
+          "to": "f0278b1d3a58d6960a6e3febec4c8f357d4cc164"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "47f36a3b078d7449ff0fe6326066a0e0d048373b",
+          "to": "8aff8bae125fde3acc45c9d1aa63a1edd3952992"
+        },
+        "production/runner/build_stage2_receipt.py": {
+          "from": "ec7f907cad9456c144149f1691974c8f8ae0b04f",
+          "to": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3"
+        },
+        "production/runner/build_market_source_verification_manifest.py": {
+          "from": "8c57b29b9f04e41316efbee404138708467bac83",
+          "to": "3997237cf92570fd8f8ec5c0c48ba75c346ac781"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "69449e7c8128deb140b5d35d132846bc793f29a1",
+          "to": "bda4bf612a6a403270007c0ad6b198467122a990"
+        },
+        "production/runner/run_stage6.py": {
+          "from": "b0a8007a5113d03f412385d6b9ada490ca15de46",
+          "to": "e86d04f93c59287cfd04225ea05e82c8dac7548b"
+        },
+        "production/runner/validate_mother_dom_contract.py": {
+          "from": "3e8cb5d0e81c5c9f98492eb65904550f3f10bf2e",
+          "to": "0d470585f72151b8c66ec5038aad24357de1648b"
+        },
+        "production/runner/validate_review_artifact.py": {
+          "from": "bc9920452bf075e862cf257796d1abdf71525195",
+          "to": "0027a6a3754d8ce717e352a85c6e83d4eacf08ed"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "39a1483b34bceba1e3b17c4382dd74c9e996157b",
+          "to": "e28a50d1715dfc2b104234f5657bb2fc61f4e486"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "5bbeefbe1d19e405397d86ea40ecaf43f8b3c44d",
+          "to": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88"
+        },
+        "production/runner/build_review_html.py": {
+          "from": "89cedbb36ec75628c813291adf1bd025c589266e",
+          "to": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "4fe039be82cd5d172f85d219e6896474ef72d5a9",
+          "to": "941c4f9250ee2648432a90d6b11f826139ce4abb"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-01",
+        "evidence": "User explicitly instructed that Stage 5 PARTIAL must still be delivered through Stage 6 to produce a Main Preview for review and correction. This exact-Run compatibility authorizes only the listed Stage 5/6 handoff, delivery rules and runner changes; it does not authorize any Stage 1-4 rerun, formal homepage publication, or history archive update."
+      }
+    },
+    "wr_git_blob_sha": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+    "stage1_pinned_git_blob_sha": "ac4631052a91f4c64168e3127bd6f10012711500",
+    "stage1_pinned_commit": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d"
+  },
+  "stage5_receipt_sha256": "216b027d8203658633df98aa085e4c335f48d920b1b4337e46c107fd0d824cf4",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
