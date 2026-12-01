@@ -221,7 +221,7 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
             ("sectors", ("XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY")),
             ("bonds", ("2年期美債殖利率", "10年期美債殖利率", "30年期美債殖利率")),
             ("fx", ("美元指數", "美元／日圓")),
-            ("risk", ("vix", "fear_greed")),
+            ("risk", ("vix", "fear_greed", "move")),
             ("energy", ("WTI原油期貨", "Brent原油期貨")),
             ("metals", ("黃金期貨 GC", "白銀期貨 SI")),
         )),
