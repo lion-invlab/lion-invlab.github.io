@@ -283,7 +283,9 @@ def main():
     )
     assert move_screenshot_row["verification_status"] == "VERIFIED"
     assert move_screenshot_row["evidence_source_role"] == "USER_SCREENSHOT"
-    assert move_screenshot_row["evidence_source_name"] == "TradingView ICE:MOVE"
+    assert move_screenshot_row["evidence_source_url"] == tv_url
+    # Screenshot evidence must not be mislabeled as a TradingView historical-page read.
+    assert move_screenshot_row["evidence_source_name"] == move_source_for_screenshot["name"]
 
     print("PASS: screenshot-only fields are accepted without claiming a browser page read")
     print("PASS: MOVE Investing.com read failure remains pending until a cited, date-matched TradingView backup is supplied")
