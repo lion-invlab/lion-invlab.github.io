@@ -225,6 +225,61 @@ def main():
     assert move_manifest_row["evidence_source_role"] == "BACKUP_1"
     assert move_manifest_row["browser_observation_record"]["primary_attempt"]["source_url"] == move_source["url"]
 
+    # A current-run MOVE screenshot on the explicitly approved TradingView URL
+    # must remain VERIFIED through the manifest builder, without claiming a page read.
+    move_source_for_screenshot = copy.deepcopy(move_source)
+    move_source_for_screenshot["approved_backup_urls"] = [tv_url]
+    move_screenshot_observation = {
+        "status": "VERIFIED",
+        "source_url": tv_url,
+        "evidence_source_url": tv_url,
+        "source_role": "USER_SCREENSHOT",
+        "source_type": "USER_PROVIDED_SCREENSHOT",
+        "target_date": move_source["data_date"],
+        "observed_date": move_source["data_date"],
+        "instrument_identity": "ICE BofAML U.S. Bond Market Option Volatility Estimate Index (ICE:MOVE)",
+        "instrument_identity_status": "VERIFIED",
+        "field_mapping_status": "VERIFIED",
+        "observed_value": move_source["close_value"],
+        "observed_change": move_source["daily_change_percent"],
+        "observed_value_field": "Close",
+        "observed_change_field": "Change %",
+        "display_value_match": True,
+        "display_change_match": True,
+        "read_method": "USER_PROVIDED_SCREENSHOT",
+        "provenance": "CURRENT_USER_PROVIDED_SCREENSHOT",
+        "read_status": "USER_PROVIDED_SCREENSHOT_CONFIRMED",
+        "source_page_fetched": False,
+        "finished_at_utc": "2026-11-23T14:00:00Z",
+        "field_evidence": {
+            "close": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
+                      "field_name": "Close", "value": move_source["close_value"], "observed_date": move_source["data_date"]},
+            "change": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
+                       "field_name": "Change", "value": -0.93, "observed_date": move_source["data_date"]},
+            "change_percent": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
+                               "field_name": "Change %", "value": move_source["daily_change_percent"], "observed_date": move_source["data_date"]},
+        },
+    }
+    move_screenshot_result = verification_fields(
+        move_source_for_screenshot, data["risk"]["move"]["display"],
+        data["risk"]["move"]["change_display"], move_screenshot_observation, "risk", "move"
+    )
+    assert move_screenshot_result["verification_status"] == "VERIFIED"
+    assert move_screenshot_result["market_data_status"] == "VERIFIED"
+    assert move_screenshot_result["source_page_fetched"] is False
+    assert move_screenshot_result["browser_observation_record"]["evidence_source_url"] == tv_url
+    assert move_screenshot_result["browser_observation_record"]["evidence_method"] == "USER_PROVIDED_SCREENSHOT"
+    move_screenshot_manifest = build_manifest(
+        data, data["report_date"], {("risk", "move"): move_screenshot_observation}
+    )
+    move_screenshot_row = next(
+        row for row in move_screenshot_manifest["rows"]
+        if row["group"] == "risk" and row["name"] == "move"
+    )
+    assert move_screenshot_row["verification_status"] == "VERIFIED"
+    assert move_screenshot_row["evidence_source_role"] == "USER_SCREENSHOT"
+    assert move_screenshot_row["evidence_source_name"] == "TradingView ICE:MOVE"
+
     print("PASS: screenshot-only fields are accepted without claiming a browser page read")
     print("PASS: MOVE Investing.com read failure remains pending until a cited, date-matched TradingView backup is supplied")
     print("PASS: mixed screenshot/history-page fields retain independent provenance")
