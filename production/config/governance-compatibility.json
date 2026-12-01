@@ -354,9 +354,19 @@
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry."
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor."
       },
-      "purpose": "Permit the exact 2026-12-02 Run to execute Stage 5 using the merged Stage 4 schema compatibility adapter while preserving its immutable Stage 1-4 evidence and all QA gates."
+      "purpose": "Permit the exact 2026-12-02 Run to execute Stage 5 using the merged Stage 4 schema compatibility adapter while preserving its immutable Stage 1-4 evidence and all QA gates.",
+      "amendments": [
+        {
+          "date": "2026-12-02",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "118992409cf28c0a862d45b5bb6f9d3eb7e24f68",
+          "new_to_blob_sha": "56c003effe33cee25f83dc69f156e827e2cbe66e",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Merge PR #392 after all Main production validation checks passed. Accept Stage 4 confirm_condition/invalidation_condition field names alongside legacy confirm/invalidation aliases, preserving the original signal/confirmation/invalidation text in the Builder's structured core-observation points. Regression tests cover both schemas and reject incomplete records. No Stage 1-4 evidence, Stage 5 QA threshold, Stage 6 authorization, schedule, or formal homepage is changed."
+        }
+      ]
     }
   ],
   "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
