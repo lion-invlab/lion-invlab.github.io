@@ -34,7 +34,7 @@ jobs:
           import os, re
           from datetime import date
           body=os.environ.get("COMMENT_BODY","").strip()
-          match=re.fullmatch(r"/tac-start (\\d{4}-\\d{2}-\\d{2})", body)
+          match=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
           if not match:
               raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
           report_date=match.group(1)
