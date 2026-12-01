@@ -510,6 +510,29 @@ def main():
         raise SystemExit("Stage 5 cannot normalize news_cutoff_taipei to Taipei wall-clock time: "+str(exc))
     normalized_news_cutoff=cutoff_dt.strftime("%Y-%m-%d %H:%M")
     builder_fixture_doc["news_cutoff_taipei"]=normalized_news_cutoff
+    builder_news_publication_adapter={"status":"NOT_REQUIRED","normalized_items":[]}
+    for news_key in ("focus_news","headlines"):
+        for index,item in enumerate(builder_fixture_doc.get(news_key) or []):
+            if str(item.get("published_at_tw") or "").strip():
+                continue
+            source_published=str(item.get("published_at") or "").strip()
+            if not source_published:
+                raise SystemExit(f"Stage 5 cannot derive {news_key}[{index}] Taipei publication time: source published_at is missing")
+            try:
+                published_dt=datetime.fromisoformat(source_published.replace("Z","+00:00"))
+                if published_dt.tzinfo is None:
+                    raise ValueError("source published_at must include an explicit UTC offset")
+                taipei_dt=published_dt.astimezone(ZoneInfo("Asia/Taipei"))
+            except ValueError as exc:
+                raise SystemExit(f"Stage 5 cannot normalize {news_key}[{index}] publication timestamp: {exc}")
+            item["published_at_tw"]=taipei_dt.strftime("%Y-%m-%d %H:%M")
+            offset=published_dt.strftime("%z")
+            source_timezone=("Asia/Taipei" if offset=="+0800" else ("UTC" if offset in ("+0000","-0000") else "UTC"+published_dt.strftime("%z")[:3]+":"+published_dt.strftime("%z")[3:]))
+            item["published_at_source"]=published_dt.strftime("%Y-%m-%d %H:%M")
+            item["source_timezone"]=source_timezone
+            builder_news_publication_adapter["normalized_items"].append(f"{news_key}[{index}]")
+    if builder_news_publication_adapter["normalized_items"]:
+        builder_news_publication_adapter["status"]="APPLIED"
     builder_news_cutoff_adapter={
         "status":"APPLIED" if normalized_news_cutoff!=raw_news_cutoff else "NOT_REQUIRED",
         "source_value":raw_news_cutoff,
@@ -615,6 +638,7 @@ def main():
       "builder_approval":builder_approval,
       "builder_observation_adapter":builder_observation_adapter,
       "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
+      "builder_news_publication_adapter":builder_news_publication_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
