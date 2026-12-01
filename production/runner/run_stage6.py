@@ -35,14 +35,15 @@ def gh(args:list[str],env:dict)->dict:
 def validate_stage5_handoff(stage5:dict, qa_doc:dict, render_doc:dict, context:dict,
                             html_sha256:str, render_sha256:str, stage4_doc:dict,
                             stage4_sha256:str)->None:
-    if (stage5.get("status")!="REVIEW_READY" or stage5.get("run_id")!=context.get("run_id")
+    expected_qa_status = "REVIEW_READY" if stage5.get("status") == "REVIEW_READY" else "PARTIAL"
+    if (stage5.get("status") not in {"REVIEW_READY", "PARTIAL"} or stage5.get("run_id")!=context.get("run_id")
             or stage5.get("report_date")!=context.get("report_date")
             or stage5.get("trading_date")!=context.get("trading_date")):
-        raise ValueError("Stage 6 requires same-Run Stage 5 REVIEW_READY with exact dates")
-    if (qa_doc.get("status")!="REVIEW_READY" or qa_doc.get("run_id")!=context.get("run_id")
+        raise ValueError("Stage 6 requires same-Run Stage 5 REVIEW_READY or PARTIAL with exact dates")
+    if (qa_doc.get("status")!=expected_qa_status or qa_doc.get("run_id")!=context.get("run_id")
             or qa_doc.get("report_date")!=context.get("report_date")
             or qa_doc.get("trading_date")!=context.get("trading_date")):
-        raise ValueError("QA sidecar is not a same-Run/date REVIEW_READY artifact")
+        raise ValueError("QA sidecar is not a same-Run/date artifact matching Stage 5 status")
     if (stage5.get("html_sha256")!=html_sha256
             or stage5.get("render_manifest_sha256")!=render_sha256):
         raise ValueError("Stage 5 artifact SHA handoff mismatch")
@@ -86,11 +87,12 @@ def validate_existing_preview_triplet(worktree:Path, report_path:str, qa_path:st
     if (delivery_doc.get("formal_homepage_modified") is not False
             or delivery_doc.get("history_archive_modified") is not False):
         raise SystemExit("existing preview receipt does not prove protected paths unchanged; refusing replacement")
-    if (qa_doc.get("status")!="REVIEW_READY" or qa_doc.get("run_id")!=expected_run
+    if (qa_doc.get("status") not in {"REVIEW_READY", "PARTIAL"} or qa_doc.get("run_id")!=expected_run
             or qa_doc.get("report_date")!=expected_date):
         raise SystemExit("existing QA sidecar is not bound to the same Run/date; refusing replacement")
     qa_delivery=qa_doc.get("delivery") or {}
     if (qa_delivery.get("status")!="DELIVERED_AND_PUBLICLY_VERIFIED"
+            or delivery_doc.get("stage5_status", qa_doc.get("status"))!=qa_doc.get("status")
             or qa_delivery.get("run_id")!=expected_run
             or qa_delivery.get("html_sha256")!=sha(html_raw)
             or qa_delivery.get("public_url_verified") is not True):
@@ -122,10 +124,10 @@ def main():
     state_path=run_dir/"run-state.json"
     state=json.loads(state_path.read_text(encoding="utf-8"))
     validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_5"]["status"]!="PASS":
-        raise SystemExit("Stage 6 requires Stage 5 PASS in the authoritative Run state")
-    if state["stages"]["STAGE_6"]["status"]=="FAILED":
-        state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="FAILED",new_status="READY",recovery=True)
+    if state["stages"]["STAGE_5"]["status"] not in {"PASS", "PARTIAL"}:
+        raise SystemExit("Stage 6 requires Stage 5 PASS or PARTIAL in the authoritative Run state")
+    if state["stages"]["STAGE_6"]["status"] in {"FAILED", "SKIPPED"}:
+        state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status=state["stages"]["STAGE_6"]["status"],new_status="READY",recovery=True)
     elif state["stages"]["STAGE_6"]["status"]=="DEFERRED":
         state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="DEFERRED",new_status="READY")
     if state["stages"]["STAGE_6"]["status"]!="READY":
@@ -170,7 +172,7 @@ def main():
                 raise SystemExit(f"dated preview target already exists: {path}; refusing overwrite")
         (worktree/report_path).write_bytes(html_raw)
         qa_doc["delivery"]={"status":"PAGES_DEPLOY_PENDING","branch":"main","path":report_path,
-            "run_id":context["run_id"],"html_sha256":sha(html_raw)}
+            "run_id":context["run_id"],"html_sha256":sha(html_raw),"stage5_status":stage5.get("status")}
         qa_bytes=(json.dumps(qa_doc,ensure_ascii=False,indent=2)+"\n").encode()
         (worktree/qa_path).write_bytes(qa_bytes)
         render=json.loads((run_dir/"render-manifest.json").read_text(encoding="utf-8"))
@@ -178,6 +180,7 @@ def main():
         if not builder_blob:raise SystemExit("render-manifest missing Builder blob SHA")
         delivery={
             "schema_version":"1.0","status":"PAGES_DEPLOY_PENDING","report_date":report_date,"run_id":context["run_id"],
+            "stage5_status":stage5.get("status"),
             "source":{"repository":REPO,"branch":"main","run_path":str(html.relative_to(ROOT)),
                 "workflow_run_id":context.get("workflow_run_id"),"workflow_run_attempt":context.get("workflow_run_attempt"),
                 "trigger_commit_sha":context.get("main_commit_sha")},
@@ -285,7 +288,7 @@ def main():
             "html_sha256":sha(html_raw),"qa_sha256":sha(qa_final),
             "delivery_receipt_sha256":sha((worktree/delivery_path).read_bytes()),
             "delivered_at_utc":datetime.now(timezone.utc).isoformat()}
-        final_receipt["overall_status"]="AWAITING_APPROVAL"
+        final_receipt["overall_status"]=("PARTIAL" if stage5.get("status")=="PARTIAL" or state["stages"]["STAGE_2"]["status"]=="PARTIAL" else "AWAITING_APPROVAL")
         final_receipt_path=run_dir/"stage6-delivery-receipt.json"
         write_json(final_receipt_path,final_receipt)
         state=json.loads(state_path.read_text(encoding="utf-8"))
