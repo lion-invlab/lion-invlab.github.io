@@ -7,7 +7,6 @@ values. Screenshot values are immutable inputs and take precedence field by fiel
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -25,15 +24,6 @@ FIELD_NAMES = {
     "score": {"score", "fear & greed", "恐懼貪婪指數", "指數分數", "current score", "current_score"},
     "band": {"band", "rating", "情緒區間", "評級", "current band", "current_band"},
 }
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
 
 
 def _captured_taipei_date(value: str, key: tuple[str, str], field: str) -> str:
@@ -137,8 +127,8 @@ def apply_screenshot_values_to_fixture(fixture: dict, screenshot_inputs: dict) -
         source["screenshot_observation_applied_at"] = row["captured_at"]
         source["screenshot_evidence"] = {
             field: {
-                "evidence_path": evidence["evidence_path"],
-                "evidence_sha256": evidence["evidence_sha256"],
+                "evidence_path": evidence.get("evidence_path"),
+                "evidence_sha256": evidence.get("evidence_sha256"),
                 "captured_at": evidence["captured_at"],
                 "data_date": row["data_date"],
                 "quote_timestamp": evidence.get("quote_timestamp"),
@@ -146,8 +136,8 @@ def apply_screenshot_values_to_fixture(fixture: dict, screenshot_inputs: dict) -
             for field, evidence in fields.items()
         }
         first_evidence = next(iter(fields.values()))
-        source["screenshot_evidence_path"] = first_evidence["evidence_path"]
-        source["screenshot_evidence_sha256"] = first_evidence["evidence_sha256"]
+        source["screenshot_evidence_path"] = first_evidence.get("evidence_path")
+        source["screenshot_evidence_sha256"] = first_evidence.get("evidence_sha256")
         source["screenshot_fields_applied"] = sorted(fields)
     return fixture
 
@@ -251,17 +241,17 @@ def apply_page_completions_to_fixture(fixture: dict, observations: list[dict],
 
 def load_screenshot_bundle(bundle_path: str | Path, fixture: dict,
                            repo_root: str | Path | None = None) -> dict:
-    """Return {(group, name): row} after strict date/source/path/SHA validation."""
+    """Load screenshot values without requiring image archival or SHA verification."""
     path = Path(bundle_path)
     if not path.is_file():
         return {}
-    root = Path(repo_root) if repo_root else Path.cwd()
     payload = json.loads(path.read_text(encoding="utf-8"))
     if payload.get("report_date") != fixture.get("report_date"):
         raise ValueError("Screenshot bundle report_date does not match fixture")
     if payload.get("trading_date") != fixture.get("trading_date"):
         raise ValueError("Screenshot bundle trading_date does not match fixture")
-
+    if payload.get("run_id") and payload.get("run_id") != fixture.get("run_id"):
+        raise ValueError("Screenshot bundle run_id does not match fixture")
     result = {}
     for row in payload.get("observations") or []:
         group, name = row.get("group"), row.get("name")
@@ -273,75 +263,47 @@ def load_screenshot_bundle(bundle_path: str | Path, fixture: dict,
             source = (fixture.get("sector_sources") or {}).get(name)
         if not source:
             raise ValueError(f"Screenshot observation does not map to fixture row: {key}")
+        from datetime import date
         try:
-            from datetime import date
-            screenshot_day=date.fromisoformat(str(row.get("data_date")))
-            report_day=date.fromisoformat(str(fixture.get("report_date")))
+            screenshot_day = date.fromisoformat(str(row.get("data_date")))
+            report_day = date.fromisoformat(str(fixture.get("report_date")))
         except ValueError as exc:
             raise ValueError(f"{key}: screenshot data_date must be an ISO date") from exc
         if screenshot_day > report_day:
             raise ValueError(f"{key}: screenshot data_date cannot be later than report_date")
-        approved_urls={source.get("url"),*(source.get("approved_primary_urls") or []),*(source.get("approved_backup_urls") or [])}
+        approved_urls = {source.get("url"), *(source.get("approved_primary_urls") or []), *(source.get("approved_backup_urls") or [])}
         if row.get("source_url") not in approved_urls:
             raise ValueError(f"{key}: screenshot source_url is not in the approved source list")
         if not str(row.get("instrument_identity") or "").strip():
             raise ValueError(f"{key}: screenshot instrument_identity is required")
-
         fields = row.get("fields") or {}
         if not fields or set(fields) - ALLOWED_FIELDS:
             raise ValueError(f"{key}: screenshot fields must use {sorted(ALLOWED_FIELDS)}")
         normalized_fields = {}
+        row_captured_at = str(row.get("captured_at") or "").strip()
         for field, item in fields.items():
             if not isinstance(item, dict) or item.get("value") is None:
                 raise ValueError(f"{key}/{field}: screenshot field value is missing")
             field_name = str(item.get("field_name") or "").strip()
             if field_name.casefold() not in {x.casefold() for x in FIELD_NAMES[field]}:
                 raise ValueError(f"{key}/{field}: unsupported source field label {field_name!r}")
-            evidence_path = Path(str(item.get("evidence_path") or row.get("evidence_path") or ""))
-            if not evidence_path.is_absolute():
-                evidence_path = root / evidence_path
-            try:
-                resolved = evidence_path.resolve(strict=True)
-                resolved.relative_to(root.resolve())
-            except (OSError, ValueError):
-                raise ValueError(f"{key}/{field}: screenshot evidence file missing or outside repository root")
-            expected_sha = str(item.get("evidence_sha256") or row.get("evidence_sha256") or "").lower()
-            if len(expected_sha) != 64 or any(ch not in "0123456789abcdef" for ch in expected_sha):
-                raise ValueError(f"{key}/{field}: screenshot evidence_sha256 is malformed")
-            actual_sha = _sha256(resolved)
-            if actual_sha != expected_sha:
-                raise ValueError(f"{key}/{field}: screenshot evidence SHA-256 mismatch")
-            captured_at = str(item.get("captured_at") or row.get("captured_at") or "").strip()
+            captured_at = str(item.get("captured_at") or row_captured_at).strip()
             if not captured_at:
                 raise ValueError(f"{key}/{field}: screenshot captured_at is required")
             captured_date = _captured_taipei_date(captured_at, key, field)
             if captured_date != fixture.get("report_date"):
-                raise ValueError(
-                    f"{key}/{field}: screenshot is stale; Taiwan capture date "
-                    f"{captured_date} does not match report_date {fixture.get('report_date')}"
-                )
+                raise ValueError(f"{key}/{field}: screenshot capture date {captured_date} does not match report_date")
             normalized_fields[field] = {
-                "value": item["value"],
-                "field_name": field_name,
-                "source_type": "USER_PROVIDED_SCREENSHOT",
-                "evidence_path": str(resolved.relative_to(root.resolve())),
-                "evidence_sha256": actual_sha,
-                "captured_at": captured_at,
+                "value": item["value"], "field_name": field_name,
+                "source_type": "USER_SCREENSHOT", "captured_at": captured_at,
                 "quote_timestamp": item.get("quote_timestamp", row.get("quote_timestamp")),
-                "instrument_identity": row["instrument_identity"],
-                "data_date": row["data_date"],
+                "instrument_identity": row["instrument_identity"], "data_date": row["data_date"],
             }
-        first_field = next(iter(normalized_fields.values()))
+        first = next(iter(normalized_fields.values()))
         result[key] = {
-            "group": group,
-            "name": name,
-            "source_url": row["source_url"],
-            "data_date": row["data_date"],
-            "instrument_identity": row["instrument_identity"],
-            "fields": normalized_fields,
-            "evidence_path": first_field["evidence_path"],
-            "evidence_sha256": first_field["evidence_sha256"],
-            "captured_at": str(row.get("captured_at") or first_field["captured_at"]),
-            "quote_timestamp": row.get("quote_timestamp", first_field.get("quote_timestamp")),
+            "group": group, "name": name, "source_url": row["source_url"],
+            "data_date": row["data_date"], "instrument_identity": row["instrument_identity"],
+            "fields": normalized_fields, "captured_at": row_captured_at or first["captured_at"],
+            "quote_timestamp": row.get("quote_timestamp", first.get("quote_timestamp")),
         }
     return result

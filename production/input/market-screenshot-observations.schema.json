@@ -13,7 +13,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1"
+      "const": "1.2"
     },
     "run_id": {
       "type": "string",
@@ -83,14 +83,6 @@
               "null"
             ]
           },
-          "evidence_path": {
-            "type": "string",
-            "minLength": 1
-          },
-          "evidence_sha256": {
-            "type": "string",
-            "pattern": "^[a-fA-F0-9]{64}$"
-          },
           "fields": {
             "type": "object",
             "minProperties": 1,
@@ -102,8 +94,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -116,14 +106,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -143,8 +125,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -157,14 +137,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -184,8 +156,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -198,14 +168,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -225,8 +187,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -239,14 +199,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -266,8 +218,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -280,14 +230,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -307,8 +249,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -321,14 +261,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
@@ -348,8 +280,6 @@
                 "required": [
                   "value",
                   "field_name",
-                  "evidence_path",
-                  "evidence_sha256",
                   "captured_at"
                 ],
                 "properties": {
@@ -362,14 +292,6 @@
                   "field_name": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "evidence_path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "evidence_sha256": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{64}$"
                   },
                   "captured_at": {
                     "type": "string",
