@@ -1,4 +1,4 @@
-$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/validate_review_artifact.py --report production/runs/TAC-2026-12-01-46524408951/review.html --report-date 2026-12-01
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/validate_review_artifact.py --report production/runs/TAC-2026-12-01-46524408951/review.html --report-date 2026-12-01
 
 STDOUT:
 {
@@ -11,9 +11,9 @@ STDOUT:
   "qa_contract_blob_sha": "aa3df9c273891c0b750f3ecac76cd566e5442005",
   "active_rules_blob_sha": "bd8fe7886c50b9bb809bcc51a49cff6cc2f80345",
   "candidate_rules_blob_sha": "faf0f21580d1cd8840de4eef4163bf670a73b1ce",
-  "build_commit_sha": "ae2de07d2caa8c106c41b48b044fcedf47326ded",
+  "build_commit_sha": "e661e476f00c45e03498b0603df859e7d8435b59",
   "builder_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
-  "fixture_sha": "2791bf576ea1e5d1e116124e7af0d70c3b6ac08f",
+  "fixture_sha": "86df4168f6608f46e51afb95de0961c6beff1d96",
   "political_geopolitical_scan": "PASS",
   "political_domains_checked": [
     "us_policy",
@@ -26,10 +26,9 @@ STDOUT:
   "political_event_status_classifications": [
     "political_statement",
     "announced_not_implemented",
-    "formally_effective",
     "market_expectation"
   ],
-  "policy_transmission_completeness": 4,
+  "policy_transmission_completeness": 3,
   "scenario_analysis_coverage": 3,
   "calendar_main_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
   "calendar_current_blob_sha": "67301805d0fbad6a31c20f9273412e592e2091c3",
@@ -37,7 +36,7 @@ STDOUT:
   "economic_cards": 22,
   "earnings_cards": 13,
   "previous_week_economic_cards": 0,
-  "report_git_blob_sha": "5354899305bfe93262daa876d3b073299bfd81d7"
+  "report_git_blob_sha": "a22a40de29b2139967ca30443d84b62051ba3b49"
 }
 
 STDERR:

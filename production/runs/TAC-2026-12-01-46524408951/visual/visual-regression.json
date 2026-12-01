@@ -49,32 +49,32 @@
             "row": {
               "left": 245,
               "right": 1403,
-              "top": 563.375,
-              "bottom": 604.375,
+              "top": 563.875,
+              "bottom": 604.875,
               "width": 1158,
               "height": 41
             },
             "label": {
               "left": 245,
               "right": 751.359375,
-              "top": 571.375,
-              "bottom": 595.375,
+              "top": 571.875,
+              "bottom": 595.875,
               "width": 506.359375,
               "height": 24
             },
             "price": {
               "left": 761.359375,
               "right": 1125.9375,
-              "top": 571.375,
-              "bottom": 595.375,
+              "top": 571.875,
+              "bottom": 595.875,
               "width": 364.578125,
               "height": 24
             },
             "change": {
               "left": 1135.9375,
               "right": 1378.984375,
-              "top": 571.375,
-              "bottom": 595.375,
+              "top": 571.875,
+              "bottom": 595.875,
               "width": 243.046875,
               "height": 24
             }
@@ -85,32 +85,32 @@
             "row": {
               "left": 245,
               "right": 1403,
-              "top": 604.375,
-              "bottom": 645.375,
+              "top": 604.875,
+              "bottom": 645.875,
               "width": 1158,
               "height": 41
             },
             "label": {
               "left": 245,
               "right": 751.359375,
-              "top": 612.375,
-              "bottom": 636.375,
+              "top": 612.875,
+              "bottom": 636.875,
               "width": 506.359375,
               "height": 24
             },
             "price": {
               "left": 761.359375,
               "right": 1125.9375,
-              "top": 612.375,
-              "bottom": 636.375,
+              "top": 612.875,
+              "bottom": 636.875,
               "width": 364.578125,
               "height": 24
             },
             "change": {
               "left": 1135.9375,
               "right": 1378.984375,
-              "top": 612.375,
-              "bottom": 636.375,
+              "top": 612.875,
+              "bottom": 636.875,
               "width": 243.046875,
               "height": 24
             }
@@ -596,7 +596,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -639,7 +639,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 247,
-                "y": 877,
+                "y": 674,
                 "width": 1154,
                 "height": 425
               }
@@ -667,7 +667,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 248,
-                "y": 878,
+                "y": 675,
                 "width": 1152,
                 "height": 96
               }
@@ -695,7 +695,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 1363,
-                "y": 910,
+                "y": 707,
                 "width": 32,
                 "height": 32
               }
@@ -728,7 +728,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 247,
-                "y": 693,
+                "y": 629,
                 "width": 1154,
                 "height": 425
               }
@@ -756,7 +756,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 248,
-                "y": 694,
+                "y": 630,
                 "width": 1152,
                 "height": 96
               }
@@ -784,7 +784,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 1363,
-                "y": 725,
+                "y": 662,
                 "width": 32,
                 "height": 32
               }
@@ -800,41 +800,41 @@
           {
             "prev": {
               "left": 260,
-              "top": 395.34375,
+              "top": 394.84375,
               "right": 819.5,
-              "bottom": 464.625,
+              "bottom": 464.125,
               "width": 559.5,
               "height": 69.28125
             },
             "forecast": {
               "left": 260,
-              "top": 473.625,
+              "top": 473.125,
               "right": 819.5,
-              "bottom": 542.90625,
+              "bottom": 542.40625,
               "width": 559.5,
               "height": 69.28125
             },
             "actual": {
               "left": 828.5,
-              "top": 395.34375,
+              "top": 394.84375,
               "right": 1388,
-              "bottom": 542.90625,
+              "bottom": 542.40625,
               "width": 559.5,
               "height": 147.5625
             },
             "impact": {
               "left": 260,
-              "top": 551.90625,
+              "top": 551.40625,
               "right": 1388,
-              "bottom": 621.1875,
+              "bottom": 620.6875,
               "width": 1128,
               "height": 69.28125
             },
             "source": {
               "left": 260,
-              "top": 630.1875,
+              "top": 629.6875,
               "right": 1388,
-              "bottom": 699.46875,
+              "bottom": 698.96875,
               "width": 1128,
               "height": 69.28125
             }
@@ -852,32 +852,32 @@
             "row": {
               "left": 37,
               "right": 731,
-              "top": 574.984375,
-              "bottom": 615.984375,
+              "top": 575.125,
+              "bottom": 616.125,
               "width": 694,
               "height": 41
             },
             "label": {
               "left": 37,
               "right": 335.671875,
-              "top": 582.984375,
-              "bottom": 606.984375,
+              "top": 583.125,
+              "bottom": 607.125,
               "width": 298.671875,
               "height": 24
             },
             "price": {
               "left": 345.671875,
               "right": 560.734375,
-              "top": 582.984375,
-              "bottom": 606.984375,
+              "top": 583.125,
+              "bottom": 607.125,
               "width": 215.0625,
               "height": 24
             },
             "change": {
               "left": 570.734375,
               "right": 714.09375,
-              "top": 582.984375,
-              "bottom": 606.984375,
+              "top": 583.125,
+              "bottom": 607.125,
               "width": 143.359375,
               "height": 24
             }
@@ -888,32 +888,32 @@
             "row": {
               "left": 37,
               "right": 731,
-              "top": 615.984375,
-              "bottom": 656.984375,
+              "top": 616.125,
+              "bottom": 657.125,
               "width": 694,
               "height": 41
             },
             "label": {
               "left": 37,
               "right": 335.671875,
-              "top": 623.984375,
-              "bottom": 647.984375,
+              "top": 624.125,
+              "bottom": 648.125,
               "width": 298.671875,
               "height": 24
             },
             "price": {
               "left": 345.671875,
               "right": 560.734375,
-              "top": 623.984375,
-              "bottom": 647.984375,
+              "top": 624.125,
+              "bottom": 648.125,
               "width": 215.0625,
               "height": 24
             },
             "change": {
               "left": 570.734375,
               "right": 714.09375,
-              "top": 623.984375,
-              "bottom": 647.984375,
+              "top": 624.125,
+              "bottom": 648.125,
               "width": 143.359375,
               "height": 24
             }
@@ -1399,7 +1399,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -1442,7 +1442,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 39,
-                "y": 819,
+                "y": 901,
                 "width": 690,
                 "height": 425
               }
@@ -1470,7 +1470,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 40,
-                "y": 820,
+                "y": 902,
                 "width": 688,
                 "height": 96
               }
@@ -1498,7 +1498,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 691,
-                "y": 852,
+                "y": 934,
                 "width": 32,
                 "height": 32
               }
@@ -1531,7 +1531,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 39,
-                "y": 719,
+                "y": 645,
                 "width": 690,
                 "height": 447
               }
@@ -1559,7 +1559,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 40,
-                "y": 720,
+                "y": 646,
                 "width": 688,
                 "height": 96
               }
@@ -1587,7 +1587,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 691,
-                "y": 752,
+                "y": 678,
                 "width": 32,
                 "height": 32
               }
@@ -1603,41 +1603,41 @@
           {
             "prev": {
               "left": 52,
-              "top": 396.890625,
+              "top": 396.03125,
               "right": 379.5,
-              "bottom": 466.171875,
+              "bottom": 465.3125,
               "width": 327.5,
               "height": 69.28125
             },
             "forecast": {
               "left": 52,
-              "top": 475.171875,
+              "top": 474.3125,
               "right": 379.5,
-              "bottom": 566.140625,
+              "bottom": 565.28125,
               "width": 327.5,
               "height": 90.96875
             },
             "actual": {
               "left": 388.5,
-              "top": 396.890625,
+              "top": 396.03125,
               "right": 716,
-              "bottom": 566.140625,
+              "bottom": 565.28125,
               "width": 327.5,
               "height": 169.25
             },
             "impact": {
               "left": 52,
-              "top": 575.140625,
+              "top": 574.28125,
               "right": 716,
-              "bottom": 644.421875,
+              "bottom": 643.5625,
               "width": 664,
               "height": 69.28125
             },
             "source": {
               "left": 52,
-              "top": 653.421875,
+              "top": 652.5625,
               "right": 716,
-              "bottom": 722.703125,
+              "bottom": 721.84375,
               "width": 664,
               "height": 69.28125
             }
@@ -1655,32 +1655,32 @@
             "row": {
               "left": 25,
               "right": 387,
-              "top": 526.953125,
-              "bottom": 566.453125,
+              "top": 526.34375,
+              "bottom": 565.84375,
               "width": 362,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 172.359375,
-              "top": 534.953125,
-              "bottom": 557.453125,
+              "top": 534.34375,
+              "bottom": 556.84375,
               "width": 147.359375,
               "height": 22.5
             },
             "price": {
               "left": 179.359375,
               "right": 294.3125,
-              "top": 534.953125,
-              "bottom": 557.453125,
+              "top": 534.34375,
+              "bottom": 556.84375,
               "width": 114.953125,
               "height": 22.5
             },
             "change": {
               "left": 301.3125,
               "right": 375,
-              "top": 534.953125,
-              "bottom": 557.453125,
+              "top": 534.34375,
+              "bottom": 556.84375,
               "width": 73.6875,
               "height": 22.5
             }
@@ -1691,32 +1691,32 @@
             "row": {
               "left": 25,
               "right": 387,
-              "top": 566.453125,
-              "bottom": 605.953125,
+              "top": 565.84375,
+              "bottom": 605.34375,
               "width": 362,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 172.359375,
-              "top": 574.453125,
-              "bottom": 596.953125,
+              "top": 573.84375,
+              "bottom": 596.34375,
               "width": 147.359375,
               "height": 22.5
             },
             "price": {
               "left": 179.359375,
               "right": 294.3125,
-              "top": 574.453125,
-              "bottom": 596.953125,
+              "top": 573.84375,
+              "bottom": 596.34375,
               "width": 114.953125,
               "height": 22.5
             },
             "change": {
               "left": 301.3125,
               "right": 375,
-              "top": 574.453125,
-              "bottom": 596.953125,
+              "top": 573.84375,
+              "bottom": 596.34375,
               "width": 73.6875,
               "height": 22.5
             }
@@ -2202,7 +2202,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -2245,7 +2245,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 31,
-                "y": 833,
+                "y": 997,
                 "width": 350,
                 "height": 451
               }
@@ -2273,7 +2273,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 32,
-                "y": 834,
+                "y": 998,
                 "width": 348,
                 "height": 91
               }
@@ -2301,7 +2301,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 343,
-                "y": 863,
+                "y": 1027,
                 "width": 32,
                 "height": 32
               }
@@ -2334,7 +2334,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 31,
-                "y": 692,
+                "y": 753,
                 "width": 350,
                 "height": 471
               }
@@ -2362,7 +2362,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 32,
-                "y": 693,
+                "y": 754,
                 "width": 348,
                 "height": 91
               }
@@ -2390,7 +2390,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 343,
-                "y": 722,
+                "y": 783,
                 "width": 32,
                 "height": 32
               }
@@ -2406,41 +2406,41 @@
           {
             "prev": {
               "left": 41,
-              "top": 316.34375,
+              "top": 315.734375,
               "right": 202,
-              "bottom": 400.21875,
+              "bottom": 399.609375,
               "width": 161,
               "height": 83.875
             },
             "forecast": {
               "left": 41,
-              "top": 408.21875,
+              "top": 407.609375,
               "right": 202,
-              "bottom": 512.234375,
+              "bottom": 511.625,
               "width": 161,
               "height": 104.015625
             },
             "actual": {
               "left": 210,
-              "top": 316.34375,
+              "top": 315.734375,
               "right": 371,
-              "bottom": 512.234375,
+              "bottom": 511.625,
               "width": 161,
               "height": 195.890625
             },
             "impact": {
               "left": 41,
-              "top": 520.234375,
+              "top": 519.625,
               "right": 371,
-              "bottom": 604.109375,
+              "bottom": 603.5,
               "width": 330,
               "height": 83.875
             },
             "source": {
               "left": 41,
-              "top": 612.109375,
+              "top": 611.5,
               "right": 371,
-              "bottom": 675.84375,
+              "bottom": 675.234375,
               "width": 330,
               "height": 63.734375
             }
@@ -2458,32 +2458,32 @@
             "row": {
               "left": 25,
               "right": 365,
-              "top": 527.109375,
-              "bottom": 566.609375,
+              "top": 526.359375,
+              "bottom": 565.859375,
               "width": 340,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 160.953125,
-              "top": 535.109375,
-              "bottom": 557.609375,
+              "top": 534.359375,
+              "bottom": 556.859375,
               "width": 135.953125,
               "height": 22.5
             },
             "price": {
               "left": 167.953125,
               "right": 274,
-              "top": 535.109375,
-              "bottom": 557.609375,
+              "top": 534.359375,
+              "bottom": 556.859375,
               "width": 106.046875,
               "height": 22.5
             },
             "change": {
               "left": 281,
               "right": 353,
-              "top": 535.109375,
-              "bottom": 557.609375,
+              "top": 534.359375,
+              "bottom": 556.859375,
               "width": 72,
               "height": 22.5
             }
@@ -2494,32 +2494,32 @@
             "row": {
               "left": 25,
               "right": 365,
-              "top": 566.609375,
-              "bottom": 606.109375,
+              "top": 565.859375,
+              "bottom": 605.359375,
               "width": 340,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 160.953125,
-              "top": 574.609375,
-              "bottom": 597.109375,
+              "top": 573.859375,
+              "bottom": 596.359375,
               "width": 135.953125,
               "height": 22.5
             },
             "price": {
               "left": 167.953125,
               "right": 274,
-              "top": 574.609375,
-              "bottom": 597.109375,
+              "top": 573.859375,
+              "bottom": 596.359375,
               "width": 106.046875,
               "height": 22.5
             },
             "change": {
               "left": 281,
               "right": 353,
-              "top": 574.609375,
-              "bottom": 597.109375,
+              "top": 573.859375,
+              "bottom": 596.359375,
               "width": 72,
               "height": 22.5
             }
@@ -3005,7 +3005,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -3137,7 +3137,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 31,
-                "y": 712,
+                "y": 772,
                 "width": 328,
                 "height": 491
               }
@@ -3165,7 +3165,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 32,
-                "y": 713,
+                "y": 773,
                 "width": 326,
                 "height": 91
               }
@@ -3193,7 +3193,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 321,
-                "y": 743,
+                "y": 802,
                 "width": 32,
                 "height": 32
               }
@@ -3209,41 +3209,41 @@
           {
             "prev": {
               "left": 41,
-              "top": 306.15625,
+              "top": 306.40625,
               "right": 191,
-              "bottom": 390.03125,
+              "bottom": 390.28125,
               "width": 150,
               "height": 83.875
             },
             "forecast": {
               "left": 41,
-              "top": 398.03125,
+              "top": 398.28125,
               "right": 191,
-              "bottom": 502.046875,
+              "bottom": 502.296875,
               "width": 150,
               "height": 104.015625
             },
             "actual": {
               "left": 199,
-              "top": 306.15625,
+              "top": 306.40625,
               "right": 349,
-              "bottom": 502.046875,
+              "bottom": 502.296875,
               "width": 150,
               "height": 195.890625
             },
             "impact": {
               "left": 41,
-              "top": 510.046875,
+              "top": 510.296875,
               "right": 349,
-              "bottom": 593.921875,
+              "bottom": 594.171875,
               "width": 308,
               "height": 83.875
             },
             "source": {
               "left": 41,
-              "top": 601.921875,
+              "top": 602.171875,
               "right": 349,
-              "bottom": 685.796875,
+              "bottom": 686.046875,
               "width": 308,
               "height": 83.875
             }
@@ -3261,32 +3261,32 @@
             "row": {
               "left": 25,
               "right": 335,
-              "top": 526.546875,
-              "bottom": 566.046875,
+              "top": 526.4375,
+              "bottom": 565.9375,
               "width": 310,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 133,
-              "top": 534.546875,
-              "bottom": 557.046875,
+              "top": 534.4375,
+              "bottom": 556.9375,
               "width": 108,
               "height": 22.5
             },
             "price": {
               "left": 140,
               "right": 244,
-              "top": 534.546875,
-              "bottom": 557.046875,
+              "top": 534.4375,
+              "bottom": 556.9375,
               "width": 104,
               "height": 22.5
             },
             "change": {
               "left": 251,
               "right": 323,
-              "top": 534.546875,
-              "bottom": 557.046875,
+              "top": 534.4375,
+              "bottom": 556.9375,
               "width": 72,
               "height": 22.5
             }
@@ -3297,32 +3297,32 @@
             "row": {
               "left": 25,
               "right": 335,
-              "top": 566.046875,
-              "bottom": 605.546875,
+              "top": 565.9375,
+              "bottom": 605.4375,
               "width": 310,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 133,
-              "top": 574.046875,
-              "bottom": 596.546875,
+              "top": 573.9375,
+              "bottom": 596.4375,
               "width": 108,
               "height": 22.5
             },
             "price": {
               "left": 140,
               "right": 244,
-              "top": 574.046875,
-              "bottom": 596.546875,
+              "top": 573.9375,
+              "bottom": 596.4375,
               "width": 104,
               "height": 22.5
             },
             "change": {
               "left": 251,
               "right": 323,
-              "top": 574.046875,
-              "bottom": 596.546875,
+              "top": 573.9375,
+              "bottom": 596.4375,
               "width": 72,
               "height": 22.5
             }
@@ -3808,7 +3808,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -3851,7 +3851,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 31,
-                "y": 928,
+                "y": 853,
                 "width": 298,
                 "height": 471
               }
@@ -3879,7 +3879,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 32,
-                "y": 929,
+                "y": 854,
                 "width": 296,
                 "height": 91
               }
@@ -3907,7 +3907,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 291,
-                "y": 959,
+                "y": 884,
                 "width": 32,
                 "height": 32
               }
@@ -4012,41 +4012,41 @@
           {
             "prev": {
               "left": 41,
-              "top": 275.5625,
+              "top": 275.453125,
               "right": 176,
-              "bottom": 379.578125,
+              "bottom": 379.46875,
               "width": 135,
               "height": 104.015625
             },
             "forecast": {
               "left": 41,
-              "top": 387.578125,
+              "top": 387.46875,
               "right": 176,
-              "bottom": 511.734375,
+              "bottom": 511.625,
               "width": 135,
               "height": 124.15625
             },
             "actual": {
               "left": 184,
-              "top": 275.5625,
+              "top": 275.453125,
               "right": 319,
-              "bottom": 511.734375,
+              "bottom": 511.625,
               "width": 135,
               "height": 236.171875
             },
             "impact": {
               "left": 41,
-              "top": 519.734375,
+              "top": 519.625,
               "right": 319,
-              "bottom": 623.75,
+              "bottom": 623.640625,
               "width": 278,
               "height": 104.015625
             },
             "source": {
               "left": 41,
-              "top": 631.75,
+              "top": 631.640625,
               "right": 319,
-              "bottom": 715.625,
+              "bottom": 715.515625,
               "width": 278,
               "height": 83.875
             }
@@ -4064,32 +4064,32 @@
             "row": {
               "left": 25,
               "right": 295,
-              "top": 526.390625,
-              "bottom": 565.890625,
+              "top": 526.53125,
+              "bottom": 566.03125,
               "width": 270,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 93,
-              "top": 534.390625,
-              "bottom": 556.890625,
+              "top": 534.53125,
+              "bottom": 557.03125,
               "width": 68,
               "height": 22.5
             },
             "price": {
               "left": 100,
               "right": 204,
-              "top": 534.390625,
-              "bottom": 556.890625,
+              "top": 534.53125,
+              "bottom": 557.03125,
               "width": 104,
               "height": 22.5
             },
             "change": {
               "left": 211,
               "right": 283,
-              "top": 534.390625,
-              "bottom": 556.890625,
+              "top": 534.53125,
+              "bottom": 557.03125,
               "width": 72,
               "height": 22.5
             }
@@ -4100,32 +4100,32 @@
             "row": {
               "left": 25,
               "right": 295,
-              "top": 565.890625,
-              "bottom": 605.390625,
+              "top": 566.03125,
+              "bottom": 605.53125,
               "width": 270,
               "height": 39.5
             },
             "label": {
               "left": 25,
               "right": 93,
-              "top": 573.890625,
-              "bottom": 596.390625,
+              "top": 574.03125,
+              "bottom": 596.53125,
               "width": 68,
               "height": 22.5
             },
             "price": {
               "left": 100,
               "right": 204,
-              "top": 573.890625,
-              "bottom": 596.390625,
+              "top": 574.03125,
+              "bottom": 596.53125,
               "width": 104,
               "height": 22.5
             },
             "change": {
               "left": 211,
               "right": 283,
-              "top": 573.890625,
-              "bottom": 596.390625,
+              "top": 574.03125,
+              "bottom": 596.53125,
               "width": 72,
               "height": 22.5
             }
@@ -4611,7 +4611,7 @@
             "id": "focus-tab-core",
             "checked": true,
             "visible": true,
-            "text_length": 534,
+            "text_length": 540,
             "needles": []
           }
         ],
@@ -4654,7 +4654,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 31,
-                "y": 892,
+                "y": 964,
                 "width": 258,
                 "height": 532
               }
@@ -4682,7 +4682,7 @@
               "minHeight": "0px",
               "rect": {
                 "x": 32,
-                "y": 893,
+                "y": 965,
                 "width": 256,
                 "height": 91
               }
@@ -4710,7 +4710,7 @@
               "minHeight": "auto",
               "rect": {
                 "x": 251,
-                "y": 923,
+                "y": 995,
                 "width": 32,
                 "height": 32
               }
@@ -4815,41 +4815,41 @@
           {
             "prev": {
               "left": 41,
-              "top": 286.296875,
+              "top": 286.4375,
               "right": 156,
-              "bottom": 390.3125,
+              "bottom": 390.453125,
               "width": 115,
               "height": 104.015625
             },
             "forecast": {
               "left": 41,
-              "top": 398.3125,
+              "top": 398.453125,
               "right": 156,
-              "bottom": 522.46875,
+              "bottom": 522.609375,
               "width": 115,
               "height": 124.15625
             },
             "actual": {
               "left": 164,
-              "top": 286.296875,
+              "top": 286.4375,
               "right": 279,
-              "bottom": 522.46875,
+              "bottom": 522.609375,
               "width": 115,
               "height": 236.171875
             },
             "impact": {
               "left": 41,
-              "top": 530.46875,
+              "top": 530.609375,
               "right": 279,
-              "bottom": 634.484375,
+              "bottom": 634.625,
               "width": 238,
               "height": 104.015625
             },
             "source": {
               "left": 41,
-              "top": 642.484375,
+              "top": 642.625,
               "right": 279,
-              "bottom": 726.359375,
+              "bottom": 726.5,
               "width": 238,
               "height": 83.875
             }

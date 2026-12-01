@@ -1,4 +1,4 @@
-$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_review_html.py --data production/runs/TAC-2026-12-01-46524408951/stage5-builder-data.json --market-source-manifest production/runs/TAC-2026-12-01-46524408951/market-source-verification-manifest.json --output production/runs/TAC-2026-12-01-46524408951/review.html --expected-master-sha ff051c0cd22cf9267420c41e3952fa3178f0e45d
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_review_html.py --data production/runs/TAC-2026-12-01-46524408951/stage5-builder-data.json --market-source-manifest production/runs/TAC-2026-12-01-46524408951/market-source-verification-manifest.json --output production/runs/TAC-2026-12-01-46524408951/review.html --expected-master-sha ff051c0cd22cf9267420c41e3952fa3178f0e45d
 
 STDOUT:
 {"market_source_status": {"verified_count": 43, "pending_count": 1, "closed_count": 0, "status": "PARTIAL"}}
@@ -8,7 +8,7 @@ STDOUT:
   "report_date": "2026-12-01",
   "template": "weekdays",
   "builder_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
-  "fixture_sha": "2791bf576ea1e5d1e116124e7af0d70c3b6ac08f",
+  "fixture_sha": "86df4168f6608f46e51afb95de0961c6beff1d96",
   "calendar_main_commit_sha": "5508c1fdd02cdd2ec76df43889d203bff0ccbb4d",
   "calendar_current_blob_sha": "67301805d0fbad6a31c20f9273412e592e2091c3",
   "calendar_previous_blob_sha": null,
