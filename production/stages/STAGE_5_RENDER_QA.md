@@ -42,3 +42,7 @@ Stage 5 不寫 preview、index.html、history、calendar JSON、母版或正式 
 - Stage 5 的 PASS 對應 QA receipt REVIEW_READY；PARTIAL 對應 QA receipt PARTIAL。若 Stage 2 為 PARTIAL，Stage 5 不得標 PASS，即使 HTML 可成功組裝也必須 PARTIAL，Stage 6 設為 SKIPPED。
 - Chart 3 S&P 500 增量是非阻塞下游支線；Chart 3 append／merge／監控失敗不得單獨阻止 Stage 5 QA 或早報交付。Stage 5 必須記錄 Chart 3 handoff 狀態，但不得把它列為 Stage 6 前置 Gate。
 - Stage 5 不建立 Run、不重抓行情、不讀日期共用 Stage 4 檔案、不改寫正式母版或 Manifest。
+
+
+## Stage 4 → Stage 5 固定交付契約（v1.0）
+Stage 5 開工時必須讀取 `production/contracts/STAGE4_STAGE5_HANDOFF.md`。在 Builder 執行前，先執行該契約的完整欄位／型態／筆數／URL／時間／SHA／Run 綁定驗證。Stage 5 adapter 只能執行契約明列的確定性欄位正規化，並將結果寫入 `stage5-builder-data.json`；不得修改 Stage 4 原始交付檔，不得將缺失或不確定來源升級為 VERIFIED。任何不合規均以 JSON path 回報並明確標記 PARTIAL／待處理，不可等 Builder traceback 才發現。
