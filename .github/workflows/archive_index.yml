@@ -38,7 +38,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r"<title>\\s*TAC 投資早報[｜|]\\s*(20\\d{2})/(\\d{2})/(\\d{2})\\s*</title>", html, re.I)
+          match = re.search(r"<title>\s*TAC 投資早報[｜|]\s*(20\\d{2})/(\\d{2})/(\\d{2})\s*</title>", html, re.I)
           if not match:
               raise SystemExit("ERROR: Cannot identify TAC report date from homepage title.")
           date = "-".join(match.groups())
