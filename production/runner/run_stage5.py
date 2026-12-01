@@ -254,11 +254,22 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
             raise ValueError("Stage 5 cannot normalize empty Stage 4 layer: " + key)
         sources = []
         if isinstance(value, dict) and value.get("sources"):
+            scan_checked_at = (editorial_doc.get("political_scan") or {}).get("checked_at") or checked_at
             for item in value["sources"]:
-                source = make_source(item.get("label"), item.get("url"), item.get("status"),
-                                     item.get("published_at"), item.get("checked_at"))
+                if isinstance(item, str):
+                    source = news_by_url.get(item)
+                    if source is None:
+                        # Stage 4 also supports URL-only source references. Keep
+                        # the reference and its scan time; do not invent a publish time.
+                        source = make_source(item.split("/")[2] if "://" in item else item,
+                                             item, "VERIFIED", None, scan_checked_at)
+                elif isinstance(item, dict):
+                    source = make_source(item.get("label"), item.get("url"), item.get("status"),
+                                         item.get("published_at"), item.get("checked_at"))
+                else:
+                    source = None
                 if source:
-                    sources.append(source)
+                    sources.append(dict(source))
         if not sources:
             sources = list(default_layer_sources(key))
         # Include a market observation only when the exact instrument label is
@@ -293,38 +304,68 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
 
     scan = editorial_doc.get("political_scan") or {}
     domains = ("us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources")
-    missing = [domain for domain in domains if not str(scan.get(domain) or "").strip()]
-    if missing:
-        raise ValueError("Stage 4 political scan missing domain text: " + ", ".join(missing))
+    declared_domains = scan.get("domains_checked")
+    if isinstance(declared_domains, list):
+        missing_domains = [domain for domain in domains if domain not in declared_domains]
+        if missing_domains:
+            raise ValueError("Stage 4 political scan missing domains: " + ", ".join(missing_domains))
+    else:
+        missing_domains = [domain for domain in domains if not str(scan.get(domain) or "").strip()]
+        if missing_domains:
+            raise ValueError("Stage 4 political scan missing domain text: " + ", ".join(missing_domains))
 
     findings = []
-    event_specs = (
-        ("us_policy", "美方發布中國營運風險警示", "political_statement",
-         news_url_map["us_china_business_risk"],
-         "美方風險揭露提高企業在中國營運、資產保護、智財及人員合規成本；Stage 4 指出本次未伴隨新制裁。"),
-        ("us_china", "輝達提出晶片部署後追蹤措施", "announced_not_implemented",
-         news_url_map["nvidia_chip_tracking"],
-         "Fleet Intelligence 將晶片身分及部署位置核驗延伸至部分境外雲端業者，可能提高跨境算力合規成本；不等同正式出口禁令。"),
-        ("major_economies", "西班牙選後組閣及銀行稅政策預期", "market_expectation",
-         news_url_map["spain_election_market_expectation"],
-         "組閣談判可能影響銀行稅與財政政策預期；Stage 4 明確指出尚未形成新政府政策。"),
-    )
-    for domain, title, classification, exact_url, transmission in event_specs:
-        source = news_by_url.get(exact_url)
-        if source is None:
-            raise ValueError("Political event lacks its exact Stage 4 source URL: " + exact_url)
-        findings.append({
-            "domain": domain, "title": title, "classification": classification,
-            "source_url": source["url"], "published_at": source["published_at"],
-            "checked_at": source["checked_at"], "transmission": transmission,
-        })
+    if isinstance(scan.get("findings"), list):
+        for item in scan["findings"]:
+            domain = str(item.get("domain") or "").strip()
+            finding_text = str(item.get("finding") or item.get("title") or "").strip()
+            source_urls = item.get("sources") or ([item.get("source_url")] if item.get("source_url") else [])
+            source = next((news_by_url.get(url) for url in source_urls
+                           if news_by_url.get(url) and news_by_url[url].get("published_at")
+                           and news_by_url[url].get("checked_at")), None)
+            if not domain or not finding_text or source is None:
+                raise ValueError("Stage 4 political finding lacks a dated source in the Stage 4 news list: " + domain)
+            findings.append({
+                "domain": domain,
+                "title": str(item.get("title") or domain),
+                "classification": str(item.get("status") or item.get("classification") or "STAGE4_FINDING"),
+                "source_url": source["url"],
+                "published_at": source["published_at"],
+                "checked_at": source["checked_at"],
+                "transmission": finding_text,
+            })
+        if not findings:
+            raise ValueError("Stage 4 political findings list is empty; use an explicit no-material-change note when appropriate")
+    else:
+        # Backward compatibility for the earlier six-domain editorial schema.
+        event_specs = (
+            ("us_policy", "美方發布中國營運風險警示", "political_statement",
+             news_url_map["us_china_business_risk"],
+             "美方風險揭露提高企業在中國營運、資產保護、智財及人員合規成本；Stage 4 指出本次未伴隨新制裁。"),
+            ("us_china", "輝達提出晶片部署後追蹤措施", "announced_not_implemented",
+             news_url_map["nvidia_chip_tracking"],
+             "Fleet Intelligence 將晶片身分及部署位置核驗延伸至部分境外雲端業者，可能提高跨境算力合規成本；不等同正式出口禁令。"),
+            ("major_economies", "西班牙選後組閣及銀行稅政策預期", "market_expectation",
+             news_url_map["spain_election_market_expectation"],
+             "組閣談判可能影響銀行稅與財政政策預期；Stage 4 明確指出尚未形成新政府政策。"),
+        )
+        for domain, title, classification, exact_url, transmission in event_specs:
+            source = news_by_url.get(exact_url)
+            if source is None:
+                raise ValueError("Political event lacks its exact Stage 4 source URL: " + exact_url)
+            findings.append({
+                "domain": domain, "title": title, "classification": classification,
+                "source_url": source["url"], "published_at": source["published_at"],
+                "checked_at": source["checked_at"], "transmission": transmission,
+            })
     fixture_doc["political_scan"] = {
-        "checked_at": checked_at,
+        "checked_at": scan.get("checked_at") or checked_at,
         "domains_checked": list(domains),
         "findings": findings,
-        "no_material_change_note": "" if findings else
-            "六領域掃描文字已完整保留，但未找到可直接連結的已核實新事件來源；未將缺少來源誤標為無事件。",
-        "domain_notes": {domain: str(scan[domain]).strip() for domain in domains},
+        "no_material_change_note": str(scan.get("no_material_change_note") or ""),
+        "domain_notes": {
+            domain: str(scan.get(domain) or "") for domain in domains
+        } if not isinstance(declared_domains, list) else {},
     }
 
     # Stage 5-only scenario synthesis, grounded in the existing editorial
