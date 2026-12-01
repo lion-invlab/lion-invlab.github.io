@@ -1,4 +1,6 @@
-import unittest
+import unittest, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'production' / 'runner'))
 from stage4_stage5_contract import normalize_builder_input, validate_handoff, UNKNOWN_TZ_SENTINEL
 
 def fixture():
