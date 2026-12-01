@@ -292,7 +292,7 @@ def load_screenshot_bundle(bundle_path: str | Path, fixture: dict,
                 raise ValueError(f"{key}/{field}: screenshot captured_at is required")
             captured_date = _captured_taipei_date(captured_at, key, field)
             if captured_date != fixture.get("report_date"):
-                raise ValueError(f"{key}/{field}: screenshot capture date {captured_date} does not match report_date")
+                raise ValueError(f"{key}/{field}: screenshot is stale; capture date {captured_date} does not match report_date")
             normalized_fields[field] = {
                 "value": item["value"], "field_name": field_name,
                 "source_type": "USER_SCREENSHOT", "captured_at": captured_at,
