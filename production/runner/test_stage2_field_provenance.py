@@ -235,6 +235,7 @@ def main():
         "evidence_source_url": tv_url,
         "source_role": "USER_SCREENSHOT",
         "source_type": "USER_PROVIDED_SCREENSHOT",
+        "screenshot_instrument_identity_status": "VERIFIED",
         "target_date": move_source["data_date"],
         "observed_date": move_source["data_date"],
         "instrument_identity": "ICE BofAML U.S. Bond Market Option Volatility Estimate Index (ICE:MOVE)",
@@ -253,13 +254,17 @@ def main():
         "finished_at_utc": "2026-11-23T14:00:00Z",
         "field_evidence": {
             "close": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
-                      "field_name": "Close", "value": move_source["close_value"], "observed_date": move_source["data_date"]},
+                      "field_name": "Close", "value": move_source["close_value"], "observed_date": move_source["data_date"],
+                      "captured_at": "2026-11-23T07:05:00+08:00"},
             "change": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
-                       "field_name": "Change", "value": -0.93, "observed_date": move_source["data_date"]},
+                       "field_name": "Change", "value": -0.93, "observed_date": move_source["data_date"],
+                       "captured_at": "2026-11-23T07:05:00+08:00"},
             "change_percent": {"source_type": "USER_PROVIDED_SCREENSHOT", "source_url": tv_url,
-                               "field_name": "Change %", "value": move_source["daily_change_percent"], "observed_date": move_source["data_date"]},
+                               "field_name": "Change %", "value": move_source["daily_change_percent"], "observed_date": move_source["data_date"],
+                               "captured_at": "2026-11-23T07:05:00+08:00"},
         },
     }
+    move_source_for_screenshot["approved_backup_urls"] = [tv_url]
     move_screenshot_result = verification_fields(
         move_source_for_screenshot, data["risk"]["move"]["display"],
         data["risk"]["move"]["change_display"], move_screenshot_observation, "risk", "move"
