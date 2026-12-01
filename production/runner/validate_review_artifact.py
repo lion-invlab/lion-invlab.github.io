@@ -422,13 +422,19 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", main_commit):
         raise SystemExit("authoritative main calendar commit SHA missing")
     current_path = provenance.get("calendar_current_path", "")
-    previous_path = provenance.get("calendar_previous_path", "")
+    previous_path = provenance.get("calendar_previous_path")
     current_payload = json.loads(git_show(main_commit, current_path))
-    previous_payload = json.loads(git_show(main_commit, previous_path))
     if git_blob_sha(git_show(main_commit, current_path)) != provenance.get("calendar_current_blob_sha"):
         raise SystemExit("current calendar database SHA mismatch")
-    if git_blob_sha(git_show(main_commit, previous_path)) != provenance.get("calendar_previous_blob_sha"):
-        raise SystemExit("previous calendar database SHA mismatch")
+    previous_payload = None
+    if template_key == "monday":
+        if not previous_path or not provenance.get("calendar_previous_blob_sha"):
+            raise SystemExit("Monday previous calendar provenance missing")
+        previous_payload = json.loads(git_show(main_commit, previous_path))
+        if git_blob_sha(git_show(main_commit, previous_path)) != provenance.get("calendar_previous_blob_sha"):
+            raise SystemExit("previous calendar database SHA mismatch")
+    elif previous_path is not None or provenance.get("calendar_previous_blob_sha") is not None:
+        raise SystemExit("weekday report must not declare previous-week calendar provenance")
     expected_econ = len(current_payload["events"]["economic"])
     expected_earnings = len(current_payload["events"]["earnings"])
     actual_econ = len(soup.select("#calendar .econ-event"))
