@@ -516,14 +516,22 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
                 "source_url": source["url"], "published_at": source["published_at"],
                 "checked_at": source["checked_at"], "transmission": transmission,
             })
+    domain_records = scan.get("domains") if isinstance(scan.get("domains"), list) else []
+    domain_notes = {
+        str(item.get("domain") or "").strip(): str(item.get("note") or item.get("finding") or "").strip()
+        for item in domain_records if isinstance(item, dict) and str(item.get("domain") or "").strip()
+    }
+    if not domain_notes:
+        domain_notes = {domain: str(scan.get(domain) or "").strip() for domain in domains}
+    missing_domain_notes = [domain for domain in domains if not domain_notes.get(domain)]
+    if missing_domain_notes:
+        raise ValueError("Stage 4 political scan is missing six-domain notes: " + ", ".join(missing_domain_notes))
     fixture_doc["political_scan"] = {
         "checked_at": scan.get("checked_at") or checked_at,
         "domains_checked": list(domains),
         "findings": findings,
         "no_material_change_note": str(scan.get("no_material_change_note") or ""),
-        "domain_notes": {
-            domain: str(scan.get(domain) or "") for domain in domains
-        } if not isinstance(declared_domains, list) else {},
+        "domain_notes": domain_notes,
     }
 
     # Stage 5-only scenario synthesis, grounded in the existing editorial
