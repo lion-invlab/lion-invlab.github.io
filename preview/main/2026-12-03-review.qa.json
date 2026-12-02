@@ -280,7 +280,7 @@
   },
   "html": {
     "path": "production/runs/TAC-2026-12-03-46925362362/review.html",
-    "sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de"
+    "sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5"
   },
   "tested_at_utc": "2026-12-02T22:51:03.997263+00:00",
   "delivery": {
@@ -288,7 +288,7 @@
     "branch": "main",
     "path": "preview/main/2026-12-03-review.html",
     "run_id": "TAC-2026-12-03-46925362362",
-    "html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
+    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
     "stage5_status": "PARTIAL",
     "payload_commit_sha": "ba0a0e0af86f473dcb020f09aadfbe7c2e84ab39",
     "pages_workflow_run_id": 46989086634,
@@ -300,11 +300,18 @@
   },
   "manual_review_amendment": {
     "status": "DEPLOYMENT_PENDING",
-    "method": "DOM_LOCAL_UPDATE",
+    "method": "TARGETED_MARKET_REASON_REWRITE",
     "created_at": "2026-12-03T07:32:00+08:00",
-    "reason": "使用者明確要求只修正2026-12-03審核版的盤面觀察評論，其餘內容不變。",
+    "reason": "使用者指出實際各市場圖釘評論仍重述漲跌幅；依WR圖釘評論原則，僅修正八個市場觀察評論區塊，移除報價重述並補足因果、傳導及後續確認條件。",
     "scope": [
-      "📌盤面觀察重點：補足已核實訊號、因果傳導、確認條件、失效條件及投資應對"
+      "📌美股觀察",
+      "📌亞股觀察",
+      "📌歐股觀察",
+      "📌產業觀察",
+      "📌債券觀察",
+      "📌匯率觀察",
+      "📌原油觀察",
+      "📌貴金屬觀察"
     ],
     "source_run_id": "TAC-2026-12-03-46925362362",
     "original_stage5_qa_preserved": true,
@@ -315,9 +322,9 @@
       "headlines": "Cnyes articles published 2026-12-02 15:40, 19:34, 20:07, 21:48 and 22:38 Asia/Taipei; all within report window.",
       "key_levels": "Cnyes article https://news.cnyes.com/news/id/6678597 published 2026-12-02 22:38 Asia/Taipei."
     },
-    "previous_html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
+    "previous_html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
     "previous_html_git_blob_sha": "33cb7f9b1191c76f64a5e7e1f7a19551574c7293",
-    "html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
-    "note": "只替換今日觀察重點中的盤面觀察文字槽位；其餘 HTML、原始 Stage 5 PARTIAL 狀態及 QA 證據均保留。此為局部人工修訂，不宣稱重新通過完整 Stage 5 QA。"
+    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
+    "note": "僅更新八個市場圖釘評論區塊；其他 HTML 內容與原始 Stage 5 PARTIAL 狀態保留。未重新執行完整 Stage 5 QA。"
   }
 }
