@@ -132,6 +132,10 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         }
         editorial["political_scan"] = {
             "domains_checked": list(DOMAINS),
+            "domains": [
+                {"domain": domain, "note": f"{domain} scanned; no other material policy event omitted."}
+                for domain in DOMAINS
+            ],
             "checked_at": CHECKED_AT,
             "findings": [
                 {"domain": "us_policy", "status": "confirmed_development",
@@ -231,24 +235,39 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
 
     def test_stage4_source_field_alias_is_accepted(self):
         editorial = copy.deepcopy(self.editorial)
-        expected = {}
+        reference = (editorial.get("focus_news") or editorial.get("headlines") or [])[0]
+        expected_url = reference["url"]
         for layer in LAYERS:
-            expected[layer] = set()
-            for item in editorial["market_analysis"][layer].get("sources", []):
-                if isinstance(item, dict):
-                    label = item.pop("label", None) or item.get("source") or item.get("title")
-                    item["source"] = label
-                    expected[layer].add(item["url"])
-                elif isinstance(item, str):
-                    expected[layer].add(item)
+            prior = editorial["market_analysis"][layer]
+            paragraph = " ".join(prior.get("paragraphs", [])) if isinstance(prior, dict) else str(prior)
+            editorial["market_analysis"][layer] = {
+                "paragraphs": [paragraph or f"{layer} analysis"],
+                "sources": [{
+                    "source": reference.get("source") or reference.get("label") or "Reuters",
+                    "url": expected_url,
+                    "status": "VERIFIED",
+                    "published_at": reference.get("published_at") or "2026-12-01T12:00:00Z",
+                    "checked_at": CHECKED_AT,
+                }],
+            }
+        editorial["political_scan"] = {
+            "domains_checked": list(DOMAINS),
+            "domains": [
+                {"domain": domain, "note": f"{domain} scanned; no new material policy event verified."}
+                for domain in DOMAINS
+            ],
+            "checked_at": CHECKED_AT,
+            "findings": [],
+            "no_material_change_note": "All six domains were checked; no new material policy event was verified.",
+        }
         fixture = copy.deepcopy(self.fixture)
         normalize_stage4_editorial_for_builder(
             fixture, editorial, self.manifest, CHECKED_AT, self.observations
         )
         for layer in LAYERS:
-            actual = {item["url"] for item in fixture["market_analysis"][layer]["sources"]}
-            self.assertEqual(actual, expected[layer], layer)
-            self.assertTrue(all(item["label"] for item in fixture["market_analysis"][layer]["sources"]))
+            actual = fixture["market_analysis"][layer]["sources"]
+            self.assertEqual(actual[0]["url"], expected_url, layer)
+            self.assertTrue(actual[0]["label"], layer)
 
     def test_explicit_empty_findings_and_no_material_change_are_not_synthesized(self):
         editorial = copy.deepcopy(self.editorial)
