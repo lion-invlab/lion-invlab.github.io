@@ -10823,6 +10823,42 @@
         "eps_revenue_attempts_separate": true,
         "no_pit_snapshot_fabricated": true,
         "only_week_json_modified": true
+      },
+      "wr_attestations": {
+        "read_completed_at": "2026-12-03T05:33:21+08:00",
+        "main_wr": {
+          "path": "TAC_WORK_RULES.md",
+          "version": "5.20",
+          "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+        },
+        "sim_wr": {
+          "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
+          "version": "SIM-1.4",
+          "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+        },
+        "calendar_schema_reference": {
+          "dedicated_schema_file_found": false,
+          "baseline": "main data/calendar/weeks/2026-W49.json schema_version=1",
+          "stage_data_schema": {
+            "path": "production/contracts/DATA_SCHEMA.md",
+            "version": "1.3",
+            "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+            "scope_note": "Stage artifacts; Calendar section defines Stage 3 read-only projection, not the weekly database writer schema."
+          },
+          "stage3_calendar_wr": {
+            "path": "production/stages/STAGE_3_CALENDAR.md",
+            "version": "Main E2E v1.2",
+            "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c",
+            "scope_note": "Stage 3 read-only projection; not the calendar database writer."
+          }
+        },
+        "source_lists_reviewed": [
+          "data/calendar/weeks/2026-W49.json coverage.economic.source_refs",
+          "data/calendar/weeks/2026-W49.json coverage.earnings.source_refs",
+          "event-level source and secondary_refs"
+        ],
+        "rule_resolution": "Main WR v5.20 controls the calendar database write boundary and preservation requirements. SIM-1.4 §5.2–5.3 controls supplemental financial consensus selection: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; first valid same-company/same-period value wins. Missing provider data_as_of or undisclosed EPS methodology/Revenue definition is documented, not by itself a reason to reject a numeric estimate; no strict same-basis claim is made. A pre-release observed_at is retained as the TAC observation, never mislabeled provider data_as_of.",
+        "pit_snapshot_status": "No new PIT snapshot written: browser/search text did not expose raw response bytes and no authorized private archive destination exists; no SHA-256 or raw_response_ref was fabricated."
       }
     }
   ],
@@ -10832,7 +10868,8 @@
     "report_date": "2026-12-03",
     "week": "2026-W49",
     "before": {
-      "blob_sha": "94e681a037e82e8b98068bb52b131d62e9f229b5"
+      "blob_sha": "94e681a037e82e8b98068bb52b131d62e9f229b5",
+      "main_head": "57e5378fc633ccdd9ac8f9c04bf2112fd5beb81a"
     },
     "after": {
       "economic_released": 13,
@@ -10843,7 +10880,8 @@
       "released_earnings_actuals_pending": 1,
       "eps_estimates_adopted": 14,
       "revenue_estimates_adopted": 14,
-      "attempt_integrity_violations": 0
+      "attempt_integrity_violations": 0,
+      "main_head_after": null
     },
     "reason": "重新讀取 Main WR v5.20 與 SIM-1.4。原 attempts arrays 含多輪重複查找、採用後仍追加低順位紀錄及重複 adopted；為符合 First Available Wins 與唯一 adopted/末筆規則，先完整封存舊 attempts，再將正式欄位整理為目前有效的最短查找序列。沒有變更任何 EPS／Revenue estimate、selected source、actual、comparison status 或 event ID。Salesforce 官方 IR/SEC 尚未提供 Q3 FY27 issuer release；ECB 季調 HICP 數值仍未能由 ECB 官方資料頁核實；未來發布事件保持 upcoming。",
     "files_modified": [
@@ -10863,6 +10901,42 @@
       "eps_revenue_attempts_separate": true,
       "no_pit_snapshot_fabricated": true,
       "only_week_json_modified": true
+    },
+    "wr_attestations": {
+      "read_completed_at": "2026-12-03T05:33:21+08:00",
+      "main_wr": {
+        "path": "TAC_WORK_RULES.md",
+        "version": "5.20",
+        "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+      },
+      "sim_wr": {
+        "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
+        "version": "SIM-1.4",
+        "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+      },
+      "calendar_schema_reference": {
+        "dedicated_schema_file_found": false,
+        "baseline": "main data/calendar/weeks/2026-W49.json schema_version=1",
+        "stage_data_schema": {
+          "path": "production/contracts/DATA_SCHEMA.md",
+          "version": "1.3",
+          "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+          "scope_note": "Stage artifacts; Calendar section defines Stage 3 read-only projection, not the weekly database writer schema."
+        },
+        "stage3_calendar_wr": {
+          "path": "production/stages/STAGE_3_CALENDAR.md",
+          "version": "Main E2E v1.2",
+          "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c",
+          "scope_note": "Stage 3 read-only projection; not the calendar database writer."
+        }
+      },
+      "source_lists_reviewed": [
+        "data/calendar/weeks/2026-W49.json coverage.economic.source_refs",
+        "data/calendar/weeks/2026-W49.json coverage.earnings.source_refs",
+        "event-level source and secondary_refs"
+      ],
+      "rule_resolution": "Main WR v5.20 controls the calendar database write boundary and preservation requirements. SIM-1.4 §5.2–5.3 controls supplemental financial consensus selection: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; first valid same-company/same-period value wins. Missing provider data_as_of or undisclosed EPS methodology/Revenue definition is documented, not by itself a reason to reject a numeric estimate; no strict same-basis claim is made. A pre-release observed_at is retained as the TAC observation, never mislabeled provider data_as_of.",
+      "pit_snapshot_status": "No new PIT snapshot written: browser/search text did not expose raw response bytes and no authorized private archive destination exists; no SHA-256 or raw_response_ref was fabricated."
     }
   }
 }
