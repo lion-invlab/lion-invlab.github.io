@@ -53,11 +53,17 @@ def load_articles():
             raise SystemExit(f"Invalid tac:date in {path}: {date}")
         href = "/" + path.relative_to(ROOT).as_posix()
         search = " ".join([title, category, summary, *tags])
-        items.append((date, title, category, summary, tags, href, search, image, series))
-    return sorted(items, key=lambda item: (item[0], item[1]), reverse=True)
+        try:
+            priority = int(meta.get("priority", "0"))
+        except ValueError as exc:
+            raise SystemExit(f"Invalid tac:priority in {path}: {meta.get('priority')}") from exc
+        items.append((date, title, category, summary, tags, href, search, image, series, priority))
+    # Newer articles first; for the same date, explicit tac:priority wins,
+    # then title provides a deterministic fallback order.
+    return sorted(items, key=lambda item: (item[0], item[9], item[1]), reverse=True)
 
 def render(item):
-    date, title, category, summary, tags, href, search, image, series = item
+    date, title, category, summary, tags, href, search, image, series, _priority = item
     tag_html = "".join(f'<span class="tag">{escape(tag)}</span>' for tag in tags)
     art_style = (
         "background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('" + escape(image, quote=True) + "')"
