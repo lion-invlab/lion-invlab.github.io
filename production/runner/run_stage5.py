@@ -145,6 +145,33 @@ def normalize_core_observation_records(records:list)->dict:
     }
 
 
+def normalize_core_observation_for_builder(value:object, mother_key:str)->tuple:
+    """Adapt Stage 4 core observations to the selected locked mother without dropping evidence."""
+    if isinstance(value,dict):
+        points=value.get("points") or []
+        if not points or all(isinstance(item,dict) and str(item.get("label") or "").strip() and str(item.get("text") or "").strip() for item in points):
+            return value,{"status":"NOT_REQUIRED","source_format":"BUILDER_NATIVE","source_point_count":len(points)}
+        normalized=normalize_core_observation_records(points)
+        heading=str(value.get("heading") or normalized["heading"]).strip()
+        summary=str(value.get("text") or normalized["text"]).strip()
+        if mother_key=="weekdays":
+            return {"heading":heading,"text":summary,"points":normalized["points"]},{
+                "status":"NORMALIZED_STAGE4_STRUCTURED_POINTS","source_format":"BUILDER_NATIVE_SIGNAL_CONFIRM_INVALIDATION",
+                "source_point_count":len(points),"mother_point_slot_count":len(normalized["points"]),
+                "reason":"Map each Stage 4 signal/confirmation/invalidation record to the Builder label/text contract while preserving every condition in the same Run Stage 5 copy."
+            }
+        details=[item["label"]+"："+item["text"] for item in normalized["points"]]
+        prior=str(value.get("details") or "").strip()
+        merged_details="；".join(([prior] if prior else [])+details)
+        return {"heading":heading,"text":summary,"points":[],"details":merged_details},{
+            "status":"NORMALIZED_TO_MONDAY_DISCLOSURE","source_format":"BUILDER_NATIVE_SIGNAL_CONFIRM_INVALIDATION",
+            "source_point_count":len(points),"reason":"Preserve all Stage 4 signal/confirmation/invalidation records in the Monday mother-owned disclosure text slot."
+        }
+    if isinstance(value,list):
+        normalized=normalize_core_observation_records(value)
+        return normalized,{"status":"NORMALIZED_LEGACY_RECORD_LIST","source_format":"LEGACY_LIST","source_point_count":len(value)}
+    raise ValueError("Stage 5 core_observation must be a structured object or record list")
+
 def normalize_builder_observation(observation:object, expected_point_count:int|None=None)->tuple:
     """Normalize Stage 4 observation data to the exact mother slot contract without losing points."""
     if isinstance(observation,dict) and isinstance(observation.get("heading"),str) and str(observation.get("text") or "").strip():
@@ -799,18 +826,13 @@ def main():
             "preserved_as":"key_levels_reference_items",
             "reason":"Stage 4 supplied descriptive reference levels, not five OHLC pivot records; Builder receives the expected object schema with empty items so pivot values remain visibly pending."
         }
-    builder_core_observation_adapter={"status":"NOT_REQUIRED"}
     raw_core_observation=builder_fixture_doc.get("core_observation")
-    if isinstance(raw_core_observation,list):
-        try:
-            builder_fixture_doc["core_observation"]=normalize_core_observation_records(raw_core_observation)
-        except ValueError as exc:
-            raise SystemExit(str(exc))
-        builder_core_observation_adapter={
-            "status":"NORMALIZED_STRUCTURED_POINTS",
-            "source_item_count":len(raw_core_observation),
-            "reason":"Normalize Stage 4 title/signal plus confirm/invalidation field aliases into the Builder's heading/text/points contract without changing the underlying analysis."
-        }
+    try:
+        normalized_core_observation,builder_core_observation_adapter=normalize_core_observation_for_builder(
+            raw_core_observation,str(context["mother"]["key"]))
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    builder_fixture_doc["core_observation"]=normalized_core_observation
     expected_observation_slots=5 if context["mother"]["key"]=="weekdays" else 0
     try:
         normalized_observation,builder_observation_adapter=normalize_builder_observation(
