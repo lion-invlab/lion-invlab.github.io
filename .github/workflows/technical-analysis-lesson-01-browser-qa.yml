@@ -8,6 +8,13 @@ on:
       - "research/tac-technical-analysis-lesson-01-chart-basics-2026-12-02.html"
       - ".github/scripts/test_technical_analysis_lesson_01_browser.py"
       - ".github/workflows/technical-analysis-lesson-01-browser-qa.yml"
+  push:
+    branches:
+      - "education/technical-analysis-lesson-01-20261202"
+    paths:
+      - "research/tac-technical-analysis-lesson-01-chart-basics-2026-12-02.html"
+      - ".github/scripts/test_technical_analysis_lesson_01_browser.py"
+      - ".github/workflows/technical-analysis-lesson-01-browser-qa.yml"
   workflow_dispatch:
 
 permissions:
