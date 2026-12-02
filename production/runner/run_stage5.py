@@ -15,6 +15,27 @@ from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
+def normalize_news_publication_timestamp(raw_value:str)->dict:
+    """Preserve source precision: date-only publications never receive an invented time or timezone."""
+    raw=str(raw_value or "").strip()
+    if not raw:
+        raise ValueError("source published_at is missing")
+    if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", raw):
+        # Validate the calendar date while retaining the publisher's date-only precision.
+        datetime.strptime(raw, "%Y-%m-%d")
+        return {"published_at_tw":raw,"published_at_source":raw,"source_timezone":"DATE_ONLY",
+                "publication_time_precision":"DATE_ONLY"}
+    published_dt=datetime.fromisoformat(raw.replace("Z","+00:00"))
+    if published_dt.tzinfo is None:
+        raise ValueError("source published_at must include an explicit UTC offset")
+    taipei_dt=published_dt.astimezone(ZoneInfo("Asia/Taipei"))
+    offset=published_dt.strftime("%z")
+    source_timezone=("Asia/Taipei" if offset=="+0800" else ("UTC" if offset in ("+0000","-0000") else "UTC"+published_dt.strftime("%z")[:3]+":"+published_dt.strftime("%z")[3:]))
+    return {"published_at_tw":taipei_dt.strftime("%Y-%m-%d %H:%M"),
+            "published_at_source":published_dt.strftime("%Y-%m-%d %H:%M"),
+            "source_timezone":source_timezone,"publication_time_precision":"MINUTE"}
+
+
 def normalize_taipei_cutoff(raw_value:str)->str:
     """Normalize a Taipei-local cutoff; naive values already represent Asia/Taipei wall time."""
     raw=str(raw_value or "").strip()
@@ -657,17 +678,10 @@ def main():
             if not source_published:
                 raise SystemExit(f"Stage 5 cannot derive {news_key}[{index}] Taipei publication time: source published_at is missing")
             try:
-                published_dt=datetime.fromisoformat(source_published.replace("Z","+00:00"))
-                if published_dt.tzinfo is None:
-                    raise ValueError("source published_at must include an explicit UTC offset")
-                taipei_dt=published_dt.astimezone(ZoneInfo("Asia/Taipei"))
+                normalized_publication=normalize_news_publication_timestamp(source_published)
             except ValueError as exc:
                 raise SystemExit(f"Stage 5 cannot normalize {news_key}[{index}] publication timestamp: {exc}")
-            item["published_at_tw"]=taipei_dt.strftime("%Y-%m-%d %H:%M")
-            offset=published_dt.strftime("%z")
-            source_timezone=("Asia/Taipei" if offset=="+0800" else ("UTC" if offset in ("+0000","-0000") else "UTC"+published_dt.strftime("%z")[:3]+":"+published_dt.strftime("%z")[3:]))
-            item["published_at_source"]=published_dt.strftime("%Y-%m-%d %H:%M")
-            item["source_timezone"]=source_timezone
+            item.update(normalized_publication)
             builder_news_publication_adapter["normalized_items"].append(f"{news_key}[{index}]")
     if builder_news_publication_adapter["normalized_items"]:
         builder_news_publication_adapter["status"]="APPLIED"
