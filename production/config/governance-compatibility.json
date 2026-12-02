@@ -473,6 +473,13 @@
           "to_blob_sha": "1884539152632598becab7188a36618b482c72b5",
           "scope": "STAGE_5_ONLY",
           "reason": "Accept the source's valid non-zero-padded English date string (Dec 1, 2026) for the exact 2026-12-01 Fear & Greed observation. The fix does not relax source URL, target-date, instrument identity, score, band, field mapping, or evidence checks."
+        },
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "f2ebf99392983c80b1298b9dd9953f97177559b3",
+          "to_blob_sha": "123c496026c0d357527893e995e1a8724a72ec6b",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Align Stage 5 with the Stage 5 WR: accept the documented source-name alias used by Stage 4 evidence; when the six-domain political scan has an explicit empty findings array and a substantive no-material-change note, preserve zero findings and mark scenario synthesis NOT_APPLICABLE instead of injecting stale legacy political events."
         }
       ],
       "approval": {
