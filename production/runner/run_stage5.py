@@ -15,6 +15,36 @@ from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
+def normalize_builder_summary_title(title, summary, summary_points=None):
+    """Derive the Builder-only H1 from an existing Stage 4 takeaway without inventing content."""
+    supplied = str(title or "").strip()
+    if supplied:
+        return supplied, {"status": "NOT_REQUIRED", "source": "stage4.summary_title"}
+    summary_text = str(summary or "").strip()
+    if not summary_text:
+        raise ValueError("Stage 5 cannot derive summary_title: Stage 4 summary is empty")
+    first_paragraph = re.split(r"\\n\\s*\\n", summary_text, maxsplit=1)[0].strip()
+    candidates = []
+    candidates.append((re.split(r"[：:]", first_paragraph, maxsplit=1)[0].strip(), "stage4.summary.lead_clause"))
+    for item in (summary_points or []):
+        if isinstance(item, dict):
+            point_text = str(item.get("text") or "").strip()
+            if point_text:
+                candidates.append((re.split(r"[：:]", point_text, maxsplit=1)[0].strip(), "stage4.summary_points[0].text.lead_clause"))
+                break
+    candidates.append((re.split(r"(?<=[。！？!?])", first_paragraph, maxsplit=1)[0].strip(), "stage4.summary.first_sentence"))
+    for candidate, source in candidates:
+        candidate = " ".join(candidate.split()).strip(" ，,；;。！？!?")
+        if 8 <= len(candidate) <= 36:
+            return candidate, {
+                "status": "APPLIED",
+                "source": source,
+                "source_path": "stage4-editorial-content.json",
+                "reason": "Populate the Builder's required one-line H1 using an exact concise lead clause already authored in Stage 4; Stage 4 source JSON remains immutable."
+            }
+    raise ValueError("Stage 5 cannot derive a compliant 8–36 character summary_title from the existing Stage 4 summary")
+
+
 def normalize_builder_headlines_to_trading_date(records:list, trading_date:str)->tuple:
     """Keep only current trading-date headlines for the ten-card Builder contract."""
     from datetime import date
@@ -697,6 +727,12 @@ def main():
     # wall-clock text (YYYY-MM-DD HH:MM). Preserve the instant and timezone.
     builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
     try:
+        builder_fixture_doc["summary_title"],builder_summary_title_adapter=normalize_builder_summary_title(
+            builder_fixture_doc.get("summary_title"),builder_fixture_doc.get("summary"),
+            builder_fixture_doc.get("summary_points"))
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    try:
         builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
             builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
     except ValueError as exc:
@@ -931,6 +967,7 @@ def main():
       "builder_blob_sha":git_blob("production/runner/build_review_html.py"),
       "builder_approval":builder_approval,
       "builder_observation_adapter":builder_observation_adapter,
+      "builder_summary_title_adapter":builder_summary_title_adapter,
       "builder_headlines_window_adapter":builder_headlines_window_adapter,
       "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
       "builder_news_publication_adapter":builder_news_publication_adapter,
