@@ -208,9 +208,16 @@ try {
         && source.includes("中國政府網");
       const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
         && source.includes("statistics canada");
+      const officialUsLabor = (host === "bls.gov" || host.endsWith(".bls.gov"))
+        && source.includes("bureau of labor statistics");
+      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+        && source.includes("federal reserve");
+      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+        && source.includes("institute for supply management");
       const reutersSyndication = (host === "yahoo.com" || host.endsWith(".yahoo.com"))
         && source.includes("reuters") && source.includes("yahoo");
-      return primary || officialChina || officialCanada || reutersSyndication;
+      return primary || officialChina || officialCanada || officialUsLabor
+        || officialFederalReserve || officialReleaseSyndication || reutersSyndication;
     } catch { return false; }
   };
   if (!focusLinks.every((url, index) =>
