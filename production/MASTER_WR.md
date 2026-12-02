@@ -1,6 +1,6 @@
 # TAC 投資早報 R3｜MASTER WORK RULES
 
-版本：1.11（2026-11-28｜Stage 5／6 分離相容、同 Run 交付冪等續接）
+版本：1.12（2026-12-02｜Stage 5／6 分離相容、同日期 rerun Preview Run-ID 隔離）
 正式分支：main
 規則來源：SIM-1.4 技術規範（正式生效版；來源 branch `simulation/tac-process-lab-2026-11-06`，來源 WR SHA `d60965f0a61159dd8a94c31d7a7f2b6d083e6363`）
 正式生效標示：SIM-1.4（正式生效版）｜ACTIVE／正式生效
@@ -81,7 +81,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 - 未測試標 NOT_TESTED；不把缺值變成 0 或虛構成功。必要 Gate FAIL 不得 REVIEW_READY；非核心欄位缺漏可 PARTIAL 並繼續可完成工作。
 
 ## 8. Stage 6 審核版交付與正式發布
-- Main 審核版三檔：`preview/main/YYYY-MM-DD-review.html`、`.qa.json`、`.delivery.json`；Simulation 保留既有 `preview/` 根層路徑，兩者不得共用檔名或覆寫。
+- Main 一般 Run 審核版三檔：`preview/main/YYYY-MM-DD-review.html`、`.qa.json`、`.delivery.json`；同日期 superseding rerun 必須使用 `preview/main/YYYY-MM-DD-rerun-WORKFLOW_RUN_ID-review.html` 及同名 sidecars。每個 rerun 以自身 workflow_run_id 建立唯一路徑；Simulation 保留既有 `preview/` 根層路徑，兩者不得共用檔名或覆寫。
 - 寫入前後僅允許日期化三檔；HTML bytes 不得重組；QA sidecar 綁定來源與 Builder provenance；delivery receipt 記錄 SHA、Run、attempt、commit。
 - 寫入 main 後遠端回讀三檔，核對 Git blob SHA／SHA-256；使用既有 Pages workflow 部署並實際驗證公開 URL。
 - 審核版交付不等於正式發布。Builder exact-blob approval、REVIEW_READY、Stage 6 DELIVERED 均不代表首頁發布核准。正式發布必須有使用者對明確 report_date／Preview 版本的獨立核准，並更新 `production/config/homepage-publication-lock.json` 為 APPROVED_PUBLICATION、綁定 Preview／index Git blob SHA 與精確 `[publish-tac-report:YYYY-MM-DD]` commit marker；Pages 與 archive workflow 先驗證 lock，否則禁止部署或封存。未核准時 lock 必須保持 BASELINE_LOCKED。
@@ -110,7 +110,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 
 - Stage 1 的 `run-context.json`、`main_commit_sha` 與 `governance.blob_shas` 是不可變的原始版本證據；不得為了讓 Stage 5 通過而改寫舊 Run 的 SHA、回填新 SHA、重建 Stage 1 receipt，或把舊 Run 的資料複製成新 Run。
 - Stage 1–4 已 PASS 且輸入／輸出 SHA 完整的 Run，允許 Stage 5 在後續正式治理版本上續接，但**不是自動忽略版本差異**。唯一例外入口為 `production/config/governance-compatibility.json`。
-- 相容登記必須逐 Run 綁定原始 `run_id`、`main_commit_sha`，逐檔列出 Stage 1 pinned blob SHA 與目前 main blob SHA，並標示 `STAGE_5_ONLY`。必須有明確 Owner 核准紀錄及理由；只允許白名單中的 Stage 5 規則、Stage 5 WR 載入／治理比對程式、Stage 5 執行／receipt／state 持久化程式及 Stage 5 互動 QA 規則變更。
+- 相容登記必須逐 Run 綁定原始 `run_id`、`main_commit_sha`，逐檔列出 Stage 1 pinned blob SHA 與目前 main blob SHA。若只有 Stage 5 後繼版本，標示 `STAGE_5_ONLY`；若同一 Run 另有經核准的 Stage 6 交付修正，依第 12 節使用 `STAGE_5_AND_STAGE_6`，並明確列出 Stage 5、Stage 6 及 shared-policy 三種 scope。必須有明確 Owner 核准紀錄及理由；只允許各 scope 白名單內的規則變更。
 - 相容清單必須與實際治理差異逐項完全相等；不得多列、少列、通配、忽略整類路徑或使用「接受目前 main」等寬鬆條件。任何 Stage 1–4 WR、行情／Observation／Fixture／Snapshot、行事曆／財報、Stage 4 編輯內容、母版、Manifest、Builder、QA Contract、Workflow 或其他未列明治理檔案差異，仍必須 FAIL-CLOSED。Stage 6 的差異只能依 10B 獨立核准，不得混入 Stage 5-only scope。
 - 相容只表示已核准的 Stage 5 規則／QA 後繼版本可用於該 Run 的 Stage 5；不改變原 Run 的 Stage 1 provenance，也不代表任何 QA 已通過。Stage 5 仍須讀取目前完整 Stage 5 WR、執行四類必要 QA，並保存本次相容裁決及兩端 SHA 至 Stage 5 receipt。
 - Stage 5 開工前先完成治理相容判定，再取得 RUNNING lease；治理不相容時不得留下未到期的虛假 RUNNING lease。RUNNING 與 PASS／PARTIAL 狀態必須使用共用原子 JSON 寫入函式，禁止 append 或寫入字面跳脫字元造成 run-state.json 無法解析。Stage 5 執行失敗時，必須保留完整 Run 工作產物及失敗紀錄；不得把失敗寫成 PASS，也不得阻止後續在修復後從最後有效階段續接。
@@ -136,7 +136,7 @@ Stage 1 基準與母版鎖定 → Stage 2 44 項行情及獨立 FedWatch → Sta
 - `recover` 必須選取唯一一個具有效 run-state.json 的未完成 Run，沿用原 run_id，從最後一個有效 PASS stage 接續；不得建立新 Run、重做已 PASS 階段或重抓已鎖定資料。只有一個有效候選時才可自動接續；候選為零或多於一個時 FAIL-CLOSED，保留全部 Run，不得猜測。若同一 workflow retry，必須直接沿用由 workflow_run_id 決定的原 Run ID。
 - 啟動前檢查同一 report_date 是否已有 Run。具 run-state.json 的既有 Run 會阻止未授權的新 Run；無 run-state.json 的 Legacy Run 僅記錄於新 run-context.legacy_prior_run_ids，不讀取、不複製、不覆寫。一般 `recover` 僅允許接續唯一未交付 Run；已有 Stage 5／6 或 Preview 時 fail-closed。
 - **使用者明確要求同一日期重新完整 E2E 時，才可使用 `workflow_dispatch mode=rerun`。** 必須填入精確 report_date，且只能 supersede 一個明確指定的既有 Run；不得以 push marker、一般 commit 或其他自動觸發方式建立 rerun。若恰有一個具 run-state 的既有 Run，新的 Run 使用新的 workflow_run_id 並記錄 `supersedes_run_id`；若只有無 run-state 的 Legacy Runs，建立全新 Run 並記錄完整 `legacy_prior_run_ids`，不得讀取或重用其資料。具 run-state 的既有 Run 多於一個時 fail-closed；不得建立並行 Run。
-- `rerun` 不刪除任何舊 Run、Observation、截圖、FedWatch、editorial JSON、receipt 或 Preview。所有新輸入都寫入新 Run 的 `production/runs/<new_run_id>/`，舊 Run 保持唯讀稽核證據，不得跨 Run 複製資料。既有 Main Preview 三檔副本保存於 `production/superseded/<report_date>/<old_run_id>/preview/`；原核准的 `preview/main/<report_date>-review.*` 必須留在原路徑，以維持 Main Preview 稽核一致。新 rerun 只能交付至獨立的 `preview/main/<report_date>-rerun-review.*`，不得覆蓋原版。Simulation 的 `preview/` 根層輸出保持不變。正式首頁 `index.html`、首頁發布鎖及正式歷史封存不變。
+- `rerun` 不刪除任何舊 Run、Observation、截圖、FedWatch、editorial JSON、receipt 或 Preview。所有新輸入都寫入新 Run 的 `production/runs/<new_run_id>/`，舊 Run 保持唯讀稽核證據，不得跨 Run 複製資料。既有 Main Preview 三檔副本保存於 `production/superseded/<report_date>/<old_run_id>/preview/`；原核准的 `preview/main/<report_date>-review.*` 必須留在原路徑，以維持 Main Preview 稽核一致。每個新 rerun 只能交付至獨立的 `preview/main/<report_date>-rerun-<workflow_run_id>-review.*` 及對應 sidecars；workflow_run_id 必須來自該 Run ID 的數字尾碼，不得重用其他 rerun 路徑或覆蓋原版。Simulation 的 `preview/` 根層輸出保持不變。正式首頁 `index.html`、首頁發布鎖及正式歷史封存不變。
 - `rerun` 必須建立全新 blank-first Stage 1；Stage 2 重新讀取當輪完整 WR 後，重新擷取全部 44 項與 FedWatch。不得使用 `--reuse-observations`、舊 Run Observation、舊截圖、舊新聞或舊 FedWatch；每列記錄本次讀取時間並標示 `prior_observation_reused=false`。Stage 3–6 必須只使用新 Run 的資料。
 - Capture receipt 必須記錄觸發事件、dispatch mode、workflow_run_id、run_id、report_date、supersedes_run_id、market snapshot SHA 與 research bundle SHA。手動補救／重跑只接受 `event=workflow_dispatch` 且 mode 與實際執行一致的成功 Capture；不得把 push validation、一般 capture、舊 Run 或 build Run 當成新 Capture 證據。
 - 同一個 Main ChatGPT automation invocation 內，Stage 2 與 Stage 4 是兩個獨立的狀態檢查點：Stage 2 提交 Observation 後，等待同一 Run 的 GitHub Stage 2 驗證及 Stage 3 PASS；再讀取 Stage 4 完整 WR 與 Research Bundle，執行 Stage 4 並提交 editorial JSON。Stage 4 提交 editorial JSON 後，同一正式 workflow run 的 build-and-deliver job 會輪詢接續。若 Stage 3 未完成，worker 必須回報 DEFERRED 並保留同一 Run；不得自行建立 Run 或跳過 Stage 3。Stage 1–3 的 workflow_dispatch recover 會依 run-state 跳過已 PASS 階段；Stage 4–6 的 job retry 依 run-state 跳過已 PASS／PARTIAL 階段，只重做尚未完成階段。所有 retry/resume 沿用原 run_id。
