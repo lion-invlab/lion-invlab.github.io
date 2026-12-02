@@ -355,6 +355,13 @@
           "to_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
           "scope": "STAGE_5_ONLY",
           "reason": "Fix exact Run Stage 5 FedWatch rendering: permit two distinct target-rate ranges to share the same directional label (for example, two different hike outcomes). Distinct rate ranges remain the outcome identity; identical ranges still fail closed as pending. No QA threshold or Stage 6 authorization is relaxed."
+        },
+        {
+          "path": "production/config/builder-approval.json",
+          "from_blob_sha": "6a3104ade29442f237ce175ddca42edb96acb08c",
+          "to_blob_sha": "f5f4975969bb59f3642113976aa04b3367af244e",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact Main Builder approval record for this Run's FedWatch two-distinct-rate-range correction. Approval is restricted to Stage 5 runtime QA for this exact Run; Stage 6, publication, Stage 1-4 rewrites and QA waivers are not authorized."
         }
       ],
       "approval": {
@@ -428,6 +435,14 @@
           "new_to_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
           "scope": "STAGE_5_ONLY",
           "reason": "Register the exact Main FedWatch Builder correction from PR #398 for this Run. Multiple distinct target-rate ranges may share a direction label; identical ranges remain pending. All Stage 5 QA checks remain mandatory."
+        },
+        {
+          "date": "2026-12-02",
+          "path": "production/config/builder-approval.json",
+          "from_blob_sha": "6a3104ade29442f237ce175ddca42edb96acb08c",
+          "new_to_blob_sha": "f5f4975969bb59f3642113976aa04b3367af244e",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Align the owner-approved Main Builder SHA with PR #398's exact FedWatch correction. Runtime QA remains pending; no Stage 6 or publication authorization."
         }
       ]
     }
