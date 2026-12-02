@@ -235,55 +235,65 @@
       "source": "Investing.com",
       "publisher": "Investing.com",
       "url": "https://www.investing.com/indices/us-spx-500-historical-data",
-      "published_at": null,
+      "published_at": "2026-12-02",
       "checked_at": "2026-12-03T06:08:49+08:00",
-      "source_timezone": "Asia/Taipei",
+      "source_timezone": "DATE_ONLY",
       "status": "VERIFIED",
-      "summary": "Investing.com歷史頁：道瓊51,257.32（+0.63%）、標普500 7,406.36（+0.03%）、那斯達克綜合24,689.01（-0.45%）、羅素2000 2,782.74（+0.60%）。"
+      "summary": "Investing.com歷史頁：道瓊51,257.32（+0.63%）、標普500 7,406.36（+0.03%）、那斯達克綜合24,689.01（-0.45%）、羅素2000 2,782.74（+0.60%）。",
+      "published_at_taipei": "2026-12-02",
+      "publication_time_precision": "DATE_ONLY"
     },
     {
       "title": "醫療、公用事業與必需消費領先，科技與半導體落後",
       "source": "Investing.com",
       "publisher": "Investing.com",
       "url": "https://www.investing.com/etfs/health-care-select-sector-spdr-fund-historical-data",
-      "published_at": null,
+      "published_at": "2026-12-02",
       "checked_at": "2026-12-03T06:08:49+08:00",
-      "source_timezone": "Asia/Taipei",
+      "source_timezone": "DATE_ONLY",
       "status": "VERIFIED",
-      "summary": "S&P 11產業ETF中，XLV +1.69%、XLU +1.39%、XLP +1.27%居前；XLK -0.89%、XLC -0.29%、XLB -0.27%落後，顯示防禦與價值板塊相對占優。"
+      "summary": "S&P 11產業ETF中，XLV +1.69%、XLU +1.39%、XLP +1.27%居前；XLK -0.89%、XLC -0.29%、XLB -0.27%落後，顯示防禦與價值板塊相對占優。",
+      "published_at_taipei": "2026-12-02",
+      "publication_time_precision": "DATE_ONLY"
     },
     {
       "title": "美債殖利率曲線上行，10年期殖利率升至5.071%",
       "source": "Investing.com",
       "publisher": "Investing.com",
       "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
-      "published_at": null,
+      "published_at": "2026-12-02",
       "checked_at": "2026-12-03T06:08:49+08:00",
-      "source_timezone": "Asia/Taipei",
+      "source_timezone": "DATE_ONLY",
       "status": "VERIFIED",
-      "summary": "2年期美債殖利率4.862%（日變動+0.60%）、10年期5.071%（+0.34%）、30年期5.426%（+0.22%）；利率折現壓力仍在。"
+      "summary": "2年期美債殖利率4.862%（日變動+0.60%）、10年期5.071%（+0.34%）、30年期5.426%（+0.22%）；利率折現壓力仍在。",
+      "published_at_taipei": "2026-12-02",
+      "publication_time_precision": "DATE_ONLY"
     },
     {
       "title": "原油與貴金屬同步走高",
       "source": "Investing.com",
       "publisher": "Investing.com",
       "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
-      "published_at": null,
+      "published_at": "2026-12-02",
       "checked_at": "2026-12-03T06:08:49+08:00",
-      "source_timezone": "Asia/Taipei",
+      "source_timezone": "DATE_ONLY",
       "status": "VERIFIED",
-      "summary": "WTI 87.50美元（+1.26%）、Brent 95.81美元（+1.08%）；黃金3,674.10美元（+1.64%）、白銀44.435美元（+3.44%）。僅描述價格變化，不把未核實的地緣事件當作確定供應中斷。"
+      "summary": "WTI 87.50美元（+1.26%）、Brent 95.81美元（+1.08%）；黃金3,674.10美元（+1.64%）、白銀44.435美元（+3.44%）。僅描述價格變化，不把未核實的地緣事件當作確定供應中斷。",
+      "published_at_taipei": "2026-12-02",
+      "publication_time_precision": "DATE_ONLY"
     },
     {
       "title": "VIX回落但情緒仍偏恐懼；MOVE本輪未能核實",
       "source": "Investing.com／FGScore備援",
       "publisher": "Investing.com／FGScore",
       "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
-      "published_at": null,
+      "published_at": "2026-12-02",
       "checked_at": "2026-12-03T06:08:49+08:00",
-      "source_timezone": "Asia/Taipei",
+      "source_timezone": "DATE_ONLY",
       "status": "BACKUP_VERIFIED",
-      "summary": "VIX 18.42（-4.36%）；CNN Fear & Greed經FGScore備援讀得33、Fear。MOVE主來源五次讀取仍缺12/2歷史列，TradingView備援沒有可讀歷史表格，故不提供MOVE數值。"
+      "summary": "VIX 18.42（-4.36%）；CNN Fear & Greed經FGScore備援讀得33、Fear。MOVE主來源五次讀取仍缺12/2歷史列，TradingView備援沒有可讀歷史表格，故不提供MOVE數值。",
+      "published_at_taipei": "2026-12-02",
+      "publication_time_precision": "DATE_ONLY"
     }
   ],
   "market_analysis": {
