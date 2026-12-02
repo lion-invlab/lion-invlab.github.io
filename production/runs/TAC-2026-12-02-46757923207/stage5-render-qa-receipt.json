@@ -1,0 +1,82 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-02-46757923207",
+      "baseline_commit_sha": "32d00beb61073bcb05b0e745e5650fb6468b081e",
+      "approved_paths": [
+        "production/config/builder-approval.json",
+        "production/runner/build_review_html.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py"
+      ],
+      "mismatches": {
+        "production/config/builder-approval.json": {
+          "from": "6a3104ade29442f237ce175ddca42edb96acb08c",
+          "to": "f5f4975969bb59f3642113976aa04b3367af244e"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "bda4bf612a6a403270007c0ad6b198467122a990",
+          "to": "f2ebf99392983c80b1298b9dd9953f97177559b3"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88",
+          "to": "4e48f1e4699aaf13723b75629594b62ae6b2e286"
+        },
+        "production/runner/build_review_html.py": {
+          "from": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+          "to": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor. User instructed to continue the exact-Run production repair; this successor preserves publisher date-only precision without fabricating a timestamp and retains all Stage 5 QA gates. User instructed to continue the exact-Run repair after the Builder identified 12 incoming headlines against its exact ten-card contract. The Stage 5-only adapter excludes only items dated before the Run's trading date, preserves the original Stage 4 editorial payload, and fails closed unless exactly ten current-date headlines remain. User instructed to continue the exact-Run repair after the Builder identified missing Mag 7 and other 493 EPS-growth values in the newer FactSet data. The Stage 5-only adapter merges only those absent values from the pinned Stage 1 FactSet snapshot and preserves all newer current-Run FactSet values. User instructed to continue the exact-Run repair after the artifact validator found Stage 4's title/items observation payload was not normalized to the Builder's heading/text/points contract. The Stage 5-only adapter preserves all four source items and leaves unused mother point slots empty. User continued the same-Run Stage 5 repair after PR #401's narrowly scoped official-source interaction allowlist correction was merged; this exact interaction-smoke blob transition is recorded for Stage 5 only, with all QA gates retained and no Stage 6 authorization. User instructed to continue the exact-Run Stage 5 repair after the Cnyes fixed-count QA incorrectly failed despite no Cnyes-attributed Stage 4 news. PR #402 passed Main Production Validation and was merged; this amendment records the exact interaction-smoke successor and retains the Investing.com minimum and all source attribution and browser QA checks. Stage 6 remains unauthorized. Corrected the single exact compatibility change pair to span the immutable Stage 1 blob directly to the final PR #402 successor, because the verifier compares baseline-to-current SHA and does not consume amendment-chain entries. No QA threshold is waived; Stage 6 remains unauthorized."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "32d00beb61073bcb05b0e745e5650fb6468b081e"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "35",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "e917e5b67466ed79f66ee023f8e70f175c1881e914b5a123046ad27c0a803190",
+  "stage2_qa_receipt_sha256": "bd7e330f5745374e746dd92264875ac72023cfadedb4fbe78bff1756dce27067",
+  "stage2_handoff_receipt_sha256": "cc5b345996292af651ced067a903786fe0f064c965a90e674c25c01cd1d22280",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "a17d7927430129ab8de060b973057dac781a4a225869c2d038b9533779cdd343",
+  "market_snapshot_sha256": "3cfb31f3d62da6997eab8362bf663935be000e696c4052869d1e33354603e4b9",
+  "html_path": "production/runs/TAC-2026-12-02-46757923207/review.html",
+  "html_sha256": "e4ef503061a353776247a25eae81a78b2ea1eb916a0c37db9ff00befc223f37d",
+  "render_manifest_sha256": "b7dfdb3f325458258627034fdbf80b7b375363b2b23af78f8ccdd2351e6e932a",
+  "qa_sidecar_sha256": "5221aa422e170f40db8459c138a4fb01264702fe4e5da8288d2ce9d0104fac86",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 26.584
+}

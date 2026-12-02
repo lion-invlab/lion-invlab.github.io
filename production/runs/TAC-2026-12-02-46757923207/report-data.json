@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-01",
   "summary": "盤勢主軸｜12/1 風險偏好延續修復，但領漲集中在科技與半導體：Nasdaq +1.31%、SOX +4.71%，XLK +2.28%、XLI +1.84%；台股、韓股與日股同步收高。這是 AI 相關資產自 11 月修正後的第三個反彈交易日，代表部位與信心回補，尚不足以證明估值及融資疑慮已解除。\\n\\n核心矛盾｜美國 10 月職缺維持 770 萬、11 月製造業 PMI 55.4，顯示需求仍具韌性，市場因此提高對利率維持高檔及升息的定價。Run 內 FedWatch 對 12/9 會議顯示，升至 4.00%–4.25% 的機率為 92.2%，另有 7.8% 指向 4.25%–4.50%；現行區間是 3.75%–4.00%，所以主情境是升息一碼，不是維持利率。荷姆茲航運事件同時推升油價，WTI 1 月期貨 +4.81%、Brent 2 月期貨 +4.72%，成為通膨風險的第二條傳導線。\\n\\n投資立場｜維持審慎偏多、避免追價。核心部位優先選擇營收能轉為現金流、負債及資本支出回收期可控的科技與工業企業；AI 基建供應鏈須把需求成長與融資風險分開檢驗。若利率再上行、油價風險溢價延續，先降低高 Beta 與長久期曝險；待 12/9 FOMC 及後續就業數據釐清後，再分批加碼。S&P 500、10 年／30 年美債、DXY、USD/TWD、EUR/USD、AUD/USD、黃金共 8 項仍待核，相關價格與匯率不作定量推論。",
-  "sentiment": "審慎偏多但脆弱：科技與半導體反彈、VIX/MOVE 回落，惟 Fear & Greed 仍為 Fear；利率升息定價與油價／航運風險壓抑全面 risk-on。",
+  "sentiment": "審慎偏多但脆弱：科技與半導體反彈、VIX/MOVE 回落，惟 Fear & Greed 仍為 Fear；利率升息定價與油價／航運風險壓抑全面 risk-on。；CNN Fear & Greed 採用FGScore備援，分數35",
   "focus_news": [
     {
       "title": "AI 股連三個交易日反彈，美國經濟數據推升殖利率",
@@ -1553,7 +1553,6 @@
   "last_week_earnings_actuals": [],
   "market_analysis": {
     "political": {
-      "title": "一、政治與地緣政治局勢",
       "paragraphs": [
         "【已發生】荷姆茲海峽事件的公開來源是伊朗革命衛隊海軍聲稱三艘油輪觸雷，其中第三艘在阿曼穆桑代姆半島以北起火；但船名、船旗、船員與傷亡未明，Reuters 亦提醒海事安全機構的事件記錄較少，且不總與伊方說法吻合。這是航運風險升高的訊號，不是所有細節已被獨立確認的事實。",
         "【政策進程】美國眾院已推進能源與基礎設施許可改革法案的辯論程序，213 比 210 的程序票並非最終立法。法案若成法，可能改變能源、輸電與資料中心項目的建設許可速度；目前仍應標示為立法進程，而非已生效政策。",
@@ -1561,15 +1560,44 @@
         "【其他主要經濟體】日本升息預期來自 Bloomberg 引述匿名官員，並非日本央行正式政策決定；本新聞窗口內未確認中國、歐洲或其他主要經濟體有足以立即改變既有政策框架的新正式措施。"
       ],
       "sources": [
-        "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-        "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-        "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
-        "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
-        "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e"
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-30T14:00:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-30",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T11:31:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T16:48:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "apnews.com",
+          "url": "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        }
       ]
     },
     "policy_industry": {
-      "title": "二、政策傳導與企業／產業鏈影響",
       "paragraphs": [
         "AI 供應鏈需求仍強，但企業競爭正從單純 GPU 供給延伸至開放權重模型、自研推論晶片、網路互連與電力基礎設施。Amazon 推出 Ergo 模型及 Trainium3SR；Marvell 資料中心營收年增 75%，並上修 FY2028 營收展望，顯示客戶採購仍旺。這些是公司公告或管理層展望，不代表所有 AI 投資案都有相同回報率。",
         "出口管制與國會調查的傳導鏈是：許可與合規要求 → 可銷售產品及客戶覆蓋 → 產品組合、交付與合規成本 → 毛利率及資本支出配置。短期最可能出現的是部分型號與市場受限、客戶交付延後或追蹤成本增加；只有在正式禁令、許可撤銷及大額訂單取消出現時，才可判斷為更廣泛的需求衝擊。",
@@ -1577,14 +1605,37 @@
         "AI 融資方面，現有證據足以說明市場關注循環融資、資本支出回報與大型併購稀釋風險，卻不足以證明私募信貸、資料中心租約或長約承購已出現系統性違約。應逐家檢查長約期限、預付款、融資成本、自由現金流及再融資到期，不將資本支出規模大直接等同融資鏈失靈。"
       ],
       "sources": [
-        "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-        "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
-        "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
-        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/"
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-30",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/",
+          "status": "VERIFIED",
+          "published_at": "2026-11-30T14:00:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T17:48:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T21:12:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        }
       ]
     },
     "macro": {
-      "title": "三、宏觀經濟傳導",
       "paragraphs": [
         "美國 10 月職缺約 770 萬，聘僱 540 萬、離職 520 萬，顯示勞動市場沒有急速冷卻；11 月製造業 PMI 55.4、新訂單 56.9、就業 54.2，亦支持實體需求與工廠用工仍在擴張。另一方面，ISM 價格指數 70.2 雖較 10 月 75.2 回落，仍處於高位，代表投入成本壓力尚未消失。",
         "目前聯邦基金利率目標區間為 3.75%–4.00%，聯準會 10/28 官方聲明確認維持該區間。Run 內 FedWatch 對 12/9 會議的兩個顯示結果分別為升至 4.00%–4.25% 的 92.2%，以及升至 4.25%–4.50% 的 7.8%；兩項合計 100%，都屬升息情境，沒有維持現行區間的選項。市場主定價為升息一碼。",
@@ -1592,45 +1643,174 @@
         "12/4 美國非農就業報告及 12/9 FOMC 是後續兩個主要驗證點。若就業再度偏熱，升息主定價可能延續；若招聘放緩且價格指標下行，市場可能重新評估利率路徑。"
       ],
       "sources": [
-        "https://www.bls.gov/news.release/jolts.htm",
-        "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
-        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-        "https://www.investing.com/central-banks/fed-rate-monitor",
-        "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
+        {
+          "label": "U.S. Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/news.release/jolts.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T15:00:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Institute for Supply Management（PR Newswire 發布）",
+          "url": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T15:00:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "www.federalreserve.gov",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "www.investing.com",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T18:37:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        }
       ]
     },
     "markets": {
-      "title": "四、金融市場定價、情緒與風險",
       "paragraphs": [
         "已核實行情呈現科技與半導體領漲：Dow +0.22%、Nasdaq +1.31%、SOX +4.71%；日經 +0.47%、KOSPI +1.21%、台股 +1.02%。產業 ETF 方面 XLK +2.28%、XLI +1.84%、XLC +1.49%、XLE +1.40%，而 XLV -1.37%、XLP -0.76%，顯示成長與部分循環板塊領先，醫療及必需消費相對落後。S&P 500 現金指數本 Run 尚待核實，不使用其他來源報價替代。",
-        "波動指標回落：VIX 19.26、跌 12.30%；MOVE 90.56、跌 4.05%。但 CNN Fear & Greed 為 35，仍在 Fear 區間，表示價格反彈快於整體信心修復。若殖利率再次急升、油價續漲或 AI 融資事件惡化，波動可能重新擴大。",
+        "波動指標回落：VIX 19.26、跌 12.30%；MOVE 90.56、跌 4.05%。但 CNN Fear & Greed 為 35，仍在 Fear 區間，表示價格反彈快於整體信心修復。若殖利率再次急升、油價續漲或 AI 融資事件惡化，波動可能重新擴大。；CNN Fear & Greed 採用FGScore備援，分數35",
         "能源是當日重要風險因子：WTI 2027 年 1 月期貨收 86.36、+4.81%；Brent 2027 年 2 月期貨收 94.71、+4.72%。委內瑞拉出口下降與荷姆茲風險提供不同方向的供給訊號，後續應觀察油輪實際通行、保險費率、運費及庫存，而非將單日漲幅外推為長期供應短缺。",
         "S&P 500、10 年／30 年美債殖利率、DXY、USD/TWD、EUR/USD、AUD/USD 及黃金共八項仍標示待核實；因此不提供這些項目的正式收盤價、匯率方向或黃金避險定量結論。"
       ],
       "sources": [
-        "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
-        "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
-        "https://www.investing.com/indices/ice-bofaml-move-historical-data",
-        "https://fgscore.com/en/markets/sp500",
-        "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T12:27:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "www.investing.com",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "www.investing.com",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "fgscore.com",
+          "url": "https://fgscore.com/en/markets/sp500",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T18:37:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:08:26+08:00"
+        }
       ]
     },
     "strategy": {
-      "title": "五、機構資金動向與投資策略",
       "paragraphs": [
         "FactSet 11/26 最新 Q3 更新顯示，91% 的 S&P 500 公司已公布，84% EPS 優於預期；但整體 EPS surprise 僅 +3.1%，低於五年平均 +7.5% 與十年平均 +8.0%。同一更新指出，Q4 bottom-up EPS 預估自 9/30 上修 1.1% 至 94.49 美元，45/78 家提供指引的公司給出正向指引，比例 58%，高於五年平均 40% 與十年平均 41%。獲利方向仍具韌性，但超預期幅度較歷史常態弱，市場更需重視指引品質與現金流。",
         "配置上保留具定價能力、訂單可見度與自由現金流的半導體、網通及大型科技核心持倉；對高資本支出、依賴外部融資或併購稀釋顯著的 AI 基建鏈，不因單日反彈而追價。能源可作為有限的地緣風險對沖，但油價急漲後避免追買事件溢價。",
         "操作順序：第一，先檢視高 Beta、估值高度依賴長端利率的持倉，必要時降低槓桿與集中度；第二，等待 12/9 FOMC 與 12/4 非農數據確認利率路徑，再分批增加資產負債表健全、獲利能轉為現金流的企業；第三，若油輪通行惡化、運費與油價風險溢價持續擴大，重新提高能源及防禦型配置。反之，若航運風險消退且製造業價格分項持續下降，才考慮擴大風險曝險。",
-        "失效條件：若後續數據顯示通膨重新加速、Fed 實際政策路徑高於市場預期，或大型 AI 客戶下修資本支出／供應商訂單，則審慎偏多立場需轉為防禦；若升息預期回落、企業指引持續上修且現金流跟上資本支出，才有條件提高成長股配置。"
+        "失效條件：若後續數據顯示通膨重新加速、Fed 實際政策路徑高於市場預期，或大型 AI 客戶下修資本支出／供應商訂單，則審慎偏多立場需轉為防禦；若升息預期回落、企業指引持續上修且現金流跟上資本支出，才有條件提高成長股配置。",
+        "基準情境：若美方中國營運風險警示仍停留在風險揭露、尚未形成新制裁或正式出口限制，且 Nasdaq／SOX 維持相對強勢並逐步擴大市場廣度，保留科技核心部位，待 Russell 2000 與等權指數跟漲後再分批調整。",
+        "風險情境：若晶片部署後追蹤擴大到更多境外雲端業者、合規成本上升，或短端殖利率因就業／價格數據偏強而續升，降低政策敏感、高估值及長久期部位，控制整體風險預算。",
+        "嚴重情境：若風險警示轉化為具約束力的制裁／出口限制，並同時出現能源運輸實際中斷，或 Nasdaq／SOX 跌破 11/30 反彈日低點且半導體領跌，優先降低高 beta 與槓桿曝險、提高流動性；目前不將此情境描述為已發生。"
       ],
       "sources": [
-        "https://insight.factset.com/market-is-punishing-negative-eps-surprises-less-than-average-for-sp-500-companies-for-q3",
-        "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
-        "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/"
+        {
+          "label": "insight.factset.com",
+          "url": "https://insight.factset.com/market-is-punishing-negative-eps-surprises-less-than-average-for-sp-500-companies-for-q3",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "insight.factset.com",
+          "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T07:28:05+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/technology/marvell-forecasts-quarterly-revenue-above-estimates-2026-12-01/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T21:12:00Z",
+          "checked_at": "2026-12-02T01:20:05.037094Z"
+        }
       ]
     }
   },
   "political_scan": {
+    "checked_at": "2026-12-02T07:28:05+08:00",
     "domains_checked": [
       "us_policy",
       "us_china",
@@ -1642,57 +1822,61 @@
     "findings": [
       {
         "domain": "us_policy",
-        "status": "confirmed_development",
-        "finding": "美國眾院 213 比 210 通過開啟能源與基礎設施許可改革法案辯論；該票不是最終通過法案或正式生效。",
-        "sources": [
-          "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/"
-        ]
+        "title": "us_policy",
+        "classification": "confirmed_development",
+        "source_url": "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+        "published_at": "2026-12-01T16:48:00Z",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "美國眾院 213 比 210 通過開啟能源與基礎設施許可改革法案辯論；該票不是最終通過法案或正式生效。"
       },
       {
         "domain": "us_china",
-        "status": "ongoing_scrutiny",
-        "finding": "NVIDIA 執行長出席眾院閉門聽證；當事人否認知悉涉案人士為間諜或分享機密，調查未形成最終結論。",
-        "sources": [
-          "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
-          "https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e"
-        ]
+        "title": "us_china",
+        "classification": "ongoing_scrutiny",
+        "source_url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+        "published_at": "2026-12-01T12:27:00Z",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "NVIDIA 執行長出席眾院閉門聽證；當事人否認知悉涉案人士為間諜或分享機密，調查未形成最終結論。"
       },
       {
         "domain": "geopolitics",
-        "status": "claim_not_independently_confirmed",
-        "finding": "伊朗革命衛隊聲稱三艘油輪在荷姆茲海峽觸雷；船舶識別、船員狀況及事件細節尚未獲獨立完整核實。",
-        "sources": [
-          "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/"
-        ]
+        "title": "geopolitics",
+        "classification": "claim_not_independently_confirmed",
+        "source_url": "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+        "published_at": "2026-12-01T11:31:00Z",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "伊朗革命衛隊聲稱三艘油輪在荷姆茲海峽觸雷；船舶識別、船員狀況及事件細節尚未獲獨立完整核實。"
       },
       {
         "domain": "trade_sanctions",
-        "status": "ongoing_policy_scrutiny",
-        "finding": "美國對先進 AI 晶片出口與轉運合規的國會監督延續；本窗口未確認新的全面禁令已生效。",
-        "sources": [
-          "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
-          "https://malaysia.news.yahoo.com/nvidia-cfo-says-everything-intact-181825881.html"
-        ]
+        "title": "trade_sanctions",
+        "classification": "ongoing_policy_scrutiny",
+        "source_url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+        "published_at": "2026-12-01T12:27:00Z",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "美國對先進 AI 晶片出口與轉運合規的國會監督延續；本窗口未確認新的全面禁令已生效。"
       },
       {
         "domain": "major_economies",
-        "status": "market_expectation_not_official_decision",
-        "finding": "日本 12/18 會議升息預期升溫的消息來自 Bloomberg 引述匿名官員，非日本央行正式決議；本窗口未確認其他主要經濟體重大新政策已生效。",
-        "sources": [
-          "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/"
-        ]
+        "title": "major_economies",
+        "classification": "market_expectation_not_official_decision",
+        "source_url": "https://www.japantimes.co.jp/business/2026/12/01/economy/boj-officials-december-hike/",
+        "published_at": "2026-12-01",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "日本 12/18 會議升息預期升溫的消息來自 Bloomberg 引述匿名官員，非日本央行正式決議；本窗口未確認其他主要經濟體重大新政策已生效。"
       },
       {
         "domain": "energy_resources",
-        "status": "multiple_supply_signals",
-        "finding": "荷姆茲海峽航運事件增加風險溢價；另一方面，Reuters 航運資料顯示委內瑞拉 11 月原油出口月減 10% 至每日 96.9 萬桶，需分開判讀區域運輸風險與全球供需。",
-        "sources": [
-          "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
-          "https://www.reuters.com/business/energy/venezuelas-oil-exports-down-november-9-month-low-shipping-data-says-2026-12-01/"
-        ]
+        "title": "energy_resources",
+        "classification": "multiple_supply_signals",
+        "source_url": "https://www.reuters.com/world/middle-east/iran-says-three-tankers-hit-naval-mines-near-strait-hormuz-2026-12-01/",
+        "published_at": "2026-12-01T11:31:00Z",
+        "checked_at": "2026-12-02T01:20:05.037094Z",
+        "transmission": "荷姆茲海峽航運事件增加風險溢價；另一方面，Reuters 航運資料顯示委內瑞拉 11 月原油出口月減 10% 至每日 96.9 萬桶，需分開判讀區域運輸風險與全球供需。"
       }
     ],
-    "checked_at": "2026-12-02T07:28:05+08:00"
+    "no_material_change_note": "",
+    "domain_notes": {}
   },
   "news_window": {},
   "run_metadata": {

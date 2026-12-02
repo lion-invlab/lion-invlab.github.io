@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 13,
+  "state_version": 15,
   "run_id": "TAC-2026-12-02-46757923207",
   "report_date": "2026-12-02",
   "production_date": "2026-12-02",
@@ -8,8 +8,8 @@
   "main_commit_sha": "32d00beb61073bcb05b0e745e5650fb6468b081e",
   "workflow_run_id": "46757923207",
   "created_at": "2026-12-01T22:16:31.152492Z",
-  "updated_at": "2026-12-01T23:47:36.123282Z",
-  "current_stage": "STAGE_5",
+  "updated_at": "2026-12-02T01:20:31.629930Z",
+  "current_stage": "STAGE_6",
   "last_passed_stage": "STAGE_4",
   "overall_status": "PARTIAL",
   "stages": {
@@ -62,19 +62,19 @@
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "READY",
-      "attempt": 0,
-      "started_at": null,
-      "completed_at": null,
-      "input_sha256": null,
-      "output_sha256": null,
-      "receipt_path": null,
+      "status": "PARTIAL",
+      "attempt": 1,
+      "started_at": "2026-12-02T01:20:04.886898Z",
+      "completed_at": "2026-12-02T01:20:31.629930Z",
+      "input_sha256": "050a21b34b8ef97ea3f47b5fa1fe141c9cf918702aebae8fe5e7b9be09c5f222",
+      "output_sha256": "1c90a9f96d76766a5907f33d43f934cca0fef2658f7e706ab67301de8b46cd7e",
+      "receipt_path": "production/runs/TAC-2026-12-02-46757923207/stage5-render-qa-receipt.json",
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_6": {
-      "status": "NOT_STARTED",
+      "status": "READY",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,

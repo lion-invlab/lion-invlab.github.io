@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PARTIAL",
+      "stage2_receipt_sha256": "bd7e330f5745374e746dd92264875ac72023cfadedb4fbe78bff1756dce27067",
+      "stage2_handoff_receipt_sha256": "cc5b345996292af651ced067a903786fe0f064c965a90e674c25c01cd1d22280",
+      "stage2_summary_sha256": "4f0cb41448b3181495046f8a51e7cccc24d52c972cf2137af488a60d5fc3c825",
+      "stage3_receipt_sha256": "218fe63e3d0ab5e763e9e15d4e6b3e5ea53ea6bc1e91c2890919707298412a97",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7382,
+        "rules_text_loaded": true,
+        "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-12-02-46757923207",
+          "baseline_commit_sha": "32d00beb61073bcb05b0e745e5650fb6468b081e",
+          "approved_paths": [
+            "production/config/builder-approval.json",
+            "production/runner/build_review_html.py",
+            "production/runner/interaction_smoke.mjs",
+            "production/runner/run_stage5.py"
+          ],
+          "mismatches": {
+            "production/config/builder-approval.json": {
+              "from": "6a3104ade29442f237ce175ddca42edb96acb08c",
+              "to": "f5f4975969bb59f3642113976aa04b3367af244e"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "bda4bf612a6a403270007c0ad6b198467122a990",
+              "to": "f2ebf99392983c80b1298b9dd9953f97177559b3"
+            },
+            "production/runner/interaction_smoke.mjs": {
+              "from": "7265e8aa3475ffc9aa5697cb7341822e1eb3ba88",
+              "to": "4e48f1e4699aaf13723b75629594b62ae6b2e286"
+            },
+            "production/runner/build_review_html.py": {
+              "from": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+              "to": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-12-02",
+            "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor. User instructed to continue the exact-Run production repair; this successor preserves publisher date-only precision without fabricating a timestamp and retains all Stage 5 QA gates. User instructed to continue the exact-Run repair after the Builder identified 12 incoming headlines against its exact ten-card contract. The Stage 5-only adapter excludes only items dated before the Run's trading date, preserves the original Stage 4 editorial payload, and fails closed unless exactly ten current-date headlines remain. User instructed to continue the exact-Run repair after the Builder identified missing Mag 7 and other 493 EPS-growth values in the newer FactSet data. The Stage 5-only adapter merges only those absent values from the pinned Stage 1 FactSet snapshot and preserves all newer current-Run FactSet values. User instructed to continue the exact-Run repair after the artifact validator found Stage 4's title/items observation payload was not normalized to the Builder's heading/text/points contract. The Stage 5-only adapter preserves all four source items and leaves unused mother point slots empty. User continued the same-Run Stage 5 repair after PR #401's narrowly scoped official-source interaction allowlist correction was merged; this exact interaction-smoke blob transition is recorded for Stage 5 only, with all QA gates retained and no Stage 6 authorization. User instructed to continue the exact-Run Stage 5 repair after the Cnyes fixed-count QA incorrectly failed despite no Cnyes-attributed Stage 4 news. PR #402 passed Main Production Validation and was merged; this amendment records the exact interaction-smoke successor and retains the Investing.com minimum and all source attribution and browser QA checks. Stage 6 remains unauthorized. Corrected the single exact compatibility change pair to span the immutable Stage 1 blob directly to the final PR #402 successor, because the verifier compares baseline-to-current SHA and does not consume amendment-chain entries. No QA threshold is waived; Stage 6 remains unauthorized."
+          }
+        },
+        "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_commit": "32d00beb61073bcb05b0e745e5650fb6468b081e"
+      },
+      "stage4_receipt_sha256": "e917e5b67466ed79f66ee023f8e70f175c1881e914b5a123046ad27c0a803190",
+      "chart3_handoff_status": "SKIPPED_UNVERIFIED",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [
+        {
+          "group": "bonds",
+          "name": "10年期美債殖利率",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "bonds",
+          "name": "30年期美債殖利率",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "fx",
+          "name": "歐元／美元",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "fx",
+          "name": "澳幣／美元",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "fx",
+          "name": "美元指數",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "fx",
+          "name": "美元／新台幣",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "global_markets",
+          "name": "標普500指數",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        },
+        {
+          "group": "metals",
+          "name": "黃金期貨 GC",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "read_status": "PAGE_CONTENT_READ_SUCCESS"
+        }
+      ],
+      "pending_items": [
+        {
+          "group": "global_markets",
+          "name": "標普500指數",
+          "reason": "當輪來源值與既有交接基準不一致，保留待核。"
+        },
+        {
+          "group": "bonds",
+          "name": "10年期美債殖利率",
+          "reason": "來源歷史列與交接基準不一致，保留待核。"
+        },
+        {
+          "group": "bonds",
+          "name": "30年期美債殖利率",
+          "reason": "來源歷史列與交接基準不一致，保留待核。"
+        },
+        {
+          "group": "fx",
+          "name": "美元指數",
+          "reason": "來源歷史列與交接基準不一致，保留待核。"
+        },
+        {
+          "group": "fx",
+          "name": "美元／新台幣",
+          "reason": "來源列有小幅差異，保留待核。"
+        },
+        {
+          "group": "fx",
+          "name": "歐元／美元",
+          "reason": "來源收盤與日變動與交接基準不一致，保留待核。"
+        },
+        {
+          "group": "fx",
+          "name": "澳幣／美元",
+          "reason": "來源收盤與日變動與交接基準不一致，保留待核。"
+        },
+        {
+          "group": "metals",
+          "name": "黃金期貨 GC",
+          "reason": "使用者交接月份與 Run pinned fixture 合約別名不一致，保留待核。"
+        }
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "35",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "stage5_editorial_adapter": {
+        "status": "APPLIED",
+        "layer_count": 5,
+        "source_count_by_layer": {
+          "political": 5,
+          "policy_industry": 4,
+          "macro": 5,
+          "markets": 12,
+          "strategy": 3
+        },
+        "political_domains_checked": 6,
+        "political_findings": 6,
+        "scenario_labels": [
+          "基準情境",
+          "風險情境",
+          "嚴重情境"
+        ],
+        "screenshot_evidence": {
+          "move": "NOT_PRESENT",
+          "fedwatch": "TOOL_READ_FAILURE"
+        }
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 113,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "policy_industry": 4,
+        "macro": 5,
+        "markets": 12,
+        "strategy": 3,
+        "political": 5
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [
+        "confirmed_development",
+        "ongoing_scrutiny",
+        "claim_not_independently_confirmed",
+        "ongoing_policy_scrutiny",
+        "market_expectation_not_official_decision",
+        "multiple_supply_signals"
+      ],
+      "policy_transmission_completeness": 6,
+      "scenario_analysis_coverage": 3,
+      "scenario_analysis_status": "PASS",
+      "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified."
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-02｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/02（三）審核版｜行情資料基準 2026-12-01｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-02-46757923207/visual/visual-regression.json",
+      "interaction_report": "production/runs/TAC-2026-12-02-46757923207/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 113,
+        "cnyes_links": 0,
+        "fear_greed_marker_test": {
+          "displayed_score": 35,
+          "rendered_position_pct": 35,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "e4ef503061a353776247a25eae81a78b2ea1eb916a0c37db9ff00befc223f37d",
+      "render_manifest_sha256": "b7dfdb3f325458258627034fdbf80b7b375363b2b23af78f8ccdd2351e6e932a"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-02-46757923207/review.html",
+    "sha256": "e4ef503061a353776247a25eae81a78b2ea1eb916a0c37db9ff00befc223f37d"
+  },
+  "tested_at_utc": "2026-12-02T01:20:31.627693+00:00"
+}
