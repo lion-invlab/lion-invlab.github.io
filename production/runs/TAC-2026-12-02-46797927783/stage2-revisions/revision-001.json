@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "report_date": "2026-12-02",
+  "stage": "STAGE_2",
+  "revision": 1,
+  "reason": "修正 Fear & Greed 備援日期格式驗收，保留原始 Observation。",
+  "created_at": "2026-12-02T04:50:28.626540Z",
+  "previous_state_version": 6,
+  "new_state_version": 7,
+  "previous_stage_states": {
+    "STAGE_2": {
+      "status": "SUBMITTED",
+      "attempt": 2,
+      "started_at": "2026-12-02T04:37:18.381159Z",
+      "completed_at": "2026-12-02T04:37:18.381217Z",
+      "input_sha256": null,
+      "output_sha256": "15622dff7230e791f3887409d12af452954975258ae32d1de7ff551ed2946685",
+      "receipt_path": "production/runs/TAC-2026-12-02-46797927783/market-history-web-observations.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_3": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_4": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  },
+  "archived_files": [
+    {
+      "path": "market-history-web-observations.json",
+      "archive_path": "stage2-revisions/revision-001-artifacts/market-history-web-observations.json",
+      "sha256": "15622dff7230e791f3887409d12af452954975258ae32d1de7ff551ed2946685",
+      "size_bytes": 58329
+    }
+  ],
+  "archive_dir": "production/runs/TAC-2026-12-02-46797927783/stage2-revisions/revision-001-artifacts"
+}
