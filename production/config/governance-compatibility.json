@@ -345,25 +345,18 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
-          "to_blob_sha": "826ce5ffa59031ae99c83af8a55fc49c24ee2a55",
+          "to_blob_sha": "d5ad528a51fe8ee5ab361a12df1c2d0f97904fc4",
           "scope": "STAGE_5_ONLY",
-          "reason": "Preserve source publication precision: accept publisher-supplied date-only dates without inventing a time or timezone, retain explicit-offset conversion for timestamped sources, and continue rejecting naive date-times. All Stage 5 QA gates remain mandatory."
-        },
-        {
-          "path": "production/runner/build_review_html.py",
-          "from_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
-          "to_blob_sha": "2d805e98d031755a4c56435ccdaa8c5a2f175a88",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Render date-only publication evidence explicitly as date-only with no fabricated time or timezone; timestamped source display remains unchanged. No mother structure or QA gate is changed."
+          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization. Successive Stage 5-only adapter repair in PR #392 is recorded as an amendment; this change map is the exact net baseline-to-final blob transition required by the compatibility evaluator. PR #393 was merged after Main production validation and Browser QA passed. The net baseline-to-final SHA now includes Taipei-local news_cutoff_taipei parsing: naive local values remain Taipei wall-clock time; explicit offsets convert to Asia/Taipei. No timestamp is fabricated."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor. User instructed to continue the exact-Run production repair; this successor preserves publisher date-only precision without fabricating a timestamp and retains all Stage 5 QA gates."
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor."
       },
-      "purpose": "Permit this exact Run to execute Stage 5 using the corrected date-only publication precision adapter while preserving immutable Stage 1-4 evidence and all QA gates.",
+      "purpose": "Permit this exact Run to execute Stage 5 using the corrected date-only publication precision adapter while preserving immutable Stage 1-4 evidence, the already approved Builder blob, and all QA gates.",
       "amendments": [
         {
           "date": "2026-12-02",
@@ -380,14 +373,6 @@
           "new_to_blob_sha": "d5ad528a51fe8ee5ab361a12df1c2d0f97904fc4",
           "scope": "STAGE_5_ONLY",
           "reason": "Merge PR #393 after all Main production validation and Browser QA checks passed. Treat naive news_cutoff_taipei ISO values as Taipei-local wall-clock time and convert only timestamps with explicit offsets. Regression tests cover both cases. No Stage 1-4 evidence, QA thresholds, Stage 6 authorization, schedule, or formal homepage is changed."
-        },
-        {
-          "date": "2026-12-02",
-          "path": "production/runner/run_stage5.py",
-          "from_blob_sha": "d5ad528a51fe8ee5ab361a12df1c2d0f97904fc4",
-          "new_to_blob_sha": "826ce5ffa59031ae99c83af8a55fc49c24ee2a55",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Repair exact Run Stage 5 failure where headline[8] supplied a publisher date-only value (2026-12-01), but the adapter required a timestamp with explicit UTC offset. Preserve date-only precision, never invent a time, retain strict offset requirement for date-times, and add regression coverage."
         }
       ]
     }
