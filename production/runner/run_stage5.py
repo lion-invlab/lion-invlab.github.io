@@ -15,6 +15,40 @@ from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
+def normalize_builder_headlines_to_trading_date(records:list, trading_date:str)->tuple:
+    """Keep only current trading-date headlines for the ten-card Builder contract."""
+    from datetime import date
+    if not isinstance(records,list):
+        raise ValueError("Stage 5 headlines must be a list")
+    trading_day=date.fromisoformat(str(trading_date))
+    retained=[]
+    excluded=[]
+    for index,item in enumerate(records):
+        if not isinstance(item,dict):
+            raise ValueError(f"Stage 5 headline {index} must be an object")
+        raw=str(item.get("published_at") or "").strip()
+        if len(raw)<10:
+            raise ValueError(f"Stage 5 headline {index} is missing a publication date")
+        try:
+            published_day=date.fromisoformat(raw[:10])
+        except ValueError as exc:
+            raise ValueError(f"Stage 5 headline {index} has an invalid publication date: {raw}") from exc
+        if published_day<trading_day:
+            excluded.append({"index":index,"title":str(item.get("title") or ""),
+                             "published_at":raw,"reason":"BEFORE_TRADING_DATE"})
+        else:
+            retained.append(dict(item))
+    if len(retained)!=10:
+        raise ValueError(f"Stage 5 Builder requires exactly 10 headlines on or after trading date {trading_date}; got {len(retained)}")
+    return retained,{
+        "status":"FILTERED_OUTSIDE_TRADING_DATE" if excluded else "NOT_REQUIRED",
+        "trading_date":str(trading_date),"source_count":len(records),
+        "retained_count":len(retained),"excluded_count":len(excluded),
+        "excluded":excluded,
+        "reason":"Keep the exact ten current-window headlines for the Builder; exclude older dates only from the Stage 5 copy. Original Stage 4 editorial bytes remain unchanged."
+    }
+
+
 def normalize_news_publication_timestamp(raw_value:str)->dict:
     """Preserve source precision: date-only publications never receive an invented time or timezone."""
     raw=str(raw_value or "").strip()
@@ -596,6 +630,11 @@ def main():
     # carry an ISO-8601 offset timestamp; the legacy Builder contract is Taipei
     # wall-clock text (YYYY-MM-DD HH:MM). Preserve the instant and timezone.
     builder_fixture_doc=json.loads(json.dumps(fixture_doc,ensure_ascii=False))
+    try:
+        builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
+            builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
     if not isinstance(builder_fixture_doc.get("earnings_health"),dict):
         editorial_earnings_note=str(builder_fixture_doc.get("earnings_health") or "").strip()
@@ -829,6 +868,7 @@ def main():
       "builder_blob_sha":git_blob("production/runner/build_review_html.py"),
       "builder_approval":builder_approval,
       "builder_observation_adapter":builder_observation_adapter,
+      "builder_headlines_window_adapter":builder_headlines_window_adapter,
       "builder_news_cutoff_adapter":builder_news_cutoff_adapter,
       "builder_news_publication_adapter":builder_news_publication_adapter,
       "builder_earnings_health_adapter":builder_earnings_health_adapter,
