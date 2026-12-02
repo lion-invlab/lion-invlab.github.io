@@ -345,18 +345,18 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
-          "to_blob_sha": "ea6a28d329833608d346f58d08e49701ffab3b47",
+          "to_blob_sha": "0ac4c19fff8e3630bf7b299ce154898f92722d4d",
           "scope": "STAGE_5_ONLY",
-          "reason": "Exact-Run Stage 5 repair: preserve publisher-supplied date-only publication precision without inventing time or timezone; retain explicit-offset conversion for timestamped sources and reject naive date-times. All Stage 5 QA gates remain mandatory; immutable Stage 1-4 evidence and the approved Builder blob are unchanged."
+          "reason": "Exact-Run Stage 5 compatibility: preserve date-only publication precision without inventing time, and filter only pre-trading-date headlines from the Stage 5 Builder copy to satisfy the exact ten-current-headline contract. Source Stage 4 bytes remain immutable; Stage 5 QA gates remain mandatory."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor. User instructed to continue the exact-Run production repair; this successor preserves publisher date-only precision without fabricating a timestamp and retains all Stage 5 QA gates."
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor. User instructed to continue the exact-Run production repair; this successor preserves publisher date-only precision without fabricating a timestamp and retains all Stage 5 QA gates. User instructed to continue the exact-Run repair after the Builder identified 12 incoming headlines against its exact ten-card contract. The Stage 5-only adapter excludes only items dated before the Run's trading date, preserves the original Stage 4 editorial payload, and fails closed unless exactly ten current-date headlines remain."
       },
-      "purpose": "Permit this exact Run to execute Stage 5 using the corrected date-only publication precision adapter while preserving immutable Stage 1-4 evidence, the approved Builder blob, and all QA gates.",
+      "purpose": "Permit this exact Run to execute Stage 5 using the approved date-only publication and ten-current-headline adapters while preserving immutable Stage 1-4 evidence, the approved Builder blob, and all QA gates.",
       "amendments": [
         {
           "date": "2026-12-02",
@@ -389,6 +389,14 @@
           "new_to_blob_sha": "ea6a28d329833608d346f58d08e49701ffab3b47",
           "scope": "STAGE_5_ONLY",
           "reason": "Correct the date-only ISO calendar-date matcher in the Stage 5 publication precision adapter; retain all date-only and explicit-offset semantics and regression tests."
+        },
+        {
+          "date": "2026-12-02",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "ea6a28d329833608d346f58d08e49701ffab3b47",
+          "new_to_blob_sha": "0ac4c19fff8e3630bf7b299ce154898f92722d4d",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Fix the exact Run's Stage 5 Builder failure: Stage 4 supplied 12 headlines while the Builder contract requires exactly 10. Exclude only the two 2026-11-30 headlines dated before the 2026-12-01 trading date from the Stage 5 copy; preserve all 12 original Stage 4 records and record excluded items in the render QA manifest. Fail closed if exactly ten current-date headlines do not remain. Regression tests cover date-only values and no silent truncation."
         }
       ]
     }
