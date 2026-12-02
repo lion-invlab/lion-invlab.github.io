@@ -221,8 +221,10 @@ try {
         || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
           && source.includes("marketscreener"))
       );
+      const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
+        && source === "marketwatch";
       return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication;
+        || officialFederalReserve || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;
     } catch { return false; }
   };
   if (!focusLinks.every((url, index) =>
