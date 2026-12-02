@@ -486,7 +486,7 @@
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to the single allowlisted Stage 2 validator blob transition that corrected the date-format false rejection; it does not authorize changes to the formal mother templates, homepage, production schedule, market source policy, or any other Run."
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to two allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, and the Stage 5 adapter's source-name/no-material-change handling required by the Stage 5 WR. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
       }
     }
   ],
