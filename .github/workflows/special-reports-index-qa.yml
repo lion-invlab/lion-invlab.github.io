@@ -1,0 +1,28 @@
+name: TAC Special Reports Index QA
+
+on:
+  pull_request:
+    paths:
+      - "special-reports.html"
+      - "research/**"
+      - "scripts/build-special-reports-index.py"
+      - "scripts/test-special-reports-index.py"
+      - ".github/workflows/special-reports-index-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  index-order:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate special reports index
+        run: python3 scripts/build-special-reports-index.py
+      - name: Verify generated card order
+        run: python3 scripts/test-special-reports-index.py
