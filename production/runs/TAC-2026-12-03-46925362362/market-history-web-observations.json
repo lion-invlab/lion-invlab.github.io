@@ -763,7 +763,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLP",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -788,7 +788,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLV",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -813,7 +813,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLE",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -838,7 +838,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLU",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -863,7 +863,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLRE",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -888,7 +888,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLF",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -913,7 +913,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLB",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -938,7 +938,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLC",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -963,7 +963,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLY",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -988,7 +988,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLI",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -1013,7 +1013,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "sector_etfs",
+      "group": "sectors",
       "name": "XLK",
       "target_date": "2026-12-02",
       "observed_date": null,
@@ -1038,7 +1038,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "treasury_yields",
+      "group": "bonds",
       "name": "2年期美債殖利率",
       "source_url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
       "target_date": "2026-12-02",
@@ -1064,7 +1064,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "treasury_yields",
+      "group": "bonds",
       "name": "10年期美債殖利率",
       "source_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
       "target_date": "2026-12-02",
@@ -1090,7 +1090,7 @@
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL."
     },
     {
-      "group": "treasury_yields",
+      "group": "bonds",
       "name": "30年期美債殖利率",
       "source_url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
       "target_date": "2026-12-02",
