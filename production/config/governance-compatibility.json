@@ -533,9 +533,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
-          "to_blob_sha": "8b89213a2152dc7c44a0f2fba41301108ee3290b",
+          "to_blob_sha": "f97dfa113a732e2db90b17243ca928150f07d451",
           "scope": "STAGE_5_ONLY",
-          "reason": "Exact-Run Stage 5-only adapter repair: the Stage 4 WR requires a three-paragraph summary but does not require a separate summary_title field, while the unchanged approved Builder requires an 8–36 character H1. Populate only the Stage 5 Builder copy from the existing Stage 4 summary's concise lead clause (with a grounded summary_points fallback), record the adapter provenance, and leave the Stage 4 source JSON immutable. No Builder change, content invention, QA waiver, Stage 1–4 rerun, Stage 6 scope, or publication is included."
+          "reason": "Exact-Run Stage 5-only adapter repair: the Stage 4 WR requires a three-paragraph summary but does not require a separate summary_title field, while the unchanged approved Builder requires an 8–36 character H1. Populate only the Stage 5 Builder copy from the existing Stage 4 summary's concise lead clause (with a grounded summary_points fallback), record the adapter provenance, and leave the Stage 4 source JSON immutable. No Builder change, content invention, QA waiver, Stage 1–4 rerun, Stage 6 scope, or publication is included. A follow-up syntax review corrected the paragraph-separator regex to match actual blank lines; the adapter behavior and scope are unchanged."
         }
       ],
       "approval": {
