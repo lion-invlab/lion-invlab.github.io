@@ -88,8 +88,9 @@ jobs:
           pin_labels = [n for n in soup.select("#sentiment .sbox .label") if n.get_text(" ", strip=True) == "📌 核心解讀"]
           assert len(pin_labels) == 1, f"pinned label count={len(pin_labels)}"
           pin_box = pin_labels[0].parent
-          pin_text = pin_box.find("div", recursive=False)
-          assert pin_text is not None, "pinned comment body missing"
+          pin_children = pin_box.find_all("div", recursive=False)
+          assert len(pin_children) >= 2, "pinned comment body missing"
+          pin_text = pin_children[1]
           pin_text.clear()
           pin_text.append("市場情緒偏謹慎，尚未形成全面恐慌。股市波動與債市波動目前未同步急升，較符合資金調整產業曝險而非無差別撤出。後續以市場廣度、信用風險及殖利率是否再度走高作確認；若防禦板塊持續領先且科技參與度未改善，維持選股與風險控管，不追逐短線反彈。")
 
