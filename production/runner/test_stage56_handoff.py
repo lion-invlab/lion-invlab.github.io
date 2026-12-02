@@ -3,7 +3,7 @@ import unittest
 from run_stage5 import validate_stage4_handoff
 from run_stage6 import validate_stage5_handoff, allowed_paths
 
-CONTEXT={"run_id":"TAC-2026-11-26-test-1","report_date":"2026-11-26","trading_date":"2026-11-25"}
+CONTEXT={"run_id":"TAC-2026-11-26-45937649928","report_date":"2026-11-26","trading_date":"2026-11-25"}
 
 def stage4():
     return {"status":"PASS","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],
@@ -42,9 +42,9 @@ class Stage56HandoffTests(unittest.TestCase):
     def test_stage6_rerun_uses_separate_preview_triplet(self):
         rerun_context={**CONTEXT,"supersedes_run_id":"TAC-2026-11-27-45937649928-1"}
         self.assertEqual(allowed_paths("2026-11-27",rerun_context),[
-            "preview/main/2026-11-27-rerun-review.html",
-            "preview/main/2026-11-27-rerun-review.qa.json",
-            "preview/main/2026-11-27-rerun-review.delivery.json",
+            "preview/main/2026-11-27-rerun-45937649928-review.html",
+            "preview/main/2026-11-27-rerun-45937649928-review.qa.json",
+            "preview/main/2026-11-27-rerun-45937649928-review.delivery.json",
         ])
 
     def test_stage6_normal_run_keeps_standard_preview_triplet(self):
