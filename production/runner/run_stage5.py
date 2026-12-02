@@ -421,7 +421,8 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
                         source = make_source(item.split("/")[2] if "://" in item else item,
                                              item, "VERIFIED", None, scan_checked_at)
                 elif isinstance(item, dict):
-                    source = make_source(item.get("label"), item.get("url"), item.get("status"),
+                    source = make_source(item.get("label") or item.get("source") or item.get("title"),
+                                         item.get("url"), item.get("status"),
                                          item.get("published_at"), item.get("checked_at"))
                 else:
                     source = None
@@ -491,8 +492,8 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
                 "checked_at": source["checked_at"],
                 "transmission": finding_text,
             })
-        if not findings:
-            raise ValueError("Stage 4 political findings list is empty; use an explicit no-material-change note when appropriate")
+        if not findings and not str(scan.get("no_material_change_note") or "").strip():
+            raise ValueError("Stage 4 political findings list is empty without an explicit no-material-change note")
     else:
         # Backward compatibility for the earlier six-domain editorial schema.
         event_specs = (
@@ -529,8 +530,8 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
     # strategy's signal/confirmation/invalidation conditions. The Stage 4
     # artifact itself remains untouched.
     strategy_text = " ".join(normalized["strategy"]["paragraphs"])
-    scenario_labels = ("基準情境", "風險情境", "嚴重情境")
-    if not all(label in strategy_text for label in scenario_labels):
+    scenario_labels = ("基準情境", "風險情境", "嚴重情境") if findings else ()
+    if findings and not all(label in strategy_text for label in scenario_labels):
         normalized["strategy"]["paragraphs"].extend([
             "基準情境：若美方中國營運風險警示仍停留在風險揭露、尚未形成新制裁或正式出口限制，且 Nasdaq／SOX 維持相對強勢並逐步擴大市場廣度，保留科技核心部位，待 Russell 2000 與等權指數跟漲後再分批調整。",
             "風險情境：若晶片部署後追蹤擴大到更多境外雲端業者、合規成本上升，或短端殖利率因就業／價格數據偏強而續升，降低政策敏感、高估值及長久期部位，控制整體風險預算。",
