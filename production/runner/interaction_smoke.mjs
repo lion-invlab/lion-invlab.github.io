@@ -216,8 +216,11 @@ try {
         && source.includes("federal reserve");
       const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
         && source.includes("institute for supply management");
-      const reutersSyndication = (host === "yahoo.com" || host.endsWith(".yahoo.com"))
-        && source.includes("reuters") && source.includes("yahoo");
+      const reutersSyndication = source.includes("reuters") && (
+        ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
+        || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
+          && source.includes("marketscreener"))
+      );
       return primary || officialChina || officialCanada || officialUsLabor || officialIsm
         || officialFederalReserve || officialReleaseSyndication || reutersSyndication;
     } catch { return false; }
