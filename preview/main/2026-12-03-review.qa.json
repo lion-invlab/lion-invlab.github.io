@@ -280,7 +280,7 @@
   },
   "html": {
     "path": "production/runs/TAC-2026-12-03-46925362362/review.html",
-    "sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5"
+    "sha256": "c64f5ea5d3150cf01c0117a3c6d48727a3319a69774ea81e07f7cd34da9cac13"
   },
   "tested_at_utc": "2026-12-02T22:51:03.997263+00:00",
   "delivery": {
@@ -288,7 +288,7 @@
     "branch": "main",
     "path": "preview/main/2026-12-03-review.html",
     "run_id": "TAC-2026-12-03-46925362362",
-    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
+    "html_sha256": "c64f5ea5d3150cf01c0117a3c6d48727a3319a69774ea81e07f7cd34da9cac13",
     "stage5_status": "PARTIAL",
     "payload_commit_sha": "ba0a0e0af86f473dcb020f09aadfbe7c2e84ab39",
     "pages_workflow_run_id": 46989086634,
@@ -300,18 +300,13 @@
   },
   "manual_review_amendment": {
     "status": "DEPLOYMENT_PENDING",
-    "method": "TARGETED_MARKET_REASON_REWRITE",
+    "method": "TARGETED_SUMMARY_CARD_REWRITE",
     "created_at": "2026-12-03T07:32:00+08:00",
-    "reason": "使用者指出實際各市場圖釘評論仍重述漲跌幅；依WR圖釘評論原則，僅修正八個市場觀察評論區塊，移除報價重述並補足因果、傳導及後續確認條件。",
+    "reason": "依使用者提供的外部總結作為編輯參考，精簡並重寫今日總結小卡三段內容；保留本 Run 已核實的盤面、ADP、FOMC及企業資訊，不採用未核實的外部點位、機構倉位或傳聞。",
     "scope": [
-      "📌美股觀察",
-      "📌亞股觀察",
-      "📌歐股觀察",
-      "📌產業觀察",
-      "📌債券觀察",
-      "📌匯率觀察",
-      "📌原油觀察",
-      "📌貴金屬觀察"
+      "總結小卡：盤面主軸",
+      "總結小卡：宏觀與政策",
+      "總結小卡：企業與策略"
     ],
     "source_run_id": "TAC-2026-12-03-46925362362",
     "original_stage5_qa_preserved": true,
@@ -322,9 +317,9 @@
       "headlines": "Cnyes articles published 2026-12-02 15:40, 19:34, 20:07, 21:48 and 22:38 Asia/Taipei; all within report window.",
       "key_levels": "Cnyes article https://news.cnyes.com/news/id/6678597 published 2026-12-02 22:38 Asia/Taipei."
     },
-    "previous_html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
+    "previous_html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
     "previous_html_git_blob_sha": "33cb7f9b1191c76f64a5e7e1f7a19551574c7293",
-    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
-    "note": "僅更新八個市場圖釘評論區塊；其他 HTML 內容與原始 Stage 5 PARTIAL 狀態保留。未重新執行完整 Stage 5 QA。"
+    "html_sha256": "c64f5ea5d3150cf01c0117a3c6d48727a3319a69774ea81e07f7cd34da9cac13",
+    "note": "只修改總結小卡標題與三段文字；八個市場觀察評論及其他頁面內容保持不變。未重新執行完整 Stage 5 QA，原 Stage 5 PARTIAL 狀態保留。"
   }
 }
