@@ -209,14 +209,16 @@ try {
       const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
         && source.includes("statistics canada");
       const officialUsLabor = (host === "bls.gov" || host.endsWith(".bls.gov"))
-        && source.includes("bureau of labor statistics");
+        && (source.includes("bureau of labor statistics") || source.includes("bls"));
+      const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
+        && source.includes("institute for supply management");
       const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
         && source.includes("federal reserve");
       const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
         && source.includes("institute for supply management");
       const reutersSyndication = (host === "yahoo.com" || host.endsWith(".yahoo.com"))
         && source.includes("reuters") && source.includes("yahoo");
-      return primary || officialChina || officialCanada || officialUsLabor
+      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
         || officialFederalReserve || officialReleaseSyndication || reutersSyndication;
     } catch { return false; }
   };
