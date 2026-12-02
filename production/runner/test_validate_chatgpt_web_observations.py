@@ -420,7 +420,10 @@ def main():
     legacy_row["observed_unreconciled_value"] = legacy_value
     legacy_row["observed_unreconciled_change"] = legacy_change
     legacy_row["status"] = "PENDING_HANDOFF_BASELINE_RECONCILIATION"
-    adopted = validate_bundle(blank_data, "2026-11-24", legacy_bundle)
+    # Use a fresh blank fixture for the independent legacy-field adoption check;
+    # earlier normalization calls may enrich their input fixture in-place.
+    legacy_blank_data = blank_fixture(copy.deepcopy(data))
+    adopted = validate_bundle(legacy_blank_data, "2026-11-24", legacy_bundle)
     adopted_row = next(x for x in adopted["observations"]
                        if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
     assert adopted_row["status"] == "VERIFIED"
