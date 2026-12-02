@@ -170,8 +170,11 @@ def populate_fedwatch_two_slots(fed, data):
             raise ValueError(f"FedWatch cut range {rate_range} is above the current target range {current_range}")
         labels.append(label)
 
-    if len(set(labels)) != 2:
-        return pending("兩個機率情境標籤重複，無法清楚區分")
+    # Multiple outcomes may share the same direction (for example, a 25 bp
+    # hike and a 50 bp hike). The rate ranges are the discriminating identity;
+    # only identical ranges are ambiguous and must remain pending.
+    if len({str(item.get("rate_range") or "").strip() for item in outcomes}) != 2:
+        return pending("兩個機率情境的利率區間重複，無法清楚區分")
 
     for row, item, label in zip(rows, outcomes, labels):
         probability = float(item["probability"])
