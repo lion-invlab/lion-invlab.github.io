@@ -391,11 +391,13 @@ try {
               const expectedStatusLabels = state === "pending"
                 ? (detailText.includes("公告已發布")
                     ? ["公告已發布；實際值待核實"]
-                    : comparisonBlocked
-                      ? ["比較資料尚未齊備"]
-                      : (actualValue && actualValue !== "未取得" && estimateValue === "未取得"
-                          ? ["比較資料尚未齊備"]
-                          : ["尚未公布"]))
+                    : detailText.includes("公布狀態待核實")
+                      ? ["公布狀態待核實"]
+                      : comparisonBlocked
+                        ? ["比較資料尚未齊備"]
+                        : (actualValue && actualValue !== "未取得" && estimateValue === "未取得"
+                            ? ["比較資料尚未齊備"]
+                            : ["尚未公布"]))
                 : [expectedLabels[state]];
               if (!state || !status || !status.classList.contains(state) || !expectedStatusLabels.includes(status.textContent.trim())) {
                 invalid.push("card " + (i+1) + ": EPS/revenue comparison badge state and label mismatch at metric " + (metricIndex+1));
