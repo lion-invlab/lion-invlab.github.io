@@ -465,7 +465,7 @@
       "run_id": "TAC-2026-12-02-46797927783",
       "report_date": "2026-12-02",
       "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
-      "scope": "STAGE_5_ONLY",
+      "scope": "STAGE_5_AND_STAGE_6",
       "changes": [
         {
           "path": "production/runner/validate_chatgpt_web_observations.py",
@@ -487,13 +487,34 @@
           "to_blob_sha": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
           "scope": "STAGE_5_ONLY",
           "reason": "Allow the official BLS and Institute for Supply Management source domains, plus Reuters-attributed MarketScreener syndication, already used in this Run's five focus-news items; retain exact URL/source attribution and all other source-class restrictions."
+        },
+        {
+          "path": "production/runner/run_stage6.py",
+          "from_blob_sha": "e86d04f93c59287cfd04225ea05e82c8dac7548b",
+          "to_blob_sha": "415d46a026ff90daa6d6391760afed0edab47715",
+          "scope": "STAGE_6_ONLY",
+          "reason": "Give every same-date superseding Run a unique preview triplet keyed by its own numeric workflow_run_id suffix; never overwrite the original preview or a previous rerun preview."
+        },
+        {
+          "path": "production/stages/STAGE_6_DELIVERY.md",
+          "from_blob_sha": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+          "to_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+          "scope": "STAGE_6_ONLY",
+          "reason": "Document the unique per-Run rerun preview namespace and the no-overwrite rule for all existing same-date previews."
+        },
+        {
+          "path": "production/MASTER_WR.md",
+          "from_blob_sha": "3942d7caeffd8e2723bb2fb5e049713d2f0cc0a9",
+          "to_blob_sha": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+          "scope": "STAGE_5_AND_STAGE_6",
+          "reason": "Shared policy: distinguish Stage5-only compatibility from combined Stage5/6 compatibility, and require a unique workflow_run_id-specific preview path for every same-date rerun."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to three allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, the Stage 5 adapter's source-name/no-material-change handling, and the Stage 5 interaction QA's recognition of official BLS/ISM plus Reuters-attributed MarketScreener syndication used by this Run. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record includes three allowlisted Stage 5-scope blob transitions, two Stage 6-scope delivery transitions, and one shared MASTER_WR policy transition. The Stage 6 changes only create a unique run-ID-specific preview namespace and preserve all previous preview evidence; they do not authorize changes to the formal mother templates, homepage index.html, production schedule, market source policy, or any other Run."
       }
     }
   ],
