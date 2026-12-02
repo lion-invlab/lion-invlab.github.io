@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "report_date": "2026-12-02",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-02-46797927783",
+      "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/run_stage6.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/stages/STAGE_6_DELIVERY.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "3942d7caeffd8e2723bb2fb5e049713d2f0cc0a9",
+          "to": "81fe87c60b3f09fc539f2565fac744b8878c15a9"
+        },
+        "production/stages/STAGE_6_DELIVERY.md": {
+          "from": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+          "to": "3814b35bc249888a79b1cb1477994dd7f4c4ee49"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "7263f3aa9e61c65612d02b3936aaf9ed9a563f0d",
+          "to": "1884539152632598becab7188a36618b482c72b5"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "f2ebf99392983c80b1298b9dd9953f97177559b3",
+          "to": "21513ba8d08dfc3a880666d04570b45a1d28b89c"
+        },
+        "production/runner/run_stage6.py": {
+          "from": "e86d04f93c59287cfd04225ea05e82c8dac7548b",
+          "to": "415d46a026ff90daa6d6391760afed0edab47715"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4e48f1e4699aaf13723b75629594b62ae6b2e286",
+          "to": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record includes three allowlisted Stage 5-scope blob transitions, two Stage 6-scope delivery transitions, and one shared MASTER_WR policy transition. The Stage 6 changes only create a unique run-ID-specific preview namespace and preserve all previous preview evidence; they do not authorize changes to the formal mother templates, homepage index.html, production schedule, market source policy, or any other Run."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+    "stage1_pinned_commit": "a642912a410d01ba1762bd793194ad4122f1855c"
+  },
+  "payload_commit_sha": "890213d12f110870aea762e791987a547cf99922",
+  "pages_deployment_commit_sha": "890213d12f110870aea762e791987a547cf99922",
+  "final_receipt_commit_sha": "b64b7716a6c7d33309bdcbda0629c4d639563ef6",
+  "pages_workflow_run_id": 46815125648,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-02-rerun-46797927783-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da",
+  "qa_sha256": "5b73bbf25e9c25ada2b636ee5a9ae6dcb018d40ca1468d9769200ba0d570f8b2",
+  "delivery_receipt_sha256": "f86f568661a26f1acb27fa75b83722faa49beee513d57ea56c490c0d3da7e868",
+  "delivered_at_utc": "2026-12-02T05:11:55.031483+00:00",
+  "overall_status": "PARTIAL"
+}
