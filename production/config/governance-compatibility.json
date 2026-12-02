@@ -460,6 +460,27 @@
           "reason": "Merge PR #402 after Main Production Validation passed. Replace the fixed minimum of two Cnyes links with a content-aware expectation derived from accepted Stage 4 focus-news and headline URLs; preserve the independent minimum of 10 Investing.com links, exact source URL/attribution checks, and all browser interaction QA. No QA gate is waived; no Stage 1-4 evidence or Stage 6 authorization is changed."
         }
       ]
+    },
+    {
+      "run_id": "TAC-2026-12-02-46797927783",
+      "report_date": "2026-12-02",
+      "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/validate_chatgpt_web_observations.py",
+          "from_blob_sha": "7263f3aa9e61c65612d02b3936aaf9ed9a563f0d",
+          "to_blob_sha": "1884539152632598becab7188a36618b482c72b5",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Accept the source's valid non-zero-padded English date string (Dec 1, 2026) for the exact 2026-12-01 Fear & Greed observation. The fix does not relax source URL, target-date, instrument identity, score, band, field mapping, or evidence checks."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to the single allowlisted Stage 2 validator blob transition that corrected the date-format false rejection; it does not authorize changes to the formal mother templates, homepage, production schedule, market source policy, or any other Run."
+      }
     }
   ],
   "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
