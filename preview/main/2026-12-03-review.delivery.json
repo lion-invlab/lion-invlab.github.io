@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-03",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-03-46925362362/review.html",
+    "workflow_run_id": "46925362362",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "97708859227df991012609fad84330888301b0dd"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-03-review.html",
+    "qa": "preview/main/2026-12-03-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-03-review.delivery.json"
+  },
+  "html": {
+    "sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57",
+    "git_blob_sha": "33cb7f9b1191c76f64a5e7e1f7a19551574c7293"
+  },
+  "qa": {
+    "sha256": "11e3131e35a771c338162b47f2df182081e26b507440c9cdaff934d8ef1c998e",
+    "source_qa_sha256": "bee4a5925939409fe495ca2bd3250cfa65d0f39f6a4757a592b7551c7a2d8a4f"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-03-46925362362",
+      "baseline_commit_sha": "97708859227df991012609fad84330888301b0dd",
+      "approved_paths": [
+        "production/runner/build_stage2_receipt.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/build_stage2_receipt.py": {
+          "from": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+          "to": "b29d27a63ec42a7788b07d0b00f5e6695b408c1f"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
+          "to": "006d630cfcb104c5244200428b5338fec7e1ff8d"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+          "to": "83291dbecc7c6af9334d1c7aa350b2ad761673ca"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
+          "to": "d845cf2274160764aabab859f9aa4ee7613d88d2"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-03",
+        "evidence": "User explicitly authorized a one-time STAGE_5_ONLY compatibility exception for TAC-2026-12-03-46925362362, allowing Stage 2 to remain PARTIAL while continuing Stage 5 PARTIAL and Stage 6 review-preview delivery. This is limited to the single exact Run and the single allowlisted governance blob transition above. Stage 1–4 artifacts and receipts are immutable and will not be rerun or rewritten; no MOVE status promotion, no QA waiver, no formal homepage publication, no schedule change, and no Simulation modification are authorized. User then explicitly instructed ChatGPT to continue autonomously, repair blockers, and only stop when new authorization is required; this exact Stage 5 runner adapter and regression test are within that Stage 5-only repair scope. The user also authorized autonomous Stage 5 repair unless a new authorization is required; this exact Stage 5 visual-QA oracle correction is limited to the allowlisted visual_regression.mjs path and preserves all earnings status and source evidence. The Stage 4 WR prioritizes Cnyes/Investing.com while allowing other reliable original reporting; this exact Stage 5-only interaction check now accepts the two direct MarketWatch items already present in this immutable Run's Stage 4 payload, with the three remaining focus items from Cnyes."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "97708859227df991012609fad84330888301b0dd"
+  },
+  "stage5_receipt_sha256": "ed312378c13705cb9263450dfc6cc805311b6c3085c96ddd805f022e26de45f2",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
