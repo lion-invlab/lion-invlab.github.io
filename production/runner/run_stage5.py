@@ -115,6 +115,29 @@ def normalize_core_observation_records(records:list)->dict:
     }
 
 
+def normalize_builder_observation(observation:object)->tuple:
+    """Normalize Stage 4 title/items or legacy lists into the approved Builder observation contract."""
+    if isinstance(observation,dict) and isinstance(observation.get("heading"),str) and str(observation.get("text") or "").strip():
+        return observation,{"status":"NOT_REQUIRED","source_format":"BUILDER_NATIVE"}
+    if isinstance(observation,dict) and isinstance(observation.get("items"),list):
+        items=[str(item).strip() for item in observation.get("items",[]) if str(item).strip()]
+        heading=str(observation.get("title") or observation.get("heading") or "盤面觀察重點").strip()
+        source_format="TITLE_ITEMS_OBJECT"
+    elif isinstance(observation,list):
+        items=[str(item).strip() for item in observation if str(item).strip()]
+        heading="盤面觀察重點"
+        source_format="LEGACY_LIST"
+    else:
+        raise ValueError("Stage 5 observation must be Builder-native heading/text or a title/items object")
+    if not items:
+        raise ValueError("Stage 5 cannot adapt an empty market observation list")
+    normalized={"heading":heading,"text":"；".join(items),"points":[]}
+    return normalized,{
+        "status":"APPLIED","source_format":source_format,"source_item_count":len(items),
+        "reason":"Normalize Stage 4 observation items into the Builder heading/text/points contract on the Stage 5 copy only; preserve all source items and leave unused mother point slots empty."
+    }
+
+
 def merge_pinned_earnings_health_fields(current:dict|None, pinned:dict, required_fields:tuple)->tuple:
     """Fill only missing Builder-required FactSet fields from the immutable Stage 1 snapshot."""
     if not isinstance(pinned,dict):
@@ -722,19 +745,15 @@ def main():
             "source_item_count":len(raw_core_observation),
             "reason":"Normalize Stage 4 title/signal plus confirm/invalidation field aliases into the Builder's heading/text/points contract without changing the underlying analysis."
         }
-    if isinstance(builder_fixture_doc.get("observation"),list):
-        observation_items=[str(item).strip() for item in builder_fixture_doc["observation"] if str(item).strip()]
-        if not observation_items:
-            raise SystemExit("Stage 5 cannot adapt an empty legacy market observation list")
-        builder_fixture_doc["observation"]={
-            "heading":"盤面觀察重點","text":"；".join(observation_items),"points":[]
-        }
-        builder_observation_adapter={
-            "status":"APPLIED","source_path":str(fixture.relative_to(ROOT)),
-            "builder_input_path":str(builder_fixture.relative_to(ROOT)),
-            "original_item_count":len(observation_items),
-            "reason":"Normalize the legacy Stage 1-4 observation list for the current Builder without changing report-data.json."
-        }
+    try:
+        normalized_observation,builder_observation_adapter=normalize_builder_observation(builder_fixture_doc.get("observation"))
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    builder_fixture_doc["observation"]=normalized_observation
+    builder_observation_adapter.update({
+        "source_path":str(fixture.relative_to(ROOT)),
+        "builder_input_path":str(builder_fixture.relative_to(ROOT))
+    })
     raw_news_cutoff=str(builder_fixture_doc.get("news_cutoff_taipei") or builder_fixture_doc.get("report_cutoff_taipei") or "").strip()
     if not raw_news_cutoff:
         raise SystemExit("Stage 5 Builder input is missing news_cutoff_taipei/report_cutoff_taipei")
