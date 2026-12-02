@@ -345,7 +345,7 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
-          "to_blob_sha": "826ce5ffa59031ae99c83af8a55fc49c24ee2a55",
+          "to_blob_sha": "ea6a28d329833608d346f58d08e49701ffab3b47",
           "scope": "STAGE_5_ONLY",
           "reason": "Exact-Run Stage 5 repair: preserve publisher-supplied date-only publication precision without inventing time or timezone; retain explicit-offset conversion for timestamped sources and reject naive date-times. All Stage 5 QA gates remain mandatory; immutable Stage 1-4 evidence and the approved Builder blob are unchanged."
         }
@@ -381,6 +381,14 @@
           "new_to_blob_sha": "826ce5ffa59031ae99c83af8a55fc49c24ee2a55",
           "scope": "STAGE_5_ONLY",
           "reason": "Fix exact Run Stage 5 failure where headlines[8] supplied a date-only publication value (2026-12-01), while the adapter required an explicit-offset timestamp. Preserve date-only precision, never invent a time, and retain strict offset requirements for date-times. Regression tests cover date-only, explicit-offset, naive date-time and invalid calendar dates."
+        },
+        {
+          "date": "2026-12-02",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "826ce5ffa59031ae99c83af8a55fc49c24ee2a55",
+          "new_to_blob_sha": "ea6a28d329833608d346f58d08e49701ffab3b47",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Correct the date-only ISO calendar-date matcher in the Stage 5 publication precision adapter; retain all date-only and explicit-offset semantics and regression tests."
         }
       ]
     }
