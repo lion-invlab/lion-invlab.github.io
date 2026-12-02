@@ -9,20 +9,20 @@
       "series_id": "VIXCLS",
       "artifact_id": 13859041307,
       "artifact_sha256": "6d653f79661a8dbf169b402e27dbb84c4d606d9004332e97854fee98df5faf65",
-      "current_rows": 9630,
+      "current_rows": 9631,
       "current_span": {
         "first": "1990-01-02",
-        "last": "2026-11-30"
+        "last": "2026-12-01"
       },
-      "initial_release_rows": 4149,
+      "initial_release_rows": 4150,
       "initial_release_span": {
         "first": "2010-11-22",
-        "last": "2026-11-30"
+        "last": "2026-12-01"
       },
-      "vintage_dates": 3984,
+      "vintage_dates": 3985,
       "vintage_span": {
         "first": "2010-11-22",
-        "last": "2026-11-30"
+        "last": "2026-12-01"
       },
       "chunk_files": 320,
       "chunk_grid_expected": 320,
@@ -33,35 +33,35 @@
       "raw_observation_rows": 28023,
       "vintage_columns_seen": 3970,
       "missing_vintage_columns": 0,
-      "event_rows": 9652,
+      "event_rows": 9653,
       "source_missing_value_events": 305,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "957aef5515ff4a77302c051c62e3df16fe5d84f9b71bdcbedc2597f4456e1a46",
-      "current_sha256": "cb3001c6cd7fc97468d5b3430005c12c71878f5c98b35ebccd03d84ae97ee5a6",
-      "initial_release_sha256": "0b97705ea3aaa500826f91b584befd2ecb3c54cde2decd2ed2f40ed742f5f736",
-      "valid_rows": 9328,
+      "event_sha256": "23f77261577290251a671ba94238d43268e6d6e623ef111bba3f8a5b18bc5701",
+      "current_sha256": "6b869bf9dd3c94904a335b18f70da9a93ac848113f7d70e1bf71b789427332c0",
+      "initial_release_sha256": "781099c38645a6b7a2b986c1ae1fc3ef4a0ddc6cbc43616b1932b06a28c4e766",
+      "valid_rows": 9329,
       "missing_rows": 302
     },
     {
       "series_id": "NFCI",
       "artifact_id": 13859024693,
       "artifact_sha256": "649cc2f38a07c7619e3bc1a33af332e33861defe06162ca990582797311019cb",
-      "current_rows": 2916,
+      "current_rows": 2917,
       "current_span": {
         "first": "1971-01-08",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "initial_release_rows": 809,
+      "initial_release_rows": 810,
       "initial_release_span": {
         "first": "2011-05-27",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "vintage_dates": 806,
+      "vintage_dates": 807,
       "vintage_span": {
         "first": "2011-05-25",
-        "last": "2026-11-25"
+        "last": "2026-12-02"
       },
       "chunk_files": 102,
       "chunk_grid_expected": 102,
@@ -72,35 +72,35 @@
       "raw_observation_rows": 42816,
       "vintage_columns_seen": 803,
       "missing_vintage_columns": 0,
-      "event_rows": 940588,
+      "event_rows": 942576,
       "source_missing_value_events": 0,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "9a493802c40ea9392e153a4e7a1b2e1f9eff077f22cd4ecdf22d50f832fdb1a9",
-      "current_sha256": "3fece1f64aea5304a6491aac015b70c13ebdfa2a8d4b9614a633a1784f195852",
-      "initial_release_sha256": "4571226d7c26b7a76d495dc5d275d9c35b89b04882224ee0ec849d25545faf15",
-      "valid_rows": 2916,
+      "event_sha256": "5667c52721007acf6a9a7ef80e98f20f003a18d62a641d8a65c0b8480f87971d",
+      "current_sha256": "a4dcf582f83b0b91301fda532620d95b3b82dab06d5ddd2f4b9fd296fe0488da",
+      "initial_release_sha256": "859f84786571ec8a2b81a64d57523ce7a71ccec26d31dba72f53cedacfbc148a",
+      "valid_rows": 2917,
       "missing_rows": 0
     },
     {
       "series_id": "NFCICREDIT",
       "artifact_id": 13860389018,
       "artifact_sha256": "f326a81adc05e84a2d0f500127f417f3f40f7374985d9a49c5322d3fe9d97440",
-      "current_rows": 2916,
+      "current_rows": 2917,
       "current_span": {
         "first": "1971-01-08",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "initial_release_rows": 751,
+      "initial_release_rows": 752,
       "initial_release_span": {
         "first": "2012-07-06",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "vintage_dates": 748,
+      "vintage_dates": 749,
       "vintage_span": {
         "first": "2012-07-05",
-        "last": "2026-11-25"
+        "last": "2026-12-02"
       },
       "chunk_files": 90,
       "chunk_grid_expected": 90,
@@ -111,35 +111,35 @@
       "raw_observation_rows": 37968,
       "vintage_columns_seen": 745,
       "missing_vintage_columns": 0,
-      "event_rows": 936174,
+      "event_rows": 938366,
       "source_missing_value_events": 0,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "2f9046f70e743adb1de50ea1f80b06e21c1b261dff5aff23935e654b4b94a922",
-      "current_sha256": "b8cdca7a932624c4b110875dd0923ea7a9cbaa64ddf928ac0c8ea407c1d55c70",
-      "initial_release_sha256": "3470460826c0e6fce2f389b4b5faec272b2ea39c0b4af624b6423221a20628c3",
-      "valid_rows": 2916,
+      "event_sha256": "7e990e80dce4815b6bc4aca2f8cfbb555863bfe224713f05d50ef9d9605782ea",
+      "current_sha256": "380f45d319609635327c183a90233ae9022ae7561bdaf48f7517e1512b74c802",
+      "initial_release_sha256": "b1d3fc56861597cd24c9d12a188c0bf0a50149f21ed8b53b3f1b82bef8182ed3",
+      "valid_rows": 2917,
       "missing_rows": 0
     },
     {
       "series_id": "STLFSI4",
       "artifact_id": 13858851611,
       "artifact_sha256": "ecdf384b5f3120e4869121fb05bb81e4546e29e499f4aad1e1382ed3ea5de599",
-      "current_rows": 1717,
+      "current_rows": 1718,
       "current_span": {
         "first": "1993-12-31",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "initial_release_rows": 211,
+      "initial_release_rows": 212,
       "initial_release_span": {
         "first": "2022-11-11",
-        "last": "2026-11-20"
+        "last": "2026-11-27"
       },
-      "vintage_dates": 212,
+      "vintage_dates": 213,
       "vintage_span": {
         "first": "2022-11-10",
-        "last": "2026-11-25"
+        "last": "2026-12-02"
       },
       "chunk_files": 20,
       "chunk_grid_expected": 20,
@@ -150,15 +150,15 @@
       "raw_observation_rows": 8234,
       "vintage_columns_seen": 209,
       "missing_vintage_columns": 0,
-      "event_rows": 324664,
+      "event_rows": 326227,
       "source_missing_value_events": 0,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "fc91896229557e48f3472ea95ed7d323e54a3fe860a1ccbfd934afd1a965be2b",
-      "current_sha256": "65baabb57b4a651022aded83a1219c4ae17a584b7d953dd031ea803bfc2381e0",
-      "initial_release_sha256": "085fd481c68986d92de7bd63b4df4797987799f8fe90e75d83c389356fab65ab",
-      "valid_rows": 1717,
+      "event_sha256": "d96123a7a497a7b6936c4ca252555750774806383dc1b7aaab604106d971c0d0",
+      "current_sha256": "477a17b6e4a524701f5e8bd691c1510c34d641b1860e403afe1eefe439d06394",
+      "initial_release_sha256": "5e22e7ae23d3aa4d7fc43d8ad08c8cceb0d5ae5c658bda038d427e764243ffc6",
+      "valid_rows": 1718,
       "missing_rows": 0
     }
   ],
@@ -3521,7 +3521,7 @@
     "forward_fill": false,
     "license_status": "review_required_before_redistribution"
   },
-  "last_incremental_at": "2026-12-01T23:30:01+00:00",
+  "last_incremental_at": "2026-12-02T22:11:35+00:00",
   "last_incremental_results": [
     {
       "series_id": "VIXCLS",
@@ -3530,84 +3530,84 @@
       "new_event_rows_fetched": 7,
       "added_event_rows": 1,
       "overlap_duplicate_rows": 6,
-      "current_rows": 9630,
-      "current_sha256": "cb3001c6cd7fc97468d5b3430005c12c71878f5c98b35ebccd03d84ae97ee5a6",
-      "event_count": 9652,
-      "events_sha256": "957aef5515ff4a77302c051c62e3df16fe5d84f9b71bdcbedc2597f4456e1a46",
-      "initial_release_rows": 4149,
-      "initial_release_sha256": "0b97705ea3aaa500826f91b584befd2ecb3c54cde2decd2ed2f40ed742f5f736",
+      "current_rows": 9631,
+      "current_sha256": "6b869bf9dd3c94904a335b18f70da9a93ac848113f7d70e1bf71b789427332c0",
+      "event_count": 9653,
+      "events_sha256": "23f77261577290251a671ba94238d43268e6d6e623ef111bba3f8a5b18bc5701",
+      "initial_release_rows": 4150,
+      "initial_release_sha256": "781099c38645a6b7a2b986c1ae1fc3ef4a0ddc6cbc43616b1932b06a28c4e766",
       "initial_release_added_rows": 1,
-      "vintage_date_count": 3984,
-      "vintage_dates_sha256": "d6ce93aa67ee0172292f349cb8963cfa1ea00594866f3b9715ef8b388d782021",
-      "latest_vintage_date": "2026-11-30",
+      "vintage_date_count": 3985,
+      "vintage_dates_sha256": "fdc3980fb420dea651eb3d1a1c8735bbd4a8e8d165393955f492cb5b64788671",
+      "latest_vintage_date": "2026-12-01",
       "changed": true
     },
     {
       "series_id": "NFCI",
-      "new_vintage_dates": 0,
-      "queried_vintage_dates": 5,
-      "new_event_rows_fetched": 9049,
-      "added_event_rows": 0,
+      "new_vintage_dates": 1,
+      "queried_vintage_dates": 6,
+      "new_event_rows_fetched": 11037,
+      "added_event_rows": 1988,
       "overlap_duplicate_rows": 9049,
-      "current_rows": 2916,
-      "current_sha256": "3fece1f64aea5304a6491aac015b70c13ebdfa2a8d4b9614a633a1784f195852",
-      "event_count": 940588,
-      "events_sha256": "9a493802c40ea9392e153a4e7a1b2e1f9eff077f22cd4ecdf22d50f832fdb1a9",
-      "initial_release_rows": 809,
-      "initial_release_sha256": "4571226d7c26b7a76d495dc5d275d9c35b89b04882224ee0ec849d25545faf15",
-      "initial_release_added_rows": 0,
-      "vintage_date_count": 806,
-      "vintage_dates_sha256": "8c7ca83bb2d3b695f2452d8b675eda9438b4e47cc0a4c13535ac1635c2319b65",
-      "latest_vintage_date": "2026-11-25",
-      "changed": false
+      "current_rows": 2917,
+      "current_sha256": "a4dcf582f83b0b91301fda532620d95b3b82dab06d5ddd2f4b9fd296fe0488da",
+      "event_count": 942576,
+      "events_sha256": "5667c52721007acf6a9a7ef80e98f20f003a18d62a641d8a65c0b8480f87971d",
+      "initial_release_rows": 810,
+      "initial_release_sha256": "859f84786571ec8a2b81a64d57523ce7a71ccec26d31dba72f53cedacfbc148a",
+      "initial_release_added_rows": 1,
+      "vintage_date_count": 807,
+      "vintage_dates_sha256": "62a959e91a118fd5609a9514b8cb5a1437f1a09c2ac135100c7a7537731ca444",
+      "latest_vintage_date": "2026-12-02",
+      "changed": true
     },
     {
       "series_id": "NFCICREDIT",
-      "new_vintage_dates": 0,
-      "queried_vintage_dates": 5,
-      "new_event_rows_fetched": 9313,
-      "added_event_rows": 0,
+      "new_vintage_dates": 1,
+      "queried_vintage_dates": 6,
+      "new_event_rows_fetched": 11505,
+      "added_event_rows": 2192,
       "overlap_duplicate_rows": 9313,
-      "current_rows": 2916,
-      "current_sha256": "b8cdca7a932624c4b110875dd0923ea7a9cbaa64ddf928ac0c8ea407c1d55c70",
-      "event_count": 936174,
-      "events_sha256": "2f9046f70e743adb1de50ea1f80b06e21c1b261dff5aff23935e654b4b94a922",
-      "initial_release_rows": 751,
-      "initial_release_sha256": "3470460826c0e6fce2f389b4b5faec272b2ea39c0b4af624b6423221a20628c3",
-      "initial_release_added_rows": 0,
-      "vintage_date_count": 748,
-      "vintage_dates_sha256": "7fee653f85b04725d3b536b5bcb49aae67d7bee945907b3dbd7dfa6a214b9c9c",
-      "latest_vintage_date": "2026-11-25",
-      "changed": false
+      "current_rows": 2917,
+      "current_sha256": "380f45d319609635327c183a90233ae9022ae7561bdaf48f7517e1512b74c802",
+      "event_count": 938366,
+      "events_sha256": "7e990e80dce4815b6bc4aca2f8cfbb555863bfe224713f05d50ef9d9605782ea",
+      "initial_release_rows": 752,
+      "initial_release_sha256": "b1d3fc56861597cd24c9d12a188c0bf0a50149f21ed8b53b3f1b82bef8182ed3",
+      "initial_release_added_rows": 1,
+      "vintage_date_count": 749,
+      "vintage_dates_sha256": "59d4b1c1a9afc76de0d6c378d2804f2c2f742fb545b40d2a076579b7a3244bec",
+      "latest_vintage_date": "2026-12-02",
+      "changed": true
     },
     {
       "series_id": "STLFSI4",
-      "new_vintage_dates": 0,
-      "queried_vintage_dates": 5,
-      "new_event_rows_fetched": 7910,
-      "added_event_rows": 0,
+      "new_vintage_dates": 1,
+      "queried_vintage_dates": 6,
+      "new_event_rows_fetched": 9473,
+      "added_event_rows": 1563,
       "overlap_duplicate_rows": 7910,
-      "current_rows": 1717,
-      "current_sha256": "65baabb57b4a651022aded83a1219c4ae17a584b7d953dd031ea803bfc2381e0",
-      "event_count": 324664,
-      "events_sha256": "fc91896229557e48f3472ea95ed7d323e54a3fe860a1ccbfd934afd1a965be2b",
-      "initial_release_rows": 211,
-      "initial_release_sha256": "085fd481c68986d92de7bd63b4df4797987799f8fe90e75d83c389356fab65ab",
-      "initial_release_added_rows": 0,
-      "vintage_date_count": 212,
-      "vintage_dates_sha256": "1c147193e426ba0533b34b323ca3fa0f32aba3d4c50af7254fd368b3877fcc54",
-      "latest_vintage_date": "2026-11-25",
-      "changed": false
+      "current_rows": 1718,
+      "current_sha256": "477a17b6e4a524701f5e8bd691c1510c34d641b1860e403afe1eefe439d06394",
+      "event_count": 326227,
+      "events_sha256": "d96123a7a497a7b6936c4ca252555750774806383dc1b7aaab604106d971c0d0",
+      "initial_release_rows": 212,
+      "initial_release_sha256": "5e22e7ae23d3aa4d7fc43d8ad08c8cceb0d5ae5c658bda038d427e764243ffc6",
+      "initial_release_added_rows": 1,
+      "vintage_date_count": 213,
+      "vintage_dates_sha256": "33afc0711941ee857424668b551c3333fc95094061f67e7a62da2f8a4f0b9d20",
+      "latest_vintage_date": "2026-12-02",
+      "changed": true
     }
   ],
   "overall_status": "PASS",
   "chart_dataset": {
     "file": "chart3_market_stress.json",
-    "sha256": "b9179b5d62b207552ea84358cf29fbaa0b9669e70c78b79ebbe98fd48850c417",
-    "bytes": 1494766,
+    "sha256": "1823798e29c6c41f228a90601ecc7fe96faa40ebc3393cd1693caa06973d5863",
+    "bytes": 1495192,
     "qa_file": "chart3_market_stress_qa.json",
     "status": "PASS",
-    "generated_at": "2026-12-01T23:30:01+00:00"
+    "generated_at": "2026-12-02T22:11:35+00:00"
   },
   "source_branch": "simulation/tac-process-lab-2026-11-06",
   "deployment_branch": "main",
@@ -3734,9 +3734,9 @@
       "frequency": "daily close",
       "span": [
         "1990-01-02",
-        "2026-11-30"
+        "2026-12-01"
       ],
-      "valid_observations": 9328,
+      "valid_observations": 9329,
       "null_observations": 302,
       "source_missing_value_events": 305,
       "missing_event_resolution": "Three previously missing events were later revised to values; no interpolation or forward-fill.",
@@ -3751,9 +3751,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1971-01-08",
-        "2026-11-20"
+        "2026-11-27"
       ],
-      "valid_observations": 2916,
+      "valid_observations": 2917,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; confirm Chicago Fed series terms and public redistribution rights before release.",
       "attribution": "Federal Reserve Bank of Chicago, Chicago Fed National Financial Conditions Index [NFCI], retrieved via FRED.",
@@ -3766,9 +3766,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1971-01-08",
-        "2026-11-20"
+        "2026-11-27"
       ],
-      "valid_observations": 2916,
+      "valid_observations": 2917,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; confirm Chicago Fed series terms and public redistribution rights before release.",
       "methodology_note": "Component/subindex of NFCI; not an independent second risk confirmation.",
@@ -3782,9 +3782,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1993-12-31",
-        "2026-11-20"
+        "2026-11-27"
       ],
-      "valid_observations": 1717,
+      "valid_observations": 1718,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; verify the series-specific copyright label and public redistribution terms before release.",
       "attribution": "Federal Reserve Bank of St. Louis, St. Louis Fed Financial Stress Index [STLFSI4], retrieved via FRED.",

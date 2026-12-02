@@ -1,26 +1,26 @@
 {
   "dataset_id": "TAC_CHART3_MARKET_STRESS",
   "status": "PASS",
-  "generated_at": "2026-12-01T23:30:01+00:00",
+  "generated_at": "2026-12-02T22:11:35+00:00",
   "file": "chart3_market_stress.json",
-  "bytes": 1494766,
-  "sha256": "b9179b5d62b207552ea84358cf29fbaa0b9669e70c78b79ebbe98fd48850c417",
+  "bytes": 1495192,
+  "sha256": "1823798e29c6c41f228a90601ecc7fe96faa40ebc3393cd1693caa06973d5863",
   "series": [
     {
       "series_id": "VIXCLS",
       "status": "PASS",
-      "current_rows": 9630,
-      "valid_rows": 9328,
+      "current_rows": 9631,
+      "valid_rows": 9329,
       "missing_rows": 302,
-      "vintage_event_rows": 9652,
-      "initial_release_rows": 4149,
-      "current_sha256": "cb3001c6cd7fc97468d5b3430005c12c71878f5c98b35ebccd03d84ae97ee5a6",
-      "vintage_events_sha256": "957aef5515ff4a77302c051c62e3df16fe5d84f9b71bdcbedc2597f4456e1a46",
-      "initial_release_sha256": "0b97705ea3aaa500826f91b584befd2ecb3c54cde2decd2ed2f40ed742f5f736",
+      "vintage_event_rows": 9653,
+      "initial_release_rows": 4150,
+      "current_sha256": "6b869bf9dd3c94904a335b18f70da9a93ac848113f7d70e1bf71b789427332c0",
+      "vintage_events_sha256": "23f77261577290251a671ba94238d43268e6d6e623ef111bba3f8a5b18bc5701",
+      "initial_release_sha256": "781099c38645a6b7a2b986c1ae1fc3ef4a0ddc6cbc43616b1932b06a28c4e766",
       "vintage_coverage": {
         "first": "2010-11-22",
-        "last": "2026-11-30",
-        "count": 3984
+        "last": "2026-12-01",
+        "count": 3985
       },
       "hash_checks": {
         "current_sha256": true,
@@ -32,18 +32,18 @@
     {
       "series_id": "NFCI",
       "status": "PASS",
-      "current_rows": 2916,
-      "valid_rows": 2916,
+      "current_rows": 2917,
+      "valid_rows": 2917,
       "missing_rows": 0,
-      "vintage_event_rows": 940588,
-      "initial_release_rows": 809,
-      "current_sha256": "3fece1f64aea5304a6491aac015b70c13ebdfa2a8d4b9614a633a1784f195852",
-      "vintage_events_sha256": "9a493802c40ea9392e153a4e7a1b2e1f9eff077f22cd4ecdf22d50f832fdb1a9",
-      "initial_release_sha256": "4571226d7c26b7a76d495dc5d275d9c35b89b04882224ee0ec849d25545faf15",
+      "vintage_event_rows": 942576,
+      "initial_release_rows": 810,
+      "current_sha256": "a4dcf582f83b0b91301fda532620d95b3b82dab06d5ddd2f4b9fd296fe0488da",
+      "vintage_events_sha256": "5667c52721007acf6a9a7ef80e98f20f003a18d62a641d8a65c0b8480f87971d",
+      "initial_release_sha256": "859f84786571ec8a2b81a64d57523ce7a71ccec26d31dba72f53cedacfbc148a",
       "vintage_coverage": {
         "first": "2011-05-25",
-        "last": "2026-11-25",
-        "count": 806
+        "last": "2026-12-02",
+        "count": 807
       },
       "hash_checks": {
         "current_sha256": true,
@@ -55,18 +55,18 @@
     {
       "series_id": "NFCICREDIT",
       "status": "PASS",
-      "current_rows": 2916,
-      "valid_rows": 2916,
+      "current_rows": 2917,
+      "valid_rows": 2917,
       "missing_rows": 0,
-      "vintage_event_rows": 936174,
-      "initial_release_rows": 751,
-      "current_sha256": "b8cdca7a932624c4b110875dd0923ea7a9cbaa64ddf928ac0c8ea407c1d55c70",
-      "vintage_events_sha256": "2f9046f70e743adb1de50ea1f80b06e21c1b261dff5aff23935e654b4b94a922",
-      "initial_release_sha256": "3470460826c0e6fce2f389b4b5faec272b2ea39c0b4af624b6423221a20628c3",
+      "vintage_event_rows": 938366,
+      "initial_release_rows": 752,
+      "current_sha256": "380f45d319609635327c183a90233ae9022ae7561bdaf48f7517e1512b74c802",
+      "vintage_events_sha256": "7e990e80dce4815b6bc4aca2f8cfbb555863bfe224713f05d50ef9d9605782ea",
+      "initial_release_sha256": "b1d3fc56861597cd24c9d12a188c0bf0a50149f21ed8b53b3f1b82bef8182ed3",
       "vintage_coverage": {
         "first": "2012-07-05",
-        "last": "2026-11-25",
-        "count": 748
+        "last": "2026-12-02",
+        "count": 749
       },
       "hash_checks": {
         "current_sha256": true,
@@ -78,18 +78,18 @@
     {
       "series_id": "STLFSI4",
       "status": "PASS",
-      "current_rows": 1717,
-      "valid_rows": 1717,
+      "current_rows": 1718,
+      "valid_rows": 1718,
       "missing_rows": 0,
-      "vintage_event_rows": 324664,
-      "initial_release_rows": 211,
-      "current_sha256": "65baabb57b4a651022aded83a1219c4ae17a584b7d953dd031ea803bfc2381e0",
-      "vintage_events_sha256": "fc91896229557e48f3472ea95ed7d323e54a3fe860a1ccbfd934afd1a965be2b",
-      "initial_release_sha256": "085fd481c68986d92de7bd63b4df4797987799f8fe90e75d83c389356fab65ab",
+      "vintage_event_rows": 326227,
+      "initial_release_rows": 212,
+      "current_sha256": "477a17b6e4a524701f5e8bd691c1510c34d641b1860e403afe1eefe439d06394",
+      "vintage_events_sha256": "d96123a7a497a7b6936c4ca252555750774806383dc1b7aaab604106d971c0d0",
+      "initial_release_sha256": "5e22e7ae23d3aa4d7fc43d8ad08c8cceb0d5ae5c658bda038d427e764243ffc6",
       "vintage_coverage": {
         "first": "2022-11-10",
-        "last": "2026-11-25",
-        "count": 212
+        "last": "2026-12-02",
+        "count": 213
       },
       "hash_checks": {
         "current_sha256": true,
