@@ -24,7 +24,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 51,257.32 | +0.63%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 51,257.32 | +0.63%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 51257.32,
       "observed_change": 0.63,
@@ -43,7 +43,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 51,257.32 | +0.63%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 51,257.32 | +0.63%",
           "web_reader_ref": "turn118069view0",
           "web_line_start": 45,
           "web_line_end": 51
@@ -82,7 +82,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 7,406.36 | +0.03%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 7,406.36 | +0.03%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 7406.36,
       "observed_change": 0.03,
@@ -101,7 +101,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 7,406.36 | +0.03%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 7,406.36 | +0.03%",
           "web_reader_ref": "turn392540view0",
           "web_line_start": 45,
           "web_line_end": 64
@@ -140,7 +140,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 24,689.01 | -0.45%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 24,689.01 | -0.45%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 24689.01,
       "observed_change": -0.45,
@@ -159,7 +159,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 24,689.01 | -0.45%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 24,689.01 | -0.45%",
           "web_reader_ref": "turn830005view0",
           "web_line_start": 35,
           "web_line_end": 51
@@ -198,7 +198,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 2,782.74 | +0.6%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 2,782.74 | +0.6%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 2782.74,
       "observed_change": 0.6,
@@ -217,7 +217,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 2,782.74 | +0.6%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 2,782.74 | +0.6%",
           "web_reader_ref": "turn183521view0",
           "web_line_start": 45,
           "web_line_end": 62
@@ -256,7 +256,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 9,626.7 | -2.59%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 9,626.7 | -2.59%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 9626.7,
       "observed_change": -2.59,
@@ -275,7 +275,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 9,626.7 | -2.59%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 9,626.7 | -2.59%",
           "web_reader_ref": "turn183521view1",
           "web_line_start": 35,
           "web_line_end": 51
@@ -314,7 +314,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 60,632.73 | +0.46%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 60,632.73 | +0.46%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 60632.73,
       "observed_change": 0.46,
@@ -333,7 +333,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 60,632.73 | +0.46%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 60,632.73 | +0.46%",
           "web_reader_ref": "turn995160view1",
           "web_line_start": 35,
           "web_line_end": 63
@@ -372,7 +372,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 5,348.86 | +1.22%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 5,348.86 | +1.22%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 5348.86,
       "observed_change": 1.22,
@@ -391,7 +391,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 5,348.86 | +1.22%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 5,348.86 | +1.22%",
           "web_reader_ref": "turn995160view2",
           "web_line_start": 35,
           "web_line_end": 51
@@ -430,7 +430,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 41,252.01 | -0.69%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 41,252.01 | -0.69%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 41252.01,
       "observed_change": -0.69,
@@ -449,7 +449,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 41,252.01 | -0.69%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 41,252.01 | -0.69%",
           "web_reader_ref": "turn995160view3",
           "web_line_start": 35,
           "web_line_end": 51
@@ -488,7 +488,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 4,972.75 | -0.52%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 4,972.75 | -0.52%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 4972.75,
       "observed_change": -0.52,
@@ -507,7 +507,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 4,972.75 | -0.52%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 4,972.75 | -0.52%",
           "web_reader_ref": "turn183521view2",
           "web_line_start": 35,
           "web_line_end": 49
@@ -547,7 +547,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 9,066.1 | +0.75%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 9,066.1 | +0.75%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 9066.1,
       "observed_change": 0.75,
@@ -566,7 +566,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 9,066.1 | +0.75%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 9,066.1 | +0.75%",
           "web_reader_ref": "turn183521view3",
           "web_line_start": 35,
           "web_line_end": 51
@@ -606,7 +606,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 3,667.76 | +0.4%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 3,667.76 | +0.4%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 3667.76,
       "observed_change": 0.4,
@@ -625,7 +625,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 3,667.76 | +0.4%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 3,667.76 | +0.4%",
           "web_reader_ref": "turn855994view2",
           "web_line_start": 35,
           "web_line_end": 50
@@ -665,7 +665,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 11,062.43 | +0.55%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 11,062.43 | +0.55%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 11062.43,
       "observed_change": 0.55,
@@ -684,7 +684,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 11,062.43 | +0.55%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 11,062.43 | +0.55%",
           "web_reader_ref": "turn855994view3",
           "web_line_start": 35,
           "web_line_end": 50
@@ -724,7 +724,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 22,663.35 | -0.6%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 22,663.35 | -0.6%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 22663.35,
       "observed_change": -0.6,
@@ -743,7 +743,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 22,663.35 | -0.6%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 22,663.35 | -0.6%",
           "web_reader_ref": "turn511977view0",
           "web_line_start": 45,
           "web_line_end": 64
@@ -783,7 +783,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 10,929.37 | +1.33%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 10,929.37 | +1.33%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 10929.37,
       "observed_change": 1.33,
@@ -802,7 +802,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 10,929.37 | +1.33%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 10,929.37 | +1.33%",
           "web_reader_ref": "turn511977view1",
           "web_line_start": 45,
           "web_line_end": 64
@@ -842,7 +842,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 25,801.24 | +0.95%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 25,801.24 | +0.95%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 25801.24,
       "observed_change": 0.95,
@@ -861,7 +861,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 25,801.24 | +0.95%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 25,801.24 | +0.95%",
           "web_reader_ref": "turn511977view2",
           "web_line_start": 45,
           "web_line_end": 64
@@ -901,7 +901,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 8,359.09 | +1.72%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 8,359.09 | +1.72%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 8359.09,
       "observed_change": 1.72,
@@ -920,7 +920,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 8,359.09 | +1.72%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 8,359.09 | +1.72%",
           "web_reader_ref": "turn511977view3",
           "web_line_start": 40,
           "web_line_end": 52
@@ -960,7 +960,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 656.02 | +1.12%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 656.02 | +1.12%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 656.02,
       "observed_change": 1.12,
@@ -979,7 +979,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 656.02 | +1.12%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 656.02 | +1.12%",
           "web_reader_ref": "turn731253view0",
           "web_line_start": 40,
           "web_line_end": 51
@@ -1018,7 +1018,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 91.67 | +1.27%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 91.67 | +1.27%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 91.67,
       "observed_change": 1.27,
@@ -1037,7 +1037,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 91.67 | +1.27%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 91.67 | +1.27%",
           "web_reader_ref": "turn634001view1",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1077,7 +1077,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 183.84 | +1.69%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 183.84 | +1.69%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 183.84,
       "observed_change": 1.69,
@@ -1096,7 +1096,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 183.84 | +1.69%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 183.84 | +1.69%",
           "web_reader_ref": "turn634001view2",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1136,7 +1136,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 63.64 | +0.87%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 63.64 | +0.87%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 63.64,
       "observed_change": 0.87,
@@ -1155,7 +1155,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 63.64 | +0.87%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 63.64 | +0.87%",
           "web_reader_ref": "turn896536view0",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1195,7 +1195,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 44.5 | +1.39%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 44.5 | +1.39%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 44.5,
       "observed_change": 1.39,
@@ -1214,7 +1214,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 44.5 | +1.39%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 44.5 | +1.39%",
           "web_reader_ref": "turn384035view2",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1254,7 +1254,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 43.79 | +0.53%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 43.79 | +0.53%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 43.79,
       "observed_change": 0.53,
@@ -1273,7 +1273,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 43.79 | +0.53%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 43.79 | +0.53%",
           "web_reader_ref": "turn384035view3",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1313,7 +1313,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 57.21 | +0.65%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 57.21 | +0.65%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 57.21,
       "observed_change": 0.65,
@@ -1332,7 +1332,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 57.21 | +0.65%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 57.21 | +0.65%",
           "web_reader_ref": "turn896536view1",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1372,7 +1372,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 51.56 | -0.27%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 51.56 | -0.27%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 51.56,
       "observed_change": -0.27,
@@ -1391,7 +1391,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 51.56 | -0.27%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 51.56 | -0.27%",
           "web_reader_ref": "turn384035view1",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1431,7 +1431,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 110.57 | -0.29%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 110.57 | -0.29%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 110.57,
       "observed_change": -0.29,
@@ -1450,7 +1450,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 110.57 | -0.29%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 110.57 | -0.29%",
           "web_reader_ref": "turn384035view0",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1490,7 +1490,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 121.36 | -0.04%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 121.36 | -0.04%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 121.36,
       "observed_change": -0.04,
@@ -1509,7 +1509,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 121.36 | -0.04%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 121.36 | -0.04%",
           "web_reader_ref": "turn634001view0",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1549,7 +1549,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 170.88 | +0.51%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 170.88 | +0.51%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 170.88,
       "observed_change": 0.51,
@@ -1568,7 +1568,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 170.88 | +0.51%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 170.88 | +0.51%",
           "web_reader_ref": "turn896536view3",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1608,7 +1608,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 164.07 | -0.89%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 164.07 | -0.89%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 164.07,
       "observed_change": -0.89,
@@ -1627,7 +1627,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 164.07 | -0.89%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 164.07 | -0.89%",
           "web_reader_ref": "turn896536view2",
           "web_line_start": 45,
           "web_line_end": 58
@@ -1668,7 +1668,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 4.862 | +0.6%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 4.862 | +0.6%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 4.862,
       "observed_change": 0.6,
@@ -1687,7 +1687,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 4.862 | +0.6%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 4.862 | +0.6%",
           "web_reader_ref": "turn292071view0",
           "web_line_start": 45,
           "web_line_end": 49
@@ -1727,7 +1727,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 5.071 | +0.34%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 5.071 | +0.34%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 5.071,
       "observed_change": 0.34,
@@ -1746,7 +1746,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 5.071 | +0.34%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 5.071 | +0.34%",
           "web_reader_ref": "turn292071view1",
           "web_line_start": 45,
           "web_line_end": 49
@@ -1786,7 +1786,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 5.426 | +0.22%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 5.426 | +0.22%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 5.426,
       "observed_change": 0.22,
@@ -1805,7 +1805,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 5.426 | +0.22%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 5.426 | +0.22%",
           "web_reader_ref": "turn292071view2",
           "web_line_start": 45,
           "web_line_end": 49
@@ -1845,7 +1845,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 104.83 | +0.1%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 104.83 | +0.1%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 104.83,
       "observed_change": 0.1,
@@ -1864,7 +1864,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 104.83 | +0.1%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 104.83 | +0.1%",
           "web_reader_ref": "turn656891view0",
           "web_line_start": 45,
           "web_line_end": 50
@@ -1904,7 +1904,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 32.972 | +0.08%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 32.972 | +0.08%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 32.972,
       "observed_change": 0.08,
@@ -1923,7 +1923,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 32.972 | +0.08%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 32.972 | +0.08%",
           "web_reader_ref": "turn802954view0",
           "web_line_start": 185,
           "web_line_end": 189
@@ -1963,7 +1963,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 1.084 | -0.18%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 1.084 | -0.18%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 1.0838,
       "observed_change": -0.18,
@@ -1982,7 +1982,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 1.084 | -0.18%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 1.084 | -0.18%",
           "web_reader_ref": "turn261940view0",
           "web_line_start": 182,
           "web_line_end": 186
@@ -2022,7 +2022,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 1.301 | -0.04%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 1.301 | -0.04%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 1.3013,
       "observed_change": -0.04,
@@ -2041,7 +2041,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 1.301 | -0.04%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 1.301 | -0.04%",
           "web_reader_ref": "turn261940view1",
           "web_line_start": 144,
           "web_line_end": 148
@@ -2081,7 +2081,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 0.664 | +0.3%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 0.664 | +0.3%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 0.6644,
       "observed_change": 0.3,
@@ -2100,7 +2100,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 0.664 | +0.3%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 0.664 | +0.3%",
           "web_reader_ref": "turn261940view2",
           "web_line_start": 117,
           "web_line_end": 121
@@ -2140,7 +2140,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 160.84 | +0.01%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 160.84 | +0.01%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 160.84,
       "observed_change": 0.01,
@@ -2159,7 +2159,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 160.84 | +0.01%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 160.84 | +0.01%",
           "web_reader_ref": "turn261940view3",
           "web_line_start": 195,
           "web_line_end": 199
@@ -2199,7 +2199,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 87.5 | +1.26%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 87.5 | +1.26%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 87.5,
       "observed_change": 1.26,
@@ -2218,7 +2218,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 87.5 | +1.26%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 87.5 | +1.26%",
           "web_reader_ref": "turn456950view0",
           "web_line_start": 47,
           "web_line_end": 51
@@ -2259,7 +2259,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 95.81 | +1.08%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 95.81 | +1.08%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 95.81,
       "observed_change": 1.08,
@@ -2278,7 +2278,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 95.81 | +1.08%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 95.81 | +1.08%",
           "web_reader_ref": "turn456950view1",
           "web_line_start": 47,
           "web_line_end": 51
@@ -2319,7 +2319,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 3,674.1 | +1.64%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 3,674.1 | +1.64%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 3674.1,
       "observed_change": 1.64,
@@ -2338,7 +2338,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 3,674.1 | +1.64%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 3,674.1 | +1.64%",
           "web_reader_ref": "turn456950view2",
           "web_line_start": 47,
           "web_line_end": 51
@@ -2379,7 +2379,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月02日 | 44.435 | +3.44%",
+      "observed_row_text": "2026-12-02 | 2026年12月02日 | 44.435 | +3.44%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 44.435,
       "observed_change": 3.44,
@@ -2398,7 +2398,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "2026年12月02日 | 44.435 | +3.44%",
+          "observed_row_text": "2026-12-02 | 2026年12月02日 | 44.435 | +3.44%",
           "web_reader_ref": "turn456950view3",
           "web_line_start": 47,
           "web_line_end": 51
@@ -2439,7 +2439,7 @@
         "Vol.",
         "Change %"
       ],
-      "observed_row_text": "Dec 02, 2026 | 18.42 | -4.36%",
+      "observed_row_text": "2026-12-02 | Dec 02, 2026 | 18.42 | -4.36%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 18.42,
       "observed_change": -4.36,
@@ -2458,7 +2458,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "Dec 02, 2026 | 18.42 | -4.36%",
+          "observed_row_text": "2026-12-02 | Dec 02, 2026 | 18.42 | -4.36%",
           "web_reader_ref": "turn472109view0",
           "web_line_start": 45,
           "web_line_end": 49
@@ -2600,7 +2600,7 @@
         "Change to now",
         "Band"
       ],
-      "observed_row_text": "As of Dec 2, 2026 · UTC | Now | 33 | — | Fear",
+      "observed_row_text": "2026-12-02 | As of Dec 2, 2026 · UTC | Now | 33 | — | Fear",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 33,
       "observed_change": "Fear",
@@ -2627,7 +2627,7 @@
           "started_at_utc": "2026-12-02T21:51:22Z",
           "finished_at_utc": "2026-12-02T21:51:22Z",
           "observed_date": "2026-12-02",
-          "observed_row_text": "As of Dec 2, 2026 · UTC | Now | 33 | — | Fear",
+          "observed_row_text": "2026-12-02 | As of Dec 2, 2026 · UTC | Now | 33 | — | Fear",
           "web_reader_ref": "turn548835view0",
           "web_line_start": 11,
           "web_line_end": 17
