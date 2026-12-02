@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PASS",
+      "stage2_receipt_sha256": "b9b58b1211e581d3c7c46c9c4da6a1767569ec916a5b6728a13a51e427267ab7",
+      "stage2_handoff_receipt_sha256": "88b449f38d1ac3c1b4f71b5e4f0bdfbebc0796e0c0597f2296070f0a5617517b",
+      "stage2_summary_sha256": "b12a6c1fef04a4662f4626d0eec6e6fa9155ae390dd83bbd6c409b9e429fd7a3",
+      "stage3_receipt_sha256": "9f54ae96005559366232240fc6f381890354ad4810345bd4eff8fb0c326763aa",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7382,
+        "rules_text_loaded": true,
+        "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-12-02-46797927783",
+          "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+          "approved_paths": [
+            "production/runner/interaction_smoke.mjs",
+            "production/runner/run_stage5.py",
+            "production/runner/validate_chatgpt_web_observations.py"
+          ],
+          "mismatches": {
+            "production/runner/validate_chatgpt_web_observations.py": {
+              "from": "7263f3aa9e61c65612d02b3936aaf9ed9a563f0d",
+              "to": "1884539152632598becab7188a36618b482c72b5"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "f2ebf99392983c80b1298b9dd9953f97177559b3",
+              "to": "21513ba8d08dfc3a880666d04570b45a1d28b89c"
+            },
+            "production/runner/interaction_smoke.mjs": {
+              "from": "4e48f1e4699aaf13723b75629594b62ae6b2e286",
+              "to": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-12-02",
+            "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to three allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, the Stage 5 adapter's source-name/no-material-change handling, and the Stage 5 interaction QA's recognition of official BLS/ISM plus Reuters-attributed MarketScreener syndication used by this Run. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
+          }
+        },
+        "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_commit": "a642912a410d01ba1762bd793194ad4122f1855c"
+      },
+      "stage4_receipt_sha256": "493095c61b296d81f1f7de416005a8f4a9925b51d19808d97ba7b3675820eb05",
+      "chart3_handoff_status": "APPENDED",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [],
+      "pending_items": [
+        "stage4-research-bundle.json 的 missing_inputs 列出 market-snapshot-audit.json；交由 Stage 5 QA 判定影響，不在 Stage 4 隱藏。",
+        "FactSet最新已發布 Earnings Insight 為2026-11-20版；下一期預定2026-12-04，屆時再更新盈餘健康度。",
+        "關鍵價位未取得可核實來源，本版保留空值，不補造支撐與壓力位。"
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "35",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "stage5_editorial_adapter": {
+        "status": "APPLIED",
+        "layer_count": 5,
+        "source_count_by_layer": {
+          "political": 2,
+          "policy_industry": 2,
+          "macro": 4,
+          "markets": 5,
+          "strategy": 3
+        },
+        "political_domains_checked": 6,
+        "political_findings": 0,
+        "scenario_labels": [],
+        "screenshot_evidence": {
+          "move": "NOT_PRESENT",
+          "fedwatch": "TOOL_READ_FAILURE"
+        }
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 274,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "political": 2,
+        "strategy": 3,
+        "macro": 4,
+        "policy_industry": 2,
+        "markets": 5
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [],
+      "policy_transmission_completeness": 0,
+      "scenario_analysis_coverage": 0,
+      "scenario_analysis_status": "NOT_APPLICABLE",
+      "scenario_analysis_reason": "已完成六領域掃描。可核實的主要變化集中在Nvidia國會監督及荷姆茲航運風險；未將企業聲明、國會聽證或單方衝突通報寫成新法規或已獨立確認的軍事事實。"
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-02｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/02（三）審核版｜行情資料基準 2026-12-01｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-02-46797927783/visual/visual-regression.json",
+      "interaction_report": "production/runs/TAC-2026-12-02-46797927783/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 113,
+        "cnyes_links": 0,
+        "fear_greed_marker_test": {
+          "displayed_score": 35,
+          "rendered_position_pct": 35,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da",
+      "render_manifest_sha256": "51064f4f9f1e0ed7fc2e34b7082e32e020d3f33cb9aa1e2d0aef4a15f211e341"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-02-46797927783/review.html",
+    "sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da"
+  },
+  "tested_at_utc": "2026-12-02T05:07:08.213499+00:00"
+}

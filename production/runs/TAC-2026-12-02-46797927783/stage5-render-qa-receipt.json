@@ -1,0 +1,77 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "report_date": "2026-12-02",
+  "trading_date": "2026-12-01",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-02-46797927783",
+      "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+      "approved_paths": [
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "7263f3aa9e61c65612d02b3936aaf9ed9a563f0d",
+          "to": "1884539152632598becab7188a36618b482c72b5"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "f2ebf99392983c80b1298b9dd9953f97177559b3",
+          "to": "21513ba8d08dfc3a880666d04570b45a1d28b89c"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4e48f1e4699aaf13723b75629594b62ae6b2e286",
+          "to": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to three allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, the Stage 5 adapter's source-name/no-material-change handling, and the Stage 5 interaction QA's recognition of official BLS/ISM plus Reuters-attributed MarketScreener syndication used by this Run. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "a642912a410d01ba1762bd793194ad4122f1855c"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "35",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "493095c61b296d81f1f7de416005a8f4a9925b51d19808d97ba7b3675820eb05",
+  "stage2_qa_receipt_sha256": "b9b58b1211e581d3c7c46c9c4da6a1767569ec916a5b6728a13a51e427267ab7",
+  "stage2_handoff_receipt_sha256": "88b449f38d1ac3c1b4f71b5e4f0bdfbebc0796e0c0597f2296070f0a5617517b",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "1930c5e7f713c07f77547812079b2c2eeb413a05fb63521ae3b5374803cca4de",
+  "market_snapshot_sha256": "558eee6a4e54f2920c326142082ad8b02ef6ebccde80d0b13932d92c263dc11e",
+  "html_path": "production/runs/TAC-2026-12-02-46797927783/review.html",
+  "html_sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da",
+  "render_manifest_sha256": "51064f4f9f1e0ed7fc2e34b7082e32e020d3f33cb9aa1e2d0aef4a15f211e341",
+  "qa_sidecar_sha256": "9e63c237a61ddfeaa5b4b2e1a92324402fc0fb3c4f91606ac4c2f5d544ec0f78",
+  "scenario_analysis_coverage": 0,
+  "scenario_analysis_status": "NOT_APPLICABLE",
+  "scenario_analysis_reason": "已完成六領域掃描。可核實的主要變化集中在Nvidia國會監督及荷姆茲航運風險；未將企業聲明、國會聽證或單方衝突通報寫成新法規或已獨立確認的軍事事實。",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 26.038
+}

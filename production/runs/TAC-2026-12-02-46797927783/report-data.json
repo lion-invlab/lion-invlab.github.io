@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-01",
   "summary": "盤勢主軸｜美股在AI與半導體帶動下反彈，標普500上漲0.81%、那斯達克上漲1.31%，費城半導體指數大漲4.71%；VIX回落12.30%至19.26，MOVE下降4.05%至90.55，短線風險情緒明顯改善。但中國與香港股市收跌，反彈仍有區域與產業集中現象。\\n\\n核心矛盾｜美國就業與製造業數據偏強，市場進一步定價聯準會12月升息：現行目標區間為3.75%–4.00%，FedWatch對12月9日會議定價為升息一碼至4.00%–4.25%機率92.9%，升息兩碼至4.25%–4.50%機率7.1%，維持不變機率為0。與此同時，10年期美債殖利率升至5.054%、美元指數上漲0.32%，WTI與Brent分別上漲4.56%及4.81%，顯示折現率與能源通膨風險並未隨股市反彈消失。\\n\\n操作立場｜維持核心持股，但不追逐單日急漲的AI與半導體標的；優先控制高估值、長久期及依賴外部融資的曝險。若美債殖利率回落、美元止升且科技股漲勢擴散至更多產業，再分批增加風險部位；若油價續漲、殖利率再上行或市場廣度轉弱，先降低槓桿與高Beta持股，保留現金等待重新定價。",
-  "sentiment": "謹慎偏多｜股市風險偏好回升，宏觀風險尚未解除",
+  "sentiment": "謹慎偏多｜股市風險偏好回升，宏觀風險尚未解除；CNN Fear & Greed 採用FGScore備援，分數35。', '債券與匯率呈現相反訊號：2年期美債殖利率4.833%（+9.8bp）、10年期5.054%（+12.8bp）、30年期5.414%（+11.2bp）； VIX降至19.26、MOVE降至90.55，但CNN Fear & Greed仍為35（Fear），代表波動回落尚未轉化為全面樂觀。 整體判讀是反彈仍集中於大型科技，波動回落尚未獲市場廣度與情緒指標充分確認；在利率壓力仍在時，宜保留核心、避免追價，等待廣度與就業數據確認。",
   "focus_news": [
     {
       "title": "美國職缺回升至近兩年半高點，但招聘同步轉弱",
@@ -1443,7 +1443,6 @@
   "last_week_earnings_actuals": [],
   "market_analysis": {
     "political": {
-      "title": "政治與地緣政治局勢",
       "paragraphs": [
         "美國政策面本窗口最值得追蹤的是Nvidia執行長赴國會接受閉門詢問，議題涉及先進AI晶片對中出口、可能的晶片轉運及國安審查。黃仁勳書面聲明主張美國應保有最先進晶片優先取得權，並表示公司將遵守現行出口管制；這是企業立場與國會監督，不代表新的出口規則已生效。",
         "中東方面，Reuters轉述伊朗革命衛隊海軍稱油輪在荷姆茲海峽附近觸雷，並報導胡塞武裝對沙烏地能源設施的威脅。這些資訊應保留來源歸屬，不將單方聲稱寫成已獨立確認；但航道風險已足以提高市場對運輸、保險及能源供應中斷的敏感度。",
@@ -1451,29 +1450,22 @@
       ],
       "sources": [
         {
-          "source": "Reuters",
-          "title": "Nvidia CEO statement ahead of congressional testimony",
+          "label": "Reuters",
           "url": "https://www.reuters.com/business/nvidia-ceo-statement-ahead-congressional-testimony-2026-12-01/",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 04:12 PM UTC",
-          "source_timezone": "UTC",
-          "published_at_tw": "2026-12-02 00:12",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "Reuters／MarketScreener",
-          "title": "Oil rises as Mideast disruptions counter supply glut concern",
+          "label": "Reuters／MarketScreener",
           "url": "https://hk.marketscreener.com/news/oil-gains-more-than-1-as-mideast-disruptions-counter-supply-glut-concern-ce7851dfd88ff625",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 03:56 PM HKT",
-          "source_timezone": "Asia/Hong_Kong",
-          "published_at_tw": "2026-12-01 15:56",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         }
       ]
     },
     "policy_industry": {
-      "title": "政策傳導與企業／產業鏈影響",
       "paragraphs": [
         "美國就業職缺與製造業訂單偏強，FedWatch已將12月9日升息一碼定價至92.9%，另有7.1%指向升息兩碼。若後續非農與薪資仍偏熱，短端利率與美元可能再上行，高估值科技、長久期股票及高槓桿企業的資金成本將承壓；若就業數據降溫，則可能出現升息預期已充分反映後的殖利率回落。",
         "AI產業鏈的投資主題仍強，但市場檢視重點正由晶片需求轉向資本支出回報、資料中心融資、長約承諾、供應商應收款與自由現金流。Nvidia管理層表示需求仍高於供給，但出口管制與國會監督提高中國市場可服務範圍的不確定性；不能把公司需求聲明等同於所有AI資本支出都能取得正回報。",
@@ -1481,29 +1473,22 @@
       ],
       "sources": [
         {
-          "source": "Reuters",
-          "title": "Strong demand keeps US manufacturing PMI near four-year high in November",
+          "label": "Reuters",
           "url": "https://www.reuters.com/business/strong-demand-keeps-us-manufacturing-pmi-near-four-year-high-november-2026-12-01/",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 03:04 PM UTC",
-          "source_timezone": "UTC",
-          "published_at_tw": "2026-12-01 23:04",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "FactSet",
-          "title": "FactSet Earnings Insight — November 20, 2026",
+          "label": "FactSet",
           "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+          "status": "REFERENCE",
           "published_at": "2026-11-20",
-          "source_timezone": "未標示時區",
-          "published_at_tw": "未換算",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         }
       ]
     },
     "macro": {
-      "title": "宏觀經濟傳導",
       "paragraphs": [
         "美國景氣呈現「職缺與新訂單偏強、實際招聘較慢」：10月職缺773.9萬、職缺率4.6%，但招聘降至536.5萬；11月ISM製造業PMI為55.4，新訂單56.9、就業54.2。這代表經濟尚未明顯失速，惟勞動市場並非全面過熱；薪資、離職率與非農就業將決定升息預期是否再往上修。",
         "歐元區通膨由4.0%降至3.7%，核心降至2.1%，製造業PMI卻升至53.0。需求改善與能源通膨回落有利景氣，但交期與成本仍偏高；ECB即使於12月升息，也需權衡能源價格的第二輪效應是否真的擴散至工資與服務價格。",
@@ -1511,79 +1496,80 @@
       ],
       "sources": [
         {
-          "source": "BLS",
-          "title": "Job Openings and Labor Turnover Survey — October 2026",
+          "label": "BLS",
           "url": "https://www.bls.gov/news.release/jolts.htm",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 10:00 AM ET",
-          "source_timezone": "America/New_York",
-          "published_at_tw": "2026-12-01 23:00",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "ISM",
-          "title": "November 2026 Manufacturing PMI Report",
+          "label": "ISM",
           "url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf#page=1",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 10:00 AM ET",
-          "source_timezone": "America/New_York",
-          "published_at_tw": "2026-12-01 23:00",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "Reuters",
-          "title": "Euro zone inflation eases but December rate hike still likely",
+          "label": "Reuters",
           "url": "https://www.reuters.com/markets/europe/euro-zone-inflation-eases-december-rate-hike-still-likely-2026-12-01/",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 10:11 AM UTC",
-          "source_timezone": "UTC",
-          "published_at_tw": "2026-12-01 18:11",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "Reuters",
-          "title": "Euro zone manufacturing growth at 4-1/2-year high in November",
+          "label": "Reuters",
           "url": "https://www.reuters.com/world/europe/euro-zone-manufacturing-growth-4-12-year-high-november-supply-strains-push-up-2026-12-01/",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 09:08 AM UTC",
-          "source_timezone": "UTC",
-          "published_at_tw": "2026-12-01 17:08",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         }
       ]
     },
     "markets": {
-      "title": "金融市場定價、情緒與風險",
       "paragraphs": [
         "12月1日美股收盤，標普500上漲0.81%、那斯達克上漲1.31%、費半上漲4.71%，道瓊僅上漲0.22%、羅素2000上漲0.54%。亞洲市場漲跌分歧：日經、KOSPI與台股上漲，上海、深證與恆生下跌，顯示資金仍偏向AI與大型科技供應鏈，而非全面區域風險偏好。",
         "債券與匯率呈現相反訊號：2年期美債殖利率4.833%（+9.8bp）、10年期5.054%（+12.8bp）、30年期5.414%（+11.2bp）；美元指數104.72上漲0.32%，美元兌日圓160.82上漲0.76%。高殖利率與強美元會提高全球折現率並壓抑非美資產估值。",
-        "能源與避險資產亦反映通膨風險：WTI 86.16美元、Brent 94.79美元，分別上漲4.56%及4.81%；黃金期貨下跌1.19%至3,609美元。VIX降至19.26、MOVE降至90.55，但CNN Fear & Greed仍為35（Fear），代表波動回落尚未轉化為全面樂觀。"
+        "能源與避險資產亦反映通膨風險：WTI 86.16美元、Brent 94.79美元，分別上漲4.56%及4.81%；黃金期貨下跌1.19%至3,609美元。VIX降至19.26、MOVE降至90.55，但CNN Fear & Greed仍為35（Fear），代表波動回落尚未轉化為全面樂觀。；CNN Fear & Greed 採用FGScore備援，分數35"
       ],
       "sources": [
         {
-          "source": "Stage 2同一Run行情快照",
-          "title": "2026-12-01全球市場收盤與風險指標",
+          "label": "Stage 2同一Run行情快照",
           "url": "https://www.investing.com/",
+          "status": "REFERENCE",
           "published_at": "2026-12-02 11:45 Asia/Taipei",
-          "source_timezone": "Asia/Taipei",
-          "published_at_tw": "2026-12-02 11:45",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "Reuters",
-          "title": "AI stocks rebound, yields rise",
+          "label": "Reuters",
           "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/",
+          "status": "REFERENCE",
           "published_at": "2026-12-01 12:27 PM UTC",
-          "source_timezone": "UTC",
-          "published_at_tw": "2026-12-01 20:27",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T12:29:33+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T12:29:33+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T12:29:33+08:00"
         }
       ]
     },
     "strategy": {
-      "title": "機構資金動向與投資策略",
       "paragraphs": [
         "目前較合理的定位是「科技股反彈、利率壓力仍在」，而不是全面風險偏好反轉。維持核心部位，避免因費半單日大漲4.71%而追價；對高估值AI、長久期成長股與高槓桿公司，優先檢視自由現金流、資本支出回收期及債務到期結構。",
         "分批加碼條件：10年期美債殖利率自5.054%回落、美元指數停止走強、油價不再急漲，且標普上漲擴散至金融、工業與中小型股。重新防禦條件：殖利率續創高、美元及油價同步上升、VIX反彈或市場廣度惡化；此時降低槓桿及高Beta曝險，保留現金。",
@@ -1591,69 +1577,30 @@
       ],
       "sources": [
         {
-          "source": "FactSet",
-          "title": "FactSet Earnings Insight — November 20, 2026",
+          "label": "FactSet",
           "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+          "status": "REFERENCE",
           "published_at": "2026-11-20",
-          "source_timezone": "未標示時區",
-          "published_at_tw": "未換算",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
         },
         {
-          "source": "Federal Reserve",
-          "title": "Federal Reserve issues FOMC statement — October 28, 2026",
+          "label": "Federal Reserve",
           "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "status": "REFERENCE",
           "published_at": "2026-10-28 02:00 PM EDT",
-          "source_timezone": "America/New_York",
-          "published_at_tw": "2026-10-29 02:00",
-          "checked_at": "2026-12-02T12:55:00+08:00",
-          "status": "REFERENCE"
+          "checked_at": "2026-12-02T12:55:00+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-02T12:29:33+08:00"
         }
       ]
     }
   },
   "political_scan": {
-    "domains": [
-      {
-        "domain": "us_policy",
-        "label": "美國政策與政治",
-        "status": "MONITORING_NO_NEW_POLICY",
-        "note": "本窗口出現Nvidia執行長國會聽證與AI晶片出口管制辯論；尚未確認新的正式管制規則已生效。"
-      },
-      {
-        "domain": "us_china",
-        "label": "美中競爭",
-        "status": "EXPORT_CONTROL_SCRUTINY",
-        "note": "國會持續審視先進晶片對中出口及可能轉運；公司聲明不等於政策放寬，未確認本窗口新增正式生效措施。"
-      },
-      {
-        "domain": "geopolitics",
-        "label": "中東／俄烏／台海／朝鮮半島",
-        "status": "ENERGY_SHIPPING_RISK",
-        "note": "荷姆茲海峽油輪遇襲消息提高航運風險；細節依Reuters轉述伊朗革命衛隊海軍說法，保留歸屬，不視為獨立查證。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "label": "貿易、關稅、制裁與出口管制",
-        "status": "MONITORING_NO_NEW_MEASURE",
-        "note": "本窗口未確認新的關稅、制裁或出口管制正式生效；Nvidia聽證屬監督與政策辯論。"
-      },
-      {
-        "domain": "major_economies",
-        "label": "日本／歐洲／中國及主要經濟體政治",
-        "status": "NO_MATERIAL_CHANGE_VERIFIED",
-        "note": "本窗口未取得足以確認主要經濟體新增重大政治政策轉折的原始資料；歐元區通膨與製造業數據列入宏觀分析。"
-      },
-      {
-        "domain": "energy_resources",
-        "label": "能源與戰略資源",
-        "status": "GEOPOLITICAL_RISK_PREMIUM",
-        "note": "荷姆茲航運安全風險推升油價風險溢價；供應增加仍是中期抵銷因素，尚不能推論為持續性供應短缺。"
-      }
-    ],
-    "findings": [],
-    "no_material_change_note": "已完成六領域掃描。可核實的主要變化集中在Nvidia國會監督及荷姆茲航運風險；未將企業聲明、國會聽證或單方衝突通報寫成新法規或已獨立確認的軍事事實。",
     "checked_at": "2026-12-02T12:55:00+08:00",
     "domains_checked": [
       "us_policy",
@@ -1662,7 +1609,17 @@
       "trade_sanctions",
       "major_economies",
       "energy_resources"
-    ]
+    ],
+    "findings": [],
+    "no_material_change_note": "已完成六領域掃描。可核實的主要變化集中在Nvidia國會監督及荷姆茲航運風險；未將企業聲明、國會聽證或單方衝突通報寫成新法規或已獨立確認的軍事事實。",
+    "domain_notes": {
+      "us_policy": "本窗口出現Nvidia執行長國會聽證與AI晶片出口管制辯論；尚未確認新的正式管制規則已生效。",
+      "us_china": "國會持續審視先進晶片對中出口及可能轉運；公司聲明不等於政策放寬，未確認本窗口新增正式生效措施。",
+      "geopolitics": "荷姆茲海峽油輪遇襲消息提高航運風險；細節依Reuters轉述伊朗革命衛隊海軍說法，保留歸屬，不視為獨立查證。",
+      "trade_sanctions": "本窗口未確認新的關稅、制裁或出口管制正式生效；Nvidia聽證屬監督與政策辯論。",
+      "major_economies": "本窗口未取得足以確認主要經濟體新增重大政治政策轉折的原始資料；歐元區通膨與製造業數據列入宏觀分析。",
+      "energy_resources": "荷姆茲航運安全風險推升油價風險溢價；供應增加仍是中期抵銷因素，尚不能推論為持續性供應短缺。"
+    }
   },
   "news_window": {},
   "run_metadata": {
