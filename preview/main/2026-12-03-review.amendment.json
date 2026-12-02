@@ -3,7 +3,7 @@
   "run_id": "TAC-2026-12-03-46925362362",
   "report_date": "2026-12-03",
   "method": "BeautifulSoup DOM local update",
-  "status": "COMMITTED_AWAITING_PAGES",
+  "status": "DEPLOYED_TO_GITHUB_PAGES",
   "previous_html_sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
   "html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
   "html_git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206",
@@ -27,5 +27,9 @@
     "strategy_paragraph_count": 3,
     "ADP_calendar_event_count": 1,
     "html_reparsed": true
-  }
+  },
+  "pages_workflow_run_id": 46994427627,
+  "pages_workflow_conclusion": "success",
+  "public_url_content_verified": false,
+  "public_url_verification_note": "GitHub Pages workflow completed successfully for the amended HTML commit; external fetch verification was unavailable in this session."
 }
