@@ -236,8 +236,22 @@ try {
   const investingLinks = await page.locator('a[href^="https://hk.investing.com/"], a[href^="https://www.investing.com/"]').count();
   // Count every official Cnyes subdomain (news, mobile, and Anue), not one hostname only.
   const cnyesLinks = await page.locator('a[href*=".cnyes.com/"], a[href^="https://cnyes.com/"]').count();
-  if (investingLinks < 10 || cnyesLinks < 2) {
-    throw new Error(`source links unexpectedly low: Investing.com=${investingLinks}, Cnyes=${cnyesLinks}`);
+  // Cnyes is a preferred source, not a mandatory source for every news window.
+  // Require Cnyes links only when the accepted Stage 4 editorial manifest actually
+  // attributes focus-news or headline records to Cnyes; never fabricate links just
+  // to satisfy a fixed count. Investing.com remains independently required.
+  const editorialNews = [
+    ...(Array.isArray(editorialFocus) ? editorialFocus : []),
+    ...(Array.isArray(editorial.headlines) ? editorial.headlines : [])
+  ];
+  const expectedCnyesLinks = editorialNews.filter(record => {
+    try {
+      const host = new URL(record.url).hostname.toLowerCase();
+      return host === "cnyes.com" || host.endsWith(".cnyes.com");
+    } catch { return false; }
+  }).length;
+  if (investingLinks < 10 || cnyesLinks < expectedCnyesLinks) {
+    throw new Error(`source links unexpectedly low: Investing.com=${investingLinks}, Cnyes=${cnyesLinks}, expected from Stage 4 sources=${expectedCnyesLinks}`);
   }
 
   // Explicitly open the FOMC tab and verify the official Fed-officials agenda
