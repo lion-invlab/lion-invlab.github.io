@@ -20,7 +20,7 @@ def normalize_news_publication_timestamp(raw_value:str)->dict:
     raw=str(raw_value or "").strip()
     if not raw:
         raise ValueError("source published_at is missing")
-    if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", raw):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
         # Validate the calendar date while retaining the publisher's date-only precision.
         datetime.strptime(raw, "%Y-%m-%d")
         return {"published_at_tw":raw,"published_at_source":raw,"source_timezone":"DATE_ONLY",
