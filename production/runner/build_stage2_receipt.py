@@ -166,7 +166,15 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             and obs.get("source_type")=="TRADINGVIEW_HISTORICAL_PAGE"
             and obs.get("source_url") in (src.get("approved_backup_urls") or [])
             and obs.get("evidence_source_url")==obs.get("source_url")
-            and obs.get("status") in ("VERIFIED","TOOL_READ_FAILURE","SOURCE_NO_DATA")
+            and (
+                obs.get("status") in ("VERIFIED","TOOL_READ_FAILURE","SOURCE_NO_DATA")
+                or (
+                    obs.get("status") == "OBSERVED_PENDING_VALIDATION"
+                    and obs.get("read_status") in ("TOOL_READ_FAILURE","SOURCE_NO_DATA")
+                    and obs.get("observed_value") is None
+                    and obs.get("observed_change") is None
+                )
+            )
             and mr.get("source_url")==src.get("url")
             and mr.get("evidence_source_url")==obs.get("source_url")
             and mr.get("evidence_source_role")=="BACKUP_1"
