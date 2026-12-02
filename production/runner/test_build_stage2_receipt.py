@@ -96,6 +96,41 @@ def main():
         except ValueError as exc: assert "observation canonical SHA mismatch" in str(exc)
         else: raise AssertionError("observation canonical SHA mismatch must fail")
 
+        # MOVE's approved TradingView fallback keeps the primary Investing.com
+        # URL in Fixture/Manifest and records TradingView as the actual evidence URL.
+        backup_data=copy.deepcopy(data); backup_manifest=copy.deepcopy(manifest); backup_obs=copy.deepcopy(obs)
+        backup_url="https://www.tradingview.com/symbols/ICE-MOVE/"
+        move_src=backup_data["risk"]["move"]["source"]
+        move_src["approved_backup_urls"]=[backup_url]
+        move_obs=next(x for x in backup_obs["observations"] if (x["group"],x["name"])==("risk","move"))
+        move_obs.update({"source_url":backup_url,"evidence_source_url":backup_url,"source_role":"BACKUP_1",
+            "source_type":"TRADINGVIEW_HISTORICAL_PAGE","read_method":"CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+            "status":"TOOL_READ_FAILURE","read_status":"TOOL_READ_FAILURE",
+            "attempts":[{"attempt_number":1,"source_url":backup_url,"read_status":"TOOL_READ_FAILURE"}]})
+        move_manifest=next(x for x in backup_manifest["rows"] if (x["group"],x["name"])==("risk","move"))
+        move_manifest.update({"source_url":move_src["url"],"evidence_source_url":backup_url,
+            "evidence_source_role":"BACKUP_1","source_read_status":"TOOL_READ_FAILURE",
+            "market_data_status":"TOOL_READ_FAILURE","evidence_status":"TOOL_READ_FAILURE",
+            "browser_observation_record":None,"observation_record_sha256":None})
+        backup_paths={k:Path(tmp)/f"backup-{k}.json" for k in ("data","manifest","obs","audit")}
+        write_json(backup_paths["data"],backup_data);write_json(backup_paths["manifest"],backup_manifest)
+        write_json(backup_paths["obs"],backup_obs)
+        backup_args=SimpleNamespace(report_date="2026-11-26",data=str(backup_paths["data"]),audit_output=str(backup_paths["audit"]),
+            manifest=str(backup_paths["manifest"]),observations=str(backup_paths["obs"]),output=str(Path(tmp)/"backup-receipt.json"),
+            run_id="12345",workflow_run_id="46105765414",commit_sha="a"*40,branch="main")
+        backup_receipt=build_receipt(backup_args)
+        assert backup_receipt["pending_rows"][0]["name"]=="move"
+        assert backup_receipt["pending_rows"][0]["read_status"]=="TOOL_READ_FAILURE"
+        bad_backup=copy.deepcopy(backup_obs)
+        bad_move=next(x for x in bad_backup["observations"] if (x["group"],x["name"])==("risk","move"))
+        bad_move["source_url"]="https://example.com/unapproved-move"
+        bad_move["evidence_source_url"]=bad_move["source_url"]
+        bad_path=Path(tmp)/"bad-move-backup.json";write_json(bad_path,bad_backup)
+        bad_args=copy.deepcopy(backup_args);bad_args.observations=str(bad_path)
+        try: build_receipt(bad_args)
+        except ValueError as exc: assert "source URL differs across fixture/observation/manifest" in str(exc)
+        else: raise AssertionError("unapproved MOVE backup URL must fail")
+
     help_result=subprocess.run([sys.executable,str(Path(__file__).with_name("build_stage2_receipt.py")),"--help"],capture_output=True,text=True,check=True)
     assert "--workflow-run-id" in help_result.stdout
     print("PASS: Stage 2 receipt CLI accepts and preserves the exact Stage 1 workflow_run_id")
