@@ -9360,6 +9360,61 @@
         "https://investor.okta.com/news-and-events/news-releases/news-details/2026/Okta-Announces-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx",
         "https://s21.q4cdn.com/371534297/files/content_files/NetApp-Q2-FY27-Earnings-Release_v1.pdf"
       ]
+    },
+    {
+      "at": "2026-12-03T05:22:12+08:00",
+      "action": "W49 consensus adoption and issuer release-time correction",
+      "report_date": "2026-12-03",
+      "week": "2026-W49",
+      "before": {
+        "blob_sha": "bf53cce93c1e9c0cfb90b2fcf650eaa0e3e3e708",
+        "earnings_events": 16,
+        "eps_adopted": 0,
+        "revenue_adopted": 0
+      },
+      "after": {
+        "blob_sha": "71ce6a550812d497014303d4a6d6630380d8c579",
+        "earnings_events": 16,
+        "eps_adopted": 13,
+        "revenue_adopted": 13
+      },
+      "reason": "依 SIM-1.4 §5.2–5.3 修正前輪過度嚴格的共識採用判準；來源未揭露 data_as_of、EPS methodology 或 Revenue definition 不再單獨阻止採用同公司／同期間數值，口徑未揭露處已註記。Yahoo 可讀項目依第一順位，公告前 Yahoo 不可讀者採用當時已讀取的 Investing.com Forecast。另校正 TD、CIBC 發布時間及 Snowflake 日期表示。",
+      "files_modified": [
+        "data/calendar/weeks/2026-W49.json"
+      ],
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "existing_audit_history_preserved": true,
+        "only_week_json_modified": true,
+        "no_pit_snapshots_fabricated": true
+      }
+    },
+    {
+      "at": "2026-12-03T05:22:12+08:00",
+      "action": "W49 earnings release status reconciliation",
+      "report_date": "2026-12-03",
+      "week": "2026-W49",
+      "before": {
+        "blob_sha": "71ce6a550812d497014303d4a6d6630380d8c579",
+        "earnings_released": 7,
+        "earnings_upcoming": 9
+      },
+      "after": {
+        "blob_sha": "14844cd2302498317c77ed2f301a226cd9a9ea51",
+        "earnings_released": 9,
+        "earnings_upcoming": 7,
+        "official_actuals_pending": 2
+      },
+      "reason": "Snowflake 與 Salesforce 已到美股 12/2 收盤後公告時點，媒體已報導結果；兩家公司 actual 僅接受 issuer／SEC 原文，本輪未能直接取得，故保留 null。",
+      "files_modified": [
+        "data/calendar/weeks/2026-W49.json"
+      ],
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "existing_audit_history_preserved": true,
+        "no_media_values_written_as_actual": true,
+        "only_week_json_modified": true
+      }
     }
   ],
   "last_update_audit": {
