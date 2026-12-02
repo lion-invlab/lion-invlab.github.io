@@ -23,7 +23,7 @@ def normalize_builder_summary_title(title, summary, summary_points=None):
     summary_text = str(summary or "").strip()
     if not summary_text:
         raise ValueError("Stage 5 cannot derive summary_title: Stage 4 summary is empty")
-    first_paragraph = re.split(r"\\n\\s*\\n", summary_text, maxsplit=1)[0].strip()
+    first_paragraph = re.split(r"\n\s*\n", summary_text, maxsplit=1)[0].strip()
     candidates = []
     candidates.append((re.split(r"[：:]", first_paragraph, maxsplit=1)[0].strip(), "stage4.summary.lead_clause"))
     for item in (summary_points or []):
