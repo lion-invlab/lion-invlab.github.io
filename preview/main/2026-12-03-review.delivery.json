@@ -18,13 +18,13 @@
     "delivery_receipt": "preview/main/2026-12-03-review.delivery.json"
   },
   "html": {
-    "sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
-    "git_blob_sha": "3b91ef747d890c4e4bb3a04769e369a6e07829ba"
+    "sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
+    "git_blob_sha": "885f335ed3dfd6ab6ff9393b4abb9330037cb1dd"
   },
   "qa": {
-    "sha256": "585c784f86aad0161e1f5a045a615d2cd717557230b5da4b8f3942a9045b42c9",
+    "sha256": "9a9acebef3e125550fc1ce63d45c418d3ee7b92ca9dc98f52915a3580b3475a2",
     "remote_git_blob_sha": "171fdc40f961abf2c3534c54774386515c785f95",
-    "git_blob_sha": "73ac5d266d90612182e3aa17d28148b29e16d849"
+    "git_blob_sha": "5d0867b2c41be82e4e7dc55065f14d08d7e14349"
   },
   "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
   "stage_wr_loaded": {
@@ -87,29 +87,36 @@
   ],
   "formal_homepage_modified": false,
   "history_archive_modified": false,
-  "payload_commit_sha": "ba0a0e0af86f473dcb020f09aadfbe7c2e84ab39",
-  "pages_deployment_commit_sha": "ba0a0e0af86f473dcb020f09aadfbe7c2e84ab39",
-  "pages_workflow_run_id": 46989086634,
-  "pages_workflow_conclusion": "success",
+  "payload_commit_sha": "e7f605a778caa21a03fbe39dc9448739427a19bc",
+  "pages_deployment_commit_sha": "e7f605a778caa21a03fbe39dc9448739427a19bc",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": "PENDING",
   "public_url_verified": false,
   "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-03-review.html",
-  "public_http_status": 200,
+  "public_http_status": null,
   "public_html_sha256": null,
-  "finalized_at_utc": "2026-12-02T22:52:33.466111+00:00",
+  "finalized_at_utc": null,
   "manual_review_amendment": {
     "status": "DEPLOYMENT_PENDING",
-    "method": "DOM_LOCAL_UPDATE",
+    "method": "TARGETED_MARKET_REASON_REWRITE",
     "created_at": "2026-12-03T07:32:00+08:00",
-    "reason": "只修正2026-12-03審核版盤面觀察評論，其他內容不變。",
+    "reason": "使用者指出原先只改到盤面觀察重點，實際市場圖釘評論仍有漲跌幅重述；現依WR逐一修正八個評論區塊。",
     "source_run_id": "TAC-2026-12-03-46925362362",
     "scope": [
-      "📌盤面觀察重點：已核實訊號、因果傳導、確認條件、失效條件及投資應對"
+      "📌美股觀察",
+      "📌亞股觀察",
+      "📌歐股觀察",
+      "📌產業觀察",
+      "📌債券觀察",
+      "📌匯率觀察",
+      "📌原油觀察",
+      "📌貴金屬觀察"
     ],
-    "previous_html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
-    "html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
+    "previous_html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
+    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
     "stage5_reexecuted": false,
     "original_stage5_status": "PARTIAL",
     "formal_homepage_modified": false,
-    "verification": "GitHub file reread confirmed exact target block; Pages public verification pending."
+    "verification": "GitHub main 檔案已回讀；等待 Pages 部署及公開頁面內容驗證。"
   }
 }
