@@ -272,6 +272,23 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         source = expected[key]
         raw = dict(by_key[key])
         method = raw.get("read_method")
+        # A successful page quote may be held in legacy "unreconciled" fields
+        # by a worker that attempted an unnecessary baseline comparison.
+        # Blank-first Runs have no prior quote to reconcile, so promote the
+        # same-run values directly while retaining source/date/identity checks.
+        if (
+            method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+            and raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS"
+            and raw.get("source_page_fetched") is True
+            and raw.get("instrument_identity_status") == "VERIFIED"
+            and raw.get("field_mapping_status") == "VERIFIED"
+            and raw.get("observed_date") == raw.get("target_date")
+        ):
+            if raw.get("observed_value") is None and raw.get("observed_unreconciled_value") is not None:
+                raw["observed_value"] = raw["observed_unreconciled_value"]
+            if raw.get("observed_change") is None and raw.get("observed_unreconciled_change") is not None:
+                raw["observed_change"] = raw["observed_unreconciled_change"]
+            raw["preexisting_value_comparison"] = "NOT_PERFORMED_BLANK_INPUT"
         approved_urls={source.get("url"),*(source.get("approved_primary_urls") or []),*(source.get("approved_backup_urls") or [])}
         screenshot_only = (
             raw.get("source_type") == "USER_PROVIDED_SCREENSHOT"
