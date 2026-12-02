@@ -115,6 +115,40 @@ def normalize_core_observation_records(records:list)->dict:
     }
 
 
+def merge_pinned_earnings_health_fields(current:dict|None, pinned:dict, required_fields:tuple)->tuple:
+    """Fill only missing Builder-required FactSet fields from the immutable Stage 1 snapshot."""
+    if not isinstance(pinned,dict):
+        raise ValueError("Pinned Stage 1 FactSet earnings-health snapshot must be an object")
+    pinned_url=str(pinned.get("source_url") or "").strip()
+    if not pinned_url.startswith("https://"):
+        raise ValueError("Pinned Stage 1 FactSet earnings-health snapshot has no HTTPS source")
+    missing_pinned=[key for key in required_fields if not str(pinned.get(key) or "").strip()]
+    if missing_pinned:
+        raise ValueError("Pinned Stage 1 FactSet snapshot is missing required values: "+", ".join(missing_pinned))
+    merged=dict(current) if isinstance(current,dict) else {}
+    filled=[]
+    for key in required_fields:
+        if not str(merged.get(key) or "").strip():
+            merged[key]=pinned[key]
+            filled.append(key)
+    missing_after=[key for key in required_fields if not str(merged.get(key) or "").strip()]
+    if missing_after:
+        raise ValueError("FactSet earnings-health data remains incomplete after pinned merge: "+", ".join(missing_after))
+    if not str(merged.get("source_url") or "").startswith("https://"):
+        merged["source_url"]=pinned_url
+        if "source_url" not in filled:
+            filled.append("source_url")
+    return merged,{
+        "status":"MERGED_PINNED_STAGE1_FIELDS" if isinstance(current,dict) and filled else (
+            "RESTORED_PINNED_STAGE1_SNAPSHOT" if not isinstance(current,dict) else "NOT_REQUIRED"),
+        "filled_fields":filled,
+        "pinned_as_of_date":pinned.get("as_of_date"),
+        "pinned_source_url":pinned_url,
+        "current_source_url":(current or {}).get("source_url") if isinstance(current,dict) else None,
+        "reason":"Preserve all newer current-Run FactSet values and fill only missing required fields from the immutable, source-linked Stage 1 snapshot."
+    }
+
+
 def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
     """Never promote unresolved market/editorial inputs to REVIEW_READY."""
     pending_rows=stage2_doc.get("pending_rows") or []
@@ -636,31 +670,32 @@ def main():
     except ValueError as exc:
         raise SystemExit(str(exc))
     builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
-    if not isinstance(builder_fixture_doc.get("earnings_health"),dict):
-        editorial_earnings_note=str(builder_fixture_doc.get("earnings_health") or "").strip()
-        stage1_fixture_path=run_dir/"stage1-fixture.json"
-        if not stage1_fixture_path.is_file():
-            raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
-        stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
-        pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
-        required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
-            "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation","source_url")
-        if not isinstance(pinned_earnings_health,dict) or any(
-                not str(pinned_earnings_health.get(key) or "").strip() for key in required_earnings_health):
-            raise SystemExit("Stage 5 pinned Stage 1 earnings-health snapshot is incomplete; refusing to fabricate FactSet metrics")
-        if not str(pinned_earnings_health.get("source_url") or "").startswith("https://"):
-            raise SystemExit("Stage 5 pinned earnings-health snapshot has no HTTPS source")
-        builder_fixture_doc["earnings_health"]=pinned_earnings_health
-        if editorial_earnings_note:
-            builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
-        builder_earnings_health_adapter={
-            "status":"RESTORED_PINNED_STAGE1_SNAPSHOT",
-            "source_path":str(stage1_fixture_path.relative_to(ROOT)),
-            "as_of_date":pinned_earnings_health.get("as_of_date"),
-            "source_url":pinned_earnings_health.get("source_url"),
-            "editorial_note_preserved":bool(editorial_earnings_note),
-            "reason":"Stage 4's narrative note occupied the structured earnings_health field; restore the unchanged, source-linked Stage 1 snapshot for the Builder dashboard and preserve the Stage 4 note separately."
-        }
+    editorial_earnings_note=""
+    current_earnings_health=builder_fixture_doc.get("earnings_health")
+    if not isinstance(current_earnings_health,dict):
+        editorial_earnings_note=str(current_earnings_health or "").strip()
+    stage1_fixture_path=run_dir/"stage1-fixture.json"
+    if not stage1_fixture_path.is_file():
+        raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
+    stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
+    pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
+    required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
+        "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation",
+        "mag7_eps_growth","other_493_eps_growth","source_url")
+    try:
+        merged_earnings_health,builder_earnings_health_adapter=merge_pinned_earnings_health_fields(
+            current_earnings_health if isinstance(current_earnings_health,dict) else None,
+            pinned_earnings_health,required_earnings_health)
+    except ValueError as exc:
+        raise SystemExit("Stage 5 FactSet earnings-health normalization failed: "+str(exc))
+    builder_earnings_health_adapter.update({
+        "source_path":str(stage1_fixture_path.relative_to(ROOT)),
+        "editorial_note_preserved":bool(editorial_earnings_note),
+        "reason":"Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot."
+    })
+    builder_fixture_doc["earnings_health"]=merged_earnings_health
+    if editorial_earnings_note:
+        builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
     builder_key_levels_adapter={"status":"NOT_REQUIRED"}
     raw_key_levels=builder_fixture_doc.get("key_levels")
     if isinstance(raw_key_levels,list):
