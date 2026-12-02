@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "report_date": "2026-12-03",
+  "trading_date": "2026-12-02",
+  "market_snapshot_sha256": "6128c4e96b39db03fdec0cd51dcdd5f9cbab0e84d4655f7c06de2adf1952b436",
+  "research_bundle_sha256": "2f1a3dda408146adca671358f075d9a17738612db085fd5a23ded7a5b952cb8c",
+  "news_cutoff_taipei": "2026-12-03T05:55:21+08:00",
+  "news_window_taipei": "2026-12-02T12:00:00+08:00 至 2026-12-03T05:55:21+08:00（Asia/Taipei）",
+  "summary": "美股呈現指數分歧而非全面撤退：道瓊上漲、標普近乎持平、那斯達克回落，半導體指數下跌2.59%。醫療、公用事業與必需消費領先，科技與通訊服務偏弱；盤面更接近高估值科技降風險、資金轉向防禦與現金流品質，而非廣泛風險資產崩跌。\n\n宏觀與利率仍是估值主軸。ADP 11月新增就業7.6萬、10月下修至6.7萬，顯示招聘放緩但尚未轉負；JOLTS職缺與ISM製造業數據仍反映經濟韌性。Reuters調查的93位經濟學家全數預期12月9日升息25個基點，FedWatch亦顯示95.7%機率落在4.00%–4.25%；美債殖利率上行，使長久期成長股的折現率壓力未解除。\n\n企業財報呈現分化：Salesforce當季營收與非GAAP EPS優於預期，但Q4指引低於市場，盤後股價承壓；Snowflake營收與產品營收成長強勁、下季產品營收指引優於預期，但EPS與毛利率受AI工作負載成本拖累。策略上不追逐單日反彈，優先檢視前瞻指引、現金流與毛利率；等待周五非農與12月9日FOMC確認利率路徑。",
+  "summary_points": [
+    {
+      "label": "盤面結構",
+      "text": "指數分歧、板塊輪動：半導體與科技偏弱，醫療、公用事業、必需消費相對領先，尚非全面風險撤退。"
+    },
+    {
+      "label": "宏觀與政策",
+      "text": "ADP招聘增速溫和，但ISM與JOLTS仍顯韌性；市場高度定價12月升息，殖利率上行持續壓抑長久期估值。"
+    },
+    {
+      "label": "投資應對",
+      "text": "軟體財報顯示當季beat不等於股價利多，前瞻指引與AI毛利率更重要；控制高beta曝險，等待非農與FOMC驗證。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "Reuters調查：93位經濟學家全數預期聯準會12月9日升息25個基點",
+      "source": "Reuters",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+      "published_at": "2026-12-02T12:23:00Z",
+      "published_at_taipei": "2026-12-02T20:23:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Reuters 11月30日至12月2日調查中，93位受訪經濟學家全數預期12月9日將聯邦基金利率目標區間升至4.00%–4.25%；其中52位預期明年3月底前還會再升一次。這是市場預期，不是聯準會已公布的決策。",
+      "impact": "升息預期已高度反映於短端利率，科技成長股的折現率壓力仍高。",
+      "sources": [
+        {
+          "label": "Reuters Fed economists poll",
+          "source": "Reuters Fed economists poll",
+          "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": null,
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    {
+      "title": "ADP：美國11月私部門新增就業7.6萬，10月增幅下修",
+      "source": "鉅亨網",
+      "publisher": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6678400",
+      "published_at": "2026-12-02T21:20:00+08:00",
+      "published_at_taipei": "2026-12-02T21:20:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "ADP公布11月私部門新增就業7.6萬；低於Reuters調查的8萬預估，但略高於另一份道瓊調查的7.5萬預估。10月數字下修至6.7萬，留任者薪資年增3.3%。",
+      "impact": "就業增長仍為正，但招聘動能溫和；單一ADP數據不足以推翻偏鷹利率定價，周五非農仍是確認點。",
+      "sources": [
+        {
+          "label": "鉅亨網 ADP 就業報告",
+          "source": "鉅亨網 ADP 就業報告",
+          "url": "https://news.cnyes.com/news/id/6678400",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:20:00+08:00",
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    {
+      "title": "美國務卿稱輝達將配合晶片流向調查，出口合規風險延續",
+      "source": "鉅亨網",
+      "publisher": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6678586",
+      "published_at": "2026-12-02T21:40:00+08:00",
+      "published_at_taipei": "2026-12-02T21:40:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "美國國務卿Rubio表示，輝達承諾配合美方針對受管制晶片可能流向中國的調查；目前消息屬調查與政治表態，不能視為新的出口禁令已正式生效。",
+      "impact": "半導體供應鏈與高階AI晶片銷售的不確定性升高，市場對科技股的監管風險折價增加。",
+      "sources": [
+        {
+          "label": "鉅亨網 Nvidia 出口合規報導",
+          "source": "鉅亨網 Nvidia 出口合規報導",
+          "url": "https://news.cnyes.com/news/id/6678586",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:40:00+08:00",
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    {
+      "title": "Salesforce當季營收與非GAAP EPS優於預期，但Q4指引偏弱",
+      "source": "MarketWatch",
+      "publisher": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
+      "published_at": "2026-12-02T21:49:00Z",
+      "published_at_taipei": "2026-12-03T05:49:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Salesforce Q3 FY27營收116.3億美元、非GAAP稀釋EPS 4.14美元；但Q4營收指引為121.4億至122.9億美元，低於市場約123.4億美元預期，非GAAP EPS指引3.39至3.41美元亦低於約3.56美元預期，股價盤後下跌約一成。公司原始財報已核對。",
+      "impact": "市場焦點由單季beat轉向未來訂單與AI商業化變現速度；軟體股估值仍取決於前瞻指引。",
+      "sources": [
+        {
+          "label": "MarketWatch Salesforce earnings reaction",
+          "source": "MarketWatch Salesforce earnings reaction",
+          "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": null,
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Salesforce Q3 FY27 official earnings release",
+          "source": "Salesforce Q3 FY27 official earnings release",
+          "url": "https://s205.q4cdn.com/626266368/files/content_files/CRM-Q3-FY27-Earnings-Press-Release-w-financials.pdf",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": null,
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    {
+      "title": "Snowflake營收年增43%、產品營收年增45%，強勁指引抵銷EPS miss",
+      "source": "MarketWatch",
+      "publisher": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
+      "published_at": "2026-12-02T21:53:00Z",
+      "published_at_taipei": "2026-12-03T05:53:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Snowflake Q3營收17.4億美元、年增43%，產品營收16.8億美元、年增45%；調整後EPS 0.57美元，低於市場0.60美元預期。下季產品營收指引中位數17.22億美元，高於市場約16.52億美元預期，股價盤後上漲約7%。AI工作負載成本使產品毛利率降至72.6%，獲利品質仍需追蹤。",
+      "impact": "AI需求推升消費與收入，但毛利率承壓；市場願意獎勵強勁前瞻營收，仍會檢視AI業務的單位經濟效益。",
+      "sources": [
+        {
+          "label": "MarketWatch Snowflake Q3 results",
+          "source": "MarketWatch Snowflake Q3 results",
+          "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": null,
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investor's Business Daily Snowflake Q3 results",
+          "source": "Investor's Business Daily Snowflake Q3 results",
+          "url": "https://www.investors.com/news/technology/snowflake-stock-earnings-snow-q32026/",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": null,
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Reuters調查：93位經濟學家全數預期聯準會12月9日升息25個基點",
+      "source": "Reuters",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+      "published_at": "2026-12-02T12:23:00Z",
+      "published_at_taipei": "2026-12-02T20:23:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Reuters 11月30日至12月2日調查中，93位受訪經濟學家全數預期12月9日將聯邦基金利率目標區間升至4.00%–4.25%；其中52位預期明年3月底前還會再升一次。這是市場預期，不是聯準會已公布的決策。"
+    },
+    {
+      "title": "ADP：美國11月私部門新增就業7.6萬，10月增幅下修",
+      "source": "鉅亨網",
+      "publisher": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6678400",
+      "published_at": "2026-12-02T21:20:00+08:00",
+      "published_at_taipei": "2026-12-02T21:20:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "ADP公布11月私部門新增就業7.6萬；低於Reuters調查的8萬預估，但略高於另一份道瓊調查的7.5萬預估。10月數字下修至6.7萬，留任者薪資年增3.3%。"
+    },
+    {
+      "title": "美國務卿稱輝達將配合晶片流向調查，出口合規風險延續",
+      "source": "鉅亨網",
+      "publisher": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6678586",
+      "published_at": "2026-12-02T21:40:00+08:00",
+      "published_at_taipei": "2026-12-02T21:40:00+08:00",
+      "source_timezone": "Asia/Taipei",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "美國國務卿Rubio表示，輝達承諾配合美方針對受管制晶片可能流向中國的調查；目前消息屬調查與政治表態，不能視為新的出口禁令已正式生效。"
+    },
+    {
+      "title": "Salesforce當季營收與非GAAP EPS優於預期，但Q4指引偏弱",
+      "source": "MarketWatch",
+      "publisher": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
+      "published_at": "2026-12-02T21:49:00Z",
+      "published_at_taipei": "2026-12-03T05:49:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Salesforce Q3 FY27營收116.3億美元、非GAAP稀釋EPS 4.14美元；但Q4營收指引為121.4億至122.9億美元，低於市場約123.4億美元預期，非GAAP EPS指引3.39至3.41美元亦低於約3.56美元預期，股價盤後下跌約一成。公司原始財報已核對。"
+    },
+    {
+      "title": "Snowflake營收年增43%、產品營收年增45%，強勁指引抵銷EPS miss",
+      "source": "MarketWatch",
+      "publisher": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
+      "published_at": "2026-12-02T21:53:00Z",
+      "published_at_taipei": "2026-12-03T05:53:00+08:00",
+      "source_timezone": "UTC",
+      "observed_at": "2026-12-03T06:08:49+08:00",
+      "status": "VERIFIED",
+      "summary": "Snowflake Q3營收17.4億美元、年增43%，產品營收16.8億美元、年增45%；調整後EPS 0.57美元，低於市場0.60美元預期。下季產品營收指引中位數17.22億美元，高於市場約16.52億美元預期，股價盤後上漲約7%。AI工作負載成本使產品毛利率降至72.6%，獲利品質仍需追蹤。"
+    },
+    {
+      "title": "美股收盤分歧：道瓊上漲、標普近乎持平、那斯達克回落",
+      "source": "Investing.com",
+      "publisher": "Investing.com",
+      "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+      "published_at": null,
+      "checked_at": "2026-12-03T06:08:49+08:00",
+      "source_timezone": "Asia/Taipei",
+      "status": "VERIFIED",
+      "summary": "Investing.com歷史頁：道瓊51,257.32（+0.63%）、標普500 7,406.36（+0.03%）、那斯達克綜合24,689.01（-0.45%）、羅素2000 2,782.74（+0.60%）。"
+    },
+    {
+      "title": "醫療、公用事業與必需消費領先，科技與半導體落後",
+      "source": "Investing.com",
+      "publisher": "Investing.com",
+      "url": "https://www.investing.com/etfs/health-care-select-sector-spdr-fund-historical-data",
+      "published_at": null,
+      "checked_at": "2026-12-03T06:08:49+08:00",
+      "source_timezone": "Asia/Taipei",
+      "status": "VERIFIED",
+      "summary": "S&P 11產業ETF中，XLV +1.69%、XLU +1.39%、XLP +1.27%居前；XLK -0.89%、XLC -0.29%、XLB -0.27%落後，顯示防禦與價值板塊相對占優。"
+    },
+    {
+      "title": "美債殖利率曲線上行，10年期殖利率升至5.071%",
+      "source": "Investing.com",
+      "publisher": "Investing.com",
+      "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+      "published_at": null,
+      "checked_at": "2026-12-03T06:08:49+08:00",
+      "source_timezone": "Asia/Taipei",
+      "status": "VERIFIED",
+      "summary": "2年期美債殖利率4.862%（日變動+0.60%）、10年期5.071%（+0.34%）、30年期5.426%（+0.22%）；利率折現壓力仍在。"
+    },
+    {
+      "title": "原油與貴金屬同步走高",
+      "source": "Investing.com",
+      "publisher": "Investing.com",
+      "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+      "published_at": null,
+      "checked_at": "2026-12-03T06:08:49+08:00",
+      "source_timezone": "Asia/Taipei",
+      "status": "VERIFIED",
+      "summary": "WTI 87.50美元（+1.26%）、Brent 95.81美元（+1.08%）；黃金3,674.10美元（+1.64%）、白銀44.435美元（+3.44%）。僅描述價格變化，不把未核實的地緣事件當作確定供應中斷。"
+    },
+    {
+      "title": "VIX回落但情緒仍偏恐懼；MOVE本輪未能核實",
+      "source": "Investing.com／FGScore備援",
+      "publisher": "Investing.com／FGScore",
+      "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+      "published_at": null,
+      "checked_at": "2026-12-03T06:08:49+08:00",
+      "source_timezone": "Asia/Taipei",
+      "status": "BACKUP_VERIFIED",
+      "summary": "VIX 18.42（-4.36%）；CNN Fear & Greed經FGScore備援讀得33、Fear。MOVE主來源五次讀取仍缺12/2歷史列，TradingView備援沒有可讀歷史表格，故不提供MOVE數值。"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "本輪政策焦點集中在高階AI晶片出口合規。美國國務卿Rubio表示Nvidia將配合晶片流向調查；目前屬調查與政治表態，尚不能等同新的出口禁令已正式生效。若後續擴大限制，影響將沿著高階GPU供應、雲端資本支出與AI伺服器交付傳導。",
+        "地緣與能源風險仍需觀察，但本輪可核實資料不足以確認特定荷姆茲海峽襲擊說法或實際供應中斷。因此油價上漲先視為市場風險溢價，不把未經獨立確認的事件寫成既成事實。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網 Nvidia出口合規報導",
+          "source": "鉅亨網 Nvidia出口合規報導",
+          "url": "https://news.cnyes.com/news/id/6678586",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:40:00+08:00",
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Reuters Fed economists poll",
+          "source": "Reuters Fed economists poll",
+          "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T12:23:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "Reuters調查中93位經濟學家全數預期12月9日升息25個基點至4.00%–4.25%，其中52位預期明年3月底前再升一次；Investing.com FedWatch在本輪快照中顯示4.00%–4.25%機率95.7%、4.25%–4.50%機率4.3%。這是市場與調查預期，並非已公布的FOMC決議。",
+        "軟體財報的市場反應分化：Salesforce當季beat但前瞻指引低於預期，Snowflake營收與下季產品營收指引強，但EPS與產品毛利率承壓。市場正在區分AI需求成長與AI工作負載能否轉化為可持續利潤。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters Fed economists poll",
+          "source": "Reuters Fed economists poll",
+          "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T12:23:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com Fed Rate Monitor",
+          "source": "Investing.com Fed Rate Monitor",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Salesforce official Q3 FY27 release",
+          "source": "Salesforce official Q3 FY27 release",
+          "url": "https://s205.q4cdn.com/626266368/files/content_files/CRM-Q3-FY27-Earnings-Press-Release-w-financials.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02",
+          "source_timezone": "DATE_ONLY",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "MarketWatch Salesforce earnings reaction",
+          "source": "MarketWatch Salesforce earnings reaction",
+          "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:49:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "MarketWatch Snowflake Q3 results",
+          "source": "MarketWatch Snowflake Q3 results",
+          "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:53:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "ADP 11月私部門新增就業7.6萬，10月下修至6.7萬，薪資年增3.3%；這代表招聘動能溫和，卻不足以單獨證明勞動市場急速轉弱。作為背景，10月JOLTS職缺約773.9萬、較前月增加；11月ISM製造業PMI為55.4，製造業仍處擴張區間，經濟韌性使聯準會較難迅速轉向寬鬆。",
+        "FactSet截至11月20日的Q3財報追蹤顯示，已公布公司中84% EPS優於預期、74%營收優於預期，混合EPS成長32.9%、營收成長14.6%；但EPS surprise約3.5%，低於五年平均7.5%。此數據是11月20日快照，並非12月3日即時更新。另本Run的W49行事曆投影尚未同步ADP、CRM與SNOW實際值，以下新聞分析採已發布來源，行事曆狀態仍應視為待更新。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網 ADP 11月就業報告",
+          "source": "鉅亨網 ADP 11月就業報告",
+          "url": "https://news.cnyes.com/news/id/6678400",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:20:00+08:00",
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "BLS JOLTS October 2026",
+          "source": "BLS JOLTS October 2026",
+          "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01T10:00:00-05:00",
+          "source_timezone": "America/New_York",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "ISM November 2026 Manufacturing PMI",
+          "source": "ISM November 2026 Manufacturing PMI",
+          "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-01",
+          "source_timezone": "DATE_ONLY",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
+          "source": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
+          "url": "https://www.factset.com/earningsinsight",
+          "status": "VERIFIED",
+          "published_at": "2026-11-20",
+          "source_timezone": "DATE_ONLY",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股收盤呈現分歧：道瓊+0.63%、標普約持平、那斯達克-0.45%、羅素2000+0.60%；費城半導體指數-2.59%。S&P 11產業ETF以醫療XLV +1.69%、公用事業XLU +1.39%、必需消費XLP +1.27%領先，科技XLK -0.89%落後，反映資金偏向防禦與現金流品質。",
+        "美債殖利率全面上行（2Y 4.862%、10Y 5.071%、30Y 5.426%），美元指數小幅走強；WTI與Brent分別上漲1.26%與1.08%，黃金與白銀上漲1.64%與3.44%。VIX回落至18.42，但CNN Fear & Greed為33（Fear，FGScore備援）；MOVE本輪為TOOL_READ_FAILURE，主來源五次讀取仍缺12/2歷史列，TradingView備援未提供可讀歷史表格，因此不填數值。"
+      ],
+      "sources": [
+        {
+          "label": "Investing.com Dow/S&P/Nasdaq/Russell historical pages",
+          "source": "Investing.com Dow/S&P/Nasdaq/Russell historical pages",
+          "url": "https://hk.investing.com/indices/us-30-historical-data",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com S&P 11 sector ETF historical pages",
+          "source": "Investing.com S&P 11 sector ETF historical pages",
+          "url": "https://www.investing.com/etfs/health-care-select-sector-spdr-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com U.S. Treasury yield historical pages",
+          "source": "Investing.com U.S. Treasury yield historical pages",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com FX and commodity historical pages",
+          "source": "Investing.com FX and commodity historical pages",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com VIX historical data",
+          "source": "Investing.com VIX historical data",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "Investing.com Fed Rate Monitor",
+          "source": "Investing.com Fed Rate Monitor",
+          "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+          "status": "VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "CNN Fear & Greed via FGScore backup",
+          "source": "CNN Fear & Greed via FGScore backup",
+          "url": "https://fgscore.com/en/markets/sp500",
+          "status": "BACKUP_VERIFIED",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": "CNN official page read failed; backup shows 33 / Fear."
+        },
+        {
+          "label": "MOVE Index Investing.com primary",
+          "source": "MOVE Index Investing.com primary",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "status": "TOOL_READ_FAILURE",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": "Five primary reads did not show the 2026-12-02 row."
+        },
+        {
+          "label": "MOVE Index TradingView backup",
+          "source": "MOVE Index TradingView backup",
+          "url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "status": "TOOL_READ_FAILURE",
+          "published_at": null,
+          "source_timezone": "Asia/Taipei",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": "TradingView page showed No trades and no dated historical table."
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境：市場已高度定價12月9日升息25個基點，若非農沒有明顯超預期，指數較可能維持高檔輪動而非單邊崩跌。以獲利能見度、自由現金流與合理估值篩選標的，偏重高品質醫療、必需消費與具定價能力的企業；公用事業雖相對強勢，仍須留意高殖利率對其估值的壓力。",
+        "風險情境：若周五非農強於預期、通膨黏著或FOMC釋出更鷹訊號，短中長天期殖利率可能再上行，科技與高本益比成長股估值承壓；避免追逐半導體急跌後的第一波反彈，等待相對強弱與指引改善確認。",
+        "嚴重情境：若高階晶片出口限制擴大，或能源運輸風險被獨立證實並造成供應中斷，可能同時推升半導體供應鏈不確定性與能源通膨溢價。此時應降低集中度、保留流動性並以明確風險預算管理曝險；目前未取得可驗證的機構資金流資料，不將板塊表現直接解讀為機構淨流入。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters Fed economists poll",
+          "source": "Reuters Fed economists poll",
+          "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T12:23:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "MarketWatch Salesforce Q3 outlook",
+          "source": "MarketWatch Salesforce Q3 outlook",
+          "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:49:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "MarketWatch Snowflake Q3 outlook",
+          "source": "MarketWatch Snowflake Q3 outlook",
+          "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02T21:53:00Z",
+          "source_timezone": "UTC",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        },
+        {
+          "label": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
+          "source": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
+          "url": "https://www.factset.com/earningsinsight",
+          "status": "VERIFIED",
+          "published_at": "2026-11-20",
+          "source_timezone": "DATE_ONLY",
+          "checked_at": "2026-12-03T06:08:49+08:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-03T06:08:49+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "status": "FINDING",
+        "note": "Reuters調查反映升息預期，不代表FOMC已作成決策。"
+      },
+      {
+        "domain": "us_china",
+        "status": "FINDING",
+        "note": "Nvidia晶片流向調查持續；本輪未確認新的出口管制規則正式生效。"
+      },
+      {
+        "domain": "geopolitics",
+        "status": "NO_NEW_VERIFIED_EVENT",
+        "note": "本輪未核實新的重大地緣政治政策或已確認的航運中斷。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "status": "NO_NEW_IMPLEMENTED_MEASURE",
+        "note": "未核實本輪有新的制裁或關稅措施正式生效。"
+      },
+      {
+        "domain": "major_economies",
+        "status": "NO_NEW_POLICY_DECISION",
+        "note": "未核實其他主要經濟體在本輪發布新的利率決議。"
+      },
+      {
+        "domain": "energy_resources",
+        "status": "PRICE_SIGNAL_ONLY",
+        "note": "油價上漲已由行情頁核實，但不能據此推定實際供應中斷。"
+      }
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "classification": "market_expectation",
+        "title": "Reuters調查：93位經濟學家全數預期12月9日升息25bp",
+        "source_url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
+        "published_at": "2026-12-02T12:23:00Z",
+        "checked_at": "2026-12-03T06:08:49+08:00",
+        "transmission": "升息預期抬高短端利率與折現率，對長久期成長股估值形成壓力。",
+        "status": "VERIFIED"
+      },
+      {
+        "domain": "us_china",
+        "classification": "political_statement",
+        "title": "Rubio稱Nvidia將配合晶片流向調查",
+        "source_url": "https://news.cnyes.com/news/id/6678586",
+        "published_at": "2026-12-02T21:40:00+08:00",
+        "checked_at": "2026-12-03T06:08:49+08:00",
+        "transmission": "若調查導致出口限制擴大，可能影響高階GPU供應、AI伺服器出貨與半導體風險溢價。",
+        "status": "VERIFIED"
+      }
+    ],
+    "no_material_change_note": "未核實新的正式制裁、關稅或其他主要央行利率決策；調查與市場預期均不等同政策已落地。"
+  },
+  "market_comments": {
+    "global_markets": [
+      "美股：道瓊+0.63%、標普近乎持平、那斯達克-0.45%；半導體明顯落後，並非所有風險資產同步下跌。",
+      "亞洲：日經+0.46%、KOSPI+1.22%、台股-0.69%、港股-0.60%；亞股表現分歧，台股承受半導體壓力。",
+      "歐洲：FTSE 100 +1.33%、DAX +0.95%、CAC 40 +1.72%、STOXX Europe 600 +1.12%，歐洲主要市場普遍走強。"
+    ],
+    "sectors": "醫療、公用事業、必需消費領先；科技、通訊服務與材料偏弱，反映防禦輪動與科技估值調整並存。",
+    "bonds": "2Y 4.862%、10Y 5.071%、30Y 5.426%，殖利率曲線各期限上行，利率折現壓力未解除。",
+    "fx": "DXY +0.10%、USD/TWD +0.08%；EUR/USD -0.18%、GBP/USD -0.04%、AUD/USD +0.30%、USD/JPY +0.01%，美元溫和偏強。",
+    "energy": "WTI +1.26%、Brent +1.08%；油價走高已核實，但不將未獲獨立確認的地緣事件寫成確定供應中斷。",
+    "metals": "黃金 +1.64%、白銀 +3.44%，貴金屬走勢強於美元，反映避險與資產配置需求仍在。",
+    "risk": "VIX 18.42（-4.36%）；Fear & Greed 33（Fear，FGScore備援）。MOVE因主來源及備援均無可核實歷史列，維持TOOL_READ_FAILURE。"
+  },
+  "core_observation": {
+    "heading": "今日核心觀察",
+    "text": "指數分歧背後是科技估值壓力與防禦輪動；升息預期、企業前瞻指引與AI成本轉化將決定下一段相對強弱。",
+    "points": [
+      {
+        "title": "科技與半導體承壓",
+        "label": "科技與半導體承壓",
+        "signal": "SOX -2.59%、XLK -0.89%，同時Nvidia面臨晶片流向調查。",
+        "confirm": "觀察出口合規事件是否擴大，以及半導體相對S&P 500能否止跌回穩。",
+        "invalidation": "若調查未導致新限制且AI訂單、毛利率維持強勢，科技股可能重新取得領先。"
+      },
+      {
+        "title": "利率路徑仍偏鷹",
+        "label": "利率路徑仍偏鷹",
+        "signal": "FedWatch顯示12月升息機率接近全數定價，10年期殖利率升至5.071%。",
+        "confirm": "周五非農與12月9日FOMC是否支持進一步緊縮。",
+        "invalidation": "若就業與通膨數據明顯降溫，升息後續路徑可能重新定價。"
+      },
+      {
+        "title": "防禦輪動但非恐慌",
+        "label": "防禦輪動但非恐慌",
+        "signal": "XLV、XLU、XLP領先，VIX回落至18.42；Fear & Greed 33仍處Fear。",
+        "confirm": "觀察市場廣度、信用利差與VIX能否維持穩定。",
+        "invalidation": "若VIX急升且週期股、金融股同步轉弱，才更接近全面risk-off。"
+      },
+      {
+        "title": "AI營收成長與獲利品質分化",
+        "label": "AI營收成長與獲利品質分化",
+        "signal": "CRM當季beat但指引偏弱；SNOW營收成長強但EPS及毛利率承壓。",
+        "confirm": "追蹤cRPO、產品營收、毛利率與自由現金流是否同步改善。",
+        "invalidation": "若收入成長無法轉成毛利與現金流，估值溢價可能收縮。"
+      }
+    ],
+    "details": "關鍵價位尚無完整OHLC快照；本輪只提供可核實收盤與漲跌幅，不推算支撐、壓力或樞紐點。"
+  },
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "資金偏向防禦與現金流品質，科技股同時面對利率折現與出口合規風險；財報解讀應由當季成績轉向前瞻指引與AI毛利率。",
+    "points": [
+      {
+        "label": "資金方向",
+        "text": "醫療、必需消費與公用事業相對領先，科技與半導體落後。"
+      },
+      {
+        "label": "政策風險",
+        "text": "12月升息已高度定價，Nvidia出口合規調查仍是科技供應鏈變數。"
+      },
+      {
+        "label": "確認事件",
+        "text": "周五非農及12月9日FOMC將決定殖利率與科技估值的下一步。"
+      }
+    ]
+  },
+  "key_levels": {
+    "items": [],
+    "note": "本輪Stage2快照只含收盤價與漲跌幅，未取得可核實的完整OHLC；不提供推算支撐／壓力價位，待有完整日線OHLC後再補。"
+  },
+  "sentiment": "市場情緒偏謹慎而非恐慌：VIX 18.42回落，CNN Fear & Greed 33（Fear，FGScore備援）；MOVE本輪TOOL_READ_FAILURE，不提供數值。",
+  "market_sentiment": {
+    "status": "CAUTIOUS",
+    "fear_greed": {
+      "score": 33,
+      "label": "Fear",
+      "source": "FGScore backup",
+      "status": "BACKUP_VERIFIED"
+    },
+    "vix": {
+      "value": 18.42,
+      "status": "VERIFIED"
+    },
+    "move": {
+      "value": null,
+      "status": "TOOL_READ_FAILURE"
+    },
+    "summary": "風險情緒偏謹慎，但VIX回落且市場廣度尚未顯示全面撤退。"
+  },
+  "earnings_health_note": "FactSet截至2026-11-20：Q3已公布公司中84% EPS優於預期、74%營收優於預期，混合EPS成長32.9%、營收成長14.6%；EPS surprise約3.5%，低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其餘493家34.7%；forward P/E約17.1倍，低於五年平均19.8倍。此為11/20快照，不宣稱為12/3即時更新。",
+  "data_quality_notes": [
+    "Stage2 44項中43項已核實；MOVE因Investing.com歷史表格未出現12/2列，且TradingView備援無可讀歷史表格，保留TOOL_READ_FAILURE。",
+    "Stage4 research bundle列示market-snapshot-audit.json缺失；同Run的Stage2 receipt、summary、source verification manifest及44列Observation仍存在，該缺檔需在後續修復。",
+    "Stage3 W49行事曆投影尚未同步ADP、CRM與SNOW實際值；本Stage4新聞分析依已發布來源呈現實際結果，行事曆狀態仍待授權行事曆寫入者更新。"
+  ],
+  "review_notice": "本版為審核版；MOVE及關鍵價位維持待核實，W49行事曆的ADP／CRM／SNOW實際狀態尚未同步，請在正式發布前一併檢查。"
+}
