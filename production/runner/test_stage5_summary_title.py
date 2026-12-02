@@ -32,6 +32,15 @@ class SummaryTitleAdapterTests(unittest.TestCase):
         self.assertEqual(title, "科技股承壓但市場未全面撤退")
         self.assertEqual(receipt["status"], "NOT_REQUIRED")
 
+    def test_rejects_section_label_prefix_and_uses_summary_point(self):
+        title, receipt = normalize_builder_summary_title(
+            "盤面結構｜指數分歧、板塊輪動",
+            "盤面結構｜指數分歧、板塊輪動：半導體與科技偏弱。",
+            [{"label": "盤面結構", "text": "指數分歧、板塊輪動：半導體與科技偏弱。"}],
+        )
+        self.assertEqual(title, "指數分歧、板塊輪動")
+        self.assertEqual(receipt["source"], "stage4.summary_points[0].text.lead_clause")
+
     def test_fails_closed_when_no_grounded_concise_title_exists(self):
         with self.assertRaises(ValueError):
             normalize_builder_summary_title("", "短句。", [])
