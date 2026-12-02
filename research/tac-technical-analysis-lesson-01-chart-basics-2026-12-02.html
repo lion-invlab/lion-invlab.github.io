@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看懂股價圖表：從零認識技術分析｜TAC 技術分析第1堂</title>
+<meta name="description" content="TAC 技術分析實戰四堂課第1堂。零基礎學習 K 線、OHLC、趨勢、支撐與壓力、突破與假突破，搭配美股示意案例及互動測驗。">
+<meta name="tac:publish" content="true">
+<meta name="tac:title" content="看懂股價圖表：從零認識技術分析">
+<meta name="tac:date" content="2026-12-02">
+<meta name="tac:category" content="投資教育">
+<meta name="tac:summary" content="從股價圖表的基本結構開始，學會閱讀 K 線、辨識趨勢、尋找支撐與壓力，並理解突破、假突破及技術分析的常見陷阱。">
+<meta name="tac:tags" content="技術分析|K線|趨勢判讀|支撐與壓力|美股|第1堂">
+<meta name="tac:series" content="技術分析實戰四堂課｜1">
+<meta name="theme-color" content="#111d30">
+<style>
+:root{--r:#b8202f;--n:#111d30;--g:#c7a66a;--ink:#202630;--muted:#697586;--line:#e4e8ee;--paper:#f3f5f8;--blue:#eaf0f7;--green:#16834c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.85}
+.top{height:5px;background:linear-gradient(90deg,var(--r) 0 68%,var(--g) 68%)}.wrap{max-width:1040px;margin:auto;padding:0 22px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{color:var(--r);font-weight:950;letter-spacing:1.5px;white-space:nowrap}.brand small{display:block;color:#929aa5;font-size:9px;letter-spacing:2px}
+.back{font-size:11px;color:#697586;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 11px;white-space:nowrap}
+.hero{margin:26px 0 18px;padding:38px;border-radius:18px;background:linear-gradient(120deg,#101b2c,#1d304b);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #c7a66a55;border-radius:50%;right:-110px;top:-160px;box-shadow:0 0 0 25px #c7a66a0c,0 0 0 55px #c7a66a08}
+.kicker{font-size:11px;letter-spacing:2px;color:#d9bd87;font-weight:900}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.25;margin:12px 0}.hero p{max-width:720px;color:#d5dce6;margin:12px 0 0}.hero .lesson{display:inline-block;border:1px solid #c7a66a88;border-radius:99px;padding:4px 12px;font-size:11px;color:#e5cb98;margin-bottom:10px}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:#d9e0e9;font-size:12px}.hero-stats b{color:white;font-size:17px;display:block}
+.section{background:white;border:1px solid var(--line);border-radius:15px;padding:26px;margin:16px 0;box-shadow:0 5px 18px #14233a08}
+h2{font-size:23px;line-height:1.4;margin:0 0 14px;color:var(--n)}h3{font-size:17px;margin:18px 0 8px;color:var(--n)}p{margin:8px 0}.lead{font-size:16px;color:#485466}.tag{font-size:10px;letter-spacing:1px;color:var(--r);font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:#f7f8fa;border:1px solid var(--line);border-radius:12px;padding:16px}.tile b{color:var(--n)}.en{font-size:12px;color:var(--muted);font-weight:700}
+.callout{border-left:4px solid var(--g);background:#fbf8f1;padding:14px 17px;border-radius:0 10px 10px 0;margin:14px 0}
+.dark{background:var(--n);color:white;border-radius:13px;padding:20px;margin:14px 0}.dark h3{color:#e7cc98;margin-top:0}.dark p{color:#e1e6ed}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f3f5f8;color:#354154;font-size:12px}
+.pill{display:inline-block;background:#edf2f8;color:#31445e;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.note{font-size:12px;color:var(--muted)}.source a{color:#315b8c;text-decoration:none}.source a:hover{text-decoration:underline}
+.chart{background:#101b2c;border-radius:13px;padding:16px;margin:14px 0;color:#e8edf4;overflow:hidden}.chart svg{display:block;width:100%;height:auto}.chart-caption{font-size:11px;color:#bdc8d6;margin-top:8px;line-height:1.6}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#d9e0e9;margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.quiz{background:#f7f8fa;border:1px solid var(--line);padding:17px;border-radius:12px;margin:12px 0}.quiz button{display:block;width:100%;text-align:left;border:1px solid #dce2ea;background:white;padding:11px 13px;border-radius:9px;margin:8px 0;color:var(--ink);font:inherit;cursor:pointer}.quiz button:hover{border-color:#9aaac0}.quiz button:disabled{cursor:default;opacity:.72}.feedback{font-weight:700;margin-top:10px;min-height:24px}.answer{display:none;background:#edf5ef;border-radius:9px;padding:12px;margin-top:10px;color:#24583a}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 48px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--n);color:#e7cc98;display:grid;place-items:center;font-weight:900}
+.footer{padding:26px 0 42px;text-align:center;color:#8993a0;font-size:11px}
+@media(max-width:680px){.wrap{padding:0 13px}.hero{padding:26px 21px}.section{padding:20px 17px}.grid{grid-template-columns:1fr}table{font-size:12px}th,td{padding:9px 7px}.mast{padding:15px 0}.meta{display:none}}
+</style></head>
+<body><div class="top"></div><main class="wrap">
+<header class="mast"><div class="brand">TAC 投資早報<small>TECHNICAL ANALYSIS · INVESTOR EDUCATION</small></div><a class="back" href="../special-reports.html">返回專題報導</a></header>
+<section class="hero"><div class="lesson">技術分析實戰四堂課｜1</div><div class="kicker">INVESTOR'S FIELD GUIDE</div>
+<h1>看懂股價圖表</h1><p>從零認識技術分析：先讀懂 K 線，再辨識趨勢、支撐與壓力。這堂課不教你預測明天漲跌，而是建立一套有順序、有依據的圖表閱讀方法。</p><div class="hero-stats"><div><b>5 個</b>圖表核心觀念</div><div><b>5 題</b>互動測驗</div><div><b>1 張</b>美股走勢判讀練習</div></div></section>
+
+<section class="section"><div class="tag">TODAY'S LEARNING MAP</div><h2>今天要學會什麼？</h2><p class="lead">技術分析不是猜股價，而是透過價格與成交活動留下的紀錄，觀察市場目前偏向上漲、下跌或整理，並辨識值得留意的價格區域。</p>
+<div class="grid">
+<div class="tile"><b>01｜認識股價圖表</b><div class="en">Chart Basics</div><p>橫軸、縱軸、時間週期，以及開高低收。</p></div>
+<div class="tile"><b>02｜讀懂 K 線</b><div class="en">Candlesticks</div><p>實體、上影線、下影線與單根 K 線的資訊。</p></div>
+<div class="tile"><b>03｜辨識趨勢</b><div class="en">Trend</div><p>高點與低點如何組合成上升、下降或盤整。</p></div>
+<div class="tile"><b>04｜支撐與壓力</b><div class="en">Support & Resistance</div><p>找出市場曾經反應的價格區域。</p></div>
+<div class="tile"><b>05｜突破與假突破</b><div class="en">Breakout & False Breakout</div><p>理解突破訊號，也學會避免追價陷阱。</p></div>
+</div><div class="callout"><b>本堂學習目標：</b>給你一張 SPY（追蹤 S&P 500 的 ETF）走勢圖，你能先說明目前趨勢、重要支撐／壓力區，以及哪些地方還不能下結論。</div></section>
+
+<section class="section"><div class="tag">UNIT 01 · CHART BASICS</div><h2>股價圖表到底在告訴我們什麼？</h2>
+<p>股價圖表（Price Chart）把市場交易過程中的價格變化，依照時間順序排列。最常見的 K 線圖，每一根 K 線都代表一段固定時間內的價格紀錄。</p>
+<div class="grid"><div class="tile"><b>橫軸 X 軸</b><div class="en">Time</div><p>代表時間，例如每 1 分鐘、每 1 天、每 1 週或每 1 個月。</p></div><div class="tile"><b>縱軸 Y 軸</b><div class="en">Price</div><p>代表價格。圖表上下位置越高，表示價格越高。</p></div></div>
+<h3>先認識四個價格：OHLC</h3>
+<table><thead><tr><th>縮寫</th><th>英文</th><th>中文意思</th><th>代表什麼</th></tr></thead><tbody>
+<tr><td><b>O</b></td><td>Open</td><td>開盤價</td><td>這段時間開始時的價格。</td></tr>
+<tr><td><b>H</b></td><td>High</td><td>最高價</td><td>這段時間內曾到達的最高價格。</td></tr>
+<tr><td><b>L</b></td><td>Low</td><td>最低價</td><td>這段時間內曾到達的最低價格。</td></tr>
+<tr><td><b>C</b></td><td>Close</td><td>收盤價</td><td>這段時間結束時的價格。</td></tr>
+</tbody></table>
+<div class="dark"><h3>一根日 K 線代表什麼？</h3><p>一根「日 K」代表一個交易日的 OHLC。週 K 通常把一週交易資料整理成一根 K 線；月 K 則以一個月為單位。不同週期回答不同問題，不能把它們當成同一件事。</p></div>
+<div class="callout"><b>重要：</b>美股正常交易時段通常為美東時間 9:30–16:00，但盤前、盤後交易是否納入圖表，取決於看盤平台的設定。比較不同圖表前，先確認資料是否包含延長交易時段。</div></section>
+
+<section class="section"><div class="tag">UNIT 02 · CANDLESTICKS</div><h2>讀懂 K 線：實體與影線各代表什麼？</h2>
+<p>K 線（Candlestick）把開盤、收盤、最高與最低價濃縮在一個圖形裡。實體顯示開盤與收盤的區間；影線顯示這段時間價格曾經到達、但最後沒有停留的範圍。</p>
+<div class="chart"><svg viewBox="0 0 760 300" role="img" aria-label="K線結構示意圖">
+<g stroke="#40516a" stroke-width="1"><path d="M50 40H720M50 100H720M50 160H720M50 220H720M50 270H720" stroke-dasharray="4 5"/></g>
+<g fill="#aebbd0" font-size="13"><text x="12" y="44">高</text><text x="12" y="104">收</text><text x="12" y="164">開</text><text x="12" y="224">低</text></g>
+<line x1="270" y1="38" x2="270" y2="238" stroke="#ef7b86" stroke-width="5"/>
+<rect x="238" y="100" width="64" height="64" rx="2" fill="#c43b49" stroke="#f3a0a8"/>
+<path d="M304 38L385 38L385 56" fill="none" stroke="#e7cc98" stroke-width="1.5"/><text x="395" y="42" fill="#e7cc98" font-size="14">最高價 High</text>
+<path d="M302 100L385 100" stroke="#e7cc98" stroke-width="1.5"/><text x="395" y="105" fill="#e7cc98" font-size="14">收盤價 Close</text>
+<path d="M302 164L385 164" stroke="#e7cc98" stroke-width="1.5"/><text x="395" y="169" fill="#e7cc98" font-size="14">開盤價 Open</text>
+<path d="M270 238L385 238" stroke="#e7cc98" stroke-width="1.5"/><text x="395" y="243" fill="#e7cc98" font-size="14">最低價 Low</text>
+<text x="270" y="282" fill="#dce4ee" font-size="13" text-anchor="middle">單根 K 線（示意）</text></svg>
+<div class="chart-caption">示意圖：本圖以「收盤價高於開盤價」呈現上漲 K 線，顏色採 TAC 教材慣例；實際圖表顏色可由平台設定。</div></div>
+<h3>一根 K 線的三個部分</h3>
+<div class="grid"><div class="tile"><b>實體 Body</b><p>開盤價與收盤價之間的區域。實體較長，代表該週期開收盤之間的價格變動較大。</p></div><div class="tile"><b>上影線 Upper Shadow</b><p>實體上方到最高價的線段，表示價格曾向上延伸。</p></div><div class="tile"><b>下影線 Lower Shadow</b><p>實體下方到最低價的線段，表示價格曾向下延伸。</p></div><div class="tile"><b>收盤位置 Close Location</b><p>收盤靠近當期高點或低點，能提供當期價格位置的線索，但不能單獨保證後續方向。</p></div></div>
+<div class="callout"><b>讀 K 線的正確順序：</b>先看它出現在哪個趨勢與價格區域，再看實體、影線及收盤位置。不要只因為看到一根長紅或長黑，就直接認定趨勢反轉。</div>
+<h3>美股顏色慣例：看盤前一定要確認</h3>
+<table><thead><tr><th>系統／慣例</th><th>上漲 K 線</th><th>下跌 K 線</th><th>提醒</th></tr></thead><tbody>
+<tr><td>TAC 教材與早報</td><td><span style="color:#b8202f;font-weight:900">紅色</span></td><td><span style="color:#16834c;font-weight:900">綠色</span></td><td>沿用 TAC 慣例。</td></tr>
+<tr><td>美股平台常見預設</td><td><span style="color:#16834c;font-weight:900">綠色</span></td><td><span style="color:#b8202f;font-weight:900">紅色</span></td><td>不少平台採此配色，但並非所有平台都相同。</td></tr>
+</tbody></table>
+<div class="callout"><b>避免看反：</b>不要只憑顏色判斷漲跌。直接比較開盤價（Open）與收盤價（Close），或先確認平台的漲跌配色設定。</div></section>
+
+<section class="section"><div class="tag">UNIT 03 · TREND</div><h2>辨識趨勢：高點與低點比單日漲跌更重要</h2>
+<p>趨勢（Trend）是價格在一段時間內呈現的主要方向。判讀趨勢時，不要只看今天漲或跌，而要觀察一連串波段高點與低點如何移動。</p>
+<div class="grid"><div class="tile"><b>上升趨勢 Uptrend</b><p>波段高點逐步墊高（Higher High, HH），低點也逐步墊高（Higher Low, HL）。</p></div><div class="tile"><b>下降趨勢 Downtrend</b><p>波段高點逐步降低（Lower High, LH），低點也逐步降低（Lower Low, LL）。</p></div><div class="tile"><b>盤整 Range / Sideways</b><p>價格在一段區間內來回，沒有清楚持續的高點或低點方向。</p></div><div class="tile"><b>趨勢轉變 Transition</b><p>原有高低點結構開始被破壞，但轉折仍需後續價格行為確認。</p></div></div>
+<div class="chart"><svg viewBox="0 0 760 300" role="img" aria-label="上升下降與盤整趨勢示意圖">
+<g stroke="#40516a" stroke-width="1"><path d="M30 250H730M30 180H730M30 110H730M30 40H730" stroke-dasharray="4 5"/></g>
+<path d="M40 220 L110 175 L160 195 L230 130 L285 155 L355 92 L415 120 L490 58" fill="none" stroke="#e58b93" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#e7cc98" font-size="12"><text x="50" y="25">上升：高點與低點逐步墊高</text><text x="270" y="25">下降：高點與低點逐步降低</text><text x="535" y="25">盤整：區間往返</text></g>
+<path d="M270 75 L325 115 L380 100 L435 155 L490 135 L545 190 L600 170 L660 225" fill="none" stroke="#7fb6d9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M535 105 L585 165 L630 115 L675 165 L715 120" fill="none" stroke="#d4b77a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530 90H725M530 180H725" stroke="#d4b77a" stroke-dasharray="5 5" stroke-width="1.5"/>
+<text x="380" y="282" fill="#bdc8d6" font-size="11" text-anchor="middle">價格路徑為概念示意，非實際市場報價</text></svg>
+<div class="chart-caption">概念示意：趨勢判讀看的是一段時間的波段結構，而不是單一交易日的漲跌。</div></div>
+<h3>用三個問題判斷趨勢</h3>
+<ol class="steps"><li><b>最近幾個波段高點有沒有逐步墊高？</b><br>若是，偏向上升結構；若逐步降低，偏向下降結構。</li><li><b>最近幾個波段低點有沒有同步墊高或降低？</b><br>高點與低點一起觀察，避免只挑對自己有利的點。</li><li><b>目前價格是否仍在原有結構內？</b><br>若關鍵波段低點或高點被破壞，應重新評估原本的趨勢判斷。</li></ol>
+<div class="callout"><b>新手常犯錯誤：</b>把短線反彈當成長線反轉。股價在下降趨勢中上漲幾天，未必代表下降趨勢已經結束；要回頭檢查波段高低點是否改變。</div></section>
+
+<section class="section"><div class="tag">UNIT 04 · SUPPORT & RESISTANCE</div><h2>支撐與壓力：市場曾經反應過的價格區域</h2>
+<p>支撐（Support）是價格下跌時，過去曾出現買盤反應、跌勢可能放慢的區域；壓力（Resistance）則是價格上漲時，過去曾出現賣壓、漲勢可能放慢的區域。</p>
+<div class="chart"><svg viewBox="0 0 760 300" role="img" aria-label="支撐與壓力區示意圖">
+<g stroke="#40516a" stroke-width="1"><path d="M35 55H725M35 120H725M35 185H725M35 250H725" stroke-dasharray="4 5"/></g>
+<rect x="35" y="78" width="690" height="38" fill="#b8202f" opacity=".18"/><rect x="35" y="205" width="690" height="38" fill="#c7a66a" opacity=".22"/>
+<path d="M45 225 L95 165 L150 218 L205 145 L260 206 L320 125 L375 185 L430 104 L485 178 L540 98 L600 160 L665 115 L715 145" fill="none" stroke="#e9edf4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#f0c6cb" font-size="13" font-weight="700"><text x="45" y="70">壓力區：過去多次遇到賣壓的位置</text></g>
+<g fill="#e7cc98" font-size="13" font-weight="700"><text x="45" y="265">支撐區：過去多次出現買盤反應的位置</text></g>
+<text x="380" y="290" fill="#bdc8d6" font-size="11" text-anchor="middle">區域僅為概念示意，不代表任何標的實際價位</text></svg>
+<div class="chart-caption">支撐與壓力通常應視為「區域」，而不是精確到小數點的神奇價位。</div></div>
+<h3>如何找出值得觀察的區域？</h3>
+<table><thead><tr><th>觀察線索</th><th>怎麼看</th><th>注意事項</th></tr></thead><tbody>
+<tr><td>前波高點</td><td>價格曾在此附近多次遇到賣壓。</td><td>突破後，原壓力區有時可能轉為支撐，但不是必然。</td></tr>
+<tr><td>前波低點</td><td>價格曾在此附近止跌或反彈。</td><td>跌破後，原支撐區可能轉為壓力。</td></tr>
+<tr><td>密集交易區</td><td>價格曾在某區間反覆整理。</td><td>區間邊緣可能出現供需拉鋸，不代表一定守得住。</td></tr>
+<tr><td>整數關卡</td><td>例如 100、200、500 美元等心理價位。</td><td>整數關卡只是觀察線索，不是可靠的獨立買賣訊號。</td></tr>
+</tbody></table>
+<div class="callout"><b>記住：</b>支撐不是保證不跌，壓力也不是保證不漲。它們是根據歷史價格行為整理出的觀察區域，市場條件改變時，區域也會失效。</div></section>
+
+<section class="section"><div class="tag">UNIT 05 · BREAKOUT & FALSE BREAKOUT</div><h2>突破與假突破：不要看到越線就急著追價</h2>
+<p>當價格向上穿越壓力區，或向下跌破支撐區，稱為突破（Breakout）。但短暫穿越後又回到原區間，可能是假突破（False Breakout）。</p>
+<div class="grid"><div class="tile"><b>向上突破</b><p>價格向上越過壓力區。後續若能維持在區域上方，突破的可信度通常較高。</p></div><div class="tile"><b>向下跌破</b><p>價格向下穿越支撐區。若後續持續在區域下方，代表原支撐可能失守。</p></div><div class="tile"><b>假突破</b><p>價格短暫越過關鍵區域，卻很快收回區間內，追價者可能陷入不利位置。</p></div><div class="tile"><b>回測 Retest</b><p>突破後價格回到原區域附近測試，觀察原壓力是否轉支撐，或原支撐是否轉壓力。</p></div></div>
+<div class="chart"><svg viewBox="0 0 760 320" role="img" aria-label="有效突破與假突破示意圖">
+<g stroke="#40516a" stroke-width="1"><path d="M35 70H725M35 140H725M35 210H725M35 280H725" stroke-dasharray="4 5"/></g>
+<rect x="35" y="128" width="690" height="24" fill="#c7a66a" opacity=".22"/><path d="M35 140H725" stroke="#d9bd87" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M55 230 L115 180 L175 205 L235 145 L285 165 L335 118 L385 90 L435 112 L485 82 L540 100" fill="none" stroke="#e58b93" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 245 L115 185 L175 215 L235 150 L285 172 L335 105 L385 72 L435 155 L485 178 L540 145" fill="none" stroke="#7fb6d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g fill="#e7cc98" font-size="13"><text x="45" y="112">原壓力區</text><text x="545" y="82">有效突破示意</text><text x="545" y="190">假突破後回落示意</text></g>
+<text x="380" y="306" fill="#bdc8d6" font-size="11" text-anchor="middle">兩條路徑為概念示意，非實際行情或交易訊號</text></svg>
+<div class="chart-caption">突破沒有百分之百的確認方式。收盤位置、後續是否站穩、回測反應及成交量等，都可作為進一步觀察的線索；成交量將在第三堂深入學習。</div></div>
+<h3>新手可以先用這個檢查順序</h3>
+<ol class="steps"><li><b>先標出原本的支撐或壓力區。</b><br>沒有明確區域，就很難定義什麼叫突破。</li><li><b>觀察收盤，而非只看盤中瞬間越線。</b><br>盤中穿越後收回區間，與收盤仍站在區域外，意義不同。</li><li><b>觀察後續是否維持在突破方向。</b><br>可留意回測是否守住，但不要把回測當成必然發生的流程。</li><li><b>事先設定失效條件與風險。</b><br>如果價格重新回到區間，原先的突破假設可能需要撤銷。</li></ol></section>
+
+<section class="section"><div class="tag">US MARKET CASE · SPY</div><h2>美股案例練習：如何閱讀 SPY 的走勢？</h2>
+<p>SPY 是追蹤 S&P 500 指數的交易所交易基金（ETF）。本例使用<strong>假設價格</strong>示範判讀流程，不是 SPY 的即時或歷史報價，也不是投資建議。</p>
+<div class="dark"><h3>假設情境</h3><p>假設 SPY 在一段時間內由 500 美元附近上升至 530 美元，期間回檔低點逐步墊高；之後在 530 美元附近多次遇到賣壓，形成壓力區。</p></div>
+<table><thead><tr><th>觀察項目</th><th>假設看到的現象</th><th>初步解讀</th></tr></thead><tbody>
+<tr><td>趨勢</td><td>波段高點與低點逐步墊高。</td><td>上升趨勢結構仍在。</td></tr>
+<tr><td>壓力</td><td>530 美元附近數次遇到賣壓。</td><td>將 530 美元附近視為壓力觀察區。</td></tr>
+<tr><td>支撐</td><td>回檔時約 515 美元附近曾出現反彈。</td><td>將 515 美元附近視為支撐觀察區。</td></tr>
+<tr><td>突破</td><td>價格盤中升至 532 美元，收盤卻回到 528 美元。</td><td>不能直接稱為有效突破，需留意假突破。</td></tr>
+</tbody></table>
+<div class="callout"><b>案例結論：</b>不要只因為 SPY 盤中超過 530 美元就判定突破成功。先看收盤位置，再觀察後續是否站穩。若收盤重新落回壓力區下方，應保留不確定性，而不是硬把它解讀成多頭訊號。</div>
+<p class="note">本案例所有價位均為教學用假設數字，刻意不使用未核實的即時行情。真實操作時，請以交易平台的標的、資料日期、週期及價格為準。</p></section>
+
+<section class="section"><div class="tag">COMMON MISTAKES · 常見陷阱</div><h2>新手最容易踩到的 7 個技術分析陷阱</h2>
+<table><thead><tr><th>常見錯誤</th><th>為什麼容易出錯</th><th>正確做法</th></tr></thead><tbody>
+<tr><td>只看單根 K 線</td><td>忽略前後趨勢與所在位置。</td><td>把 K 線放回趨勢與支撐壓力脈絡。</td></tr>
+<tr><td>把影線當成收盤突破</td><td>盤中觸及不代表收盤站穩。</td><td>分清最高／最低價與收盤價。</td></tr>
+<tr><td>把支撐壓力畫成精確點</td><td>市場價格常在區域內反覆波動。</td><td>使用區域，並接受可能被突破。</td></tr>
+<tr><td>只看短週期</td><td>短線雜訊容易遮蔽較大趨勢。</td><td>先看週線方向，再看日線與短線位置。</td></tr>
+<tr><td>把反彈當成趨勢反轉</td><td>下降趨勢中的反彈可能只是修正。</td><td>檢查波段高點、低點是否真正改變。</td></tr>
+<tr><td>看到突破就追價</td><td>可能遇到假突破或快速反轉。</td><td>等收盤與後續走勢提供更多資訊，事先定義失效條件。</td></tr>
+<tr><td>忽略配色與資料設定</td><td>平台顏色、延長時段與調整方式可能不同。</td><td>先核對開收盤價、交易時段與圖表設定。</td></tr>
+</tbody></table>
+<div class="callout"><b>技術分析的限制：</b>圖表呈現的是已發生的價格行為，不會保證未來。突發消息、財報、利率決策、流動性變化及市場跳空，都可能讓原先的型態或價位判斷失效。</div></section>
+
+<section class="section"><div class="tag">PRACTICE CHECKLIST · 實戰檢查表</div><h2>打開任何一張美股圖表，先完成這 6 步</h2>
+<ol class="steps"><li><b>確認標的與資料設定。</b><br>是 SPY、QQQ，還是單一公司？圖表是否包含盤前盤後？</li><li><b>先看週線，再看日線。</b><br>先理解較大方向，再分析近期波動。</li><li><b>辨識高點與低點結構。</b><br>判斷上升、下降或盤整，不急著猜明天。</li><li><b>標示支撐與壓力區。</b><br>優先觀察前波高低點與反覆整理區。</li><li><b>檢查是否真的突破。</b><br>分辨盤中越線、收盤位置與後續維持情況。</li><li><b>寫下判斷失效條件。</b><br>如果價格怎麼走，就代表原本的看法需要修正？</li></ol>
+<div class="dark"><h3>一張圖表的 30 秒摘要</h3><p>「目前較大週期偏向＿＿；近期高低點呈現＿＿結構；上方壓力區約在＿＿，下方支撐區約在＿＿。若價格＿＿，原本判斷就需要重新檢查。」</p></div></section>
+
+<section class="section"><div class="tag">QUICK CHECK · 小測驗</div><h2>確認你真的學會了嗎？</h2><p class="note">共 5 題，每題作答後會顯示正確答案與解析。建議先自行判斷，再展開解析。</p>
+<div class="quiz"><b>問題 1｜一根日 K 線主要記錄哪四個價格？</b><button onclick="check(this,false)">A. 市值、成交量、股利、EPS</button><button onclick="check(this,true)">B. 開盤價、最高價、最低價、收盤價</button><button onclick="check(this,false)">C. 買價、賣價、殖利率、本益比</button><button onclick="check(this,false)">D. 昨日收盤、今年高點、今年低點、均價</button><div class="feedback"></div><div class="answer">正確！OHLC 分別是 Open、High、Low、Close，也就是開盤、最高、最低與收盤價。</div></div>
+<div class="quiz"><b>問題 2｜判斷上升趨勢，最典型的價格結構是？</b><button onclick="check(this,false)">A. 高點與低點都逐步降低</button><button onclick="check(this,false)">B. 價格每天都必須上漲</button><button onclick="check(this,true)">C. 波段高點與低點逐步墊高</button><button onclick="check(this,false)">D. 價格完全沒有回檔</button><div class="feedback"></div><div class="answer">正確！上升趨勢的典型結構是 Higher High 與 Higher Low。過程仍可能出現下跌日或回檔。</div></div>
+<div class="quiz"><b>問題 3｜支撐與壓力最適合如何理解？</b><button onclick="check(this,false)">A. 永遠不會被跌破或突破的固定價格</button><button onclick="check(this,true)">B. 過去價格曾出現反應、值得觀察的區域</button><button onclick="check(this,false)">C. 公司公布的目標價</button><button onclick="check(this,false)">D. 分析師保證的買賣價</button><div class="feedback"></div><div class="answer">正確！支撐與壓力是依據歷史價格反應整理出的觀察區域，不是保證有效的價格線。</div></div>
+<div class="quiz"><b>問題 4｜價格盤中突破壓力，但收盤又回到壓力區下方，應如何解讀？</b><button onclick="check(this,false)">A. 已經百分之百確認有效突破</button><button onclick="check(this,false)">B. 不需要再觀察</button><button onclick="check(this,true)">C. 可能是假突破，應保留不確定性並觀察後續</button><button onclick="check(this,false)">D. 一定代表股價將大跌</button><div class="feedback"></div><div class="answer">正確！盤中越線不等於收盤站穩。收盤回到原區間，可能是假突破，但也不能因此斷言一定大跌。</div></div>
+<div class="quiz"><b>問題 5｜使用美股看盤軟體時，看到綠色 K 線，最穩妥的做法是？</b><button onclick="check(this,false)">A. 一律認定股價上漲</button><button onclick="check(this,false)">B. 一律認定股價下跌</button><button onclick="check(this,true)">C. 確認平台配色設定，並比較開盤價與收盤價</button><button onclick="check(this,false)">D. 不用看價格，只看顏色</button><div class="feedback"></div><div class="answer">正確！美股平台常見綠漲紅跌，但平台設定可能不同。判斷漲跌應以開盤價和收盤價為準。</div></div>
+</section>
+
+<section class="section"><div class="tag">KEY TAKEAWAY</div><h2>第一堂課，請帶走這三個觀念</h2><div class="dark"><p><b>第一：</b>K 線不是裝飾圖形，而是把一段時間的開、高、低、收四個價格濃縮呈現。</p><p><b>第二：</b>趨勢要看一連串波段高點與低點；支撐與壓力是觀察區域，不是保證有效的價位。</p><p><b>第三：</b>突破不等於成功。先看收盤，再觀察後續；任何技術判斷都要有失效條件。</p></div><p class="lead">下一堂課，我們會進一步拆解 K 線組合與市場心理，認識十字線、錘頭線、流星線、多頭吞噬與空頭吞噬，並學習為什麼相同的 K 線出現在不同位置，可能代表完全不同的意義。</p></section>
+
+<section class="section source"><div class="tag">SOURCES · 延伸閱讀</div><h2>本課資料來源與延伸閱讀</h2><ul>
+<li><a href="https://www.nasdaq.com/glossary" target="_blank" rel="noopener">Nasdaq Glossary｜美股市場常用術語</a></li>
+<li><a href="https://www.finra.org/investors" target="_blank" rel="noopener">FINRA Investors｜投資人教育與風險認識</a></li>
+<li><a href="https://www.cmegroup.com/education.html" target="_blank" rel="noopener">CME Group Education｜市場與交易教育資源</a></li>
+<li><a href="https://www.investor.gov/introduction-investing" target="_blank" rel="noopener">Investor.gov｜美國 SEC 投資人入門教育</a></li>
+</ul><p class="note">本課屬投資教育，不構成個別證券的買賣建議。示意圖與 SPY 案例數字均為教學假設，不代表實際歷史報價。技術分析無法保證預測結果，應搭配風險管理及其他資訊使用。</p></section>
+<footer class="footer">TAC 投資早報　·　技術分析實戰四堂課　·　第一堂教材審核版</footer>
+</main><script>
+function check(btn,correct){const box=btn.parentElement;box.querySelectorAll('button').forEach(b=>b.disabled=true);const f=box.querySelector('.feedback');const a=box.querySelector('.answer');f.textContent=correct?'✓ 答對了！':'這題答錯了，請閱讀解析，掌握正確觀念。';f.style.color=correct?'#247044':'#a33';a.style.display='block';}
+</script></body></html>
