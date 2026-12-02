@@ -157,7 +157,21 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             and obs.get("evidence_source_url")==obs.get("source_url")
             and obs.get("status")=="VERIFIED"
         )
-        if ((obs.get("source_url")!=src.get("url") and not screenshot_fallback)
+        # MOVE's configured source_url remains the primary Investing.com URL in
+        # Fixture/Manifest. A TradingView fallback is recorded separately as
+        # the actual Observation/evidence_source_url and BACKUP_1 role.
+        move_backup_fallback = (
+            group=="risk" and name=="move"
+            and obs.get("source_role")=="BACKUP_1"
+            and obs.get("source_type")=="TRADINGVIEW_HISTORICAL_PAGE"
+            and obs.get("source_url") in (src.get("approved_backup_urls") or [])
+            and obs.get("evidence_source_url")==obs.get("source_url")
+            and obs.get("status") in ("VERIFIED","TOOL_READ_FAILURE","SOURCE_NO_DATA")
+            and mr.get("source_url")==src.get("url")
+            and mr.get("evidence_source_url")==obs.get("source_url")
+            and mr.get("evidence_source_role")=="BACKUP_1"
+        )
+        if ((obs.get("source_url")!=src.get("url") and not screenshot_fallback and not move_backup_fallback)
                 or mr.get("source_url")!=src.get("url")):
             raise ValueError(f"{group}/{name}: source URL differs across fixture/observation/manifest")
         if mr.get("data_date")!=row_data_date: raise ValueError(f"{group}/{name}: manifest data date mismatch")
@@ -170,8 +184,12 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             record_evidence_url = record.get("evidence_source_url") or record.get("source_url")
             expected_observation_url = obs.get("source_url")
             if ((record.get("source_url")!=expected_observation_url
-                    and not (screenshot_fallback and record.get("source_url")==src.get("url")
-                             and record_evidence_url==expected_observation_url))
+                    and not (
+                        (screenshot_fallback and record.get("source_url")==src.get("url")
+                         and record_evidence_url==expected_observation_url)
+                        or (move_backup_fallback and record.get("source_url")==src.get("url")
+                            and record_evidence_url==expected_observation_url)
+                    ))
                     or record_date!=row_data_date):
                 raise ValueError(f"{group}/{name}: manifest record does not bind to observation")
             if num(record.get("observed_value"))!=num(obs.get("observed_value")):
