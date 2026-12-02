@@ -477,9 +477,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "f2ebf99392983c80b1298b9dd9953f97177559b3",
-          "to_blob_sha": "123c496026c0d357527893e995e1a8724a72ec6b",
+          "to_blob_sha": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
           "scope": "STAGE_5_ONLY",
-          "reason": "Align Stage 5 with the Stage 5 WR: accept the documented source-name alias used by Stage 4 evidence; when the six-domain political scan has an explicit empty findings array and a substantive no-material-change note, preserve zero findings and mark scenario synthesis NOT_APPLICABLE instead of injecting stale legacy political events."
+          "reason": "Align Stage 5 with Stage 5 WR and the actual Stage 4 payload: accept the source-name alias; preserve the six domain notes; when findings is explicitly empty and a substantive no-material-change note exists, keep zero findings and mark scenario synthesis NOT_APPLICABLE rather than injecting stale legacy political events."
         }
       ],
       "approval": {
