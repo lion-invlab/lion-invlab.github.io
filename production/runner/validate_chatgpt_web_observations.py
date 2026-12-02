@@ -429,7 +429,9 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                     date_markers = (
                         target_date,
                         _d.strftime("%b %d, %Y"),
+                        f"{_d.strftime('%b')} {_d.day}, {_d.year}",
                         _d.strftime("%B %d, %Y"),
+                        f"{_d.strftime('%B')} {_d.day}, {_d.year}",
                         f"{_d.year}年{_d.month}月{_d.day}日",
                         f"{_d.year}/{_d.month}/{_d.day}",
                     )
