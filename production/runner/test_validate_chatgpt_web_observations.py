@@ -392,6 +392,25 @@ def main():
                              if x["group"] == "risk" and x["name"] == "fear_greed")
     assert blank_fear_greed["preexisting_value_comparison"] == "NOT_PERFORMED_BLANK_INPUT"
     assert blank_fear_greed["display_value_match"] is True
+
+    # Regression: a successful current-run page quote stored in legacy
+    # unreconciled fields must be adopted directly in the blank-first Run.
+    legacy_bundle = copy.deepcopy(bundle)
+    legacy_row = next(x for x in legacy_bundle["observations"]
+                      if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
+    legacy_value = legacy_row.pop("observed_value")
+    legacy_change = legacy_row.pop("observed_change")
+    legacy_row["observed_unreconciled_value"] = legacy_value
+    legacy_row["observed_unreconciled_change"] = legacy_change
+    legacy_row["status"] = "PENDING_HANDOFF_BASELINE_RECONCILIATION"
+    adopted = validate_bundle(blank_data, "2026-11-24", legacy_bundle)
+    adopted_row = next(x for x in adopted["observations"]
+                       if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
+    assert adopted_row["status"] == "VERIFIED"
+    assert adopted_row["observed_value"] == legacy_value
+    assert adopted_row["observed_change"] == legacy_change
+    assert adopted_row["preexisting_value_comparison"] == "NOT_PERFORMED_BLANK_INPUT"
+
     populated_blank = populate_fixture(blank_data, blank_result)
     assert populated_blank["stage2_market_bootstrap"]["preexisting_market_values_used"] is False
     assert populated_blank["stage2_market_bootstrap"]["verified_count"] == 43
