@@ -345,16 +345,16 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "bda4bf612a6a403270007c0ad6b198467122a990",
-          "to_blob_sha": "56c003effe33cee25f83dc69f156e827e2cbe66e",
+          "to_blob_sha": "d5ad528a51fe8ee5ab361a12df1c2d0f97904fc4",
           "scope": "STAGE_5_ONLY",
-          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization. Successive Stage 5-only adapter repair in PR #392 is recorded as an amendment; this change map is the exact net baseline-to-final blob transition required by the compatibility evaluator."
+          "reason": "Merge PR #391's Stage 5 adapter correction: prefer explicit Stage 4 source URLs, accept URL-string layer sources and the current structured political_scan findings schema, and preserve source timestamps without fabrication. This is a Stage 5 runner-only successor; it does not alter Stage 1-4 evidence, the mother template, Stage 5 QA thresholds, or Stage 6 authorization. Successive Stage 5-only adapter repair in PR #392 is recorded as an amendment; this change map is the exact net baseline-to-final blob transition required by the compatibility evaluator. PR #393 was merged after Main production validation and Browser QA passed. The net baseline-to-final SHA now includes Taipei-local news_cutoff_taipei parsing: naive local values remain Taipei wall-clock time; explicit offsets convert to Asia/Taipei. No timestamp is fabricated."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor."
+        "evidence": "Owner authorized the Main production repair and continuation, approved the exact Stage 5 source/schema correction in PR #391, and initiated the same-Run Stage 4 amendment workflow. This exact-Run entry records only the single Stage 5 runner blob transition; all Stage 5 QA gates remain mandatory and Stage 6 is not pre-approved by this entry. Owner continued the exact-Run Stage 5 repair after the Stage 4/Stage 5 field mismatch was identified; PR #392 passed all Main production validation checks and was merged. This amendment is limited to the exact Stage 5 runner blob successor. Owner continued the exact-Run Stage 5 repair for the Taipei-local cutoff parsing defect; PR #393 passed Main production validation and Browser QA and was merged. This amendment is restricted to the exact Stage 5 runner successor."
       },
       "purpose": "Permit the exact 2026-12-02 Run to execute Stage 5 using the merged Stage 4 schema compatibility adapter while preserving its immutable Stage 1-4 evidence and all QA gates.",
       "amendments": [
@@ -365,6 +365,14 @@
           "new_to_blob_sha": "56c003effe33cee25f83dc69f156e827e2cbe66e",
           "scope": "STAGE_5_ONLY",
           "reason": "Merge PR #392 after all Main production validation checks passed. Accept Stage 4 confirm_condition/invalidation_condition field names alongside legacy confirm/invalidation aliases, preserving the original signal/confirmation/invalidation text in the Builder's structured core-observation points. Regression tests cover both schemas and reject incomplete records. No Stage 1-4 evidence, Stage 5 QA threshold, Stage 6 authorization, schedule, or formal homepage is changed."
+        },
+        {
+          "date": "2026-12-02",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "56c003effe33cee25f83dc69f156e827e2cbe66e",
+          "new_to_blob_sha": "d5ad528a51fe8ee5ab361a12df1c2d0f97904fc4",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Merge PR #393 after all Main production validation and Browser QA checks passed. Treat naive news_cutoff_taipei ISO values as Taipei-local wall-clock time and convert only timestamps with explicit offsets. Regression tests cover both cases. No Stage 1-4 evidence, QA thresholds, Stage 6 authorization, schedule, or formal homepage is changed."
         }
       ]
     }
