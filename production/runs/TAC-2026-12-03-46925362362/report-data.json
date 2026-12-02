@@ -1616,23 +1616,17 @@
       "sources": [
         {
           "label": "鉅亨網 Nvidia出口合規報導",
-          "source": "鉅亨網 Nvidia出口合規報導",
           "url": "https://news.cnyes.com/news/id/6678586",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:40:00+08:00",
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Reuters Fed economists poll",
-          "source": "Reuters Fed economists poll",
           "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
           "status": "VERIFIED",
           "published_at": "2026-12-02T12:23:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         }
       ]
     },
@@ -1644,53 +1638,38 @@
       "sources": [
         {
           "label": "Reuters Fed economists poll",
-          "source": "Reuters Fed economists poll",
           "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
           "status": "VERIFIED",
           "published_at": "2026-12-02T12:23:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com Fed Rate Monitor",
-          "source": "Investing.com Fed Rate Monitor",
           "url": "https://www.investing.com/central-banks/fed-rate-monitor",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Salesforce official Q3 FY27 release",
-          "source": "Salesforce official Q3 FY27 release",
           "url": "https://s205.q4cdn.com/626266368/files/content_files/CRM-Q3-FY27-Earnings-Press-Release-w-financials.pdf",
           "status": "VERIFIED",
           "published_at": "2026-12-02",
-          "source_timezone": "DATE_ONLY",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MarketWatch Salesforce earnings reaction",
-          "source": "MarketWatch Salesforce earnings reaction",
           "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:49:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MarketWatch Snowflake Q3 results",
-          "source": "MarketWatch Snowflake Q3 results",
           "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:53:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         }
       ]
     },
@@ -1702,43 +1681,31 @@
       "sources": [
         {
           "label": "鉅亨網 ADP 11月就業報告",
-          "source": "鉅亨網 ADP 11月就業報告",
           "url": "https://news.cnyes.com/news/id/6678400",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:20:00+08:00",
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "BLS JOLTS October 2026",
-          "source": "BLS JOLTS October 2026",
           "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
           "status": "VERIFIED",
           "published_at": "2026-12-01T10:00:00-05:00",
-          "source_timezone": "America/New_York",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "ISM November 2026 Manufacturing PMI",
-          "source": "ISM November 2026 Manufacturing PMI",
           "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/",
           "status": "VERIFIED",
           "published_at": "2026-12-01",
-          "source_timezone": "DATE_ONLY",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
-          "source": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
           "url": "https://www.factset.com/earningsinsight",
           "status": "VERIFIED",
           "published_at": "2026-11-20",
-          "source_timezone": "DATE_ONLY",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         }
       ]
     },
@@ -1750,93 +1717,115 @@
       "sources": [
         {
           "label": "Investing.com Dow/S&P/Nasdaq/Russell historical pages",
-          "source": "Investing.com Dow/S&P/Nasdaq/Russell historical pages",
           "url": "https://hk.investing.com/indices/us-30-historical-data",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com S&P 11 sector ETF historical pages",
-          "source": "Investing.com S&P 11 sector ETF historical pages",
           "url": "https://www.investing.com/etfs/health-care-select-sector-spdr-fund-historical-data",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com U.S. Treasury yield historical pages",
-          "source": "Investing.com U.S. Treasury yield historical pages",
           "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com FX and commodity historical pages",
-          "source": "Investing.com FX and commodity historical pages",
           "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com VIX historical data",
-          "source": "Investing.com VIX historical data",
           "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "Investing.com Fed Rate Monitor",
-          "source": "Investing.com Fed Rate Monitor",
           "url": "https://www.investing.com/central-banks/fed-rate-monitor",
           "status": "VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "CNN Fear & Greed via FGScore backup",
-          "source": "CNN Fear & Greed via FGScore backup",
           "url": "https://fgscore.com/en/markets/sp500",
           "status": "BACKUP_VERIFIED",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": "CNN official page read failed; backup shows 33 / Fear."
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MOVE Index Investing.com primary",
-          "source": "MOVE Index Investing.com primary",
           "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
           "status": "TOOL_READ_FAILURE",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": "Five primary reads did not show the 2026-12-02 row."
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MOVE Index TradingView backup",
-          "source": "MOVE Index TradingView backup",
           "url": "https://www.tradingview.com/symbols/ICE-MOVE/",
           "status": "TOOL_READ_FAILURE",
-          "published_at": null,
-          "source_timezone": "Asia/Taipei",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": "TradingView page showed No trades and no dated historical table."
+          "published_at": "",
+          "checked_at": "2026-12-03T06:08:49+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-03T05:51:22+08:00"
         }
       ]
     },
@@ -1849,43 +1838,31 @@
       "sources": [
         {
           "label": "Reuters Fed economists poll",
-          "source": "Reuters Fed economists poll",
           "url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
           "status": "VERIFIED",
           "published_at": "2026-12-02T12:23:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MarketWatch Salesforce Q3 outlook",
-          "source": "MarketWatch Salesforce Q3 outlook",
           "url": "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:49:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "MarketWatch Snowflake Q3 outlook",
-          "source": "MarketWatch Snowflake Q3 outlook",
           "url": "https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983",
           "status": "VERIFIED",
           "published_at": "2026-12-02T21:53:00Z",
-          "source_timezone": "UTC",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         },
         {
           "label": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
-          "source": "FactSet Earnings Insight snapshot (as of 2026-11-20)",
           "url": "https://www.factset.com/earningsinsight",
           "status": "VERIFIED",
           "published_at": "2026-11-20",
-          "source_timezone": "DATE_ONLY",
-          "checked_at": "2026-12-03T06:08:49+08:00",
-          "note": null
+          "checked_at": "2026-12-03T06:08:49+08:00"
         }
       ]
     }
@@ -1900,61 +1877,35 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "FINDING",
-        "note": "Reuters調查反映升息預期，不代表FOMC已作成決策。"
-      },
-      {
-        "domain": "us_china",
-        "status": "FINDING",
-        "note": "Nvidia晶片流向調查持續；本輪未確認新的出口管制規則正式生效。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "NO_NEW_VERIFIED_EVENT",
-        "note": "本輪未核實新的重大地緣政治政策或已確認的航運中斷。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "NO_NEW_IMPLEMENTED_MEASURE",
-        "note": "未核實本輪有新的制裁或關稅措施正式生效。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "NO_NEW_POLICY_DECISION",
-        "note": "未核實其他主要經濟體在本輪發布新的利率決議。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "PRICE_SIGNAL_ONLY",
-        "note": "油價上漲已由行情頁核實，但不能據此推定實際供應中斷。"
-      }
-    ],
     "findings": [
       {
         "domain": "us_policy",
-        "classification": "market_expectation",
         "title": "Reuters調查：93位經濟學家全數預期12月9日升息25bp",
+        "classification": "VERIFIED",
         "source_url": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/",
         "published_at": "2026-12-02T12:23:00Z",
-        "checked_at": "2026-12-03T06:08:49+08:00",
-        "transmission": "升息預期抬高短端利率與折現率，對長久期成長股估值形成壓力。",
-        "status": "VERIFIED"
+        "checked_at": "2026-12-02T22:50:30.067257Z",
+        "transmission": "Reuters調查：93位經濟學家全數預期12月9日升息25bp"
       },
       {
         "domain": "us_china",
-        "classification": "political_statement",
         "title": "Rubio稱Nvidia將配合晶片流向調查",
+        "classification": "VERIFIED",
         "source_url": "https://news.cnyes.com/news/id/6678586",
         "published_at": "2026-12-02T21:40:00+08:00",
-        "checked_at": "2026-12-03T06:08:49+08:00",
-        "transmission": "若調查導致出口限制擴大，可能影響高階GPU供應、AI伺服器出貨與半導體風險溢價。",
-        "status": "VERIFIED"
+        "checked_at": "2026-12-02T22:50:30.067257Z",
+        "transmission": "Rubio稱Nvidia將配合晶片流向調查"
       }
     ],
-    "no_material_change_note": "未核實新的正式制裁、關稅或其他主要央行利率決策；調查與市場預期均不等同政策已落地。"
+    "no_material_change_note": "未核實新的正式制裁、關稅或其他主要央行利率決策；調查與市場預期均不等同政策已落地。",
+    "domain_notes": {
+      "us_policy": "Reuters調查反映升息預期，不代表FOMC已作成決策。",
+      "us_china": "Nvidia晶片流向調查持續；本輪未確認新的出口管制規則正式生效。",
+      "geopolitics": "本輪未核實新的重大地緣政治政策或已確認的航運中斷。",
+      "trade_sanctions": "未核實本輪有新的制裁或關稅措施正式生效。",
+      "major_economies": "未核實其他主要經濟體在本輪發布新的利率決議。",
+      "energy_resources": "油價上漲已由行情頁核實，但不能據此推定實際供應中斷。"
+    }
   },
   "news_window": {},
   "run_metadata": {

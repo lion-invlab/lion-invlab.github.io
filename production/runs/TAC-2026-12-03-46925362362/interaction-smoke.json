@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "nav_count": 10,
+  "nav_targets": [
+    "#overview",
+    "#sentiment",
+    "#news-scan",
+    "#global-markets",
+    "#industry-bonds-fx-commodities",
+    "#calendar",
+    "#earnings",
+    "#sp500-earnings-health",
+    "#fed",
+    "#view"
+  ],
+  "details_tests": [
+    {
+      "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+      "before": false,
+      "after": true,
+      "restored": false,
+      "ancestor_was_open": null
+    },
+    {
+      "selector": "details.econ-event",
+      "before": false,
+      "after": true,
+      "restored": false,
+      "ancestor_was_open": null
+    },
+    {
+      "selector": "details.sector-collapse",
+      "before": false,
+      "after": true,
+      "restored": false,
+      "ancestor_was_open": null
+    }
+  ],
+  "focus_news_links": 5,
+  "headline_links": 10,
+  "investing_links": 118,
+  "cnyes_links": 4,
+  "fear_greed_marker_test": {
+    "displayed_score": 33,
+    "rendered_position_pct": 33,
+    "synthetic_tests": [
+      {
+        "score": 20,
+        "rendered_position_pct": 20
+      },
+      {
+        "score": 40,
+        "rendered_position_pct": 40
+      },
+      {
+        "score": 75,
+        "rendered_position_pct": 75
+      }
+    ]
+  },
+  "fed_official_agenda_layout": [
+    {
+      "viewport_width": 1440,
+      "document_width": 1440,
+      "agenda_left": 263,
+      "agenda_right": 1385,
+      "agenda_width": 1122,
+      "has_event_row": false,
+      "empty_width": 1096,
+      "empty_client_width": 1096,
+      "empty_scroll_width": 1096
+    },
+    {
+      "viewport_width": 412,
+      "document_width": 412,
+      "agenda_left": 44,
+      "agenda_right": 368,
+      "agenda_width": 324,
+      "has_event_row": false,
+      "empty_width": 298,
+      "empty_client_width": 298,
+      "empty_scroll_width": 298
+    },
+    {
+      "viewport_width": 390,
+      "document_width": 390,
+      "agenda_left": 44,
+      "agenda_right": 346,
+      "agenda_width": 302,
+      "has_event_row": false,
+      "empty_width": 276,
+      "empty_client_width": 276,
+      "empty_scroll_width": 276
+    },
+    {
+      "viewport_width": 360,
+      "document_width": 360,
+      "agenda_left": 44,
+      "agenda_right": 316,
+      "agenda_width": 272,
+      "has_event_row": false,
+      "empty_width": 246,
+      "empty_client_width": 246,
+      "empty_scroll_width": 246
+    },
+    {
+      "viewport_width": 320,
+      "document_width": 320,
+      "agenda_left": 44,
+      "agenda_right": 276,
+      "agenda_width": 232,
+      "has_event_row": false,
+      "empty_width": 206,
+      "empty_client_width": 206,
+      "empty_scroll_width": 206
+    }
+  ],
+  "page_errors": []
+}

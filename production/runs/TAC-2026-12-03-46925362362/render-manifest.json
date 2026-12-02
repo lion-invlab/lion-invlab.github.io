@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "report_date": "2026-12-03",
+  "trading_date": "2026-12-02",
+  "main_commit_sha": "97708859227df991012609fad84330888301b0dd",
+  "mother": {
+    "key": "weekdays",
+    "path": "production/templates/weekday-mother-template.html",
+    "blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d"
+  },
+  "manifest_sha256": "abc5669705be705e344d31497a2712326d325b3eba45a7b19c2fef872d23ce15",
+  "builder_path": "production/runner/build_review_html.py",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "builder_approval": {
+    "status": "APPROVED_MAIN",
+    "builder_path": "production/runner/build_review_html.py",
+    "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+    "approved_at": "2026-12-02"
+  },
+  "builder_observation_adapter": {
+    "status": "NORMALIZED_TO_TEXT_ONLY_FOR_MOTHER_SLOT_COUNT",
+    "source_format": "BUILDER_NATIVE",
+    "source_point_count": 3,
+    "mother_point_slot_count": 5,
+    "reason": "Preserve every Stage 4 observation point in the text slot when the locked mother has a different number of point slots; the Builder removes unused mother labels rather than fabricating or dropping points.",
+    "source_path": "production/runs/TAC-2026-12-03-46925362362/report-data.json",
+    "builder_input_path": "production/runs/TAC-2026-12-03-46925362362/stage5-builder-data.json"
+  },
+  "builder_summary_title_adapter": {
+    "status": "APPLIED",
+    "source": "stage4.summary_points[0].text.lead_clause",
+    "source_path": "stage4-editorial-content.json",
+    "reason": "Populate the Builder's required one-line H1 using an exact concise lead clause already authored in Stage 4; Stage 4 source JSON remains immutable."
+  },
+  "builder_headlines_window_adapter": {
+    "status": "NOT_REQUIRED",
+    "trading_date": "2026-12-02",
+    "source_count": 10,
+    "retained_count": 10,
+    "excluded_count": 0,
+    "excluded": [],
+    "reason": "Keep the exact ten current-window headlines for the Builder; exclude older dates only from the Stage 5 copy. Original Stage 4 editorial bytes remain unchanged."
+  },
+  "builder_news_cutoff_adapter": {
+    "status": "APPLIED",
+    "source_value": "2026-12-03T05:55:21+08:00",
+    "builder_value": "2026-12-03 05:55",
+    "timezone": "Asia/Taipei",
+    "reason": "Convert explicit ISO-8601 offset time to the Builder's required Taipei YYYY-MM-DD HH:MM contract without changing the represented instant."
+  },
+  "builder_news_publication_adapter": {
+    "status": "APPLIED",
+    "normalized_items": [
+      "focus_news[0]",
+      "focus_news[1]",
+      "focus_news[2]",
+      "focus_news[3]",
+      "focus_news[4]",
+      "headlines[0]",
+      "headlines[1]",
+      "headlines[2]",
+      "headlines[3]",
+      "headlines[4]",
+      "headlines[5]",
+      "headlines[6]",
+      "headlines[7]",
+      "headlines[8]",
+      "headlines[9]"
+    ]
+  },
+  "builder_earnings_health_adapter": {
+    "status": "NOT_REQUIRED",
+    "filled_fields": [],
+    "pinned_as_of_date": "2026-11-20",
+    "pinned_source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "current_source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "reason": "Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot.",
+    "source_path": "production/runs/TAC-2026-12-03-46925362362/stage1-fixture.json",
+    "editorial_note_preserved": false
+  },
+  "builder_key_levels_adapter": {
+    "status": "NOT_REQUIRED"
+  },
+  "builder_core_observation_adapter": {
+    "status": "NORMALIZED_STAGE4_STRUCTURED_POINTS",
+    "source_format": "BUILDER_NATIVE_SIGNAL_CONFIRM_INVALIDATION",
+    "source_point_count": 4,
+    "mother_point_slot_count": 4,
+    "reason": "Map each Stage 4 signal/confirmation/invalidation record to the Builder label/text contract while preserving every condition in the same Run Stage 5 copy."
+  },
+  "governance_snapshot": {
+    "status": "PASS",
+    "file_count": 65,
+    "blob_shas": {
+      "production/MASTER_WR.md": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+      "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+      "production/stages/STAGE_1_CONTEXT.md": "6060d7037f0421cfc01afcc0088d28e820bb8391",
+      "production/stages/STAGE_2_MARKET.md": "9c4e16070ee271b9b2c7b1eb8a2ffff36a06973c",
+      "production/stages/STAGE_3_CALENDAR.md": "4026c19083b4b4e21f43cdf3d70c98910de7785c",
+      "production/stages/STAGE_4_NEWS_ANALYSIS.md": "3652d1332aa8abbf12bfbde408696cf4835e7236",
+      "production/stages/STAGE_5_RENDER_QA.md": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+      "production/stages/STAGE_6_DELIVERY.md": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+      "production/contracts/DATA_SCHEMA.md": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+      "production/contracts/HANDOFF_CONTRACT.md": "2602fe8f48433183ff19ba604ad51c218aeaa025",
+      "production/contracts/HTML_BUILDER_CONTRACT.md": "bd9dbc9536cf28b269078a1a1b80efd89f54764b",
+      "production/contracts/MOTHER_TEMPLATE_QA.md": "aa3df9c273891c0b750f3ecac76cd566e5442005",
+      "production/contracts/PUBLISH_CONTRACT.md": "5a6d9e02061620c43425578025882dfe5dba06cb",
+      "production/contracts/QA_CONTRACT.md": "2a57a7471c3026a38cf72067fac81aea0814d9f2",
+      "production/contracts/RUN_CONTRACT.md": "2cee31f5a47bdf6ecda4ff71d157a4faccd7203f",
+      "production/contracts/SOURCE_POLICY.md": "c64a25b0c103ec6f82771fa17e9e8ad46555bddc",
+      "production/contracts/STATUS_ENUM.json": "55b854c9ea6bc96237ba02429da174636c0d36f2",
+      "production/config/mother-template-manifest.json": "617de0b9ae915139ac93a74b61d26dbfe716d91b",
+      "production/config/report-data-template.json": "469e33d54a4b5606402b5dc29f94dfb6d3b3239c",
+      "production/input/market-screenshot-observations.schema.json": "9a97d296aa603dc3b23a9f04380209fd25318224",
+      "production/config/builder-approval.json": "f5f4975969bb59f3642113976aa04b3367af244e",
+      "production/runner/PORT_MANIFEST.json": "0e84a2613bc07a66a1e1035edc409017ad93d566",
+      "production/runner/stage_wr_loader.py": "f5ade796c408e7b3e0a43c47c649eec2ba3a2c56",
+      "production/runner/run_state.py": "5b0371e5d7ac766c907d465436a848e68be4c61e",
+      "production/runner/accept_stage_submission.py": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+      "production/runner/test_accept_stage_submission.py": "d247aea20e19e68cdd4deda96ab6ca34dbb0ee1d",
+      "production/runner/test_production_workflow_structure.py": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
+      "production/runner/test_run_state.py": "60f3bbd0f0fd6d97392e0c0592086a2ec45976db",
+      "production/runner/test_stage2_fedwatch.py": "b09535eeb9af552e1d053c270d59a67a4990211b",
+      "production/runner/test_stage2_field_provenance.py": "faf43373ec35727ec8b91661e422bcb9cfa32b40",
+      ".github/workflows/archive_index.yml": "6c75b7ba849c75b326d2d05cbddbd897829d6b2e",
+      "production/input/market-history-web-observations.schema.json": "427903b36b423e9d23a04fb7a9039360be1203b1",
+      "production/runner/create_run_fixture.py": "59953e2117bcb78deef3aa0f9d37818b89215f59",
+      "production/runner/run_stage2.py": "41b159039eb90b1fd3d1f7955e789dfc5ecc6cae",
+      "production/runner/browser_verify_market_history.py": "72dbfd7706819ca6c8b7a8ed4715a85afb5072fa",
+      "production/runner/stage2_screenshot_inputs.py": "88c92a57445be05abcb12ba6e0db00bd07b4187f",
+      "production/runner/stage2_market_fixture_bootstrap.py": "f0278b1d3a58d6960a6e3febec4c8f357d4cc164",
+      "production/runner/validate_chatgpt_web_observations.py": "1884539152632598becab7188a36618b482c72b5",
+      "production/runner/build_stage2_receipt.py": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+      "production/runner/test_create_run_fixture.py": "22b518c5642583bfbb7ea52f6f72400be93c8530",
+      "production/runner/build_market_source_verification_manifest.py": "3997237cf92570fd8f8ec5c0c48ba75c346ac781",
+      "production/runner/validate_market_snapshot.py": "f32b9a0866e2bde2ff213e1aa7a6f1335a8471c5",
+      "production/runner/stage2_move_retry.py": "1b6fb9f5741b15123f1a6b8c20d2e23b4131ba04",
+      "production/runner/handoff_sp500_to_chart3.py": "513b2424861cbc1046ca93adf935a9f00014a176",
+      "production/runner/run_stage3.py": "5bb075f9d98a52d8ea5dbe07add643ef2862df99",
+      "production/runner/calendar_source_guard.py": "ff829c47617ddc169782fdfb11618e4040c4669d",
+      "production/runner/earnings_judgment.py": "47a8ba3fdbd9f0a2cc61975d9a814adeaa5570f9",
+      "production/runner/audit_earnings_schema.py": "6d2f30e3da786e9a3b08c6223d81e13659c21a8f",
+      "production/runner/validate_earnings_v2.py": "67f4640981f43842de482e73992bef5e65017825",
+      "production/runner/collect_earnings_price_reactions.py": "7d70bfffa79af5cda4952535e0d9b5bebacc8abb",
+      "production/runner/consensus_snapshot_store.py": "3bdabe5a3e301777f022b07e0b89297964d5b8c8",
+      "production/runner/run_stage4.py": "9ca1414d366e9e464c032e1e3a12c4309d204d79",
+      "production/runner/prepare_stage4_research_bundle.py": "543403ec3732d98fdd776028c9f9478520863832",
+      "production/runner/run_stage5.py": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
+      "production/runner/run_stage6.py": "415d46a026ff90daa6d6391760afed0edab47715",
+      "production/runner/validate_mother_dom_contract.py": "0d470585f72151b8c66ec5038aad24357de1648b",
+      "production/runner/validate_review_artifact.py": "0027a6a3754d8ce717e352a85c6e83d4eacf08ed",
+      "production/runner/visual_regression.mjs": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+      "production/runner/interaction_smoke.mjs": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
+      "production/runner/build_review_html.py": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+      "production/runner/builder_approval.py": "d0aa4b4e172586e7e2dc6cc3993328a31d1d6722",
+      ".github/workflows/tac-production.yml": "281fdc41d8185ce1cab7357aabae9ef5cc42a797",
+      ".github/workflows/tac-chart3-sp500-increment-merge.yml": "a060a9cc3e2e77b271ae32aeeee38b50c5730f6e",
+      ".github/workflows/tac-chart3-incremental.yml": "9f07d70ffade167a1e4914b26dc74bde7e69aebe",
+      ".github/workflows/pages.yml": "0b00055d4e946eafc7bd3f2d9957c09cdf60342b"
+    },
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-03-46925362362",
+      "baseline_commit_sha": "97708859227df991012609fad84330888301b0dd",
+      "approved_paths": [
+        "production/runner/build_stage2_receipt.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/build_stage2_receipt.py": {
+          "from": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+          "to": "b29d27a63ec42a7788b07d0b00f5e6695b408c1f"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
+          "to": "006d630cfcb104c5244200428b5338fec7e1ff8d"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+          "to": "83291dbecc7c6af9334d1c7aa350b2ad761673ca"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
+          "to": "d845cf2274160764aabab859f9aa4ee7613d88d2"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-03",
+        "evidence": "User explicitly authorized a one-time STAGE_5_ONLY compatibility exception for TAC-2026-12-03-46925362362, allowing Stage 2 to remain PARTIAL while continuing Stage 5 PARTIAL and Stage 6 review-preview delivery. This is limited to the single exact Run and the single allowlisted governance blob transition above. Stage 1–4 artifacts and receipts are immutable and will not be rerun or rewritten; no MOVE status promotion, no QA waiver, no formal homepage publication, no schedule change, and no Simulation modification are authorized. User then explicitly instructed ChatGPT to continue autonomously, repair blockers, and only stop when new authorization is required; this exact Stage 5 runner adapter and regression test are within that Stage 5-only repair scope. The user also authorized autonomous Stage 5 repair unless a new authorization is required; this exact Stage 5 visual-QA oracle correction is limited to the allowlisted visual_regression.mjs path and preserves all earnings status and source evidence. The Stage 4 WR prioritizes Cnyes/Investing.com while allowing other reliable original reporting; this exact Stage 5-only interaction check now accepts the two direct MarketWatch items already present in this immutable Run's Stage 4 payload, with the three remaining focus items from Cnyes."
+      }
+    }
+  },
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-03-46925362362",
+      "baseline_commit_sha": "97708859227df991012609fad84330888301b0dd",
+      "approved_paths": [
+        "production/runner/build_stage2_receipt.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/build_stage2_receipt.py": {
+          "from": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+          "to": "b29d27a63ec42a7788b07d0b00f5e6695b408c1f"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
+          "to": "006d630cfcb104c5244200428b5338fec7e1ff8d"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+          "to": "83291dbecc7c6af9334d1c7aa350b2ad761673ca"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
+          "to": "d845cf2274160764aabab859f9aa4ee7613d88d2"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-03",
+        "evidence": "User explicitly authorized a one-time STAGE_5_ONLY compatibility exception for TAC-2026-12-03-46925362362, allowing Stage 2 to remain PARTIAL while continuing Stage 5 PARTIAL and Stage 6 review-preview delivery. This is limited to the single exact Run and the single allowlisted governance blob transition above. Stage 1–4 artifacts and receipts are immutable and will not be rerun or rewritten; no MOVE status promotion, no QA waiver, no formal homepage publication, no schedule change, and no Simulation modification are authorized. User then explicitly instructed ChatGPT to continue autonomously, repair blockers, and only stop when new authorization is required; this exact Stage 5 runner adapter and regression test are within that Stage 5-only repair scope. The user also authorized autonomous Stage 5 repair unless a new authorization is required; this exact Stage 5 visual-QA oracle correction is limited to the allowlisted visual_regression.mjs path and preserves all earnings status and source evidence. The Stage 4 WR prioritizes Cnyes/Investing.com while allowing other reliable original reporting; this exact Stage 5-only interaction check now accepts the two direct MarketWatch items already present in this immutable Run's Stage 4 payload, with the three remaining focus items from Cnyes."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "97708859227df991012609fad84330888301b0dd"
+  },
+  "mother_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "master_wr_blob_sha": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+  "qa_contract_blob_sha": "aa3df9c273891c0b750f3ecac76cd566e5442005",
+  "input_sha256": {
+    "report-data.json": "8fc8541337ee10782941529e5456c36956e962965b48a532c093f0fcd70c4956",
+    "stage5-builder-data.json": "b9d08a83cd665309518d82f1c95d377322dd69b49ad7a23b32a11650cf01d89f",
+    "market-snapshot-audit.json": "0710c2efb2a3db114fb8b0681555aee9aa31224866ca12e25d71916152cb5c13",
+    "market-source-verification-manifest.json": "a01e9ad4f9d408501d2bf87e3cb7deab9b1de8239434e79762d3d56ea92d5b04",
+    "market-history-browser-observations.json": "fd721b097ad16392e8eec0e3b971a5ba01802d989e3a17aeb7e8eca7172722d8",
+    "stage2-market-snapshot-receipt.json": "2e5b33d7cb234612069a28929b5287dd302e1073ec06e544ca5d46f38644625e",
+    "stage2-market-snapshot-qa.json": "5292886703a3d05c1b99712b608b280763973c3eea93a1c0683067ce944479df",
+    "stage2-run-summary.json": "e9835be8064fc79d5259162d4d87d722fcb72c4f0dc72953b5ccb4fe290296df",
+    "stage3-calendar-receipt.json": "977445a8ac7618fd7ee7ed0dddd8d631f7feee193dcc6b268e09f14700878204",
+    "stage4-analysis-receipt.json": "3f10181be331f44a281bf7b66b463fea59403e53e8a5658a7a22c578dde0df0b"
+  },
+  "output": {
+    "path": "production/runs/TAC-2026-12-03-46925362362/review.html",
+    "sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57"
+  },
+  "visual_report_sha256": "9363e6b624c75d59e4683ea1ad803b69c442801b11190a7e1646d6494e844c98",
+  "interaction_report_sha256": "c68d087a35ceed6beb707ec91682c493ebe9d3fa202870bd75e9e84c41381e3c"
+}

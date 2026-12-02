@@ -1,0 +1,82 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "report_date": "2026-12-03",
+  "trading_date": "2026-12-02",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-03-46925362362",
+      "baseline_commit_sha": "97708859227df991012609fad84330888301b0dd",
+      "approved_paths": [
+        "production/runner/build_stage2_receipt.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/build_stage2_receipt.py": {
+          "from": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+          "to": "b29d27a63ec42a7788b07d0b00f5e6695b408c1f"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
+          "to": "006d630cfcb104c5244200428b5338fec7e1ff8d"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "e28a50d1715dfc2b104234f5657bb2fc61f4e486",
+          "to": "83291dbecc7c6af9334d1c7aa350b2ad761673ca"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f",
+          "to": "d845cf2274160764aabab859f9aa4ee7613d88d2"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-03",
+        "evidence": "User explicitly authorized a one-time STAGE_5_ONLY compatibility exception for TAC-2026-12-03-46925362362, allowing Stage 2 to remain PARTIAL while continuing Stage 5 PARTIAL and Stage 6 review-preview delivery. This is limited to the single exact Run and the single allowlisted governance blob transition above. Stage 1–4 artifacts and receipts are immutable and will not be rerun or rewritten; no MOVE status promotion, no QA waiver, no formal homepage publication, no schedule change, and no Simulation modification are authorized. User then explicitly instructed ChatGPT to continue autonomously, repair blockers, and only stop when new authorization is required; this exact Stage 5 runner adapter and regression test are within that Stage 5-only repair scope. The user also authorized autonomous Stage 5 repair unless a new authorization is required; this exact Stage 5 visual-QA oracle correction is limited to the allowlisted visual_regression.mjs path and preserves all earnings status and source evidence. The Stage 4 WR prioritizes Cnyes/Investing.com while allowing other reliable original reporting; this exact Stage 5-only interaction check now accepts the two direct MarketWatch items already present in this immutable Run's Stage 4 payload, with the three remaining focus items from Cnyes."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "97708859227df991012609fad84330888301b0dd"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "33",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "3f10181be331f44a281bf7b66b463fea59403e53e8a5658a7a22c578dde0df0b",
+  "stage2_qa_receipt_sha256": "5292886703a3d05c1b99712b608b280763973c3eea93a1c0683067ce944479df",
+  "stage2_handoff_receipt_sha256": "2e5b33d7cb234612069a28929b5287dd302e1073ec06e544ca5d46f38644625e",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "07ca25ddb24c543414943805d4a443a8f831a45bace27b935283a196907ec89a",
+  "market_snapshot_sha256": "6128c4e96b39db03fdec0cd51dcdd5f9cbab0e84d4655f7c06de2adf1952b436",
+  "html_path": "production/runs/TAC-2026-12-03-46925362362/review.html",
+  "html_sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57",
+  "render_manifest_sha256": "c7e31c72c34c8e7b05cb1cd5a56ae35b6106cbde856efb3f7aedf91dabacada6",
+  "qa_sidecar_sha256": "bee4a5925939409fe495ca2bd3250cfa65d0f39f6a4757a592b7551c7a2d8a4f",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 33.921
+}
