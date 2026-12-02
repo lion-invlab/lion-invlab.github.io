@@ -2501,7 +2501,20 @@
       "source_page_fetched": true,
       "prior_observation_reused": false,
       "attempt_count": 5,
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "read_status": "TOOL_READ_FAILURE",
+          "started_at_utc": "2026-12-02T21:51:22Z",
+          "finished_at_utc": "2026-12-02T21:51:22Z",
+          "observed_date": null,
+          "web_reader_ref": "turn216087view0",
+          "web_line_start": 13,
+          "web_line_end": 27,
+          "reason": "TradingView page returned No trades and did not expose a dated historical table; full chart endpoint was inaccessible."
+        }
+      ],
       "reason": "Not reached in this first-pass read; no value asserted. Requires fresh browser navigation to the approved source URL.",
       "evidence_source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
       "instrument_identity_status": "VERIFIED",
