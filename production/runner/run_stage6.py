@@ -13,9 +13,15 @@ from accept_stage_submission import write_state_atomic
 ROOT=Path(__file__).resolve().parents[2]
 REPO="lion-invlab/lion-invlab.github.io"
 def allowed_paths(report_date, context=None):
-    # An owner-authorized same-date rerun gets its own preview namespace.
-    # The originally approved preview remains intact for the homepage publication lock.
-    suffix="-rerun" if context and context.get("supersedes_run_id") else ""
+    # Every same-date rerun receives a Run-specific preview namespace.
+    # Never overwrite the original or a previous rerun's public review triplet.
+    suffix=""
+    if context and context.get("supersedes_run_id"):
+        run_id=str(context.get("run_id") or "")
+        run_token=run_id.rsplit("-",1)[-1]
+        if not run_token.isdigit():
+            raise ValueError("same-date rerun preview requires the numeric workflow_run_id suffix in run_id")
+        suffix=f"-rerun-{run_token}"
     return [f"preview/main/{report_date}{suffix}-review.html",
             f"preview/main/{report_date}{suffix}-review.qa.json",
             f"preview/main/{report_date}{suffix}-review.delivery.json"]
