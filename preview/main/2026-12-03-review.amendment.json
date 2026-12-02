@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "report_date": "2026-12-03",
+  "method": "BeautifulSoup DOM local update",
+  "status": "COMMITTED_AWAITING_PAGES",
+  "previous_html_sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
+  "html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
+  "html_git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206",
+  "updated_selectors": [
+    "article.card.bluf > p",
+    ".market-analysis-content[data-analysis-content=\"macro\"]",
+    ".market-analysis-content[data-analysis-content=\"strategy\"]",
+    "#sentiment .sbox containing label 📌 核心解讀",
+    "details.econ-event containing ADP 民間就業變動 .econ-actual .econ-value"
+  ],
+  "preserved": [
+    "formal index.html",
+    "original Stage 1-4 Run artifacts",
+    "original Stage 5 QA and PARTIAL status",
+    "all non-target DOM nodes"
+  ],
+  "ADP_source": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November",
+  "verification": {
+    "summary_node_count": 1,
+    "macro_paragraph_count": 2,
+    "strategy_paragraph_count": 3,
+    "ADP_calendar_event_count": 1,
+    "html_reparsed": true
+  }
+}

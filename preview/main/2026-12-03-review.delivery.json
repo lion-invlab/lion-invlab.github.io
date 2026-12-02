@@ -18,8 +18,8 @@
     "delivery_receipt": "preview/main/2026-12-03-review.delivery.json"
   },
   "html": {
-    "sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
-    "git_blob_sha": "c0a291c702d6e7b8b3be21df54eb400867120d0a"
+    "sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
+    "git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206"
   },
   "qa": {
     "sha256": "585c784f86aad0161e1f5a045a615d2cd717557230b5da4b8f3942a9045b42c9",
@@ -97,29 +97,29 @@
   "public_html_sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57",
   "finalized_at_utc": "2026-12-02T22:52:33.466111+00:00",
   "manual_review_amendment": {
-    "status": "DEPLOYMENT_PENDING",
-    "method": "USER_AUTHORIZED_DIRECT_REVIEW_HTML_AMENDMENT",
-    "created_at": "2026-12-03T07:20:00+08:00",
-    "reason": "使用者明確指示直接修正既有 Main 審核版，不重跑 Stage 1–6。",
+    "status": "DOM_AMENDMENT_COMMITTED_AWAITING_PAGES",
+    "method": "BEAUTIFULSOUP_DOM_LOCAL_UPDATE",
+    "created_at": "2026-12-02T23:24:37.116429+00:00",
+    "reason": "使用者明確授權直接修正既有 Main 審核版；僅更新核准的文字內容槽位及ADP行事曆實際值。",
     "scope": [
-      "MOVE screenshot observation",
-      "Market Hot Headlines 06-10 replaced with verified Cnyes articles",
-      "S&P 500 technical levels",
-      "Summary three-paragraph rewrite",
-      "Pinned market commentary rewrite"
+      "summary three-paragraph rewrite without index percentage recap",
+      "pinned market sentiment interpretation without percentage recap",
+      "macro analysis updated to published ADP November report",
+      "fifth-layer strategy updated to use published ADP as baseline and BLS NFP as next labor release",
+      "ADP calendar actual value updated to 76K"
     ],
     "source_run_id": "TAC-2026-12-03-46925362362",
     "original_stage5_qa_preserved": true,
     "stage5_reexecuted": false,
     "formal_homepage_modified": false,
     "source_evidence": {
-      "move": "User-provided TradingView ICE:MOVE screenshot, screen time 2026-12-03 06:58 Asia/Taipei, close 89.44, change -1.12 (-1.24%).",
-      "headlines": "Cnyes articles published 2026-12-02 15:40, 19:34, 20:07, 21:48 and 22:38 Asia/Taipei; all within report window.",
-      "key_levels": "Cnyes article https://news.cnyes.com/news/id/6678597 published 2026-12-02 22:38 Asia/Taipei."
+      "ADP_official": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November",
+      "Reuters": "https://www.reuters.com/business/us-private-payrolls-increase-moderately-november-adp-says-2026-12-02/",
+      "key_facts": "November private employment +76,000; October revised +86,000 to +67,000; base pay +3.3%; gross pay +4.8%; ADP is not BLS official nonfarm payrolls."
     },
-    "previous_html_sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57",
-    "previous_html_git_blob_sha": "33cb7f9b1191c76f64a5e7e1f7a19551574c7293",
-    "html_sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
-    "note": "Original Run artifacts and Stage 5 receipt remain unchanged. This amendment updates only the review Preview triplet; Stage 5 original PARTIAL status is retained and this local content patch is not represented as a fresh full QA."
+    "previous_html_sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
+    "html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
+    "html_git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206",
+    "note": "DOM-local edits only. Original Run artifacts, Stage 4 evidence, Stage 5 receipt and QA status PARTIAL remain unchanged. No full Stage 5 QA is claimed."
   }
 }
