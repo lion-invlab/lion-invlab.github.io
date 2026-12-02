@@ -28,7 +28,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 50,935.33 | 50,771.17 | 51,070.89 | 50,703.33 | 606.40M | +0.22%",
+      "observed_row_text": "2026年12月1日 | 50,935.33 | 50,771.17 | 51,070.89 | 50,703.33 | 606.40M | +0.22%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 50935.33,
       "observed_change": 0.22,
@@ -100,7 +100,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 24,800.05 | 24,566.44 | 24,841.78 | 24,491.31 | 1.70B | +1.31%",
+      "observed_row_text": "2026年12月1日 | 24,800.05 | 24,566.44 | 24,841.78 | 24,491.31 | 1.70B | +1.31%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 24800.05,
       "observed_change": 1.31,
@@ -172,7 +172,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 9,883.2 | 9,659.2 | 9,944.4 | 9,545.1 | +4.71%",
+      "observed_row_text": "2026年12月1日 | 9,883.2 | 9,659.2 | 9,944.4 | 9,545.1 | +4.71%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 9883.2,
       "observed_change": 4.71,
@@ -244,7 +244,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 5,284.58 | 5,275.40 | 5,393.06 | 5,220.55 | 235.42M | +1.21%",
+      "observed_row_text": "2026年12月1日 | 5,284.58 | 5,275.40 | 5,393.06 | 5,220.55 | 235.42M | +1.21%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 5284.58,
       "observed_change": 1.21,
@@ -280,7 +280,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 41,540.04 | 41,118.57 | 42,291.20 | 41,118.57 | 4.79B | +1.02%",
+      "observed_row_text": "2026年12月1日 | 41,540.04 | 41,118.57 | 42,291.20 | 41,118.57 | 4.79B | +1.02%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 41540.04,
       "observed_change": 1.02,
@@ -316,7 +316,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 4,998.69 | 5,020.05 | 5,026.58 | 4,987.43 | 742.33M | +0.20%",
+      "observed_row_text": "2026年12月1日 | 4,998.69 | 5,020.05 | 5,026.58 | 4,987.43 | 742.33M | +0.20%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 4998.69,
       "observed_change": 0.2,
@@ -352,7 +352,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 8,998.20 | 8,929.00 | 9,024.00 | 8,925.70 | 843.34M | +0.78%",
+      "observed_row_text": "2026年12月1日 | 8,998.20 | 8,929.00 | 9,024.00 | 8,925.70 | 843.34M | +0.78%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 8998.2,
       "observed_change": 0.78,
@@ -388,7 +388,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 3,653.22 | 3,644.20 | 3,667.18 | 3,640.41 | 54.67B | -0.58%",
+      "observed_row_text": "2026年12月1日 | 3,653.22 | 3,644.20 | 3,667.18 | 3,640.41 | 54.67B | -0.58%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 3653.22,
       "observed_change": -0.58,
@@ -424,7 +424,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 11,001.46 | 11,034.14 | 11,137.79 | 10,949.83 | 20.35B | -1.37%",
+      "observed_row_text": "2026年12月1日 | 11,001.46 | 11,034.14 | 11,137.79 | 10,949.83 | 20.35B | -1.37%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 11001.46,
       "observed_change": -1.37,
@@ -568,7 +568,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 8,217.69 | 8,205.28 | 8,217.69 | 8,162.88 | 60.20M | +0.83%",
+      "observed_row_text": "2026年12月1日 | 8,217.69 | 8,205.28 | 8,217.69 | 8,162.88 | 60.20M | +0.83%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 8217.69,
       "observed_change": 0.83,
@@ -784,7 +784,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 32.946 | 32.859 | 32.977 | 32.818 | +0.26%",
+      "observed_row_text": "2026年12月1日 | 32.946 | 32.859 | 32.977 | 32.818 | +0.26%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 32.946,
       "observed_change": 0.26,
@@ -820,7 +820,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 1.0858 | 1.0882 | 1.0926 | 1.0852 | -0.22%",
+      "observed_row_text": "2026年12月1日 | 1.0858 | 1.0882 | 1.0926 | 1.0852 | -0.22%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 1.0858,
       "observed_change": -0.22,
@@ -856,7 +856,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 1.3018 | 1.3041 | 1.3098 | 1.3009 | -0.18%",
+      "observed_row_text": "2026年12月1日 | 1.3018 | 1.3041 | 1.3098 | 1.3009 | -0.18%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 1.3018,
       "observed_change": -0.18,
@@ -892,7 +892,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 0.6624 | 0.6609 | 0.6663 | 0.6607 | +0.14%",
+      "observed_row_text": "2026年12月1日 | 0.6624 | 0.6609 | 0.6663 | 0.6607 | +0.14%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 0.6624,
       "observed_change": 0.14,
@@ -964,7 +964,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 86.16 | 86.35 | 87.06 | 82.34 | 223.54K | +4.56%",
+      "observed_row_text": "2026年12月1日 | 86.16 | 86.35 | 87.06 | 82.34 | 223.54K | +4.56%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 86.16,
       "observed_change": 4.56,
@@ -1001,7 +1001,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 94.79 | 90.71 | 95.34 | 90.45 | 354.21K | +4.81%",
+      "observed_row_text": "2026年12月1日 | 94.79 | 90.71 | 95.34 | 90.45 | 354.21K | +4.81%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 94.79,
       "observed_change": 4.81,
@@ -1038,7 +1038,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 3,609.00 | 3,619.50 | 3,689.40 | 3,600.00 | 1.04K | -1.19%",
+      "observed_row_text": "2026年12月1日 | 3,609.00 | 3,619.50 | 3,689.40 | 3,600.00 | 1.04K | -1.19%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 3609,
       "observed_change": -1.19,
@@ -1075,7 +1075,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 43.030 | 43.025 | 44.285 | 42.480 | 1.56K | -0.15%",
+      "observed_row_text": "2026年12月1日 | 43.030 | 43.025 | 44.285 | 42.480 | 1.56K | -0.15%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 43.03,
       "observed_change": -0.15,
@@ -1217,7 +1217,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 63.09 | 63.34 | 63.90 | 62.92 | 26.79M | +1.40%",
+      "observed_row_text": "2026年12月1日 | 63.09 | 63.34 | 63.90 | 62.92 | 26.79M | +1.40%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 63.09,
       "observed_change": 1.4,
@@ -1253,7 +1253,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 56.84 | 57.11 | 57.27 | 56.78 | 27.21M | -0.05%",
+      "observed_row_text": "2026年12月1日 | 56.84 | 57.11 | 57.27 | 56.78 | 27.21M | -0.05%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 56.84,
       "observed_change": -0.05,
@@ -1289,7 +1289,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 165.54 | 163.48 | 166.08 | 162.42 | 14.43M | +2.28%",
+      "observed_row_text": "2026年12月1日 | 165.54 | 163.48 | 166.08 | 162.42 | 14.43M | +2.28%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 165.54,
       "observed_change": 2.28,
@@ -1325,7 +1325,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 170.02 | 167.78 | 170.41 | 167.32 | 8.37M | +1.84%",
+      "observed_row_text": "2026年12月1日 | 170.02 | 167.78 | 170.41 | 167.32 | 8.37M | +1.84%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 170.02,
       "observed_change": 1.84,
@@ -1361,7 +1361,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 110.89 | 109.25 | 111.16 | 109.00 | 7.91M | +1.49%",
+      "observed_row_text": "2026年12月1日 | 110.89 | 109.25 | 111.16 | 109.00 | 7.91M | +1.49%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 110.89,
       "observed_change": 1.49,
@@ -1397,7 +1397,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 51.70 | 51.86 | 52.03 | 51.33 | 11.12M | -0.27%",
+      "observed_row_text": "2026年12月1日 | 51.70 | 51.86 | 52.03 | 51.33 | 11.12M | -0.27%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 51.7,
       "observed_change": -0.27,
@@ -1433,7 +1433,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 43.89 | 43.65 | 43.90 | 43.41 | 17.71M | +0.76%",
+      "observed_row_text": "2026年12月1日 | 43.89 | 43.65 | 43.90 | 43.41 | 17.71M | +0.76%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 43.89,
       "observed_change": 0.76,
@@ -1505,7 +1505,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 121.41 | 119.68 | 121.53 | 119.36 | 14.37M | +0.93%",
+      "observed_row_text": "2026年12月1日 | 121.41 | 119.68 | 121.53 | 119.36 | 14.37M | +0.93%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 121.41,
       "observed_change": 0.93,
@@ -1541,7 +1541,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 90.52 | 90.96 | 91.30 | 90.18 | 21.70M | -0.76%",
+      "observed_row_text": "2026年12月1日 | 90.52 | 90.96 | 91.30 | 90.18 | 21.70M | -0.76%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 90.52,
       "observed_change": -0.76,
@@ -1577,7 +1577,7 @@
         "成交量",
         "升跌（%）"
       ],
-      "observed_row_text": "2026年12月01日 | 180.79 | 183.35 | 184.51 | 180.56 | 15.05M | -1.37%",
+      "observed_row_text": "2026年12月1日 | 180.79 | 183.35 | 184.51 | 180.56 | 15.05M | -1.37%",
       "read_status": "PAGE_CONTENT_READ_SUCCESS",
       "observed_value": 180.79,
       "observed_change": -1.37,
