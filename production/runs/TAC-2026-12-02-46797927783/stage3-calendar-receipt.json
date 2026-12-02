@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "stage": "STAGE_3_CALENDAR",
+  "status": "PASS",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "report_date": "2026-12-02",
+  "main_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+  "current_week": {
+    "week_id": "2026-W49",
+    "path": "data/calendar/weeks/2026-W49.json",
+    "blob_sha": "5ae3ff91e0d0c51487204af3971b7777a20e13e4",
+    "economic_count": 23,
+    "earnings_count": 16
+  },
+  "previous_week": null,
+  "source_json_read_only": true,
+  "projection_is_in_memory": true,
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_3",
+    "wr_path": "production/stages/STAGE_3_CALENDAR.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3186,
+    "rules_text_loaded": true
+  },
+  "state_version_before": 11,
+  "outputs": {
+    "calendar.json": {
+      "path": "production/runs/TAC-2026-12-02-46797927783/calendar.json",
+      "sha256": "480b0036091c16acfb3d8c10e50f10eb3874ec3387b5f084f35acc657bce28e1"
+    },
+    "earnings.json": {
+      "path": "production/runs/TAC-2026-12-02-46797927783/earnings.json",
+      "sha256": "537568fb0af1bc06206d5277d63fb4959d7baa7f1f454a7b21fce358644c5e91"
+    },
+    "last-week-calendar.json": {
+      "path": "production/runs/TAC-2026-12-02-46797927783/last-week-calendar.json",
+      "sha256": "2e7408fd00dbe02118251645f16e8121a4cda4bbae388e9bf224fe7c9a1d16f5"
+    },
+    "last-week-earnings.json": {
+      "path": "production/runs/TAC-2026-12-02-46797927783/last-week-earnings.json",
+      "sha256": "2e7408fd00dbe02118251645f16e8121a4cda4bbae388e9bf224fe7c9a1d16f5"
+    },
+    "calendar-source-bundle.json": {
+      "path": "production/runs/TAC-2026-12-02-46797927783/calendar-source-bundle.json",
+      "sha256": "ade9b7574ae5cf65dd0024f87f133742214c84ae380979677693f4dcf08e0cf9"
+    }
+  }
+}
