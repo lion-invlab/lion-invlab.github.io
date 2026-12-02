@@ -145,10 +145,31 @@ def normalize_core_observation_records(records:list)->dict:
     }
 
 
-def normalize_builder_observation(observation:object)->tuple:
-    """Normalize Stage 4 title/items or legacy lists into the approved Builder observation contract."""
+def normalize_builder_observation(observation:object, expected_point_count:int|None=None)->tuple:
+    """Normalize Stage 4 observation data to the exact mother slot contract without losing points."""
     if isinstance(observation,dict) and isinstance(observation.get("heading"),str) and str(observation.get("text") or "").strip():
-        return observation,{"status":"NOT_REQUIRED","source_format":"BUILDER_NATIVE"}
+        points=observation.get("points") or []
+        if points and expected_point_count is not None and len(points)!=expected_point_count:
+            point_texts=[]
+            for index,point in enumerate(points):
+                if not isinstance(point,dict):
+                    raise ValueError(f"Stage 5 observation point {index} must be an object")
+                label=str(point.get("label") or "").strip()
+                text=str(point.get("text") or "").strip()
+                if not label or not text:
+                    raise ValueError(f"Stage 5 observation point {index} requires both label and text")
+                point_texts.append(f"{label}：{text}")
+            normalized=dict(observation)
+            normalized["text"]="；".join([str(observation.get("text") or "").strip(),*point_texts])
+            normalized["points"]=[]
+            return normalized,{
+                "status":"NORMALIZED_TO_TEXT_ONLY_FOR_MOTHER_SLOT_COUNT",
+                "source_format":"BUILDER_NATIVE",
+                "source_point_count":len(points),
+                "mother_point_slot_count":expected_point_count,
+                "reason":"Preserve every Stage 4 observation point in the text slot when the locked mother has a different number of point slots; the Builder removes unused mother labels rather than fabricating or dropping points."
+            }
+        return observation,{"status":"NOT_REQUIRED","source_format":"BUILDER_NATIVE","source_point_count":len(points)}
     if isinstance(observation,dict) and isinstance(observation.get("items"),list):
         items=[str(item).strip() for item in observation.get("items",[]) if str(item).strip()]
         heading=str(observation.get("title") or observation.get("heading") or "盤面觀察重點").strip()
@@ -790,8 +811,10 @@ def main():
             "source_item_count":len(raw_core_observation),
             "reason":"Normalize Stage 4 title/signal plus confirm/invalidation field aliases into the Builder's heading/text/points contract without changing the underlying analysis."
         }
+    expected_observation_slots=5 if context["mother"]["key"]=="weekdays" else 0
     try:
-        normalized_observation,builder_observation_adapter=normalize_builder_observation(builder_fixture_doc.get("observation"))
+        normalized_observation,builder_observation_adapter=normalize_builder_observation(
+            builder_fixture_doc.get("observation"),expected_point_count=expected_observation_slots)
     except ValueError as exc:
         raise SystemExit(str(exc))
     builder_fixture_doc["observation"]=normalized_observation
