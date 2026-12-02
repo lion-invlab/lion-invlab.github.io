@@ -105,8 +105,9 @@ def main():
         move_obs=next(x for x in backup_obs["observations"] if (x["group"],x["name"])==("risk","move"))
         move_obs.update({"source_url":backup_url,"evidence_source_url":backup_url,"source_role":"BACKUP_1",
             "source_type":"TRADINGVIEW_HISTORICAL_PAGE","read_method":"CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
-            "status":"TOOL_READ_FAILURE","read_status":"TOOL_READ_FAILURE",
+            "status":"OBSERVED_PENDING_VALIDATION","read_status":"TOOL_READ_FAILURE",
             "attempts":[{"attempt_number":1,"source_url":backup_url,"read_status":"TOOL_READ_FAILURE"}]})
+        move_obs["observation_record_sha256"]=canonical_sha({k:v for k,v in move_obs.items() if k!="observation_record_sha256"})
         move_manifest=next(x for x in backup_manifest["rows"] if (x["group"],x["name"])==("risk","move"))
         move_manifest.update({"source_url":move_src["url"],"evidence_source_url":backup_url,
             "evidence_source_role":"BACKUP_1","source_read_status":"TOOL_READ_FAILURE",
@@ -125,6 +126,7 @@ def main():
         bad_move=next(x for x in bad_backup["observations"] if (x["group"],x["name"])==("risk","move"))
         bad_move["source_url"]="https://example.com/unapproved-move"
         bad_move["evidence_source_url"]=bad_move["source_url"]
+        bad_move["observation_record_sha256"]=canonical_sha({k:v for k,v in bad_move.items() if k!="observation_record_sha256"})
         bad_path=Path(tmp)/"bad-move-backup.json";write_json(bad_path,bad_backup)
         bad_args=copy.deepcopy(backup_args);bad_args.observations=str(bad_path)
         try: build_receipt(bad_args)
