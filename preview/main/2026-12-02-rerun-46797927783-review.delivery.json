@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-02",
+  "run_id": "TAC-2026-12-02-46797927783",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-02-46797927783/review.html",
+    "workflow_run_id": "46797927783",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-02-rerun-46797927783-review.html",
+    "qa": "preview/main/2026-12-02-rerun-46797927783-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-02-rerun-46797927783-review.delivery.json"
+  },
+  "html": {
+    "sha256": "f46f5ab823b3085e5677613870273ee02d70deb8ebb70ab1c18f6cbce962d2da",
+    "git_blob_sha": "4db513c42734ad9f5b1794ebd5d91f30da0af59f"
+  },
+  "qa": {
+    "sha256": "27aa8f5ef9ddf93e7c97adef1a477517a2248bf6b5487b9e95f3b584916ead02",
+    "source_qa_sha256": "9e63c237a61ddfeaa5b4b2e1a92324402fc0fb3c4f91606ac4c2f5d544ec0f78"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-02-46797927783",
+      "baseline_commit_sha": "a642912a410d01ba1762bd793194ad4122f1855c",
+      "approved_paths": [
+        "production/MASTER_WR.md",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/run_stage6.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/stages/STAGE_6_DELIVERY.md"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "3942d7caeffd8e2723bb2fb5e049713d2f0cc0a9",
+          "to": "81fe87c60b3f09fc539f2565fac744b8878c15a9"
+        },
+        "production/stages/STAGE_6_DELIVERY.md": {
+          "from": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+          "to": "3814b35bc249888a79b1cb1477994dd7f4c4ee49"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "7263f3aa9e61c65612d02b3936aaf9ed9a563f0d",
+          "to": "1884539152632598becab7188a36618b482c72b5"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "f2ebf99392983c80b1298b9dd9953f97177559b3",
+          "to": "21513ba8d08dfc3a880666d04570b45a1d28b89c"
+        },
+        "production/runner/run_stage6.py": {
+          "from": "e86d04f93c59287cfd04225ea05e82c8dac7548b",
+          "to": "415d46a026ff90daa6d6391760afed0edab47715"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "4e48f1e4699aaf13723b75629594b62ae6b2e286",
+          "to": "f9f49fb3aea3b6bbb3361b1f538b2e8a0c0a477f"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-02",
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record includes three allowlisted Stage 5-scope blob transitions, two Stage 6-scope delivery transitions, and one shared MASTER_WR policy transition. The Stage 6 changes only create a unique run-ID-specific preview namespace and preserve all previous preview evidence; they do not authorize changes to the formal mother templates, homepage index.html, production schedule, market source policy, or any other Run."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "0aa2a694ee2751eff1ac0df35d6c6c1856316835",
+    "stage1_pinned_commit": "a642912a410d01ba1762bd793194ad4122f1855c"
+  },
+  "stage5_receipt_sha256": "d5b96da99daecc79eb60b0d43d25f1c496cde74470ba9281c898794f4b5f7e59",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
