@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TAC Custom Watchlist Historical Volatility",
-    "updated_at": "2026-12-01T09:53:29.759767+00:00",
+    "updated_at": "2026-12-02T16:45:12.367562+00:00",
     "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
     "windows": [
       90,
@@ -17,10 +17,10 @@
   "summary": {
     "constituents": 4,
     "valid": 4,
-    "average_vol_90d": 0.8581115864123376,
-    "median_vol_90d": 0.8143640113694995,
-    "max_vol_90d": 1.2899981349221878,
-    "min_vol_90d": 0.5137201879881639
+    "average_vol_90d": 0.8521796679767705,
+    "median_vol_90d": 0.8047429459786437,
+    "max_vol_90d": 1.2833545188210769,
+    "min_vol_90d": 0.5158782611287177
   },
   "data_quality": {
     "constituent_count": 4,
@@ -35,16 +35,16 @@
       "company": "Taiwan Semiconductor Manufacturing",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 365.3699951171875,
-      "vol_90d": 0.5137201879881639,
-      "vol_60d": 0.5808586416379906,
-      "vol_30d": 0.7666630911317849,
-      "vol_20d": 0.8872083516510998,
-      "return_90d": -0.11846047024988049,
+      "price": 370.36248779296875,
+      "vol_90d": 0.5158782611287177,
+      "vol_60d": 0.5813936037481301,
+      "vol_30d": 0.7726397376221998,
+      "vol_20d": 0.8964712983203919,
+      "return_90d": -0.06949292737099144,
       "max_drawdown_90d": -0.3439481279054676,
-      "vol_ratio_20d_90d": 1.7270264482413937,
+      "vol_ratio_20d_90d": 1.7377574630862604,
       "valid": true,
-      "price_days": 251
+      "price_days": 252
     },
     {
       "ticker": "SKHY",
@@ -52,16 +52,16 @@
       "company": "SK hynix",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 127.45999908447266,
-      "vol_90d": 0.9265784530257457,
-      "vol_60d": 0.9429340501329124,
-      "vol_30d": 1.1666002886874158,
-      "vol_20d": 1.2565170375410428,
-      "return_90d": -0.24802360422140024,
+      "price": 132.47999572753906,
+      "vol_90d": 0.9094914517757233,
+      "vol_60d": 0.9279120900310179,
+      "vol_30d": 1.1670233409525406,
+      "vol_20d": 1.2695946505250812,
+      "return_90d": -0.07369604412011188,
       "max_drawdown_90d": -0.47857827544268383,
-      "vol_ratio_20d_90d": 1.356082729355384,
+      "vol_ratio_20d_90d": 1.3959390690767677,
       "valid": true,
-      "price_days": 100
+      "price_days": 102
     },
     {
       "ticker": "SPCX",
@@ -70,15 +70,15 @@
       "sector": "Other",
       "source_group": "TAC Watchlist",
       "price": 137.9199981689453,
-      "vol_90d": 0.7021495697132534,
-      "vol_60d": 0.6171673274947446,
-      "vol_30d": 0.7250438505230675,
-      "vol_20d": 0.7296836669268343,
-      "return_90d": 0.16644114225923912,
+      "vol_90d": 0.6999944401815641,
+      "vol_60d": 0.6117965079727606,
+      "vol_30d": 0.7238111442921253,
+      "vol_20d": 0.7168679417083436,
+      "return_90d": 0.2151541688893861,
       "max_drawdown_90d": -0.2809446017728491,
-      "vol_ratio_20d_90d": 1.0392140056780572,
+      "vol_ratio_20d_90d": 1.0241051936389707,
       "valid": true,
-      "price_days": 118
+      "price_days": 120
     },
     {
       "ticker": "AAOI",
@@ -86,16 +86,16 @@
       "company": "Applied Optoelectronics",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 42.08000183105469,
-      "vol_90d": 1.2899981349221878,
-      "vol_60d": 1.2286516514578452,
-      "vol_30d": 1.4514093079898378,
-      "vol_20d": 1.5897797985264828,
-      "return_90d": -0.6243527665409971,
+      "price": 41.470001220703125,
+      "vol_90d": 1.2833545188210769,
+      "vol_60d": 1.220438730185106,
+      "vol_30d": 1.4569901386984851,
+      "vol_20d": 1.5771735948905923,
+      "return_90d": -0.5760580520335317,
       "max_drawdown_90d": -0.7873975051007938,
-      "vol_ratio_20d_90d": 1.2323892225025408,
+      "vol_ratio_20d_90d": 1.2289461499223342,
       "valid": true,
-      "price_days": 251
+      "price_days": 252
     }
   ]
 }
