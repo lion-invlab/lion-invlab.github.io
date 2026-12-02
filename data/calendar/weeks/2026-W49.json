@@ -4516,7 +4516,7 @@
         "company": "Snowflake Inc.",
         "ticker": "SNOW",
         "event_date": "2026-12-03",
-        "session": null,
+        "session": "after_close",
         "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
@@ -4536,7 +4536,7 @@
         "revenue_unit": "USD millions",
         "eps_comparison_status": "miss",
         "revenue_comparison_status": "beat",
-        "financial_judgment": "官方 GAAP EPS 為 -USD 0.65（basic and diluted），non-GAAP diluted EPS 另為 USD 0.57；Total revenue 為 USD 1,735.375M。公告前採用 Investing.com EPS Forecast USD 0.60、Revenue Forecast USD 1,650M。數值比較：GAAP EPS 低於預期；Revenue 高於預期。EPS 預期來源未揭露 methodology，故屬來源口徑未完整揭露的數值比較，不宣稱嚴格同口徑。",
+        "financial_judgment": "官方 GAAP net loss per share 為 -USD 0.65（basic and diluted）；官方 non-GAAP diluted EPS 為 USD 0.57。公告前 Investing.com EPS Forecast USD 0.60，來源未揭露 methodology；數值比較以官方 non-GAAP diluted EPS 0.57 對 0.60，列為低於預期，非嚴格同口徑。Total revenue 為 USD 1,735.375M，對照公告前 Forecast USD 1,650M，列為優於預期。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
@@ -5018,7 +5018,7 @@
           "publisher": "Snowflake Inc.",
           "published_at": "2026-12-02",
           "observed_at": "2026-12-03T05:25:30+08:00",
-          "notes": "官方 Q3 FY2027 財報：GAAP net loss per share -USD 0.65，basic and diluted；同一官方調節表另列 non-GAAP EPS basic USD 0.62、diluted USD 0.57。此欄填入 GAAP actual，未與 non-GAAP 數值混用。"
+          "notes": "官方 Q3 FY2027 財報：GAAP net loss per share -USD 0.65，basic and diluted；同一官方調節表另列 non-GAAP EPS basic USD 0.62、diluted USD 0.57。此欄填入 GAAP actual，未與 non-GAAP 數值混用。 EPS 比較使用同一官方文件另列的 non-GAAP diluted EPS USD 0.57 對照公告前 Forecast USD 0.60；主 actual 欄仍保留 GAAP -0.65。"
         },
         "revenue_actual_source": {
           "name": "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027",
@@ -9523,38 +9523,66 @@
         "old_actuals_preserved": true,
         "only_week_json_modified": true
       }
+    },
+    {
+      "at": "2026-12-03T05:25:30+08:00",
+      "action": "Clarify Snowflake EPS comparison basis and session",
+      "report_date": "2026-12-03",
+      "week": "2026-W49",
+      "before": {
+        "blob_sha": "5031f26634c11f0033f2e611a51a3d8860e1bf84",
+        "snow_session": null,
+        "eps_judgment": "GAAP EPS compared directly to estimate"
+      },
+      "after": {
+        "snow_session": "after_close",
+        "eps_actual_gaap": -0.65,
+        "eps_actual_non_gaap_diluted": 0.57,
+        "eps_estimate": 0.6,
+        "eps_comparison_status": "miss",
+        "revenue_actual": 1735.375,
+        "revenue_estimate": 1650,
+        "revenue_comparison_status": "beat"
+      },
+      "reason": "保留 GAAP actual 欄位，但依官方財報的 non-GAAP diluted EPS 0.57 與公告前 estimate 0.60 作數值比較，避免把 GAAP loss per share 誤述為 consensus methodology；確認事件屬美股盤後發布。",
+      "files_modified": [
+        "data/calendar/weeks/2026-W49.json"
+      ],
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "actual_values_preserved": true,
+        "consensus_estimates_preserved": true,
+        "only_week_json_modified": true
+      }
     }
   ],
   "last_update_audit": {
     "at": "2026-12-03T05:25:30+08:00",
-    "action": "W49 Snowflake official actuals and comparison",
+    "action": "Clarify Snowflake EPS comparison basis and session",
     "report_date": "2026-12-03",
     "week": "2026-W49",
     "before": {
-      "blob_sha": "d1dc7f0d3a27c9a05ce3652fdf4551ccfb7fb9a8",
-      "ticker": "SNOW",
-      "eps_actual": null,
-      "revenue_actual": null
+      "blob_sha": "5031f26634c11f0033f2e611a51a3d8860e1bf84"
     },
     "after": {
       "ticker": "SNOW",
-      "eps_actual": -0.65,
-      "eps_basis": "GAAP basic and diluted",
-      "non_gaap_eps_basic": 0.62,
-      "non_gaap_eps_diluted": 0.57,
+      "session": "after_close",
+      "gaap_eps": -0.65,
+      "non_gaap_diluted_eps": 0.57,
+      "consensus_eps": 0.6,
+      "eps_status": "miss",
       "revenue_actual": 1735.375,
-      "revenue_unit": "USD millions",
-      "eps_comparison_status": "miss",
-      "revenue_comparison_status": "beat"
+      "revenue_estimate": 1650,
+      "revenue_status": "beat"
     },
-    "reason": "直接讀取 Snowflake 官方 Q3 FY2027 財報，分清 GAAP 與 non-GAAP EPS，並以 official total revenue 寫入 actual；依 SIM-1.4 進行分項數值比較並揭露 estimate methodology 未完整披露。",
+    "reason": "修正 EPS 比較文字以明確使用官方 non-GAAP diluted EPS 與來源口徑未完整揭露的公告前估計數值比較；GAAP actual 仍獨立保存。",
     "files_modified": [
       "data/calendar/weeks/2026-W49.json"
     ],
     "preservation_checks": {
       "schema_version_unchanged": true,
+      "actual_values_preserved": true,
       "consensus_estimates_preserved": true,
-      "old_actuals_preserved": true,
       "existing_audit_history_preserved": true,
       "only_week_json_modified": true
     }
