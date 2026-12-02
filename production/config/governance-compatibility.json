@@ -348,6 +348,13 @@
           "to_blob_sha": "f2ebf99392983c80b1298b9dd9953f97177559b3",
           "scope": "STAGE_5_ONLY",
           "reason": "Exact-Run Stage 5 compatibility: preserve date-only publication precision, exclude only pre-trading-date headlines from the Builder copy, merge only missing FactSet fields from the immutable Stage 1 snapshot, and normalize Stage 4 title/items observation data into the approved Builder heading/text/points schema. All source evidence remains immutable and Stage 5 QA gates remain mandatory."
+        },
+        {
+          "path": "production/runner/build_review_html.py",
+          "from_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+          "to_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Fix exact Run Stage 5 FedWatch rendering: permit two distinct target-rate ranges to share the same directional label (for example, two different hike outcomes). Distinct rate ranges remain the outcome identity; identical ranges still fail closed as pending. No QA threshold or Stage 6 authorization is relaxed."
         }
       ],
       "approval": {
@@ -413,6 +420,14 @@
           "new_to_blob_sha": "f2ebf99392983c80b1298b9dd9953f97177559b3",
           "scope": "STAGE_5_ONLY",
           "reason": "Fix exact Run Stage 5 artifact QA failure where Stage 4 supplied observation as {title, items}, but the Builder validator requires {heading, text, points}. Normalize only the Stage 5 Builder copy, preserve all four original observations, and leave unused mother point slots empty. Add regression tests for title/items objects, legacy lists, native payloads, and empty inputs."
+        },
+        {
+          "date": "2026-12-02",
+          "path": "production/runner/build_review_html.py",
+          "from_blob_sha": "2a0e583b65d17b2d27eb9a96fbfa09a9e00a9cec",
+          "new_to_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact Main FedWatch Builder correction from PR #398 for this Run. Multiple distinct target-rate ranges may share a direction label; identical ranges remain pending. All Stage 5 QA checks remain mandatory."
         }
       ]
     }
