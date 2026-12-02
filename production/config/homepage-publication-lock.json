@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "status": "APPROVED_PUBLICATION",
+  "report_date": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "run_id": "TAC-2026-12-02-46757923207",
+  "preview_path": "preview/main/2026-12-02-rerun-review.html",
+  "preview_git_blob_sha": "3ff4f6730ae0d72b6845e32b77f9f76ad3b2bca3",
+  "index_path": "index.html",
+  "index_git_blob_sha": "3ff4f6730ae0d72b6845e32b77f9f76ad3b2bca3",
+  "commit_marker": "[publish-tac-report:2026-12-02]",
+  "approval": {
+    "approved_by_owner": true,
+    "approved_at": "2026-12-02",
+    "evidence": "User explicitly approved this exact 2026-12-02 Main review preview and instructed publishing it to the homepage."
+  },
+  "prior_homepage": {
+    "report_date": "2026-12-01",
+    "git_blob_sha": "9bbd60f1419a63f15a6df5b8485bebae816ffb28",
+    "archived_path": "history/index_2026-12-01.html",
+    "archive_matches_prior_homepage": true
+  },
+  "publication_scope": "index.html receives the exact bytes of the approved preview; the review preview and prior archive remain unchanged."
+}
