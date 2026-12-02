@@ -254,6 +254,10 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         editorial = copy.deepcopy(self.editorial)
         editorial["political_scan"] = {
             "domains_checked": list(DOMAINS),
+            "domains": [
+                {"domain": domain, "note": f"{domain} 已完成掃描，未確認新增重大政策事件。"}
+                for domain in DOMAINS
+            ],
             "checked_at": CHECKED_AT,
             "findings": [],
             "no_material_change_note": "六領域均已完成掃描；本新聞窗口未確認新增重大政策事件。",
@@ -269,6 +273,8 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         )
         self.assertEqual(receipt["political_findings"], 0)
         self.assertEqual(receipt["scenario_labels"], [])
+        self.assertEqual(set(fixture["political_scan"]["domain_notes"]), set(DOMAINS))
+        self.assertTrue(all(fixture["political_scan"]["domain_notes"].values()))
         self.assertEqual(fixture["market_analysis"]["strategy"]["paragraphs"],
                          editorial["market_analysis"]["strategy"].get("paragraphs")
                          if isinstance(editorial["market_analysis"]["strategy"], dict)
