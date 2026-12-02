@@ -1,0 +1,13 @@
+{
+  "purpose": "Trigger one-time DOM-local amendment of the 2026-12-03 Main review preview.",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "authorized_scope": [
+    "summary",
+    "pinned sentiment comment",
+    "macro analysis",
+    "fifth-layer strategy",
+    "ADP calendar actual value"
+  ],
+  "created_by": "ChatGPT",
+  "created_at": "2026-12-03"
+}
