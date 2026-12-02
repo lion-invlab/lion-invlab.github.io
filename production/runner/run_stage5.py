@@ -18,8 +18,8 @@ def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"
 def normalize_builder_summary_title(title, summary, summary_points=None):
     """Derive the Builder-only H1 from an existing Stage 4 takeaway without inventing content."""
     supplied = str(title or "").strip()
-    if supplied:
-        return supplied, {"status": "NOT_REQUIRED", "source": "stage4.summary_title"}
+    if supplied and "｜" not in supplied and "\n" not in supplied and "\r" not in supplied and 8 <= len(" ".join(supplied.split())) <= 36:
+        return " ".join(supplied.split()), {"status": "NOT_REQUIRED", "source": "stage4.summary_title"}
     summary_text = str(summary or "").strip()
     if not summary_text:
         raise ValueError("Stage 5 cannot derive summary_title: Stage 4 summary is empty")
@@ -35,7 +35,7 @@ def normalize_builder_summary_title(title, summary, summary_points=None):
     candidates.append((re.split(r"(?<=[。！？!?])", first_paragraph, maxsplit=1)[0].strip(), "stage4.summary.first_sentence"))
     for candidate, source in candidates:
         candidate = " ".join(candidate.split()).strip(" ，,；;。！？!?")
-        if 8 <= len(candidate) <= 36:
+        if "｜" not in candidate and "\n" not in candidate and "\r" not in candidate and 8 <= len(candidate) <= 36:
             return candidate, {
                 "status": "APPLIED",
                 "source": source,
