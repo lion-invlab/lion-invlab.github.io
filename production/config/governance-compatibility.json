@@ -480,13 +480,20 @@
           "to_blob_sha": "21513ba8d08dfc3a880666d04570b45a1d28b89c",
           "scope": "STAGE_5_ONLY",
           "reason": "Align Stage 5 with Stage 5 WR and the actual Stage 4 payload: accept the source-name alias; preserve the six domain notes; when findings is explicitly empty and a substantive no-material-change note exists, keep zero findings and mark scenario synthesis NOT_APPLICABLE rather than injecting stale legacy political events."
+        },
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "4e48f1e4699aaf13723b75629594b62ae6b2e286",
+          "to_blob_sha": "a98ce4503c28adc29d4dbc565b9b670ba0693965",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Allow the official BLS and Institute for Supply Management source domains already used in this Run's five focus-news items; retain the existing exact source-attribution check and all other source-class restrictions."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-02",
-        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to two allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, and the Stage 5 adapter's source-name/no-material-change handling required by the Stage 5 WR. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
+        "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record is limited to three allowlisted Stage 5-scope blob transitions: the Stage 2 validator's valid date-format correction, the Stage 5 adapter's source-name/no-material-change handling, and the Stage 5 interaction QA's recognition of the official BLS and ISM domains used by this Run. It does not authorize changes to formal mother templates, homepage, production schedule, market source policy, or any other Run."
       }
     }
   ],
