@@ -18,13 +18,13 @@
     "delivery_receipt": "preview/main/2026-12-03-review.delivery.json"
   },
   "html": {
-    "sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
-    "git_blob_sha": "885f335ed3dfd6ab6ff9393b4abb9330037cb1dd"
+    "sha256": "c64f5ea5d3150cf01c0117a3c6d48727a3319a69774ea81e07f7cd34da9cac13",
+    "git_blob_sha": "e8689cbd43826419ef6c87c3cc2dad2b2ee1f48f"
   },
   "qa": {
-    "sha256": "9a9acebef3e125550fc1ce63d45c418d3ee7b92ca9dc98f52915a3580b3475a2",
+    "sha256": "4586808a0b9d99c8249b67787aa7c3c43e0e0ad6297cec79d677cac14636dd87",
     "remote_git_blob_sha": "171fdc40f961abf2c3534c54774386515c785f95",
-    "git_blob_sha": "5d0867b2c41be82e4e7dc55065f14d08d7e14349"
+    "git_blob_sha": "eb2a06c0403fe495605b47af1d4bf771eec557f8"
   },
   "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
   "stage_wr_loaded": {
@@ -87,8 +87,8 @@
   ],
   "formal_homepage_modified": false,
   "history_archive_modified": false,
-  "payload_commit_sha": "e7f605a778caa21a03fbe39dc9448739427a19bc",
-  "pages_deployment_commit_sha": "e7f605a778caa21a03fbe39dc9448739427a19bc",
+  "payload_commit_sha": "06d61037cb0546ceeafe58df3dad5e68b6bb3860",
+  "pages_deployment_commit_sha": "06d61037cb0546ceeafe58df3dad5e68b6bb3860",
   "pages_workflow_run_id": null,
   "pages_workflow_conclusion": "PENDING",
   "public_url_verified": false,
@@ -98,25 +98,20 @@
   "finalized_at_utc": null,
   "manual_review_amendment": {
     "status": "DEPLOYMENT_PENDING",
-    "method": "TARGETED_MARKET_REASON_REWRITE",
+    "method": "TARGETED_SUMMARY_CARD_REWRITE",
     "created_at": "2026-12-03T07:32:00+08:00",
-    "reason": "使用者指出原先只改到盤面觀察重點，實際市場圖釘評論仍有漲跌幅重述；現依WR逐一修正八個評論區塊。",
+    "reason": "依使用者提供的外部總結作為編輯參考，精簡並重寫今日總結小卡三段內容；不採用未核實的外部點位、機構倉位或傳聞。",
     "source_run_id": "TAC-2026-12-03-46925362362",
     "scope": [
-      "📌美股觀察",
-      "📌亞股觀察",
-      "📌歐股觀察",
-      "📌產業觀察",
-      "📌債券觀察",
-      "📌匯率觀察",
-      "📌原油觀察",
-      "📌貴金屬觀察"
+      "總結小卡：盤面主軸",
+      "總結小卡：宏觀與政策",
+      "總結小卡：企業與策略"
     ],
-    "previous_html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
-    "html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
+    "previous_html_sha256": "ff4319636b09d3cf166a271c0e11410c8f0e4f55d2b8ee37492c1e94afc2b8e5",
+    "html_sha256": "c64f5ea5d3150cf01c0117a3c6d48727a3319a69774ea81e07f7cd34da9cac13",
     "stage5_reexecuted": false,
     "original_stage5_status": "PARTIAL",
     "formal_homepage_modified": false,
-    "verification": "GitHub main 檔案已回讀；等待 Pages 部署及公開頁面內容驗證。"
+    "verification": "GitHub main HTML、QA、Delivery 三檔將於部署後回讀核對；公開頁面內容尚未驗證。"
   }
 }
