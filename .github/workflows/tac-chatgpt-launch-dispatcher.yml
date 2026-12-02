@@ -48,7 +48,7 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Refuse to create a second Run for the same report date
+      - name: Validate supersession chain before starting a fresh Run
         env:
           REPORT_DATE: ${{ steps.command.outputs.report_date }}
         run: |
@@ -66,14 +66,33 @@ jobs:
               except Exception as exc:
                   raise SystemExit(f"Cannot safely inspect {path}: {exc}")
               if context.get("report_date")==target:
-                  matches.append(path.parent.name)
-          if matches:
+                  matches.append((path.parent, context))
+          superseded_ids={context.get("supersedes_run_id") for _,context in matches if context.get("supersedes_run_id")}
+          active=[]
+          for run_dir, context in matches:
+              if run_dir.name in superseded_ids:
+                  continue
+              state_path=run_dir/"run-state.json"
+              if not state_path.is_file():
+                  # Legacy context-only records are immutable history, not active Runs.
+                  continue
+              try:
+                  state=json.loads(state_path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  raise SystemExit(f"Cannot safely inspect {state_path}: {exc}")
+              if context.get("run_id") != run_dir.name or state.get("run_id") != run_dir.name:
+                  raise SystemExit(f"Run identity mismatch: {run_dir}")
+              active.append(run_dir.name)
+          if len(active)>1:
               raise SystemExit(
-                  "Launch refused: a Run already exists for "
-                  + target + ": " + ", ".join(sorted(matches))
-                  + ". ChatGPT must resume the exact existing Run; do not dispatch mode=new."
+                  "Launch refused: multiple unsuperseded stateful Runs exist for "
+                  + target + ": " + ", ".join(sorted(active))
+                  + ". Resolve the Run chain before creating another attempt."
               )
-          print(f"PASS: no existing Run context for {target}; launch may proceed.")
+          print(
+              f"PASS: {len(active)} unsuperseded stateful prior Run(s) for {target}; "
+              "Main mode=new will preserve prior evidence and create a blank-first Run."
+          )
           PY
 
       - name: Dispatch the existing Main production workflow
