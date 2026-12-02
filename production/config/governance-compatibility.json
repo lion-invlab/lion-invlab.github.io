@@ -516,6 +516,28 @@
         "approved_at": "2026-12-02",
         "evidence": "Owner's standing authorization for the TAC Main rebuild and same-Run production recovery covers Main code, tests, and documentation changes. This exact-Run compatibility record includes three allowlisted Stage 5-scope blob transitions, two Stage 6-scope delivery transitions, and one shared MASTER_WR policy transition. The Stage 6 changes only create a unique run-ID-specific preview namespace and preserve all previous preview evidence; they do not authorize changes to the formal mother templates, homepage index.html, production schedule, market source policy, or any other Run."
       }
+    },
+    {
+      "run_id": "TAC-2026-12-03-46925362362",
+      "report_date": "2026-12-03",
+      "baseline_commit_sha": "97708859227df991012609fad84330888301b0dd",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/build_stage2_receipt.py",
+          "from_blob_sha": "7fc0a69fe5c830e64524d9deb3d58363a694c0d3",
+          "to_blob_sha": "b29d27a63ec42a7788b07d0b00f5e6695b408c1f",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Exact-Run Stage 5 compatibility for the approved MOVE TradingView backup evidence mapping in the Stage 2 receipt builder. Preserve the primary Investing.com source identity, record TradingView only as BACKUP_1 evidence, and do not promote TOOL_READ_FAILURE, SOURCE_NO_DATA, or OBSERVED_PENDING_VALIDATION to VERIFIED. The Run's Stage 2 remains PARTIAL; Stage 5 must derive PARTIAL and continue all required QA, then Stage 6 must deliver a clearly labeled PARTIAL Main Preview."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-03",
+        "evidence": "User explicitly authorized a one-time STAGE_5_ONLY compatibility exception for TAC-2026-12-03-46925362362, allowing Stage 2 to remain PARTIAL while continuing Stage 5 PARTIAL and Stage 6 review-preview delivery. This is limited to the single exact Run and the single allowlisted governance blob transition above. Stage 1–4 artifacts and receipts are immutable and will not be rerun or rewritten; no MOVE status promotion, no QA waiver, no formal homepage publication, no schedule change, and no Simulation modification are authorized."
+      },
+      "purpose": "Allow this exact 2026-12-03 Run, with Stage 1 PASS, Stage 2 PARTIAL, Stage 3 PASS and Stage 4 PASS, to use the exact allowlisted Stage 5 receipt-builder successor, complete all mandatory Stage 5 QA as PARTIAL, and deliver the PARTIAL Main Preview through Stage 6. Preserve all Stage 1–4 evidence and do not authorize formal homepage publication."
     }
   ],
   "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
