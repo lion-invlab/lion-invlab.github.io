@@ -420,6 +420,9 @@ def main():
     legacy_row["observed_unreconciled_value"] = legacy_value
     legacy_row["observed_unreconciled_change"] = legacy_change
     legacy_row["status"] = "PENDING_HANDOFF_BASELINE_RECONCILIATION"
+    legacy_row["source_page_fetched"] = True
+    legacy_row["instrument_identity_status"] = "VERIFIED"
+    legacy_row["field_mapping_status"] = "VERIFIED"
     # Use a fresh blank fixture for the independent legacy-field adoption check;
     # earlier normalization calls may enrich their input fixture in-place.
     legacy_blank_data = blank_fixture(copy.deepcopy(data))
