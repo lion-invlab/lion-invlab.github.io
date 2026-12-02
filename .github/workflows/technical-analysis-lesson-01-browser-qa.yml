@@ -8,6 +8,8 @@ on:
       - "research/tac-technical-analysis-lesson-01-chart-basics-2026-12-02.html"
       - ".github/scripts/test_technical_analysis_lesson_01_browser.py"
       - ".github/workflows/technical-analysis-lesson-01-browser-qa.yml"
+      - "scripts/build-special-reports-index.py"
+      - "scripts/test-special-reports-index.py"
   push:
     branches:
       - "education/technical-analysis-lesson-01-20261202"
@@ -38,6 +40,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Generate and verify special reports index ordering
+        run: |
+          python3 scripts/build-special-reports-index.py
+          python3 scripts/test-special-reports-index.py
 
       - name: Install Playwright Chromium
         run: |
