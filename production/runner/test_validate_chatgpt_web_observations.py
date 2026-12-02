@@ -212,19 +212,19 @@ def main():
     # FGScore may render a valid historical date without a zero-padded day
     # (for example, "As of Dec 1, 2026 UTC"). This must match the ISO target date.
     unpadded_fg_data = copy.deepcopy(data)
-    unpadded_fg_data["risk"]["fear_greed"]["source"]["data_date"] = "2026-12-01"
+    unpadded_fg_data["risk"]["fear_greed"]["source"]["data_date"] = "2026-11-03"
     unpadded_fg_bundle = make_bundle(unpadded_fg_data)
     unpadded_fg_row = next(x for x in unpadded_fg_bundle["observations"]
                            if x["group"] == "risk" and x["name"] == "fear_greed")
     unpadded_fg_row.update({
-        "target_date": "2026-12-01",
-        "observed_date": "2026-12-01",
-        "observed_row_text": "As of Dec 1, 2026 UTC | Now | Score: 35 | Band: Fear",
+        "target_date": "2026-11-03",
+        "observed_date": "2026-11-03",
+        "observed_row_text": "As of Nov 3, 2026 UTC | Now | Score: 35 | Band: Fear",
     })
     unpadded_fg_result = validate_bundle(unpadded_fg_data, "2026-11-24", unpadded_fg_bundle)
     unpadded_fg_normalized = next(x for x in unpadded_fg_result["observations"]
                                   if x["group"] == "risk" and x["name"] == "fear_greed")
-    assert unpadded_fg_normalized["observed_date"] == "2026-12-01"
+    assert unpadded_fg_normalized["observed_date"] == "2026-11-03"
 
     # Per-instrument dates may differ from the shared Run anchor when exchanges
     # have different holiday calendars.
