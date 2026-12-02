@@ -3661,28 +3661,28 @@
   },
   "sp500_data": {
     "path": "data/tac-chart3/sp500_daily_close_1927-2026.compact.json",
-    "git_blob_sha1": "7bf0906035330725e31638dd76c870234cc67b29",
-    "dataset_sha256": "5b3d93ca5d0c87f4ac2bc8b936f145d6b20a55d61ce08f120f44d3f046c53f2d",
+    "git_blob_sha1": "3f81d034e5f1f866c70f8ae294ffdb0913b725b0",
+    "dataset_sha256": "0ff68815a5bb727da45aca871c24ff97b12b3e671ab80f64b717898160835f12",
     "start": "1927-12-30",
-    "end": "2026-11-30",
-    "rows": 24842,
+    "end": "2026-12-02",
+    "rows": 24844,
     "encoding": "zlib+base64",
     "long_history_source": "FJA pinned repository commit f50e4612d69cf14e4ac8a20b7a42d29f0f081825; repository README identifies SP500.csv source as Yahoo Finance.",
     "long_history_license": "Repository contains MIT LICENSE for repository contents; upstream Yahoo Finance data rights/terms are separate and remain unverified for redistribution.",
-    "recent_snapshot_source": "Validated recent compact baseline through 2026-11-30; appended only verified TAC daily-report S&P 500 cash-index observations through 2026-11-30.",
+    "recent_snapshot_source": "Validated recent compact baseline through 2026-12-02; appended only verified TAC daily-report S&P 500 cash-index observations through 2026-12-02.",
     "merge_rule": "Use FJA observations strictly before 1993-12-31; retain validated recent compact observations and append only SHA-256-verified daily increments; no interpolation or forward-fill.",
     "boundary_overlap_date": "1993-12-31",
     "boundary_abs_difference_points": 0,
     "rights_status": "upstream_terms_not_independently_audited; retained as source metadata, not a technical migration gate.",
     "increment_ledger": {
       "path": "data/tac-chart3/sp500_daily_increment.jsonl",
-      "sha256": "547f09ee13f3e767909b222140e4d2903f28ed47696f3e3b9cd26d28d7386233",
+      "sha256": "be48f0748a26bb5f046b22755766c931321dfa087c59052b484de41a00e85bff",
       "first": "2026-11-11",
-      "last": "2026-11-30",
-      "rows": 9,
+      "last": "2026-12-02",
+      "rows": 11,
       "source_name": "Investing.com｜S&P 500 歷史資料頁",
       "source_url": "https://www.investing.com/indices/us-spx-500-historical-data",
-      "observed_at": "2026-12-01T05:32:35.635000+08:00"
+      "observed_at": "2026-12-03T05:51:22+08:00"
     }
   },
   "drawdown_validation": {
