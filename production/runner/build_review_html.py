@@ -2267,7 +2267,10 @@ def main():
             source=soup.new_tag("a",href=item["url"],target="_blank",rel="noopener")
             published_source = str(item.get("published_at_source") or item['published_at_tw'])
             source_timezone = str(item.get("source_timezone") or "Asia/Taipei")
-            published_display = f"{published_source} {source_timezone}" if source_timezone == "Asia/Taipei" else f"{published_source} {source_timezone}（台灣 {item['published_at_tw']}）"
+            if source_timezone == "DATE_ONLY":
+                published_display = f"{published_source}（原文僅提供日期，未提供時分）"
+            else:
+                published_display = f"{published_source} {source_timezone}" if source_timezone == "Asia/Taipei" else f"{published_source} {source_timezone}（台灣 {item['published_at_tw']}）"
             updated_source = str(item.get("updated_at_source") or item.get("updated_at_tw") or "原文未標示")
             updated_tw = str(item.get("updated_at_tw") or "原文未標示")
             updated_display = updated_source if ("未標示" in updated_source or "未提供絕對時間" in updated_source) else f"{updated_source}（台灣 {updated_tw}）"
