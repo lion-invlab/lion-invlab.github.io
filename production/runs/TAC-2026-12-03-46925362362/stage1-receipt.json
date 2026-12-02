@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "report_date": "2026-12-03",
+  "trading_date": "2026-12-02",
+  "fixture_path": "production/runs/TAC-2026-12-03-46925362362/stage1-fixture.json",
+  "working_fixture_path": "production/runs/TAC-2026-12-03-46925362362/report-data.json",
+  "fixture_sha256": "608dfc61835fbee3702851e3b9d9b8121b6236b9070853695d2459e9ab67cee1",
+  "run_context_sha256": "7a96bd0b06c4aa63160f49a1055ff64c8f74db6f66eafff95e255245ee2f66b3",
+  "governance_commit_sha": "97708859227df991012609fad84330888301b0dd",
+  "governance_file_count": 65,
+  "market_rows": 44,
+  "preexisting_market_values_used": false,
+  "screenshot_fields": 0,
+  "screenshot_input_receipt": {
+    "status": "NOT_READ_AT_STAGE1",
+    "handoff_stage": "STAGE2",
+    "fields": []
+  },
+  "wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_1",
+    "wr_path": "production/stages/STAGE_1_CONTEXT.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 4530,
+    "rules_text_loaded": true
+  },
+  "supersedes_run_id": null,
+  "legacy_prior_run_ids": []
+}
