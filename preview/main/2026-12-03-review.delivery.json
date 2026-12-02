@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "MANUAL_AMENDMENT_DEPLOYED",
+  "status": "MANUAL_AMENDMENT_DEPLOY_PENDING",
   "report_date": "2026-12-03",
   "run_id": "TAC-2026-12-03-46925362362",
   "stage5_status": "PARTIAL",
@@ -18,8 +18,8 @@
     "delivery_receipt": "preview/main/2026-12-03-review.delivery.json"
   },
   "html": {
-    "sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
-    "git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206"
+    "sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
+    "git_blob_sha": "3b91ef747d890c4e4bb3a04769e369a6e07829ba"
   },
   "qa": {
     "sha256": "585c784f86aad0161e1f5a045a615d2cd717557230b5da4b8f3942a9045b42c9",
@@ -94,37 +94,22 @@
   "public_url_verified": false,
   "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-03-review.html",
   "public_http_status": 200,
-  "public_html_sha256": "a79e1edc95f9e99a5bf51b61edd553b84a9bfac969454fd31717f872ebe18c57",
+  "public_html_sha256": null,
   "finalized_at_utc": "2026-12-02T22:52:33.466111+00:00",
   "manual_review_amendment": {
-    "status": "DEPLOYED_TO_GITHUB_PAGES",
-    "method": "BEAUTIFULSOUP_DOM_LOCAL_UPDATE",
-    "created_at": "2026-12-02T23:24:37.116429+00:00",
-    "reason": "使用者明確授權直接修正既有 Main 審核版；僅更新核准的文字內容槽位及ADP行事曆實際值。",
-    "scope": [
-      "summary three-paragraph rewrite without index percentage recap",
-      "pinned market sentiment interpretation without percentage recap",
-      "macro analysis updated to published ADP November report",
-      "fifth-layer strategy updated to use published ADP as baseline and BLS NFP as next labor release",
-      "ADP calendar actual value updated to 76K"
-    ],
+    "status": "DEPLOYMENT_PENDING",
+    "method": "DOM_LOCAL_UPDATE",
+    "created_at": "2026-12-03T07:32:00+08:00",
+    "reason": "只修正2026-12-03審核版盤面觀察評論，其他內容不變。",
     "source_run_id": "TAC-2026-12-03-46925362362",
-    "original_stage5_qa_preserved": true,
+    "scope": [
+      "📌盤面觀察重點：已核實訊號、因果傳導、確認條件、失效條件及投資應對"
+    ],
+    "previous_html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
+    "html_sha256": "dade9d553730a356e66c3b68f30407201c1885a3606815432586f4073b28a2de",
     "stage5_reexecuted": false,
+    "original_stage5_status": "PARTIAL",
     "formal_homepage_modified": false,
-    "source_evidence": {
-      "ADP_official": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November",
-      "Reuters": "https://www.reuters.com/business/us-private-payrolls-increase-moderately-november-adp-says-2026-12-02/",
-      "key_facts": "November private employment +76,000; October revised +86,000 to +67,000; base pay +3.3%; gross pay +4.8%; ADP is not BLS official nonfarm payrolls."
-    },
-    "previous_html_sha256": "5c35d68990ccaadb44c2305f8a069b092915fde10148a298109805c838d24e73",
-    "html_sha256": "280c8ee5a48177dfc5869457e045135b4b03badd8a061cb5ec162d9924095559",
-    "html_git_blob_sha": "fb25d166a4bff2b05209e973924d2fc9cc855206",
-    "note": "DOM-local edits only. Original Run artifacts, Stage 4 evidence, Stage 5 receipt and QA status PARTIAL remain unchanged. No full Stage 5 QA is claimed.",
-    "pages_trigger": "GitHub Contents API commit updating this delivery receipt; Pages workflow should run on preview/main/** push.",
-    "pages_workflow_run_id": 46994427627,
-    "pages_workflow_conclusion": "success",
-    "public_url_content_verified": false,
-    "public_url_verification_note": "GitHub Pages deployment completed successfully; direct external fetch verification was unavailable in this session."
+    "verification": "GitHub file reread confirmed exact target block; Pages public verification pending."
   }
 }
