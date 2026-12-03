@@ -186,7 +186,7 @@ try {
     // Special-focus sections are optional on ordinary report days; when present, validate them.
     if (specialAudit.exists && (!specialAudit.beforeSummary || specialAudit.width > v.width || specialAudit.right > v.width)) failures.push(`${v.name}: CPI special focus placement/overflow invalid`);
     if (specialAudit.exists && !["0.4%", "0.3%", "未公布", "Waller"].every(x => specialAudit.text.includes(x))) failures.push(`${v.name}: CPI special focus missing key data/analysis`);
-    const focusAudit = await reportPage.evaluate((reportDate) => {
+    const focusAudit = await reportPage.evaluate(({ reportDate, oneRunCoreObservationPartial }) => {
       const levelsPanel = document.querySelector("#view .focus-levels");
       const levelsText = levelsPanel?.textContent || "";
       // Missing OHLC is a valid disclosed state: never require fabricated or stale pivot levels.
@@ -259,7 +259,7 @@ try {
         results.push({ id: item.id, checked: input.checked, visible, text_length: text.length, needles: item.needles });
       }
       return { count: results.length, results, invalid };
-    }, reportDate);
+    }, { reportDate, oneRunCoreObservationPartial });
     const fedPanel = reportPage.locator(".fed-live-watch");
     const fedWatchText = await fedPanel.innerText().catch(() => "");
     const fedCards = await fedPanel.locator(".fc-prob").count().catch(() => 0);
