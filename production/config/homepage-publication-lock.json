@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-02",
+  "report_date": "2026-12-03",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-02-46757923207",
-  "preview_path": "preview/main/2026-12-02-rerun-review.html",
-  "preview_git_blob_sha": "3ff4f6730ae0d72b6845e32b77f9f76ad3b2bca3",
+  "run_id": "TAC-2026-12-03-46925362362",
+  "preview_path": "preview/main/2026-12-03-review.html",
+  "preview_git_blob_sha": "e8689cbd43826419ef6c87c3cc2dad2b2ee1f48f",
   "index_path": "index.html",
-  "index_git_blob_sha": "3ff4f6730ae0d72b6845e32b77f9f76ad3b2bca3",
-  "commit_marker": "[publish-tac-report:2026-12-02]",
+  "index_git_blob_sha": "a26c16fcc5a5ddc21eff56b30c34a54c4fb1747f",
+  "commit_marker": "[publish-tac-report:2026-12-03]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-02",
-    "evidence": "User explicitly approved this exact 2026-12-02 Main review preview and instructed publishing it to the homepage."
+    "approved_at": "2026-12-03",
+    "evidence": "User explicitly approved the exact 2026-12-03 Main review edition for promotion to the official version and instructed uploading it to the homepage. Stage 5 remains PARTIAL; this publication approval does not change QA status or promote any unverified market data. The formal homepage copy removes only internal Main review banners/labels; report content and explicit data-status disclosures are retained."
   },
   "prior_homepage": {
-    "report_date": "2026-12-01",
-    "git_blob_sha": "9bbd60f1419a63f15a6df5b8485bebae816ffb28",
-    "archived_path": "history/index_2026-12-01.html",
+    "report_date": "2026-12-02",
+    "git_blob_sha": "3ff4f6730ae0d72b6845e32b77f9f76ad3b2bca3",
+    "archived_path": "history/index_2026-12-02.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html receives the exact bytes of the approved preview; the review preview and prior archive remain unchanged."
+  "publication_scope": "index.html receives the approved 2026-12-03 preview content with only internal review-state banners/labels removed. All substantive report content is preserved; the source preview remains unchanged. Existing 2026-12-02 homepage is preserved in history."
 }
