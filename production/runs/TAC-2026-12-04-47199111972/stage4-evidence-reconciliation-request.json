@@ -1,0 +1,11 @@
+{
+  "run_id": "TAC-2026-12-04-47199111972",
+  "reason": "Restore a JSON numeric type changed during Stage 4 editorial persistence; no market value or editorial content changes.",
+  "expected_pre_repair_snapshot_sha256": "ffc95c59786d8369e8d9697279d6a12f17c880dc43d2d1a99a71f2b0c034f054",
+  "expected_frozen_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "field": "risk.fear_greed.source.close_value",
+  "from_json_type": "integer",
+  "from_value": 47,
+  "to_json_type": "number",
+  "to_value": 47
+}
