@@ -301,6 +301,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
     current_provenance = provenance in (
         "CURRENT_RUN_BROWSER_OBSERVATION",
         "CURRENT_CHATGPT_WEB_OPEN_OBSERVATION",
+        "CURRENT_BOX_BROWSER_DIRECT_OBSERVATION",
         "CURRENT_CNN_OFFICIAL_DASHBOARD_OBSERVATION",
         "CURRENT_CNN_OFFICIAL_API_OBSERVATION",
         "CURRENT_USER_PROVIDED_SCREENSHOT",
@@ -368,6 +369,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
             "web_reader_ref": observation.get("web_reader_ref"),
             "web_line_start": observation.get("web_line_start"),
             "web_line_end": observation.get("web_line_end"),
+            "browser_evidence_sha256": observation.get("browser_evidence_sha256"),
             "read_status": observation.get("read_status"),
             "raw_response_sha256": observation.get("raw_response_sha256"),
             "field_evidence": field_evidence,
