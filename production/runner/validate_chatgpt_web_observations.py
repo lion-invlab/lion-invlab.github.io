@@ -259,12 +259,33 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         raise ValueError("web observation bundle is stale or future-dated")
 
     expected = expected_sources(data)
-    incoming = bundle.get("observations") or []
+    incoming = [dict(row) for row in (bundle.get("observations") or [])]
+    # Recover only the two unambiguous legacy group labels observed in the
+    # 2026-12-03 handoff. The normalized output retains an explicit audit field;
+    # all names and source URLs are still checked against the exact Fixture key.
+    group_aliases = {"sector_etfs": "sectors", "treasury_yields": "bonds"}
+    group_alias_normalizations = []
+    for row in incoming:
+        original_group = row.get("group")
+        canonical_group = group_aliases.get(original_group)
+        if canonical_group:
+            row["group_alias_normalized_from"] = original_group
+            row["group"] = canonical_group
+            group_alias_normalizations.append({
+                "name": row.get("name"), "from": original_group, "to": canonical_group
+            })
     by_key = {(row.get("group"), row.get("name")): row for row in incoming}
     if len(by_key) != 44 or len(incoming) != 44:
         raise ValueError(f"expected 44 unique direct web observations, got {len(by_key)} unique / {len(incoming)} rows")
     if set(by_key) != set(expected):
-        raise ValueError("direct web observations do not match exact 44 fixture identities")
+        missing = sorted(set(expected) - set(by_key))
+        extra = sorted(set(by_key) - set(expected))
+        raise ValueError(
+            "direct web observations do not match exact 44 Fixture identities; "
+            f"missing={missing[:8]}, extra={extra[:8]}. "
+            "Use the exact group/name keys from Stage 1 Fixture: "
+            "global_markets, sectors, bonds, fx, energy, metals, risk."
+        )
 
     normalized = []
     for key in sorted(expected):
@@ -409,10 +430,45 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             change_field = raw.get("observed_change_field")
             headers = set(raw.get("observed_headers") or [])
             tool_read_failure = raw.get("read_status") == "TOOL_READ_FAILURE"
-            if not tool_read_failure and (value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS):
-                raise ValueError(f"{group}/{name}: invalid historical table field mapping")
-            if not tool_read_failure and (value_field not in headers or change_field not in headers):
-                raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
+            mapping_unresolved = False
+            mapping_correction = {}
+            if not tool_read_failure:
+                # Correct a worker's mislabeled field only when the actual table
+                # exposes exactly one supported candidate for that field type.
+                # Ambiguous or unsupported headers remain row-level PENDING.
+                if value_field not in VALUE_FIELDS or value_field not in headers:
+                    candidates = sorted(headers.intersection(VALUE_FIELDS))
+                    if len(candidates) == 1:
+                        mapping_correction["value_field"] = {
+                            "reported": value_field, "resolved": candidates[0]
+                        }
+                        value_field = candidates[0]
+                        raw["observed_value_field"] = value_field
+                    else:
+                        mapping_unresolved = True
+                if change_field not in CHANGE_FIELDS or change_field not in headers:
+                    candidates = sorted(headers.intersection(CHANGE_FIELDS))
+                    if len(candidates) == 1:
+                        mapping_correction["change_field"] = {
+                            "reported": change_field, "resolved": candidates[0]
+                        }
+                        change_field = candidates[0]
+                        raw["observed_change_field"] = change_field
+                    else:
+                        mapping_unresolved = True
+                if mapping_correction:
+                    raw["field_mapping_correction"] = mapping_correction
+                if mapping_unresolved:
+                    raw["field_mapping_status"] = "PENDING_FIELD_HEADER_MAPPING"
+                    raw["field_mapping_issue"] = (
+                        "Actual table headers do not identify one unambiguous supported value/change column."
+                    )
+                    raw["observed_unmapped_value"] = raw.get("observed_value")
+                    raw["observed_unmapped_change"] = raw.get("observed_change")
+                    raw["observed_value"] = None
+                    raw["observed_change"] = None
+                else:
+                    raw["field_mapping_status"] = "VERIFIED"
             if not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
                 raise ValueError(f"{group}/{name}: direct web reader citation and source line range are required")
             if not tool_read_failure and (raw.get("web_line_start") < 0 or raw.get("web_line_end") < raw.get("web_line_start")):
@@ -421,7 +477,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             if group == "risk" and name == "fear_greed" and not tool_read_failure:
                 if source.get("source_role") not in ("BACKUP_1", "BACKUP", "SECONDARY"):
                     raise ValueError("CNN Fear & Greed web-page fallback is allowed only when fixture pins an explicit backup source")
-                if value_field != "Score" or change_field != "Band":
+                if not mapping_unresolved and (value_field != "Score" or change_field != "Band"):
                     raise ValueError("Fear & Greed backup must map Score and Band columns")
                 if raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS":
                     from datetime import date as _date
@@ -579,7 +635,10 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         raw["raw_source_value_match"] = raw_score_match
         raw["expected_change_display"] = expected_change
         raw["instrument_identity_status"] = "NOT_INDEPENDENTLY_VERIFIED" if raw.get("read_status") == "TOOL_READ_FAILURE" else "VERIFIED"
-        raw["field_mapping_status"] = "PENDING_FIELD_HEADER_MAPPING" if raw.get("read_status") == "TOOL_READ_FAILURE" else "VERIFIED"
+        if raw.get("read_status") == "TOOL_READ_FAILURE" or raw.get("field_mapping_status") == "PENDING_FIELD_HEADER_MAPPING":
+            raw["field_mapping_status"] = "PENDING_FIELD_HEADER_MAPPING"
+        else:
+            raw["field_mapping_status"] = "VERIFIED"
         raw["display_value_match"] = value_match
         raw["display_change_match"] = change_match
         raw["status"] = "VERIFIED" if value_match and raw_score_match and change_match else "OBSERVED_PENDING_VALIDATION"
@@ -673,6 +732,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         "source_pages_fetched": all(row.get("source_page_fetched") is True for row in normalized),
         "displayed_values_independently_reconciled": verified == 44,
         "prior_observation_reused_count": 0,
+        "group_alias_normalizations": group_alias_normalizations,
         "observations": normalized,
     }
 

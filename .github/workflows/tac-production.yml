@@ -189,6 +189,7 @@ jobs:
             test_prepare_stage_amendment \
             test_production_workflow_structure \
             test_stage2_close_wait \
+            test_schedule_window_guard \
             test_stage_wr_loader \
             test_stage2_fedwatch \
             test_stage3_calendar_projection \
@@ -265,28 +266,21 @@ jobs:
     if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     outputs:
-      should_run: ${{ steps.dst.outputs.should_run }}
+      should_run: ${{ steps.guard.outputs.should_run }}
     steps:
-      - name: Select the single post-close Taiwan trigger using New York DST
-        id: dst
+      - name: Checkout Main schedule guard
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Enforce actual Taiwan schedule window and New York DST
+        id: guard
         shell: bash
         env:
           SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import os
-          from datetime import datetime, timezone
-          from zoneinfo import ZoneInfo
-          now = datetime.now(timezone.utc)
-          ny = now.astimezone(ZoneInfo("America/New_York"))
-          expected_cron = "45 19 * * 1-5" if ny.dst() and ny.dst().total_seconds() else "45 20 * * 1-5"
-          actual_cron = os.environ.get("SCHEDULE_CRON", "")
-          should_run = actual_cron == expected_cron
-          print(f"should_run={'true' if should_run else 'false'}")
-          print(f"actual_cron={actual_cron}")
-          print(f"expected_cron={expected_cron}")
-          print(f"new_york_now={ny.isoformat()}")
-          PY
+          set -euo pipefail
+          python production/runner/schedule_window_guard.py --cron "$SCHEDULE_CRON" | tee -a "$GITHUB_OUTPUT"
 
   stage1-create-run:
     outputs:
@@ -580,7 +574,7 @@ jobs:
       run_id: ${{ needs['stage1-create-run'].outputs.run_id }}
       report_date: ${{ needs['stage1-create-run'].outputs.report_date }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     permissions:
       contents: write
     concurrency:

@@ -604,6 +604,76 @@ def main():
     assert partial["verified_count"] == 42
     assert partial["status_counts"].get("OBSERVED_PENDING_VALIDATION") == 2
 
+    # Only the two known 2026-12-03 group aliases are normalized, with an
+    # explicit per-row audit. Names and approved source URLs remain Fixture-bound.
+    legacy_groups = copy.deepcopy(bundle)
+    sector_row = next(x for x in legacy_groups["observations"] if x["group"] == "sectors")
+    sector_row["group"] = "sector_etfs"
+    bond_row = next(x for x in legacy_groups["observations"]
+                    if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    bond_row["group"] = "treasury_yields"
+    legacy_group_result = validate_bundle(data, "2026-11-24", legacy_groups)
+    normalized_sector = next(x for x in legacy_group_result["observations"]
+                             if x["name"] == sector_row["name"] and x["group"] == "sectors")
+    normalized_bond = next(x for x in legacy_group_result["observations"]
+                           if x["name"] == bond_row["name"] and x["group"] == "bonds")
+    assert normalized_sector["group_alias_normalized_from"] == "sector_etfs"
+    assert normalized_bond["group_alias_normalized_from"] == "treasury_yields"
+    assert len(legacy_group_result["group_alias_normalizations"]) == 2
+
+    # Unknown aliases or aliases attached to the wrong Fixture name remain rejected.
+    invalid_group = copy.deepcopy(bundle)
+    invalid_sector = next(x for x in invalid_group["observations"] if x["group"] == "sectors")
+    invalid_sector["group"] = "sector_etf"
+    try:
+        validate_bundle(data, "2026-11-24", invalid_group)
+    except ValueError as exc:
+        assert "missing=" in str(exc) and "sector_etf" in str(exc)
+        assert "exact group/name keys" in str(exc)
+    else:
+        raise AssertionError("unknown group aliases must be rejected with exact-key diagnostics")
+
+    # A uniquely identifiable real table header may correct a mislabeled worker
+    # field without changing the source value or fabricating a semantic label.
+    corrected_headers = copy.deepcopy(bundle)
+    corrected_row = next(x for x in corrected_headers["observations"]
+                         if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    corrected_row["observed_value_field"] = "Yield"
+    corrected_row["observed_change_field"] = "Daily Change"
+    corrected_row["observed_headers"] = ["Date", "Price", "Open", "High", "Low", "Vol.", "Change %"]
+    corrected_result = validate_bundle(data, "2026-11-24", corrected_headers)
+    corrected = next(x for x in corrected_result["observations"]
+                     if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    assert corrected["status"] == "VERIFIED"
+    assert corrected["field_mapping_status"] == "VERIFIED"
+    assert corrected["observed_value_field"] == "Price"
+    assert corrected["observed_change_field"] == "Change %"
+    assert corrected["field_mapping_correction"] == {
+        "value_field": {"reported": "Yield", "resolved": "Price"},
+        "change_field": {"reported": "Daily Change", "resolved": "Change %"},
+    }
+
+    # If the page exposes multiple plausible value columns, preserve the read
+    # evidence but downgrade only that row to PENDING; never abort all 44 rows
+    # or allow an unmapped numeric value into the Fixture.
+    ambiguous_headers = copy.deepcopy(bundle)
+    ambiguous_row = next(x for x in ambiguous_headers["observations"]
+                         if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    ambiguous_row["observed_value_field"] = "Yield"
+    ambiguous_row["observed_headers"] = ["Date", "Price", "Close", "Change %"]
+    ambiguous_result = validate_bundle(data, "2026-11-24", ambiguous_headers)
+    ambiguous = next(x for x in ambiguous_result["observations"]
+                     if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    assert ambiguous["read_status"] == "PAGE_CONTENT_READ_SUCCESS"
+    assert ambiguous["status"] == "OBSERVED_PENDING_VALIDATION"
+    assert ambiguous["field_mapping_status"] == "PENDING_FIELD_HEADER_MAPPING"
+    assert ambiguous["observed_value"] is None and ambiguous["observed_change"] is None
+    assert ambiguous["observed_unmapped_value"] is not None
+    assert ambiguous_result["verified_count"] == 42
+    ambiguous_fixture = populate_fixture(blank_fixture(copy.deepcopy(data)), ambiguous_result)
+    assert ambiguous_fixture["bonds"]["10年期美債殖利率"]["display"] == "待核實"
+    assert ambiguous_fixture["bonds"]["10年期美債殖利率"]["source"]["verification_status"] == "PENDING"
+
     wrong_url = copy.deepcopy(bundle)
     wrong_url["observations"][0]["source_url"] += "?wrong=1"
     try:
