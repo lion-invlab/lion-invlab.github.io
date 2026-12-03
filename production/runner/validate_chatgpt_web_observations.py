@@ -368,14 +368,14 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         if group=="risk" and name=="fear_greed":
             if method=="CNN_OFFICIAL_CURRENT_DASHBOARD" and raw.get("source_url") not in (source.get("approved_primary_urls") or []):
                 raise ValueError("CNN current dashboard must use an approved CNN official URL")
-            if method=="CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and raw.get("source_url") not in (source.get("approved_backup_urls") or []):
+            if method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE") and raw.get("source_url") not in (source.get("approved_backup_urls") or []):
                 raise ValueError("Fear & Greed historical-page fallback must use an approved provider backup URL")
-            if method=="CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
+            if method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
                 raw["source_role"]="BACKUP_1" if "fgscore.com" in raw.get("source_url","") else "BACKUP_2"
                 raw["evidence_source_url"]=raw.get("source_url")
             elif method=="CNN_OFFICIAL_CURRENT_DASHBOARD":
                 raw["source_role"]="PRIMARY"
-        if group=="risk" and name=="move" and method=="CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
+        if group=="risk" and name=="move" and method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
             tradingview_url="https://www.tradingview.com/symbols/ICE-MOVE/"
             if raw.get("source_url")==tradingview_url:
                 primary=raw.get("primary_attempt") or {}
@@ -389,8 +389,12 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                     raise ValueError("MOVE SOURCE_NO_DATA primary attempt must prove the readable page had no target-date row")
                 if primary.get("read_status")=="TOOL_READ_FAILURE" and (primary.get("observed_value") is not None or primary.get("observed_change") is not None):
                     raise ValueError("MOVE failed primary attempt cannot carry numeric observations")
-                if not primary.get("web_reader_ref") or not isinstance(primary.get("web_line_start"),int) or not isinstance(primary.get("web_line_end"),int):
+                if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and (not primary.get("web_reader_ref") or not isinstance(primary.get("web_line_start"),int) or not isinstance(primary.get("web_line_end"),int)):
                     raise ValueError("MOVE TradingView backup requires cited evidence of the failed/missing Investing.com primary observation")
+                if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
+                    primary_evidence = primary.get("browser_evidence") or {}
+                    if primary_evidence.get("provider") != "BOX_BY_SIMULAR" or not primary_evidence.get("page_text_sha256") or not primary_evidence.get("row_text"):
+                        raise ValueError("MOVE TradingView backup requires Box browser evidence of the failed/missing Investing.com primary observation")
                 raw["source_role"]="BACKUP_1"
                 raw["evidence_source_url"]=tradingview_url
                 raw["source_type"]="TRADINGVIEW_HISTORICAL_PAGE"
