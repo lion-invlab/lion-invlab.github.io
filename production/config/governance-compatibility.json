@@ -586,6 +586,13 @@
           "to_blob_sha": "b16e4673a02659f5e04ab7dd9889760acc3b5528",
           "scope": "STAGE_5_ONLY",
           "reason": "Register the exact PR #412 Visual Regression successor and its narrowly scoped Stage 5 runtime corrections for this Run. The follow-up passes exact-run inputs into Playwright page.evaluate and returns PARTIAL content findings from the browser context for Node-side aggregation; the exact report-path/finding allowlist is unchanged and all real layout/visual failures remain blocking."
+        },
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "d845cf2274160764aabab859f9aa4ee7613d88d2",
+          "to_blob_sha": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Correct the Stage 5 interaction QA source allowlist for this exact Run's official U.S. Department of Labor original release at dol.gov, attributed in immutable Stage 4 content as U.S. Department of Labor. Keep HTTPS, exact URL-to-record attribution and all other source-class restrictions unchanged; do not alter or replace Stage 4 news."
         }
       ],
       "approval": {

@@ -208,8 +208,10 @@ try {
         && source.includes("中國政府網");
       const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
         && source.includes("statistics canada");
-      const officialUsLabor = (host === "bls.gov" || host.endsWith(".bls.gov"))
-        && (source.includes("bureau of labor statistics") || source.includes("bls"));
+      const officialUsLabor = ((host === "bls.gov" || host.endsWith(".bls.gov"))
+        && (source.includes("bureau of labor statistics") || source.includes("bls")))
+        || ((host === "dol.gov" || host.endsWith(".dol.gov"))
+          && source.includes("u.s. department of labor"));
       const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
         && source.includes("institute for supply management");
       const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
