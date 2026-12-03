@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "run_id": "TAC-2026-12-04-47199111972",
   "report_date": "2026-12-04",
-  "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "market_snapshot_sha256": "ffc95c59786d8369e8d9697279d6a12f17c880dc43d2d1a99a71f2b0c034f054",
   "research_bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38",
   "summary_points": [
     {
@@ -42,7 +42,7 @@
     {
       "title": "美國 10 月工廠訂單成長 1.0%，優於預期",
       "summary": "美國 10 月製造業新訂單月增 1.0%，高於路透調查預估的 0.4%；9 月增幅上修至 2.0%。需求由汽車與機械訂單帶動，顯示企業設備及製造需求仍具韌性。工廠訂單與 ISM 服務業新訂單同向偏強，支持經濟活動尚未快速降溫；但若需求強度延續至價格端，將降低市場對快速寬鬆的期待。",
-      "source": "Reuters",
+      "source": "Reuters via Yahoo Finance",
       "url": "https://ca.finance.yahoo.com/news/us-factory-orders-beat-expectations-153127676.html",
       "published_at": "2026-12-03T10:31:00-05:00",
       "timezone": "America/New_York",
