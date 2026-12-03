@@ -57,6 +57,39 @@ class BoxBrowserEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "date must equal target_date"):
             validate_box_browser_evidence(self.raw, self.captured, "risk", "move")
 
+    def test_validates_move_primary_attempt_box_evidence_integrity_without_date_row(self):
+        raw = dict(self.raw)
+        page = "Investing.com MOVE Historical Data\\nHistorical table did not load"
+        row = "Historical table did not load"
+        raw.update({
+            "source_url": "https://www.investing.com/indices/ice-bofa-move",
+            "page_title": "MOVE Historical Data",
+            "target_date": "2026-12-02",
+            "observed_date": None,
+            "observed_row_text": row,
+            "read_status": "TOOL_READ_FAILURE",
+        })
+        raw["browser_evidence"] = {
+            "provider": "BOX_BY_SIMULAR",
+            "capture_method": "BROWSER_SNAPSHOT",
+            "page_url": raw["source_url"],
+            "page_title": raw["page_title"],
+            "captured_at_utc": "2026-12-03T00:00:00Z",
+            "page_text": page,
+            "page_text_sha256": hashlib.sha256(page.encode("utf-8")).hexdigest(),
+            "row_text": row,
+        }
+        digest = validate_box_browser_evidence(
+            raw, self.captured, "risk", "move", require_target_date=False
+        )
+        self.assertEqual(digest, raw["browser_evidence"]["page_text_sha256"])
+
+        raw["browser_evidence"]["page_text_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            validate_box_browser_evidence(
+                raw, self.captured, "risk", "move", require_target_date=False
+            )
+
     def test_accepts_move_latest_quote_after_hours_without_dated_row(self):
         raw = dict(self.raw)
         page = "ICE BofAML U.S. Bond Market Option Volatility Estimate Index\nLast 89.4279\nPrevious close 90.5481\nChange -1.24%\nLast 89.4279 | Previous close 90.5481 | Change -1.24%"

@@ -256,7 +256,7 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
     return observation
 
 
-def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, name: str) -> str:
+def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, name: str, *, require_target_date: bool = True) -> str:
     """Validate auditable Box browser evidence without inventing Web Reader citations."""
     evidence = raw.get("browser_evidence")
     required = ("page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
@@ -276,7 +276,7 @@ def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, nam
     box_time = datetime.fromisoformat(evidence["captured_at_utc"].replace("Z", "+00:00"))
     if box_time.tzinfo is None or box_time.astimezone(timezone.utc) > captured.astimezone(timezone.utc) + timedelta(minutes=5):
         raise ValueError(f"{group}/{name}: invalid Box evidence capture timestamp")
-    if raw.get("observed_date") != raw.get("target_date") and not is_move_after_hours_quote(raw, group, name):
+    if require_target_date and raw.get("observed_date") != raw.get("target_date") and not is_move_after_hours_quote(raw, group, name):
         raise ValueError(f"{group}/{name}: Box historical row date must equal target_date unless this is an approved MOVE non-session latest quote")
     return digest
 
@@ -415,9 +415,14 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and (not primary.get("web_reader_ref") or not isinstance(primary.get("web_line_start"),int) or not isinstance(primary.get("web_line_end"),int)):
                     raise ValueError("MOVE TradingView backup requires cited evidence of the failed/missing Investing.com primary observation")
                 if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
-                    primary_evidence = primary.get("browser_evidence") or {}
-                    if primary_evidence.get("provider") != "BOX_BY_SIMULAR" or not primary_evidence.get("page_text_sha256") or not primary_evidence.get("row_text"):
-                        raise ValueError("MOVE TradingView backup requires Box browser evidence of the failed/missing Investing.com primary observation")
+                    # Validate the failed/missing primary page evidence with the same
+                    # integrity checks as every other Box page, but do not require a
+                    # target-date quote row: TOOL_READ_FAILURE/SOURCE_NO_DATA is the
+                    # documented reason this backup path is being used.
+                    primary_digest = validate_box_browser_evidence(
+                        primary, captured, group, name, require_target_date=False
+                    )
+                    primary["browser_evidence_sha256"] = primary_digest
                 raw["source_role"]="BACKUP_1"
                 raw["evidence_source_url"]=tradingview_url
                 raw["source_type"]="TRADINGVIEW_HISTORICAL_PAGE"
