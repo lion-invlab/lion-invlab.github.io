@@ -702,6 +702,22 @@ def main():
     assert data_1127["risk"]["move"]["source"].get("close_value") is None
 
 
+    # The Main workflow explicitly executes this script. Keep the Box browser
+    # unit and 44-row integration suites reachable here without changing the
+    # protected production workflow definition.
+    import unittest
+    box_tests_dir = str(Path(__file__).resolve().parent / "tests")
+    if box_tests_dir not in sys.path:
+        sys.path.insert(0, box_tests_dir)
+    from test_box_browser_evidence import BoxBrowserEvidenceTests
+    from test_box_44_integration import Box44IntegrationTests
+    box_suite = unittest.TestSuite()
+    box_suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(BoxBrowserEvidenceTests))
+    box_suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(Box44IntegrationTests))
+    box_result = unittest.TextTestRunner(verbosity=2).run(box_suite)
+    if not box_result.wasSuccessful():
+        raise AssertionError("Box browser evidence / 44-row integration tests failed")
+
     print("PASS: 2026-11-27 rerun Stage 1 fixture is blank-first and bound to 2026-11-26")
     print("PASS: no prior market values are carried into the rerun fixture")
     print("PASS: CNN Business current dashboard is the official primary source; FGScore remains a separately pinned backup")
