@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "report_date": "2026-12-04",
+  "stage": "STAGE_4",
+  "revision": 1,
+  "reason": "修正第三則焦點新聞來源標示為 Reuters via Yahoo Finance，重新驗收 Stage 4 並接續 Stage 5–6。",
+  "created_at": "2026-12-03T22:00:23.771314Z",
+  "previous_state_version": 21,
+  "new_state_version": 22,
+  "previous_stage_states": {
+    "STAGE_4": {
+      "status": "PASS",
+      "attempt": 1,
+      "started_at": "2026-12-03T21:38:55.559070Z",
+      "completed_at": "2026-12-03T21:38:57.469455Z",
+      "input_sha256": "9dfdde6b0221d7ba0aa4c6ad8e54df7fd898cb3da88480a8a698eb9c62a4cdf1",
+      "output_sha256": "283622acdbfb924da8498439187954510c9b77d65f255f1cb3f1795ba49b30a7",
+      "receipt_path": "production/runs/TAC-2026-12-04-47199111972/stage4-analysis-receipt.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "READY",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  },
+  "archived_files": [
+    {
+      "path": "stage4-analysis-receipt.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-analysis-receipt.json",
+      "sha256": "283622acdbfb924da8498439187954510c9b77d65f255f1cb3f1795ba49b30a7",
+      "size_bytes": 2052
+    },
+    {
+      "path": "stage4-editorial-content.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-editorial-content.json",
+      "sha256": "01e233b758276d218e69098d405c00e6dc8e9a52ddbd813d0ad09f3e246c25d0",
+      "size_bytes": 33929
+    }
+  ],
+  "archive_dir": "production/runs/TAC-2026-12-04-47199111972/stage4-revisions/revision-001-artifacts"
+}
