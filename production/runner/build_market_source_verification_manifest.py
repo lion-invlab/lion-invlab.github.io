@@ -276,7 +276,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
         field_ok = value_field == "Current Score" and change_field == "Current Band"
     else:
         field_ok = (
-            value_field in ("Price", "Close", "收市", "收盤", "收盤價")
+            value_field in ("Price", "Last", "Last Price", "Close", "收市", "收盤", "收盤價")
             and change_field in ("Change %", "升跌（%）", "漲跌（%）", "變動%")
         )
     expected_value = source.get("score_value") if is_fear_greed else _expected_value(source)
@@ -358,6 +358,10 @@ def verification_fields(source: dict, display, change_display, observation: dict
             "screenshot_instrument_identity_status": observation.get("screenshot_instrument_identity_status"),
             "data_date": data_date,
             "observed_date": observation.get("observed_date"),
+            "observed_date_basis": observation.get("observed_date_basis"),
+            "quote_basis": observation.get("quote_basis"),
+            "market_session_status": observation.get("market_session_status"),
+            "quote_timestamp_utc": observation.get("quote_timestamp_utc"),
             "observed_value_field": value_field,
             "observed_value": observation.get("observed_value"),
             "expected_source_raw_value": expected_raw_value,

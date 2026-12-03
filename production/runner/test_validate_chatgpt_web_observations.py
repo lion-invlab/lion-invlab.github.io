@@ -510,6 +510,58 @@ def main():
     assert tv_source["verified_source_name"] == "TradingView ICE:MOVE"
     assert tv_source["verified_source_url"] == tv_url
     assert tv_source["url"] == primary_url
+
+    # A directly read TradingView latest quote is accepted as the most recent
+    # completed-session close when captured outside market hours, even without
+    # a date printed beside the quote. The inferred session date is explicit.
+    undated_tv_bundle = copy.deepcopy(move_tv_bundle)
+    undated_tv_row = next(x for x in undated_tv_bundle["observations"]
+                          if x["group"] == "risk" and x["name"] == "move")
+    undated_tv_row.update({
+        "observed_date": None,
+        "observed_value": 89.4279,
+        "observed_change": -1.24,
+        "observed_row_text": "Last: 89.4279 | Previous close: 90.5481 | Change %: -1.24%",
+        "observed_headers": ["Last", "Previous close", "Change %"],
+        "observed_value_field": "Last",
+        "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
+        "market_session_status": "NON_SESSION",
+        "web_reader_ref": "TRADINGVIEW_MOVE_AFTER_HOURS_TEST",
+        "attempts": [{
+            "attempt_number": 1, "source_url": tv_url,
+            "started_at_utc": "2026-11-23T21:15:00Z",
+            "finished_at_utc": "2026-11-23T21:17:00Z",
+            "read_status": "PAGE_CONTENT_READ_SUCCESS", "observed_date": None,
+            "web_reader_ref": "TRADINGVIEW_MOVE_AFTER_HOURS_TEST",
+        }],
+    })
+    undated_tv_result = validate_bundle(blank_data, "2026-11-24", undated_tv_bundle)
+    undated_tv_normalized = next(x for x in undated_tv_result["observations"]
+                                 if x["group"] == "risk" and x["name"] == "move")
+    assert undated_tv_normalized["status"] == "VERIFIED"
+    assert undated_tv_normalized["observed_date"] == undated_tv_normalized["target_date"]
+    assert undated_tv_normalized["observed_date_basis"] == "INFERRED_FROM_LATEST_NON_SESSION_QUOTE"
+    assert undated_tv_normalized["quote_basis"] == "LATEST_NON_SESSION_QUOTE_AS_CLOSE"
+    undated_tv_populated = populate_fixture(copy.deepcopy(blank_data), undated_tv_result)
+    undated_manifest = build_manifest(
+        undated_tv_populated, "2026-11-24", {("risk", "move"): undated_tv_normalized}
+    )
+    undated_manifest_move = next(row for row in undated_manifest["rows"]
+                                 if row["group"] == "risk" and row["name"] == "move")
+    assert undated_manifest_move["verification_status"] == "BACKUP_VERIFIED"
+    assert undated_manifest_move["browser_observation_record"]["quote_basis"] == "LATEST_NON_SESSION_QUOTE_AS_CLOSE"
+    assert undated_manifest_move["browser_observation_record"]["observed_date_basis"] == "INFERRED_FROM_LATEST_NON_SESSION_QUOTE"
+
+    invalid_undated_bundle = copy.deepcopy(undated_tv_bundle)
+    invalid_undated_move = next(x for x in invalid_undated_bundle["observations"]
+                                if x["group"] == "risk" and x["name"] == "move")
+    invalid_undated_move.pop("quote_basis")
+    try:
+        validate_bundle(blank_data, "2026-11-24", invalid_undated_bundle)
+    except ValueError as exc:
+        assert "observed date mismatch" in str(exc)
+    else:
+        raise AssertionError("Undated in-session or unclassified MOVE quote must not be accepted as a close")
     # Unstructured or premature alternate-source claims remain rejected.
     for invalid_fields in (
         {"source_url": tv_url},

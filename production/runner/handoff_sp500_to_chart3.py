@@ -76,4 +76,3 @@ def main():
         "observed_at":result["record"]["observed_at"],"ledger_sha256":result["ledger_sha256"],
         "output":args.output},ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
-[exit status 0]

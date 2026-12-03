@@ -296,6 +296,27 @@
           ],
           "format": "date"
         },
+        "observed_date_basis": {
+          "enum": [
+            "SOURCE_DATED_ROW",
+            "INFERRED_FROM_LATEST_NON_SESSION_QUOTE"
+          ]
+        },
+        "quote_basis": {
+          "enum": [
+            "DATED_HISTORICAL_ROW",
+            "LATEST_NON_SESSION_QUOTE_AS_CLOSE"
+          ]
+        },
+        "market_session_status": {
+          "enum": [
+            "NON_SESSION"
+          ]
+        },
+        "quote_timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
         "page_title": {
           "type": "string"
         },

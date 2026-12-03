@@ -56,4 +56,3 @@ class HandoffTests(unittest.TestCase):
   self.data["global_markets"]["標普500指數"]["source"]["verification_status"]="PENDING"
   with self.assertRaisesRegex(ValueError,"VERIFIED"): build_payload(self.data)
 if __name__=="__main__": unittest.main()
-[exit status 0]

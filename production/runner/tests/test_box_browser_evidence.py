@@ -57,7 +57,29 @@ class BoxBrowserEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "date must equal target_date"):
             validate_box_browser_evidence(self.raw, self.captured, "risk", "move")
 
-    def test_rejects_timezone_naive_timestamp(self):
+    def test_accepts_move_latest_quote_after_hours_without_dated_row(self):
+        raw = dict(self.raw)
+        page = "ICE BofAML U.S. Bond Market Option Volatility Estimate Index\nLast 89.4279\nPrevious close 90.5481\nChange -1.24%\nLast 89.4279 | Previous close 90.5481 | Change -1.24%"
+        row = "Last 89.4279 | Previous close 90.5481 | Change -1.24%"
+        url = "https://www.tradingview.com/symbols/ICE-MOVE/"
+        title = "ICE BofAML U.S. Bond Market Option Volatility Estimate Index — ICE:MOVE Index Chart — TradingView"
+        raw.update({
+            "source_url": url, "page_title": title, "source_type": "TRADINGVIEW_HISTORICAL_PAGE",
+            "target_date": "2026-12-02", "observed_date": None, "observed_row_text": row, "read_status": "PAGE_CONTENT_READ_SUCCESS",
+            "observed_value": 89.4279, "observed_change": -1.24,
+            "observed_value_field": "Last", "observed_change_field": "Change %",
+            "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
+            "market_session_status": "NON_SESSION",
+        })
+        raw["browser_evidence"] = {
+            "provider": "BOX_BY_SIMULAR", "capture_method": "BROWSER_SNAPSHOT",
+            "page_url": url, "page_title": title, "captured_at_utc": "2026-12-03T00:00:00Z",
+            "page_text": page, "page_text_sha256": hashlib.sha256(page.encode("utf-8")).hexdigest(),
+            "row_text": row,
+        }
+        digest = validate_box_browser_evidence(raw, self.captured, "risk", "move")
+        self.assertEqual(digest, raw["browser_evidence"]["page_text_sha256"])
+
         self.raw["browser_evidence"]["captured_at_utc"] = "2026-12-03T00:00:00"
         with self.assertRaisesRegex(ValueError, "capture timestamp"):
             validate_box_browser_evidence(self.raw, self.captured, "global_markets", "sox")

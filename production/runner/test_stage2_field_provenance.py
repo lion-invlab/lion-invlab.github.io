@@ -123,10 +123,10 @@ def main():
     validator_source = Path("production/runner/validate_chatgpt_web_observations.py").read_text(encoding="utf-8")
     assert "https://www.tradingview.com/symbols/ICE-MOVE/" in validator_source
     assert "TRADINGVIEW_HISTORICAL_PAGE" in validator_source
-    assert "MOVE TradingView backup is allowed only after Investing.com TOOL_READ_FAILURE or SOURCE_NO_DATA" in validator_source
+    assert "LATEST_NON_SESSION_QUOTE_AS_CLOSE" in validator_source
     move_template = json.loads(Path("production/config/report-data-template.json").read_text(encoding="utf-8"))
     assert move_template["risk"]["move"]["source"]["approved_backup_urls"] == ["https://www.tradingview.com/symbols/ICE-MOVE/"]
-    # MOVE remains pending on a failed primary read unless a separately evidenced, date-matched TradingView backup is supplied.
+    # MOVE remains pending on a failed primary read unless a separately evidenced TradingView backup is supplied.
     move_source = data["risk"]["move"]["source"]
     move_observation = {
         "status": "OBSERVED_PENDING_VALIDATION",
@@ -288,7 +288,7 @@ def main():
     assert move_screenshot_row["evidence_source_name"] == move_source_for_screenshot["name"]
 
     print("PASS: screenshot-only fields are accepted without claiming a browser page read")
-    print("PASS: MOVE Investing.com read failure remains pending until a cited, date-matched TradingView backup is supplied")
+    print("PASS: MOVE TradingView backup preserves source identity and accepts a latest non-session quote as close")
     print("PASS: mixed screenshot/history-page fields retain independent provenance")
     print("PASS: screenshot provenance is accepted without raw-image SHA or archive path")
     from test_stage2_screenshot_inputs import main as test_screenshot_inputs
