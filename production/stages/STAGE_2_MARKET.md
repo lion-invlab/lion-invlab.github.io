@@ -1,5 +1,5 @@
 # Stage 2｜44 項行情及獨立 FedWatch
-版本：Main E2E v1.6（2026-12-01｜主來源及 MOVE 備援均最多五次讀取）
+版本：Main E2E v1.7（2026-12-03｜Box 直接瀏覽器證據契約）
 
 ## 開工前讀取本階段 WR
 - 開始本階段工作前，完整讀取本文件（UTF-8）；確認內容可讀即可。
@@ -75,3 +75,11 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 - Stage 2 Runner 讀取同一 Run 的 SUBMITTED Observation，完成一次資料轉換及輸出後將 Stage 2 更新為 PASS/PARTIAL，並交付 Stage 3。ChatGPT worker 不得修改任何 Stage 狀態；若 Runner 尚未完成，不得重抓或自行推進狀態。
 - PARTIAL 是終態，不得重新開啟；未核實欄位必須保留明確狀態，不得以其他 Run 或舊日期資料補值。
 - Stage 2 完成後由 GitHub capture job 自動接續 Stage 3；worker 只讀取狀態等待 Stage 3 PASS，不得自行執行 Stage 3、改寫行事曆 DB 或建立第二套 receipt。
+
+
+## Box 瀏覽器直接讀取證據（Main Stage 2 v1.7）
+- Box 是直接瀏覽器讀取執行環境，不是搜尋索引。使用 Box browser_fetch／browser_snapshot 取得頁面內容時，Observation 必須使用 `read_method=BOX_BROWSER_DIRECT_HISTORICAL_PAGE`，不得偽造 `web_reader_ref` 或 ChatGPT Web Reader 行號。
+- 每筆 Box Observation 必須附 `browser_evidence`：provider 固定 `BOX_BY_SIMULAR`；capture_method 為實際使用的 BROWSER_FETCH 或 BROWSER_SNAPSHOT；session_id；完整 page_url、page_title、captured_at_utc；完整可見 page_text；page_text_sha256（UTF-8 bytes 的 SHA-256）；以及逐字可在 page_text 找到的 row_text。row_text 必須是目標日期列，不得以盤中即時報價替代。
+- Validator 必須重新計算 page_text_sha256，核對 page_url／page_title 與 Observation 一致，確認 row_text 原文存在於 page_text、日期等於 target_date、時間戳具時區且不晚於 bundle capture 時間。缺少任何證據即不得 VERIFIED。
+- Box 證據是瀏覽器擷取證據，不等同 Web Reader citation；兩者分開標示、分開驗證。不得把 Box 的 session_id、頁面文字或 SHA 填入 web_reader_ref／web_line_start／web_line_end。
+- 此契約只接受頁面內可直接回查的歷史列；MOVE 盤後最新報價若沒有日期化歷史列，仍不得藉此契約標記 VERIFIED。MOVE 盤後規則另案處理。
