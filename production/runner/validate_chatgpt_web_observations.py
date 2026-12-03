@@ -204,284 +204,9 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
         evidence[change_key] = {
             "source_type": page_source_type, "source_url": page_url,
             "page_title": observation.get("page_title"),
-            "instrument_identity": observation.get("instrument_identity"),
-            "observed_date": observation.get("observed_date"),
-            "web_reader_ref": observation.get("web_reader_ref"),
-            "web_line_start": observation.get("web_line_start"),
-            "web_line_end": observation.get("web_line_end"),
-            "field_name": observation.get("observed_change_field"),
-            "value": page_change, "observed_at": observation.get("finished_at_tw") or observation.get("finished_at_utc"),
-        }
-        observation["display_change_match"] = (
-            (not expected_change or str(page_change).strip().casefold() == str(expected_change).strip().casefold())
-            if is_fg else
-            (expected_change is None or _numeric_match(page_change, expected_change))
-        )
-    observation.update({
-        "observed_value_key": value_key,
-        "observed_change_key": change_key,
-        "screenshot_instrument_identity_status": "VERIFIED" if identity_ok else "NOT_INDEPENDENTLY_VERIFIED",
-        "read_method": "MIXED_SCREENSHOT_AND_HISTORICAL_PAGE",
-        "provenance": "CURRENT_RUN_MIXED_FIELD_OBSERVATION",
-        "read_status": "MIXED_FIELD_OBSERVATIONS_CONFIRMED",
-        "source_page_fetched": True,
-        "field_evidence": evidence,
-    })
-    observation["status"] = (
-        "VERIFIED"
-        if observation.get("instrument_identity_status") == "VERIFIED"
-        and identity_ok
-        and observation.get("field_mapping_status") == "VERIFIED"
-        and observation.get("display_value_match") is True
-        and observation.get("display_change_match") is True
-        else "OBSERVED_PENDING_FIELD_MAPPING"
-    )
-    return observation
-
-
-def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, name: str) -> str:
-    """Validate auditable Box browser evidence without inventing Web Reader citations."""
-    evidence = raw.get("browser_evidence")
-    required = ("page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
-    if not isinstance(evidence, dict) or evidence.get("provider") != "BOX_BY_SIMULAR":
-        raise ValueError(f"{group}/{name}: Box browser evidence object/provider is required")
-    if evidence.get("capture_method") not in ("BROWSER_FETCH", "BROWSER_SNAPSHOT"):
-        raise ValueError(f"{group}/{name}: unsupported Box browser capture method")
-    if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
-        raise ValueError(f"{group}/{name}: Box browser evidence is missing required fields")
-    digest = hashlib.sha256(evidence["page_text"].encode("utf-8")).hexdigest()
-    if digest != evidence["page_text_sha256"]:
-        raise ValueError(f"{group}/{name}: Box page_text SHA-256 mismatch")
-    if evidence["page_url"] != raw.get("source_url") or evidence["page_title"] != raw.get("page_title"):
-        raise ValueError(f"{group}/{name}: Box evidence URL/title mismatch")
-    if evidence["row_text"] != raw.get("observed_row_text") or evidence["row_text"] not in evidence["page_text"]:
-        raise ValueError(f"{group}/{name}: Box dated row text is not present verbatim in page_text")
-    box_time = datetime.fromisoformat(evidence["captured_at_utc"].replace("Z", "+00:00"))
-    if box_time.tzinfo is None or box_time.astimezone(timezone.utc) > captured.astimezone(timezone.utc) + timedelta(minutes=5):
-        raise ValueError(f"{group}/{name}: invalid Box evidence capture timestamp")
-    if raw.get("observed_date") != raw.get("target_date"):
-        raise ValueError(f"{group}/{name}: Box historical row date must equal target_date")
-    return digest
-
-
-def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
-    if bundle.get("report_date") != report_date:
-        raise ValueError("web observation bundle report_date mismatch")
-    trading_date = data.get("trading_date")
-    if bundle.get("trading_date") != trading_date:
-        raise ValueError("web observation bundle trading_date mismatch")
-    captured_text = bundle.get("captured_at_utc")
-    if not captured_text:
-        raise ValueError("web observation bundle captured_at_utc missing")
-    captured = datetime.fromisoformat(captured_text.replace("Z", "+00:00"))
-    now = datetime.now(timezone.utc)
-    if captured.tzinfo is None:
-        raise ValueError("web observation capture timestamp must be timezone-aware")
-    age = now - captured.astimezone(timezone.utc)
-    # Historical close observations remain valid after capture when report/trading dates and each row are exact.
-    # Allow the full report-production day; exact identities, target dates and row values remain mandatory.
-    if age < timedelta(minutes=-5) or age > timedelta(hours=24):
-        raise ValueError("web observation bundle is stale or future-dated")
-
-    expected = expected_sources(data)
-    incoming = bundle.get("observations") or []
-    by_key = {(row.get("group"), row.get("name")): row for row in incoming}
-    if len(by_key) != 44 or len(incoming) != 44:
-        raise ValueError(f"expected 44 unique direct web observations, got {len(by_key)} unique / {len(incoming)} rows")
-    if set(by_key) != set(expected):
-        raise ValueError("direct web observations do not match exact 44 fixture identities")
-
-    normalized = []
-    for key in sorted(expected):
-        group, name = key
-        source = expected[key]
-        raw = dict(by_key[key])
-        method = raw.get("read_method")
-        if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
-            raw["browser_evidence_sha256"] = validate_box_browser_evidence(raw, captured, group, name)
-        # A successful page quote may be held in legacy "unreconciled" fields
-        # by a worker that attempted an unnecessary baseline comparison.
-        # Blank-first Runs have no prior quote to reconcile, so promote the
-        # same-run values directly while retaining source/date/identity checks.
-        if (
-            method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
-            and raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS"
-            and raw.get("source_page_fetched") is True
-            and raw.get("instrument_identity_status") == "VERIFIED"
-            and raw.get("field_mapping_status") == "VERIFIED"
-            and raw.get("observed_date") == raw.get("target_date")
-        ):
-            if raw.get("observed_value") is None and raw.get("observed_unreconciled_value") is not None:
-                raw["observed_value"] = raw["observed_unreconciled_value"]
-            if raw.get("observed_change") is None and raw.get("observed_unreconciled_change") is not None:
-                raw["observed_change"] = raw["observed_unreconciled_change"]
-            raw["preexisting_value_comparison"] = "NOT_PERFORMED_BLANK_INPUT"
-        approved_urls={source.get("url"),*(source.get("approved_primary_urls") or []),*(source.get("approved_backup_urls") or [])}
-        screenshot_only = (
-            raw.get("source_type") == "USER_PROVIDED_SCREENSHOT"
-            or raw.get("source_role") == "USER_SCREENSHOT"
-            or raw.get("read_method") == "USER_PROVIDED_SCREENSHOT"
-        )
-        if raw.get("source_url") not in approved_urls:
-            raise ValueError(f"{group}/{name}: source URL is not in the approved primary/backup list")
-        if screenshot_only:
-            # WR §2/§9: an identifiable current-conversation screenshot is direct
-            # evidence, not a browser-page read. It must bypass historical table
-            # header/reader-citation requirements while retaining date, identity,
-            # approved-source and field-level provenance checks.
-            if raw.get("observed_date") != raw.get("target_date"):
-                raise ValueError(f"{group}/{name}: screenshot date does not match target_date")
-            if not raw.get("instrument_identity") or not _identity_matches(group, name, raw.get("instrument_identity")):
-                raise ValueError(f"{group}/{name}: screenshot instrument identity is not matched")
-            screenshot_fields = raw.get("screenshot_fields") or {}
-            is_fg_screenshot = group == "risk" and name == "fear_greed"
-            value_key, change_key = ("score", "band") if is_fg_screenshot else ("close", "change_percent")
-            if value_key not in screenshot_fields or change_key not in screenshot_fields:
-                raise ValueError(f"{group}/{name}: screenshot must contain both required value and change fields")
-            value_field = str(screenshot_fields[value_key].get("field_name") or "")
-            change_field = str(screenshot_fields[change_key].get("field_name") or "")
-            if value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS:
-                raise ValueError(f"{group}/{name}: screenshot field labels are not supported")
-            raw["read_method"] = "USER_PROVIDED_SCREENSHOT"
-            method = "USER_PROVIDED_SCREENSHOT"
-            raw["read_status"] = "USER_PROVIDED_SCREENSHOT_CONFIRMED"
-            raw["source_type"] = "USER_PROVIDED_SCREENSHOT"
-            raw["source_role"] = "USER_SCREENSHOT"
-            raw["evidence_source_url"] = raw["source_url"]
-            raw["source_page_fetched"] = False
-            raw["provenance"] = "CURRENT_USER_PROVIDED_SCREENSHOT"
-            raw["instrument_identity_status"] = "VERIFIED"
-            raw["field_mapping_status"] = "VERIFIED"
-            raw["field_evidence"] = {
-                key: {
-                    "source_type": "USER_PROVIDED_SCREENSHOT",
-                    "source_url": raw["source_url"],
-                    "field_name": item.get("field_name"),
-                    "value": item.get("value"),
-                    "observed_date": raw.get("observed_date"),
-                    "quote_timestamp": item.get("quote_timestamp") or raw.get("screenshot_fields", {}).get("quote_timestamp"),
-                    "captured_at_utc": raw.get("captured_at_utc") or bundle.get("captured_at_utc")
-                }
-                for key, item in screenshot_fields.items() if isinstance(item, dict)
-            }
-            raw["observed_value_field"] = value_field
-            raw["observed_change_field"] = change_field
-            raw["observed_headers"] = [value_field, change_field]
-            raw["observed_row_text"] = raw.get("observed_row_text") or (
-                f'{raw.get("observed_date")} | {value_field}: {screenshot_fields[value_key].get("value")} | '
-                f'{change_field}: {screenshot_fields[change_key].get("value")}'
-            )
-        if group=="risk" and name=="fear_greed":
-            if method=="CNN_OFFICIAL_CURRENT_DASHBOARD" and raw.get("source_url") not in (source.get("approved_primary_urls") or []):
-                raise ValueError("CNN current dashboard must use an approved CNN official URL")
-            if method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE") and raw.get("source_url") not in (source.get("approved_backup_urls") or []):
-                raise ValueError("Fear & Greed historical-page fallback must use an approved provider backup URL")
-            if method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
-                raw["source_role"]="BACKUP_1" if "fgscore.com" in raw.get("source_url","") else "BACKUP_2"
-                raw["evidence_source_url"]=raw.get("source_url")
-            elif method=="CNN_OFFICIAL_CURRENT_DASHBOARD":
-                raw["source_role"]="PRIMARY"
-        if group=="risk" and name=="move" and method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
-            tradingview_url="https://www.tradingview.com/symbols/ICE-MOVE/"
-            if raw.get("source_url")==tradingview_url:
-                primary=raw.get("primary_attempt") or {}
-                if primary.get("source_url") != source.get("url"):
-                    raise ValueError("MOVE TradingView backup must include the exact Investing.com primary attempt URL")
-                if primary.get("read_status") not in ("TOOL_READ_FAILURE","SOURCE_NO_DATA"):
-                    raise ValueError("MOVE TradingView backup is allowed only after Investing.com TOOL_READ_FAILURE or SOURCE_NO_DATA")
-                if primary.get("target_date") != raw.get("target_date"):
-                    raise ValueError("MOVE Investing.com primary attempt must refer to the same target_date as the TradingView backup")
-                if primary.get("read_status")=="SOURCE_NO_DATA" and (primary.get("source_page_fetched") is not True or primary.get("observed_date") is not None):
-                    raise ValueError("MOVE SOURCE_NO_DATA primary attempt must prove the readable page had no target-date row")
-                if primary.get("read_status")=="TOOL_READ_FAILURE" and (primary.get("observed_value") is not None or primary.get("observed_change") is not None):
-                    raise ValueError("MOVE failed primary attempt cannot carry numeric observations")
-                if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and (not primary.get("web_reader_ref") or not isinstance(primary.get("web_line_start"),int) or not isinstance(primary.get("web_line_end"),int)):
-                    raise ValueError("MOVE TradingView backup requires cited evidence of the failed/missing Investing.com primary observation")
-                if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
-                    primary_evidence = primary.get("browser_evidence") or {}
-                    if primary_evidence.get("provider") != "BOX_BY_SIMULAR" or not primary_evidence.get("page_text_sha256") or not primary_evidence.get("row_text"):
-                        raise ValueError("MOVE TradingView backup requires Box browser evidence of the failed/missing Investing.com primary observation")
-                raw["source_role"]="BACKUP_1"
-                raw["evidence_source_url"]=tradingview_url
-                raw["source_type"]="TRADINGVIEW_HISTORICAL_PAGE"
-            elif raw.get("source_url") != source.get("url"):
-                raise ValueError("MOVE source URL must be the pinned Investing.com primary or the exact approved TradingView backup")
-        target_date = raw.get("target_date")
-        try:
-            from datetime import date as _date
-            target_day = _date.fromisoformat(str(target_date))
-            report_day = _date.fromisoformat(report_date)
-        except ValueError as exc:
-            raise ValueError(f"{group}/{name}: target_date must be an ISO date") from exc
-        if target_day > report_day:
-            raise ValueError(f"{group}/{name}: target_date cannot be later than report_date")
-        tool_read_failure = raw.get("read_status") == "TOOL_READ_FAILURE"
-        if raw.get("read_status") not in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE") and raw.get("observed_date") != target_date:
-            raise ValueError(f"{group}/{name}: observed date mismatch")
-        if not tool_read_failure and (raw.get("page_title") is None or not str(raw.get("page_title")).strip()):
-            raise ValueError(f"{group}/{name}: page title missing")
-        if not tool_read_failure and (not raw.get("instrument_identity") or not _identity_matches(group, name, raw.get("instrument_identity"))):
-            raise ValueError(f"{group}/{name}: instrument identity not independently matched")
-        if tool_read_failure:
-            raw["observed_date"] = None
-            raw["page_title"] = str(raw.get("page_title") or "頁面讀取失敗")
-            raw["instrument_identity"] = str(raw.get("instrument_identity") or source.get("instrument_identity") or source.get("name") or name)
-            raw["observed_value_field"] = str(raw.get("observed_value_field") or "")
-            raw["observed_change_field"] = str(raw.get("observed_change_field") or "")
-            raw["observed_headers"] = list(raw.get("observed_headers") or [])
-            raw["observed_row_text"] = str(raw.get("observed_row_text") or "")
-
-        if screenshot_only:
-            # Screenshot fields were checked against WR labels above; do not
-            # require page-only columns or web-reader line citations.
-            pass
-        elif method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
-            value_field = raw.get("observed_value_field")
-            change_field = raw.get("observed_change_field")
-            headers = set(raw.get("observed_headers") or [])
-            tool_read_failure = raw.get("read_status") == "TOOL_READ_FAILURE"
-            if not tool_read_failure and (value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS):
-                raise ValueError(f"{group}/{name}: invalid historical table field mapping")
-            if not tool_read_failure and (value_field not in headers or change_field not in headers):
-                raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
-            if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
-                raise ValueError(f"{group}/{name}: direct web reader citation and source line range are required")
-            if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (raw.get("web_line_start") < 0 or raw.get("web_line_end") < raw.get("web_line_start")):
-                raise ValueError(f"{group}/{name}: invalid direct web reader source line range")
-            row_text = str(raw.get("observed_row_text") or "")
-            if group == "risk" and name == "fear_greed" and not tool_read_failure:
-                if source.get("source_role") not in ("BACKUP_1", "BACKUP", "SECONDARY"):
-                    raise ValueError("CNN Fear & Greed web-page fallback is allowed only when fixture pins an explicit backup source")
-                if value_field != "Score" or change_field != "Band":
-                    raise ValueError("Fear & Greed backup must map Score and Band columns")
-                if raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS":
-                    from datetime import date as _date
-                    _d = _date.fromisoformat(target_date)
-                    date_markers = (
-                        target_date,
-                        _d.strftime("%b %d, %Y"),
-                        f"{_d.strftime('%b')} {_d.day}, {_d.year}",
-                        _d.strftime("%B %d, %Y"),
-                        f"{_d.strftime('%B')} {_d.day}, {_d.year}",
-                        f"{_d.year}年{_d.month}月{_d.day}日",
-                        f"{_d.year}/{_d.month}/{_d.day}",
-                    )
-                    if not any(marker in row_text for marker in date_markers):
-                        raise ValueError("Fear & Greed backup row does not contain the target date")
-                elif raw.get("read_status") == "SOURCE_NO_DATA":
-                    if raw.get("observed_value") is not None or raw.get("observed_change") is not None:
-                        raise ValueError("Fear & Greed SOURCE_NO_DATA cannot carry an undated score or band")
-                    if not row_text.strip():
-                        raise ValueError("Fear & Greed SOURCE_NO_DATA requires an explanation of the missing dated reading")
-                else:
-                    raise ValueError("Fear & Greed backup must be a dated historical row or explicit SOURCE_NO_DATA")
-            elif raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS":
-                from datetime import date as _date
-                _d = _date.fromisoformat(target_date)
-                date_markers = (target_date, _d.strftime("%b %d, %Y"), _d.strftime("%B %d, %Y"),
-                                f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}/{_d.month}/{_d.day}")
-                if not any(marker in row_text for marker in date_markers):
-                    raise ValueError(f"{group}/{name}: source row text does not contain target date")
+            "instrument_identity": observ
+[... 20000 bytes omitted ...]
+tain target date")
             elif raw.get("read_status") in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE"):
                 if raw.get("observed_value") is not None or raw.get("observed_change") is not None:
                     raise ValueError(f"{group}/{name}: no-data/closed/update-pending/read-failure row cannot carry numeric observations")
@@ -701,11 +426,22 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
     for row in normalized:
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     verified = sum(1 for row in normalized if row["status"] == "VERIFIED")
+    capture_methods = {row.get("read_method") for row in normalized if row.get("read_method")}
+    if capture_methods == {"BOX_BROWSER_DIRECT_HISTORICAL_PAGE"}:
+        bundle_capture_method = "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"
+    elif "BOX_BROWSER_DIRECT_HISTORICAL_PAGE" in capture_methods and capture_methods.issubset({
+        "BOX_BROWSER_DIRECT_HISTORICAL_PAGE", "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+    }):
+        bundle_capture_method = "MIXED_DIRECT_BROWSER_OBSERVATIONS"
+    elif capture_methods.issubset({"CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "CNN_OFFICIAL_CURRENT_DASHBOARD"}):
+        bundle_capture_method = "CHATGPT_DIRECT_WEB_PAGE_READ"
+    else:
+        bundle_capture_method = "MIXED_DIRECT_OBSERVATIONS"
     return {
         "schema_version": "1.0",
         "report_date": report_date,
         "trading_date": trading_date,
-        "capture_method": "CHATGPT_DIRECT_WEB_PAGE_READ",
+        "capture_method": bundle_capture_method,
         "capture_session": bundle.get("capture_session", "TAC-CHATGPT-WEB-READ"),
         "captured_at_utc": captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
         "status_counts": counts,
@@ -774,3 +510,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+[exit status 0]
