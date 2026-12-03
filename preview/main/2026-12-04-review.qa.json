@@ -348,6 +348,34 @@
       },
       "html_sha256": "d4fb95cbf58ed76b22ee50228fe8e110fde801aa509b6ba0cc96d9366858b2ae",
       "html_git_blob_sha": "0e3d66f00968a6d5387880de903b193ba9390a0a"
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "依 MASTER WR 與 weekday mother template 的圖釘評論規則修正",
+      "scope": [
+        "美股觀察",
+        "亞股觀察",
+        "歐股觀察",
+        "產業觀察",
+        "債券觀察",
+        "匯率觀察",
+        "原油觀察",
+        "貴金屬觀察",
+        "市場情緒核心解讀"
+      ],
+      "qa": [
+        "移除圖釘評論中的漲跌幅重述",
+        "改為市場結構／可能傳導／後續情境／投資應對",
+        "修正產業、債券、匯率、商品評論沿用 10/27 舊日期的問題",
+        "不將無證據的單日變動歸因於單一事件"
+      ],
+      "validation": {
+        "all_nine_comment_nodes_found": true,
+        "change_percent_mentions_in_comment_nodes": 0,
+        "stale_10_27_dates_in_comment_nodes": 0
+      },
+      "html_sha256": "dd8ad0c7d74db33f13105f96fd90340f01f244720a7cd42e2a0ce57b96580208",
+      "html_git_blob_sha": "df3baa847004de412bc6fb9faea6f0519ec3531e"
     }
   ]
 }
