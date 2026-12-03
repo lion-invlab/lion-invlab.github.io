@@ -172,7 +172,7 @@ def main():
         "--input",str(web_bundle.relative_to(ROOT)),
         "--cnn-observation",str(cnn_observation.relative_to(ROOT)),
         "--output",str(observations_path.relative_to(ROOT))])
-    input_mode="RUN_SCOPED_CHATGPT_WEB_OBSERVATIONS"
+    input_mode="RUN_SCOPED_BROWSER_OBSERVATIONS"
     manifest=run([sys.executable,str(RUNNER/"build_market_source_verification_manifest.py"),
         "--data",str(fixture_path.relative_to(ROOT)),"--report-date",report_date,
         "--observations",str(observations_path.relative_to(ROOT)),
