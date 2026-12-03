@@ -118,6 +118,8 @@ class Box44IntegrationTests(unittest.TestCase):
         }]
 
         normalized = validate_bundle(data, bundle["report_date"], bundle)
+        self.assertEqual(normalized["capture_method"], "MIXED_DIRECT_BROWSER_OBSERVATIONS")
+        self.assertEqual(normalized["capture_session"], bundle.get("capture_session", "TAC-BOX-BROWSER"))
         observations = {(row["group"], row["name"]): row for row in normalized["observations"]}
         manifest = build_manifest(data, bundle["report_date"], observations)
 
