@@ -679,7 +679,12 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                     if not isinstance(attempt.get(field), str) or not attempt[field].strip():
                         raise ValueError(f"{group}/{name}: attempt {index} requires {field}")
             final_attempt = attempts[-1]
-            for field in ("source_url", "read_status", "observed_date", "web_reader_ref"):
+            match_fields = ("source_url", "read_status", "observed_date")
+            if raw.get("read_method") == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
+                match_fields += ("web_reader_ref",)
+            elif raw.get("read_method") == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
+                match_fields += ("browser_evidence",)
+            for field in match_fields:
                 if final_attempt.get(field) != raw.get(field):
                     raise ValueError(f"{group}/{name}: top-level {field} must match the final attempt")
             raw["attempt_count"] = len(attempts)
