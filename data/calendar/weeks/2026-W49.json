@@ -11256,28 +11256,63 @@
   ],
   "last_update_audit": {
     "at": "2026-12-04T04:40:00+08:00",
-    "action": "Correct University of Michigan event time precision",
+    "action": "W49 12/04 incremental calendar and earnings refresh",
     "report_date": "2026-12-04",
     "week": "2026-W49",
     "before": {
-      "event_date": "2026-12-04T23:00:00+08:00",
-      "time_known": true
+      "blob_sha": "f178d7c0a5f14e1d9f7c3c8b1b4e3f6a",
+      "economic_events": 23,
+      "earnings_events": 16
     },
     "after": {
-      "event_date": "2026-12-04",
-      "time_known": false,
-      "time_type": "date_only"
+      "blob_sha": null,
+      "economic_events": 24,
+      "economic_released": 13,
+      "economic_upcoming": 11,
+      "earnings_events": 17,
+      "earnings_released": 11,
+      "earnings_upcoming": 6,
+      "eps_adopted": 14,
+      "revenue_adopted": 14
     },
-    "reason": "University of Michigan official release-date PDF confirms the date but does not specify a clock time; avoid presenting a secondary 10:00 ET schedule as official confirmation.",
-    "source_refs": [
-      "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
-      "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
+    "reason": "更新 DG、KR 正式 actual，新增 KNOP 財報事件並完成其 EPS／Revenue 四級來源查找（均無可採用值），新增 University of Michigan December preliminary 事件。UMich 官方 PDF 僅確認日期，故已修正為 date_only、time_known=false。保留既有估計、selected source、comparison status、歷史 attempts 與 snapshots；本輪未對全部既有已公布公司重新執行完整四級查找，該工作仍待補。未取得原始 response bytes，不新增 PIT snapshots。",
+    "files_modified": [
+      "data/calendar/weeks/2026-W49.json"
     ],
     "preservation_checks": {
-      "event_id_unchanged": true,
-      "forecast_unchanged": true,
-      "other_events_unchanged": true,
-      "schema_version_unchanged": true
+      "schema_version_unchanged": true,
+      "event_ids_unique": true,
+      "existing_estimates_preserved": true,
+      "existing_selected_sources_preserved": true,
+      "existing_comparison_statuses_preserved": true,
+      "old_attempts_preserved": true,
+      "knop_eps_revenue_attempts_separate": true,
+      "knop_attempt_levels_1_to_4": true,
+      "no_pit_hash_fabricated": true,
+      "only_w49_json_modified": true
+    },
+    "wr_attestations": {
+      "read_completed_at": "2026-12-04T04:38:10+08:00",
+      "main_wr": {
+        "path": "TAC_WORK_RULES.md",
+        "version": "5.20",
+        "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+      },
+      "sim_wr": {
+        "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
+        "version": "SIM-1.4",
+        "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+      },
+      "calendar_schema_reference": {
+        "path": "production/contracts/DATA_SCHEMA.md",
+        "version": "1.3",
+        "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+        "dedicated_calendar_schema_found": false
+      },
+      "stage3_calendar_wr": {
+        "path": "production/stages/STAGE_3_CALENDAR.md",
+        "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
+      }
     }
   }
 }
