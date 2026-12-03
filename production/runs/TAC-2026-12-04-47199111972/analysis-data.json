@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "report_date": "2026-12-04",
+  "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "research_bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38",
+  "summary_points": [
+    {
+      "label": "景氣",
+      "text": "美國需求尚具韌性：服務業 PMI 升至 55.8、工廠訂單月增 1.0%，初領失業金降至 18.1 萬；但服務業就業分項跌破 50，顯示企業活動與聘僱動能並不同步。"
+    },
+    {
+      "label": "政策",
+      "text": "FedWatch 對 12 月 9 日會議的主定價為升息一碼 95.3%，升息兩碼 4.7%；現行利率區間為 3.75%–4.00%。需求數據偏強、服務業價格仍高，令利率與美元維持估值壓力。"
+    },
+    {
+      "label": "市場",
+      "text": "美股收盤分化，半導體指數大漲但道瓊與小型股偏弱；同時 AI 晶片出口審查、後量子資安遷移及亞洲能源供應風險提高產業分化。策略上保留獲利核心、避免追逐單日強勢，等待市場廣度與政策條件確認。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "美國服務業景氣回升，但就業轉弱、價格壓力仍高",
+      "summary": "ISM 11 月服務業 PMI 升至 55.8，較 10 月 54.5 回升 1.3 點，已連續第 29 個月處於擴張區間；新訂單升至 61.9、商業活動 59.4，需求動能明顯。不過就業指數降至 48.9，重新落入收縮，價格指數雖降至 68.5，仍代表多數產業成本上漲。這不是單純的需求過熱或降溫，而是需求強、聘僱偏弱、價格仍黏著的組合。",
+      "source": "Institute for Supply Management",
+      "url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/nmi/wong202611svcs.pdf",
+      "published_at": "2026-12-03T10:00:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "總體經濟"
+    },
+    {
+      "title": "美國初領失業金降至 18.1 萬，低於市場預期",
+      "summary": "截至 11 月 28 日當週初領失業救濟金為 181,000 人，較前週修正後的 191,000 人減少 10,000 人，也低於市場預估的 192,000 人；四週平均降至 194,000 人。初領數據顯示裁員尚未明顯擴大，與服務業 PMI 就業分項跌破 50 的訊號形成分歧，單週數據不足以證明勞動市場重新加速，仍需觀察續領及非農就業。",
+      "source": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261749.pdf",
+      "published_at": "2026-12-03T08:30:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "勞動市場"
+    },
+    {
+      "title": "美國 10 月工廠訂單成長 1.0%，優於預期",
+      "summary": "美國 10 月製造業新訂單月增 1.0%，高於路透調查預估的 0.4%；9 月增幅上修至 2.0%。需求由汽車與機械訂單帶動，顯示企業設備及製造需求仍具韌性。工廠訂單與 ISM 服務業新訂單同向偏強，支持經濟活動尚未快速降溫；但若需求強度延續至價格端，將降低市場對快速寬鬆的期待。",
+      "source": "Reuters",
+      "url": "https://ca.finance.yahoo.com/news/us-factory-orders-beat-expectations-153127676.html",
+      "published_at": "2026-12-03T10:31:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "企業投資／製造業"
+    },
+    {
+      "title": "美國資安機關要求加速後量子密碼轉型，科技業共同響應",
+      "summary": "Reuters 指出，美國國安機關與大型科技公司要求政府、企業及金融機構加速採用後量子密碼標準，原因是前沿 AI 研究揭露部分現行密碼系統的安全性可能受到影響。官方並未公開具體受影響演算法，也未宣稱目前已能大規模破解加密資料；NSA 的重點是提前盤點與遷移，降低長期資料遭「先蒐集、後解密」的風險。",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/commodities-news/morning-bid-online-insecurity-5063991",
+      "published_at": "2026-12-03T06:40:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "資安政策／金融基礎設施"
+    },
+    {
+      "title": "美國國會追查輝達晶片出口管制，H200 對中銷售條件受關注",
+      "summary": "Reuters 報導指出，眾院委員會資料顯示，阿里巴巴與字節跳動曾對美方擬定的輝達 H200 對中銷售條件提供意見，輝達法務長再將相關意見轉交美國政府。報導尚未證明政府採納相關建議，也未代表新的出口禁令已生效；但事件凸顯晶片出口審查、跨境客戶盡職調查與企業治理仍是 AI 供應鏈的重要政策風險。",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+      "published_at": "2026-12-03T04:39:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "美中科技政策"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "輝達晶片出口條件再受國會檢視，阿里與字節曾提供意見",
+      "summary": "美國眾院委員會資料顯示，中國大型科技企業曾對 H200 對中銷售條件提出意見，相關意見經輝達法務長轉交美國政府。報導未證實美方採納，也未表示新限制已正式生效，但使出口審查、客戶識別與供應鏈追蹤成為投資人評估 AI 晶片需求時不可忽略的變數。",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+      "published_at": "2026-12-03T04:39:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "半導體／政策"
+    },
+    {
+      "title": "輝達 Mellanox 併購承諾再成焦點，中美監管壓力交錯",
+      "summary": "鉅亨網報導，美國議員稱輝達法務長在閉門作證中提及，2020 年收購 Mellanox 時曾涉及對中國監管條件的承諾；但具體條款、目前效力及其是否與未公開條件相同，仍未完全釐清。事件顯示輝達同時面臨美國出口管制與中國反壟斷監管的雙向壓力，不能將議員說法直接當成已確認違規。",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6679268",
+      "published_at": "2026-12-03T17:00:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "半導體／跨境監管"
+    },
+    {
+      "title": "Salesforce 財報優於預期，股價仍因下季展望疲弱下跌",
+      "summary": "Salesforce 第三季營收 116.3 億美元、調整後 EPS 4.14 美元，均高於市場預期；但第四季營收指引 121.4 億至 122.9 億美元，低於市場約 123.4 億美元預估，股價盤前一度下跌逾一成。市場焦點從單季 AI 產品成長轉向 AI 投資能否轉化為持續性營收與合約成長，反映軟體股估值對未來指引仍高度敏感。",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/why-is-salesforce-stock-sliding-today-93CH-5063731",
+      "published_at": "2026-12-03T04:11:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "企業財報／軟體"
+    },
+    {
+      "title": "Kroger 第三季 EPS 低於共識，營收大致符合預期",
+      "summary": "Kroger 公布第三季 GAAP EPS 1.11 美元，低於市場共識 1.16 美元；營收 348.74 億美元，略高於 345.60 億美元共識，約落在 1% 內的符合區間。公司指出線上零售與零售媒體仍有成長，並新增 20 億美元庫藏股授權；但同店銷售不含燃油僅增 0.1%，消費者日常支出仍呈現價格敏感與品類分化。",
+      "source": "The Kroger Co. via PR Newswire",
+      "url": "https://www.prnewswire.com/news-releases/kroger-reports-third-quarter-2026-results-and-updates-guidance-for-2026-302956067.html",
+      "published_at": "2026-12-03T06:45:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "零售／企業財報"
+    },
+    {
+      "title": "Dollar General 第三季獲利成長，銷售略低於市場預期",
+      "summary": "Dollar General 第三季營收約 111.33 億美元，年增 4.5%；稀釋 EPS 1.49 美元，年增 16.4%，高於市場預期約 1.41 美元。相較之下，營收略低於約 111.40 億美元共識；同店銷售成長 3.1%，顯示折扣零售需求仍有韌性，但家庭購買力、商品組合與關稅退款對毛利的影響仍需追蹤。",
+      "source": "Dollar General Corporation via Business Wire",
+      "url": "https://investor.wedbush.com/wedbush/article/bizwire-2026-12-3-dollar-general-corporation-reports-third-quarter-2026-results",
+      "published_at": "2026-12-03T06:50:00-05:00",
+      "timezone": "America/New_York",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "零售／企業財報"
+    },
+    {
+      "title": "比特幣因後量子密碼警示與市場去槓桿急跌",
+      "summary": "鉅亨網報導，比特幣在 12 月 3 日亞洲交易時段跌破 5.5 萬美元，市場將賣壓歸因於 NSA 後量子密碼轉型警示、升息疑慮及 ETF 資金流出等因素。官方聲明並未表示比特幣網路已遭破解，現階段應區分長期密碼遷移風險與當下實際資安入侵；價格急跌則反映槓桿部位與風險偏好快速收縮。",
+      "source": "鉅亨網新聞中心",
+      "url": "https://news.cnyes.com/news/id/6679441",
+      "published_at": "2026-12-03T18:23:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "加密資產／風險情緒"
+    },
+    {
+      "title": "美元指數創近 20 個月高點，日圓干預風險升高",
+      "summary": "鉅亨網報導，美元指數 12 月 3 日亞洲盤突破 105，最高觸及 105.09；美元兌日圓一度升至 161.47。市場將美元走強與美國經濟數據韌性及聯準會升息預期連結，日本官員則重申必要時會果斷採取行動。美元強勢可能壓抑非美貨幣與跨國企業換算收益，日圓則需同時評估利差與官方干預風險。",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6679244",
+      "published_at": "2026-12-03T15:09:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "外匯／央行政策"
+    },
+    {
+      "title": "歐股期貨漲跌互見，市場等待服務業與物價數據",
+      "summary": "歐洲主要股指期貨小幅分歧，市場等待歐元區服務業 PMI 終值及生產者物價數據。報導指出，前一交易日 STOXX 600 走高，國防類股提供支撐；美國科技股則受輝達監管疑慮影響。此一盤前資訊反映歐洲市場在景氣數據、國防支出與全球科技監管風險間重新平衡，並非已公布的 PMI 結果。",
+      "source": "優分析 UAnalyze／鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6679263",
+      "published_at": "2026-12-03T15:30:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "歐洲市場"
+    },
+    {
+      "title": "惠譽：AI 晶片管制可能改變亞洲資料中心融資條件",
+      "summary": "鉅亨網轉述惠譽觀點指出，美國對先進 AI 晶片與算力終端的出口管制，可能提高亞太資料中心專案的硬體交付與合規不確定性；高度依賴受管制晶片及中國客戶的新雲業者，融資與信用審查壓力較大。這是信用風險評估，不代表相關業者已違約或整體 AI 基建融資市場已凍結。",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6677919",
+      "published_at": "2026-12-03T18:33:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "AI 基建／信用風險"
+    },
+    {
+      "title": "亞洲 LNG 進口量年減，北亞現貨價格仍遠高於戰前",
+      "summary": "鉅亨網轉述 Kpler 船舶追蹤資料，亞洲 1 至 11 月 LNG 進口量年減 3.2%，北亞現貨價格約每百萬英熱單位 28.40 美元，仍約為 2 月底衝突前價格的 2.7 倍。荷姆茲海峽 LNG 出口雖有回升，仍低於衝突前水準；若供應恢復慢於冬季需求，能源成本可能持續壓抑亞洲進口國的企業利潤與通膨回落速度。",
+      "source": "優分析 UAnalyze／鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6679193",
+      "published_at": "2026-12-03T14:00:00+08:00",
+      "timezone": "Asia/Taipei",
+      "checked_at": "2026-12-04T05:37:10+08:00",
+      "category": "能源／亞洲供應"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美國政策風險集中在兩條線：一是先進 AI 晶片對中銷售及轉運監管，二是 AI 研究可能改變既有密碼系統風險評估。輝達法務長向國會說明 H200 銷售條件曾接收阿里巴巴、字節跳動等企業意見，顯示出口審查不只是商品清單，也涉及客戶盡職調查、境外雲端部署與政策制定程序；但目前報導尚未證明政府採納相關意見或新增禁令已生效。",
+        "NSA 與 ONCD、CISA 的後量子密碼聲明屬官方資安指引，要求國家安全系統加速遷移，並非已公布可立即破解商用加密或比特幣網路的證據。政治與地緣風險的市場傳導在於政府採購規格、企業資安支出、跨境算力與晶片合規成本；對亞洲供應鏈的影響仍須等待具體法規及執行細則。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜Nvidia lawyer says Chinese tech giants gave US government feedback on planned chip sale guardrails",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T04:39:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "NSA｜Immediate transition to post-quantum cryptography",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "NSA／ONCD／CISA｜Joint statement on recent cryptographic advances",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-02",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "AI 半導體產業的短期需求仍強，但跨境銷售與資料中心部署的合規成本正在提高。若 H200 銷售條件、終端客戶核驗及境外雲端追蹤擴大，影響可能由晶片供應商延伸至伺服器 OEM、雲端業者、資料中心營運商及融資方；新雲業者若高度依賴少數受管制晶片或中國客戶，可能面臨交付延遲、客戶集中與再融資條件收緊。",
+        "軟體業則呈現另一種 AI 估值檢驗：Salesforce 單季營收與調整後獲利優於預期，股價仍因下季指引及合約成長放緩疑慮承壓。市場開始要求 AI 投資轉化為可持續的訂閱、用量、剩餘履約義務與現金流，而非只看 AI 功能發布或合作公告。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網｜惠譽：AI 晶片管制重塑亞洲資料中心融資",
+          "url": "https://news.cnyes.com/news/id/6677919",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T18:33:00+08:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Investing.com｜Why is Salesforce stock sliding today?",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-salesforce-stock-sliding-today-93CH-5063731",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T04:11:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Reuters｜Nvidia H200 sale guardrails",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T04:39:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "美國需求數據仍偏強：ISM 服務業 PMI 由 54.5 升至 55.8，新訂單升至 61.9；10 月工廠訂單月增 1.0%，高於預估 0.4%；初領失業金降至 181,000 人，低於預估 192,000 人。相對地，服務業就業分項降至 48.9，顯示企業活動擴張並未同步轉化為更強聘僱。綜合判讀是需求韌性尚在、勞動市場局部降溫，而非經濟已全面轉弱。",
+        "通膨端仍有黏著性：ISM 服務業價格指數雖從 73.0 降至 68.5，但仍高於 50 且 17 個產業回報價格上升。Stage 2 FedWatch 顯示 12 月 9 日會議，現行目標區間為 3.75%–4.00%；頁面列示升息一碼至 4.00%–4.25% 的機率 95.3%，升息兩碼至 4.25%–4.50% 為 4.7%。頁面未列維持不變或降息的獨立機率，不能自行補成明示數字。依聯準會 10 月 28 日聲明核實現行區間後，兩個列示結果都屬升息情境；市場主定價為升息一碼，將使短端利率、美元與高估值資產折現率面臨壓力。"
+      ],
+      "sources": [
+        {
+          "label": "ISM｜November 2026 Services PMI report",
+          "url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/nmi/wong202611svcs.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T10:00:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "U.S. Department of Labor｜Weekly unemployment insurance claims",
+          "url": "https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261749.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T08:30:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Reuters｜US factory orders beat expectations in October",
+          "url": "https://ca.finance.yahoo.com/news/us-factory-orders-beat-expectations-153127676.html",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T10:31:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Federal Reserve｜October 28, 2026 FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-10-28T14:00:00-04:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股 12 月 3 日收盤呈現大型科技偏強、整體市場分化：標普 500 指數 7,406.34、上漲 0.07%；那斯達克綜合指數 24,773.02、上漲 0.34%；道瓊工業指數 51,156.46、下跌 0.20%；羅素 2000 指數下跌 0.04%。費城半導體指數上漲 3.90%，但 11 大產業 ETF 中科技 XLK 上漲 1.84%，通訊服務 XLC 下跌 1.76%、金融 XLF 下跌 1.08%，反映資金並非全面追逐風險。",
+        "利率與美元仍是估值約束：2 年期美債殖利率 4.877%（+1.1bp）、10 年期 5.089%（+1.3bp），美元指數 105.06（+0.21%）。VIX 18.47 小幅上升，CNN Fear & Greed 為 47／Neutral，且採核准備援頁；MOVE 仍待核實，不應推定利率波動已回落。商品呈現分化，WTI 與 Brent 分別下跌 3.15% 與 3.13%，黃金及白銀則上漲 2.44% 與 3.39%，顯示能源價格回落與避險需求並存。"
+      ],
+      "sources": [
+        {
+          "label": "鉅亨網｜美元指數創近 20 個月新高",
+          "url": "https://news.cnyes.com/news/id/6679244",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T15:09:00+08:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "AP｜How major US stock indexes fared Thursday 12/3/2026",
+          "url": "https://apnews.com/article/0db2db40f8cd6c091c4a099bd5dea407",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Stage 2｜Frozen market snapshot and source manifest",
+          "url": "https://github.com/lion-invlab/lion-invlab.github.io/blob/main/production/runs/TAC-2026-12-04-47199111972/report-data.json",
+          "status": "VERIFIED",
+          "published_at": "2026-12-04T05:25:04+08:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境：若 12 月 9 日 Fed 依市場主定價升息一碼，且服務業新訂單維持擴張、初領失業金未連續急降，保留獲利能見度較高的核心部位，但不追逐單日大漲的半導體；待標普 500、那斯達克與羅素 2000 的上漲廣度同步改善，再分批增加風險曝險。優先觀察 2 年期殖利率 4.877%、10 年期 5.089% 與美元指數 105.06 之後續變化，這些是本次收盤參考值，不是預設支撐或阻力。",
+        "風險情境：若後續服務業價格維持高檔、就業數據再度偏強，且 2 年期殖利率收盤高於本次 4.877%、美元指數高於 105.06，降低高估值、長久期及融資依賴較高的 AI／軟體曝險；若晶片出口審查擴大，優先檢查供應鏈跨境營收與資料中心客戶集中度。MOVE 缺少可核實收盤，暫不以其判斷利率波動方向。",
+        "嚴重情境：若國會或行政部門將目前的審查與政策討論轉化為具約束力、範圍擴大的晶片出口限制，並同時出現荷姆茲海峽 LNG／油輪運輸進一步中斷，或主要股指與半導體同步失守本次收盤區間，優先降低高 Beta 與槓桿部位、提高現金及流動性；目前沒有證據顯示上述嚴重情境已發生。",
+        "操作順序：先控制槓桿與集中度，再觀察 Fed 會議、非農就業及出口管制後續；AI 半導體只有在訂單、交付、客戶資本支出與自由現金流能互相印證時才分批加碼。若指引持續下修、合約負債／應收帳款增速超過營收，或融資利差惡化，停止加碼並重新評估投資假設。"
+      ],
+      "sources": [
+        {
+          "label": "ISM｜November 2026 Services PMI report",
+          "url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/nmi/wong202611svcs.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T10:00:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Reuters｜Nvidia H200 sale guardrails",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+          "status": "VERIFIED",
+          "published_at": "2026-12-03T04:39:00-05:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Stage 2｜Frozen market snapshot and source manifest",
+          "url": "https://github.com/lion-invlab/lion-invlab.github.io/blob/main/production/runs/TAC-2026-12-04-47199111972/report-data.json",
+          "status": "VERIFIED",
+          "published_at": "2026-12-04T05:25:04+08:00",
+          "checked_at": "2026-12-04T05:37:10+08:00"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-04T05:37:10+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "note": "已核對 NSA／ONCD／CISA 於 12/2 發布的後量子密碼指引。屬正式資安政策建議與系統遷移要求，並非已證實現行加密可被即時大規模破解；未查得本新聞窗口內新增的聯邦利率法規或已生效的新一輪廣泛制裁。"
+      },
+      {
+        "domain": "us_china",
+        "note": "已核對輝達 H200 對中銷售條件及國會聽證報導。阿里巴巴、字節跳動曾提供意見的說法來自國會委員會資料；尚未證實美方採納，也未等同新禁令生效。"
+      },
+      {
+        "domain": "geopolitics",
+        "note": "本窗口未查得中東、俄烏、台海或朝鮮半島新增且已核實的重大政策轉折。能源供應仍受既有荷姆茲海峽運輸受限影響，應視為持續性地緣風險，不把前一窗口的油輪事故當成本窗口新事件。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "note": "美國對先進 AI 晶片出口與終端用途的審查仍是政策討論及國會監督焦點；本窗口內報導未證明新的 MATCH 法案或其他出口限制已完成立法、生效。"
+      },
+      {
+        "domain": "major_economies",
+        "note": "已掃描日本、歐洲、中國及其他主要經濟體；本窗口內未發現足以改變主要經濟體政策路徑的新增已核實政治決策。歐洲股指期貨報導屬市場定價與經濟數據觀察，不視為政治政策變更。"
+      },
+      {
+        "domain": "energy_resources",
+        "note": "亞洲 LNG 1–11 月進口量年減 3.2%，北亞現貨價格仍約為衝突前 2.7 倍；荷姆茲海峽 LNG 出口雖回升但仍低於衝突前水準。這是供應與價格風險資料，尚不能推論本窗口發生新的全面能源中斷。"
+      }
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "title": "NSA 推動國安系統加速後量子密碼遷移",
+        "status": "official_guidance",
+        "finding": "NSA 要求國安系統營運者及供應商加速後量子密碼遷移，將逐步影響政府採購、金融及關鍵基礎設施的資安預算；官方未公開可立即大規模破解現行加密的證據。",
+        "sources": [
+          "https://www.investing.com/news/commodities-news/morning-bid-online-insecurity-5063991"
+        ]
+      },
+      {
+        "domain": "us_china",
+        "title": "輝達 H200 對中銷售條件接受國會檢視",
+        "status": "congressional_oversight",
+        "finding": "國會資料稱中國科技企業曾對美方擬定的 H200 銷售條件提供意見，輝達法務長再轉交政府；尚未證實政府採納，顯示晶片銷售客戶審查及境外算力部署仍有政策不確定性。",
+        "sources": [
+          "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758"
+        ]
+      },
+      {
+        "domain": "trade_sanctions",
+        "title": "AI 晶片出口管制仍處於國會監督與政策審查階段",
+        "status": "proposed_or_under_review",
+        "finding": "目前公開報導呈現的是國會詢問、行政部門條件討論及客戶盡職調查爭議，尚無證據顯示本窗口內有新的全面出口禁令正式生效；企業應先檢查客戶與終端用途，而非將提案視為既成法規。",
+        "sources": [
+          "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758"
+        ]
+      },
+      {
+        "domain": "energy_resources",
+        "title": "亞洲 LNG 進口減少，海峽出口仍低於衝突前水準",
+        "status": "ongoing_supply_constraint",
+        "finding": "船舶追蹤資料顯示亞洲 LNG 進口量下滑，北亞現貨價仍高於衝突前水準；這提高冬季能源成本與進口國通膨風險，但尚未證實本窗口出現新的全面航運中斷。",
+        "sources": [
+          "https://news.cnyes.com/news/id/6679193"
+        ]
+      }
+    ],
+    "no_material_change_note": "六領域均已完成掃描。除上述美國資安指引、晶片出口監督及既有能源供應限制外，本窗口未查得日本、歐洲、中國、俄烏、台海或朝鮮半島新增且已核實、足以改變市場政策路徑的重大政治事件；不以傳聞補足。"
+  },
+  "core_observation": {
+    "heading": "盤面觀察重點",
+    "text": "以需求韌性、利率定價、科技政策與市場廣度四項訊號確認風險是否擴散。",
+    "points": [
+      {
+        "label": "需求與就業",
+        "text": "ISM 服務業新訂單 61.9、初領 181K 偏強，但服務業就業 48.9 跌破 50；觀察後續非農是否確認勞動市場降溫。"
+      },
+      {
+        "label": "利率與美元",
+        "text": "2 年期殖利率 4.877%、10 年期 5.089%、DXY 105.06；若後續收盤續高，先降低長久期及高估值曝險。"
+      },
+      {
+        "label": "AI 政策",
+        "text": "輝達 H200 出口審查仍處國會監督與政策討論；若形成具約束力規則，重新評估晶片、雲端及資料中心供應鏈。"
+      },
+      {
+        "label": "市場廣度",
+        "text": "費半 +3.90% 但羅素 2000 -0.04%、XLC -1.76%；待中小型股及更多產業跟漲，再確認風險偏好擴散。"
+      }
+    ]
+  },
+  "observation": [
+    "需求與就業：ISM 新訂單強、服務業就業分項轉弱，等待非農確認。",
+    "利率與美元：關注 2 年期殖利率與 DXY 是否延續本次收盤上行。",
+    "AI 政策：追蹤國會監督是否轉化為正式出口限制及終端用途規範。",
+    "市場廣度：觀察羅素 2000 與非科技產業是否跟上半導體反彈。"
+  ],
+  "key_levels": {},
+  "market_comments": {
+    "stance": "保留核心、控制高估值與槓桿曝險，等待利率及市場廣度確認。",
+    "risk": "Fed 升息定價、晶片出口管制、AI 資安遷移成本及亞洲 LNG 供應風險。",
+    "invalidations": "若服務業新訂單轉弱且就業同步惡化，需重新評估景氣韌性；若出口限制正式生效或能源運輸再受阻，應優先降低高 Beta 與融資依賴部位。"
+  },
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "news_cutoff_taipei": "2026-12-04T05:25:04+08:00",
+  "news_window_taipei": "2026-12-03 12:00 至 2026-12-04 05:25（Asia/Taipei）"
+}
