@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "stage": "STAGE_2_MARKET",
+  "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "stage1_fixture_sha256": "8f7aad4ce9ddd8601fae91b96ed495be027fb26563f0ca1322f1491837205699",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_2",
+    "wr_path": "production/stages/STAGE_2_MARKET.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 21033,
+    "rules_text_loaded": true
+  },
+  "fedwatch_status": "VERIFIED",
+  "fedwatch_observation_sha256": "6c5379356ca4bd8d9d07a657d2a40e4e3061a0647b6ac160f54fa1a96912e493",
+  "fedwatch_target_meeting": "2026-12-09",
+  "report_date": "2026-12-04",
+  "trading_date": "2026-12-03",
+  "input_mode": "RUN_SCOPED_BROWSER_OBSERVATIONS",
+  "concurrency": 4,
+  "timeout_ms": 15000,
+  "elapsed_seconds": 0.306,
+  "stage2_handoff": {
+    "status": "PARTIAL",
+    "run_id": "TAC-2026-12-04-47199111972",
+    "report_date": "2026-12-04",
+    "trading_date": "2026-12-03",
+    "receipt_path": "production/runs/TAC-2026-12-04-47199111972/stage2-market-snapshot-receipt.json",
+    "receipt_sha256": "00eeba041fb7ec83aaa50a0aad967fbbf56f8cae8037ca83ebaa3470c48d1542"
+  },
+  "web_observation_bundle_sha256": "17a1124a062ba806b8ed642e150e2cad35c22fa96f59366fa00d495a26cea1df",
+  "cnn_observation_sha256": "58769c4340738721d5b52b66422f6dc9f2f720dc0a063714379482864f82a8e5",
+  "historical_page_read_count": null,
+  "screenshot_only_count": null,
+  "mixed_field_count": null,
+  "status_counts": {
+    "VERIFIED": 43,
+    "OBSERVED_PENDING_VALIDATION": 1
+  },
+  "verified_count": 43,
+  "pending_count": 1,
+  "closed_count": 0,
+  "market_status_counts": {
+    "VERIFIED": 42,
+    "BACKUP_VERIFIED": 1,
+    "SOURCE_NO_DATA": 1
+  },
+  "chart3_handoff": {
+    "status": "APPENDED",
+    "report_date": "2026-12-04",
+    "observation_date": "2026-12-03",
+    "close": 7406.34,
+    "source_name": "Investing.com｜S&P 500 歷史資料頁",
+    "source_url": "https://www.investing.com/indices/us-spx-500-historical-data",
+    "observed_at": "2026-12-04T05:11:03.137000+08:00",
+    "ledger_sha256": "602300ea8d291cbb5a1cfc9e2c6a4f05f9b95ef630beb76b5ee191bf4411bd5d",
+    "output": "data/tac-chart3/sp500_daily_increment.jsonl",
+    "ledger_path": "data/tac-chart3/sp500_daily_increment.jsonl"
+  },
+  "outputs": {
+    "report-data.json": {
+      "path": "production/runs/TAC-2026-12-04-47199111972/report-data.json",
+      "sha256": "725eea19210894c829ab1e165843930e777f8f19ba9baed8efc274aec7abf57d"
+    },
+    "market-history-browser-observations.json": {
+      "path": "production/runs/TAC-2026-12-04-47199111972/market-history-browser-observations.json",
+      "sha256": "6339770624bc0828690edbe234405085e3cfde7ab3eaddf3e7ea63248f614106"
+    },
+    "market-source-verification-manifest.json": {
+      "path": "production/runs/TAC-2026-12-04-47199111972/market-source-verification-manifest.json",
+      "sha256": "b0c804f9e386af8228202cd9180b7778e7a7cc11014a2973d8b0785b9aef6736"
+    },
+    "stage2-market-snapshot-receipt.json": {
+      "path": "production/runs/TAC-2026-12-04-47199111972/stage2-market-snapshot-receipt.json",
+      "sha256": "00eeba041fb7ec83aaa50a0aad967fbbf56f8cae8037ca83ebaa3470c48d1542"
+    },
+    "sp500_daily_increment.jsonl": {
+      "path": "data/tac-chart3/sp500_daily_increment.jsonl",
+      "sha256": "602300ea8d291cbb5a1cfc9e2c6a4f05f9b95ef630beb76b5ee191bf4411bd5d"
+    },
+    "run-state.json": {
+      "path": "production/runs/TAC-2026-12-04-47199111972/run-state.json",
+      "sha256": "56a1b303a1709d64e53add76099d09939981370a1e7774dca552b08eeb7ba74e"
+    }
+  },
+  "run_state": {
+    "state_version": 16,
+    "stage2_status": "PARTIAL",
+    "next_stage": "STAGE_3"
+  }
+}
