@@ -33,9 +33,15 @@ def build_payload(data:dict)->dict:
     method=str(source.get("read_method") or source.get("evidence_method") or "")
     allowed=("USER_PROVIDED_SCREENSHOT","MIXED_SCREENSHOT_AND_HISTORICAL_PAGE",
              "PLAYWRIGHT_RENDERED_HISTORY_TABLE","CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
-             "HISTORICAL DATA TABLE")
+             "BOX_BROWSER_DIRECT_HISTORICAL_PAGE","HISTORICAL DATA TABLE")
     if not any(x in method.upper() for x in allowed):
         raise ValueError(f"S&P 500 evidence method is not an approved current-run observation: {method!r}")
+    if method.upper()=="BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
+        browser_sha=str(source.get("browser_observation_record_sha256") or "")
+        if not re.fullmatch(r"[a-f0-9]{64}",browser_sha):
+            raise ValueError("Box S&P 500 evidence must retain the normalized browser observation SHA-256")
+        if source.get("source_page_fetched") is not True or source.get("read_status")!="PAGE_CONTENT_READ_SUCCESS":
+            raise ValueError("Box S&P 500 evidence must be a successful direct historical-page read")
     observed_at=source.get("checked_at_tw") or source.get("screenshot_observation_applied_at")
     if not observed_at:
         raise ValueError("S&P 500 actual observation timestamp is required")
@@ -70,3 +76,4 @@ def main():
         "observed_at":result["record"]["observed_at"],"ledger_sha256":result["ledger_sha256"],
         "output":args.output},ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
+[exit status 0]
