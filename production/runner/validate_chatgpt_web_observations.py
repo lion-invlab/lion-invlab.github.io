@@ -242,7 +242,7 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
 def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, name: str) -> str:
     """Validate auditable Box browser evidence without inventing Web Reader citations."""
     evidence = raw.get("browser_evidence")
-    required = ("session_id", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
+    required = ("page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
     if not isinstance(evidence, dict) or evidence.get("provider") != "BOX_BY_SIMULAR":
         raise ValueError(f"{group}/{name}: Box browser evidence object/provider is required")
     if evidence.get("capture_method") not in ("BROWSER_FETCH", "BROWSER_SNAPSHOT"):
@@ -661,7 +661,8 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             raw["finished_at_utc"] = captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
         if not raw.get("finished_at_tw"):
             raw["finished_at_tw"] = captured.astimezone(timezone(timedelta(hours=8))).isoformat()
-        raw["capture_session"] = bundle.get("capture_session", "TAC-CHATGPT-WEB-READ")
+        default_capture_session = "TAC-BOX-BROWSER" if raw.get("read_method") == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE" else "TAC-CHATGPT-WEB-READ"
+        raw["capture_session"] = bundle.get("capture_session", default_capture_session)
         raw["prior_observation_reused"] = False
         attempts = raw.get("attempts")
         if attempts is None:
