@@ -5,8 +5,8 @@
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
   "created_at": "2026-11-28T04:30:42+08:00",
-  "updated_at": "2026-12-03T05:32:38+08:00",
-  "source_report_date": "2026-12-03",
+  "updated_at": "2026-12-04T04:38:10+08:00",
+  "source_report_date": "2026-12-04",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -731,6 +731,36 @@
         "data_unit": "千人；%",
         "data_reference": "Statistics Canada Labour Force Survey November 2026",
         "time_known": true
+      },
+      {
+        "id": "current-us-umich-sentiment-202612",
+        "event_date": "2026-12-04T23:00:00+08:00",
+        "region": "美國",
+        "event_name": "密西根大學 12 月消費者信心指數初值",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "TAC 4 星：消費者信心與通膨預期可影響美國消費前景及聯準會政策定價。",
+        "previous": "11 月終值 51.5",
+        "forecast": "53.1（Investing.com；12/4 發布前頁面預期）",
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "信心及通膨預期若同步回升，可能支持消費韌性並影響利率預期；若走弱則需留意家庭需求降溫。",
+        "source": {
+          "name": "University of Michigan Surveys of Consumers｜2026 Release Dates",
+          "url": "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
+          "publisher": "University of Michigan",
+          "published_at": null,
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "官方發布日程列明 December Prelim 於 12/4；官方 PDF 未列精確時刻，10:00 ET 時刻由既有發布慣例／次級日程核對，故以 10:00 ET（台灣 23:00）記錄。Investing.com 12/4 頁列 forecast 53.1、previous 51.5。",
+          "secondary_refs": [
+            "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320",
+            "https://kairotick.com/calendar/consumer-sentiment.html"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "指數點",
+        "data_reference": "University of Michigan Surveys of Consumers December 2026 Preliminary"
       }
     ],
     "earnings": [
@@ -2716,9 +2746,9 @@
         "id": "current-kr-20261203",
         "company": "The Kroger Co.",
         "ticker": "KR",
-        "event_date": "2026-12-03T21:00:00+08:00",
-        "session": null,
-        "status": "upcoming",
+        "event_date": "2026-12-03T19:45:00+08:00",
+        "session": "before_open",
+        "status": "released",
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 4 星：The Kroger Co. 為美國上市重要公司，財報可觀察 食品零售與超市 需求、營運與現金流。",
@@ -2726,18 +2756,18 @@
         "industry": "食品零售與超市",
         "reporting_period": "Q3 FY2026（截至 2026-11-07）",
         "time_known": true,
-        "time_type": "call_time",
+        "time_type": "release_time",
         "eps_basis": null,
         "eps_estimate": 1.16,
-        "eps_actual": null,
+        "eps_actual": 1.11,
         "revenue_estimate": 34560,
-        "revenue_actual": null,
+        "revenue_actual": 34874,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "USD millions",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未到官方公告時點，待公告後更新 actual。EPS 預期已依 First Available Wins 選源；來源未完整揭露 methodology，僅作來源數值比較。Revenue 預期已依 First Available Wins 選源；來源未完整揭露 definition，已保留單位與口徑註記。 未在本次變更中重算 Beat／Miss／Inline；比較狀態維持原值。",
+        "financial_judgment": "已公布 Q3 FY2026：diluted EPS 1.11 USD；net sales USD 34,874M。保留既有公告前共識與來源；本輪未重算 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
@@ -2765,7 +2795,7 @@
           "publisher": "The Kroger Co.",
           "notes": "官方公告確認公司名稱、交易代碼 KR、NYSE 上市資訊及財報日期。"
         },
-        "eps_actual_basis": null,
+        "eps_actual_basis": "Diluted earnings per share",
         "eps_estimate_basis": "Investing.com EPS Forecast；來源未揭露 GAAP／Adjusted／Basic／Diluted methodology",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -2775,15 +2805,15 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q3 FY2026（截至 2026-11-07）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q3 FY2026（截至 2026-11-07）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
         "eps_consensus_attempts": [
           {
@@ -2858,30 +2888,44 @@
           }
         ],
         "eps_estimate_period": "Q3 FY2026（截至 2026-11-07）",
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Net sales",
         "revenue_estimate_basis": "Investing.com Revenue Forecast；原始單位 USD billions；來源未進一步揭露 Revenue definition",
         "revenue_estimate_period": "Q3 FY2026（截至 2026-11-07）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": "電話會議 08:00 ET（台灣 12/3 21:00）；官方未在該公告明確標示財報發布時段",
+        "event_time": "財報發布 2026-12-03T06:45:00-05:00；原定電話會議 電話會議 08:00 ET（台灣 12/3 21:00）；官方未在該公告明確標示財報發布時段",
         "timezone": "Asia/Taipei",
         "fiscal_year": 2026,
         "fiscal_quarter": "Q3",
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-03T06:45:00-05:00",
+        "revenue_actual_published_at": "2026-12-03T06:45:00-05:00",
+        "eps_actual_observed_at": "2026-12-04T04:38:10+08:00",
+        "revenue_actual_observed_at": "2026-12-04T04:38:10+08:00",
+        "eps_actual_source": {
+          "name": "Kroger Reports Third Quarter 2026 Results and Updates Guidance for 2026",
+          "url": "https://new.streetinsider.com/PRNewswire/Kroger%2BReports%2BThird%2BQuarter%2B2026%2BResults%2Band%2BUpdates%2BGuidance%2Bfor%2B2026/27430941.html",
+          "publisher": "The Kroger Co. / PRNewswire",
+          "published_at": "2026-12-03T06:45:00-05:00",
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "Q3 FY2026 官方／發行人新聞稿直接核實 diluted EPS 1.11 USD、net sales USD 34,874 million；EPS basis code 暫留 null，未做 Beat/Miss 判讀。"
+        },
+        "revenue_actual_source": {
+          "name": "Kroger Reports Third Quarter 2026 Results and Updates Guidance for 2026",
+          "url": "https://new.streetinsider.com/PRNewswire/Kroger%2BReports%2BThird%2BQuarter%2B2026%2BResults%2Band%2BUpdates%2BGuidance%2Bfor%2B2026/27430941.html",
+          "publisher": "The Kroger Co. / PRNewswire",
+          "published_at": "2026-12-03T06:45:00-05:00",
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "Q3 FY2026 官方／發行人新聞稿直接核實 diluted EPS 1.11 USD、net sales USD 34,874 million；EPS basis code 暫留 null，未做 Beat/Miss 判讀。"
+        }
       },
       {
         "id": "current-dg-20261203",
         "company": "Dollar General Corporation",
         "ticker": "DG",
-        "event_date": "2026-12-03T22:00:00+08:00",
-        "session": null,
-        "status": "upcoming",
+        "event_date": "2026-12-03T19:50:00+08:00",
+        "session": "before_open",
+        "status": "released",
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 4 星：Dollar General Corporation 為美國上市重要公司，財報可觀察 折扣零售 需求、營運與現金流。",
@@ -2889,18 +2933,18 @@
         "industry": "折扣零售",
         "reporting_period": "Q3 FY2026（截至 2026-10-30）",
         "time_known": true,
-        "time_type": "call_time",
+        "time_type": "release_time",
         "eps_basis": null,
         "eps_estimate": 1.41,
-        "eps_actual": null,
+        "eps_actual": 1.49,
         "revenue_estimate": 11140,
-        "revenue_actual": null,
+        "revenue_actual": 11132.533,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "USD millions",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未到官方公告時點，待公告後更新 actual。EPS 預期已依 First Available Wins 選源；來源未完整揭露 methodology，僅作來源數值比較。Revenue 預期已依 First Available Wins 選源；來源未完整揭露 definition，已保留單位與口徑註記。 未在本次變更中重算 Beat／Miss／Inline；比較狀態維持原值。",
+        "financial_judgment": "已公布 Q3 FY2026：diluted EPS 1.49 USD；net sales USD 11,132.533M。保留既有公告前共識與來源；本輪未重算 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
@@ -2928,7 +2972,7 @@
           "publisher": "Dollar General Corporation",
           "notes": "官方公告確認公司名稱、交易代碼 DG、NYSE 上市資訊及財報日期。"
         },
-        "eps_actual_basis": null,
+        "eps_actual_basis": "Diluted EPS",
         "eps_estimate_basis": "Yahoo Finance Average Estimate；頁面未明確揭露 GAAP／Normalized 及 Basic／Diluted 選項口徑",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -2938,15 +2982,15 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q3 FY2026（截至 2026-10-30）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q3 FY2026（截至 2026-10-30）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
         "eps_consensus_attempts": [
           {
@@ -2987,22 +3031,36 @@
           }
         ],
         "eps_estimate_period": "Q3 FY2026（截至 2026-10-30）",
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Net sales",
         "revenue_estimate_basis": "Yahoo Finance Revenue Average Estimate；頁面未進一步揭露 Revenue definition",
         "revenue_estimate_period": "Q3 FY2026（截至 2026-10-30）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": "電話會議 09:00 ET（台灣 12/3 22:00）；官方公告確認當日發布財報但未明示盤前／盤後",
+        "event_time": "財報發布 2026-12-03T06:50:00-05:00；原定電話會議 電話會議 09:00 ET（台灣 12/3 22:00）；官方公告確認當日發布財報但未明示盤前／盤後",
         "timezone": "Asia/Taipei",
         "fiscal_year": 2026,
         "fiscal_quarter": "Q3",
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-03T06:50:00-05:00",
+        "revenue_actual_published_at": "2026-12-03T06:50:00-05:00",
+        "eps_actual_observed_at": "2026-12-04T04:38:10+08:00",
+        "revenue_actual_observed_at": "2026-12-04T04:38:10+08:00",
+        "eps_actual_source": {
+          "name": "Dollar General Corporation Reports Third Quarter 2026 Results",
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "publisher": "Dollar General Corporation / SEC Exhibit 99",
+          "published_at": "2026-12-03T06:50:00-05:00",
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "Q3 FY2026 官方／發行人新聞稿直接核實 diluted EPS 1.49 USD、net sales USD 11,132.533 million；EPS basis code 暫留 null，未做 Beat/Miss 判讀。"
+        },
+        "revenue_actual_source": {
+          "name": "Dollar General Corporation Reports Third Quarter 2026 Results",
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "publisher": "Dollar General Corporation / SEC Exhibit 99",
+          "published_at": "2026-12-03T06:50:00-05:00",
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "Q3 FY2026 官方／發行人新聞稿直接核實 diluted EPS 1.49 USD、net sales USD 11,132.533 million；EPS basis code 暫留 null，未做 Beat/Miss 判讀。"
+        }
       },
       {
         "id": "current-ulta-20261203",
@@ -3407,6 +3465,236 @@
         "revenue_actual_observed_at": null,
         "eps_actual_source": null,
         "revenue_actual_source": null
+      },
+      {
+        "id": "current-knop-20261204",
+        "company": "KNOT Offshore Partners LP",
+        "ticker": "KNOP",
+        "event_date": "2026-12-04",
+        "session": "before_open",
+        "status": "upcoming",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "TAC 4 星：NYSE 上市航運能源公司，財報可觀察 shuttle tanker 運輸需求、租約覆蓋與現金流。",
+        "importance_rating_source": null,
+        "industry": "海運能源運輸／shuttle tanker",
+        "reporting_period": "Q3 2026（截至 2026-09-30）",
+        "time_known": false,
+        "time_type": "date_only",
+        "eps_basis": null,
+        "eps_estimate": null,
+        "eps_actual": null,
+        "revenue_estimate": null,
+        "revenue_actual": null,
+        "eps_currency": null,
+        "revenue_currency": null,
+        "revenue_unit": null,
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "官方公告確認 12/4 盤前發布 Q3 2026 財報；本輪四級來源均未取得可採用 EPS／Revenue 共識，不填估值、不計 Beat／Miss／Inline。",
+        "stock_price_reaction": null,
+        "stock_price_reaction_window": null,
+        "source": {
+          "name": "KNOT Offshore Partners LP Announces 3rd Quarter 2026 Earnings Results Conference Call",
+          "url": "https://www.knotoffshorepartners.com/investors/news/default.aspx",
+          "publisher": "KNOT Offshore Partners LP",
+          "published_at": "2026-11-11",
+          "observed_at": "2026-12-04T04:38:10+08:00",
+          "notes": "官方新聞稿明確表示 Q3 2026 財報將於 12/4 美股開盤前發布；電話會議 09:30 ET，故事件時間採日期型，不把電話會議時間冒充財報發布時間。",
+          "secondary_refs": [
+            "https://www.knotoffshorepartners.com/investors/events/event-details/2026/KNOP-3rd-Quarter-2026-Earnings-Call/default.aspx",
+            "https://www.investing.com/equities/knot-offshore-partners-lp-earnings",
+            "https://finance.yahoo.com/quote/KNOP/analysis/"
+          ]
+        },
+        "consensus_source": null,
+        "revenue_consensus_source": null,
+        "price_reaction_source": null,
+        "issuer_country": "United Kingdom",
+        "us_exchange_listed": true,
+        "us_listing_exchange": "NYSE",
+        "us_listing_ticker": "KNOP",
+        "listing_evidence": {
+          "name": "KNOT Offshore Partners LP｜official investor relations",
+          "url": "https://www.knotoffshorepartners.com/investors/overview/default.aspx",
+          "publisher": "KNOT Offshore Partners LP",
+          "notes": "官方投資人關係頁及 NYSE listing ticker KNOP。"
+        },
+        "eps_actual_basis": null,
+        "eps_estimate_basis": null,
+        "legacy_eps_comparison_status": null,
+        "legacy_revenue_comparison_status": null,
+        "legacy_eps_estimate": null,
+        "legacy_revenue_estimate": null,
+        "legacy_consensus_source": null,
+        "legacy_revenue_consensus_source": null,
+        "eps_actual_basis_code": null,
+        "eps_estimate_basis_code": null,
+        "eps_actual_currency": null,
+        "eps_estimate_currency": null,
+        "eps_actual_period": null,
+        "revenue_actual_basis_code": null,
+        "revenue_estimate_basis_code": null,
+        "revenue_actual_currency": null,
+        "revenue_estimate_currency": null,
+        "revenue_actual_period": null,
+        "revenue_actual_unit": null,
+        "revenue_estimate_unit": null,
+        "eps_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "EPS",
+            "url": "https://finance.yahoo.com/quote/KNOP/analysis/",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪搜尋／開啟 Yahoo Finance KNOP 頁面未取得 Analysis Average Estimate 的 Q3 2026 數值列；僅取得一般報價與財報日期，不把 TTM EPS 當共識。"
+          },
+          {
+            "source_level": 2,
+            "provider": "Investing.com",
+            "metric": "EPS",
+            "url": "https://www.investing.com/equities/knot-offshore-partners-lp-earnings",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪 Investing.com earnings 頁顯示最近一次已公布 Q2 2026 資料，未取得 Q3 2026 EPS／Revenue Forecast 列；依順位繼續下一級。"
+          },
+          {
+            "source_level": 3,
+            "provider": "LSEG I/B/E/S",
+            "metric": "EPS",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unavailable",
+            "reason": "本輪公開可讀來源未提供 KNOP Q3 FY2026 公司／期間資料列或可讀 endpoint；記為本輪不可取得，不代表供應商無資料。"
+          },
+          {
+            "source_level": 4,
+            "provider": "FactSet Estimates",
+            "metric": "EPS",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unavailable",
+            "reason": "本輪公開可讀來源未提供 KNOP Q3 FY2026 公司／期間資料列或可讀 endpoint；記為本輪不可取得，不代表供應商無資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "REVENUE",
+            "url": "https://finance.yahoo.com/quote/KNOP/analysis/",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪搜尋／開啟 Yahoo Finance KNOP 頁面未取得 Analysis Average Estimate 的 Q3 2026 數值列；僅取得一般報價與財報日期，不把 TTM EPS 當共識。"
+          },
+          {
+            "source_level": 2,
+            "provider": "Investing.com",
+            "metric": "REVENUE",
+            "url": "https://www.investing.com/equities/knot-offshore-partners-lp-earnings",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪 Investing.com earnings 頁顯示最近一次已公布 Q2 2026 資料，未取得 Q3 2026 EPS／Revenue Forecast 列；依順位繼續下一級。"
+          },
+          {
+            "source_level": 3,
+            "provider": "LSEG I/B/E/S",
+            "metric": "REVENUE",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unavailable",
+            "reason": "本輪公開可讀來源未提供 KNOP Q3 FY2026 公司／期間資料列或可讀 endpoint；記為本輪不可取得，不代表供應商無資料。"
+          },
+          {
+            "source_level": 4,
+            "provider": "FactSet Estimates",
+            "metric": "REVENUE",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "observed_at": "2026-12-04T04:38:10+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": null,
+            "analyst_count": null,
+            "outcome": "unavailable",
+            "reason": "本輪公開可讀來源未提供 KNOP Q3 FY2026 公司／期間資料列或可讀 endpoint；記為本輪不可取得，不代表供應商無資料。"
+          }
+        ],
+        "eps_estimate_period": null,
+        "revenue_estimate_period": null,
+        "eps_consensus_snapshots": [],
+        "revenue_consensus_snapshots": [],
+        "event_time": "盤前發布；電話會議 09:30 ET（台灣 22:30）",
+        "timezone": "Asia/Taipei",
+        "fiscal_year": 2026,
+        "fiscal_quarter": "Q3",
+        "release_status": "upcoming",
+        "eps_actual_published_at": null,
+        "revenue_actual_published_at": null,
+        "eps_actual_observed_at": null,
+        "revenue_actual_observed_at": null,
+        "eps_actual_source": null,
+        "revenue_actual_source": null
       }
     ]
   },
@@ -3474,16 +3762,18 @@
         "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap",
         "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
         "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November",
-        "https://api.fxblue.com/calendar/item/S_P_Global_Services_PMI_US"
+        "https://api.fxblue.com/calendar/item/S_P_Global_Services_PMI_US",
+        "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
+        "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
       ],
-      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。\n\n2026-12-01 04:38 +08 更正：加拿大 GDP 欄位改以 Statistics Canada 原始季度／產業發布為準。Q3 實質 GDP 季增 0.5%；Q2 季增由 0.8% 修訂為 1.0%；9月產業 GDP 月減 0.3%；10月 advance estimate 月增 0.2%。移除未能在本輪官方原始頁面核實的年化轉述及非必要 Reuters URL；forecast 仍為 null。\n\n2026-12-02 04:35 +08 增量更新（report_date 2026-12-02；W49）：已更新日本10月失業率 actual 2.4%、RatingDog 11月 PMI actual 51.6、S&P Global 美國製造業終值 53.8、ISM 製造業 55.4、JOLTS 職缺約770萬／職缺率4.6%、美國10月建築支出月增1.7%；另新增獨立的 Eurostat headline HICP 事件（11月年增3.7%、月減0.6%、核心2.4%），與 ECB seasonally adjusted HICP 分開保存。ECB 季調 HICP 排程已過但本輪未取得該序列 actual，標記 released、actual=null，未以 headline HICP 代替。RatingDog 公告前 forecast 51.5 保留；事後頁面顯示 51.4 不回填。S&P Global 製造業頁面事後列示 forecast 54.5，但公告前未保存，forecast 保持 null。新增／補核的公告前經濟預期：澳洲 GDP QoQ 0.5%、ADP 80K、初領失業金 188K、工廠訂單 0.4%、NFP Investing.com 92K vs Forex Fundamentals 90K（來源差異不平均）、加拿大就業變動 20.3K；既有 ISM 服務業 forecast 54.5 由 Investing.com 再確認。Eurozone unemployment 頁面上的 6.4 是上一期 release consensus，不作為本次 forecast；S&P Services／Composite、Japan Composite、Eurozone retail sales 本輪未取得可採用 forecast，維持 null。Japan Composite 的來源頁只確認 11月 Flash 51.5，未列下一次 release/consensus；previous 修正為 51.5，forecast 不填。當前事件共 23 筆；released 10、upcoming 13；forecast applicable 23、available 12、numeric missing 11、NOT_APPLICABLE 0；actual pending 14（含 upcoming 及一筆已過發佈時間但實際值未取得的 ECB 季調 HICP）。coverage 保持 incomplete，不以缺值造數。\n\n2026-12-03 05:14 +08 手動增量更新：Eurostat 10月歐元區失業率更新為 6.6%（EU 6.2%）；ABS 澳洲第三季 GDP 更新為季增 0.3%、年增 1.9%；ADP 11月私人就業更新為 +76K，並將10月前值由 +86K 修訂為 +67K。保留原公告前 forecasts，不以 actual 覆蓋預期。美國 S&P Global 服務業 PMI 的原 00:00 時刻無法由官方來源核實，改存日期型事件並維持 time_known=false。當前經濟事件 13 筆 released、10 筆 upcoming，11 筆 actual 待更新；coverage 維持 incomplete。\n\n2026-12-03 05:32 +08 官方來源再核：ECB 官方季調 HICP 發布日程確認 11 月 flash estimate 於 12/1 15:00（法蘭克福時間）發布；本輪未能從 ECB 官方資料頁取得可驗證的季調 HICP 數值，該事件維持 released、actual=null。Eurostat headline HICP 為不同序列，不作替代。",
-      "forecast_available": 12,
+      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。\n\n2026-12-01 04:38 +08 更正：加拿大 GDP 欄位改以 Statistics Canada 原始季度／產業發布為準。Q3 實質 GDP 季增 0.5%；Q2 季增由 0.8% 修訂為 1.0%；9月產業 GDP 月減 0.3%；10月 advance estimate 月增 0.2%。移除未能在本輪官方原始頁面核實的年化轉述及非必要 Reuters URL；forecast 仍為 null。\n\n2026-12-02 04:35 +08 增量更新（report_date 2026-12-02；W49）：已更新日本10月失業率 actual 2.4%、RatingDog 11月 PMI actual 51.6、S&P Global 美國製造業終值 53.8、ISM 製造業 55.4、JOLTS 職缺約770萬／職缺率4.6%、美國10月建築支出月增1.7%；另新增獨立的 Eurostat headline HICP 事件（11月年增3.7%、月減0.6%、核心2.4%），與 ECB seasonally adjusted HICP 分開保存。ECB 季調 HICP 排程已過但本輪未取得該序列 actual，標記 released、actual=null，未以 headline HICP 代替。RatingDog 公告前 forecast 51.5 保留；事後頁面顯示 51.4 不回填。S&P Global 製造業頁面事後列示 forecast 54.5，但公告前未保存，forecast 保持 null。新增／補核的公告前經濟預期：澳洲 GDP QoQ 0.5%、ADP 80K、初領失業金 188K、工廠訂單 0.4%、NFP Investing.com 92K vs Forex Fundamentals 90K（來源差異不平均）、加拿大就業變動 20.3K；既有 ISM 服務業 forecast 54.5 由 Investing.com 再確認。Eurozone unemployment 頁面上的 6.4 是上一期 release consensus，不作為本次 forecast；S&P Services／Composite、Japan Composite、Eurozone retail sales 本輪未取得可採用 forecast，維持 null。Japan Composite 的來源頁只確認 11月 Flash 51.5，未列下一次 release/consensus；previous 修正為 51.5，forecast 不填。當前事件共 23 筆；released 10、upcoming 13；forecast applicable 23、available 12、numeric missing 11、NOT_APPLICABLE 0；actual pending 14（含 upcoming 及一筆已過發佈時間但實際值未取得的 ECB 季調 HICP）。coverage 保持 incomplete，不以缺值造數。\n\n2026-12-03 05:14 +08 手動增量更新：Eurostat 10月歐元區失業率更新為 6.6%（EU 6.2%）；ABS 澳洲第三季 GDP 更新為季增 0.3%、年增 1.9%；ADP 11月私人就業更新為 +76K，並將10月前值由 +86K 修訂為 +67K。保留原公告前 forecasts，不以 actual 覆蓋預期。美國 S&P Global 服務業 PMI 的原 00:00 時刻無法由官方來源核實，改存日期型事件並維持 time_known=false。當前經濟事件 13 筆 released、10 筆 upcoming，11 筆 actual 待更新；coverage 維持 incomplete。\n\n2026-12-03 05:32 +08 官方來源再核：ECB 官方季調 HICP 發布日程確認 11 月 flash estimate 於 12/1 15:00（法蘭克福時間）發布；本輪未能從 ECB 官方資料頁取得可驗證的季調 HICP 數值，該事件維持 released、actual=null。Eurostat headline HICP 為不同序列，不作替代。\n\n2026-12-04 04:38 +08 增量更新：依 University of Michigan 官方 2026 release-date PDF 新增 12/4 December Preliminary 消費者信心事件；Investing.com 當前 release row forecast 53.1、previous 51.5。官方 PDF 未列精確時刻，時間依 10:00 ET 公布慣例與次級日程核對，保留時區註記。",
+      "forecast_available": 13,
       "forecast_missing_numeric": 11,
-      "forecast_applicable": 23,
+      "forecast_applicable": 24,
       "forecast_not_applicable": 0,
-      "actuals_pending": 11,
+      "actuals_pending": 12,
       "released_events": 13,
-      "upcoming_events": 10
+      "upcoming_events": 11
     },
     "earnings": {
       "status": "incomplete",
@@ -3555,9 +3845,11 @@
         "https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438",
         "https://investors.snowflake.com/news/news-details/2026/Snowflake-Reports-Financial-Results-for-the-Third-Quarter-of-Fiscal-2027/default.aspx",
         "https://investor.salesforce.com/financials/quarterly-results/default.aspx",
-        "https://www.sec.gov/edgar/browse/?CIK=0001108524"
+        "https://www.sec.gov/edgar/browse/?CIK=0001108524",
+        "https://www.knotoffshorepartners.com/investors/events/event-details/2026/KNOP-3rd-Quarter-2026-Earnings-Call/default.aspx",
+        "https://www.knotoffshorepartners.com/investors/news/default.aspx"
       ],
-      "notes": "2026-11-28 獨立建立 W49 財報行事曆，13 家美國上市 4–5 星公司日期由 issuer／IR 官方頁確認：RBRK、MRVL、GTLB、MDB、OKTA、NTAP、CRM、SNOW、KR、DG、ULTA、VEEV、DOCU。每家公司 EPS／Revenue 獨立依 SIM-1.4 First Available Wins 1→4 查找；本輪 Yahoo Finance 13/13 unreadable；Investing.com 10/13 頁可讀但缺 provider data_as_of／公告前 vintage、EPS basis 或 Revenue definition／精確 fiscal period，3/13 unreadable；LSEG／FactSet 各 13/13 unavailable。EPS／Revenue 各新增 52 筆 attempts，採用數均為 0；未填 estimate、selected source 或 Beat／Miss／Inline。10 個 Investing.com 可讀頁面之 Forecast 僅保留於 attempts（EPS／Revenue 數值、USD、頁面 period label），不採用。PIT snapshots 本輪新增 0，因無原始 response bytes 可計算可信 raw_response_sha256。ZS 排除：Q1 FY2027 已於 11/23 公布，下一場預估事件不在 W49；CPRT 排除：找到的 Copart 官方頁雖標題提及 Q1 FY2027，但正文仍是 9/10 的 Q4 FY2026 舊內容，未能證明 12/1 財報日期，不納入未核實事件。其餘未達官方確認門檻的公司不猜日期，後續增量查核。\n\n2026-12-01 04:32 +08 增量查核：13 家 upcoming 公司 EPS／Revenue 各新增 4 級 attempts（各 52 筆，本週累積各 104 筆）。Yahoo Finance 13/13 直接開啟均回應 429；Investing.com 10/13 頁面可讀並在 attempt 留存 Forecast 數字及 Period End=10/2026，但缺 provider data_as_of／PIT vintage、精確 fiscal quarter、EPS basis 或 Revenue definition，故 10 筆均 missing_required_fields、不採用；RBRK、DG、ULTA 3/13 頁不可讀。LSEG I/B/E/S 與 FactSet 各 13/13 本輪未取得公司／期間資料端點，記 unavailable。EPS／Revenue 採用數均 0，selected source 與 estimate 欄位不變；13 家均待核實。PIT snapshots 本輪新增 0，瀏覽器讀取結果不含可計算 SHA-256 的原始 response bytes，未編造 hash。\n\n2026-12-02 04:35 +08 增量更新：Main WR 5.20（SHA adb7283eab78d0039df69ab632c0b028b51484bc）為正式資料庫寫入邊界；SIM-1.4（SHA d60965f0a61159dd8a94c31d7a7f2b6d083e6363）補充財報 First Available Wins 順序：Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates。兩份 WR 讀取時間均為 2026-12-02T04:35:01+08:00。RBRK 已由 Rubrik 官方 Q3 FY2027 release 更新為 released：GAAP net loss per share -0.23、Non-GAAP diluted EPS +0.27、Revenue USD 461.5M；EPS actual basis code 保持 null（來源未明確標示 basic/diluted），Revenue actual basis code=reported_revenue；未取得可比較公告前共識，不判定 Beat/Miss/Inline。另依 issuer 官方日期確認新增 BMO、TD、CM 三家 NYSE-listed 加拿大大型銀行 Q4 FY2026 事件（BMO 12/2；TD、CM 12/3；官方來源未列精確時刻，time_known=false）；RBC／BNS 本輪只有 secondary calendar 線索，未取得 issuer official confirmation，未新增。現有 13 家加新增 3 家，共 16 家 4–5 星事件。每家公司 EPS／Revenue 各新增 4 級 attempts，合計每項 64 筆、兩項共 128 筆；Yahoo 16/16 unreadable；Investing.com 11/16 可讀但缺 basis／definition 或精確 fiscal period、5/16 unreadable；LSEG 與 FactSet 各 16/16 unavailable。Investing.com 可讀頁的數值只留在 attempts，不寫入 estimate 欄位；EPS／Revenue adopted 均 0，selected source 不殘留舊來源。PIT snapshots 本輪新增 0：瀏覽器文字讀取未提供原始 response bytes，無法正確計算 raw_response_sha256，因此不寫 snapshot、不編造 hash。未完成公司清單及欄位 coverage matrix 已寫入 last_update_audit。\n\n2026-12-03 05:14 +08 手動增量更新：依 issuer／SEC 官方財報更新 BMO Q4 FY2026、MRVL Q3 FY2027、GTLB Q3 FY2027、MDB Q3 FY2027、OKTA Q3 FY2027、NTAP Q2 FY2027 為 released，並填入可由官方文件直接核實的 GAAP／reported actuals。各公司 EPS basis code 未能由本輪已確認 registry 逐一映射者維持 null；revenue basis code 沿用既有 reported_revenue；所有 consensus estimates、selected consensus source、comparison status 保持原狀，不產生 Beat／Miss／Inline。公告前 consensus First Available Wins 四級查找本輪未完成全體公司逐項重查，舊 attempts 保留，不冒充本輪已完成。\n\n2026-12-03 05:22 +08 增量更新：依 SIM-1.4 §5.2–5.3 修正前輪過度嚴格的共識採用判準。來源未提供 data_as_of、EPS GAAP／Normalized／Basic／Diluted methodology 或 Revenue definition，不再單獨視為數值不可用；同公司／同財報期間的 Average Estimate／Forecast 數值可採用，但必須註明來源未揭露口徑。Yahoo Finance 可讀項目依第一順位採用；Yahoo 在公告前觀測不可讀者，採用當時已讀取的 Investing.com 同期間 Forecast。EPS 與 Revenue 獨立選源。新增／採用的來源仍未取得 LSEG／FactSet 公司期間資料列時，不聲稱其無資料。TD 官方確認 12/3 06:30 ET 發布、09:30 ET 電話會議；CIBC 官方確認 12/3 約 05:30 ET 發布、07:30 ET 電話會議；Snowflake 官方只確認收盤後發布，改為日期型，不保留午夜 placeholder。\n\n2026-12-03 05:22 +08 狀態校正：Snowflake 與 Salesforce 均已按官方公告的美股 12/2 收盤後發布時點進入已公布；以當前台灣時間 12/3 05:22 及媒體已報導結果作為發布狀態佐證。兩家公司本輪仍未取得可直接讀取的 issuer／SEC 財報原文，因此 EPS／Revenue actual 維持 null，不採用媒體摘要數值作 actual。事件時間由不精確的 call-time／midnight placeholder 改為台灣日期型；電話會議時間另列 event_time。\n\n2026-12-03 05:22 +08 補充：CIBC 的 Investing.com Earnings 頁面已可讀，顯示 Release Date 2026-12-03、Period End 10/2026、EPS Forecast CAD 2.54、Revenue Forecast CAD 8.35B。與 Q4 FY2026（截至 2026-10-31）相符，且查核時尚未到官方 05:30 ET 發布時間；Yahoo 先前不可讀，依 First Available Wins 採用 Investing.com。平台未揭露 EPS methodology、Revenue definition、分析師數及 data_as_of，均保留未揭露註記。\n\n2026-12-03 05:25 +08：取得 Snowflake 官方 Q3 FY2027 財報原文。GAAP net loss per share -USD 0.65（basic and diluted）；non-GAAP EPS basic USD 0.62、diluted USD 0.57；total revenue USD 1,735.375M。W49 eps_actual 填 GAAP -0.65，Revenue actual 填 1,735.375M；公告前 Investing.com Forecast EPS 0.60、Revenue USD 1,650M 保留。依 SIM-1.4 §5.3 數值比較為 EPS miss、Revenue beat；EPS forecast methodology 未揭露，已透明註記，不宣稱嚴格同口徑。\n\n2026-12-03 05:32 +08 官方來源再核：Salesforce Q3 FY27 issuer quarterly-results archive 仍顯示 Q2 FY27 為最新季度，Q3 FY27 release 未列出；SEC EDGAR CIK 0001108524 的最新可見 filing 仍為 2026-10-20，故 CRM EPS／Revenue actual 維持 null，不採用媒體數字。CIBC 官方預定 12/3 05:30 ET（台灣 18:30）發布，TD 預定 06:30 ET（台灣 19:30）發布；KR／DG 官方活動均在美東 12/3 後續時段，於本次 05:32 台灣時間仍屬 upcoming。\n本次將各公司 EPS／Revenue attempts 整理為目前有效的單一 First Available Wins 查找序列：Yahoo 採用者只保留 level 1 adopted；Investing.com 採用者保留 level 1 失敗＋level 2 adopted；四級皆未取得者保留 level 1–4 失敗紀錄。先前所有 attempts 原文完整封存於本次 audit 的 prior_attempts_archive，估值與 selected source 均未更動。"
+      "notes": "2026-11-28 獨立建立 W49 財報行事曆，13 家美國上市 4–5 星公司日期由 issuer／IR 官方頁確認：RBRK、MRVL、GTLB、MDB、OKTA、NTAP、CRM、SNOW、KR、DG、ULTA、VEEV、DOCU。每家公司 EPS／Revenue 獨立依 SIM-1.4 First Available Wins 1→4 查找；本輪 Yahoo Finance 13/13 unreadable；Investing.com 10/13 頁可讀但缺 provider data_as_of／公告前 vintage、EPS basis 或 Revenue definition／精確 fiscal period，3/13 unreadable；LSEG／FactSet 各 13/13 unavailable。EPS／Revenue 各新增 52 筆 attempts，採用數均為 0；未填 estimate、selected source 或 Beat／Miss／Inline。10 個 Investing.com 可讀頁面之 Forecast 僅保留於 attempts（EPS／Revenue 數值、USD、頁面 period label），不採用。PIT snapshots 本輪新增 0，因無原始 response bytes 可計算可信 raw_response_sha256。ZS 排除：Q1 FY2027 已於 11/23 公布，下一場預估事件不在 W49；CPRT 排除：找到的 Copart 官方頁雖標題提及 Q1 FY2027，但正文仍是 9/10 的 Q4 FY2026 舊內容，未能證明 12/1 財報日期，不納入未核實事件。其餘未達官方確認門檻的公司不猜日期，後續增量查核。\n\n2026-12-01 04:32 +08 增量查核：13 家 upcoming 公司 EPS／Revenue 各新增 4 級 attempts（各 52 筆，本週累積各 104 筆）。Yahoo Finance 13/13 直接開啟均回應 429；Investing.com 10/13 頁面可讀並在 attempt 留存 Forecast 數字及 Period End=10/2026，但缺 provider data_as_of／PIT vintage、精確 fiscal quarter、EPS basis 或 Revenue definition，故 10 筆均 missing_required_fields、不採用；RBRK、DG、ULTA 3/13 頁不可讀。LSEG I/B/E/S 與 FactSet 各 13/13 本輪未取得公司／期間資料端點，記 unavailable。EPS／Revenue 採用數均 0，selected source 與 estimate 欄位不變；13 家均待核實。PIT snapshots 本輪新增 0，瀏覽器讀取結果不含可計算 SHA-256 的原始 response bytes，未編造 hash。\n\n2026-12-02 04:35 +08 增量更新：Main WR 5.20（SHA adb7283eab78d0039df69ab632c0b028b51484bc）為正式資料庫寫入邊界；SIM-1.4（SHA d60965f0a61159dd8a94c31d7a7f2b6d083e6363）補充財報 First Available Wins 順序：Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates。兩份 WR 讀取時間均為 2026-12-02T04:35:01+08:00。RBRK 已由 Rubrik 官方 Q3 FY2027 release 更新為 released：GAAP net loss per share -0.23、Non-GAAP diluted EPS +0.27、Revenue USD 461.5M；EPS actual basis code 保持 null（來源未明確標示 basic/diluted），Revenue actual basis code=reported_revenue；未取得可比較公告前共識，不判定 Beat/Miss/Inline。另依 issuer 官方日期確認新增 BMO、TD、CM 三家 NYSE-listed 加拿大大型銀行 Q4 FY2026 事件（BMO 12/2；TD、CM 12/3；官方來源未列精確時刻，time_known=false）；RBC／BNS 本輪只有 secondary calendar 線索，未取得 issuer official confirmation，未新增。現有 13 家加新增 3 家，共 16 家 4–5 星事件。每家公司 EPS／Revenue 各新增 4 級 attempts，合計每項 64 筆、兩項共 128 筆；Yahoo 16/16 unreadable；Investing.com 11/16 可讀但缺 basis／definition 或精確 fiscal period、5/16 unreadable；LSEG 與 FactSet 各 16/16 unavailable。Investing.com 可讀頁的數值只留在 attempts，不寫入 estimate 欄位；EPS／Revenue adopted 均 0，selected source 不殘留舊來源。PIT snapshots 本輪新增 0：瀏覽器文字讀取未提供原始 response bytes，無法正確計算 raw_response_sha256，因此不寫 snapshot、不編造 hash。未完成公司清單及欄位 coverage matrix 已寫入 last_update_audit。\n\n2026-12-03 05:14 +08 手動增量更新：依 issuer／SEC 官方財報更新 BMO Q4 FY2026、MRVL Q3 FY2027、GTLB Q3 FY2027、MDB Q3 FY2027、OKTA Q3 FY2027、NTAP Q2 FY2027 為 released，並填入可由官方文件直接核實的 GAAP／reported actuals。各公司 EPS basis code 未能由本輪已確認 registry 逐一映射者維持 null；revenue basis code 沿用既有 reported_revenue；所有 consensus estimates、selected consensus source、comparison status 保持原狀，不產生 Beat／Miss／Inline。公告前 consensus First Available Wins 四級查找本輪未完成全體公司逐項重查，舊 attempts 保留，不冒充本輪已完成。\n\n2026-12-03 05:22 +08 增量更新：依 SIM-1.4 §5.2–5.3 修正前輪過度嚴格的共識採用判準。來源未提供 data_as_of、EPS GAAP／Normalized／Basic／Diluted methodology 或 Revenue definition，不再單獨視為數值不可用；同公司／同財報期間的 Average Estimate／Forecast 數值可採用，但必須註明來源未揭露口徑。Yahoo Finance 可讀項目依第一順位採用；Yahoo 在公告前觀測不可讀者，採用當時已讀取的 Investing.com 同期間 Forecast。EPS 與 Revenue 獨立選源。新增／採用的來源仍未取得 LSEG／FactSet 公司期間資料列時，不聲稱其無資料。TD 官方確認 12/3 06:30 ET 發布、09:30 ET 電話會議；CIBC 官方確認 12/3 約 05:30 ET 發布、07:30 ET 電話會議；Snowflake 官方只確認收盤後發布，改為日期型，不保留午夜 placeholder。\n\n2026-12-03 05:22 +08 狀態校正：Snowflake 與 Salesforce 均已按官方公告的美股 12/2 收盤後發布時點進入已公布；以當前台灣時間 12/3 05:22 及媒體已報導結果作為發布狀態佐證。兩家公司本輪仍未取得可直接讀取的 issuer／SEC 財報原文，因此 EPS／Revenue actual 維持 null，不採用媒體摘要數值作 actual。事件時間由不精確的 call-time／midnight placeholder 改為台灣日期型；電話會議時間另列 event_time。\n\n2026-12-03 05:22 +08 補充：CIBC 的 Investing.com Earnings 頁面已可讀，顯示 Release Date 2026-12-03、Period End 10/2026、EPS Forecast CAD 2.54、Revenue Forecast CAD 8.35B。與 Q4 FY2026（截至 2026-10-31）相符，且查核時尚未到官方 05:30 ET 發布時間；Yahoo 先前不可讀，依 First Available Wins 採用 Investing.com。平台未揭露 EPS methodology、Revenue definition、分析師數及 data_as_of，均保留未揭露註記。\n\n2026-12-03 05:25 +08：取得 Snowflake 官方 Q3 FY2027 財報原文。GAAP net loss per share -USD 0.65（basic and diluted）；non-GAAP EPS basic USD 0.62、diluted USD 0.57；total revenue USD 1,735.375M。W49 eps_actual 填 GAAP -0.65，Revenue actual 填 1,735.375M；公告前 Investing.com Forecast EPS 0.60、Revenue USD 1,650M 保留。依 SIM-1.4 §5.3 數值比較為 EPS miss、Revenue beat；EPS forecast methodology 未揭露，已透明註記，不宣稱嚴格同口徑。\n\n2026-12-03 05:32 +08 官方來源再核：Salesforce Q3 FY27 issuer quarterly-results archive 仍顯示 Q2 FY27 為最新季度，Q3 FY27 release 未列出；SEC EDGAR CIK 0001108524 的最新可見 filing 仍為 2026-10-20，故 CRM EPS／Revenue actual 維持 null，不採用媒體數字。CIBC 官方預定 12/3 05:30 ET（台灣 18:30）發布，TD 預定 06:30 ET（台灣 19:30）發布；KR／DG 官方活動均在美東 12/3 後續時段，於本次 05:32 台灣時間仍屬 upcoming。\n本次將各公司 EPS／Revenue attempts 整理為目前有效的單一 First Available Wins 查找序列：Yahoo 採用者只保留 level 1 adopted；Investing.com 採用者保留 level 1 失敗＋level 2 adopted；四級皆未取得者保留 level 1–4 失敗紀錄。先前所有 attempts 原文完整封存於本次 audit 的 prior_attempts_archive，估值與 selected source 均未更動。\n\n2026-12-04 04:38 +08 增量更新：DG 與 KR 已依本輪取得的 Q3 FY2026 發行人／SEC 財報原文更新為 released 並填入 EPS、Net Sales actual；保留原 estimate、selected source 與 comparison status，不重算 Beat/Miss。新增 KNOP Q3 2026，官方公告確認 12/4 盤前發布；EPS／Revenue 四級來源均未取得可採用數值，保留四級失敗紀錄，估值欄位為 null。"
     }
   },
   "audit": [
@@ -10860,50 +11152,111 @@
         "rule_resolution": "Main WR v5.20 controls the calendar database write boundary and preservation requirements. SIM-1.4 §5.2–5.3 controls supplemental financial consensus selection: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; first valid same-company/same-period value wins. Missing provider data_as_of or undisclosed EPS methodology/Revenue definition is documented, not by itself a reason to reject a numeric estimate; no strict same-basis claim is made. A pre-release observed_at is retained as the TAC observation, never mislabeled provider data_as_of.",
         "pit_snapshot_status": "No new PIT snapshot written: browser/search text did not expose raw response bytes and no authorized private archive destination exists; no SHA-256 or raw_response_ref was fabricated."
       }
+    },
+    {
+      "at": "2026-12-04T04:38:10+08:00",
+      "action": "W49 12/04 economic and earnings incremental refresh",
+      "report_date": "2026-12-04",
+      "week": "2026-W49",
+      "before": {
+        "blob_sha": "f17897b64a78e53b2a54ae6a91619c83c0f0c8d8",
+        "economic_events": 23,
+        "earnings_events": 16,
+        "earnings_released": 9
+      },
+      "after": {
+        "economic_events": 24,
+        "economic_released": 13,
+        "economic_upcoming": 11,
+        "earnings_events": 17,
+        "earnings_released": 11,
+        "earnings_upcoming": 6,
+        "eps_attempts_knop": 4,
+        "rev_attempts_knop": 4
+      },
+      "reason": "依 Main WR v5.20 與 SIM-1.4 重新讀取本週週檔、schema 契約及來源清單。DG、KR 已有發行人／SEC 財報原文，更新正式 actual 與發布狀態；新增 KNOP 官方確認的盤前財報事件，EPS／Revenue 各自執行四級查找但均未取得可採用值；新增 University of Michigan December preliminary 消費者信心事件及公告前 forecast。保留既有估計、來源選擇、comparison status、audit 與 snapshots；不製造 PIT hash。",
+      "source_refs": [
+        "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+        "https://new.streetinsider.com/PRNewswire/Kroger%2BReports%2BThird%2BQuarter%2B2026%2BResults%2Band%2BUpdates%2BGuidance%2Bfor%2B2026/27430941.html",
+        "https://www.knotoffshorepartners.com/investors/news/default.aspx",
+        "https://www.knotoffshorepartners.com/investors/events/event-details/2026/KNOP-3rd-Quarter-2026-Earnings-Call/default.aspx",
+        "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
+        "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
+      ],
+      "wr_attestations": {
+        "read_completed_at": "2026-12-04T04:38:10+08:00",
+        "main_wr": {
+          "path": "TAC_WORK_RULES.md",
+          "version": "5.20",
+          "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+        },
+        "sim_wr": {
+          "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
+          "version": "SIM-1.4",
+          "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+        },
+        "calendar_schema_reference": {
+          "path": "production/contracts/DATA_SCHEMA.md",
+          "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+          "version": "1.3",
+          "dedicated_calendar_schema_found": false
+        },
+        "stage3_calendar_wr": {
+          "path": "production/stages/STAGE_3_CALENDAR.md",
+          "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
+        },
+        "source_lists_reviewed": [
+          "data/calendar/weeks/2026-W49.json coverage.economic.source_refs",
+          "data/calendar/weeks/2026-W49.json coverage.earnings.source_refs",
+          "event-level source and secondary_refs"
+        ],
+        "rule_resolution": "Main WR controls calendar writer and file boundary; SIM-1.4 order remains Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
+      },
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "event_ids_unique": true,
+        "existing_estimates_preserved": true,
+        "existing_comparison_statuses_preserved": true,
+        "old_attempts_preserved": true,
+        "knop_eps_revenue_attempts_separate": true,
+        "knop_attempt_levels_1_to_4": true,
+        "no_pit_hash_fabricated": true,
+        "only_w49_json_modified": true
+      }
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-03T05:32:38+08:00",
-    "action": "W49 First Available Wins attempt-history normalization and official-source recheck",
-    "report_date": "2026-12-03",
+    "at": "2026-12-04T04:38:10+08:00",
+    "action": "W49 12/04 economic and earnings incremental refresh",
+    "report_date": "2026-12-04",
     "week": "2026-W49",
     "before": {
-      "blob_sha": "94e681a037e82e8b98068bb52b131d62e9f229b5",
-      "main_head": "57e5378fc633ccdd9ac8f9c04bf2112fd5beb81a"
+      "blob_sha": "f17897b64a78e53b2a54ae6a91619c83c0f0c8d8",
+      "economic_events": 23,
+      "earnings_events": 16,
+      "earnings_released": 9
     },
     "after": {
+      "economic_events": 24,
       "economic_released": 13,
-      "economic_upcoming": 10,
-      "released_economic_actuals_pending": 1,
-      "earnings_released": 9,
-      "earnings_upcoming": 7,
-      "released_earnings_actuals_pending": 1,
-      "eps_estimates_adopted": 14,
-      "revenue_estimates_adopted": 14,
-      "attempt_integrity_violations": 0,
-      "main_head_after": null
+      "economic_upcoming": 11,
+      "earnings_events": 17,
+      "earnings_released": 11,
+      "earnings_upcoming": 6,
+      "eps_attempts_knop": 4,
+      "rev_attempts_knop": 4
     },
-    "reason": "重新讀取 Main WR v5.20 與 SIM-1.4。原 attempts arrays 含多輪重複查找、採用後仍追加低順位紀錄及重複 adopted；為符合 First Available Wins 與唯一 adopted/末筆規則，先完整封存舊 attempts，再將正式欄位整理為目前有效的最短查找序列。沒有變更任何 EPS／Revenue estimate、selected source、actual、comparison status 或 event ID。Salesforce 官方 IR/SEC 尚未提供 Q3 FY27 issuer release；ECB 季調 HICP 數值仍未能由 ECB 官方資料頁核實；未來發布事件保持 upcoming。",
-    "files_modified": [
-      "data/calendar/weeks/2026-W49.json"
+    "reason": "依 Main WR v5.20 與 SIM-1.4 重新讀取本週週檔、schema 契約及來源清單。DG、KR 已有發行人／SEC 財報原文，更新正式 actual 與發布狀態；新增 KNOP 官方確認的盤前財報事件，EPS／Revenue 各自執行四級查找但均未取得可採用值；新增 University of Michigan December preliminary 消費者信心事件及公告前 forecast。保留既有估計、來源選擇、comparison status、audit 與 snapshots；不製造 PIT hash。",
+    "source_refs": [
+      "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+      "https://new.streetinsider.com/PRNewswire/Kroger%2BReports%2BThird%2BQuarter%2B2026%2BResults%2Band%2BUpdates%2BGuidance%2Bfor%2B2026/27430941.html",
+      "https://www.knotoffshorepartners.com/investors/news/default.aspx",
+      "https://www.knotoffshorepartners.com/investors/events/event-details/2026/KNOP-3rd-Quarter-2026-Earnings-Call/default.aspx",
+      "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
+      "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
     ],
-    "preservation_checks": {
-      "schema_version_unchanged": true,
-      "week_id_unchanged": true,
-      "event_ids_unique": true,
-      "old_attempts_archived": true,
-      "estimates_unchanged": true,
-      "selected_sources_unchanged": true,
-      "actuals_unchanged": true,
-      "comparison_statuses_unchanged": true,
-      "adopted_attempt_unique_and_last": true,
-      "source_levels_strictly_increasing": true,
-      "eps_revenue_attempts_separate": true,
-      "no_pit_snapshot_fabricated": true,
-      "only_week_json_modified": true
-    },
     "wr_attestations": {
-      "read_completed_at": "2026-12-03T05:33:21+08:00",
+      "read_completed_at": "2026-12-04T04:38:10+08:00",
       "main_wr": {
         "path": "TAC_WORK_RULES.md",
         "version": "5.20",
@@ -10915,28 +11268,32 @@
         "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
       },
       "calendar_schema_reference": {
-        "dedicated_schema_file_found": false,
-        "baseline": "main data/calendar/weeks/2026-W49.json schema_version=1",
-        "stage_data_schema": {
-          "path": "production/contracts/DATA_SCHEMA.md",
-          "version": "1.3",
-          "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
-          "scope_note": "Stage artifacts; Calendar section defines Stage 3 read-only projection, not the weekly database writer schema."
-        },
-        "stage3_calendar_wr": {
-          "path": "production/stages/STAGE_3_CALENDAR.md",
-          "version": "Main E2E v1.2",
-          "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c",
-          "scope_note": "Stage 3 read-only projection; not the calendar database writer."
-        }
+        "path": "production/contracts/DATA_SCHEMA.md",
+        "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+        "version": "1.3",
+        "dedicated_calendar_schema_found": false
+      },
+      "stage3_calendar_wr": {
+        "path": "production/stages/STAGE_3_CALENDAR.md",
+        "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
       },
       "source_lists_reviewed": [
         "data/calendar/weeks/2026-W49.json coverage.economic.source_refs",
         "data/calendar/weeks/2026-W49.json coverage.earnings.source_refs",
         "event-level source and secondary_refs"
       ],
-      "rule_resolution": "Main WR v5.20 controls the calendar database write boundary and preservation requirements. SIM-1.4 §5.2–5.3 controls supplemental financial consensus selection: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; first valid same-company/same-period value wins. Missing provider data_as_of or undisclosed EPS methodology/Revenue definition is documented, not by itself a reason to reject a numeric estimate; no strict same-basis claim is made. A pre-release observed_at is retained as the TAC observation, never mislabeled provider data_as_of.",
-      "pit_snapshot_status": "No new PIT snapshot written: browser/search text did not expose raw response bytes and no authorized private archive destination exists; no SHA-256 or raw_response_ref was fabricated."
+      "rule_resolution": "Main WR controls calendar writer and file boundary; SIM-1.4 order remains Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
+    },
+    "preservation_checks": {
+      "schema_version_unchanged": true,
+      "event_ids_unique": true,
+      "existing_estimates_preserved": true,
+      "existing_comparison_statuses_preserved": true,
+      "old_attempts_preserved": true,
+      "knop_eps_revenue_attempts_separate": true,
+      "knop_attempt_levels_1_to_4": true,
+      "no_pit_hash_fabricated": true,
+      "only_w49_json_modified": true
     }
   }
 }
