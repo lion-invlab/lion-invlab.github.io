@@ -26,14 +26,14 @@ class ScheduleWindowGuardTests(unittest.TestCase):
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "EARLY_TRIGGER")
 
-    def test_delayed_trigger_within_three_hours_is_allowed(self):
-        now = datetime(2026, 12, 2, 22, 0, tzinfo=timezone.utc)
+    def test_delayed_trigger_within_stage2_handoff_window_is_allowed(self):
+        now = datetime(2026, 12, 2, 21, 0, tzinfo=timezone.utc)
         result = evaluate_schedule_window("45 20 * * 1-5", now)
         self.assertTrue(result["should_run"])
         self.assertEqual(result["reason"], "IN_WINDOW")
 
-    def test_stale_trigger_is_rejected(self):
-        now = datetime(2026, 12, 3, 0, 0, tzinfo=timezone.utc)
+    def test_trigger_after_stage2_handoff_tolerance_is_rejected(self):
+        now = datetime(2026, 12, 2, 21, 6, tzinfo=timezone.utc)
         result = evaluate_schedule_window("45 20 * * 1-5", now)
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "STALE_TRIGGER")
