@@ -42,7 +42,18 @@ class HandoffTests(unittest.TestCase):
   p=build_payload(self.data)
   self.assertEqual(p["sp500"]["source"]["quote_type"],"cash_index_close")
   self.assertIn("USER_PROVIDED_SCREENSHOT",p["sp500"]["notes"])
+ def test_box_browser_verified_sp500_is_eligible_with_normalized_evidence_hash(self):
+  source=self.data["global_markets"]["標普500指數"]["source"]
+  source["read_method"]="BOX_BROWSER_DIRECT_HISTORICAL_PAGE"
+  source["read_status"]="PAGE_CONTENT_READ_SUCCESS"
+  source["source_page_fetched"]=True
+  source["browser_observation_record_sha256"]="a"*64
+  p=build_payload(self.data)
+  self.assertEqual(p["sp500"]["value"],6910.39)
+  source["browser_observation_record_sha256"]="not-a-sha"
+  with self.assertRaisesRegex(ValueError,"normalized browser observation SHA-256"): build_payload(self.data)
  def test_rejects_unverified_source(self):
   self.data["global_markets"]["標普500指數"]["source"]["verification_status"]="PENDING"
   with self.assertRaisesRegex(ValueError,"VERIFIED"): build_payload(self.data)
 if __name__=="__main__": unittest.main()
+[exit status 0]
