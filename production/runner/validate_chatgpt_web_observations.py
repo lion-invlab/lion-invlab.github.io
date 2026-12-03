@@ -239,6 +239,31 @@ def _apply_screenshot_fields(row: dict, observation: dict, screenshot: dict) -> 
     return observation
 
 
+def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, name: str) -> str:
+    """Validate auditable Box browser evidence without inventing Web Reader citations."""
+    evidence = raw.get("browser_evidence")
+    required = ("session_id", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
+    if not isinstance(evidence, dict) or evidence.get("provider") != "BOX_BY_SIMULAR":
+        raise ValueError(f"{group}/{name}: Box browser evidence object/provider is required")
+    if evidence.get("capture_method") not in ("BROWSER_FETCH", "BROWSER_SNAPSHOT"):
+        raise ValueError(f"{group}/{name}: unsupported Box browser capture method")
+    if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
+        raise ValueError(f"{group}/{name}: Box browser evidence is missing required fields")
+    digest = hashlib.sha256(evidence["page_text"].encode("utf-8")).hexdigest()
+    if digest != evidence["page_text_sha256"]:
+        raise ValueError(f"{group}/{name}: Box page_text SHA-256 mismatch")
+    if evidence["page_url"] != raw.get("source_url") or evidence["page_title"] != raw.get("page_title"):
+        raise ValueError(f"{group}/{name}: Box evidence URL/title mismatch")
+    if evidence["row_text"] != raw.get("observed_row_text") or evidence["row_text"] not in evidence["page_text"]:
+        raise ValueError(f"{group}/{name}: Box dated row text is not present verbatim in page_text")
+    box_time = datetime.fromisoformat(evidence["captured_at_utc"].replace("Z", "+00:00"))
+    if box_time.tzinfo is None or box_time.astimezone(timezone.utc) > captured.astimezone(timezone.utc) + timedelta(minutes=5):
+        raise ValueError(f"{group}/{name}: invalid Box evidence capture timestamp")
+    if raw.get("observed_date") != raw.get("target_date"):
+        raise ValueError(f"{group}/{name}: Box historical row date must equal target_date")
+    return digest
+
+
 def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
     if bundle.get("report_date") != report_date:
         raise ValueError("web observation bundle report_date mismatch")
@@ -273,26 +298,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         raw = dict(by_key[key])
         method = raw.get("read_method")
         if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
-            evidence = raw.get("browser_evidence")
-            required = ("session_id", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
-            if not isinstance(evidence, dict) or evidence.get("provider") != "BOX_BY_SIMULAR":
-                raise ValueError(f"{group}/{name}: Box browser evidence object/provider is required")
-            if evidence.get("capture_method") not in ("BROWSER_FETCH", "BROWSER_SNAPSHOT"):
-                raise ValueError(f"{group}/{name}: unsupported Box browser capture method")
-            if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
-                raise ValueError(f"{group}/{name}: Box browser evidence is missing required fields")
-            if hashlib.sha256(evidence["page_text"].encode("utf-8")).hexdigest() != evidence["page_text_sha256"]:
-                raise ValueError(f"{group}/{name}: Box page_text SHA-256 mismatch")
-            if evidence["page_url"] != raw.get("source_url") or evidence["page_title"] != raw.get("page_title"):
-                raise ValueError(f"{group}/{name}: Box evidence URL/title mismatch")
-            if evidence["row_text"] != raw.get("observed_row_text") or evidence["row_text"] not in evidence["page_text"]:
-                raise ValueError(f"{group}/{name}: Box dated row text is not present verbatim in page_text")
-            box_time = datetime.fromisoformat(evidence["captured_at_utc"].replace("Z", "+00:00"))
-            if box_time.tzinfo is None or box_time.astimezone(timezone.utc) > captured.astimezone(timezone.utc) + timedelta(minutes=5):
-                raise ValueError(f"{group}/{name}: invalid Box evidence capture timestamp")
-            if raw.get("observed_date") != raw.get("target_date"):
-                raise ValueError(f"{group}/{name}: Box historical row date must equal target_date")
-            raw["browser_evidence_sha256"] = evidence["page_text_sha256"]
+            raw["browser_evidence_sha256"] = validate_box_browser_evidence(raw, captured, group, name)
         # A successful page quote may be held in legacy "unreconciled" fields
         # by a worker that attempted an unnecessary baseline comparison.
         # Blank-first Runs have no prior quote to reconcile, so promote the
