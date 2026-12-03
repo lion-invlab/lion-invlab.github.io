@@ -79,7 +79,7 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 
 ## Box 瀏覽器直接讀取證據（Main Stage 2 v1.7）
 - Box 是直接瀏覽器讀取執行環境，不是搜尋索引。使用 Box browser_fetch／browser_snapshot 取得頁面內容時，Observation 必須使用 `read_method=BOX_BROWSER_DIRECT_HISTORICAL_PAGE`，不得偽造 `web_reader_ref` 或 ChatGPT Web Reader 行號。
-- 每筆 Box Observation 必須附 `browser_evidence`：provider 固定 `BOX_BY_SIMULAR`；capture_method 為實際使用的 BROWSER_FETCH 或 BROWSER_SNAPSHOT；session_id；完整 page_url、page_title、captured_at_utc；完整可見 page_text；page_text_sha256（UTF-8 bytes 的 SHA-256）；以及逐字可在 page_text 找到的 row_text。row_text 必須是目標日期列，不得以盤中即時報價替代。
+- 每筆 Box Observation 必須附 `browser_evidence`：provider 固定 `BOX_BY_SIMULAR`；capture_method 為實際使用的 BROWSER_FETCH 或 BROWSER_SNAPSHOT；完整 page_url、page_title、captured_at_utc；完整可見 page_text；page_text_sha256（UTF-8 bytes 的 SHA-256）；以及逐字可在 page_text 找到的 row_text。`session_id` 可作診斷資訊保留，但不是驗收必填欄位。row_text 必須是目標日期列，不得以盤中即時報價替代。
 - Validator 必須重新計算 page_text_sha256，核對 page_url／page_title 與 Observation 一致，確認 row_text 原文存在於 page_text、日期等於 target_date、時間戳具時區且不晚於 bundle capture 時間。缺少任何證據即不得 VERIFIED。
-- Box 證據是瀏覽器擷取證據，不等同 Web Reader citation；兩者分開標示、分開驗證。不得把 Box 的 session_id、頁面文字或 SHA 填入 web_reader_ref／web_line_start／web_line_end。
+- Box 證據是瀏覽器擷取證據，不等同 Web Reader citation；兩者分開標示、分開驗證。不得把 Box 的頁面文字或 SHA 填入 web_reader_ref／web_line_start／web_line_end。
 - 此契約只接受頁面內可直接回查的歷史列；MOVE 盤後最新報價若沒有日期化歷史列，仍不得藉此契約標記 VERIFIED。MOVE 盤後規則另案處理。
