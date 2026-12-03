@@ -276,7 +276,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
         field_ok = value_field == "Current Score" and change_field == "Current Band"
     else:
         field_ok = (
-            value_field in ("Price", "Close", "收市", "收盤", "收盤價")
+            value_field in ("Price", "Last", "Last Price", "Close", "收市", "收盤", "收盤價")
             and change_field in ("Change %", "升跌（%）", "漲跌（%）", "變動%")
         )
     expected_value = source.get("score_value") if is_fear_greed else _expected_value(source)
@@ -301,6 +301,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
     current_provenance = provenance in (
         "CURRENT_RUN_BROWSER_OBSERVATION",
         "CURRENT_CHATGPT_WEB_OPEN_OBSERVATION",
+        "CURRENT_BOX_BROWSER_DIRECT_OBSERVATION",
         "CURRENT_CNN_OFFICIAL_DASHBOARD_OBSERVATION",
         "CURRENT_CNN_OFFICIAL_API_OBSERVATION",
         "CURRENT_USER_PROVIDED_SCREENSHOT",
@@ -357,6 +358,10 @@ def verification_fields(source: dict, display, change_display, observation: dict
             "screenshot_instrument_identity_status": observation.get("screenshot_instrument_identity_status"),
             "data_date": data_date,
             "observed_date": observation.get("observed_date"),
+            "observed_date_basis": observation.get("observed_date_basis"),
+            "quote_basis": observation.get("quote_basis"),
+            "market_session_status": observation.get("market_session_status"),
+            "quote_timestamp_utc": observation.get("quote_timestamp_utc"),
             "observed_value_field": value_field,
             "observed_value": observation.get("observed_value"),
             "expected_source_raw_value": expected_raw_value,
@@ -368,6 +373,7 @@ def verification_fields(source: dict, display, change_display, observation: dict
             "web_reader_ref": observation.get("web_reader_ref"),
             "web_line_start": observation.get("web_line_start"),
             "web_line_end": observation.get("web_line_end"),
+            "browser_evidence_sha256": observation.get("browser_evidence_sha256"),
             "read_status": observation.get("read_status"),
             "raw_response_sha256": observation.get("raw_response_sha256"),
             "field_evidence": field_evidence,

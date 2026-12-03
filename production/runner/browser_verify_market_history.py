@@ -800,7 +800,7 @@ def main():
     screenshot_only_count=sum(1 for item in observations if item.get("read_method")=="USER_PROVIDED_SCREENSHOT")
     mixed_count=sum(1 for item in observations if item.get("read_method")=="MIXED_SCREENSHOT_AND_HISTORICAL_PAGE")
     page_count=sum(1 for item in observations if item.get("source_page_fetched") is True)
-    result={"schema_version":"1.2","report_date":a.report_date,"trading_date":target,
+    result={"schema_version":"1.3","report_date":a.report_date,"trading_date":target,
             "method":"SCREENSHOT_FIRST_WITH_INVESTING_HISTORICAL_PAGE_FIELD_COMPLETION",
             "row_count":len(observations),"concurrency":a.concurrency,"timeout_ms":a.timeout_ms,
             "screenshot_bundle":str(screenshot_bundle) if screenshot_inputs else None,

@@ -13,7 +13,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1"
+      "const": "1.3"
     },
     "report_date": {
       "type": "string",
@@ -296,6 +296,27 @@
           ],
           "format": "date"
         },
+        "observed_date_basis": {
+          "enum": [
+            "SOURCE_DATED_ROW",
+            "INFERRED_FROM_LATEST_NON_SESSION_QUOTE"
+          ]
+        },
+        "quote_basis": {
+          "enum": [
+            "DATED_HISTORICAL_ROW",
+            "LATEST_NON_SESSION_QUOTE_AS_CLOSE"
+          ]
+        },
+        "market_session_status": {
+          "enum": [
+            "NON_SESSION"
+          ]
+        },
+        "quote_timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
         "page_title": {
           "type": "string"
         },
@@ -305,6 +326,7 @@
         "read_method": {
           "enum": [
             "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+            "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
             "CNN_OFFICIAL_CURRENT_DASHBOARD",
             "USER_PROVIDED_SCREENSHOT"
           ]
@@ -436,9 +458,25 @@
           "type": "string",
           "minLength": 1
         },
+        "browser_evidence": {
+          "type": "object",
+          "required": ["provider", "capture_method", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text"],
+          "properties": {
+            "provider": {"const": "BOX_BY_SIMULAR"},
+            "capture_method": {"enum": ["BROWSER_FETCH", "BROWSER_SNAPSHOT"]},
+            "page_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+            "page_title": {"type": "string", "minLength": 1},
+            "captured_at_utc": {"type": "string", "minLength": 1},
+            "page_text": {"type": "string", "minLength": 1},
+            "page_text_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "row_text": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
         "source_type": {
           "enum": [
             "INVESTING_HISTORICAL_PAGE",
+            "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
             "TRADINGVIEW_HISTORICAL_PAGE",
             "CNN_OFFICIAL_CURRENT_DASHBOARD",
             "FGSCORE_HISTORICAL_PAGE",
