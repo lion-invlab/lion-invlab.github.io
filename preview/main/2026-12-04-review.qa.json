@@ -319,15 +319,16 @@
     "branch": "main",
     "path": "preview/main/2026-12-04-review.html",
     "run_id": "TAC-2026-12-04-47199111972",
-    "html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+    "html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
     "stage5_status": "PARTIAL",
     "payload_commit_sha": "03b0d10647e70f674a601257dc875a0c5349d1fc",
     "pages_workflow_run_id": 47222494399,
     "pages_workflow_conclusion": "success",
     "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-04-review.html",
-    "public_url_verified": true,
+    "public_url_verified": false,
     "public_html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
-    "verified_at_utc": "2026-12-03T22:57:16.931162+00:00"
+    "verified_at_utc": "2026-12-03T22:57:16.931162+00:00",
+    "deployment_status": "PENDING_GITHUB_PAGES_WORKFLOW"
   },
   "owner_authorized_manual_amendments": [
     {
@@ -376,6 +377,17 @@
       },
       "html_sha256": "dd8ad0c7d74db33f13105f96fd90340f01f244720a7cd42e2a0ce57b96580208",
       "html_git_blob_sha": "df3baa847004de412bc6fb9faea6f0519ec3531e"
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "使用者要求直接重寫 2026-12-04 審核版總結",
+      "changes": [
+        "依 MASTER_WR 與 MOTHER_TEMPLATE_QA 三段規範重寫總結：昨日市場盤面分析、風險提示、操作建議",
+        "保留同一 Run 的 Stage 2／Stage 5 PARTIAL 狀態，不修改其他區塊"
+      ],
+      "html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
+      "html_git_blob_sha": "bd861c0c04574105a648db5fd7a09aaf492b33ff",
+      "deployment_status": "PENDING_GITHUB_PAGES_WORKFLOW"
     }
   ]
 }
