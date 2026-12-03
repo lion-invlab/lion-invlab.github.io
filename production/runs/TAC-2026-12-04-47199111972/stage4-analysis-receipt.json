@@ -26,12 +26,12 @@
     "major_economies",
     "energy_resources"
   ],
-  "market_snapshot_sha256_before": "ffc95c59786d8369e8d9697279d6a12f17c880dc43d2d1a99a71f2b0c034f054",
-  "market_snapshot_sha256_after": "ffc95c59786d8369e8d9697279d6a12f17c880dc43d2d1a99a71f2b0c034f054",
+  "market_snapshot_sha256_before": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "market_snapshot_sha256_after": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
   "market_snapshot_unchanged": true,
   "editorial_run_binding": {
     "run_id": "TAC-2026-12-04-47199111972",
-    "market_snapshot_sha256": "ffc95c59786d8369e8d9697279d6a12f17c880dc43d2d1a99a71f2b0c034f054",
+    "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
     "research_bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38"
   },
   "research_bundle": {
@@ -55,7 +55,15 @@
   "state_version_before": 24,
   "research_bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38",
   "outputs": {
-    "analysis-data.json": "06c34b1f14c37408b01cbc6c5f5f42bd055b842d9c0ae471c43e9c8478f44359",
-    "report-data.json": "02c872d709c4a0fa5138098bfb112bff74488db54ba02f751be6c942c9ee78a4"
+    "analysis-data.json": "3eadae86adebe3d6f39d82582a44417686018209d0c39270d269e830466d520e",
+    "report-data.json": "2e7fa745e1de69085821211df7f73ff06cbd56f8bb647b2098ea327da5d8be8f"
+  },
+  "evidence_reconciliation": {
+    "status": "PASS",
+    "receipt_path": "production/runs/TAC-2026-12-04-47199111972/stage4-evidence-reconciliation-receipt.json",
+    "restored_field": "risk.fear_greed.source.close_value",
+    "before_value": 47,
+    "after_value": 47.0,
+    "frozen_market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c"
   }
 }

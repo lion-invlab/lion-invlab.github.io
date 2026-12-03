@@ -1038,7 +1038,7 @@
           "https://staging.fcontext.com/en/fear-and-greed"
         ],
         "source_page_fetched": true,
-        "close_value": 47,
+        "close_value": 47.0,
         "daily_change_percent": null,
         "history_close": 47,
         "score_value": 47,
