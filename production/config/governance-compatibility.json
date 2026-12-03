@@ -583,9 +583,9 @@
         {
           "path": "production/runner/visual_regression.mjs",
           "from_blob_sha": "83291dbecc7c6af9334d1c7aa350b2ad761673ca",
-          "to_blob_sha": "5c41691c9593fd6d7349c0103284af419874317a",
+          "to_blob_sha": "f00e091ee87dfe40bdedbf23836a85b9cd0c8c19",
           "scope": "STAGE_5_ONLY",
-          "reason": "Register the exact Visual Regression successor from owner-authorized PR #412. The PARTIAL content-finding exception is restricted to report path production/runs/TAC-2026-12-04-47199111972/review.html and the explicit allowlist; all layout and visual failures remain blocking."
+          "reason": "Register the exact PR #412 Visual Regression successor and its narrowly scoped follow-up runtime fix for this Run. The follow-up passes the exact reportDate and one-Run core-observation PARTIAL flag into Playwright page.evaluate, where Node module scope is not accessible. The report-path/finding allowlist is unchanged; all real layout/visual failures remain blocking."
         },
         {
           "date": "2026-12-04",
