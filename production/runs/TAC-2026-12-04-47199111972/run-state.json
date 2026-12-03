@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 1,
+  "state_version": 3,
   "run_id": "TAC-2026-12-04-47199111972",
   "report_date": "2026-12-04",
   "production_date": "2026-12-04",
@@ -8,7 +8,7 @@
   "main_commit_sha": "39b4ff59479e1840bd9842e51c3ecadbf235675a",
   "workflow_run_id": "47199111972",
   "created_at": "2026-12-03T20:44:33.824953Z",
-  "updated_at": "2026-12-03T20:44:33.824953Z",
+  "updated_at": "2026-12-03T21:01:32.321578Z",
   "current_stage": "STAGE_2",
   "last_passed_stage": "STAGE_1",
   "overall_status": "RUNNING",
@@ -26,13 +26,13 @@
       "lease_expires_at": null
     },
     "STAGE_2": {
-      "status": "READY",
-      "attempt": 0,
-      "started_at": null,
-      "completed_at": null,
+      "status": "SUBMITTED",
+      "attempt": 1,
+      "started_at": "2026-12-03T21:01:32.321472Z",
+      "completed_at": "2026-12-03T21:01:32.321578Z",
       "input_sha256": null,
-      "output_sha256": null,
-      "receipt_path": null,
+      "output_sha256": "2057c3342c8f1ac8b03795871720a537a34e584bf521a2535c523d578fbc27c6",
+      "receipt_path": "production/runs/TAC-2026-12-04-47199111972/market-history-web-observations.json",
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
