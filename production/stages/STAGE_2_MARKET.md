@@ -82,4 +82,5 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 - 每筆 Box Observation 必須附 `browser_evidence`：provider 固定 `BOX_BY_SIMULAR`；capture_method 為實際使用的 BROWSER_FETCH 或 BROWSER_SNAPSHOT；完整 page_url、page_title、captured_at_utc；完整可見 page_text；page_text_sha256（UTF-8 bytes 的 SHA-256）；以及逐字可在 page_text 找到的 row_text。`session_id` 可作診斷資訊保留，但不是驗收必填欄位。row_text 必須是目標日期列，不得以盤中即時報價替代。
 - Validator 必須重新計算 page_text_sha256，核對 page_url／page_title 與 Observation 一致，確認 row_text 原文存在於 page_text、日期等於 target_date、時間戳具時區且不晚於 bundle capture 時間。缺少任何證據即不得 VERIFIED。
 - Box 證據是瀏覽器擷取證據，不等同 Web Reader citation；兩者分開標示、分開驗證。不得把 Box 的頁面文字或 SHA 填入 web_reader_ref／web_line_start／web_line_end。
+- MOVE TradingView 備援中的 Investing.com `primary_attempt` 若使用 Box 證據，必須重用相同驗證器核對 page_text SHA-256、URL／標題、row_text 逐字存在及擷取時間；僅因 TOOL_READ_FAILURE／SOURCE_NO_DATA 而豁免目標日期報價列，不得豁免證據完整性。
 - 此契約一般接受頁面內可直接回查的歷史列。MOVE 另依 7a：TradingView 非盤中時段最新報價可用 `LATEST_NON_SESSION_QUOTE_AS_CLOSE` 例外認定；Box `row_text` 可記錄頁面實際顯示的最新報價列，不要求包含日期，但必須逐字存在於 `page_text`，且保留頁面 SHA 與擷取時間。
