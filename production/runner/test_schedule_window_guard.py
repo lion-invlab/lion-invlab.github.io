@@ -32,8 +32,8 @@ class ScheduleWindowGuardTests(unittest.TestCase):
         self.assertTrue(result["should_run"])
         self.assertEqual(result["reason"], "IN_WINDOW")
 
-    def test_trigger_after_stage2_handoff_tolerance_is_rejected(self):
-        now = datetime(2026, 12, 2, 21, 6, tzinfo=timezone.utc)
+    def test_trigger_after_stage2_worker_wake_window_is_rejected(self):
+        now = datetime(2026, 12, 2, 21, 1, tzinfo=timezone.utc)
         result = evaluate_schedule_window("45 20 * * 1-5", now)
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "STALE_TRIGGER")
