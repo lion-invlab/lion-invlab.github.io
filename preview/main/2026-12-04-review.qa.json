@@ -328,5 +328,26 @@
     "public_url_verified": true,
     "public_html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
     "verified_at_utc": "2026-12-03T22:57:16.931162+00:00"
-  }
+  },
+  "owner_authorized_manual_amendments": [
+    {
+      "date": "2026-12-04",
+      "reason": "使用者明確要求直接更新既有審核版",
+      "changes": [
+        "MOVE 2026-12-03 close 92.7347; +3.30 (+3.69%), based on user-provided TradingView screenshot",
+        "重寫總結",
+        "更新市場深度解析的金融市場定價與風險段落",
+        "重寫市場情緒核心解讀",
+        "更新盤面觀察重點",
+        "關鍵價位仍標示未取得，未編造支撐／壓力數值"
+      ],
+      "status_preserved": {
+        "stage2": "PARTIAL",
+        "stage5": "PARTIAL",
+        "stage6": "PASS"
+      },
+      "html_sha256": "d4fb95cbf58ed76b22ee50228fe8e110fde801aa509b6ba0cc96d9366858b2ae",
+      "html_git_blob_sha": "0e3d66f00968a6d5387880de903b193ba9390a0a"
+    }
+  ]
 }
