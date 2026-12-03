@@ -325,11 +325,12 @@
     "pages_workflow_run_id": 47226919993,
     "pages_workflow_conclusion": "success",
     "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-04-review.html",
-    "public_url_verified": true,
+    "public_url_verified": false,
     "public_html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
     "verified_at_utc": "2026-12-03T22:57:16.931162+00:00",
-    "deployment_status": "VERIFIED",
-    "public_http_status": 200
+    "deployment_status": "PENDING_PUBLIC_VERIFICATION",
+    "public_http_status": 200,
+    "pending_html_git_blob_sha": "8d39e5823d55c52ae4e5631a592d1df711411f79"
   },
   "owner_authorized_manual_amendments": [
     {
@@ -389,6 +390,16 @@
       "html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
       "html_git_blob_sha": "bd861c0c04574105a648db5fd7a09aaf492b33ff",
       "deployment_status": "PENDING_GITHUB_PAGES_WORKFLOW"
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "使用者要求將總結再精簡",
+      "changes": [
+        "精簡三段總結，保留市場主軸、主要風險與可執行策略",
+        "維持三段固定標題格式，未修改其他報告區塊"
+      ],
+      "html_git_blob_sha": "8d39e5823d55c52ae4e5631a592d1df711411f79",
+      "deployment_status": "PENDING_PUBLIC_VERIFICATION"
     }
   ]
 }
