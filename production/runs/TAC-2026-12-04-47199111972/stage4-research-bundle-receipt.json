@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "report_date": "2026-12-04",
+  "trading_date": "2026-12-03",
+  "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "input_count": 12,
+  "bundle_path": "production/runs/TAC-2026-12-04-47199111972/stage4-research-bundle.json",
+  "bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38",
+  "market_rows": 44,
+  "unresolved_market_rows": 1
+}
