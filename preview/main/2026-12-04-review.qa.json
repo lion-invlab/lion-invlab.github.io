@@ -315,11 +315,18 @@
   },
   "tested_at_utc": "2026-12-03T22:56:02.695561+00:00",
   "delivery": {
-    "status": "PAGES_DEPLOY_PENDING",
+    "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
     "branch": "main",
     "path": "preview/main/2026-12-04-review.html",
     "run_id": "TAC-2026-12-04-47199111972",
     "html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
-    "stage5_status": "PARTIAL"
+    "stage5_status": "PARTIAL",
+    "payload_commit_sha": "03b0d10647e70f674a601257dc875a0c5349d1fc",
+    "pages_workflow_run_id": 47222494399,
+    "pages_workflow_conclusion": "success",
+    "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-04-review.html",
+    "public_url_verified": true,
+    "public_html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+    "verified_at_utc": "2026-12-03T22:57:16.931162+00:00"
   }
 }

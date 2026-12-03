@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "PAGES_DEPLOY_PENDING",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
   "report_date": "2026-12-04",
   "run_id": "TAC-2026-12-04-47199111972",
   "stage5_status": "PARTIAL",
@@ -22,8 +22,8 @@
     "git_blob_sha": "b042bbf258f8bbc8d7add38877ee932ac533aa21"
   },
   "qa": {
-    "sha256": "1721370989fd4c0806d5f45c25116ab0b5996d8e2306e0e83450a04abe0e7082",
-    "source_qa_sha256": "e70af824b77a4364fb3bb4fcf246007999d117ca939de070e4530b6424444ede"
+    "sha256": "4b80836a97837038be4d87dc08ea686da841f03d0c112228687cd38325cdac11",
+    "remote_git_blob_sha": "3b2c156a70f649c1ab41d47e8d6ca240956addce"
   },
   "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
   "stage_wr_loaded": {
@@ -86,9 +86,13 @@
   ],
   "formal_homepage_modified": false,
   "history_archive_modified": false,
-  "payload_commit_sha": "PENDING",
-  "pages_deployment_commit_sha": "PENDING",
-  "pages_workflow_run_id": null,
-  "pages_workflow_conclusion": null,
-  "public_url_verified": false
+  "payload_commit_sha": "03b0d10647e70f674a601257dc875a0c5349d1fc",
+  "pages_deployment_commit_sha": "03b0d10647e70f674a601257dc875a0c5349d1fc",
+  "pages_workflow_run_id": 47222494399,
+  "pages_workflow_conclusion": "success",
+  "public_url_verified": true,
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-04-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+  "finalized_at_utc": "2026-12-03T22:57:16.932153+00:00"
 }
