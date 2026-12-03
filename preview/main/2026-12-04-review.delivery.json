@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-04",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-04-47199111972/review.html",
+    "workflow_run_id": "47199111972",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "39b4ff59479e1840bd9842e51c3ecadbf235675a"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-04-review.html",
+    "qa": "preview/main/2026-12-04-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-04-review.delivery.json"
+  },
+  "html": {
+    "sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+    "git_blob_sha": "b042bbf258f8bbc8d7add38877ee932ac533aa21"
+  },
+  "qa": {
+    "sha256": "1721370989fd4c0806d5f45c25116ab0b5996d8e2306e0e83450a04abe0e7082",
+    "source_qa_sha256": "e70af824b77a4364fb3bb4fcf246007999d117ca939de070e4530b6424444ede"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-04-47199111972",
+      "baseline_commit_sha": "39b4ff59479e1840bd9842e51c3ecadbf235675a",
+      "approved_paths": [
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "4b7065ecf9777e3cd8497b0c2c0f137ea3073b71",
+          "to": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "006d630cfcb104c5244200428b5338fec7e1ff8d",
+          "to": "f65dfd72c4f3d6e504a9c4598e5e38b6d5fb1429"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "83291dbecc7c6af9334d1c7aa350b2ad761673ca",
+          "to": "b16e4673a02659f5e04ab7dd9889760acc3b5528"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "d845cf2274160764aabab859f9aa4ee7613d88d2",
+          "to": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-04",
+        "evidence": "User explicitly authorized this exact Run's single-file Stage 5-only governance compatibility record for the validator on 2026-12-04, and subsequently explicitly authorized the Stage 5-only correction delivered in PR #412. This amendment registers only the exact run_stage5.py and visual_regression.mjs SHA transitions for that correction. The core-observation PARTIAL exception is limited to the exact Run and allowlisted content findings; actual visual/layout failures remain hard failures. Stage 1-4 artifacts and evidence remain immutable, no Stage 2 promotion or unrelated QA gate waiver is authorized, and Stage 6 delivery remains subject to its existing contract."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "39b4ff59479e1840bd9842e51c3ecadbf235675a"
+  },
+  "stage5_receipt_sha256": "ed28d6c806f3b93ee175454366489c700757900a15f8e1242b7ef56ae948f5a9",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
