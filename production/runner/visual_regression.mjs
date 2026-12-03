@@ -203,7 +203,7 @@ try {
         { id: "focus-tab-levels", panel: ".focus-levels", expectedLabel: "今日關鍵價位", needles: levelNeedles, minLength: levelsPending ? 100 : 200 },
         { id: "focus-tab-core", panel: ".focus-core", expectedLabel: "今日核心觀察", needles: [], minLength: 100 }
       ];
-      const results = [], invalid = [];
+      const results = [], invalid = [], partialFindings = [];
       for (const item of cases) {
         const input = document.getElementById(item.id);
         const label = document.querySelector(`label[for="${item.id}"]`);
@@ -228,13 +228,13 @@ try {
             const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
             if (!text.includes("今日核心觀察：") || headings.length !== 5 || headings.slice(1).some(x => !x.endsWith("："))) {
               const finding = item.id + ": weekday core-observation lead/four labeled slots are incomplete";
-              if (oneRunCoreObservationPartial) contentFindings.push(finding);
+              if (oneRunCoreObservationPartial) partialFindings.push(finding);
               else invalid.push(finding);
             }
             for (const marker of ["訊號：", "確認條件：", "失效條件："]) {
               if (!text.includes(marker)) {
                 const finding = item.id + ": weekday core-observation missing " + marker;
-                if (oneRunCoreObservationPartial) contentFindings.push(finding);
+                if (oneRunCoreObservationPartial) partialFindings.push(finding);
                 else invalid.push(finding);
               }
             }
@@ -258,8 +258,9 @@ try {
         }
         results.push({ id: item.id, checked: input.checked, visible, text_length: text.length, needles: item.needles });
       }
-      return { count: results.length, results, invalid };
+      return { count: results.length, results, invalid, partialFindings };
     }, { reportDate, oneRunCoreObservationPartial });
+    contentFindings.push(...focusAudit.partialFindings);
     const fedPanel = reportPage.locator(".fed-live-watch");
     const fedWatchText = await fedPanel.innerText().catch(() => "");
     const fedCards = await fedPanel.locator(".fc-prob").count().catch(() => 0);

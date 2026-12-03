@@ -583,9 +583,9 @@
         {
           "path": "production/runner/visual_regression.mjs",
           "from_blob_sha": "83291dbecc7c6af9334d1c7aa350b2ad761673ca",
-          "to_blob_sha": "f00e091ee87dfe40bdedbf23836a85b9cd0c8c19",
+          "to_blob_sha": "b16e4673a02659f5e04ab7dd9889760acc3b5528",
           "scope": "STAGE_5_ONLY",
-          "reason": "Register the exact PR #412 Visual Regression successor and its narrowly scoped follow-up runtime fix for this Run. The follow-up passes the exact reportDate and one-Run core-observation PARTIAL flag into Playwright page.evaluate, where Node module scope is not accessible. The report-path/finding allowlist is unchanged; all real layout/visual failures remain blocking."
+          "reason": "Register the exact PR #412 Visual Regression successor and its narrowly scoped Stage 5 runtime corrections for this Run. The follow-up passes exact-run inputs into Playwright page.evaluate and returns PARTIAL content findings from the browser context for Node-side aggregation; the exact report-path/finding allowlist is unchanged and all real layout/visual failures remain blocking."
         }
       ],
       "approval": {
