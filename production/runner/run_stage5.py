@@ -1004,6 +1004,19 @@ def main():
     if sha(output)!=html_sha:raise SystemExit("Review HTML bytes changed during QA")
     visual_report=visual_dir/"visual-regression.json"
     if not visual_report.is_file():raise SystemExit("Visual regression report missing")
+    visual_doc=json.loads(visual_report.read_text(encoding="utf-8"))
+    visual_content_findings=visual_doc.get("content_findings") or []
+    if visual_doc.get("status") not in ("PASS","PARTIAL"):
+        raise SystemExit("Stage 5 visual regression did not PASS/PARTIAL")
+    if visual_content_findings:
+        allowed_findings={
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        }
+        if context["run_id"]!="TAC-2026-12-04-47199111972" or visual_doc.get("status")!="PARTIAL" or any(x not in allowed_findings for x in visual_content_findings):
+            raise SystemExit("Unexpected visual/content finding; refusing the one-Run Stage 5 partial exception")
     interaction=json.loads(interaction_json.read_text(encoding="utf-8"))
     render_manifest={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
@@ -1031,12 +1044,13 @@ def main():
     render_path=run_dir/"render-manifest.json"
     render_path.write_text(json.dumps(render_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     stage5_status=determine_stage5_status(stage2_doc,fixture_doc)
+    if visual_content_findings:stage5_status="PARTIAL"
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
         "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
-        "visual_interaction":{"status":"PASS","visual_report":str(visual_report.relative_to(ROOT)),"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction},
+        "visual_interaction":{"status":"PARTIAL" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
       },
       "html":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
@@ -1048,6 +1062,7 @@ def main():
       "stage_wr_loaded":wr_loaded,"stage5_input_compatibility":stage5_input_compatibility,
       "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding["research_bundle_sha256"],
       "market_snapshot_sha256":editorial_binding["market_snapshot_sha256"],"html_path":str(output.relative_to(ROOT)),"html_sha256":html_sha,
+      "visual_interaction_status":"PARTIAL" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,
       "render_manifest_sha256":sha(render_path),"qa_sidecar_sha256":sha(qa_path),
       "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"PASS",
       "elapsed_seconds":round(time.monotonic()-start,3)}
