@@ -5,7 +5,7 @@
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
   "created_at": "2026-11-28T04:30:42+08:00",
-  "updated_at": "2026-12-04T04:38:10+08:00",
+  "updated_at": "2026-12-04T04:40:00+08:00",
   "source_report_date": "2026-12-04",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -734,7 +734,7 @@
       },
       {
         "id": "current-us-umich-sentiment-202612",
-        "event_date": "2026-12-04T23:00:00+08:00",
+        "event_date": "2026-12-04",
         "region": "美國",
         "event_name": "密西根大學 12 月消費者信心指數初值",
         "importance_stars": 4,
@@ -751,7 +751,7 @@
           "publisher": "University of Michigan",
           "published_at": null,
           "observed_at": "2026-12-04T04:38:10+08:00",
-          "notes": "官方發布日程列明 December Prelim 於 12/4；官方 PDF 未列精確時刻，10:00 ET 時刻由既有發布慣例／次級日程核對，故以 10:00 ET（台灣 23:00）記錄。Investing.com 12/4 頁列 forecast 53.1、previous 51.5。",
+          "notes": "官方發布日程 PDF 確認 December Preliminary 於 12/4，但未列精確時刻，因此事件採日期型、time_known=false。Investing.com 12/4 release row forecast 53.1、previous 51.5；10:00 ET 僅作次級日程參考，不當作官方已確認時刻。",
           "secondary_refs": [
             "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320",
             "https://kairotick.com/calendar/consumer-sentiment.html"
@@ -760,7 +760,10 @@
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "指數點",
-        "data_reference": "University of Michigan Surveys of Consumers December 2026 Preliminary"
+        "data_reference": "University of Michigan Surveys of Consumers December 2026 Preliminary",
+        "time_known": false,
+        "time_type": "date_only",
+        "event_time": "官方發布日程僅確認 12/4，未列精確時刻；次級日程標示 10:00 ET，待官方時刻核實。"
       }
     ],
     "earnings": [
@@ -3766,7 +3769,7 @@
         "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
         "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
       ],
-      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。\n\n2026-12-01 04:38 +08 更正：加拿大 GDP 欄位改以 Statistics Canada 原始季度／產業發布為準。Q3 實質 GDP 季增 0.5%；Q2 季增由 0.8% 修訂為 1.0%；9月產業 GDP 月減 0.3%；10月 advance estimate 月增 0.2%。移除未能在本輪官方原始頁面核實的年化轉述及非必要 Reuters URL；forecast 仍為 null。\n\n2026-12-02 04:35 +08 增量更新（report_date 2026-12-02；W49）：已更新日本10月失業率 actual 2.4%、RatingDog 11月 PMI actual 51.6、S&P Global 美國製造業終值 53.8、ISM 製造業 55.4、JOLTS 職缺約770萬／職缺率4.6%、美國10月建築支出月增1.7%；另新增獨立的 Eurostat headline HICP 事件（11月年增3.7%、月減0.6%、核心2.4%），與 ECB seasonally adjusted HICP 分開保存。ECB 季調 HICP 排程已過但本輪未取得該序列 actual，標記 released、actual=null，未以 headline HICP 代替。RatingDog 公告前 forecast 51.5 保留；事後頁面顯示 51.4 不回填。S&P Global 製造業頁面事後列示 forecast 54.5，但公告前未保存，forecast 保持 null。新增／補核的公告前經濟預期：澳洲 GDP QoQ 0.5%、ADP 80K、初領失業金 188K、工廠訂單 0.4%、NFP Investing.com 92K vs Forex Fundamentals 90K（來源差異不平均）、加拿大就業變動 20.3K；既有 ISM 服務業 forecast 54.5 由 Investing.com 再確認。Eurozone unemployment 頁面上的 6.4 是上一期 release consensus，不作為本次 forecast；S&P Services／Composite、Japan Composite、Eurozone retail sales 本輪未取得可採用 forecast，維持 null。Japan Composite 的來源頁只確認 11月 Flash 51.5，未列下一次 release/consensus；previous 修正為 51.5，forecast 不填。當前事件共 23 筆；released 10、upcoming 13；forecast applicable 23、available 12、numeric missing 11、NOT_APPLICABLE 0；actual pending 14（含 upcoming 及一筆已過發佈時間但實際值未取得的 ECB 季調 HICP）。coverage 保持 incomplete，不以缺值造數。\n\n2026-12-03 05:14 +08 手動增量更新：Eurostat 10月歐元區失業率更新為 6.6%（EU 6.2%）；ABS 澳洲第三季 GDP 更新為季增 0.3%、年增 1.9%；ADP 11月私人就業更新為 +76K，並將10月前值由 +86K 修訂為 +67K。保留原公告前 forecasts，不以 actual 覆蓋預期。美國 S&P Global 服務業 PMI 的原 00:00 時刻無法由官方來源核實，改存日期型事件並維持 time_known=false。當前經濟事件 13 筆 released、10 筆 upcoming，11 筆 actual 待更新；coverage 維持 incomplete。\n\n2026-12-03 05:32 +08 官方來源再核：ECB 官方季調 HICP 發布日程確認 11 月 flash estimate 於 12/1 15:00（法蘭克福時間）發布；本輪未能從 ECB 官方資料頁取得可驗證的季調 HICP 數值，該事件維持 released、actual=null。Eurostat headline HICP 為不同序列，不作替代。\n\n2026-12-04 04:38 +08 增量更新：依 University of Michigan 官方 2026 release-date PDF 新增 12/4 December Preliminary 消費者信心事件；Investing.com 當前 release row forecast 53.1、previous 51.5。官方 PDF 未列精確時刻，時間依 10:00 ET 公布慣例與次級日程核對，保留時區註記。",
+      "notes": "2026-11-28 週六獨立建立 W49（report_date 2026-11-30），不是複製 W48。已查詢中國 NBS／RatingDog、Statistics Canada、Eurostat／ECB、Japan Statistics Bureau、BLS、Census、ABS、ADP、ISM、S&P Global、Investing.com 等來源；建立 22 筆 4–5 星數值型事件，全部 actual=null、status=upcoming。市場預期目前可追溯者 5 筆：中國 NBS 製造業 PMI（Reuters 49.4／Investing.com 49.5，保留來源差異）、RatingDog 製造業 PMI 51.5、ISM 製造業 PMI（Investing.com 55.2／Forex Factory 55.0，保留差異）、英國綜合 PMI 52.3、ISM 服務業 PMI 54.5。其餘 17 筆 forecast 保持 null，原因為本輪未取得可核實市場共識或來源時點／預期尚未發布；不得用 desk estimate 代替市場共識。全部為數值事件，NOT_APPLICABLE=0。Eurostat 官方／ECB 日程已確認 HICP 12/1、失業率 12/2、零售銷售 12/4；部分官方來源只列日期未列時刻，time_known=false，不推測時間。中國 RatingDog PMI 的精確發布時刻未核實，僅記日期。後續週二至週五增量更新。\n\n2026-12-01 04:32 +08 增量更新：NBS 11月官方 PMI 已發布（製造業 49.4、非製造業 49.7、綜合 50.0）；加拿大 Q3 GDP 季增 0.5%／年化 2.2%，9月月減 0.3%，兩事件更新為 released。RatingDog 11月 PMI 由 Investing.com 歷史列確認 12/1 01:45 UTC，修正為台灣 09:45，forecast 51.5、previous 52.0。日本10月失業率補入 forecast 2.4%。美國 S&P Global 製造業 PMI 終值時間修正為 12/1 22:45 台灣，前值 54.9，未取得可靠 forecast 故保持 null。ECB 12/1 22:00 事件明確限定為季節調整 HICP；Eurostat headline HICP 的官方週行事曆與外部日程對日期有 11/30／12/1 10:00 UTC 差異，本輪不另建重複事件，列待下輪核實。當前 22 筆數值事件中，6 筆有可追溯預期、16 筆仍缺，NOT_APPLICABLE=0；2 筆 released、20 筆 upcoming，coverage 保持 incomplete。\n\n2026-12-01 04:38 +08 更正：加拿大 GDP 欄位改以 Statistics Canada 原始季度／產業發布為準。Q3 實質 GDP 季增 0.5%；Q2 季增由 0.8% 修訂為 1.0%；9月產業 GDP 月減 0.3%；10月 advance estimate 月增 0.2%。移除未能在本輪官方原始頁面核實的年化轉述及非必要 Reuters URL；forecast 仍為 null。\n\n2026-12-02 04:35 +08 增量更新（report_date 2026-12-02；W49）：已更新日本10月失業率 actual 2.4%、RatingDog 11月 PMI actual 51.6、S&P Global 美國製造業終值 53.8、ISM 製造業 55.4、JOLTS 職缺約770萬／職缺率4.6%、美國10月建築支出月增1.7%；另新增獨立的 Eurostat headline HICP 事件（11月年增3.7%、月減0.6%、核心2.4%），與 ECB seasonally adjusted HICP 分開保存。ECB 季調 HICP 排程已過但本輪未取得該序列 actual，標記 released、actual=null，未以 headline HICP 代替。RatingDog 公告前 forecast 51.5 保留；事後頁面顯示 51.4 不回填。S&P Global 製造業頁面事後列示 forecast 54.5，但公告前未保存，forecast 保持 null。新增／補核的公告前經濟預期：澳洲 GDP QoQ 0.5%、ADP 80K、初領失業金 188K、工廠訂單 0.4%、NFP Investing.com 92K vs Forex Fundamentals 90K（來源差異不平均）、加拿大就業變動 20.3K；既有 ISM 服務業 forecast 54.5 由 Investing.com 再確認。Eurozone unemployment 頁面上的 6.4 是上一期 release consensus，不作為本次 forecast；S&P Services／Composite、Japan Composite、Eurozone retail sales 本輪未取得可採用 forecast，維持 null。Japan Composite 的來源頁只確認 11月 Flash 51.5，未列下一次 release/consensus；previous 修正為 51.5，forecast 不填。當前事件共 23 筆；released 10、upcoming 13；forecast applicable 23、available 12、numeric missing 11、NOT_APPLICABLE 0；actual pending 14（含 upcoming 及一筆已過發佈時間但實際值未取得的 ECB 季調 HICP）。coverage 保持 incomplete，不以缺值造數。\n\n2026-12-03 05:14 +08 手動增量更新：Eurostat 10月歐元區失業率更新為 6.6%（EU 6.2%）；ABS 澳洲第三季 GDP 更新為季增 0.3%、年增 1.9%；ADP 11月私人就業更新為 +76K，並將10月前值由 +86K 修訂為 +67K。保留原公告前 forecasts，不以 actual 覆蓋預期。美國 S&P Global 服務業 PMI 的原 00:00 時刻無法由官方來源核實，改存日期型事件並維持 time_known=false。當前經濟事件 13 筆 released、10 筆 upcoming，11 筆 actual 待更新；coverage 維持 incomplete。\n\n2026-12-03 05:32 +08 官方來源再核：ECB 官方季調 HICP 發布日程確認 11 月 flash estimate 於 12/1 15:00（法蘭克福時間）發布；本輪未能從 ECB 官方資料頁取得可驗證的季調 HICP 數值，該事件維持 released、actual=null。Eurostat headline HICP 為不同序列，不作替代。\n\n2026-12-04 04:38 +08 增量更新：依 University of Michigan 官方 2026 release-date PDF 新增 12/4 December Preliminary 消費者信心事件；Investing.com 當前 release row forecast 53.1、previous 51.5。官方 PDF 未列精確時刻，時間依 10:00 ET 公布慣例與次級日程核對，保留時區註記。\n2026-12-04 04:40 +08 時間精度修正：University of Michigan 官方 release-date PDF 只列 12/4，未列時刻；事件改為日期型、time_known=false，10:00 ET 僅保留為次級日程參考，不作官方確認時間。",
       "forecast_available": 13,
       "forecast_missing_numeric": 11,
       "forecast_applicable": 24,
@@ -11223,77 +11226,58 @@
         "no_pit_hash_fabricated": true,
         "only_w49_json_modified": true
       }
+    },
+    {
+      "at": "2026-12-04T04:40:00+08:00",
+      "action": "Correct University of Michigan event time precision",
+      "report_date": "2026-12-04",
+      "week": "2026-W49",
+      "before": {
+        "event_date": "2026-12-04T23:00:00+08:00",
+        "time_known": true
+      },
+      "after": {
+        "event_date": "2026-12-04",
+        "time_known": false,
+        "time_type": "date_only"
+      },
+      "reason": "University of Michigan official release-date PDF confirms the date but does not specify a clock time; avoid presenting a secondary 10:00 ET schedule as official confirmation.",
+      "source_refs": [
+        "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
+        "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
+      ],
+      "preservation_checks": {
+        "event_id_unchanged": true,
+        "forecast_unchanged": true,
+        "other_events_unchanged": true,
+        "schema_version_unchanged": true
+      }
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-04T04:38:10+08:00",
-    "action": "W49 12/04 economic and earnings incremental refresh",
+    "at": "2026-12-04T04:40:00+08:00",
+    "action": "Correct University of Michigan event time precision",
     "report_date": "2026-12-04",
     "week": "2026-W49",
     "before": {
-      "blob_sha": "f17897b64a78e53b2a54ae6a91619c83c0f0c8d8",
-      "economic_events": 23,
-      "earnings_events": 16,
-      "earnings_released": 9
+      "event_date": "2026-12-04T23:00:00+08:00",
+      "time_known": true
     },
     "after": {
-      "economic_events": 24,
-      "economic_released": 13,
-      "economic_upcoming": 11,
-      "earnings_events": 17,
-      "earnings_released": 11,
-      "earnings_upcoming": 6,
-      "eps_attempts_knop": 4,
-      "rev_attempts_knop": 4
+      "event_date": "2026-12-04",
+      "time_known": false,
+      "time_type": "date_only"
     },
-    "reason": "依 Main WR v5.20 與 SIM-1.4 重新讀取本週週檔、schema 契約及來源清單。DG、KR 已有發行人／SEC 財報原文，更新正式 actual 與發布狀態；新增 KNOP 官方確認的盤前財報事件，EPS／Revenue 各自執行四級查找但均未取得可採用值；新增 University of Michigan December preliminary 消費者信心事件及公告前 forecast。保留既有估計、來源選擇、comparison status、audit 與 snapshots；不製造 PIT hash。",
+    "reason": "University of Michigan official release-date PDF confirms the date but does not specify a clock time; avoid presenting a secondary 10:00 ET schedule as official confirmation.",
     "source_refs": [
-      "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
-      "https://new.streetinsider.com/PRNewswire/Kroger%2BReports%2BThird%2BQuarter%2B2026%2BResults%2Band%2BUpdates%2BGuidance%2Bfor%2B2026/27430941.html",
-      "https://www.knotoffshorepartners.com/investors/news/default.aspx",
-      "https://www.knotoffshorepartners.com/investors/events/event-details/2026/KNOP-3rd-Quarter-2026-Earnings-Call/default.aspx",
       "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628",
       "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
     ],
-    "wr_attestations": {
-      "read_completed_at": "2026-12-04T04:38:10+08:00",
-      "main_wr": {
-        "path": "TAC_WORK_RULES.md",
-        "version": "5.20",
-        "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
-      },
-      "sim_wr": {
-        "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
-        "version": "SIM-1.4",
-        "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
-      },
-      "calendar_schema_reference": {
-        "path": "production/contracts/DATA_SCHEMA.md",
-        "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
-        "version": "1.3",
-        "dedicated_calendar_schema_found": false
-      },
-      "stage3_calendar_wr": {
-        "path": "production/stages/STAGE_3_CALENDAR.md",
-        "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
-      },
-      "source_lists_reviewed": [
-        "data/calendar/weeks/2026-W49.json coverage.economic.source_refs",
-        "data/calendar/weeks/2026-W49.json coverage.earnings.source_refs",
-        "event-level source and secondary_refs"
-      ],
-      "rule_resolution": "Main WR controls calendar writer and file boundary; SIM-1.4 order remains Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
-    },
     "preservation_checks": {
-      "schema_version_unchanged": true,
-      "event_ids_unique": true,
-      "existing_estimates_preserved": true,
-      "existing_comparison_statuses_preserved": true,
-      "old_attempts_preserved": true,
-      "knop_eps_revenue_attempts_separate": true,
-      "knop_attempt_levels_1_to_4": true,
-      "no_pit_hash_fabricated": true,
-      "only_w49_json_modified": true
+      "event_id_unchanged": true,
+      "forecast_unchanged": true,
+      "other_events_unchanged": true,
+      "schema_version_unchanged": true
     }
   }
 }
