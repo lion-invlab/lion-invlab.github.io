@@ -22,7 +22,6 @@ class BoxBrowserEvidenceTests(unittest.TestCase):
             "browser_evidence": {
                 "provider": "BOX_BY_SIMULAR",
                 "capture_method": "BROWSER_FETCH",
-                "session_id": "unit-test-session",
                 "page_url": "https://www.investing.com/indices/phlx-semiconductor-historical-data",
                 "page_title": "Philadelphia Semiconductor Index Historical Data",
                 "captured_at_utc": "2026-12-03T00:00:00Z",
