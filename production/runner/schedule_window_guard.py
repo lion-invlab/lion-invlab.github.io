@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 TAIPEI = ZoneInfo("Asia/Taipei")
 NEW_YORK = ZoneInfo("America/New_York")
-MAX_SCHEDULE_LATENESS = timedelta(hours=3)
+MAX_SCHEDULE_LATENESS = timedelta(minutes=20)
 
 
 def evaluate_schedule_window(actual_cron: str, now_utc: datetime) -> dict:
