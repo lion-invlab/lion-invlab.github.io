@@ -7,8 +7,9 @@ assert "  stage2-and-stage3:" in workflow
 assert "  build-and-deliver:" in workflow
 assert "schedule_window_guard.py --cron \"$SCHEDULE_CRON\"" in workflow
 assert "steps.guard.outputs.should_run" in workflow
-assert "EARLY_TRIGGER" in workflow
-assert "STALE_TRIGGER" in workflow
+schedule_guard = Path("production/runner/schedule_window_guard.py").read_text(encoding="utf-8")
+assert "EARLY_TRIGGER" in schedule_guard
+assert "STALE_TRIGGER" in schedule_guard
 assert "options: [new, validate, recover, rerun, amend, continue]" in workflow
 assert "run_id:" in workflow
 assert "options: [STAGE_2, STAGE_4]" in workflow
