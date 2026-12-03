@@ -259,7 +259,21 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         raise ValueError("web observation bundle is stale or future-dated")
 
     expected = expected_sources(data)
-    incoming = bundle.get("observations") or []
+    incoming = [dict(row) for row in (bundle.get("observations") or [])]
+    # Recover only the two unambiguous legacy group labels observed in the
+    # 2026-12-03 handoff. The normalized output retains an explicit audit field;
+    # all names and source URLs are still checked against the exact Fixture key.
+    group_aliases = {"sector_etfs": "sectors", "treasury_yields": "bonds"}
+    group_alias_normalizations = []
+    for row in incoming:
+        original_group = row.get("group")
+        canonical_group = group_aliases.get(original_group)
+        if canonical_group:
+            row["group_alias_normalized_from"] = original_group
+            row["group"] = canonical_group
+            group_alias_normalizations.append({
+                "name": row.get("name"), "from": original_group, "to": canonical_group
+            })
     by_key = {(row.get("group"), row.get("name")): row for row in incoming}
     if len(by_key) != 44 or len(incoming) != 44:
         raise ValueError(f"expected 44 unique direct web observations, got {len(by_key)} unique / {len(incoming)} rows")
@@ -718,6 +732,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         "source_pages_fetched": all(row.get("source_page_fetched") is True for row in normalized),
         "displayed_values_independently_reconciled": verified == 44,
         "prior_observation_reused_count": 0,
+        "group_alias_normalizations": group_alias_normalizations,
         "observations": normalized,
     }
 
