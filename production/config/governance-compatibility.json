@@ -586,14 +586,6 @@
           "to_blob_sha": "f00e091ee87dfe40bdedbf23836a85b9cd0c8c19",
           "scope": "STAGE_5_ONLY",
           "reason": "Register the exact PR #412 Visual Regression successor and its narrowly scoped follow-up runtime fix for this Run. The follow-up passes the exact reportDate and one-Run core-observation PARTIAL flag into Playwright page.evaluate, where Node module scope is not accessible. The report-path/finding allowlist is unchanged; all real layout/visual failures remain blocking."
-        },
-        {
-          "date": "2026-12-04",
-          "path": "production/runner/visual_regression.mjs",
-          "from_blob_sha": "5c41691c9593fd6d7349c0103284af419874317a",
-          "to_blob_sha": "f00e091ee87dfe40bdedbf23836a85b9cd0c8c19",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Fix the exact Run's Stage 5 visual QA runtime error: the one-Run core-observation PARTIAL allowlist flag was declared in Node scope but referenced inside Playwright page.evaluate, where it was not serialized. Pass the exact reportDate and one-Run flag as the evaluate argument; keep the allowlist path/finding scope unchanged and preserve all real layout/visual failures as blocking."
         }
       ],
       "approval": {
