@@ -439,11 +439,10 @@
         },
         "browser_evidence": {
           "type": "object",
-          "required": ["provider", "capture_method", "session_id", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text"],
+          "required": ["provider", "capture_method", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text"],
           "properties": {
             "provider": {"const": "BOX_BY_SIMULAR"},
             "capture_method": {"enum": ["BROWSER_FETCH", "BROWSER_SNAPSHOT"]},
-            "session_id": {"type": "string", "minLength": 1},
             "page_url": {"type": "string", "format": "uri", "pattern": "^https://"},
             "page_title": {"type": "string", "minLength": 1},
             "captured_at_utc": {"type": "string", "minLength": 1},
