@@ -489,7 +489,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                         f"{_d.strftime('%b')} {_d.day}, {_d.year}",
                         _d.strftime("%B %d, %Y"),
                         f"{_d.strftime('%B')} {_d.day}, {_d.year}",
-                        f"{_d.year}年{_d.month}月{_d.day}日",
+                        f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}年{_d.month:02d}月{_d.day:02d}日",
                         f"{_d.year}/{_d.month}/{_d.day}",
                     )
                     if not any(marker in row_text for marker in date_markers):
@@ -505,7 +505,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 from datetime import date as _date
                 _d = _date.fromisoformat(target_date)
                 date_markers = (target_date, _d.strftime("%b %d, %Y"), _d.strftime("%B %d, %Y"),
-                                f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}/{_d.month}/{_d.day}")
+                                f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}年{_d.month:02d}月{_d.day:02d}日", f"{_d.year}/{_d.month}/{_d.day}")
                 if not any(marker in row_text for marker in date_markers) and not move_after_hours_quote:
                     raise ValueError(f"{group}/{name}: source row text does not contain target date")
             elif raw.get("read_status") in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE"):
