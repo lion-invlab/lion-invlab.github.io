@@ -604,17 +604,34 @@ def main():
     assert partial["verified_count"] == 42
     assert partial["status_counts"].get("OBSERVED_PENDING_VALIDATION") == 2
 
-    # A worker group alias must fail with actionable exact Fixture-key diagnostics.
-    wrong_group = copy.deepcopy(bundle)
-    sector_row = next(x for x in wrong_group["observations"] if x["group"] == "sectors")
+    # Only the two known 2026-12-03 group aliases are normalized, with an
+    # explicit per-row audit. Names and approved source URLs remain Fixture-bound.
+    legacy_groups = copy.deepcopy(bundle)
+    sector_row = next(x for x in legacy_groups["observations"] if x["group"] == "sectors")
     sector_row["group"] = "sector_etfs"
+    bond_row = next(x for x in legacy_groups["observations"]
+                    if x["group"] == "bonds" and x["name"] == "10年期美債殖利率")
+    bond_row["group"] = "treasury_yields"
+    legacy_group_result = validate_bundle(data, "2026-11-24", legacy_groups)
+    normalized_sector = next(x for x in legacy_group_result["observations"]
+                             if x["name"] == sector_row["name"] and x["group"] == "sectors")
+    normalized_bond = next(x for x in legacy_group_result["observations"]
+                           if x["name"] == bond_row["name"] and x["group"] == "bonds")
+    assert normalized_sector["group_alias_normalized_from"] == "sector_etfs"
+    assert normalized_bond["group_alias_normalized_from"] == "treasury_yields"
+    assert len(legacy_group_result["group_alias_normalizations"]) == 2
+
+    # Unknown aliases or aliases attached to the wrong Fixture name remain rejected.
+    invalid_group = copy.deepcopy(bundle)
+    invalid_sector = next(x for x in invalid_group["observations"] if x["group"] == "sectors")
+    invalid_sector["group"] = "sector_etf"
     try:
-        validate_bundle(data, "2026-11-24", wrong_group)
+        validate_bundle(data, "2026-11-24", invalid_group)
     except ValueError as exc:
-        assert "missing=" in str(exc) and "sector_etfs" in str(exc)
+        assert "missing=" in str(exc) and "sector_etf" in str(exc)
         assert "exact group/name keys" in str(exc)
     else:
-        raise AssertionError("non-Fixture group aliases must be rejected with exact-key diagnostics")
+        raise AssertionError("unknown group aliases must be rejected with exact-key diagnostics")
 
     # A uniquely identifiable real table header may correct a mislabeled worker
     # field without changing the source value or fabricating a semantic label.
