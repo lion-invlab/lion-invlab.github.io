@@ -272,6 +272,27 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         source = expected[key]
         raw = dict(by_key[key])
         method = raw.get("read_method")
+        if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
+            evidence = raw.get("browser_evidence")
+            required = ("session_id", "page_url", "page_title", "captured_at_utc", "page_text", "page_text_sha256", "row_text")
+            if not isinstance(evidence, dict) or evidence.get("provider") != "BOX_BY_SIMULAR":
+                raise ValueError(f"{group}/{name}: Box browser evidence object/provider is required")
+            if evidence.get("capture_method") not in ("BROWSER_FETCH", "BROWSER_SNAPSHOT"):
+                raise ValueError(f"{group}/{name}: unsupported Box browser capture method")
+            if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
+                raise ValueError(f"{group}/{name}: Box browser evidence is missing required fields")
+            if hashlib.sha256(evidence["page_text"].encode("utf-8")).hexdigest() != evidence["page_text_sha256"]:
+                raise ValueError(f"{group}/{name}: Box page_text SHA-256 mismatch")
+            if evidence["page_url"] != raw.get("source_url") or evidence["page_title"] != raw.get("page_title"):
+                raise ValueError(f"{group}/{name}: Box evidence URL/title mismatch")
+            if evidence["row_text"] != raw.get("observed_row_text") or evidence["row_text"] not in evidence["page_text"]:
+                raise ValueError(f"{group}/{name}: Box dated row text is not present verbatim in page_text")
+            box_time = datetime.fromisoformat(evidence["captured_at_utc"].replace("Z", "+00:00"))
+            if box_time.tzinfo is None or box_time.astimezone(timezone.utc) > captured.astimezone(timezone.utc) + timedelta(minutes=5):
+                raise ValueError(f"{group}/{name}: invalid Box evidence capture timestamp")
+            if raw.get("observed_date") != raw.get("target_date"):
+                raise ValueError(f"{group}/{name}: Box historical row date must equal target_date")
+            raw["browser_evidence_sha256"] = evidence["page_text_sha256"]
         # A successful page quote may be held in legacy "unreconciled" fields
         # by a worker that attempted an unnecessary baseline comparison.
         # Blank-first Runs have no prior quote to reconcile, so promote the
@@ -404,7 +425,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             # Screenshot fields were checked against WR labels above; do not
             # require page-only columns or web-reader line citations.
             pass
-        elif method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
+        elif method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"):
             value_field = raw.get("observed_value_field")
             change_field = raw.get("observed_change_field")
             headers = set(raw.get("observed_headers") or [])
@@ -413,9 +434,9 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 raise ValueError(f"{group}/{name}: invalid historical table field mapping")
             if not tool_read_failure and (value_field not in headers or change_field not in headers):
                 raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
-            if not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
+            if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
                 raise ValueError(f"{group}/{name}: direct web reader citation and source line range are required")
-            if not tool_read_failure and (raw.get("web_line_start") < 0 or raw.get("web_line_end") < raw.get("web_line_start")):
+            if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (raw.get("web_line_start") < 0 or raw.get("web_line_end") < raw.get("web_line_start")):
                 raise ValueError(f"{group}/{name}: invalid direct web reader source line range")
             row_text = str(raw.get("observed_row_text") or "")
             if group == "risk" and name == "fear_greed" and not tool_read_failure:
@@ -490,7 +511,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                     raise ValueError("MOVE source URL is not an approved primary or backup URL")
             raw["http_status"] = None
             raw["source_page_fetched"] = raw.get("read_status") != "TOOL_READ_FAILURE"
-            raw["provenance"] = "CURRENT_CHATGPT_WEB_OPEN_OBSERVATION"
+            raw["provenance"] = "CURRENT_BOX_BROWSER_DIRECT_OBSERVATION" if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE" else "CURRENT_CHATGPT_WEB_OPEN_OBSERVATION"
         elif method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
             if group != "risk" or name != "fear_greed":
                 raise ValueError(f"{group}/{name}: CNN dashboard method is only valid for Fear & Greed")
@@ -587,11 +608,13 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         # the Run's normalized bundle. The pre-build gate verifies these exact
         # fields; page title/row text alone is not a sufficient handoff.
         if raw["status"] == "VERIFIED" and method in (
-            "CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "CNN_OFFICIAL_CURRENT_DASHBOARD", "USER_PROVIDED_SCREENSHOT"
+            "CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE", "CNN_OFFICIAL_CURRENT_DASHBOARD", "USER_PROVIDED_SCREENSHOT"
         ):
             field_evidence = dict(raw.get("field_evidence") or {})
             if method == "USER_PROVIDED_SCREENSHOT":
                 evidence_source_type = "USER_PROVIDED_SCREENSHOT"
+            elif method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
+                evidence_source_type = "BOX_BROWSER_DIRECT_HISTORICAL_PAGE"
             elif method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
                 evidence_source_type = "CNN_OFFICIAL_CURRENT_DASHBOARD"
             elif group == "risk" and name == "fear_greed" and "fgscore" in str(raw.get("source_url") or "").lower():
@@ -613,6 +636,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 "web_line_end": raw.get("web_line_end"),
                 "captured_at_utc": raw.get("captured_at_utc") or bundle.get("captured_at_utc"),
                 "observed_row_text": raw.get("observed_row_text"),
+                "browser_evidence_sha256": raw.get("browser_evidence_sha256"),
             }
             for field_key, field_value, field_name in (
                 (value_key, raw.get("observed_value"), raw.get("observed_value_field")),
