@@ -572,15 +572,29 @@
           "to_blob_sha": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03",
           "scope": "STAGE_5_ONLY",
           "reason": "Record the exact Main validator successor for this Run only. The change accepts the source's valid non-zero-padded English date string while retaining the existing source URL, target-date, instrument identity, score, band, field mapping and evidence requirements. No Stage 2 recapture, evidence promotion, validation threshold change, or Stage 1-4 artifact rewrite is authorized."
+        },
+        {
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "006d630cfcb104c5244200428b5338fec7e1ff8d",
+          "to_blob_sha": "f65dfd72c4f3d6e504a9c4598e5e38b6d5fb1429",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact Stage 5 runner successor from the owner-authorized PR #412 correction. For this Run only, known core-observation content gaps are disclosed as PARTIAL findings while actual visual regression failures remain hard failures; Stage 1–4 artifacts and other QA gates are unchanged."
+        },
+        {
+          "path": "production/runner/visual_regression.mjs",
+          "from_blob_sha": "83291dbecc7c6af9334d1c7aa350b2ad761673ca",
+          "to_blob_sha": "5c41691c9593fd6d7349c0103284af419874317a",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact Visual Regression successor from owner-authorized PR #412. The PARTIAL content-finding exception is restricted to report path production/runs/TAC-2026-12-04-47199111972/review.html and the explicit allowlist; all layout and visual failures remain blocking."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-04",
-        "evidence": "User explicitly authorized this exact Run's single-file Stage 5-only governance compatibility record in the conversation on 2026-12-04. Authorization is limited to the exact validator SHA transition listed above; Stage 1-4 artifacts and evidence remain immutable, no QA gate is waived, and Stage 6 is not pre-approved by this entry."
+        "evidence": "User explicitly authorized this exact Run's single-file Stage 5-only governance compatibility record for the validator on 2026-12-04, and subsequently explicitly authorized the Stage 5-only correction delivered in PR #412. This amendment registers only the exact run_stage5.py and visual_regression.mjs SHA transitions for that correction. The core-observation PARTIAL exception is limited to the exact Run and allowlisted content findings; actual visual/layout failures remain hard failures. Stage 1-4 artifacts and evidence remain immutable, no Stage 2 promotion or unrelated QA gate waiver is authorized, and Stage 6 delivery remains subject to its existing contract."
       },
-      "purpose": "Permit only this exact Run to continue Stage 5 using the exact validator SHA transition above. Preserve all Stage 1-4 artifacts, source evidence, QA thresholds, schedule and formal homepage."
+      "purpose": "Permit only this exact Run to continue Stage 5 using the exact validator and Stage 5-only runner/visual regression SHA transitions listed below. Preserve all Stage 1-4 artifacts, source evidence, other QA thresholds, schedule and formal homepage."
     }
   ],
   "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
