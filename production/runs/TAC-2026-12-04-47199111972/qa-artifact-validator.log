@@ -1,0 +1,43 @@
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/validate_review_artifact.py --report production/runs/TAC-2026-12-04-47199111972/review.html --report-date 2026-12-04
+
+STDOUT:
+{
+  "status": "PASS",
+  "report": "production/runs/TAC-2026-12-04-47199111972/review.html",
+  "report_date": "2026-12-04",
+  "template": "weekdays",
+  "template_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "manifest_blob_sha": "617de0b9ae915139ac93a74b61d26dbfe716d91b",
+  "qa_contract_blob_sha": "aa3df9c273891c0b750f3ecac76cd566e5442005",
+  "active_rules_blob_sha": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+  "candidate_rules_blob_sha": "faf0f21580d1cd8840de4eef4163bf670a73b1ce",
+  "build_commit_sha": "dc1de7ad253090c3269e351c00a4046b2b065922",
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "fixture_sha": "2fddd7e38ff7794dc9bee5c33a68c87df27ee939",
+  "political_geopolitical_scan": "PASS",
+  "political_domains_checked": [
+    "us_policy",
+    "us_china",
+    "geopolitics",
+    "trade_sanctions",
+    "major_economies",
+    "energy_resources"
+  ],
+  "political_event_status_classifications": [
+    "official_guidance",
+    "congressional_oversight",
+    "proposed_or_under_review",
+    "ongoing_supply_constraint"
+  ],
+  "policy_transmission_completeness": 4,
+  "scenario_analysis_coverage": 3,
+  "calendar_main_commit_sha": "39b4ff59479e1840bd9842e51c3ecadbf235675a",
+  "calendar_current_blob_sha": "85a26c3b533b91891a9e40d443cfdbc334a56c08",
+  "calendar_previous_blob_sha": null,
+  "economic_cards": 24,
+  "earnings_cards": 17,
+  "previous_week_economic_cards": 0,
+  "report_git_blob_sha": "b042bbf258f8bbc8d7add38877ee932ac533aa21"
+}
+
+STDERR:

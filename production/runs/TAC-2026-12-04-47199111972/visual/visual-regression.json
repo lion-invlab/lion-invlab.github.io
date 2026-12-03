@@ -1,0 +1,5074 @@
+{
+  "status": "PARTIAL",
+  "report_date": "2026-12-04",
+  "report_path": "production/runs/TAC-2026-12-04-47199111972/review.html",
+  "master_path": "production/templates/weekday-mother-template.html",
+  "master_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "template": "weekdays",
+  "viewports": [
+    {
+      "name": "desktop-1440",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "tablet-768",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "mobile-412",
+      "width": 412,
+      "height": 900
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 900
+    },
+    {
+      "name": "mobile-360",
+      "width": 360,
+      "height": 900
+    },
+    {
+      "name": "mobile-320",
+      "width": 320,
+      "height": 900
+    }
+  ],
+  "failures": [],
+  "content_findings": [
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件："
+  ],
+  "snapshots": {
+    "desktop-1440": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 245,
+              "right": 1403,
+              "top": 563.375,
+              "bottom": 604.375,
+              "width": 1158,
+              "height": 41
+            },
+            "label": {
+              "left": 245,
+              "right": 751.359375,
+              "top": 571.375,
+              "bottom": 595.375,
+              "width": 506.359375,
+              "height": 24
+            },
+            "price": {
+              "left": 761.359375,
+              "right": 1125.9375,
+              "top": 571.375,
+              "bottom": 595.375,
+              "width": 364.578125,
+              "height": 24
+            },
+            "change": {
+              "left": 1135.9375,
+              "right": 1378.984375,
+              "top": 571.375,
+              "bottom": 595.375,
+              "width": 243.046875,
+              "height": 24
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 245,
+              "right": 1403,
+              "top": 604.375,
+              "bottom": 645.375,
+              "width": 1158,
+              "height": 41
+            },
+            "label": {
+              "left": 245,
+              "right": 751.359375,
+              "top": 612.375,
+              "bottom": 636.375,
+              "width": 506.359375,
+              "height": 24
+            },
+            "price": {
+              "left": 761.359375,
+              "right": 1125.9375,
+              "top": 612.375,
+              "bottom": 636.375,
+              "width": 364.578125,
+              "height": 24
+            },
+            "change": {
+              "left": 1135.9375,
+              "right": 1378.984375,
+              "top": 612.375,
+              "bottom": 636.375,
+              "width": 243.046875,
+              "height": 24
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "sections": {
+          ".top": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 208,
+            "width": 1232,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "8px",
+            "padding": "0px 22px 11px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 230,
+            "width": 733.75,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 253,
+            "width": 1142,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "566px 566px",
+            "gap": "10px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "22px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 230,
+            "width": 1188,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "733.75px 440.25px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 230,
+            "width": 1188,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "733.75px 440.25px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 22px 40px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "sections": {
+          ".top": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 208,
+            "width": 1232,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "8px",
+            "padding": "0px 22px 11px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 230,
+            "width": 733.75,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 253,
+            "width": 1142,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "566px 566px",
+            "gap": "10px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "22px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 230,
+            "width": 1188,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "733.75px 440.25px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 230,
+            "width": 1188,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "733.75px 440.25px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 230,
+            "width": 1188,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 208,
+            "width": 1232,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 22px 40px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 260,
+          "secondLeft": 830,
+          "firstTop": 2997,
+          "secondTop": 2997,
+          "firstWidth": 558,
+          "secondWidth": 558,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 1440,
+        "diagnostic_sample": {
+          "media_max_640_matches": false,
+          "computed_grid_template_columns": "558px 558px",
+          "mobile_override_present": false,
+          "grid_client_width": 1128
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "1154px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 247,
+                "y": -495,
+                "width": 1154,
+                "height": 425
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "1090px 24px",
+              "gridArea": "auto",
+              "width": "1152px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 248,
+                "y": -494,
+                "width": 1152,
+                "height": 96
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 1363,
+                "y": -462,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "1154px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 247,
+                "y": -11204,
+                "width": 1154,
+                "height": 425
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "1090px 24px",
+              "gridArea": "auto",
+              "width": "1152px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 248,
+                "y": -11203,
+                "width": 1152,
+                "height": 96
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 1363,
+                "y": -11172,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 260,
+              "top": 395.34375,
+              "right": 819.5,
+              "bottom": 464.625,
+              "width": 559.5,
+              "height": 69.28125
+            },
+            "forecast": {
+              "left": 260,
+              "top": 473.625,
+              "right": 819.5,
+              "bottom": 542.90625,
+              "width": 559.5,
+              "height": 69.28125
+            },
+            "actual": {
+              "left": 828.5,
+              "top": 395.34375,
+              "right": 1388,
+              "bottom": 542.90625,
+              "width": 559.5,
+              "height": 147.5625
+            },
+            "impact": {
+              "left": 260,
+              "top": 551.90625,
+              "right": 1388,
+              "bottom": 621.1875,
+              "width": 1128,
+              "height": 69.28125
+            },
+            "source": {
+              "left": 260,
+              "top": 630.1875,
+              "right": 1388,
+              "bottom": 699.46875,
+              "width": 1128,
+              "height": 69.28125
+            }
+          }
+        ]
+      }
+    },
+    "tablet-768": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 37,
+              "right": 731,
+              "top": 575.625,
+              "bottom": 616.625,
+              "width": 694,
+              "height": 41
+            },
+            "label": {
+              "left": 37,
+              "right": 335.671875,
+              "top": 583.625,
+              "bottom": 607.625,
+              "width": 298.671875,
+              "height": 24
+            },
+            "price": {
+              "left": 345.671875,
+              "right": 560.734375,
+              "top": 583.625,
+              "bottom": 607.625,
+              "width": 215.0625,
+              "height": 24
+            },
+            "change": {
+              "left": 570.734375,
+              "right": 714.09375,
+              "top": 583.625,
+              "bottom": 607.625,
+              "width": 143.359375,
+              "height": 24
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 37,
+              "right": 731,
+              "top": 616.625,
+              "bottom": 657.625,
+              "width": 694,
+              "height": 41
+            },
+            "label": {
+              "left": 37,
+              "right": 335.671875,
+              "top": 624.625,
+              "bottom": 648.625,
+              "width": 298.671875,
+              "height": 24
+            },
+            "price": {
+              "left": 345.671875,
+              "right": 560.734375,
+              "top": 624.625,
+              "bottom": 648.625,
+              "width": 215.0625,
+              "height": 24
+            },
+            "change": {
+              "left": 570.734375,
+              "right": 714.09375,
+              "top": 624.625,
+              "bottom": 648.625,
+              "width": 143.359375,
+              "height": 24
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 768,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 22px 11px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 45,
+            "width": 678,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "334px 334px",
+            "gap": "10px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "22px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 22,
+            "width": 724,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "724px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 22,
+            "width": 724,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "724px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 22px 40px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 768,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 22px 11px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 45,
+            "width": 678,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "334px 334px",
+            "gap": "10px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "18px 22px 42px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "22px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 22,
+            "width": 724,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "724px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 22,
+            "width": 724,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "724px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 22,
+            "width": 724,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 768,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 22px 40px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 52,
+          "secondLeft": 390,
+          "firstTop": 3126,
+          "secondTop": 3126,
+          "firstWidth": 326,
+          "secondWidth": 326,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 768,
+        "diagnostic_sample": {
+          "media_max_640_matches": false,
+          "computed_grid_template_columns": "326px 326px",
+          "mobile_override_present": false,
+          "grid_client_width": 664
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "690px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 39,
+                "y": -477,
+                "width": 690,
+                "height": 425
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "626px 24px",
+              "gridArea": "auto",
+              "width": "688px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 40,
+                "y": -476,
+                "width": 688,
+                "height": 96
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 691,
+                "y": -444,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "690px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 39,
+                "y": -11610,
+                "width": 690,
+                "height": 425
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "626px 24px",
+              "gridArea": "auto",
+              "width": "688px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 40,
+                "y": -11609,
+                "width": 688,
+                "height": 96
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 691,
+                "y": -11577,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 52,
+              "top": 407.53125,
+              "right": 379.5,
+              "bottom": 476.8125,
+              "width": 327.5,
+              "height": 69.28125
+            },
+            "forecast": {
+              "left": 52,
+              "top": 485.8125,
+              "right": 379.5,
+              "bottom": 555.09375,
+              "width": 327.5,
+              "height": 69.28125
+            },
+            "actual": {
+              "left": 388.5,
+              "top": 407.53125,
+              "right": 716,
+              "bottom": 555.09375,
+              "width": 327.5,
+              "height": 147.5625
+            },
+            "impact": {
+              "left": 52,
+              "top": 564.09375,
+              "right": 716,
+              "bottom": 633.375,
+              "width": 664,
+              "height": 69.28125
+            },
+            "source": {
+              "left": 52,
+              "top": 642.375,
+              "right": 716,
+              "bottom": 711.65625,
+              "width": 664,
+              "height": 69.28125
+            }
+          }
+        ]
+      }
+    },
+    "mobile-412": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 25,
+              "right": 387,
+              "top": 526.828125,
+              "bottom": 566.328125,
+              "width": 362,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 172.359375,
+              "top": 534.828125,
+              "bottom": 557.328125,
+              "width": 147.359375,
+              "height": 22.5
+            },
+            "price": {
+              "left": 179.359375,
+              "right": 294.3125,
+              "top": 534.828125,
+              "bottom": 557.328125,
+              "width": 114.953125,
+              "height": 22.5
+            },
+            "change": {
+              "left": 301.3125,
+              "right": 375,
+              "top": 534.828125,
+              "bottom": 557.328125,
+              "width": 73.6875,
+              "height": 22.5
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 25,
+              "right": 387,
+              "top": 566.328125,
+              "bottom": 605.828125,
+              "width": 362,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 172.359375,
+              "top": 574.328125,
+              "bottom": 596.828125,
+              "width": 147.359375,
+              "height": 22.5
+            },
+            "price": {
+              "left": 179.359375,
+              "right": 294.3125,
+              "top": 574.328125,
+              "bottom": 596.828125,
+              "width": 114.953125,
+              "height": 22.5
+            },
+            "change": {
+              "left": 301.3125,
+              "right": 375,
+              "top": 574.328125,
+              "bottom": 596.828125,
+              "width": 73.6875,
+              "height": 22.5
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 412,
+        "documentWidth": 412,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 412,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 348,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "169.5px 169.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 384,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "384px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 384,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "384px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 412,
+        "documentWidth": 412,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 412,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 348,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "169.5px 169.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 384,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "384px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 384,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "384px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 384,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 412,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 44,
+          "secondLeft": 210,
+          "firstTop": 3451,
+          "secondTop": 3451,
+          "firstWidth": 158,
+          "secondWidth": 158,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 412,
+        "diagnostic_sample": {
+          "media_max_640_matches": true,
+          "computed_grid_template_columns": "158px 158px",
+          "mobile_override_present": false,
+          "grid_client_width": 324
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "350px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -575,
+                "width": 350,
+                "height": 451
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "286px 24px",
+              "gridArea": "auto",
+              "width": "348px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -574,
+                "width": 348,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 343,
+                "y": -545,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "350px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -12240,
+                "width": 350,
+                "height": 431
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "286px 24px",
+              "gridArea": "auto",
+              "width": "348px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -12239,
+                "width": 348,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 343,
+                "y": -12209,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 41,
+              "top": 336.21875,
+              "right": 202,
+              "bottom": 420.09375,
+              "width": 161,
+              "height": 83.875
+            },
+            "forecast": {
+              "left": 41,
+              "top": 428.09375,
+              "right": 202,
+              "bottom": 491.828125,
+              "width": 161,
+              "height": 63.734375
+            },
+            "actual": {
+              "left": 210,
+              "top": 336.21875,
+              "right": 371,
+              "bottom": 491.828125,
+              "width": 161,
+              "height": 155.609375
+            },
+            "impact": {
+              "left": 41,
+              "top": 499.828125,
+              "right": 371,
+              "bottom": 583.703125,
+              "width": 330,
+              "height": 83.875
+            },
+            "source": {
+              "left": 41,
+              "top": 591.703125,
+              "right": 371,
+              "bottom": 655.4375,
+              "width": 330,
+              "height": 63.734375
+            }
+          }
+        ]
+      }
+    },
+    "mobile-390": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 25,
+              "right": 365,
+              "top": 526.484375,
+              "bottom": 565.984375,
+              "width": 340,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 160.953125,
+              "top": 534.484375,
+              "bottom": 556.984375,
+              "width": 135.953125,
+              "height": 22.5
+            },
+            "price": {
+              "left": 167.953125,
+              "right": 274,
+              "top": 534.484375,
+              "bottom": 556.984375,
+              "width": 106.046875,
+              "height": 22.5
+            },
+            "change": {
+              "left": 281,
+              "right": 353,
+              "top": 534.484375,
+              "bottom": 556.984375,
+              "width": 72,
+              "height": 22.5
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 25,
+              "right": 365,
+              "top": 565.984375,
+              "bottom": 605.484375,
+              "width": 340,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 160.953125,
+              "top": 573.984375,
+              "bottom": 596.484375,
+              "width": 135.953125,
+              "height": 22.5
+            },
+            "price": {
+              "left": 167.953125,
+              "right": 274,
+              "top": 573.984375,
+              "bottom": 596.484375,
+              "width": 106.046875,
+              "height": 22.5
+            },
+            "change": {
+              "left": 281,
+              "right": 353,
+              "top": 573.984375,
+              "bottom": 596.484375,
+              "width": 72,
+              "height": 22.5
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 390,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 326,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "158.5px 158.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 362,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "362px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 362,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "362px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 390,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 326,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "158.5px 158.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 362,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "362px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 362,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "362px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 362,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 390,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 44,
+          "secondLeft": 199,
+          "firstTop": 3477,
+          "secondTop": 3477,
+          "firstWidth": 147,
+          "secondWidth": 147,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 390,
+        "diagnostic_sample": {
+          "media_max_640_matches": true,
+          "computed_grid_template_columns": "147px 147px",
+          "mobile_override_present": false,
+          "grid_client_width": 302
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "328px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -574,
+                "width": 328,
+                "height": 451
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "264px 24px",
+              "gridArea": "auto",
+              "width": "326px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -573,
+                "width": 326,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 321,
+                "y": -544,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "328px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -12590,
+                "width": 328,
+                "height": 451
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "264px 24px",
+              "gridArea": "auto",
+              "width": "326px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -12589,
+                "width": 326,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 321,
+                "y": -12560,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 41,
+              "top": 326.53125,
+              "right": 191,
+              "bottom": 410.40625,
+              "width": 150,
+              "height": 83.875
+            },
+            "forecast": {
+              "left": 41,
+              "top": 418.40625,
+              "right": 191,
+              "bottom": 482.140625,
+              "width": 150,
+              "height": 63.734375
+            },
+            "actual": {
+              "left": 199,
+              "top": 326.53125,
+              "right": 349,
+              "bottom": 482.140625,
+              "width": 150,
+              "height": 155.609375
+            },
+            "impact": {
+              "left": 41,
+              "top": 490.140625,
+              "right": 349,
+              "bottom": 574.015625,
+              "width": 308,
+              "height": 83.875
+            },
+            "source": {
+              "left": 41,
+              "top": 582.015625,
+              "right": 349,
+              "bottom": 665.890625,
+              "width": 308,
+              "height": 83.875
+            }
+          }
+        ]
+      }
+    },
+    "mobile-360": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 25,
+              "right": 335,
+              "top": 526.953125,
+              "bottom": 566.453125,
+              "width": 310,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 133,
+              "top": 534.953125,
+              "bottom": 557.453125,
+              "width": 108,
+              "height": 22.5
+            },
+            "price": {
+              "left": 140,
+              "right": 244,
+              "top": 534.953125,
+              "bottom": 557.453125,
+              "width": 104,
+              "height": 22.5
+            },
+            "change": {
+              "left": 251,
+              "right": 323,
+              "top": 534.953125,
+              "bottom": 557.453125,
+              "width": 72,
+              "height": 22.5
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 25,
+              "right": 335,
+              "top": 566.453125,
+              "bottom": 605.953125,
+              "width": 310,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 133,
+              "top": 574.453125,
+              "bottom": 596.953125,
+              "width": 108,
+              "height": 22.5
+            },
+            "price": {
+              "left": 140,
+              "right": 244,
+              "top": 574.453125,
+              "bottom": 596.953125,
+              "width": 104,
+              "height": 22.5
+            },
+            "change": {
+              "left": 251,
+              "right": 323,
+              "top": 574.453125,
+              "bottom": 596.953125,
+              "width": 72,
+              "height": 22.5
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 360,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 296,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "143.5px 143.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 332,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "332px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 332,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "332px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 360,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 296,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "143.5px 143.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 332,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "332px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 332,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "332px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 332,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 360,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 44,
+          "secondLeft": 184,
+          "firstTop": 3636,
+          "secondTop": 3636,
+          "firstWidth": 132,
+          "secondWidth": 132,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 360,
+        "diagnostic_sample": {
+          "media_max_640_matches": true,
+          "computed_grid_template_columns": "132px 132px",
+          "mobile_override_present": false,
+          "grid_client_width": 272
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "298px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -614,
+                "width": 298,
+                "height": 471
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "234px 24px",
+              "gridArea": "auto",
+              "width": "296px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -613,
+                "width": 296,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 291,
+                "y": -583,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "298px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -13130,
+                "width": 298,
+                "height": 471
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "234px 24px",
+              "gridArea": "auto",
+              "width": "296px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -13129,
+                "width": 296,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 291,
+                "y": -13099,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 41,
+              "top": 315.96875,
+              "right": 176,
+              "bottom": 399.84375,
+              "width": 135,
+              "height": 83.875
+            },
+            "forecast": {
+              "left": 41,
+              "top": 407.84375,
+              "right": 176,
+              "bottom": 471.578125,
+              "width": 135,
+              "height": 63.734375
+            },
+            "actual": {
+              "left": 184,
+              "top": 315.96875,
+              "right": 319,
+              "bottom": 471.578125,
+              "width": 135,
+              "height": 155.609375
+            },
+            "impact": {
+              "left": 41,
+              "top": 479.578125,
+              "right": 319,
+              "bottom": 583.59375,
+              "width": 278,
+              "height": 104.015625
+            },
+            "source": {
+              "left": 41,
+              "top": 591.59375,
+              "right": 319,
+              "bottom": 675.46875,
+              "width": 278,
+              "height": 83.875
+            }
+          }
+        ]
+      }
+    },
+    "mobile-320": {
+      "energy_tab": {
+        "visible": true,
+        "rows": [
+          {
+            "index": 0,
+            "text": "WTI 原油期貨\n84.25\n-3.15%",
+            "row": {
+              "left": 25,
+              "right": 295,
+              "top": 527.046875,
+              "bottom": 566.546875,
+              "width": 270,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 93,
+              "top": 535.046875,
+              "bottom": 557.546875,
+              "width": 68,
+              "height": 22.5
+            },
+            "price": {
+              "left": 100,
+              "right": 204,
+              "top": 535.046875,
+              "bottom": 557.546875,
+              "width": 104,
+              "height": 22.5
+            },
+            "change": {
+              "left": 211,
+              "right": 283,
+              "top": 535.046875,
+              "bottom": 557.546875,
+              "width": 72,
+              "height": 22.5
+            }
+          },
+          {
+            "index": 1,
+            "text": "Brent 原油期貨\n92.82\n-3.13%",
+            "row": {
+              "left": 25,
+              "right": 295,
+              "top": 566.546875,
+              "bottom": 606.046875,
+              "width": 270,
+              "height": 39.5
+            },
+            "label": {
+              "left": 25,
+              "right": 93,
+              "top": 574.546875,
+              "bottom": 597.046875,
+              "width": 68,
+              "height": 22.5
+            },
+            "price": {
+              "left": 100,
+              "right": 204,
+              "top": 574.546875,
+              "bottom": 597.046875,
+              "width": 104,
+              "height": 22.5
+            },
+            "change": {
+              "left": 211,
+              "right": 283,
+              "top": 574.546875,
+              "bottom": 597.046875,
+              "width": 72,
+              "height": 22.5
+            }
+          }
+        ],
+        "grid_display": [
+          "grid",
+          "grid"
+        ],
+        "invalid": [],
+        "text": "市場行情｜資料基準 2026-12-03；各品項日期與交易型態依來源逐項列示。\nWTI 原油期貨\n84.25\n-3.15%\nBrent 原油期貨\n92.82\n-3.13%\n📌 原油觀察\n10/27 本報同一時間快照中 WTI 期貨下跌 1.67%、Brent 下跌 1.74%，油價回落可暫時減輕通膨與運輸成本壓力，也可能是市場對供應風險的部分重新定價；但單日回落不足以確認能源風險解除。若油價續跌，航空、運輸與部分消費企業成本壓力有望緩和；若地緣供應中斷再度升溫，通膨預期仍可能反彈。投資上應觀察油價趨勢與供應消息，不把單日跌幅直接當成長期方向訊號。\n資料來源"
+      },
+      "master": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 320,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 256,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "123.5px 123.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 292,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "292px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 292,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "292px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "report": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "sections": {
+          ".top": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "sticky",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".nav": {
+            "x": 0,
+            "width": 320,
+            "display": "flex",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "5px",
+            "padding": "0px 14px 10px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".wrap": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".bluf": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".sent": {
+            "x": 32,
+            "width": 256,
+            "display": "grid",
+            "position": "relative",
+            "gridTemplateColumns": "123.5px 123.5px",
+            "gap": "9px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#overview": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "12px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#sentiment": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "relative",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "17px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#news-scan": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#global-markets": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#industry-bonds-fx-commodities": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px",
+            "borderRadius": "18px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#calendar": {
+            "x": 14,
+            "width": 292,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "292px",
+            "gap": "14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#earnings": {
+            "x": 14,
+            "width": 292,
+            "display": "grid",
+            "position": "static",
+            "gridTemplateColumns": "292px",
+            "gap": "16px 14px",
+            "padding": "0px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#last-week-calendar": null,
+          "#last-week-earnings": null,
+          "#sp500-earnings-health": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#fed": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          "#view": {
+            "x": 14,
+            "width": 292,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "16px",
+            "borderRadius": "10px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "16px"
+          },
+          ".footer": {
+            "x": 0,
+            "width": 320,
+            "display": "block",
+            "position": "static",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "padding": "0px 14px 30px",
+            "borderRadius": "0px",
+            "boxSizing": "border-box",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+            "fontSize": "10px"
+          }
+        }
+      },
+      "summary_heading": {
+        "valid": true,
+        "summarySize": "21px",
+        "referenceSize": "21px"
+      },
+      "special_focus": {
+        "exists": false
+      },
+      "today_focus_tabs": {
+        "count": 3,
+        "results": [
+          {
+            "id": "focus-tab-market",
+            "checked": true,
+            "visible": true,
+            "text_length": 144,
+            "needles": [
+              "盤面觀察重點"
+            ]
+          },
+          {
+            "id": "focus-tab-levels",
+            "checked": true,
+            "visible": true,
+            "text_length": 182,
+            "needles": [
+              "道瓊工業指數",
+              "S&P 500",
+              "Nasdaq Composite",
+              "費城半導體指數（SOX）",
+              "Russell 2000",
+              "數值待核實",
+              "OHLC 高低價欄位未完整取得",
+              "不沿用母版舊數值",
+              "不以 CFD／期貨替代"
+            ]
+          },
+          {
+            "id": "focus-tab-core",
+            "checked": true,
+            "visible": true,
+            "text_length": 301,
+            "needles": []
+          }
+        ],
+        "invalid": [],
+        "partialFindings": [
+          "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+          "focus-tab-core: weekday core-observation missing 訊號：",
+          "focus-tab-core: weekday core-observation missing 確認條件：",
+          "focus-tab-core: weekday core-observation missing 失效條件："
+        ]
+      },
+      "earnings_component": {
+        "mode": "weekday-published-results",
+        "count": 13,
+        "invalid": [],
+        "columns": 2,
+        "pairedGeometry": {
+          "firstLeft": 44,
+          "secondLeft": 164,
+          "firstTop": 3789,
+          "secondTop": 3789,
+          "firstWidth": 112,
+          "secondWidth": 112,
+          "sameRow": true,
+          "distinctColumns": true
+        },
+        "viewport_inner_width": 320,
+        "diagnostic_sample": {
+          "media_max_640_matches": true,
+          "computed_grid_template_columns": "112px 112px",
+          "mobile_override_present": false,
+          "grid_client_width": 232
+        },
+        "visible_result_grids": 13
+      },
+      "economic_card_mother_parity": {
+        "master": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "258px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -675,
+                "width": 258,
+                "height": 532
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "194px 24px",
+              "gridArea": "auto",
+              "width": "256px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -674,
+                "width": 256,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 251,
+                "y": -644,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "report": {
+          "exists": true,
+          "parts": {
+            "card": {
+              "display": "block",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "borderTopWidth": "1px",
+              "borderTopStyle": "solid",
+              "borderRadius": "16px",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "7px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "auto",
+              "width": "258px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 31,
+                "y": -13790,
+                "width": 258,
+                "height": 491
+              }
+            },
+            "summary": {
+              "display": "grid",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "color": "rgb(23, 25, 29)",
+              "backgroundColor": "rgb(255, 247, 247)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "0px",
+              "paddingTop": "12px",
+              "paddingRight": "13px",
+              "paddingBottom": "12px",
+              "paddingLeft": "13px",
+              "marginTop": "0px",
+              "gap": "6px 12px",
+              "gridTemplateColumns": "194px 24px",
+              "gridArea": "auto",
+              "width": "256px",
+              "minHeight": "0px",
+              "rect": {
+                "x": 32,
+                "y": -13789,
+                "width": 256,
+                "height": 91
+              }
+            },
+            "toggle": {
+              "display": "flex",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+              "fontSize": "0px",
+              "fontWeight": "900",
+              "lineHeight": "0px",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(198, 40, 40)",
+              "borderTopWidth": "0px",
+              "borderTopStyle": "none",
+              "borderRadius": "50%",
+              "paddingTop": "0px",
+              "paddingRight": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "marginTop": "0px",
+              "gap": "normal",
+              "gridTemplateColumns": "none",
+              "gridArea": "1 / 2",
+              "width": "32px",
+              "minHeight": "auto",
+              "rect": {
+                "x": 251,
+                "y": -13759,
+                "width": 32,
+                "height": 32
+              }
+            }
+          }
+        },
+        "differences": []
+      },
+      "economic_component": {
+        "count": 24,
+        "invalid": [],
+        "geometry_samples": [
+          {
+            "prev": {
+              "left": 41,
+              "top": 306.203125,
+              "right": 156,
+              "bottom": 410.21875,
+              "width": 115,
+              "height": 104.015625
+            },
+            "forecast": {
+              "left": 41,
+              "top": 418.21875,
+              "right": 156,
+              "bottom": 481.953125,
+              "width": 115,
+              "height": 63.734375
+            },
+            "actual": {
+              "left": 164,
+              "top": 306.203125,
+              "right": 279,
+              "bottom": 481.953125,
+              "width": 115,
+              "height": 175.75
+            },
+            "impact": {
+              "left": 41,
+              "top": 489.953125,
+              "right": 279,
+              "bottom": 593.96875,
+              "width": 238,
+              "height": 104.015625
+            },
+            "source": {
+              "left": 41,
+              "top": 601.96875,
+              "right": 279,
+              "bottom": 685.84375,
+              "width": 238,
+              "height": 83.875
+            }
+          }
+        ]
+      }
+    }
+  },
+  "font_audits": [
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/templates/weekday-mother-template.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    },
+    {
+      "file": "production/runs/TAC-2026-12-04-47199111972/review.html",
+      "font_family": "-apple-system, BlinkMacSystemFont, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "noto_sans_tc_available": true
+    }
+  ],
+  "gap_comparison_exceptions": [
+    "#calendar",
+    "#last-week-earnings"
+  ],
+  "gap_exception_reason": "Expanded calendar parent-grid gaps are state/content-dependent; child economic and earnings components are separately checked for responsive geometry."
+}

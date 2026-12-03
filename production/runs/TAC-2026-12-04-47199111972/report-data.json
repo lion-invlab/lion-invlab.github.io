@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-03",
   "summary": "景氣｜美國需求尚具韌性：服務業 PMI 升至 55.8、工廠訂單月增 1.0%，初領失業金降至 18.1 萬；但服務業就業分項跌破 50，顯示企業活動與聘僱動能並不同步。\\n\\n政策｜FedWatch 對 12 月 9 日會議的主定價為升息一碼 95.3%，升息兩碼 4.7%；現行利率區間為 3.75%–4.00%。需求數據偏強、服務業價格仍高，令利率與美元維持估值壓力。\\n\\n市場｜美股收盤分化，半導體指數大漲但道瓊與小型股偏弱；同時 AI 晶片出口審查、後量子資安遷移及亞洲能源供應風險提高產業分化。策略上保留獲利核心、避免追逐單日強勢，等待市場廣度與政策條件確認。",
-  "sentiment": "市場呈現「半導體強、廣度未跟上、利率仍偏緊」的分化格局。費半上漲 3.90%，但道瓊下跌、羅素 2000 幾乎持平，科技以外多個產業 ETF 走弱；2 年期與 10 年期美債殖利率同步上升，美元指數站上 105，顯示風險偏好尚未全面擴散。VIX 仍低於 20，但 Fear & Greed 只有 47／Neutral，且 MOVE 尚無可核實收盤，不能把半導體反彈解讀為整體風險解除。較合理的立場是保留具現金流與訂單能見度的核心持倉，降低高估值與融資依賴部位的追價衝動。",
+  "sentiment": "市場呈現「半導體強、廣度未跟上、利率仍偏緊」的分化格局。費半上漲 3.90%，但道瓊下跌、羅素 2000 幾乎持平，科技以外多個產業 ETF 走弱；2 年期與 10 年期美債殖利率同步上升，美元指數站上 105，顯示風險偏好尚未全面擴散。VIX 仍低於 20，但 Fear & Greed 只有 47／Neutral，且 MOVE 尚無可核實收盤，不能把半導體反彈解讀為整體風險解除。較合理的立場是保留具現金流與訂單能見度的核心持倉，降低高估值與融資依賴部位的追價衝動。；CNN Fear & Greed 採用FGScore備援，分數47",
   "focus_news": [
     {
       "title": "美國服務業景氣回升，但就業轉弱、價格壓力仍高",
@@ -1537,7 +1537,7 @@
     "markets": {
       "paragraphs": [
         "美股 12 月 3 日收盤呈現大型科技偏強、整體市場分化：標普 500 指數 7,406.34、上漲 0.07%；那斯達克綜合指數 24,773.02、上漲 0.34%；道瓊工業指數 51,156.46、下跌 0.20%；羅素 2000 指數下跌 0.04%。費城半導體指數上漲 3.90%，但 11 大產業 ETF 中科技 XLK 上漲 1.84%，通訊服務 XLC 下跌 1.76%、金融 XLF 下跌 1.08%，反映資金並非全面追逐風險。",
-        "利率與美元仍是估值約束：2 年期美債殖利率 4.877%（+1.1bp）、10 年期 5.089%（+1.3bp），美元指數 105.06（+0.21%）。VIX 18.47 小幅上升，CNN Fear & Greed 為 47／Neutral，且採核准備援頁；MOVE 仍待核實，不應推定利率波動已回落。商品呈現分化，WTI 與 Brent 分別下跌 3.15% 與 3.13%，黃金及白銀則上漲 2.44% 與 3.39%，顯示能源價格回落與避險需求並存。"
+        "利率與美元仍是估值約束：2 年期美債殖利率 4.877%（+1.1bp）、10 年期 5.089%（+1.3bp），美元指數 105.06（+0.21%）。VIX 18.47 小幅上升，CNN Fear & Greed 為 47／Neutral，且採核准備援頁；MOVE 仍待核實，不應推定利率波動已回落。商品呈現分化，WTI 與 Brent 分別下跌 3.15% 與 3.13%，黃金及白銀則上漲 2.44% 與 3.39%，顯示能源價格回落與避險需求並存。；CNN Fear & Greed 採用FGScore備援，分數47"
       ],
       "sources": [
         {
@@ -1560,6 +1560,55 @@
           "status": "VERIFIED",
           "published_at": "2026-12-04T05:25:04+08:00",
           "checked_at": "2026-12-04T05:37:10+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:03.137000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:12.503000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:43.359000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:35.789000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:35.789000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:11:58.353000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-04T05:12:21.192000+08:00"
         }
       ]
     },
@@ -1605,71 +1654,53 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "note": "已核對 NSA／ONCD／CISA 於 12/2 發布的後量子密碼指引。屬正式資安政策建議與系統遷移要求，並非已證實現行加密可被即時大規模破解；未查得本新聞窗口內新增的聯邦利率法規或已生效的新一輪廣泛制裁。"
-      },
-      {
-        "domain": "us_china",
-        "note": "已核對輝達 H200 對中銷售條件及國會聽證報導。阿里巴巴、字節跳動曾提供意見的說法來自國會委員會資料；尚未證實美方採納，也未等同新禁令生效。"
-      },
-      {
-        "domain": "geopolitics",
-        "note": "本窗口未查得中東、俄烏、台海或朝鮮半島新增且已核實的重大政策轉折。能源供應仍受既有荷姆茲海峽運輸受限影響，應視為持續性地緣風險，不把前一窗口的油輪事故當成本窗口新事件。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "note": "美國對先進 AI 晶片出口與終端用途的審查仍是政策討論及國會監督焦點；本窗口內報導未證明新的 MATCH 法案或其他出口限制已完成立法、生效。"
-      },
-      {
-        "domain": "major_economies",
-        "note": "已掃描日本、歐洲、中國及其他主要經濟體；本窗口內未發現足以改變主要經濟體政策路徑的新增已核實政治決策。歐洲股指期貨報導屬市場定價與經濟數據觀察，不視為政治政策變更。"
-      },
-      {
-        "domain": "energy_resources",
-        "note": "亞洲 LNG 1–11 月進口量年減 3.2%，北亞現貨價格仍約為衝突前 2.7 倍；荷姆茲海峽 LNG 出口雖回升但仍低於衝突前水準。這是供應與價格風險資料，尚不能推論本窗口發生新的全面能源中斷。"
-      }
-    ],
     "findings": [
       {
         "domain": "us_policy",
         "title": "NSA 推動國安系統加速後量子密碼遷移",
-        "status": "official_guidance",
-        "finding": "NSA 要求國安系統營運者及供應商加速後量子密碼遷移，將逐步影響政府採購、金融及關鍵基礎設施的資安預算；官方未公開可立即大規模破解現行加密的證據。",
-        "sources": [
-          "https://www.investing.com/news/commodities-news/morning-bid-online-insecurity-5063991"
-        ]
+        "classification": "official_guidance",
+        "source_url": "https://www.investing.com/news/commodities-news/morning-bid-online-insecurity-5063991",
+        "published_at": "2026-12-03T06:40:00-05:00",
+        "checked_at": "2026-12-04T05:37:10+08:00",
+        "transmission": "NSA 要求國安系統營運者及供應商加速後量子密碼遷移，將逐步影響政府採購、金融及關鍵基礎設施的資安預算；官方未公開可立即大規模破解現行加密的證據。"
       },
       {
         "domain": "us_china",
         "title": "輝達 H200 對中銷售條件接受國會檢視",
-        "status": "congressional_oversight",
-        "finding": "國會資料稱中國科技企業曾對美方擬定的 H200 銷售條件提供意見，輝達法務長再轉交政府；尚未證實政府採納，顯示晶片銷售客戶審查及境外算力部署仍有政策不確定性。",
-        "sources": [
-          "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758"
-        ]
+        "classification": "congressional_oversight",
+        "source_url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+        "published_at": "2026-12-03T04:39:00-05:00",
+        "checked_at": "2026-12-04T05:37:10+08:00",
+        "transmission": "國會資料稱中國科技企業曾對美方擬定的 H200 銷售條件提供意見，輝達法務長再轉交政府；尚未證實政府採納，顯示晶片銷售客戶審查及境外算力部署仍有政策不確定性。"
       },
       {
         "domain": "trade_sanctions",
         "title": "AI 晶片出口管制仍處於國會監督與政策審查階段",
-        "status": "proposed_or_under_review",
-        "finding": "目前公開報導呈現的是國會詢問、行政部門條件討論及客戶盡職調查爭議，尚無證據顯示本窗口內有新的全面出口禁令正式生效；企業應先檢查客戶與終端用途，而非將提案視為既成法規。",
-        "sources": [
-          "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758"
-        ]
+        "classification": "proposed_or_under_review",
+        "source_url": "https://www.investing.com/news/stock-market-news/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-on-planned-chip-sale-guardrails-5063758",
+        "published_at": "2026-12-03T04:39:00-05:00",
+        "checked_at": "2026-12-04T05:37:10+08:00",
+        "transmission": "目前公開報導呈現的是國會詢問、行政部門條件討論及客戶盡職調查爭議，尚無證據顯示本窗口內有新的全面出口禁令正式生效；企業應先檢查客戶與終端用途，而非將提案視為既成法規。"
       },
       {
         "domain": "energy_resources",
         "title": "亞洲 LNG 進口減少，海峽出口仍低於衝突前水準",
-        "status": "ongoing_supply_constraint",
-        "finding": "船舶追蹤資料顯示亞洲 LNG 進口量下滑，北亞現貨價仍高於衝突前水準；這提高冬季能源成本與進口國通膨風險，但尚未證實本窗口出現新的全面航運中斷。",
-        "sources": [
-          "https://news.cnyes.com/news/id/6679193"
-        ]
+        "classification": "ongoing_supply_constraint",
+        "source_url": "https://news.cnyes.com/news/id/6679193",
+        "published_at": "2026-12-03T14:00:00+08:00",
+        "checked_at": "2026-12-04T05:37:10+08:00",
+        "transmission": "船舶追蹤資料顯示亞洲 LNG 進口量下滑，北亞現貨價仍高於衝突前水準；這提高冬季能源成本與進口國通膨風險，但尚未證實本窗口出現新的全面航運中斷。"
       }
     ],
-    "no_material_change_note": "六領域均已完成掃描。除上述美國資安指引、晶片出口監督及既有能源供應限制外，本窗口未查得日本、歐洲、中國、俄烏、台海或朝鮮半島新增且已核實、足以改變市場政策路徑的重大政治事件；不以傳聞補足。"
+    "no_material_change_note": "六領域均已完成掃描。除上述美國資安指引、晶片出口監督及既有能源供應限制外，本窗口未查得日本、歐洲、中國、俄烏、台海或朝鮮半島新增且已核實、足以改變市場政策路徑的重大政治事件；不以傳聞補足。",
+    "domain_notes": {
+      "us_policy": "已核對 NSA／ONCD／CISA 於 12/2 發布的後量子密碼指引。屬正式資安政策建議與系統遷移要求，並非已證實現行加密可被即時大規模破解；未查得本新聞窗口內新增的聯邦利率法規或已生效的新一輪廣泛制裁。",
+      "us_china": "已核對輝達 H200 對中銷售條件及國會聽證報導。阿里巴巴、字節跳動曾提供意見的說法來自國會委員會資料；尚未證實美方採納，也未等同新禁令生效。",
+      "geopolitics": "本窗口未查得中東、俄烏、台海或朝鮮半島新增且已核實的重大政策轉折。能源供應仍受既有荷姆茲海峽運輸受限影響，應視為持續性地緣風險，不把前一窗口的油輪事故當成本窗口新事件。",
+      "trade_sanctions": "美國對先進 AI 晶片出口與終端用途的審查仍是政策討論及國會監督焦點；本窗口內報導未證明新的 MATCH 法案或其他出口限制已完成立法、生效。",
+      "major_economies": "已掃描日本、歐洲、中國及其他主要經濟體；本窗口內未發現足以改變主要經濟體政策路徑的新增已核實政治決策。歐洲股指期貨報導屬市場定價與經濟數據觀察，不視為政治政策變更。",
+      "energy_resources": "亞洲 LNG 1–11 月進口量年減 3.2%，北亞現貨價格仍約為衝突前 2.7 倍；荷姆茲海峽 LNG 出口雖回升但仍低於衝突前水準。這是供應與價格風險資料，尚不能推論本窗口發生新的全面能源中斷。"
+    }
   },
   "news_window": {},
   "run_metadata": {

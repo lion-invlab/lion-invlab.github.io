@@ -1,0 +1,109 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-04-47199111972",
+  "report_date": "2026-12-04",
+  "trading_date": "2026-12-03",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-04-47199111972",
+      "baseline_commit_sha": "39b4ff59479e1840bd9842e51c3ecadbf235675a",
+      "approved_paths": [
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/runner/visual_regression.mjs"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "4b7065ecf9777e3cd8497b0c2c0f137ea3073b71",
+          "to": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "006d630cfcb104c5244200428b5338fec7e1ff8d",
+          "to": "f65dfd72c4f3d6e504a9c4598e5e38b6d5fb1429"
+        },
+        "production/runner/visual_regression.mjs": {
+          "from": "83291dbecc7c6af9334d1c7aa350b2ad761673ca",
+          "to": "b16e4673a02659f5e04ab7dd9889760acc3b5528"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "d845cf2274160764aabab859f9aa4ee7613d88d2",
+          "to": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-04",
+        "evidence": "User explicitly authorized this exact Run's single-file Stage 5-only governance compatibility record for the validator on 2026-12-04, and subsequently explicitly authorized the Stage 5-only correction delivered in PR #412. This amendment registers only the exact run_stage5.py and visual_regression.mjs SHA transitions for that correction. The core-observation PARTIAL exception is limited to the exact Run and allowlisted content findings; actual visual/layout failures remain hard failures. Stage 1-4 artifacts and evidence remain immutable, no Stage 2 promotion or unrelated QA gate waiver is authorized, and Stage 6 delivery remains subject to its existing contract."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "39b4ff59479e1840bd9842e51c3ecadbf235675a"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "47",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "15d65d60ea204913c8ea82a9ca5ca9e12c2a3fbb81ff9c0232c065e7b9ff8e5f",
+  "stage2_qa_receipt_sha256": "1e2082ff4fbb2718c10bac0cfd1a1d04b98f6c67d9a065893f68b3667b0ad1ca",
+  "stage2_handoff_receipt_sha256": "00eeba041fb7ec83aaa50a0aad967fbbf56f8cae8037ca83ebaa3470c48d1542",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "466d771d903503e0bbde02b24c91b43f50c3d70ea202e949d9cfeeb305d85c38",
+  "market_snapshot_sha256": "82b35a9799dd4dae58ea6e2b9e7f4ea0c3a16c37259a529eb1e0344abfd8253c",
+  "html_path": "production/runs/TAC-2026-12-04-47199111972/review.html",
+  "html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+  "visual_interaction_status": "PARTIAL",
+  "visual_content_findings": [
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件：",
+    "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
+    "focus-tab-core: weekday core-observation missing 訊號：",
+    "focus-tab-core: weekday core-observation missing 確認條件：",
+    "focus-tab-core: weekday core-observation missing 失效條件："
+  ],
+  "render_manifest_sha256": "b08831f0e18e450f3e6211d6c05ff78f9f0d34a5de9e683cc3ce95f96ae04c9c",
+  "qa_sidecar_sha256": "e70af824b77a4364fb3bb4fcf246007999d117ca939de070e4530b6424444ede",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 28.008
+}
