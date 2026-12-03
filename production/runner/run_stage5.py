@@ -1006,8 +1006,8 @@ def main():
     if not visual_report.is_file():raise SystemExit("Visual regression report missing")
     visual_doc=json.loads(visual_report.read_text(encoding="utf-8"))
     visual_content_findings=visual_doc.get("content_findings") or []
-    if visual_doc.get("status") not in ("PASS","PARTIAL"):
-        raise SystemExit("Stage 5 visual regression did not PASS/PARTIAL")
+    if visual_doc.get("status") not in ("PASS","PARTIAL") or visual_doc.get("failures"):
+        raise SystemExit("Stage 5 visual regression has actual visual/layout failures")
     if visual_content_findings:
         allowed_findings={
           "focus-tab-core: weekday core-observation lead/four labeled slots are incomplete",
