@@ -1,0 +1,58 @@
+name: TAC one-Run Stage 4 evidence reconciliation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "production/runs/TAC-2026-12-04-47199111972/stage4-evidence-reconciliation-request.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tac-main-production-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  reconcile-stage4-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reconcile the exact authorized Run
+        run: |
+          set -euo pipefail
+          python production/runner/reconcile_stage4_snapshot_binding.py --run-id TAC-2026-12-04-47199111972
+          RUN_DIR="production/runs/TAC-2026-12-04-47199111972"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$RUN_DIR"
+          mapfile -t STAGED < <(git diff --cached --name-only)
+          test "${#STAGED[@]}" -gt 0
+          for path in "${STAGED[@]}"; do
+            [[ "$path" == "$RUN_DIR/"* ]] || { echo "::error::Unexpected path: $path"; exit 1; }
+          done
+          git commit -m "chore(tac): reconcile 2026-12-04 Stage 4 snapshot evidence"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Upload reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tac-stage4-reconciliation-${{ github.run_id }}
+          path: production/runs/TAC-2026-12-04-47199111972/
+          if-no-files-found: warn
+          retention-days: 30
