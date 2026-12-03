@@ -321,14 +321,15 @@
     "run_id": "TAC-2026-12-04-47199111972",
     "html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
     "stage5_status": "PARTIAL",
-    "payload_commit_sha": "03b0d10647e70f674a601257dc875a0c5349d1fc",
-    "pages_workflow_run_id": 47222494399,
+    "payload_commit_sha": "72362e94470d08a8e3a9165a42e11a5bf8039299",
+    "pages_workflow_run_id": 47226919993,
     "pages_workflow_conclusion": "success",
     "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-04-review.html",
-    "public_url_verified": false,
-    "public_html_sha256": "c9f2fd4d2041370693a35e89d9d428267d74f0cf9ea523c41f7fc72520ff2a35",
+    "public_url_verified": true,
+    "public_html_sha256": "95b7812db7e48cfff369caf42000f480404c61f4131942fdb97ca27690f4ba40",
     "verified_at_utc": "2026-12-03T22:57:16.931162+00:00",
-    "deployment_status": "PENDING_GITHUB_PAGES_WORKFLOW"
+    "deployment_status": "VERIFIED",
+    "public_http_status": 200
   },
   "owner_authorized_manual_amendments": [
     {
