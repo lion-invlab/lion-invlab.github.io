@@ -456,6 +456,7 @@
         "source_type": {
           "enum": [
             "INVESTING_HISTORICAL_PAGE",
+            "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
             "TRADINGVIEW_HISTORICAL_PAGE",
             "CNN_OFFICIAL_CURRENT_DASHBOARD",
             "FGSCORE_HISTORICAL_PAGE",
