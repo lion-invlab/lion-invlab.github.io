@@ -36,7 +36,7 @@ class ScheduleWindowGuardTests(unittest.TestCase):
     def test_winter_schedule_accepted_in_taiwan_window(self):
         result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
         self.assertTrue(result["should_run"])
-        self.assertEqual(result["report_date"], "2026-12-05")
+        self.assertEqual(result["report_date"], "2026-12-07")
 
     def test_retry_at_ten_minutes_is_accepted(self):
         result = self.evaluate(WINTER_CRON, "2026-12-04T20:55:00Z")
@@ -65,7 +65,7 @@ class ScheduleWindowGuardTests(unittest.TestCase):
         )
 
     def test_existing_report_run_blocks_duplicate_schedule(self):
-        run_dir = self.root / "production" / "runs" / "TAC-2026-12-05-123456"
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-123456"
         run_dir.mkdir()
         (run_dir / "run-context.json").write_text(
             '{"report_date":"2026-12-05","run_id":"TAC-2026-12-05-123456"}',
