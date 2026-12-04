@@ -71,9 +71,21 @@ class ScheduleWindowGuardTests(unittest.TestCase):
             '{"report_date":"2026-12-07","run_id":"TAC-2026-12-07-123456"}',
             encoding="utf-8",
         )
+        (run_dir / "run-state.json").write_text('{"run_id":"TAC-2026-12-07-123456"}', encoding="utf-8")
         result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "REPORT_RUN_ALREADY_EXISTS")
+
+    def test_legacy_context_without_run_state_does_not_block_new_blank_first_run(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-legacy"
+        run_dir.mkdir()
+        (run_dir / "run-context.json").write_text(
+            '{"report_date":"2026-12-07","run_id":"TAC-2026-12-07-legacy"}',
+            encoding="utf-8",
+        )
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertTrue(result["should_run"])
+        self.assertEqual(result["reason"], "VALID_SEASONAL_SCHEDULE")
 
     def test_late_delayed_event_is_rejected_even_with_matching_cron(self):
         result = self.evaluate(WINTER_CRON, "2026-12-05T10:00:00Z")
