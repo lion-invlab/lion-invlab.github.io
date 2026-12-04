@@ -68,7 +68,7 @@ class ScheduleWindowGuardTests(unittest.TestCase):
         run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-123456"
         run_dir.mkdir()
         (run_dir / "run-context.json").write_text(
-            '{"report_date":"2026-12-05","run_id":"TAC-2026-12-05-123456"}',
+            '{"report_date":"2026-12-07","run_id":"TAC-2026-12-07-123456"}',
             encoding="utf-8",
         )
         result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
