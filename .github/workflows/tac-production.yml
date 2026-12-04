@@ -2,9 +2,10 @@ name: TAC main-native production pipeline
 
 on:
   schedule:
-    # Stage 1 starts 15 minutes before the Stage 2 worker: 03:45 Taiwan summer / 04:45 winter.
-    - cron: "45 19 * * 1-5"
-    - cron: "45 20 * * 1-5"
+    # Retry the same Stage 1 window at +5 and +10 minutes in case GitHub delays/drops a scheduled event.
+    # Taiwan: 03:45/03:50/03:55 during US DST; 04:45/04:50/04:55 during US standard time.
+    - cron: "45,50,55 19 * * 1-5"
+    - cron: "45,50,55 20 * * 1-5"
   pull_request:
     branches: [main]
     paths:
@@ -265,28 +266,20 @@ jobs:
     if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     outputs:
-      should_run: ${{ steps.dst.outputs.should_run }}
+      should_run: ${{ steps.guard.outputs.should_run }}
     steps:
-      - name: Select the single post-close Taiwan trigger using New York DST
-        id: dst
+      - name: Checkout current Main to detect an already-created report Run
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Validate seasonal cron, Taiwan trigger window, date and duplicate Run
+        id: guard
         shell: bash
         env:
           SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import os
-          from datetime import datetime, timezone
-          from zoneinfo import ZoneInfo
-          now = datetime.now(timezone.utc)
-          ny = now.astimezone(ZoneInfo("America/New_York"))
-          expected_cron = "45 19 * * 1-5" if ny.dst() and ny.dst().total_seconds() else "45 20 * * 1-5"
-          actual_cron = os.environ.get("SCHEDULE_CRON", "")
-          should_run = actual_cron == expected_cron
-          print(f"should_run={'true' if should_run else 'false'}")
-          print(f"actual_cron={actual_cron}")
-          print(f"expected_cron={expected_cron}")
-          print(f"new_york_now={ny.isoformat()}")
-          PY
+          python production/runner/schedule_window_guard.py --cron "$SCHEDULE_CRON" --repo-root .
 
   stage1-create-run:
     outputs:
