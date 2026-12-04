@@ -4,7 +4,7 @@
 GitHub scheduled events are best-effort. Main therefore retries Stage 1 at
 +5 and +10 minutes, but only the intended Taiwan production window may create
 a Run. A delayed event must never roll the report date forward or create a
-second Run for a report date.
+second authoritative Run for a report date.
 """
 from __future__ import annotations
 
@@ -29,6 +29,12 @@ def expected_report_date(production_date: date) -> date:
 
 
 def find_existing_run(repo_root: Path, report_date: date) -> str | None:
+    """Return an existing authoritative Run; legacy context-only Runs remain auditable.
+
+    MASTER_WR permits a new blank-first Run when same-date legacy directories
+    have no run-state.json. Any stateful Run blocks an unattended schedule
+    start, leaving explicit new/recover/rerun policy to Stage 1.
+    """
     runs_root = repo_root / "production" / "runs"
     if not runs_root.is_dir():
         raise FileNotFoundError(f"Run directory is unavailable: {runs_root}")
@@ -40,7 +46,9 @@ def find_existing_run(repo_root: Path, report_date: date) -> str | None:
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"Cannot safely inspect existing Run context: {context_path}") from exc
         if context.get("report_date") == report_date.isoformat():
-            return context_path.parent.name
+            state_path = context_path.parent / "run-state.json"
+            if state_path.is_file():
+                return context_path.parent.name
     return None
 
 
