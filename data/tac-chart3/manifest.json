@@ -9,20 +9,20 @@
       "series_id": "VIXCLS",
       "artifact_id": 13859041307,
       "artifact_sha256": "6d653f79661a8dbf169b402e27dbb84c4d606d9004332e97854fee98df5faf65",
-      "current_rows": 9632,
+      "current_rows": 9633,
       "current_span": {
         "first": "1990-01-02",
-        "last": "2026-12-02"
+        "last": "2026-12-03"
       },
-      "initial_release_rows": 4151,
+      "initial_release_rows": 4152,
       "initial_release_span": {
         "first": "2010-11-22",
-        "last": "2026-12-02"
+        "last": "2026-12-03"
       },
-      "vintage_dates": 3986,
+      "vintage_dates": 3987,
       "vintage_span": {
         "first": "2010-11-22",
-        "last": "2026-12-02"
+        "last": "2026-12-03"
       },
       "chunk_files": 320,
       "chunk_grid_expected": 320,
@@ -33,15 +33,15 @@
       "raw_observation_rows": 28023,
       "vintage_columns_seen": 3970,
       "missing_vintage_columns": 0,
-      "event_rows": 9654,
+      "event_rows": 9655,
       "source_missing_value_events": 305,
       "duplicate_event_keys": 0,
       "current_snapshot_mismatches": 0,
       "initial_release_mismatches": 0,
-      "event_sha256": "cde42f905ca6d809e9446596dd0e98181de398ca8d8fab56865dd440560119a0",
-      "current_sha256": "4be40576ebafbc3fec3aac9ba8cfeea48f40511ba35c9d2605a7298edd9cfb90",
-      "initial_release_sha256": "93a8f2fda017fc1b0abb03951c0d52d113669f6f58916369f343adb4205aa5e6",
-      "valid_rows": 9330,
+      "event_sha256": "f6c37ad33738bade3b2474c4746650aabd66c5935b60372093691cd83df63b10",
+      "current_sha256": "a34276710af91acde014571402ecbe41257f830275f6f624a7d8582c035f303a",
+      "initial_release_sha256": "c44901f58832eb01ea5c2a597ad7135487ad90ab58bea0138749122b07a394b2",
+      "valid_rows": 9331,
       "missing_rows": 302
     },
     {
@@ -3521,7 +3521,7 @@
     "forward_fill": false,
     "license_status": "review_required_before_redistribution"
   },
-  "last_incremental_at": "2026-12-03T21:40:08+00:00",
+  "last_incremental_at": "2026-12-04T20:03:08+00:00",
   "last_incremental_results": [
     {
       "series_id": "VIXCLS",
@@ -3530,16 +3530,16 @@
       "new_event_rows_fetched": 7,
       "added_event_rows": 1,
       "overlap_duplicate_rows": 6,
-      "current_rows": 9632,
-      "current_sha256": "4be40576ebafbc3fec3aac9ba8cfeea48f40511ba35c9d2605a7298edd9cfb90",
-      "event_count": 9654,
-      "events_sha256": "cde42f905ca6d809e9446596dd0e98181de398ca8d8fab56865dd440560119a0",
-      "initial_release_rows": 4151,
-      "initial_release_sha256": "93a8f2fda017fc1b0abb03951c0d52d113669f6f58916369f343adb4205aa5e6",
+      "current_rows": 9633,
+      "current_sha256": "a34276710af91acde014571402ecbe41257f830275f6f624a7d8582c035f303a",
+      "event_count": 9655,
+      "events_sha256": "f6c37ad33738bade3b2474c4746650aabd66c5935b60372093691cd83df63b10",
+      "initial_release_rows": 4152,
+      "initial_release_sha256": "c44901f58832eb01ea5c2a597ad7135487ad90ab58bea0138749122b07a394b2",
       "initial_release_added_rows": 1,
-      "vintage_date_count": 3986,
-      "vintage_dates_sha256": "ec4f21f8729a3e6244a7d84298b94b1b5a0658a677f4a6f0b9592949f63dcc57",
-      "latest_vintage_date": "2026-12-02",
+      "vintage_date_count": 3987,
+      "vintage_dates_sha256": "a19c110184873674a546d75d2e2bb8ab431e63c4e0e3aea1d53d77b52c3652d7",
+      "latest_vintage_date": "2026-12-03",
       "changed": true
     },
     {
@@ -3603,11 +3603,11 @@
   "overall_status": "PASS",
   "chart_dataset": {
     "file": "chart3_market_stress.json",
-    "sha256": "f9a37e5fe0957bf3883b6b8d9ee0c3abf457cd6873b9234553ff95ce4c3b6590",
-    "bytes": 1495278,
+    "sha256": "96ed53c3abb8b4daf8dd93278848bd7951ca3f13483ac8216ac0a0e0a81c8805",
+    "bytes": 1495364,
     "qa_file": "chart3_market_stress_qa.json",
     "status": "PASS",
-    "generated_at": "2026-12-03T21:40:08+00:00"
+    "generated_at": "2026-12-04T20:03:08+00:00"
   },
   "source_branch": "simulation/tac-process-lab-2026-11-06",
   "deployment_branch": "main",
@@ -3734,9 +3734,9 @@
       "frequency": "daily close",
       "span": [
         "1990-01-02",
-        "2026-12-02"
+        "2026-12-03"
       ],
-      "valid_observations": 9330,
+      "valid_observations": 9331,
       "null_observations": 302,
       "source_missing_value_events": 305,
       "missing_event_resolution": "Three previously missing events were later revised to values; no interpolation or forward-fill.",
