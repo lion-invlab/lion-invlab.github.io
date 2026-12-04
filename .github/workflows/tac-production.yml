@@ -189,6 +189,7 @@ jobs:
             test_accept_stage_submission \
             test_prepare_stage_amendment \
             test_production_workflow_structure \
+            test_schedule_window_guard \
             test_stage2_close_wait \
             test_stage_wr_loader \
             test_stage2_fedwatch \
