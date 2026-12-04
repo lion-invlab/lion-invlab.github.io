@@ -153,7 +153,7 @@
       },
       {
         "id": "w50-ca-boc-202612",
-        "event_date": "2026-12-10T22:45:00+08:00",
+        "event_date": "2026-12-09T22:45:00+08:00",
         "region": "加拿大",
         "event_name": "加拿大央行利率決策",
         "importance_stars": 5,
@@ -170,7 +170,7 @@
           "publisher": "Scotiabank calendar; official BoC time pending",
           "published_at": null,
           "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "來源列 12/9 09:45 ET，換算台灣 22:45；仍待 BoC 官方頁核實精確時間。",
+          "notes": "Scotiabank 12月經濟日曆列 12/9 09:45 ET，換算台灣 12/9 22:45；仍待 BoC 官方頁核實精確時間。",
           "secondary_refs": []
         },
         "previous_applicable": true,
@@ -271,10 +271,10 @@
         "revenue_actual_source": null
       },
       {
-        "id": "w50-azo-20261209",
+        "id": "w50-azo-20261208",
         "ticker": "AZO",
         "company": "AutoZone, Inc.",
-        "event_date": "2026-12-09",
+        "event_date": "2026-12-08",
         "session": "before_market",
         "status": "upcoming",
         "importance_stars": 5,
@@ -805,10 +805,10 @@
         "revenue_actual_source": null
       },
       {
-        "id": "w50-cien-20261211",
+        "id": "w50-cien-20261210",
         "ticker": "CIEN",
         "company": "Ciena Corporation",
-        "event_date": "2026-12-11",
+        "event_date": "2026-12-10",
         "session": "before_market",
         "status": "upcoming",
         "importance_stars": 5,
@@ -1180,11 +1180,24 @@
         "forecast_values_not_invented": true,
         "earnings_consensus_not_fabricated": true
       }
+    },
+    {
+      "at": "2026-12-05T04:31:49+08:00",
+      "action": "Correct W50 event date timezone mapping",
+      "reason": "依來源列示的美東日期與時刻轉換台灣日期；AZO 為 12/8 盤前，CIEN 為 12/10 盤前，BoC 決策為 12/9 09:45 ET（台灣同日 22:45）。",
+      "source_refs": [
+        "https://pro.thestreet.com/earnings/week/2026-12-07",
+        "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html"
+      ],
+      "preservation_checks": {
+        "event_ids_unique": true,
+        "only_event_date_session_and_notes_corrected": true
+      }
     }
   ],
   "last_update_audit": {
     "at": "2026-12-05T04:31:49+08:00",
-    "action": "Create next-week W50 calendar independently",
+    "action": "Create and timezone-correct next-week W50 calendar",
     "report_date": "2026-12-07",
     "week": "2026-W50",
     "before": {
@@ -1192,7 +1205,12 @@
     },
     "after": {
       "economic_events": 6,
-      "earnings_events": 10
+      "earnings_events": 10,
+      "corrections": [
+        "AZO Taiwan date 2026-12-08",
+        "CIEN Taiwan date 2026-12-10",
+        "Bank of Canada Taiwan time 2026-12-09 22:45"
+      ]
     },
     "reason": "W50 first version; partial coverage with explicit pending fields. Economic and earnings queries independent of W49.",
     "files_modified": [
