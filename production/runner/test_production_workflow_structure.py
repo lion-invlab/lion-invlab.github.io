@@ -83,3 +83,11 @@ assert 'context=json.loads((run_dir/"run-context.json").read_text(encoding="utf-
 assert "superseded_ids=set()" in stage1
 assert 'superseded=context.get("supersedes_run_id")' in stage1
 assert 'p.name not in superseded_ids' in stage1
+
+
+# Schedule startup must be seasonal, bounded to Taiwan's intended window, and retryable.
+assert '45,50,55 19 * * 1-5' in workflow
+assert '45,50,55 20 * * 1-5' in workflow
+assert 'schedule_window_guard.py --cron "$SCHEDULE_CRON" --repo-root .' in workflow
+assert 'Select the single post-close Taiwan trigger using New York DST' not in workflow
+assert 'steps.guard.outputs.should_run' in workflow
