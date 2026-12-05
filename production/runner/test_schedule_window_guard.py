@@ -71,7 +71,7 @@ class ScheduleWindowGuardTests(unittest.TestCase):
             '{"report_date":"2026-12-07","run_id":"TAC-2026-12-07-123456"}',
             encoding="utf-8",
         )
-        (run_dir / "run-state.json").write_text('{"run_id":"TAC-2026-12-07-123456"}', encoding="utf-8")
+        (run_dir / "run-state.json").write_text('{"run_id":"TAC-2026-12-07-123456","report_date":"2026-12-07"}', encoding="utf-8")
         result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "REPORT_RUN_ALREADY_EXISTS")
@@ -91,6 +91,55 @@ class ScheduleWindowGuardTests(unittest.TestCase):
         result = self.evaluate(WINTER_CRON, "2026-12-05T10:00:00Z")
         self.assertFalse(result["should_run"])
         self.assertEqual(result["reason"], "OUTSIDE_TAIWAN_ACCEPTANCE_WINDOW")
+
+
+    def test_state_without_context_blocks_duplicate_schedule(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-state-only"
+        run_dir.mkdir()
+        (run_dir / "run-state.json").write_text(
+            '{"run_id":"TAC-2026-12-07-state-only","report_date":"2026-12-07"}',
+            encoding="utf-8",
+        )
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertFalse(result["should_run"])
+        self.assertEqual(result["reason"], "REPORT_RUN_ALREADY_EXISTS")
+
+    def test_malformed_state_fails_closed(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-bad-state"
+        run_dir.mkdir()
+        (run_dir / "run-state.json").write_text("{broken", encoding="utf-8")
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertFalse(result["should_run"])
+        self.assertEqual(result["reason"], "RUN_LEDGER_UNREADABLE")
+
+    def test_state_run_id_mismatch_fails_closed(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-mismatch"
+        run_dir.mkdir()
+        (run_dir / "run-state.json").write_text(
+            '{"run_id":"TAC-2026-12-07-other","report_date":"2026-12-07"}',
+            encoding="utf-8",
+        )
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertFalse(result["should_run"])
+        self.assertEqual(result["reason"], "RUN_LEDGER_UNREADABLE")
+
+    def test_context_run_id_mismatch_fails_closed(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-context-mismatch"
+        run_dir.mkdir()
+        (run_dir / "run-context.json").write_text(
+            '{"run_id":"TAC-2026-12-07-other","report_date":"2026-12-07"}',
+            encoding="utf-8",
+        )
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertFalse(result["should_run"])
+        self.assertEqual(result["reason"], "RUN_LEDGER_UNREADABLE")
+
+    def test_unclassified_same_date_directory_fails_closed(self):
+        run_dir = self.root / "production" / "runs" / "TAC-2026-12-07-empty"
+        run_dir.mkdir()
+        result = self.evaluate(WINTER_CRON, "2026-12-04T20:46:00Z")
+        self.assertFalse(result["should_run"])
+        self.assertEqual(result["reason"], "RUN_LEDGER_UNREADABLE")
 
 
 if __name__ == "__main__":
