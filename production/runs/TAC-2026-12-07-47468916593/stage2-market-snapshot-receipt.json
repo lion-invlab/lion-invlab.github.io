@@ -16,12 +16,12 @@
   "trading_date": "2026-12-04",
   "generated_at_utc": "2026-12-05T03:15:34.433195+00:00",
   "row_count": 44,
-  "verified_count": 43,
-  "pending_count": 1,
+  "verified_count": 44,
+  "pending_count": 0,
   "closed_count": 0,
   "market_status_counts": {
-    "VERIFIED": 43,
-    "PENDING": 1
+    "VERIFIED": 44,
+    "PENDING": 0
   },
   "manifest_status": "PARTIAL",
   "source_pages_fetched": true,
@@ -41,14 +41,7 @@
       "sha256": "8c6b0594d33c8e6647811aa1b7dd7618fe40c95f4f8293bbd84c50b1d266f8fa"
     }
   },
-  "pending_rows": [
-    {
-      "group": "risk",
-      "name": "fear_greed",
-      "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
-      "read_status": null
-    }
-  ],
+  "pending_rows": [],
   "rows": [
     {
       "group": "bonds",
@@ -4586,5 +4579,32 @@
     "current_target_range": "3.75-4.00%",
     "updated_at_tw": "2026-12-05T10:15:00+08:00",
     "observation_sha256": "7128017476ad4cd9f659134b865c0849f74bb638d03d0a8cf144873f4c087ee0"
+  },
+  "screenshot_amendment": {
+    "status": "RECORDED",
+    "evidence": {
+      "evidence_method": "USER_PROVIDED_SCREENSHOT",
+      "evidence_status": "SOURCE_OBSERVATION_VERIFIED",
+      "source_name": "CNN Business｜Fear & Greed Index",
+      "source_url": "https://edition.cnn.com/markets/fear-and-greed",
+      "instrument_identity": "CNN Fear & Greed Index",
+      "data_date": "2026-12-04",
+      "observed_at_source": "2026-12-04 18:59:54 America/New_York",
+      "observed_at_taipei": "2026-12-05T07:59:54+08:00",
+      "observed_value": 40,
+      "observed_band": "Fear",
+      "previous_close": 47,
+      "point_change": -7,
+      "one_week_ago": 29,
+      "one_month_ago": 34,
+      "one_year_ago": 36,
+      "screenshot_sha256": "066c22727ca3197de224432a5ce72d6173a48d570535f7930107cc2a61338589",
+      "screenshot_file": "user-provided CNN Business Fear & Greed dashboard screenshot (current conversation)",
+      "note": "採用 CNN 官方儀表板當前分數 40；Previous close 47 僅作比較，不當作當前值。",
+      "uploaded_file_sha256": "066c22727ca3197de224432a5ce72d6173a48d570535f7930107cc2a61338589",
+      "sha256_algorithm": "SHA-256",
+      "evidence_recorded_at_taipei": "2026-12-05T13:53:00+08:00"
+    },
+    "reason": "User-provided CNN official dashboard screenshot supplied after initial Stage 2 handoff; retained as a run-scoped correction without browser-read claim."
   }
 }
