@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "stage": "STAGE_4",
+  "revision": 5,
+  "created_at": "2026-12-05T05:12:00Z",
+  "previous_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+  "archived_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-005-artifacts/stage4-analysis-receipt.json",
+  "replacement_reason": "Political scan has no material-change finding. Stage 5 requires political-scenario coverage to be NOT_APPLICABLE with zero coverage in that case. The strategy paragraph contained generic market conditional guidance labelled as 基準／風險／嚴重情境, which was incorrectly counted as political-scenario coverage. Preserve the investment conditions and actions while removing those political scenario labels; do not fabricate political findings.",
+  "previous_strategy_paragraphs": [
+    "先控制高估值、資本支出回收期長且依賴外部融資的AI基礎設施曝險，不把單日急跌直接視為買點。保留核心分散配置，優先檢查雲端業者資本支出指引、訂單能見度、自由現金流與融資成本。",
+    "基準情境：若CPI未再加速、聯準會指引未較市場定價更鷹派，且企業訂單與現金流維持穩定，可分批恢復品質型大型科技與現金流較佳的AI供應鏈部位。風險情境：若通膨再升或長端殖利率續揚，延後加碼並降低高久期成長股比重。嚴重情境：若主要客戶下修資本支出、融資成本急升且現金流無法覆蓋投資承諾，優先降低高Beta與槓桿曝險、提高流動性；若訂單、現金流與融資條件持續改善，則重新評估上述防禦假設。"
+  ],
+  "replacement_strategy_paragraphs": [
+    "先控制高估值、資本支出回收期長且依賴外部融資的AI基礎設施曝險，不把單日急跌直接視為買點。保留核心分散配置，優先檢查雲端業者資本支出指引、訂單能見度、自由現金流與融資成本。",
+    "配置上，若CPI未再加速、聯準會指引未較市場定價更鷹派，且企業訂單與現金流維持穩定，可分批恢復品質型大型科技與現金流較佳的AI供應鏈部位；若通膨再升或長端殖利率續揚，延後加碼並降低高久期成長股比重；若主要客戶下修資本支出、融資成本急升且現金流無法覆蓋投資承諾，優先降低高Beta與槓桿曝險、提高流動性。待訂單、現金流與融資條件持續改善，再重新評估防禦配置。"
+  ]
+}
