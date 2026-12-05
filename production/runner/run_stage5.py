@@ -24,7 +24,7 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }"""
     score_new="""    const scoreText = scoreNode.textContent.trim();
-    if (scoreText === "待核實") {
+    if (scoreText.startsWith("待核實")) {
       if (marker.getAttribute("aria-hidden") !== "true"
           || getComputedStyle(marker).display !== "none"
           || String(marker.getAttribute("data-score") || "").trim()
