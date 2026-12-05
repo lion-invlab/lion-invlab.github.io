@@ -107,7 +107,6 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
             ("production/MASTER_WR.md", "SHARED_CONTROL"),
             (".github/workflows/tac-production.yml", "SHARED_CONTROL"),
             ("production/runner/test_production_workflow_structure.py", "SHARED_CONTROL"),
-            ("production/runner/governance_compatibility.py", "STAGE_5_ONLY"),
         ]
         if extra_change:
             changes.append(extra_change)
@@ -149,7 +148,7 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
         context, actual, registry = self._fixture()
         result = evaluate_compatibility(context, actual, registry)
         self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
-        self.assertEqual(len(result["approved_paths"]), 4)
+        self.assertEqual(len(result["approved_paths"]), 3)
 
     def test_stage5_control_scope_rejects_unlisted_governance_path(self):
         context, actual, registry = self._fixture(
