@@ -626,16 +626,9 @@
         {
           "path": "production/runner/test_production_workflow_structure.py",
           "from_blob_sha": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
-          "to_blob_sha": "8869d68d66d81d6007ab3ccd75357305260c5600",
+          "to_blob_sha": "a3c0ea75805e3ec85cb784a677b7f466dde27dc1",
           "scope": "SHARED_CONTROL",
           "reason": "The test file's post-Stage-1 change verifies the schedule guard/retry behavior. This successor adds regression coverage for the exact Stage 5 compatibility scope; it does not alter Stage 1-4 artifacts or Stage 6 code."
-        },
-        {
-          "path": "production/runner/governance_compatibility.py",
-          "from_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e",
-          "to_blob_sha": "0277af7bea8fce983a4462e1541921f4526647a5",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Add an explicit exact-Run compatibility scope for Stage 5 continuation after approved shared-control drift. The new scope requires both the Stage 5 checker successor and the exact shared-control allowlist, rejects all out-of-scope paths, and does not authorize Stage 6 changes or waive QA."
         }
       ],
       "approval": {
@@ -646,5 +639,5 @@
       }
     }
   ],
-  "compatibility_module_blob_sha": "0277af7bea8fce983a4462e1541921f4526647a5"
+  "compatibility_module_blob_sha": "95611a4da69a2653b38cf3d8901a9c80c2cda279"
 }
