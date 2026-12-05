@@ -39,9 +39,24 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     }"""
     return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
     return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
-    if source.count(score_old)!=1 or source.count(return_old)!=1:
+    source_policy_old="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+        && source.includes("federal reserve");
+      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+        && source.includes("institute for supply management");"""
+    source_policy_new="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+        && source.includes("federal reserve");
+      const officialOecd = (host === "oecd.org" || host.endsWith(".oecd.org"))
+        && source.includes("oecd");
+      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+        && source.includes("institute for supply management");"""
+    source_return_old="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+        || officialFederalReserve || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;"""
+    source_return_new="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+        || officialFederalReserve || officialOecd || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;"""
+    if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
+    adapted=adapted.replace(source_policy_old,source_policy_new,1).replace(source_return_old,source_return_new,1)
     restore_start="  // Restore the generated score-bound position after synthetic coordinate tests.\n"
     restore_end="  // Navigation is locked to the approved mother."
     start=adapted.find(restore_start)
@@ -66,7 +81,8 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
         "adapter_path":str(output.relative_to(ROOT)),
         "adapter_sha256":sha(output),
         "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
-        "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks."
+        "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+        "source_policy_extension":"Allow only the official OECD domain when Stage 4 source attribution is OECD; all other original source-class checks remain unchanged."
     }
     (run_dir/"interaction-smoke-adapter.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return output,record
