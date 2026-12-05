@@ -28,27 +28,57 @@ def expected_report_date(production_date: date) -> date:
     return production_date + timedelta(days=2) if production_date.weekday() == 5 else production_date
 
 
-def find_existing_run(repo_root: Path, report_date: date) -> str | None:
-    """Return an existing authoritative Run; legacy context-only Runs remain auditable.
+def _read_json_object(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot safely inspect Run ledger file: {path}") from exc
+    if not isinstance(value, dict):
+        raise ValueError(f"Run ledger file is not a JSON object: {path}")
+    return value
 
-    MASTER_WR permits a new blank-first Run when same-date legacy directories
-    have no run-state.json. Any stateful Run blocks an unattended schedule
-    start, leaving explicit new/recover/rerun policy to Stage 1.
+
+def find_existing_run(repo_root: Path, report_date: date) -> str | None:
+    """Find same-date Runs by directory identity and fail closed on ambiguity.
+
+    A valid state file is authoritative and blocks schedule creation even when
+    run-context.json is missing. A context-only Legacy Run remains nonblocking.
+    Same-date orphan directories and malformed/mismatched ledger files are
+    ambiguous and therefore fail closed rather than being silently ignored.
     """
     runs_root = repo_root / "production" / "runs"
     if not runs_root.is_dir():
         raise FileNotFoundError(f"Run directory is unavailable: {runs_root}")
-    for context_path in sorted(runs_root.glob("TAC-*/run-context.json")):
-        if not context_path.is_file():
+
+    prefix = f"TAC-{report_date.isoformat()}-"
+    for run_dir in sorted(runs_root.iterdir()):
+        if not run_dir.name.startswith(prefix):
             continue
-        try:
-            context = json.loads(context_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise ValueError(f"Cannot safely inspect existing Run context: {context_path}") from exc
-        if context.get("report_date") == report_date.isoformat():
-            state_path = context_path.parent / "run-state.json"
-            if state_path.is_file():
-                return context_path.parent.name
+        if not run_dir.is_dir():
+            raise ValueError(f"Same-date Run entry is not a directory: {run_dir}")
+
+        state_path = run_dir / "run-state.json"
+        context_path = run_dir / "run-context.json"
+
+        if state_path.exists():
+            state = _read_json_object(state_path)
+            if state.get("run_id") != run_dir.name:
+                raise ValueError(f"Run state ID does not match directory: {state_path}")
+            if state.get("report_date") != report_date.isoformat():
+                raise ValueError(f"Run state report_date does not match directory date: {state_path}")
+            return run_dir.name
+
+        if context_path.exists():
+            context = _read_json_object(context_path)
+            if context.get("run_id") != run_dir.name:
+                raise ValueError(f"Legacy context ID does not match directory: {context_path}")
+            if context.get("report_date") != report_date.isoformat():
+                raise ValueError(f"Legacy context report_date does not match directory date: {context_path}")
+            # Context-only Legacy Runs are auditable but do not block a blank-first Run.
+            continue
+
+        raise ValueError(f"Same-date Run directory has no classifiable ledger: {run_dir}")
+
     return None
 
 
