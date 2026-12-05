@@ -1,0 +1,18 @@
+{
+  "revision": 8,
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "status": "CANDIDATE_NOT_APPLIED",
+  "reason": "The current Run already has Stage 4 PASS and its accepted editorial SHA is immutable. The new user screenshot, FactSet update, market comments and key-level calculations require an authorized Stage 4 amendment workflow; this candidate is retained separately and must not be mistaken for accepted production input.",
+  "screenshot_sha256": "066c22727ca3197de224432a5ce72d6173a48d570535f7930107cc2a61338589",
+  "factset_source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf",
+  "key_levels_file": "production/runs/TAC-2026-12-07-47468916593/key-levels-live.json",
+  "candidate_artifacts": {
+    "report-data.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/report-data.json",
+    "stage4-editorial-content.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/stage4-editorial-content.json",
+    "market-history-browser-observations.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/market-history-browser-observations.json",
+    "market-source-verification-manifest.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/market-source-verification-manifest.json",
+    "stage2-market-snapshot-receipt.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/stage2-market-snapshot-receipt.json",
+    "stage4-research-bundle.json": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-008-candidate/stage4-research-bundle.json"
+  }
+}
