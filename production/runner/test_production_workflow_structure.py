@@ -146,11 +146,10 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
         }
         return context, actual, registry
 
-    def test_stage5_accepts_exact_shared_control_drift_without_stage6_scope(self):
+    def test_stage5_rejects_shared_control_drift_without_stage5_runner_scope(self):
         context, actual, registry = self._fixture()
-        result = evaluate_compatibility(context, actual, registry)
-        self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
-        self.assertEqual(len(result["approved_paths"]), 3)
+        with self.assertRaisesRegex(ValueError, "exact shared-control and Stage 5-only scopes"):
+            evaluate_compatibility(context, actual, registry)
 
     def test_stage5_control_scope_rejects_unlisted_governance_path(self):
         context, actual, registry = self._fixture(
