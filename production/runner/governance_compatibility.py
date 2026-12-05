@@ -11,7 +11,6 @@ ALLOWED_STAGE5_PATHS = {
     "production/runner/stage_wr_loader.py",
     "production/runner/builder_approval.py",
     "production/runner/run_stage5.py",
-    "production/runner/governance_compatibility.py",
     "production/runner/interaction_smoke.mjs",
     "production/runner/build_review_html.py",
     "production/runner/validate_review_artifact.py",
@@ -189,8 +188,8 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
         if not {"STAGE_5_ONLY", "STAGE_6_ONLY", "STAGE_5_AND_STAGE_6"}.issubset(scopes):
             raise ValueError("Combined compatibility entry must contain explicit Stage 5, Stage 6 and shared-policy scopes")
     if entry_scope == "STAGE_5_AFTER_SHARED_CONTROL_UPDATE":
-        if scopes != {"STAGE_5_ONLY", "SHARED_CONTROL"}:
-            raise ValueError("Stage 5 control-update compatibility must contain only Stage 5 checker and exact shared-control scopes; Stage 6 changes are not authorized")
+        if scopes != {"SHARED_CONTROL"}:
+            raise ValueError("Stage 5 control-update compatibility must contain only exact shared-control scopes; Stage 6 changes are not authorized")
     return {
         "status": "APPROVED_COMPATIBLE_SUCCESSOR",
         "run_id": run_id,
