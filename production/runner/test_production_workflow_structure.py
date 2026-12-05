@@ -162,7 +162,7 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
         context, actual, registry = self._fixture(
             ("production/runner/run_stage6.py", "STAGE_6_ONLY")
         )
-        with self.assertRaisesRegex(ValueError, "out-of-scope"):
+        with self.assertRaisesRegex(ValueError, "Stage 6 changes are not authorized"):
             evaluate_compatibility(context, actual, registry)
 
 
