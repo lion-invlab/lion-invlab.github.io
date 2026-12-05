@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 16,
+  "state_version": 18,
   "run_id": "TAC-2026-12-07-47468916593",
   "report_date": "2026-12-07",
   "production_date": "2026-12-05",
@@ -8,7 +8,7 @@
   "main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
   "workflow_run_id": "47468916593",
   "created_at": "2026-12-05T02:40:44.836188Z",
-  "updated_at": "2026-12-05T04:06:46.405596Z",
+  "updated_at": "2026-12-05T04:09:05.464883Z",
   "current_stage": "STAGE_4",
   "last_passed_stage": "STAGE_3",
   "overall_status": "PARTIAL",
@@ -50,13 +50,13 @@
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "READY",
-      "attempt": 1,
-      "started_at": null,
-      "completed_at": null,
+      "status": "SUBMITTED",
+      "attempt": 2,
+      "started_at": "2026-12-05T04:09:05.464766Z",
+      "completed_at": "2026-12-05T04:09:05.464883Z",
       "input_sha256": null,
-      "output_sha256": null,
-      "receipt_path": null,
+      "output_sha256": "507a1807eeddbb013b02e3f3e5c38683a94384c4f96a31a65815a7c0c6752cc8",
+      "receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-editorial-content.json",
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
