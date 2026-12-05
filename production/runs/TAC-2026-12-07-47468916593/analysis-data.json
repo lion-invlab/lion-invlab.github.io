@@ -7,180 +7,189 @@
   "summary_points": [
     {
       "label": "上週回顧",
-      "text": "美股週五回檔的核心並非單一經濟數據，而是AI投資回報疑慮重新升高，半導體、雲端算力與資料中心族群同步承壓；亞洲科技市場亦受美國科技股風險偏好牽動。"
+      "text": "美股週五的主要壓力來自AI投資回報疑慮與就業數據轉弱交疊，半導體及大型科技股成為賣壓集中區。市場重新檢視算力需求、資料中心資本支出與終端營收能否形成正向現金流循環。"
     },
     {
       "label": "市場矛盾",
-      "text": "美國就業意外轉弱，緩和市場對2027年持續大幅緊縮的擔憂，但通膨仍高於聯準會目標，12月會議升息一碼仍是主定價。短線利率壓力稍緩，並不等於政策轉向寬鬆。"
+      "text": "就業數據轉弱使美債殖利率回落，但通膨風險仍使聯準會升息預期維持高檔。FedWatch顯示12月9日會議升息一碼機率98.2%，因此殖利率回落不能直接解讀為貨幣政策轉向寬鬆。"
     },
     {
       "label": "本週展望",
-      "text": "本週焦點集中於聯準會利率決策與政策指引、美國CPI，以及日本GDP修正值。若通膨未明顯降溫，市場將更在意利率維持高檔的時間；若就業再度轉弱，則需同步評估成長風險。"
+      "text": "本週觀察聯準會決策與政策指引、美國CPI，以及企業對AI資本支出回收的最新說法。若通膨黏著而企業投資回報又未改善，高估值科技股仍面臨折現率與獲利品質的雙重檢驗。"
     }
   ],
   "focus_news": [
     {
       "title": "美國11月非農意外減少，勞動市場訊號轉為分歧",
-      "summary": "11月非農就業減少6,000人，與市場原先預期新增約9萬人落差明顯；9、10月合計下修7.8萬人。不過失業率降至4.0%主要受勞動參與人口減少影響，三個月平均新增就業仍有4.7萬人，單月數據尚不足以判定經濟急速失速。",
+      "summary": "美國11月非農就業減少6,000人，市場原預期增加約9萬人；失業率降至4.0%，但主要受勞動參與人口減少影響。單月數據顯示招聘動能轉弱，尚不足以單獨確認經濟衰退。",
       "source": "Reuters",
       "url": "https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-04T09:09:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "聯準會下週升息預期仍高，焦點轉向2027年政策路徑",
-      "summary": "就業數據轉弱尚未扭轉市場對12月會議升息一碼的主定價；Reuters報導指出，市場對2027年後續升息次數的預期已由三次降至兩次。政策分歧在於短期抗通膨仍有必要，但勞動市場降溫可能限制後續緊縮幅度。",
+      "title": "聯準會下週升息預期仍高，市場下修後續緊縮幅度",
+      "summary": "Reuters指出，疲弱就業數據未改變市場對下週升息一碼的主預期，但交易員下修2027年後續升息次數。短期政策仍偏緊，市場分歧轉向緊縮將持續多久。",
       "source": "Reuters",
       "url": "https://www.reuters.com/business/fed-seen-sticking-rate-hike-next-week-2026-12-04/",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-04T09:51:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
       "title": "印度央行意外升息兩碼，優先壓制擴散中的通膨",
-      "summary": "印度央行將政策利率上調50個基點至6%，幅度高於多數經濟學家預期，並維持校準式緊縮立場。央行同時上修通膨與經濟成長預測，顯示強勁內需與食品、能源成本使政策重心仍偏向物價穩定。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/asia-pacific/india-central-bank-surprises-with-outsized-50-basis-point-hike-inflation-risks-2026-12-04/",
-      "published_at": "2026-12-04"
+      "summary": "印度央行將基準回購利率調升50個基點至6%，幅度高於多數經濟學家預期，並維持「校準緊縮」立場。此舉反映通膨壓力已超出舒適區間，部分主要經濟體仍處於緊縮階段。",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/india-central-bank-surprises-with-outsized-50basispoint-hike-as-inflation-risks-grow-5066118",
+      "published_at": "2026-12-03T23:35:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "美中倫敦會談形成降低出口管制框架，仍待兩國領導人確認",
-      "summary": "美中官員表示已就降低部分出口限制形成路徑，涉及中國稀土與磁材供應，以及美方部分管制措施；但相關安排仍需美中兩國領導人最終簽署，現階段應視為談判框架，而非已生效政策。",
-      "source": "Council on Foreign Relations",
-      "url": "https://link.cfr.org/public/40243468",
-      "published_at": "2026-12-04"
+      "title": "AI投資回報疑慮升高，美股科技與半導體賣壓擴大",
+      "summary": "市場消化OpenAI營收成長落後內部目標的媒體報導，重新檢視AI算力、晶片與資料中心投資回收期。相關報導屬媒體引述消息，不是OpenAI正式財報或經審計數字。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "主要央行決策密集登場，市場同時等待中國經濟數據",
-      "summary": "Reuters整理下週政策焦點，聯準會決策之外，加拿大、澳洲及多個新興市場央行也將影響2027年利率預期；中國貿易、通膨數據則將檢驗內需與出口能否支撐成長。利率路徑與AI相關風險將共同左右風險偏好。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/take-five/global-markets-themes-graphic-2026-12-04/",
-      "published_at": "2026-12-04"
+      "title": "中國對日軍事壓力與朝鮮半島外交動向受關注",
+      "summary": "ISW 12月4日分析指出，中國東部戰區12月2日宣布在東海實施戰備警巡，並記錄中朝高層會晤及半導體出口管制爭議。分析機構對行動目的的判斷屬其評估，不等同當事方正式表態。",
+      "source": "ISW",
+      "url": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-4-2026/",
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     }
   ],
   "headlines": [
     {
-      "title": "輝達遭遇新一輪賣壓，市場同時消化申報延遲報導",
-      "summary": "Reuters報導，輝達股價下跌，市場除關注公司可能延後提交季度申報文件的報導，也消化執行長國會作證引發的監管疑慮。對AI供應鏈而言，資本支出與終端需求能否轉化為現金流，正取代單純成長敘事成為估值檢驗重點。",
+      "title": "美股週五收低，AI相關股票成為主要拖累",
+      "summary": "AI投資回報疑慮與就業數據疲弱交疊，標普500、道瓊及那斯達克收低；市場關注大型科技企業的資本支出是否能轉化為營收與現金流。",
+      "source": "AP",
+      "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06",
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
+    },
+    {
+      "title": "費城半導體指數重挫，晶片族群跌勢擴大",
+      "summary": "市場風險由大型科技股延伸至半導體供應鏈；Stage 2收盤資料顯示SOX下跌6.40%。此處描述市場表現，不將單一新聞視為所有個股下跌的唯一原因。",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/livecoverage/stock-market-today-nasdaq-leads-dow-sp500-lower-ai-jitters-nvidia-slide-haung-testimony-jobs-data/card/stocks-end-the-week-with-sharp-losses-as-tech-selloff-accelerates-but-nasdaq-holds-on-for-a-weekly-gain-Ts8L78EuPCtRKFDoNIt3",
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
+    },
+    {
+      "title": "AI資本支出回收期成為估值焦點",
+      "summary": "OpenAI營收目標落差的媒體報導，使市場重新檢視雲端算力與資料中心投資的獲利能見度；目前沒有證據可推論整體AI投資已全面取消。",
       "source": "Reuters",
       "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "OpenAI營收目標落差再度引發AI投資回報疑慮",
-      "summary": "《華爾街日報》報導OpenAI年度化營收規模與內部第四季目標存在落差，市場因而重新評估雲端算力、資料中心與晶片採購的投資回收期。該消息屬媒體引述知情人士的報導，並非公司正式財報或經審計數字。",
-      "source": "Reuters／引述《華爾街日報》",
-      "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-      "published_at": "2026-12-04"
+      "title": "那斯達克跌幅居前，成長股承受較大折現壓力",
+      "summary": "科技權重較高的那斯達克跌幅大於道瓊；在政策利率仍偏緊的情況下，長久期成長股對獲利預期與折現率變化更敏感。",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nasdaq-p-132253963.html",
+      "published_at": "2026-12-04T08:22:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "費城半導體指數重挫，AI伺服器與資料中心族群同步承壓",
-      "summary": "晶片股跌勢擴大，費城半導體指數收低；Reuters並指出CoreWeave、Nebius及IREN等資料中心相關企業跌幅顯著。市場正在把AI支出風險由晶片供應商延伸至算力租賃與基礎設施融資鏈。",
+      "title": "就業報告偏弱，美債殖利率回落但升息主定價未變",
+      "summary": "11月非農減少6,000人、失業率降至4.0%；市場同時評估勞動市場降溫與通膨風險，不能只依單一數據推論聯準會將轉向降息。",
+      "source": "Charles Schwab",
+      "url": "https://www.schwab.com/learn/story/stock-market-update-open",
+      "published_at": "2026-12-04T09:30:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
+    },
+    {
+      "title": "印度央行升息50個基點，盧比與債券市場重新定價",
+      "summary": "印度政策利率升至6%，顯示當地通膨與貨幣政策壓力仍高；對新興市場資產而言，需留意利差與匯率政策的交互影響。",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/india-central-bank-surprises-with-outsized-50basispoint-hike-as-inflation-risks-grow-5066118",
+      "published_at": "2026-12-03T23:35:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
+    },
+    {
+      "title": "聯準會下週政策決策前，市場聚焦通膨與就業的拉鋸",
+      "summary": "市場對12月升息一碼的定價仍高，但對2027年後續升息幅度較先前保守；政策指引將影響美債期限利差、美元與成長股估值。",
       "source": "Reuters",
-      "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-      "published_at": "2026-12-04"
+      "url": "https://www.reuters.com/business/fed-seen-sticking-rate-hike-next-week-2026-12-04/",
+      "published_at": "2026-12-04T09:51:00-05:00",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "甲骨文股價跌至逾三年低點，AI基礎設施投資回收受檢視",
-      "summary": "在AI需求與OpenAI營收目標疑慮升高之際，甲骨文股價大幅走弱。市場關注其雲端與資料中心投資的資本需求、客戶集中度及未來現金流能否支持擴張，相關壓力亦可能傳導至AI基礎設施融資成本。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-      "published_at": "2026-12-04"
+      "title": "中國東部戰區東海警巡增添區域安全不確定性",
+      "summary": "ISW記錄中國東部戰區12月2日宣布戰備警巡，並指出相關活動與日本防衛政策爭議交織；其對中國意圖的解讀應視為研究機構評估。",
+      "source": "ISW",
+      "url": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-4-2026/",
+      "published_at": "2026-12-04（原始頁面未取得時分）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "美國科技股賣壓擴散至亞洲半導體供應鏈",
-      "summary": "AI交易降溫與美國科技股回檔拖累亞洲科技市場，南韓與日本市場跌勢較深。半導體供應鏈對美國大型雲端客戶資本支出高度敏感，後續須觀察記憶體、晶圓代工與設備訂單是否同步下修。",
-      "source": "Reuters",
-      "url": "https://www.fidelity.com/news/article/international/202612040100RTRSNEWSCOMBINED_L1N47F03A_1",
-      "published_at": "2026-12-04"
+      "title": "美國對中國結構性產能問題啟動301調查後續程序",
+      "summary": "美國貿易代表署12月3日公布對中國結構性產能過剩的301調查決定及擬議措施；該公告早於本報新聞窗口，不列為窗口內新發事件，僅作政策背景，擬議關稅不等於已生效。",
+      "source": "USTR／Federal Register",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24549.pdf#page=5",
+      "published_at": "2026-12-03（早於本報窗口；背景資料）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     },
     {
-      "title": "Google與Mozilla加速淘汰舊式加密標準，網路安全轉型提速",
-      "summary": "Google表示，明年3月中旬後，使用特定舊式橢圓曲線憑證的網站將出現整頁警示；Mozilla也將逐步移除相關標準。此舉反映美國國安機構對AI可能衝擊加密技術的警示，但Reuters同時指出，目前沒有證據顯示相關加密已遭實際破解。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/technology/google-mozilla-move-ditch-widely-used-cryptographic-standard-after-nsa-warning-2026-12-05/",
-      "published_at": "2026-12-05"
-    },
-    {
-      "title": "台積電澄清亞利桑那新增投資金額，總投資額仍為2650億美元",
-      "summary": "台積電向Reuters表示，近期提及的1,000億美元並非額外新增投資，而是已納入先前公布的2,650億美元總額。美方公開說法與公司口徑出現差異，提醒市場在解讀政策宣示與企業資本支出時，應以公司正式確認為準。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/asia-pacific/tsmc-says-it-has-not-increased-investment-arizona-factory-2026-12-05/",
-      "published_at": "2026-12-05"
-    },
-    {
-      "title": "輝達執行長國會聽證逐字稿公開，晶片流向中國監管受關注",
-      "summary": "美國眾議院委員會公布先前閉門聽證逐字稿，內容涉及先進晶片流向中國及出口管制執行情況。此事可能提高晶片出口合規與客戶驗證成本，但不能僅憑聽證內容推定已新增制裁或正式政策變更。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/us/us-lawmakers-release-transcript-nvidia-ceo-huangs-tuesday-testimony-2026-12-05/",
-      "published_at": "2026-12-05"
-    },
-    {
-      "title": "比特幣與加密資產承壓，市場評估AI對既有加密技術的長期風險",
-      "summary": "美國國安機構與科技業者提出加密技術面臨AI與量子運算發展挑戰的警示後，加密資產遭遇拋售。相關風險目前仍偏向中長期技術轉型議題，尚非現行加密系統已被實際破解的證據。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/legal/government/crypto-prices-sink-us-tech-companies-sound-quantum-security-alarm-2026-12-03/",
-      "published_at": "2026-12-04"
-    },
-    {
-      "title": "全球股票基金資金流回升，歐洲股票吸金居前",
-      "summary": "LSEG Lipper資料顯示，截至12月2日當週，全球股票基金恢復淨流入，歐洲股票基金吸引資金最多；但全球債券基金已連續第四週淨流出。資金配置呈現股市區域輪動與債券風險偏好仍偏保守並存。",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/china/global-markets-flows-graphic-2026-12-04/",
-      "published_at": "2026-12-04"
+      "title": "美國多晶矽進口調整措施於12月4日進入生效階段",
+      "summary": "美國8月發布的第11052號公告所定最低進口價格及關稅安排於12月4日生效，涉及多晶矽及其衍生品。這是既有政策進入實施階段，不是12月4日新宣布的措施。",
+      "source": "U.S. Federal Register",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-11/pdf/2026-16400.pdf#page=10",
+      "published_at": "2026-08-11（政策原始公告；12/4生效）",
+      "checked_at": "2026-12-05T11:15:36+08:00"
     }
   ],
   "market_analysis": {
     "political": {
       "paragraphs": [
-        "美中倫敦會談形成降低部分出口管制的談判框架，涉及中國稀土與磁材供應及美方部分出口限制調整；但目前仍待美中兩國領導人最終確認，不能視為已生效協議。對市場的直接含意是供應鏈不確定性可能下降，但政策可逆性仍高，企業不宜僅依政治宣示調整長期產能配置。",
-        "美國對AI、先進晶片與加密技術的國安關注持續升高。輝達國會聽證內容及NSA加密警示顯示監管焦點正由晶片出口延伸至技術安全；目前可確認的是監管審查與技術標準轉換，尚不能推論為新一輪已生效制裁。"
+        "六領域掃描未發現可在本報窗口內確認為新公布、且已形成正式政策效力的重大政治決策。中國東部戰區12月2日東海戰備警巡及中朝高層會晤由12月4日研究資料整理；其對政策意圖的解讀屬研究機構評估，須與官方已確認行動分開。",
+        "美國對中國結構性產能的301調查公告日期為12月3日，早於本報窗口起點；多晶矽進口調整則是8月已公布措施於12月4日生效。兩者列為政策背景與既定措施執行，不包裝成窗口內新公告。"
       ],
       "sources": [
-        "https://link.cfr.org/public/40243468",
-        "https://www.reuters.com/world/us/us-lawmakers-release-transcript-nvidia-ceo-huangs-tuesday-testimony-2026-12-05/",
-        "https://www.reuters.com/technology/google-mozilla-move-ditch-widely-used-cryptographic-standard-after-nsa-warning-2026-12-05/"
+        "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-4-2026/",
+        "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24549.pdf#page=5",
+        "https://www.govinfo.gov/content/pkg/FR-2026-08-11/pdf/2026-16400.pdf#page=10"
       ]
     },
     "policy_industry": {
       "paragraphs": [
-        "AI產業鏈的定價邏輯正從算力需求成長，轉向檢驗客戶營收、資本支出回收期與融資能力。OpenAI營收目標落差的媒體報導，加上晶片與資料中心相關股票同步承壓，反映市場開始要求雲端業者證明投資能轉化為可持續現金流；目前尚無證據足以認定整體AI投資已全面取消。",
-        "台積電澄清亞利桑那1,000億美元並非新增承諾，提醒市場區分政治場合宣示與公司既有資本計畫。美中出口管制框架若最終落地，可能降低部分稀土與磁材供應風險，但先進晶片流向與合規要求仍是半導體企業的重要政策變數。"
+        "AI產業鏈的市場定價正由算力需求成長，轉向檢驗客戶營收、資本支出回收期與融資能力。OpenAI營收目標落差的媒體報導引發市場重新評估雲端算力、晶片與資料中心投資；該報導並非公司正式財報，不能據此認定整體AI需求已反轉。",
+        "美中科技限制仍是半導體供應鏈的中期變數；多晶矽進口調整措施於12月4日進入生效階段，可能影響相關進口成本與供應鏈安排。企業評估應區分已生效規範、擬議措施與市場推測。"
       ],
       "sources": [
         "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-        "https://www.reuters.com/world/asia-pacific/tsmc-says-it-has-not-increased-investment-arizona-factory-2026-12-05/",
-        "https://link.cfr.org/public/40243468"
+        "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24549.pdf#page=5",
+        "https://www.govinfo.gov/content/pkg/FR-2026-08-11/pdf/2026-16400.pdf#page=10"
       ]
     },
     "macro": {
       "paragraphs": [
-        "美國11月非農減少6,000人、前兩月合計下修7.8萬人，顯示招聘動能明顯降溫；但失業率降至4.0%主要與勞動參與人口減少有關，三個月平均新增就業仍為正。單月數據與其他勞動指標存在落差，較合理的判讀是勞動市場降溫且波動加大，而非已確認進入衰退。",
-        "聯準會面臨通膨尚未回到目標、就業動能轉弱的雙向風險。FedWatch顯示現行目標區間為3.75%–4.00%，12月9日會議市場定價為升至4.00%–4.25%機率98.2%、升至4.25%–4.50%機率1.8%；因此主情境是升息一碼，不是維持現行區間。印度央行意外升息50個基點至6%，則凸顯部分經濟體仍需優先處理通膨。",
-        "本週美國CPI與聯準會決策將共同決定利率路徑；日本第三季GDP修正值、加拿大央行決策及中國貿易與通膨數據，則是觀察全球需求與政策分化的補充指標。行事曆中的部分共識未取得可追溯資料，故不填入推估值。"
+        "美國11月非農減少6,000人，與市場預期新增約9萬人落差明顯；失業率降至4.0%，但勞動參與率變化使訊號不一致。較合理的判讀是招聘動能轉弱、勞動市場降溫，尚不足以確認經濟急速失速。",
+        "FedWatch現行聯邦基金利率目標區間為3.75%–4.00%，下次會議為12月9日；市場定價升至4.00%–4.25%的機率98.2%，升至4.25%–4.50%的機率1.8%，主情境為升息一碼。印度央行升息50個基點至6%，亦顯示全球貨幣政策仍有分化與緊縮壓力。"
       ],
       "sources": [
         "https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/",
         "https://www.reuters.com/business/fed-seen-sticking-rate-hike-next-week-2026-12-04/",
-        "https://www.reuters.com/world/asia-pacific/india-central-bank-surprises-with-outsized-50-basis-point-hike-inflation-risks-2026-12-04/",
-        "https://www.reuters.com/business/take-five/global-markets-themes-graphic-2026-12-04/"
+        "https://www.investing.com/news/economy-news/india-central-bank-surprises-with-outsized-50basispoint-hike-as-inflation-risks-grow-5066118"
       ]
     },
     "markets": {
       "paragraphs": [
-        "美股賣壓集中於大型科技與半導體，費城半導體指數與科技類股明顯弱於防禦型板塊；但Reuters指出標普500成分股上漲家數仍多於下跌家數，顯示指數下跌主要受權值股拖累，並非所有產業同步崩跌。亞洲市場中南韓與日本科技權重較高，因而承受較直接的外溢壓力。",
-        "波動率指標VIX升至21.67，顯示股票風險避險需求升高；MOVE為90.43，債券波動未同步急升。美國2年、10年及30年期殖利率均回落，但10年期仍在5%以上，金融條件並未轉為寬鬆。CNN Fear & Greed 尚待官方儀表板核實，應保留缺值。",
-        "資金流資料顯示全球股票基金恢復流入、歐洲市場吸金較多，但全球債券基金連續第四週淨流出，反映資金並非全面轉向風險資產。商品方面，黃金在避險需求下維持相對強勢，油價則受到需求與供給預期影響而走弱。"
+        "美股賣壓集中於大型科技與半導體，SOX下跌6.40%、那斯達克下跌2.37%，顯示AI相關估值與投資回報疑慮對高成長族群衝擊較大。這並不代表所有產業同步轉弱，仍需觀察市場廣度與非科技類股是否跟進。",
+        "VIX升至21.67，股票波動風險升高；MOVE為90.43，未呈現與股票同幅度的債券波動擴張。美國2年、10年及30年殖利率回落，但10年期仍在5%以上；CNN Fear & Greed未取得合格當前證據，保留待核實。"
       ],
       "sources": [
-        "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
-        "https://www.reuters.com/business/take-five/global-markets-themes-graphic-2026-12-04/",
-        "https://www.reuters.com/world/china/global-markets-flows-graphic-2026-12-04/"
+        "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06",
+        "https://www.marketwatch.com/livecoverage/stock-market-today-nasdaq-leads-dow-sp500-lower-ai-jitters-nvidia-slide-haung-testimony-jobs-data/card/stocks-end-the-week-with-sharp-losses-as-tech-selloff-accelerates-but-nasdaq-holds-on-for-a-weekly-gain-Ts8L78EuPCtRKFDoNIt3"
       ]
     },
     "strategy": {
       "paragraphs": [
-        "操作上先降低高估值、資本支出回收期長且高度依賴外部融資的AI基礎設施曝險，避免把單日急跌直接視為買點。保留核心分散配置，優先觀察企業訂單、雲端資本支出指引、自由現金流及債務融資成本是否同步惡化；未取得可驗證改善前，不以題材熱度替代基本面確認。",
-        "基準情境：聯準會依市場主定價升息一碼，但對2027年後續升息保持審慎；若CPI沒有再度加速、就業數據逐步穩定，則以分批方式恢復品質型大型科技與現金流較佳的AI供應鏈部位，並以財報指引及自由現金流作為加碼確認。",
-        "風險情境：若CPI高於預期、聯準會指引偏鷹，長端殖利率再度上行，則延後加碼並降低高久期成長股比重；若就業與消費同步轉弱，則優先降低週期股與高槓桿企業曝險。",
-        "嚴重情境：若AI主要客戶下修資本支出、融資成本急升且企業現金流無法覆蓋投資承諾，賣壓可能由晶片擴散至雲端、資料中心及信用市場；此時以保留流動性、降低集中度及避免槓桿為優先。上述判斷若企業訂單、現金流與融資條件持續改善，則需重新評估並視為失效。"
+        "先控制高估值、資本支出回收期長且依賴外部融資的AI基礎設施曝險，不把單日急跌直接視為買點。保留核心分散配置，優先檢查雲端業者資本支出指引、訂單能見度、自由現金流與融資成本。",
+        "基準情境：若CPI未再加速、聯準會指引未較市場定價更鷹派，且企業訂單與現金流維持穩定，可分批恢復品質型大型科技與現金流較佳的AI供應鏈部位。風險情境：若通膨再升或長端殖利率續揚，延後加碼並降低高久期成長股比重。嚴重情境：若主要客戶下修資本支出、融資成本急升且現金流無法覆蓋投資承諾，優先降低高Beta與槓桿曝險、提高流動性；若訂單、現金流與融資條件持續改善，則重新評估上述防禦假設。"
       ],
       "sources": [
         "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/",
@@ -198,48 +207,64 @@
       "major_economies",
       "energy_resources"
     ],
-    "findings": [
+    "domains": [
+      {
+        "domain": "us_policy",
+        "note": "本窗口內未取得足以確認為新公布的美國重大政策變化。美國301調查決定公布於12月3日，早於本報窗口，不列為窗口內新事件。"
+      },
       {
         "domain": "us_china",
-        "title": "美中倫敦會談形成降低部分出口管制框架",
-        "status": "announced_not_implemented",
-        "finding": "雙方官員表示已形成降低部分出口限制的路徑，涉及中國稀土與磁材及美方部分出口管制；但仍待兩國領導人最終確認，尚未成為已生效政策。",
-        "sources": [
-          "https://link.cfr.org/public/40243468"
-        ]
+        "note": "本窗口內未取得可確認為新生效美中政策協議的證據。既有出口管制與301調查措施仍需區分正式生效、擬議與談判表態；未核實的倫敦會談協議不納入。"
+      },
+      {
+        "domain": "geopolitics",
+        "note": "ISW於12月4日發布分析，記錄中國東部戰區12月2日宣布東海戰備警巡，以及中朝高層會晤。軍事活動為報告所記錄事件；對其戰略意圖的說明屬ISW評估。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "note": "USTR對中國結構性產能過剩的301調查決定於12月3日公布，早於本報窗口；其擬議關稅尚不能描述為已生效。"
+      },
+      {
+        "domain": "major_economies",
+        "note": "本窗口內未取得日本、歐洲或其他主要經濟體新的重大政治決策之可核實原始公告；印度央行升息屬貨幣政策決定，不歸類為政治事件。"
+      },
+      {
+        "domain": "energy_resources",
+        "note": "美國多晶矽進口調整措施源自8月6日公告，相關最低進口價格與關稅於12月4日生效。此為既有政策進入執行階段，並非窗口內新宣布。"
       }
     ],
-    "checked_at": "2026-12-05T11:15:00+08:00"
+    "findings": [],
+    "no_material_change_note": "本窗口內未找到可確認為新公布且已生效的重大政治協議或制裁措施；已發生的既定政策生效日與研究機構記錄的地緣事件，已分別列於對應領域。"
   },
   "core_observation": [
     {
-      "title": "AI資本支出回報",
-      "signal": "AI晶片、雲端算力與資料中心企業同步承壓，市場開始重估投資回收期",
-      "confirm": "雲端業者資本支出指引、訂單能見度及自由現金流維持穩定",
-      "invalidation": "主要客戶下修投資或供應商現金流與融資能力持續惡化"
+      "title": "AI投資回報",
+      "signal": "AI與半導體賣壓擴大，市場提高對資本支出回收的檢驗",
+      "confirm": "雲端業者資本支出指引、訂單與自由現金流維持穩定",
+      "invalidation": "主要客戶下修投資，且供應商現金流與融資能力同步惡化"
     },
     {
       "title": "聯準會政策路徑",
-      "signal": "FedWatch主定價為12月升息一碼，市場對2027年後續緊縮預期略降",
+      "signal": "FedWatch主定價為12月升息一碼，機率98.2%",
       "confirm": "CPI與薪資數據未再加速，聯準會指引未進一步轉鷹",
       "invalidation": "通膨再度升溫或長端殖利率持續上行"
     },
     {
       "title": "勞動市場韌性",
-      "signal": "單月非農轉負，但失業率下降且三個月平均仍為正",
+      "signal": "單月非農轉負，但失業率下降，勞動市場訊號分歧",
       "confirm": "後續就業、初領失業救濟及消費數據共同確認降溫幅度",
       "invalidation": "連續數月就業負成長並伴隨失業率明顯上升"
     },
     {
       "title": "市場風險擴散",
-      "signal": "VIX上升、科技股弱勢，但非科技產業與市場廣度未全面惡化",
-      "confirm": "觀察VIX是否回落、權值科技止穩及信用利差是否穩定",
+      "signal": "VIX上升、科技股弱勢，CNN Fear & Greed仍待核實",
+      "confirm": "VIX回落、權值科技止穩，且信用利差維持穩定",
       "invalidation": "賣壓擴散至金融、工業與信用市場並伴隨融資條件收緊"
     }
   ],
   "observation": {
     "heading": "盤面觀察重點",
-    "text": "本週優先追蹤四項訊號：AI資本支出回報、聯準會政策路徑、勞動市場韌性，以及市場風險是否由科技股擴散至信用與其他產業。",
+    "text": "優先追蹤AI資本支出回報、聯準會政策路徑、勞動市場韌性，以及市場風險是否由科技股擴散至信用與其他產業。",
     "points": []
   },
   "key_levels": [],
@@ -272,6 +297,6 @@
     "other_493_eps_growth": "+34.7%",
     "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
   },
-  "news_cutoff_taipei": "2026-12-05T11:15:00+08:00",
-  "news_window_taipei": "2026-12-04 12:00 至 2026-12-05 11:15（台灣時間）"
+  "news_cutoff_taipei": "2026-12-05T11:15:36+08:00",
+  "news_window_taipei": "2026-12-04 12:00 至 2026-12-05 11:15（台灣時間；以研究包實際截止時間為準）"
 }
