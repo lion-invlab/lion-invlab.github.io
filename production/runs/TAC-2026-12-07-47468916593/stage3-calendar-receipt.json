@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "stage": "STAGE_3_CALENDAR",
+  "status": "PASS",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+  "current_week": {
+    "week_id": "2026-W50",
+    "path": "data/calendar/weeks/2026-W50.json",
+    "blob_sha": "61a64581c80ef7808894c59cfcc70cafa9968c27",
+    "economic_count": 6,
+    "earnings_count": 10
+  },
+  "previous_week": {
+    "week_id": "2026-W49",
+    "path": "data/calendar/weeks/2026-W49.json",
+    "blob_sha": "dddd798d1a1f2a7fbb75db5ddd092f120689d5a4",
+    "economic_count": 24,
+    "earnings_count": 17
+  },
+  "source_json_read_only": true,
+  "projection_is_in_memory": true,
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_3",
+    "wr_path": "production/stages/STAGE_3_CALENDAR.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3186,
+    "rules_text_loaded": true
+  },
+  "state_version_before": 11,
+  "outputs": {
+    "calendar.json": {
+      "path": "production/runs/TAC-2026-12-07-47468916593/calendar.json",
+      "sha256": "852ac4f70f0c7ec78c228c67bc088c54b233733830583e664c7ef20e70eebe78"
+    },
+    "earnings.json": {
+      "path": "production/runs/TAC-2026-12-07-47468916593/earnings.json",
+      "sha256": "8c0082df688c883292be23be094869206fca36f6c8c93be283ffaf2907d7e4ec"
+    },
+    "last-week-calendar.json": {
+      "path": "production/runs/TAC-2026-12-07-47468916593/last-week-calendar.json",
+      "sha256": "e8fdf18e6f3dfdcd4d747e46ca3b8ceb4b193bbc2a1e2947c18bb2f327023b62"
+    },
+    "last-week-earnings.json": {
+      "path": "production/runs/TAC-2026-12-07-47468916593/last-week-earnings.json",
+      "sha256": "6cc489023352ebd4430f650280d726dab753346808bb9f96f0b5672229745f1a"
+    },
+    "calendar-source-bundle.json": {
+      "path": "production/runs/TAC-2026-12-07-47468916593/calendar-source-bundle.json",
+      "sha256": "c3890a2dea7e622796b1d5572b308e199cf5855f2d07fee80de0ceeb0c4cda54"
+    }
+  }
+}
