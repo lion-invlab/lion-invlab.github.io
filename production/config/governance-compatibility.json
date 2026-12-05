@@ -626,7 +626,7 @@
         {
           "path": "production/runner/test_production_workflow_structure.py",
           "from_blob_sha": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
-          "to_blob_sha": "480789d56b6de6fb5aa30f1f0809a24535970302",
+          "to_blob_sha": "df338c93b429b3af65755dc32de04c46defc2c00",
           "scope": "SHARED_CONTROL",
           "reason": "The test file's post-Stage-1 change verifies the schedule guard/retry behavior. This successor adds regression coverage for the exact Stage 5 compatibility scope; it does not alter Stage 1-4 artifacts or Stage 6 code."
         },
@@ -660,6 +660,14 @@
           "new_to_blob_sha": "8ee04489a65be214968151c79fa3aff2ff75aedb",
           "scope": "STAGE_5_ONLY",
           "reason": "For the already-approved Stage 5 runner path only, create a Run-scoped interaction-smoke adapter that preserves all numeric CNN Fear & Greed coordinate checks and, when the approved report state is PENDING, verifies 待核實 plus a hidden/unpositioned marker instead of coercing the placeholder to a number. No unverified score is inferred, no interaction test is skipped, and no other Stage 5 or Stage 6 path is changed."
+        },
+        {
+          "date": "2026-12-05",
+          "path": "production/runner/test_production_workflow_structure.py",
+          "from_blob_sha": "480789d56b6de6fb5aa30f1f0809a24535970302",
+          "new_to_blob_sha": "df338c93b429b3af65755dc32de04c46defc2c00",
+          "scope": "SHARED_CONTROL",
+          "reason": "Align the Main regression fixture with the already-approved compatibility contract: shared-control drift alone must be rejected; the exact Stage 5-only run_stage5.py path must also be present, and Stage 6 remains prohibited. This changes only the existing shared-control test path and does not expand the approved file scope."
         }
       ]
     }
