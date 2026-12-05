@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-04",
   "summary": "上週回顧｜美股週五的主要壓力來自AI投資回報疑慮與就業數據轉弱交疊，半導體及大型科技股成為賣壓集中區。市場重新檢視算力需求、資料中心資本支出與終端營收能否形成正向現金流循環。\\n\\n市場矛盾｜就業數據轉弱使美債殖利率回落，但通膨風險仍使聯準會升息預期維持高檔。FedWatch顯示12月9日會議升息一碼機率98.2%，因此殖利率回落不能直接解讀為貨幣政策轉向寬鬆。\\n\\n本週展望｜本週觀察聯準會決策與政策指引、美國CPI，以及企業對AI資本支出回收的最新說法。若通膨黏著而企業投資回報又未改善，高估值科技股仍面臨折現率與獲利品質的雙重檢驗。",
-  "sentiment": "CNN Fear & Greed 指數為40，落在恐懼區間，低於前收47的中性水準。情緒轉弱與AI估值重估、資本支出回收疑慮相互呼應；但單一情緒指標不代表市場全面恐慌，仍須搭配市場廣度、VIX與信用利差觀察。",
+  "sentiment": "風險趨避升溫，壓力集中於AI與半導體估值、資本支出回收及高利率環境；CNN Fear & Greed 本輪待核實，不沿用前值，也不納入情緒分數判斷。'], 'sources': [{'label': 'AP', 'url': 'https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06', 'status': 'VERIFIED', 'published_at': '2026-12-04', 'checked_at': '2026-12-05T11:15:36+08:00'}, {'label': 'MarketWatch', 'url': 'https://www.marketwatch.com/livecoverage/stock-market-today-nasdaq-leads-dow-sp500-lower-ai-jitters-nvidia-slide-haung-testimony-jobs-data/card/stocks-end-the-week-with-sharp-losses-as-tech-selloff-accelerates-but-nasdaq-holds-on-for-a-weekly-gain-Ts8L78EuPCtRKFDoNIt3', 'status': 'VERIFIED', 'published_at': '2026-12-04', 'checked_at': '2026-12-05T11:15:36+08:00'}, {'label': 'Investing.com Global｜CBOE Volatility Index 歷史資料', 'url': 'https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487', 'status': 'VERIFIED', 'published_at': '', 'checked_at': '2026-12-05T11:10:52.901000+08:00'}]} {'paragraphs': ['美股賣壓集中於大型科技與半導體，SOX下跌6.40%、那斯達克下跌2.37%，顯示AI相關估值與投資回報疑慮對高成長族群衝擊較大。 美國2年、10年及30年殖利率回落，但10年期仍在5%以上； ', 'VIX升至21.67，股票波動風險升高； CNN Fear & Greed未取得合格當前證據，保留待核實。 MOVE為90.43，未呈現與股票同幅度的債券波動擴張。 整體判讀是反彈仍集中於大型科技，波動回落尚未獲市場廣度與情緒指標充分確認；在利率壓力仍在時，宜保留核心、避免追價，等待廣度與就業數據確認。",
   "focus_news": [
     {
       "title": "美國11月非農意外減少，勞動市場訊號轉為分歧",
@@ -987,31 +987,43 @@
       }
     },
     "fear_greed": {
-      "display": "40",
-      "change_display": "-7",
+      "display": "待核實",
+      "change_display": "待核實",
       "source": {
-        "name": "CNN Business｜Fear & Greed Index",
-        "url": "https://edition.cnn.com/markets/fear-and-greed",
+        "name": "FGScore｜CNN Business Fear & Greed 備援歷史頁",
+        "url": "https://fgscore.com/en/markets/sp500",
         "data_date": "2026-12-04",
-        "quote_type": "user_supplied_market_quote_screenshot",
-        "note": "CNN官方儀表板顯示40（Fear）；前收47，點數變化-7。截圖Last updated為2026-12-04 6:59:54 PM ET。",
-        "verification_status": "VERIFIED",
-        "source_role": "PRIMARY",
-        "instrument_identity": "CNN Fear & Greed Index",
+        "quote_type": "third_party_provider_index",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "verification_status": "PENDING",
+        "source_role": "BACKUP_1",
+        "instrument_identity": "CNN Fear & Greed Index (provider index)",
+        "_stage2_format": {
+          "close": {
+            "decimals": 0,
+            "commas": false,
+            "prefix": "",
+            "suffix": "",
+            "plus": false
+          },
+          "change": {
+            "decimals": 0,
+            "commas": false,
+            "prefix": "",
+            "suffix": "",
+            "plus": false
+          }
+        },
         "approved_primary_urls": [
           "https://edition.cnn.com/markets/fear-and-greed",
           "https://www.cnn.com/markets/fear-and-greed"
         ],
-        "source_page_fetched": false,
-        "read_method": "USER_PROVIDED_SCREENSHOT",
-        "read_status": "USER_SCREENSHOT_READ_SUCCESS",
-        "checked_at_tw": "2026-12-05T13:53:00+08:00",
-        "screenshot_sha256": "066c22727ca3197de224432a5ce72d6173a48d570535f7930107cc2a61338589",
-        "previous_close": 47,
-        "observed_band": "Fear",
-        "one_week_ago": 29,
-        "one_month_ago": 34,
-        "one_year_ago": 36
+        "approved_backup_urls": [
+          "https://fgscore.com/en/markets/sp500",
+          "https://staging.fcontext.com/en/fear-and-greed"
+        ],
+        "source_page_fetched": true,
+        "read_status": "PAGE_CONTENT_READ_SUCCESS"
       }
     }
   },
@@ -1051,18 +1063,7 @@
   "calendar": {},
   "earnings": {},
   "summary_title": "盤面觀察重點",
-  "market_comments": {
-    "global_markets": [
-      "AI投資回報疑慮正由個股擴散至半導體與大型科技權重，市場焦點轉向雲端業者資本支出能否轉化為營收與自由現金流；小型股相對抗跌，顯示賣壓仍集中於高估值成長鏈，尚非全面性風險出清。",
-      "亞洲市場呈現科技供應鏈與內需市場分化；韓國、台灣與日本對半導體景氣及外部需求更敏感，中國市場則受政策預期與內需修復影響。後續觀察出口訂單、匯率與外資流向是否同步轉弱。",
-      "歐洲股市表現分歧，能源與金融等傳統權重提供一定支撐，但製造業景氣及能源成本仍限制估值上修空間。若美國科技股波動外溢，需留意歐洲出口與半導體設備鏈的連動。"
-    ],
-    "sectors": "產業輪動仍由AI支出和能源成本主導；科技股內部出現估值與現金流分化，能源則需區分供給風險帶來的價格支撐與高成本對需求的壓抑。配置宜回到獲利能見度與定價能力，不追逐單日領漲。",
-    "bonds": "殖利率曲線回落反映就業動能降溫，但FedWatch仍指向短期政策偏緊，市場並未形成一致寬鬆定價。短端受政策路徑牽動，長端則需留意期限溢酬與財政供給；若長端再度走高，成長股折現壓力將重新升溫。",
-    "fx": "美元與主要貨幣走勢仍受美國政策利率預期主導；日圓偏弱使日本官方干預風險升高，新台幣則需區分銀行牌告與平台參考價。觀察美元指數與美債利差是否同步變化，避免以單一匯價推論資金全面流向。",
-    "energy": "油價回落尚未消除供給面風險；若地緣供應干擾持續，能源成本可能重新傳導至通膨與企業利潤率。留意運輸、航空與化工等用油產業的成本承受力。",
-    "metals": "黃金與白銀走勢需同時衡量美元、實質利率與避險需求；白銀另受工業需求影響，成長疑慮升高時波動通常更大。不要把油價推升通膨直接等同黃金必漲。"
-  },
+  "market_comments": {},
   "last_week_calendar": {},
   "last_week_earnings": {},
   "summary_points": [
@@ -1289,9 +1290,9 @@
       "instrument_identity": "XLP",
       "source_page_fetched": true,
       "close_value": 92.62,
-      "daily_change_percent": 1,
+      "daily_change_percent": 1.0,
       "history_close": 92.62,
-      "history_change": 1,
+      "history_change": 1.0,
       "change_display": "+1.00%",
       "source_role": "PRIMARY",
       "checked_at_tw": "2026-12-05T11:10:52.901000+08:00",
@@ -1324,7 +1325,7 @@
       "browser_observation_record_sha256": "0317b7002e66c36110abc1f495a92ed8cbf769cf24819f688a54741a3b2410b9"
     }
   },
-  "key_levels": {},
+  "key_levels": [],
   "core_observation": {
     "heading": "本週三大觀察焦點",
     "text": "① AI投資回報：追蹤雲端業者資本支出指引、訂單能見度與自由現金流；若主要客戶下修投資且供應商現金流、融資能力同步惡化，降低高估值AI曝險。② 聯準會政策路徑：觀察CPI、薪資與政策指引；若通膨再升或長端殖利率續揚，延後加碼並降低高久期成長股比重。③ 勞動市場與風險擴散：交叉檢視就業、初領失業救濟、VIX與信用利差；若賣壓擴散至金融、工業與信用市場，優先提高流動性。",
@@ -1332,7 +1333,7 @@
     "details": "AI投資回報｜訊號：AI與半導體賣壓擴大，市場提高對資本支出回收的檢驗；確認條件：雲端業者資本支出指引、訂單與自由現金流維持穩定；失效條件：主要客戶下修投資且供應商現金流與融資能力同步惡化。聯準會政策路徑｜訊號：FedWatch主定價為12月升息一碼，機率98.2%；確認條件：CPI與薪資數據未再加速，聯準會指引未進一步轉鷹；失效條件：通膨再度升溫或長端殖利率持續上行。勞動市場韌性｜訊號：單月非農轉負，但失業率下降，勞動市場訊號分歧；確認條件：後續就業、初領失業救濟及消費數據共同確認降溫幅度；失效條件：連續數月就業負成長並伴隨失業率明顯上升。市場風險擴散｜訊號：VIX上升、科技股弱勢，CNN Fear & Greed仍待核實且不沿用前值；確認條件：VIX回落、權值科技止穩，且信用利差維持穩定；失效條件：賣壓擴散至金融、工業與信用市場並伴隨融資條件收緊。"
   },
   "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
-  "market_sentiment": "CNN Fear & Greed 指數為40，落在恐懼區間，低於前收47的中性水準。情緒轉弱與AI估值重估、資本支出回收疑慮相互呼應；但單一情緒指標不代表市場全面恐慌，仍須搭配市場廣度、VIX與信用利差觀察。",
+  "market_sentiment": "風險趨避升溫，壓力集中於AI與半導體估值、資本支出回收及高利率環境；CNN Fear & Greed 本輪待核實，不沿用前值，也不納入情緒分數判斷。",
   "quality_note": "本報以2026-12-04已完成交易時段收盤資料為基礎。Stage 2為PARTIAL，唯一待核實項為CNN Fear & Greed；不得將其補成已驗證。新聞來源若原始頁面未提供時分，已明確標註未取得，不推定為精確發布時間。",
   "report_cutoff_taipei": "2026-12-05 05:25",
   "news_window_taipei": "2026-12-04 12:00 至 2026-12-05 11:15（台灣時間；以研究包實際截止時間為準）",
@@ -1344,39 +1345,32 @@
   ],
   "review_ready_blockers": [],
   "earnings_health": {
-    "source": "FactSet｜S&P 500 Earnings Insight（2026/12/04；Q3成績卡與Q4展望）",
-    "source_url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf",
-    "as_of_date": "2026-12-04",
-    "period": "Q3 2026成績卡／Q4 2026預估",
-    "reported_pct": "99%",
-    "eps_beat_pct": "85%",
-    "revenue_beat_pct": "75%",
-    "blended_eps_yoy": "+32.9%（11/20前次FactSet快照）",
-    "blended_revenue_yoy": "+14.6%（11/20前次FactSet快照）",
-    "eps_surprise": "+3.5%（11/20前次FactSet快照）",
-    "revenue_surprise": "+2.2%（11/20前次FactSet快照）",
-    "forward_pe": "17.5倍",
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
     "eps_beat_avg_5y": "78%",
-    "eps_beat_avg_10y": "76%",
+    "eps_beat_avg_10y": "77%",
     "revenue_beat_avg_5y": "70%",
     "revenue_beat_avg_10y": "68%",
     "eps_surprise_avg_5y": "7.5%",
     "eps_surprise_avg_10y": "8.0%",
-    "revenue_surprise_avg_5y": "1.9%",
-    "forward_pe_avg_5y": "19.7倍",
-    "forward_pe_avg_10y": "19.1倍",
-    "prior_blended_eps_yoy": "+32.9%",
-    "prior_blended_revenue_yoy": "+14.6%",
-    "q4_estimated_eps_yoy": "+29.5%",
-    "q4_estimated_revenue_yoy": "+14.5%",
-    "q4_eps_estimates_change_since_sep30": "+1.5%",
-    "q4_positive_guidance": "56/108（52%）",
-    "q4_negative_guidance": "52/108（48%）",
-    "cy2027_bottom_up_eps": "$427.70",
-    "cy2027_long_run_overestimate_avg": "5.9%",
-    "cy2027_adjusted_eps_5_9pct": "$402.64",
-    "cy2027_adjusted_eps_ex_outliers": "$425.30",
-    "interpretation": "12/4版顯示Q3財報公布率已達99%，EPS與營收優於預期比率分別為85%及75%。Q4 2026預估EPS年增29.5%、營收年增14.5%，EPS預估自季初上修1.5%；正向財測公司56家，高於負向財測52家。Forward P/E為17.5倍，低於五年及十年均值。另FactSet估計2027年自下而上EPS為427.70美元，但過去25年年初估值平均高估5.9%，應將預估值與歷史誤差一併衡量。Q3成長率及平均surprise欄位沿用11/20前次快照，非12/4版新發布數字。"
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
   },
   "report_layer_earnings_actuals": [],
   "news_cutoff_taipei": "2026-12-05T11:15:36+08:00",
