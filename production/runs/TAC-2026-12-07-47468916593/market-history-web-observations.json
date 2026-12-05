@@ -45,7 +45,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "道瓊工業指數"
     },
     {
       "group": "global_markets",
@@ -87,7 +88,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "標普500指數"
     },
     {
       "group": "global_markets",
@@ -129,7 +131,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "那斯達克綜合指數"
     },
     {
       "group": "global_markets",
@@ -171,7 +174,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "羅素2000指數"
     },
     {
       "group": "global_markets",
@@ -213,7 +217,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "費城半導體指數"
     },
     {
       "group": "global_markets",
@@ -255,7 +260,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "日經225"
     },
     {
       "group": "global_markets",
@@ -297,7 +303,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "韓國 KOSPI"
     },
     {
       "group": "global_markets",
@@ -339,7 +346,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "台灣加權指數"
     },
     {
       "group": "global_markets",
@@ -381,7 +389,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "新加坡海峽時報指數 STI"
     },
     {
       "group": "global_markets",
@@ -423,7 +432,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "澳洲 S&P/ASX 200"
     },
     {
       "group": "global_markets",
@@ -465,7 +475,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "上海綜合指數"
     },
     {
       "group": "global_markets",
@@ -507,7 +518,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "深證成指"
     },
     {
       "group": "global_markets",
@@ -549,7 +561,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "香港恆生指數"
     },
     {
       "group": "global_markets",
@@ -591,7 +604,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "英國 FTSE 100"
     },
     {
       "group": "global_markets",
@@ -633,7 +647,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "德國 DAX"
     },
     {
       "group": "global_markets",
@@ -675,7 +690,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "法國 CAC 40"
     },
     {
       "group": "global_markets",
@@ -717,7 +733,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "STOXX Europe 600"
     },
     {
       "group": "bonds",
@@ -759,7 +776,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "2年期美債殖利率"
     },
     {
       "group": "bonds",
@@ -801,7 +819,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "10年期美債殖利率"
     },
     {
       "group": "bonds",
@@ -843,7 +862,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "30年期美債殖利率"
     },
     {
       "group": "fx",
@@ -885,7 +905,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "美元指數"
     },
     {
       "group": "fx",
@@ -927,7 +948,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "美元／新台幣"
     },
     {
       "group": "fx",
@@ -969,7 +991,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "歐元／美元"
     },
     {
       "group": "fx",
@@ -1011,7 +1034,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "英鎊／美元"
     },
     {
       "group": "fx",
@@ -1053,7 +1077,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "澳幣／美元"
     },
     {
       "group": "fx",
@@ -1095,7 +1120,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "美元／日圓"
     },
     {
       "group": "energy",
@@ -1138,7 +1164,8 @@
       "verification_round": 1,
       "attempt_count": 1,
       "prior_observation_reused": false,
-      "contract_label": "Jan 2027 (OIL)"
+      "contract_label": "Jan 2027 (OIL)",
+      "name": "WTI原油期貨"
     },
     {
       "group": "energy",
@@ -1181,7 +1208,8 @@
       "verification_round": 1,
       "attempt_count": 1,
       "prior_observation_reused": false,
-      "contract_label": "Feb 2027 (LCOG7)"
+      "contract_label": "Feb 2027 (LCOG7)",
+      "name": "Brent原油期貨"
     },
     {
       "group": "metals",
@@ -1224,7 +1252,8 @@
       "verification_round": 1,
       "attempt_count": 1,
       "prior_observation_reused": false,
-      "contract_label": "Jan 2027 (GCG7)"
+      "contract_label": "Jan 2027 (GCG7)",
+      "name": "黃金期貨 GC"
     },
     {
       "group": "metals",
@@ -1267,7 +1296,8 @@
       "verification_round": 1,
       "attempt_count": 1,
       "prior_observation_reused": false,
-      "contract_label": "Mar 2027 (SIH7)"
+      "contract_label": "Mar 2027 (SIH7)",
+      "name": "白銀期貨 SI"
     },
     {
       "group": "risk",
@@ -1309,7 +1339,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "vix"
     },
     {
       "group": "risk",
@@ -1351,7 +1382,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "move"
     },
     {
       "group": "risk",
@@ -1390,7 +1422,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "fear_greed"
     },
     {
       "group": "sectors",
@@ -1432,7 +1465,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLE"
     },
     {
       "group": "sectors",
@@ -1474,7 +1508,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLF"
     },
     {
       "group": "sectors",
@@ -1516,7 +1551,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLK"
     },
     {
       "group": "sectors",
@@ -1558,7 +1594,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLI"
     },
     {
       "group": "sectors",
@@ -1600,7 +1637,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLC"
     },
     {
       "group": "sectors",
@@ -1642,7 +1680,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLB"
     },
     {
       "group": "sectors",
@@ -1684,7 +1723,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLU"
     },
     {
       "group": "sectors",
@@ -1726,7 +1766,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLRE"
     },
     {
       "group": "sectors",
@@ -1768,7 +1809,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLY"
     },
     {
       "group": "sectors",
@@ -1810,7 +1852,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLP"
     },
     {
       "group": "sectors",
@@ -1852,7 +1895,8 @@
       "finished_at_utc": "2026-12-05T03:10:52.901Z",
       "verification_round": 1,
       "attempt_count": 1,
-      "prior_observation_reused": false
+      "prior_observation_reused": false,
+      "name": "XLV"
     }
   ],
   "fedwatch": {
