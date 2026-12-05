@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-04",
+  "report_date": "2026-12-07",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-04-47199111972",
-  "preview_path": "preview/main/2026-12-04-review.html",
-  "preview_git_blob_sha": "8d39e5823d55c52ae4e5631a592d1df711411f79",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "preview_path": "preview/main/2026-12-07-review.html",
+  "preview_git_blob_sha": "9dc793e81c85deac8423b8a4d93864f411ac609e",
   "index_path": "index.html",
-  "index_git_blob_sha": "a754ccb25bb9fc357465d17c391b95286152c24c",
-  "commit_marker": "[publish-tac-report:2026-12-04]",
+  "index_git_blob_sha": "a438709ab2f43f08c8857167bd9bfb5a08d97a0c",
+  "commit_marker": "[publish-tac-report:2026-12-07]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-04",
-    "evidence": "User explicitly approved the exact 2026-12-04 Main Preview edition with the shortened three-paragraph summary and instructed promotion to the official homepage. Stage 2 and Stage 5 remain PARTIAL; publication does not change QA or data statuses. The homepage preserves explicit disclosures for MOVE close and FedWatch scenarios pending verification; only review-state wording was changed to truthful formal-version wording."
+    "approved_at": "2026-12-05",
+    "evidence": "User explicitly approved the exact 2026-12-07 Main Preview edition and instructed promotion to the official homepage. The published homepage is derived from preview/main/2026-12-07-review.html with only review-state labels changed to formal-version wording. Stage 2 and Stage 5 remain PARTIAL; publication does not change QA or data statuses. Unresolved data/source disclosures remain visible."
   },
   "prior_homepage": {
-    "report_date": "2026-12-03",
-    "git_blob_sha": "a26c16fcc5a5ddc21eff56b30c34a54c4fb1747f",
-    "archived_path": "history/index_2026-12-03.html",
+    "report_date": "2026-12-04",
+    "git_blob_sha": "a754ccb25bb9fc357465d17c391b95286152c24c",
+    "archived_path": "history/index_2026-12-04.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html receives the exact approved 2026-12-04 preview content, with only review-state labels rewritten as formal-version disclosures; unresolved MOVE and FedWatch data disclosures remain visible. Prior 2026-12-03 homepage is preserved in history. Source preview remains unchanged."
+  "publication_scope": "index.html receives the exact approved 2026-12-07 Monday preview content, with only review-state labels rewritten as formal-version disclosures; unresolved data/source disclosures remain visible. Prior 2026-12-04 homepage is preserved in history. Source preview remains unchanged."
 }
