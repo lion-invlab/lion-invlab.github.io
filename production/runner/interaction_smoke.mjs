@@ -37,25 +37,15 @@ try {
     }
   }
 
-  // A verified numeric CNN score must align with the marker. If the current
-  // observation is unresolved, the approved safe state is 待核實 with the
-  // marker hidden and unpositioned; do not coerce that placeholder to NaN.
+  // The CNN score and white marker must share one 0..100 coordinate system.
+  // Exercise 20/40/75 in Chromium so the mother's fixed left:23%!important
+  // cannot silently override the generated marker position.
   const fearGreedMarkerTest = await page.locator(".cnn-fg-preview").evaluate(card => {
     const scoreNode = card.querySelector(".fg6-score");
     const scale = card.querySelector(".fg6-scale-wrap");
     const marker = card.querySelector(".fg6-marker");
     if (!scoreNode || !scale || !marker) throw new Error("CNN Fear & Greed score, scale, or marker missing");
-    const scoreText = scoreNode.textContent.trim();
-    if (scoreText === "待核實") {
-      if (marker.getAttribute("aria-hidden") !== "true"
-          || getComputedStyle(marker).display !== "none"
-          || String(marker.getAttribute("data-score") || "").trim()
-          || String(marker.style.getPropertyValue("left") || "").trim()) {
-        throw new Error("pending CNN Fear & Greed must keep its unverified marker hidden and unpositioned");
-      }
-      return { status: "PENDING", displayed_score: null, marker_hidden: true, synthetic_tests: [] };
-    }
-    const score = Number.parseFloat(scoreText);
+    const score = Number.parseFloat(scoreNode.textContent.trim());
     if (!Number.isFinite(score) || score < 0 || score > 100) {
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }
@@ -89,14 +79,12 @@ try {
       }
       synthetic.push({ score: testScore, rendered_position_pct: Number(position.toFixed(2)) });
     }
-    return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };
+    return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };
   });
-  // Restore the generated score-bound position only for a verified numeric score.
-  if (fearGreedMarkerTest.status === "VERIFIED") {
-    await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
-      marker.style.setProperty("left", `${score}%`, "important");
-    }, fearGreedMarkerTest.displayed_score);
-  }
+  // Restore the generated score-bound position after synthetic coordinate tests.
+  await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
+    marker.style.setProperty("left", `${score}%`, "important");
+  }, await page.locator(".cnn-fg-preview .fg6-score").textContent().then(t => Number.parseFloat(t.trim())));
 
   // Navigation is locked to the approved mother. Monday and weekday mothers
   // have different anchor counts; compare the output against the selected mother.
