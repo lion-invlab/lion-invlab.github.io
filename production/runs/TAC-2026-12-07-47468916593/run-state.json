@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 38,
+  "state_version": 39,
   "run_id": "TAC-2026-12-07-47468916593",
   "report_date": "2026-12-07",
   "production_date": "2026-12-05",
@@ -8,9 +8,9 @@
   "main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
   "workflow_run_id": "47468916593",
   "created_at": "2026-12-05T02:40:44.836188Z",
-  "updated_at": "2026-12-05T05:11:19.851818Z",
-  "current_stage": "STAGE_5",
-  "last_passed_stage": "STAGE_4",
+  "updated_at": "2026-12-05T05:12:15Z",
+  "current_stage": "STAGE_4",
+  "last_passed_stage": "STAGE_3",
   "overall_status": "PARTIAL",
   "stages": {
     "STAGE_2": {
@@ -38,19 +38,19 @@
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "PASS",
+      "status": "READY",
       "attempt": 6,
-      "started_at": "2026-12-05T05:11:17.519182Z",
-      "completed_at": "2026-12-05T05:11:19.851818Z",
-      "input_sha256": "fe3ff0071145a5b7285011e665a03c243c160bbd4e9d89aee234372fd15f72bf",
-      "output_sha256": "74948963914a3b04621ee82773a2075b1a8a4160062edd38d163d124302c1a94",
-      "receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "READY",
+      "status": "NOT_STARTED",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,
@@ -214,6 +214,13 @@
       "restored_from": "archived Stage 4 receipt and clarified pending CNN Fear & Greed statement",
       "reason": "Reopen Stage 4 so the current Run editorial explicitly states 待核實 and 不沿用前值, as required by Stage 5's fail-closed QA. No score is supplied or inferred.",
       "restored_at": "2026-12-05T05:10:45Z"
+    },
+    {
+      "stage": "STAGE_4",
+      "source_revision": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-005.json",
+      "restored_from": "archived Stage 4 receipt and revised market conditional strategy wording",
+      "reason": "Reopen Stage 4 to bind the updated strategy text. The political scan has no material-change findings, so generic market conditions remain in prose without being misclassified as political-scenario coverage.",
+      "restored_at": "2026-12-05T05:12:15Z"
     }
   ]
 }
