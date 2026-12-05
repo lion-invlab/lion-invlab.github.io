@@ -602,7 +602,49 @@
         "evidence": "User explicitly authorized this exact Run's single-file Stage 5-only governance compatibility record for the validator on 2026-12-04, and subsequently explicitly authorized the Stage 5-only correction delivered in PR #412. This amendment registers only the exact run_stage5.py and visual_regression.mjs SHA transitions for that correction. The core-observation PARTIAL exception is limited to the exact Run and allowlisted content findings; actual visual/layout failures remain hard failures. Stage 1-4 artifacts and evidence remain immutable, no Stage 2 promotion or unrelated QA gate waiver is authorized, and Stage 6 delivery remains subject to its existing contract."
       },
       "purpose": "Permit only this exact Run to continue Stage 5 using the exact validator and Stage 5-only runner/visual regression SHA transitions listed below. Preserve all Stage 1-4 artifacts, source evidence, other QA thresholds, schedule and formal homepage."
+    },
+    {
+      "run_id": "TAC-2026-12-07-47468916593",
+      "report_date": "2026-12-07",
+      "baseline_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+      "scope": "STAGE_5_AFTER_SHARED_CONTROL_UPDATE",
+      "changes": [
+        {
+          "path": "production/MASTER_WR.md",
+          "from_blob_sha": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+          "to_blob_sha": "d5e0e2d36487776c5dbc7f5e7115fabd3a01a32d",
+          "scope": "SHARED_CONTROL",
+          "reason": "The exact post-Stage-1 successor changes only the shared schedule paragraph: it adds bounded +5/+10-minute retry triggers and a Taiwan-time/date/duplicate-Run guard. This does not change Stage 5 content, Builder, or QA requirements; it is recorded only so the immutable Run can continue under current Main policy."
+        },
+        {
+          "path": ".github/workflows/tac-production.yml",
+          "from_blob_sha": "281fdc41d8185ce1cab7357aabae9ef5cc42a797",
+          "to_blob_sha": "a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae",
+          "scope": "SHARED_CONTROL",
+          "reason": "The exact post-Stage-1 workflow successor adds the same bounded seasonal schedule retries and schedule-window guard. This compatibility entry does not modify or authorize a schedule change; it only isolates this already-merged control update from the exact Run's Stage 5 continuation."
+        },
+        {
+          "path": "production/runner/test_production_workflow_structure.py",
+          "from_blob_sha": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
+          "to_blob_sha": "8997d6fe74de5593116114e961d5b5c270114139",
+          "scope": "SHARED_CONTROL",
+          "reason": "The test file's post-Stage-1 change verifies the schedule guard/retry behavior. This successor adds regression coverage for the exact Stage 5 compatibility scope; it does not alter Stage 1-4 artifacts or Stage 6 code."
+        },
+        {
+          "path": "production/runner/governance_compatibility.py",
+          "from_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e",
+          "to_blob_sha": "0277af7bea8fce983a4462e1541921f4526647a5",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Add an explicit exact-Run compatibility scope for Stage 5 continuation after approved shared-control drift. The new scope requires both the Stage 5 checker successor and the exact shared-control allowlist, rejects all out-of-scope paths, and does not authorize Stage 6 changes or waive QA."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-05",
+        "evidence": "The owner explicitly authorized the minimum governance compatibility repair after reviewing the exact Run's Stage 5 blocker. This entry is bound only to TAC-2026-12-07-47468916593 and its immutable Stage 1 commit. The three pre-existing post-Stage-1 differences are schedule-control changes only; the only code change in this repair is the compatibility checker and its regression test. Stage 1-4 evidence remains immutable, Stage 6 code and WR are unchanged, all Stage 5 QA gates remain mandatory, and this repair does not alter the schedule, market data, mother templates, or formal homepage."
+      }
     }
   ],
-  "compatibility_module_blob_sha": "3256d1e2f00e4b707ccd4154b29aed5ccda9696e"
+  "compatibility_module_blob_sha": "0277af7bea8fce983a4462e1541921f4526647a5"
 }
