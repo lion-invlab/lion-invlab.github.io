@@ -28,6 +28,12 @@
       "winter": "04:45",
       "summer": "03:45"
     },
+    "stage1_retry_offsets_minutes": [
+      0,
+      5,
+      10
+    ],
+    "schedule_acceptance_window_minutes": 15,
     "stage2_worker_local": {
       "winter": "05:00",
       "summer": "04:00"
