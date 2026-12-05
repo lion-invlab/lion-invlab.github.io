@@ -91,3 +91,80 @@ assert '45,50,55 20 * * 1-5' in workflow
 assert 'schedule_window_guard.py --cron "$SCHEDULE_CRON" --repo-root .' in workflow
 assert 'Select the single post-close Taiwan trigger using New York DST' not in workflow
 assert 'steps.guard.outputs.should_run' in workflow
+
+# Exact governance compatibility regression tests: Stage 5 may continue after
+# explicitly approved shared schedule/control drift, without inventing Stage 6 scope.
+import unittest
+from governance_compatibility import GOVERNANCE_PATHS, evaluate_compatibility
+
+
+class GovernanceCompatibilityScopeTests(unittest.TestCase):
+    def _fixture(self, extra_change=None):
+        run_id = "TAC-2026-12-07-47468916593"
+        baseline = {path: f"baseline-{index}" for index, path in enumerate(GOVERNANCE_PATHS)}
+        actual = dict(baseline)
+        changes = [
+            ("production/MASTER_WR.md", "SHARED_CONTROL"),
+            (".github/workflows/tac-production.yml", "SHARED_CONTROL"),
+            ("production/runner/test_production_workflow_structure.py", "SHARED_CONTROL"),
+            ("production/runner/governance_compatibility.py", "STAGE_5_ONLY"),
+        ]
+        if extra_change:
+            changes.append(extra_change)
+        registry_changes = []
+        for index, (path, scope) in enumerate(changes):
+            actual[path] = f"successor-{index}"
+            registry_changes.append({
+                "path": path,
+                "from_blob_sha": baseline[path],
+                "to_blob_sha": actual[path],
+                "scope": scope,
+                "reason": "Exact, run-bound control/Stage 5 compatibility regression fixture.",
+            })
+        context = {
+            "run_id": run_id,
+            "report_date": "2026-12-07",
+            "main_commit_sha": "baseline-commit",
+            "governance": {"commit_sha": "baseline-commit", "blob_shas": baseline},
+        }
+        registry = {
+            "schema_version": "1.0",
+            "status": "APPROVED",
+            "entries": [{
+                "run_id": run_id,
+                "report_date": "2026-12-07",
+                "baseline_commit_sha": "baseline-commit",
+                "scope": "STAGE_5_AFTER_SHARED_CONTROL_UPDATE",
+                "changes": registry_changes,
+                "approval": {
+                    "status": "APPROVED",
+                    "approved_by_owner": True,
+                    "evidence": "Explicit owner authorization for this exact Run only.",
+                },
+            }],
+        }
+        return context, actual, registry
+
+    def test_stage5_accepts_exact_shared_control_drift_without_stage6_scope(self):
+        context, actual, registry = self._fixture()
+        result = evaluate_compatibility(context, actual, registry)
+        self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
+        self.assertEqual(len(result["approved_paths"]), 4)
+
+    def test_stage5_control_scope_rejects_unlisted_governance_path(self):
+        context, actual, registry = self._fixture(
+            ("production/stages/STAGE_1_CONTEXT.md", "SHARED_CONTROL")
+        )
+        with self.assertRaisesRegex(ValueError, "out-of-scope"):
+            evaluate_compatibility(context, actual, registry)
+
+    def test_stage5_control_scope_rejects_stage6_changes(self):
+        context, actual, registry = self._fixture(
+            ("production/runner/run_stage6.py", "STAGE_6_ONLY")
+        )
+        with self.assertRaisesRegex(ValueError, "out-of-scope"):
+            evaluate_compatibility(context, actual, registry)
+
+
+if __name__ == "__main__":
+    unittest.main()
