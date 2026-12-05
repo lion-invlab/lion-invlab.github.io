@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "stage": "STAGE_4",
+  "revision": 4,
+  "created_at": "2026-12-05T05:10:30Z",
+  "previous_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+  "archived_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-004-artifacts/stage4-analysis-receipt.json",
+  "replacement_reason": "Stage 5 QA requires the pending CNN Fear & Greed interpretation to explicitly reject stale carry-forward. The existing text disclosed 待核實 but did not contain the required 不沿用 statement. This correction makes that distinction explicit without inserting an unverified score.",
+  "previous_sentiment": "風險趨避升溫，壓力集中於AI與半導體估值、資本支出回收及高利率環境；CNN Fear & Greed 本輪仍待核實，不納入情緒分數判斷。",
+  "replacement_sentiment": "風險趨避升溫，壓力集中於AI與半導體估值、資本支出回收及高利率環境；CNN Fear & Greed 本輪待核實，不沿用前值，也不納入情緒分數判斷。"
+}
