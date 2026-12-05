@@ -1,0 +1,86 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "trading_date": "2026-12-04",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-07-47468916593",
+      "baseline_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/MASTER_WR.md",
+        "production/runner/run_stage5.py",
+        "production/runner/test_production_workflow_structure.py"
+      ],
+      "mismatches": {
+        "production/MASTER_WR.md": {
+          "from": "81fe87c60b3f09fc539f2565fac744b8878c15a9",
+          "to": "d5e0e2d36487776c5dbc7f5e7115fabd3a01a32d"
+        },
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
+          "to": "df338c93b429b3af65755dc32de04c46defc2c00"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "f65dfd72c4f3d6e504a9c4598e5e38b6d5fb1429",
+          "to": "d5d913716f8be977fd4c198ec3543b77a61bff95"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "281fdc41d8185ce1cab7357aabae9ef5cc42a797",
+          "to": "a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-05",
+        "evidence": "The owner explicitly authorized the minimum governance compatibility repair after reviewing the exact Run's Stage 5 blocker. This entry is bound only to TAC-2026-12-07-47468916593 and its immutable Stage 1 commit. The three pre-existing post-Stage-1 differences are schedule-control changes only; the only code change in this repair is the compatibility checker and its regression test. Stage 1-4 evidence remains immutable, Stage 6 code and WR are unchanged, all Stage 5 QA gates remain mandatory, and this repair does not alter the schedule, market data, mother templates, or formal homepage. The owner separately authorized the exact compatibility-checker adjustment and regression coverage to permit this one Stage 5 runner adapter alongside the three already-registered shared-control changes. The checker permits exactly production/runner/run_stage5.py as the sole STAGE_5_ONLY path in this scope; no Stage 6 path, other Stage 5 path, or QA waiver is permitted."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "42d737930888f77233b4637bfbee03340195e582"
+  },
+  "stage5_input_compatibility": {
+    "status": "NOT_REQUIRED",
+    "reason": "Fear & Greed is not marked BACKUP_VERIFIED"
+  },
+  "stage4_receipt_sha256": "fd76e0a7500f1a9ed2c61b7b33780ef143ced717caa6df5875ebf8e1f6b03712",
+  "stage2_qa_receipt_sha256": "cb207133603703e4250d538f33b0fab5910084c849181d13664add1aba4c54c3",
+  "stage2_handoff_receipt_sha256": "883233ceb5633e336646ee3bc20761ce49dd72621f2be3e02171d094aad6b179",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "dc005cf0c2a39347253b5ba2eb1f37b56d3df63c69713e39fce3ee3e508eda30",
+  "market_snapshot_sha256": "fb2f3e246c5b12e6e02c47c84001c4a24061aba58492119cedff44d6689cb56e",
+  "html_path": "production/runs/TAC-2026-12-07-47468916593/review.html",
+  "html_sha256": "0cf7d06c8329101d811172e4afed59c4bf5bd76efb5a135cb50e3c8dca2a50f6",
+  "visual_interaction_status": "PASS",
+  "visual_content_findings": [],
+  "interaction_smoke_adapter": {
+    "status": "APPLIED",
+    "source_path": "production/runner/interaction_smoke.mjs",
+    "source_sha256": "0ab8493146a601daed867163c93054089fcc7b5d8b054e3ffbea556219e4eea7",
+    "adapter_path": "production/runs/TAC-2026-12-07-47468916593/interaction_smoke_run_adapter.mjs",
+    "adapter_sha256": "9c4ea4b7895df1e2611ab001c79e85fb9082480415feddc0693252a60d13f18e",
+    "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+    "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+    "source_policy_extension": "Allow only the official OECD domain when Stage 4 source attribution is OECD; all other original source-class checks remain unchanged."
+  },
+  "render_manifest_sha256": "feefdf43e299ea2c25ad2623b683e8dfe603ea16144fe5c229e75af8bbc59a4d",
+  "qa_sidecar_sha256": "15afa6bbd61d2a6c4ce8cce4e3a9506d1aaf7e46422b4d76d9c9b8bef02f93e6",
+  "scenario_analysis_coverage": 0,
+  "scenario_analysis_status": "NOT_APPLICABLE",
+  "scenario_analysis_reason": "本窗口內未找到可確認為新公布且已生效的重大政治協議或制裁措施；已發生的既定政策生效日與研究機構記錄的地緣事件，已分別列於對應領域。",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 31.249
+}

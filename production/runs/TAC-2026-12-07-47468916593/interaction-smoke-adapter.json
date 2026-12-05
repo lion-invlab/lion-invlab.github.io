@@ -1,0 +1,10 @@
+{
+  "status": "APPLIED",
+  "source_path": "production/runner/interaction_smoke.mjs",
+  "source_sha256": "0ab8493146a601daed867163c93054089fcc7b5d8b054e3ffbea556219e4eea7",
+  "adapter_path": "production/runs/TAC-2026-12-07-47468916593/interaction_smoke_run_adapter.mjs",
+  "adapter_sha256": "9c4ea4b7895df1e2611ab001c79e85fb9082480415feddc0693252a60d13f18e",
+  "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+  "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+  "source_policy_extension": "Allow only the official OECD domain when Stage 4 source attribution is OECD; all other original source-class checks remain unchanged."
+}

@@ -1,0 +1,69 @@
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_review_html.py --data production/runs/TAC-2026-12-07-47468916593/stage5-builder-data.json --market-source-manifest production/runs/TAC-2026-12-07-47468916593/market-source-verification-manifest.json --output production/runs/TAC-2026-12-07-47468916593/review.html --expected-master-sha 710c944205ee05a86599ef5cd869f26c4a9ebde1
+
+STDOUT:
+{"market_source_status": {"verified_count": 43, "pending_count": 1, "closed_count": 0, "status": "PARTIAL"}}
+{
+  "output": "/home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runs/TAC-2026-12-07-47468916593/review.html",
+  "master_sha": "710c944205ee05a86599ef5cd869f26c4a9ebde1",
+  "report_date": "2026-12-07",
+  "template": "monday",
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "fixture_sha": "04e9bb73110b6006c0780f69210ecf17433a13d1",
+  "calendar_main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+  "calendar_current_blob_sha": "61a64581c80ef7808894c59cfcc70cafa9968c27",
+  "calendar_previous_blob_sha": "dddd798d1a1f2a7fbb75db5ddd092f120689d5a4",
+  "sections_updated": [
+    "title",
+    "summary",
+    "market_analysis",
+    "sentiment",
+    "news",
+    "global_markets",
+    "sectors",
+    "bonds",
+    "fx",
+    "energy",
+    "metals",
+    "risk",
+    "fedwatch",
+    "calendar headings",
+    "five-index OHLC key levels",
+    "commodity contract labels",
+    "review readiness and data audit"
+  ],
+  "review_ready": true,
+  "calendar_source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+    "current": {
+      "repository": "lion-invlab/lion-invlab.github.io",
+      "branch": "main",
+      "path": "data/calendar/weeks/2026-W50.json",
+      "commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+      "blob_sha": "61a64581c80ef7808894c59cfcc70cafa9968c27",
+      "week_id": "2026-W50",
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13",
+      "updated_at": "2026-12-05T04:31:49+08:00",
+      "economic_count": 6,
+      "earnings_count": 10
+    },
+    "previous": {
+      "repository": "lion-invlab/lion-invlab.github.io",
+      "branch": "main",
+      "path": "data/calendar/weeks/2026-W49.json",
+      "commit_sha": "42d737930888f77233b4637bfbee03340195e582",
+      "blob_sha": "dddd798d1a1f2a7fbb75db5ddd092f120689d5a4",
+      "week_id": "2026-W49",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "updated_at": "2026-12-05T04:31:49+08:00",
+      "economic_count": 24,
+      "earnings_count": 17
+    },
+    "mode": "READ_ONLY"
+  }
+}
+
+STDERR:
