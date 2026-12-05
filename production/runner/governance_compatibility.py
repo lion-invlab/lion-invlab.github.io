@@ -43,6 +43,11 @@ ALLOWED_STAGE6_PATHS = {
 ALLOWED_SHARED_PATHS = {
     "production/MASTER_WR.md",
 }
+ALLOWED_SHARED_CONTROL_PATHS = {
+    "production/MASTER_WR.md",
+    ".github/workflows/tac-production.yml",
+    "production/runner/test_production_workflow_structure.py",
+}
 GOVERNANCE_PATHS = (
  "production/MASTER_WR.md",
  "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
@@ -145,7 +150,7 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     entry_scope = entry.get("scope")
     if (entry.get("baseline_commit_sha") != baseline_commit
             or entry.get("report_date") != context.get("report_date")
-            or entry_scope not in {"STAGE_5_ONLY", "STAGE_5_AND_STAGE_6"}):
+            or entry_scope not in {"STAGE_5_ONLY", "STAGE_5_AND_STAGE_6", "STAGE_5_AFTER_SHARED_CONTROL_UPDATE"}):
         raise ValueError("Compatibility entry does not match this Run baseline/date or approved Stage 5/6 scope")
     approval = entry.get("approval") or {}
     if approval.get("status") != "APPROVED" or approval.get("approved_by_owner") is not True:
@@ -163,6 +168,7 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
             (scope == "STAGE_5_ONLY" and path in ALLOWED_STAGE5_PATHS)
             or (scope == "STAGE_6_ONLY" and path in ALLOWED_STAGE6_PATHS)
             or (scope == "STAGE_5_AND_STAGE_6" and path in ALLOWED_SHARED_PATHS)
+            or (scope == "SHARED_CONTROL" and path in ALLOWED_SHARED_CONTROL_PATHS)
         )
         if not allowed or path in approved:
             raise ValueError("Compatibility entry contains a duplicate or out-of-scope path")
@@ -181,6 +187,9 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     if entry_scope == "STAGE_5_AND_STAGE_6":
         if not {"STAGE_5_ONLY", "STAGE_6_ONLY", "STAGE_5_AND_STAGE_6"}.issubset(scopes):
             raise ValueError("Combined compatibility entry must contain explicit Stage 5, Stage 6 and shared-policy scopes")
+    if entry_scope == "STAGE_5_AFTER_SHARED_CONTROL_UPDATE":
+        if scopes != {"SHARED_CONTROL"}:
+            raise ValueError("Stage 5 control-update compatibility must contain only exact shared-control scopes; Stage 6 changes are not authorized")
     return {
         "status": "APPROVED_COMPATIBLE_SUCCESSOR",
         "run_id": run_id,
