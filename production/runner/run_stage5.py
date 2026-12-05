@@ -30,6 +30,9 @@ def normalize_builder_summary_title(title, summary, summary_points=None):
         if isinstance(item, dict):
             point_text = str(item.get("text") or "").strip()
             if point_text:
+                # Prefer a concise, exact opening clause from the existing Stage 4
+                # takeaway. This is a truncation at authored punctuation, not new copy.
+                candidates.append((re.split(r"[，,：:；;。！？!?]", point_text, maxsplit=1)[0].strip(), "stage4.summary_points[0].text.opening_clause"))
                 candidates.append((re.split(r"[：:]", point_text, maxsplit=1)[0].strip(), "stage4.summary_points[0].text.lead_clause"))
                 break
     candidates.append((re.split(r"(?<=[。！？!?])", first_paragraph, maxsplit=1)[0].strip(), "stage4.summary.first_sentence"))
