@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 21,
+  "state_version": 22,
   "run_id": "TAC-2026-12-07-47468916593",
   "report_date": "2026-12-07",
   "production_date": "2026-12-05",
@@ -8,9 +8,9 @@
   "main_commit_sha": "42d737930888f77233b4637bfbee03340195e582",
   "workflow_run_id": "47468916593",
   "created_at": "2026-12-05T02:40:44.836188Z",
-  "updated_at": "2026-12-05T05:05:00Z",
-  "current_stage": "STAGE_5",
-  "last_passed_stage": "STAGE_4",
+  "updated_at": "2026-12-05T05:06:30Z",
+  "current_stage": "STAGE_4",
+  "last_passed_stage": "STAGE_3",
   "overall_status": "PARTIAL",
   "stages": {
     "STAGE_2": {
@@ -38,19 +38,19 @@
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "PASS",
+      "status": "READY",
       "attempt": 2,
-      "started_at": "2026-12-05T04:09:05.464766Z",
-      "completed_at": "2026-12-05T04:09:07.480338Z",
-      "input_sha256": "507a1807eeddbb013b02e3f3e5c38683a94384c4f96a31a65815a7c0c6752cc8",
-      "output_sha256": "c8518bff7414181a1e5b4c024eee0d15a7d05b333ce582b2c830db96ccfafc1a",
-      "receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "READY",
+      "status": "NOT_STARTED",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,
@@ -167,6 +167,13 @@
       "restored_from": "previous_stage_states",
       "reason": "Restore exact pre-amendment stage states from immutable revision-001 after the amendment targeted STAGE_2 in error; restore only statuses whose original receipts and input/output SHA-256 evidence are present. Stage 4 is retained as prior PASS solely so the official Stage 4 acceptance runner can archive its old receipt and accept the latest editorial artifact; Stage 4 must be rerun before Stage 5.",
       "restored_at": "2026-12-05T05:05:00Z"
+    },
+    {
+      "stage": "STAGE_4",
+      "source_revision": "production/runs/TAC-2026-12-07-47468916593/stage2-revisions/revision-001.json",
+      "restored_from": "prior Stage 4 PASS record retained in immutable revision evidence",
+      "reason": "The previous Stage 4 PASS receipt was bound to the superseded editorial SHA 507a1807...; set Stage 4 READY so the official build workflow accepts the current 9ff4ad5... editorial artifact and regenerates its receipt. Stage 5 is reset to NOT_STARTED so its READY state is created only by the new Stage 4 PASS transition.",
+      "restored_at": "2026-12-05T05:06:30Z"
     }
   ]
 }
