@@ -63,7 +63,15 @@ def normalize_builder_headlines_to_trading_date(records:list, trading_date:str)-
         if len(raw)<10:
             raise ValueError(f"Stage 5 headline {index} is missing a publication date")
         try:
-            published_day=date.fromisoformat(raw[:10])
+            # Explicit-offset timestamps are calendar-filtered in Taipei time, not
+            # by the publisher's raw date prefix. Keep the original Stage 4 value.
+            parsed_publication=datetime.fromisoformat(raw.replace("Z","+00:00"))
+            if parsed_publication.tzinfo is not None:
+                published_day=parsed_publication.astimezone(ZoneInfo("Asia/Taipei")).date()
+            else:
+                # Preserve existing date-only / source-label handling without
+                # inventing a timezone or publication time.
+                published_day=date.fromisoformat(raw[:10])
         except ValueError as exc:
             raise ValueError(f"Stage 5 headline {index} has an invalid publication date: {raw}") from exc
         if published_day<trading_day:
