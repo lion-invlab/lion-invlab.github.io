@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "stage": "STAGE_4",
+  "revision": 3,
+  "created_at": "2026-12-05T05:09:30Z",
+  "previous_artifact_sha256": "bc1d2154a367ae511bba7a19cf366214dfcd896e",
+  "previous_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+  "archived_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-003-artifacts/stage4-analysis-receipt.json",
+  "replacement_reason": "Stage 5 normalizes focus_news publication timestamps with ISO-8601 parsing. Two focus-news records contained an explanatory suffix appended to a date-only value. Retain the date-only source precision and move the note to published_at_note; do not infer time or timezone.",
+  "publication_timestamp_changes": [
+    {
+      "index": 3,
+      "title": "AI投資回報疑慮升高，美股科技與半導體賣壓擴大",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04"
+    },
+    {
+      "index": 4,
+      "title": "中國對日軍事壓力與朝鮮半島外交動向受關注",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04"
+    }
+  ]
+}
