@@ -633,7 +633,7 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "f65dfd72c4f3d6e504a9c4598e5e38b6d5fb1429",
-          "to_blob_sha": "58dcfa3792988234d9e01ef6326f06d1325a0f52",
+          "to_blob_sha": "f549f7ba09ada7b8bc4ddb6237e5bed4960f7d72",
           "scope": "STAGE_5_ONLY",
           "reason": "For this exact Run only, Stage 5 derives the Builder-only 8–36 character summary title from the opening clause of the already-authored Stage 4 summary point. It does not alter Stage 4 content, market evidence, Builder, templates, or QA requirements."
         }
@@ -676,6 +676,14 @@
           "new_to_blob_sha": "58dcfa3792988234d9e01ef6326f06d1325a0f52",
           "scope": "STAGE_5_ONLY",
           "reason": "Refine the already-approved Run-scoped pending Fear & Greed interaction adapter to use deterministic source-block boundaries. It still validates the pending placeholder and hidden/unpositioned marker without inventing a score, while retaining the full numeric alignment test."
+        },
+        {
+          "date": "2026-12-05",
+          "path": "production/runner/run_stage5.py",
+          "from_blob_sha": "58dcfa3792988234d9e01ef6326f06d1325a0f52",
+          "new_to_blob_sha": "f549f7ba09ada7b8bc4ddb6237e5bed4960f7d72",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Treat the approved pending display string 待核實/100 as the pending state, while still requiring the marker to remain hidden and unpositioned. The /100 is the fixed scale denominator, not an observed score; no value is inferred and numeric score checks remain unchanged."
         }
       ]
     }
