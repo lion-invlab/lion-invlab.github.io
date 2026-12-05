@@ -17,7 +17,6 @@ def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     """Create a Run-scoped smoke adapter that validates both verified and safely pending Fear & Greed states."""
-    import re
     source_path=RUNNER/"interaction_smoke.mjs"
     source=source_path.read_text(encoding="utf-8")
     score_old="""    const score = Number.parseFloat(scoreNode.textContent.trim());
@@ -43,16 +42,21 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     if source.count(score_old)!=1 or source.count(return_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
-    restore_pattern=re.compile(r'  // Restore the generated score-bound position after synthetic coordinate tests\.\n  await page\.locator\("\\.cnn-fg-preview \\.fg6-marker"\\)\.evaluate\(\(marker, score\) => \{\n    marker\.style\.setProperty\("left", .+?, "important"\);\n  \}, await page\.locator\("\\.cnn-fg-preview \\.fg6-score"\\)\.textContent\(\)\.then\(t => Number\.parseFloat\(t\.trim\(\)\)\)\);')
+    restore_start="  // Restore the generated score-bound position after synthetic coordinate tests.\n"
+    restore_end="  // Navigation is locked to the approved mother."
+    start=adapted.find(restore_start)
+    end=adapted.find(restore_end,start)
+    if start<0 or end<0 or adapted.find(restore_start,start+1)>=0:
+        raise ValueError("Pending-aware interaction adapter could not locate the unique score-marker restore block")
     restore_new="""  // Restore the generated score-bound position only for a verified numeric score.
   if (fearGreedMarkerTest.status === "VERIFIED") {
     await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
       marker.style.setProperty("left", String(score) + "%", "important");
     }, fearGreedMarkerTest.displayed_score);
-  }"""
-    adapted,count=restore_pattern.subn(lambda _:restore_new,adapted)
-    if count!=1:
-        raise ValueError(f"Pending-aware interaction adapter restore block count was {count}, expected 1")
+  }
+
+"""
+    adapted=adapted[:start]+restore_new+adapted[end:]
     output=run_dir/"interaction_smoke_run_adapter.mjs"
     output.write_text(adapted,encoding="utf-8")
     record={
