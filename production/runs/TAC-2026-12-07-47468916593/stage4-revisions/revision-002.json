@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "stage": "STAGE_4",
+  "revision": 2,
+  "created_at": "2026-12-05T05:08:30Z",
+  "previous_artifact_sha256": "9ff4ad5ed9f567a33810987c61ef3fb48387fe7cb16b0cf64305e137b257d3a0",
+  "previous_receipt_sha256": "c624beb4e64415396504b11c22f34dc16e1bd98e58eb5e2cf0cf342d8af8ed07",
+  "previous_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-analysis-receipt.json",
+  "archived_receipt_path": "production/runs/TAC-2026-12-07-47468916593/stage4-revisions/revision-002-artifacts/stage4-analysis-receipt.json",
+  "replacement_reason": "Stage 5 rejects a non-ISO timestamp string that appended an explanatory note to a date-only publication value. Preserve the note separately and retain the exact date-only precision; no time or timezone is inferred.",
+  "publication_timestamp_changes": [
+    {
+      "index": 0,
+      "title": "美股週五收低，AI相關股票成為主要拖累",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04",
+      "note": "原始頁面未取得發布時分，僅保留可核實日期精度"
+    },
+    {
+      "index": 1,
+      "title": "費城半導體指數重挫，晶片族群跌勢擴大",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04",
+      "note": "原始頁面未取得發布時分，僅保留可核實日期精度"
+    },
+    {
+      "index": 2,
+      "title": "AI資本支出回收期成為估值焦點",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04",
+      "note": "原始頁面未取得發布時分，僅保留可核實日期精度"
+    },
+    {
+      "index": 7,
+      "title": "中國東部戰區東海警巡增添區域安全不確定性",
+      "previous": "2026-12-04（原始頁面未取得時分）",
+      "revised": "2026-12-04",
+      "note": "原始頁面未取得發布時分，僅保留可核實日期精度"
+    }
+  ]
+}
