@@ -99,7 +99,7 @@ from governance_compatibility import GOVERNANCE_PATHS, evaluate_compatibility
 
 
 class GovernanceCompatibilityScopeTests(unittest.TestCase):
-    def _fixture(self, extra_change=None):
+    def _fixture(self, extra_change=None, include_stage5=False):
         run_id = "TAC-2026-12-07-47468916593"
         baseline = {path: f"baseline-{index}" for index, path in enumerate(GOVERNANCE_PATHS)}
         actual = dict(baseline)
@@ -108,6 +108,8 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
             (".github/workflows/tac-production.yml", "SHARED_CONTROL"),
             ("production/runner/test_production_workflow_structure.py", "SHARED_CONTROL"),
         ]
+        if include_stage5:
+            changes.append(("production/runner/run_stage5.py", "STAGE_5_ONLY"))
         if extra_change:
             changes.append(extra_change)
         registry_changes = []
@@ -155,6 +157,20 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
             ("production/stages/STAGE_1_CONTEXT.md", "SHARED_CONTROL")
         )
         with self.assertRaisesRegex(ValueError, "out-of-scope"):
+            evaluate_compatibility(context, actual, registry)
+
+    def test_stage5_control_scope_accepts_exact_stage5_runner_adapter(self):
+        context, actual, registry = self._fixture(include_stage5=True)
+        result = evaluate_compatibility(context, actual, registry)
+        self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
+        self.assertEqual(len(result["approved_paths"]), 4)
+
+    def test_stage5_control_scope_rejects_other_stage5_paths(self):
+        context, actual, registry = self._fixture(
+            extra_change=("production/runner/run_stage6.py", "STAGE_6_ONLY"),
+            include_stage5=True,
+        )
+        with self.assertRaisesRegex(ValueError, "Stage 6 changes are not authorized"):
             evaluate_compatibility(context, actual, registry)
 
     def test_stage5_control_scope_rejects_stage6_changes(self):
