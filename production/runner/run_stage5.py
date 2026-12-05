@@ -14,6 +14,60 @@ from run_state import transition_state, validate_state
 from accept_stage_submission import write_state_atomic
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
+    """Create a Run-scoped smoke adapter that validates both verified and safely pending Fear & Greed states."""
+    import re
+    source_path=RUNNER/"interaction_smoke.mjs"
+    source=source_path.read_text(encoding="utf-8")
+    score_old="""    const score = Number.parseFloat(scoreNode.textContent.trim());
+    if (!Number.isFinite(score) || score < 0 || score > 100) {
+      throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
+    }"""
+    score_new="""    const scoreText = scoreNode.textContent.trim();
+    if (scoreText === "待核實") {
+      if (marker.getAttribute("aria-hidden") !== "true"
+          || getComputedStyle(marker).display !== "none"
+          || String(marker.getAttribute("data-score") || "").trim()
+          || String(marker.style.getPropertyValue("left") || "").trim()) {
+        throw new Error("pending CNN Fear & Greed must keep its unverified marker hidden and unpositioned");
+      }
+      return { status: "PENDING", displayed_score: null, marker_hidden: true, synthetic_tests: [] };
+    }
+    const score = Number.parseFloat(scoreText);
+    if (!Number.isFinite(score) || score < 0 || score > 100) {
+      throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
+    }"""
+    return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
+    return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
+    if source.count(score_old)!=1 or source.count(return_old)!=1:
+        raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
+    adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
+    restore_pattern=re.compile(r'  // Restore the generated score-bound position after synthetic coordinate tests\.\n  await page\.locator\("\\.cnn-fg-preview \\.fg6-marker"\\)\.evaluate\(\(marker, score\) => \{\n    marker\.style\.setProperty\("left", .+?, "important"\);\n  \}, await page\.locator\("\\.cnn-fg-preview \\.fg6-score"\\)\.textContent\(\)\.then\(t => Number\.parseFloat\(t\.trim\(\)\)\)\);')
+    restore_new="""  // Restore the generated score-bound position only for a verified numeric score.
+  if (fearGreedMarkerTest.status === "VERIFIED") {
+    await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
+      marker.style.setProperty("left", String(score) + "%", "important");
+    }, fearGreedMarkerTest.displayed_score);
+  }"""
+    adapted,count=restore_pattern.subn(lambda _:restore_new,adapted)
+    if count!=1:
+        raise ValueError(f"Pending-aware interaction adapter restore block count was {count}, expected 1")
+    output=run_dir/"interaction_smoke_run_adapter.mjs"
+    output.write_text(adapted,encoding="utf-8")
+    record={
+        "status":"APPLIED",
+        "source_path":"production/runner/interaction_smoke.mjs",
+        "source_sha256":sha(source_path),
+        "adapter_path":str(output.relative_to(ROOT)),
+        "adapter_sha256":sha(output),
+        "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks."
+    }
+    (run_dir/"interaction-smoke-adapter.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return output,record
+
+
 def git_blob(path:str)->str:return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=ROOT,text=True).strip()
 def normalize_builder_summary_title(title, summary, summary_points=None):
     """Derive the Builder-only H1 from an existing Stage 4 takeaway without inventing content."""
@@ -1009,8 +1063,9 @@ def main():
     execute(["node",str(RUNNER/"visual_regression.mjs"),report_arg,template_key,report_date,
         str(visual_dir.relative_to(ROOT))],run_dir/"qa-visual.log")
     interaction_json=run_dir/"interaction-smoke.json"
+    interaction_smoke_script,interaction_smoke_adapter=prepare_pending_aware_interaction_smoke(run_dir)
     os.environ["TEMPLATE_KEY"]="monday" if template_key=="monday" else "weekday"
-    execute(["node",str(RUNNER/"interaction_smoke.mjs"),report_arg,
+    execute(["node",str(interaction_smoke_script.relative_to(ROOT)),report_arg,
         str(interaction_json.relative_to(ROOT)),str((run_dir/"stage4-editorial-content.json").relative_to(ROOT))],run_dir/"qa-interaction.log")
     if sha(output)!=html_sha:raise SystemExit("Review HTML bytes changed during QA")
     visual_report=visual_dir/"visual-regression.json"
@@ -1043,6 +1098,7 @@ def main():
       "builder_earnings_health_adapter":builder_earnings_health_adapter,
       "builder_key_levels_adapter":builder_key_levels_adapter,
       "builder_core_observation_adapter":builder_core_observation_adapter,
+      "interaction_smoke_adapter":interaction_smoke_adapter,
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
@@ -1061,7 +1117,7 @@ def main():
       "status":stage5_status,"groups":{
         "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
-        "visual_interaction":{"status":"PARTIAL" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction},
+        "visual_interaction":{"status":"PARTIAL" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction,"interaction_smoke_adapter":interaction_smoke_adapter},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
       },
       "html":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
@@ -1073,7 +1129,7 @@ def main():
       "stage_wr_loaded":wr_loaded,"stage5_input_compatibility":stage5_input_compatibility,
       "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding["research_bundle_sha256"],
       "market_snapshot_sha256":editorial_binding["market_snapshot_sha256"],"html_path":str(output.relative_to(ROOT)),"html_sha256":html_sha,
-      "visual_interaction_status":"PARTIAL" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,
+      "visual_interaction_status":"PARTIAL" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,"interaction_smoke_adapter":interaction_smoke_adapter,
       "render_manifest_sha256":sha(render_path),"qa_sidecar_sha256":sha(qa_path),
       "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"PASS",
       "elapsed_seconds":round(time.monotonic()-start,3)}
