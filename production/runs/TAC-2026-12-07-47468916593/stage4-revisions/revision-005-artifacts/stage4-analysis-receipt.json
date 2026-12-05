@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "stage": "STAGE_4_NEWS_ANALYSIS",
+  "status": "PASS",
+  "run_id": "TAC-2026-12-07-47468916593",
+  "report_date": "2026-12-07",
+  "trading_date": "2026-12-04",
+  "news_counts": {
+    "focus_news": 5,
+    "headlines": 10
+  },
+  "publication_timestamp_normalizations": [],
+  "summary_points": 3,
+  "analysis_layers": [
+    "political",
+    "policy_industry",
+    "macro",
+    "markets",
+    "strategy"
+  ],
+  "political_domains": [
+    "us_policy",
+    "us_china",
+    "geopolitics",
+    "trade_sanctions",
+    "major_economies",
+    "energy_resources"
+  ],
+  "market_snapshot_sha256_before": "fb2f3e246c5b12e6e02c47c84001c4a24061aba58492119cedff44d6689cb56e",
+  "market_snapshot_sha256_after": "fb2f3e246c5b12e6e02c47c84001c4a24061aba58492119cedff44d6689cb56e",
+  "market_snapshot_unchanged": true,
+  "editorial_run_binding": {
+    "run_id": "TAC-2026-12-07-47468916593",
+    "market_snapshot_sha256": "fb2f3e246c5b12e6e02c47c84001c4a24061aba58492119cedff44d6689cb56e",
+    "research_bundle_sha256": "dc005cf0c2a39347253b5ba2eb1f37b56d3df63c69713e39fce3ee3e508eda30"
+  },
+  "research_bundle": {
+    "sha256": "dc005cf0c2a39347253b5ba2eb1f37b56d3df63c69713e39fce3ee3e508eda30"
+  },
+  "editorial_input": {
+    "path": "production/runs/TAC-2026-12-07-47468916593/stage4-editorial-content.json",
+    "sha256": "fe3ff0071145a5b7285011e665a03c243c160bbd4e9d89aee234372fd15f72bf",
+    "parse_status": "PARSED",
+    "parse_error": null
+  },
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_4",
+    "wr_path": "production/stages/STAGE_4_NEWS_ANALYSIS.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7423,
+    "rules_text_loaded": true
+  },
+  "state_version_before": 37,
+  "research_bundle_sha256": "dc005cf0c2a39347253b5ba2eb1f37b56d3df63c69713e39fce3ee3e508eda30",
+  "outputs": {
+    "analysis-data.json": "0a031c497630f0b896e2cf5f2c9775db3a3669fc15c59ef7dd25293a6d21e71f",
+    "report-data.json": "d54c03225425e080e2e649cdb935f268d4406da3f8781da31a7084dbca310fc9"
+  }
+}
