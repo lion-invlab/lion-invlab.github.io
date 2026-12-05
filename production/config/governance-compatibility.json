@@ -626,7 +626,7 @@
         {
           "path": "production/runner/test_production_workflow_structure.py",
           "from_blob_sha": "3d160415d2d62ea9b13d6d2c636baa56660e388f",
-          "to_blob_sha": "8997d6fe74de5593116114e961d5b5c270114139",
+          "to_blob_sha": "8869d68d66d81d6007ab3ccd75357305260c5600",
           "scope": "SHARED_CONTROL",
           "reason": "The test file's post-Stage-1 change verifies the schedule guard/retry behavior. This successor adds regression coverage for the exact Stage 5 compatibility scope; it does not alter Stage 1-4 artifacts or Stage 6 code."
         },
