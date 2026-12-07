@@ -240,6 +240,7 @@ def main():
         "evidence_source_url": "https://fgscore.com/en/markets/sp500",
         "source_role": "PRIMARY",
         "source_type": "FGSCORE_HISTORICAL_PAGE",
+        "page_title": "US stocks · CNN Fear & Greed Index (FGScore)",
         "observed_value_field": "Score",
         "observed_change_field": "Change %",
         "observed_headers": ["Index", "Score", "Band", "As of"],
