@@ -714,6 +714,20 @@
           "to_blob_sha": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
           "scope": "STAGE_5_ONLY",
           "reason": "Register the exact workflow successor for this Run only. The successor adds a same-Run Stage 4 editorial amendment handoff and safely resets only an unstarted Stage 5 READY slot before accepting the revised Stage 4 receipt. It does not change the schedule, Stage 1–4 source evidence, Stage 5 QA thresholds, Stage 6 code, formal publication, or Simulation."
+        },
+        {
+          "path": "production/runner/test_production_workflow_structure.py",
+          "from_blob_sha": "df338c93b429b3af65755dc32de04c46defc2c00",
+          "to_blob_sha": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact regression-test successor already validated on Main; it updates a stale workflow-structure assertion only and does not alter production behavior, schedule, market evidence, or Stage 1-4 outputs."
+        },
+        {
+          "path": "production/runner/build_market_source_verification_manifest.py",
+          "from_blob_sha": "c24b0c1a5a03ab707c660805c2ca80b8ff3a8862",
+          "to_blob_sha": "7080c6b86d595110d5929fca28e058edf5a777fd",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact Stage 2 manifest-parser successor that recognizes the already captured Investing.com Close/Price field; this reconciles frozen same-Run observations with their manifest without recapturing or changing any market value, source evidence, or Stage 2 QA threshold."
         }
       ],
       "approval": {
