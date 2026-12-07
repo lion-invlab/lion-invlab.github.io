@@ -680,6 +680,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$RUN_DIR/run-state.json"
+          if [ -d "$RUN_DIR/stage4-revisions" ]; then
+            git add -- "$RUN_DIR/stage4-revisions"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(tac): accept Stage 2 Run-bound worker handoff $RUN_ID"
             git fetch origin main
@@ -945,16 +948,21 @@ jobs:
             git fetch origin main
             git merge --ff-only origin/main
             if [ -s "$CONTENT_FILE" ]; then
-              STAGE4_STATUS="$(python - "$RUN_DIR/run-state.json" <<'PY'
+              read -r STAGE4_STATUS ACCEPTED_SHA < <(python - "$RUN_DIR/run-state.json" <<'PY'
           import json,sys
           state=json.load(open(sys.argv[1],encoding="utf-8"))
-          print(state["stages"]["STAGE_4"]["status"])
+          stage=state["stages"]["STAGE_4"]
+          print(stage["status"], stage.get("input_sha256") or "-")
           PY
-          )"
-              if [ "$STAGE4_STATUS" != "PASS" ]; then
+          )
+              CONTENT_SHA="$(sha256sum "$CONTENT_FILE" | awk '{print $1}')"
+              if [ "$STAGE4_STATUS" != "PASS" ] || [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
+                if [ "$STAGE4_STATUS" = "PASS" ] && [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
+                  echo "Stage 4 editorial SHA changed after PASS; using the approved same-Run amendment path."
+                fi
                 python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
               else
-                echo "Stage 4 already PASS for this exact Run; preserving its accepted receipt."
+                echo "Stage 4 PASS and editorial SHA match; preserving its accepted receipt."
               fi
               READY=true
               break
