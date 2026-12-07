@@ -262,10 +262,14 @@ def main():
             "row_text": fg_box_page_text,
         },
     })
-    fg_box_attempt = fg_box_row["attempts"][-1]
-    fg_box_attempt["source_url"] = fg_box_row["source_url"]
-    fg_box_attempt["read_status"] = fg_box_row["read_status"]
-    fg_box_attempt["observed_date"] = fg_box_row["observed_date"]
+    fg_box_row["attempts"] = [{
+        "attempt_number": 1,
+        "source_url": fg_box_row["source_url"],
+        "started_at_utc": fg_box_bundle["captured_at_utc"],
+        "finished_at_utc": fg_box_bundle["captured_at_utc"],
+        "read_status": fg_box_row["read_status"],
+        "observed_date": fg_box_row["observed_date"],
+    }]
     fg_box_result = validate_bundle(fg_box_data, "2026-11-24", fg_box_bundle)
     fg_box_normalized = next(x for x in fg_box_result["observations"]
                              if x["group"] == "risk" and x["name"] == "fear_greed")
