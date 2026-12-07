@@ -237,6 +237,7 @@ def main():
     fg_box_row.update({
         "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
         "source_url": "https://fgscore.com/en/markets/sp500",
+        "evidence_source_url": "https://fgscore.com/en/markets/sp500",
         "source_role": "PRIMARY",
         "source_type": "FGSCORE_HISTORICAL_PAGE",
         "observed_value_field": "Score",
