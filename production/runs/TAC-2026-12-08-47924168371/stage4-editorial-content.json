@@ -293,14 +293,6 @@
       "checked_at": "2026-12-08T06:43:39+08:00"
     },
     {
-      "claim": "MOVE｜備援核實值94.25，日變動+4.22%",
-      "source": "Investing.com ICE BofAML MOVE Historical Data",
-      "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
-      "status": "BACKUP_VERIFIED",
-      "published_at": "2026-12-07",
-      "checked_at": "2026-12-08T06:43:39+08:00"
-    },
-    {
       "claim": "Fear & Greed｜備援歷史頁顯示32（Fear），非CNN官方當前儀表板",
       "source": "FGScore CNN Business Fear & Greed backup historical page",
       "status": "BACKUP_VERIFIED",
