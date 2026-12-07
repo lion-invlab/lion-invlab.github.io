@@ -980,7 +980,7 @@ jobs:
           _derive(state)
           validate_state(state,expected_run_id=state["run_id"])
           temp=path.with_name(".run-state.json.stage4-amend.tmp")
-          temp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          temp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           os.replace(temp,path)
           PY
                 fi
