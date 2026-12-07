@@ -470,16 +470,18 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 raise ValueError(f"{group}/{name}: invalid historical table field mapping")
             is_fg_backup = group == "risk" and name == "fear_greed" and source.get("source_role") in ("BACKUP_1", "BACKUP", "SECONDARY")
             if is_fg_backup:
-                # FGScore renders score and sentiment band as a current dashboard
-                # summary, not as a historical table with Price/Change % columns.
-                # Preserve its native labels; do not invent a Change % field.
+                # FGScore exposes Score and Band as native summary columns.
+                # Normalize an incorrect capture label only when both columns
+                # are independently present in the original observed headers.
+                if not {"Score", "Band"}.issubset(headers):
+                    raise ValueError("FGScore backup must visibly expose both Score and Band headers")
+                if raw.get("source_url") not in (source.get("approved_backup_urls") or []):
+                    raise ValueError("FGScore backup URL is not one of the fixture-pinned backup sources")
                 raw["observed_value_field"] = "Score"
                 raw["observed_change_field"] = "Band"
-                raw["observed_headers"] = list(dict.fromkeys([*(raw.get("observed_headers") or []), "Score", "Band"]))
-                raw["source_role"] = "BACKUP_1" if "fgscore.com" in str(raw.get("source_url") or "").lower() else "BACKUP_2"
+                raw["source_role"] = "BACKUP_1" if raw["source_url"] == (source.get("approved_backup_urls") or [None])[0] else "BACKUP_2"
                 value_field = raw["observed_value_field"]
                 change_field = raw["observed_change_field"]
-                headers = set(raw["observed_headers"])
             if not tool_read_failure and (value_field not in headers or change_field not in headers):
                 raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
             if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
