@@ -959,6 +959,30 @@ jobs:
               if [ "$STAGE4_STATUS" != "PASS" ] || [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                 if [ "$STAGE4_STATUS" = "PASS" ] && [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                   echo "Stage 4 editorial SHA changed after PASS; using the approved same-Run amendment path."
+                  # Stage 5 is only READY (attempt 0), so return that unstarted
+                  # downstream slot to NOT_STARTED before the audited Stage 4
+                  # PASS -> READY transition. Never rewind a started Stage 5.
+                  python - "$RUN_DIR/run-state.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"production/runner")
+          from run_state import _empty_stage,_derive,validate_state,utc_now
+          path=Path(sys.argv[1])
+          state=json.loads(path.read_text(encoding="utf-8"))
+          assert state["stages"]["STAGE_4"]["status"]=="PASS"
+          stage5=state["stages"]["STAGE_5"]
+          stage6=state["stages"]["STAGE_6"]
+          assert stage5["status"]=="READY" and stage5["attempt"]==0
+          assert stage6["status"]=="NOT_STARTED" and stage6["attempt"]==0
+          state["stages"]["STAGE_5"]=_empty_stage()
+          state["state_version"]+=1
+          state["updated_at"]=utc_now()
+          _derive(state)
+          validate_state(state,expected_run_id=state["run_id"])
+          temp=path.with_name(".run-state.json.stage4-amend.tmp")
+          temp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          os.replace(temp,path)
+          PY
                 fi
                 python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
               else
@@ -973,6 +997,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$RUN_DIR/run-state.json"
+          if [ -d "$RUN_DIR/stage4-revisions" ]; then
+            git add -- "$RUN_DIR/stage4-revisions"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(tac): accept Stage 4 Run-bound worker handoff $RUN_ID"
             git fetch origin main
