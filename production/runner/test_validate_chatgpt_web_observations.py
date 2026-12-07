@@ -226,6 +226,40 @@ def main():
                                   if x["group"] == "risk" and x["name"] == "fear_greed")
     assert unpadded_fg_normalized["observed_date"] == "2026-11-03"
 
+    # Box FGScore fallback may expose only native Score/Band summary headers,
+    # while legacy capture metadata incorrectly claims Change % / PRIMARY.
+    # Normalize to the pinned backup contract without inventing a web citation.
+    fg_box_data = copy.deepcopy(data)
+    fg_box_data["risk"]["fear_greed"]["source"]["source_role"] = "BACKUP_1"
+    fg_box_bundle = make_bundle(fg_box_data)
+    fg_box_row = next(x for x in fg_box_bundle["observations"]
+                      if x["group"] == "risk" and x["name"] == "fear_greed")
+    fg_box_row.update({
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "source_role": "PRIMARY",
+        "source_type": "FGSCORE_HISTORICAL_PAGE",
+        "observed_value_field": "Score",
+        "observed_change_field": "Change %",
+        "observed_headers": ["Index", "Score", "Band", "As of"],
+        "observed_value": 32,
+        "observed_change": "Fear",
+        "observed_row_text": "32\\nFear\\n0\\n100\\nExtreme Fear\\nExtreme Greed\\n\\nAs of Nov 23, 2026 · UTC",
+        "status": "VERIFIED",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "provenance": "CURRENT_BOX_BROWSER_OBSERVATION",
+        "source_page_fetched": True,
+        "instrument_identity_status": "VERIFIED",
+        "field_mapping_status": "VERIFIED",
+    })
+    fg_box_result = validate_bundle(fg_box_data, "2026-11-24", fg_box_bundle)
+    fg_box_normalized = next(x for x in fg_box_result["observations"]
+                             if x["group"] == "risk" and x["name"] == "fear_greed")
+    assert fg_box_normalized["observed_value_field"] == "Score"
+    assert fg_box_normalized["observed_change_field"] == "Band"
+    assert fg_box_normalized["source_role"] == "BACKUP_1"
+    assert fg_box_normalized["observed_change"] == "Fear"
+
     # Per-instrument dates may differ from the shared Run anchor when exchanges
     # have different holiday calendars.
     mixed_data = copy.deepcopy(data)
