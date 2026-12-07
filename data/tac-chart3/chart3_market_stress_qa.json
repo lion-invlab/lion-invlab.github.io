@@ -1,26 +1,26 @@
 {
   "dataset_id": "TAC_CHART3_MARKET_STRESS",
   "status": "PASS",
-  "generated_at": "2026-12-04T20:03:08+00:00",
+  "generated_at": "2026-12-07T22:42:24+00:00",
   "file": "chart3_market_stress.json",
-  "bytes": 1495364,
-  "sha256": "a2fbdd5b7b8a92c607de52070c7e0f1dc0bdddc635eda68e37d983c2fc5e363b",
+  "bytes": 1495450,
+  "sha256": "870b9168d0a02fbd2dcbc755069f4444b0b2cf29c8d98a5db1fcb132b4028177",
   "series": [
     {
       "series_id": "VIXCLS",
       "status": "PASS",
-      "current_rows": 9633,
-      "valid_rows": 9331,
+      "current_rows": 9634,
+      "valid_rows": 9332,
       "missing_rows": 302,
-      "vintage_event_rows": 9655,
-      "initial_release_rows": 4152,
-      "current_sha256": "a34276710af91acde014571402ecbe41257f830275f6f624a7d8582c035f303a",
-      "vintage_events_sha256": "f6c37ad33738bade3b2474c4746650aabd66c5935b60372093691cd83df63b10",
-      "initial_release_sha256": "c44901f58832eb01ea5c2a597ad7135487ad90ab58bea0138749122b07a394b2",
+      "vintage_event_rows": 9656,
+      "initial_release_rows": 4153,
+      "current_sha256": "a0e83a41431cc211c91bb7a7ccb8b7dee28f6e37c3b051d16e05ca0c1c045f84",
+      "vintage_events_sha256": "bd7d4d5e8317c47eff8252f4483e3c13670cfcf56e207140f1ee514c22f53ae1",
+      "initial_release_sha256": "ce8552344b03694959a77435f48285c739dcc3592798ba85f326029e36a8eb2a",
       "vintage_coverage": {
         "first": "2010-11-22",
-        "last": "2026-12-03",
-        "count": 3987
+        "last": "2026-12-04",
+        "count": 3988
       },
       "hash_checks": {
         "current_sha256": true,
