@@ -5,8 +5,8 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "created_at": "2026-12-05T04:31:49+08:00",
-  "updated_at": "2026-12-05T04:31:49+08:00",
-  "source_report_date": "2026-12-07",
+  "updated_at": "2026-12-08T04:32:38+08:00",
+  "source_report_date": "2026-12-08",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -1080,9 +1080,10 @@
         "https://www.bls.gov/schedule/2026/12_sched_list.htm",
         "https://www.bls.gov/schedule/news_release/cpi.htm",
         "https://www.federalreserve.gov/newsevents/calendar.htm",
-        "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html"
+        "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
+        "https://www.federalreserve.gov/data/releaseschedule.htm"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。",
+      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。 2026-12-08 本輪重新查核：BLS 12月官方日程仍列 12/8 08:30 ET 第三季 Productivity and Costs revised、12/10 08:30 ET 11月 CPI 與 Real Earnings；Fed 官方統計發布日曆另列 12/10 Z.1。原有日本 GDP、加拿大 BoC 日期／精確時間未取得本輪新的官方核實，維持待核實。數值型 forecast 仍不得以本輪查詢時間推估，未取得可靠公告前預期者維持 null。",
       "forecast_available": 0,
       "forecast_missing_numeric": 5,
       "forecast_applicable": 5,
@@ -1096,9 +1097,10 @@
       "source_refs": [
         "https://pro.thestreet.com/earnings/week/2026-12-07",
         "https://www.earningswhispers.com/calweek/20261207",
-        "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+        "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
+        "https://theearningsmadness.com/calendar?week=2026-12-07"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。",
+      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。 2026-12-08 本輪重新查核公開週財報清單：StockTitan／EarningsMadness 對 TOL、AZO、SNPS、CASY、LULU、AVGO、ADBE、CIEN、COST、PL 的週別與盤前／盤後分布提供交叉參考；惟彙整頁非公司 IR 原始公告，日期／時段仍須逐家公司 IR 核實。頁面顯示的 EPS 數字未視為 Yahoo Finance Average Estimate，也未視為具明確 data_as_of 的 PIT 共識；本輪未完成逐家公司、逐指標四級 First Available Wins，因此不寫入估值、selected source、attempt 或 snapshot，所有 10 家仍列 unresolved。",
       "consensus_adopted_eps": 0,
       "consensus_adopted_revenue": 0,
       "attempts_completed_eps": 0,
@@ -1193,31 +1195,106 @@
         "event_ids_unique": true,
         "only_event_date_session_and_notes_corrected": true
       }
+    },
+    {
+      "at": "2026-12-08T04:32:38+08:00",
+      "action": "Refresh W50 calendar source review and coverage audit",
+      "report_date": "2026-12-08",
+      "week": "2026-W50",
+      "before": {
+        "blob_sha": "61a64581c80ef7808894c59cfcc70cafa9968c27",
+        "updated_at": "2026-12-05T04:31:49+08:00",
+        "economic_events": 6,
+        "earnings_events": 10
+      },
+      "after": {
+        "economic_events": 6,
+        "earnings_events": 10,
+        "consensus_adopted_eps": 0,
+        "consensus_adopted_revenue": 0,
+        "eps_attempts_added": 0,
+        "revenue_attempts_added": 0,
+        "eps_snapshots_added": 0,
+        "revenue_snapshots_added": 0
+      },
+      "reason": "Refresh source references and audit only. Official BLS/Federal Reserve calendars were re-read; public earnings calendars were cross-referenced but issuer IR and each EPS/Revenue source ladder were not completed. No unsupported consensus or PIT snapshot is written. Existing event identities and values are preserved.",
+      "source_refs": [
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "https://www.federalreserve.gov/data/releaseschedule.htm",
+        "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
+        "https://theearningsmadness.com/calendar?week=2026-12-07"
+      ],
+      "wr_attestations": {
+        "read_completed_at": "2026-12-08T04:32:38+08:00",
+        "main_wr": {
+          "path": "TAC_WORK_RULES.md",
+          "version": "5.20",
+          "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+        },
+        "sim_wr": {
+          "path": "simulation/tac-process-lab-2026-11-06/simulation-lab/TAC_WORK_RULES_SIM.md",
+          "version": "SIM-1.4",
+          "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+        },
+        "calendar_schema_reference": {
+          "path": "production/contracts/DATA_SCHEMA.md",
+          "version": "1.3",
+          "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
+          "dedicated_calendar_schema_found": false
+        },
+        "stage3_calendar_wr": {
+          "path": "production/stages/STAGE_3_CALENDAR.md",
+          "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
+        },
+        "source_policy": {
+          "path": "production/contracts/SOURCE_POLICY.md",
+          "version": "1.2",
+          "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
+        },
+        "source_lists_reviewed": [
+          "2026-W49 coverage.economic.source_refs",
+          "2026-W49 coverage.earnings.source_refs",
+          "2026-W50 current event-level source and secondary_refs"
+        ],
+        "rule_resolution": "Main WR 5.20 controls calendar JSON schema/write boundary. SIM-1.4 First Available Wins: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
+      },
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "event_ids_unique": true,
+        "week_dates_correct": true,
+        "legacy_fields_preserved": true,
+        "attempts_not_fabricated": true,
+        "snapshots_not_fabricated": true
+      }
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-05T04:31:49+08:00",
-    "action": "Create and timezone-correct next-week W50 calendar",
-    "report_date": "2026-12-07",
+    "at": "2026-12-08T04:32:38+08:00",
+    "action": "Refresh W50 calendar source review and coverage audit",
+    "report_date": "2026-12-08",
     "week": "2026-W50",
     "before": {
-      "file_exists": false
+      "blob_sha": "61a64581c80ef7808894c59cfcc70cafa9968c27",
+      "updated_at": "2026-12-05T04:31:49+08:00",
+      "economic_events": 6,
+      "earnings_events": 10
     },
     "after": {
       "economic_events": 6,
       "earnings_events": 10,
-      "corrections": [
-        "AZO Taiwan date 2026-12-08",
-        "CIEN Taiwan date 2026-12-10",
-        "Bank of Canada Taiwan time 2026-12-09 22:45"
-      ]
+      "consensus_adopted_eps": 0,
+      "consensus_adopted_revenue": 0,
+      "eps_attempts_added": 0,
+      "revenue_attempts_added": 0,
+      "eps_snapshots_added": 0,
+      "revenue_snapshots_added": 0
     },
-    "reason": "W50 first version; partial coverage with explicit pending fields. Economic and earnings queries independent of W49.",
+    "reason": "Refresh source references and audit only. Official BLS/Federal Reserve calendars were re-read; public earnings calendars were cross-referenced but issuer IR and each EPS/Revenue source ladder were not completed. No unsupported consensus or PIT snapshot is written. Existing event identities and values are preserved.",
     "files_modified": [
       "data/calendar/weeks/2026-W50.json"
     ],
     "wr_attestations": {
-      "read_completed_at": "2026-12-05T04:31:49+08:00",
+      "read_completed_at": "2026-12-08T04:32:38+08:00",
       "main_wr": {
         "path": "TAC_WORK_RULES.md",
         "version": "5.20",
@@ -1238,18 +1315,25 @@
         "path": "production/stages/STAGE_3_CALENDAR.md",
         "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
       },
+      "source_policy": {
+        "path": "production/contracts/SOURCE_POLICY.md",
+        "version": "1.2",
+        "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
+      },
       "source_lists_reviewed": [
         "2026-W49 coverage.economic.source_refs",
         "2026-W49 coverage.earnings.source_refs",
-        "event-level source and secondary_refs"
+        "2026-W50 current event-level source and secondary_refs"
       ],
-      "rule_resolution": "Main WR 5.20 controls the sole calendar writer and week JSON boundary. SIM-1.4 First Available Wins order: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
+      "rule_resolution": "Main WR 5.20 controls calendar JSON schema/write boundary. SIM-1.4 First Available Wins: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
     },
     "preservation_checks": {
       "schema_version_unchanged": true,
       "event_ids_unique": true,
-      "dates_in_week": true,
-      "no_events_copied_from_w49": true
+      "week_dates_correct": true,
+      "legacy_fields_preserved": true,
+      "attempts_not_fabricated": true,
+      "snapshots_not_fabricated": true
     }
   }
 }
