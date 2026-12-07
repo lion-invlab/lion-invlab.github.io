@@ -694,6 +694,28 @@
           "reason": "For the same approved Stage 5 runner path, extend the Run-scoped focus-news source adapter to recognize the official oecd.org domain when the Stage 4 source attribution is OECD. The existing source URL is already present in this Run's Stage 4 evidence; the adapter adds no new external source and leaves all other source checks unchanged."
         }
       ]
+    },
+    {
+      "run_id": "TAC-2026-12-08-47924168371",
+      "report_date": "2026-12-08",
+      "baseline_commit_sha": "22481eae6ebf7005bc958422772970feba88e11a",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/validate_chatgpt_web_observations.py",
+          "from_blob_sha": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03",
+          "to_blob_sha": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Register the exact post-Stage-1 validator successor for this Run only. The change corrects Stage 2 observation normalization for Box FGScore Score/Band evidence and Investing.com Close/Price historical columns. Stage 2 evidence and receipt remain immutable; no recapture, evidence promotion, validation-threshold change, Stage 1–4 rewrite, or QA waiver is authorized."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-08",
+        "evidence": "The owner explicitly approved this exact Run's single-file STAGE_5_ONLY governance compatibility entry on 2026-12-08. Authorization is limited to the exact baseline-to-successor SHA transition for production/runner/validate_chatgpt_web_observations.py. Stage 1–4 evidence remains immutable; no Stage 2 recapture or status promotion, no QA waiver, no Stage 6 code authorization, no formal homepage publication, no schedule change, and no Simulation modification."
+      },
+      "purpose": "Allow only this exact Run to continue Stage 5 with the exact owner-approved validator successor SHA. Preserve Stage 1–4 artifacts, evidence, source status, and all Stage 5 QA thresholds. No Stage 6 path or formal homepage publication is authorized."
     }
   ],
   "compatibility_module_blob_sha": "a1085e85d8b784b3e78ce3bba6d86346d56a7938"
