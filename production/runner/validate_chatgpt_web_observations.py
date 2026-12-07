@@ -18,7 +18,7 @@ from build_market_source_verification_manifest import (
     _decimal_value, _expected_change, _expected_value, _identity_matches, _numeric_match,
 )
 
-VALUE_FIELDS = {"Price", "Last", "Last Price", "Close", "收市", "收盤", "收盤價", "價格", "Score", "Current Score"}
+VALUE_FIELDS = {"Price", "Last", "Last Price", "Close", "Close/Price", "收市", "收盤", "收盤價", "價格", "Score", "Current Score"}
 CHANGE_FIELDS = {"Change %", "升跌（%）", "漲跌（%）", "變動%", "升跌率 %", "升跌率%", "Band", "Current Band"}
 
 TRADINGVIEW_MOVE_URL = "https://www.tradingview.com/symbols/ICE-MOVE/"
