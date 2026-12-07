@@ -22,7 +22,7 @@ assert "Stage 5 continuation requires Stage 2 PASS or PARTIAL" in workflow
 assert "Stage 5 is PARTIAL; resolve its QA blockers before delivery." not in workflow
 assert "steps.stage5.outputs.status == 'PARTIAL'" in workflow
 assert "stages['STAGE_2']['status'] not in ('PASS','PARTIAL')" in workflow
-assert 'Stage 4 already PASS for this exact Run; preserving its accepted receipt.' in workflow
+assert 'Stage 4 PASS and editorial SHA match; preserving its accepted receipt.' in workflow
 assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow
 assert 'Run already delivered; no continuation required.' in workflow
