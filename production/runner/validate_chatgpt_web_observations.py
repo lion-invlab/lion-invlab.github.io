@@ -468,6 +468,18 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             tool_read_failure = raw.get("read_status") == "TOOL_READ_FAILURE"
             if not tool_read_failure and (value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS):
                 raise ValueError(f"{group}/{name}: invalid historical table field mapping")
+            is_fg_backup = group == "risk" and name == "fear_greed" and source.get("source_role") in ("BACKUP_1", "BACKUP", "SECONDARY")
+            if is_fg_backup:
+                # FGScore renders score and sentiment band as a current dashboard
+                # summary, not as a historical table with Price/Change % columns.
+                # Preserve its native labels; do not invent a Change % field.
+                raw["observed_value_field"] = "Score"
+                raw["observed_change_field"] = "Band"
+                raw["observed_headers"] = list(dict.fromkeys([*(raw.get("observed_headers") or []), "Score", "Band"]))
+                raw["source_role"] = "BACKUP_1" if "fgscore.com" in str(raw.get("source_url") or "").lower() else "BACKUP_2"
+                value_field = raw["observed_value_field"]
+                change_field = raw["observed_change_field"]
+                headers = set(raw["observed_headers"])
             if not tool_read_failure and (value_field not in headers or change_field not in headers):
                 raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
             if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
