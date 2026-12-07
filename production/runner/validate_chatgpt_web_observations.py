@@ -715,8 +715,10 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             match_fields = ("source_url", "read_status", "observed_date")
             if raw.get("read_method") == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE":
                 match_fields += ("web_reader_ref",)
-            elif raw.get("read_method") == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
-                match_fields += ("browser_evidence",)
+            # Box page evidence is a top-level integrity-checked object (URL/title,
+            # capture timestamp, full page text SHA-256 and exact row substring).
+            # The Stage 2 WR attempts schema does not duplicate this large object
+            # inside each attempt; attempts bind the final URL/status/date above.
             for field in match_fields:
                 if final_attempt.get(field) != raw.get(field):
                     raise ValueError(f"{group}/{name}: top-level {field} must match the final attempt")
