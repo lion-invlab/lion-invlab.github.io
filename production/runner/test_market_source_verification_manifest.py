@@ -260,6 +260,18 @@ def main():
     assert early_close_move["verification_status"] == "VERIFIED"
     assert early_close_move["market_data_status"] == "VERIFIED"
 
+    # Investing.com Historical Data labels the close column "Close/Price".
+    # It is the same close field as Price/Close and must not demote valid Box evidence.
+    close_price_observations = copy.deepcopy(synthetic_observations)
+    for key, observation in close_price_observations.items():
+        if key != ("risk", "fear_greed"):
+            observation["observed_value_field"] = "Close/Price"
+            observation["observed_headers"] = ["Date", "Close/Price", "Open", "High", "Low", "Change %"]
+    close_price_manifest = build_manifest(data, "2026-11-23", close_price_observations)
+    assert close_price_manifest["status"] == "PASS"
+    assert close_price_manifest["verified_count"] == 44
+    assert close_price_manifest["pending_count"] == 0
+
     # One closed exchange plus 43 verified quotes is PARTIAL, never PASS.
     partial_data = copy.deepcopy(closed_data)
     partial_data["global_markets"]["日經225"]["display"] = "-"
