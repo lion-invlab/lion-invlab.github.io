@@ -1,0 +1,724 @@
+{
+  "run_id": "TAC-2026-12-09-48165069929",
+  "report_date": "2026-12-09",
+  "trading_date": "2026-12-08",
+  "market_snapshot_sha256": "f210e3f8e51d34a60bd8627e2330cc48a24062210b0863c65c36bd8edd37d6a0",
+  "research_bundle_sha256": "bb052ca27f682c92e96ef921c0680e6123388766fe3db4d912bef50ed4b0b03f",
+  "checked_at": "2026-12-09T05:48:00+08:00",
+  "news_window_taipei": "2026-12-08T12:00:00+08:00/2026-12-09T05:25:00+08:00",
+  "news_cutoff_taipei": "2026-12-09T05:25:00+08:00",
+  "summary_title": "大型科技撐盤，半導體仍分歧",
+  "summary": "美股在大型科技與通訊股帶動下反彈，但半導體與小型股未同步，產業表現也呈現明顯分化，顯示指數回升尚未形成全面風險偏好。Tesla與SpaceX合併談判未能達成條件，則提醒市場大型科技企業整合仍受估值、治理與資本安排制約。\n\n美國第三季非農企業生產力修正至年化4.9%，單位勞動成本下降2.0%，有助緩解整體勞動成本壓力；但製造業生產力仍下降、單位勞動成本上升，代表改善並非全面擴散，不能直接等同通膨壓力全面解除。\n\nFOMC決策與後續CPI接連登場，長短天期美債殖利率仍在高檔，荷姆茲航運風險亦增加能源價格的上行尾端風險。策略上維持核心部位、避免追逐單一AI題材，等待政策訊號、利率走勢與市場廣度進一步確認。",
+  "summary_points": [
+    {
+      "title": "市場結構",
+      "text": "大型科技與通訊股帶動反彈，但半導體與小型股落後，指數回升尚未形成全面風險偏好。"
+    },
+    {
+      "title": "宏觀矛盾",
+      "text": "非農生產力修正強勁、單位勞動成本下降，但製造業成本壓力仍高，通膨改善不能只看總體數字。"
+    },
+    {
+      "title": "操作重點",
+      "text": "FOMC決策與CPI將重新定價利率路徑，能源航運風險又增加通膨尾端變數；維持核心部位、不追逐單一AI題材。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "美國第三季非農生產力修正至年化4.9%，單位勞動成本下降",
+      "source": "美國勞工統計局（BLS）",
+      "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "宏觀經濟",
+      "summary": "BLS將第三季非農企業生產力修正至年化4.9%，為2020年第三季以來最強增幅；單位勞動成本下滑2.0%。但製造業生產力下降0.5%、單位勞動成本上升4.1%，總體改善並未平均擴散至所有產業。",
+      "supporting_url": "https://www.dol.gov/newsroom/economicdata/prod2_12082026.pdf",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "FOMC進入決策日，市場主流預期升息25個基點",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+      "published_at": "2026-12-08T10:00:00-05:00",
+      "published_at_taipei": "2026-12-08T23:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "貨幣政策",
+      "summary": "AP NewsCast報導，市場普遍預期聯準會本週將調升政策利率；12月會議決策聲明排定美東12月9日14:00公布，主席記者會於14:30舉行。當前政策區間為3.75%至4.00%；本Run未取得可供正式引用的當期FedWatch機率，因此不提供維持、升息或降息百分比。",
+      "supporting_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "荷姆茲海峽航運風險升高，原油供應溢價重新受到關注",
+      "source": "Reuters（Fidelity轉載）",
+      "url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
+      "published_at": "2026-12-08T05:30:00-05:00",
+      "published_at_taipei": "2026-12-08T18:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "地緣政治／能源",
+      "summary": "Reuters報導中東衝突與荷姆茲海峽航運受擾，市場重新評估原油運輸、保險與供應風險。這反映的是供應風險溢價上升，尚不足以推論海峽全面封鎖或全球原油供應已中斷。",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "英國首相與OpenAI執行長討論國際AI安全保障",
+      "source": "Reuters（Yahoo Finance轉載）",
+      "url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "AI治理／政策",
+      "summary": "英國首相與OpenAI執行長就國際AI安全保障進行討論，顯示模型安全、跨境治理與監管協調持續升溫。此為政策對話，尚非已生效的監管規則，對產業的直接成本影響仍待後續制度化。",
+      "verification_status": "VERIFIED",
+      "importance": "MEDIUM"
+    },
+    {
+      "title": "美股盤前AI科技股反彈，市場聚焦Fed、CPI與大型科技財報",
+      "source": "鉅亨網（Cnyes）",
+      "url": "https://news.cnyes.com/news/id/6684940",
+      "published_at": "2026-12-08T22:40:00+08:00",
+      "published_at_taipei": "2026-12-08T22:40:00+08:00",
+      "source_timezone": "Asia/Taipei (UTC+8)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "市場焦點",
+      "summary": "鉅亨網盤前報導指出，AI科技股在前期賣壓後反彈，市場焦點轉向FOMC決策、週四CPI，以及Broadcom、Adobe等大型科技公司財報。盤前情緒不能直接代表最終收盤表現；本Run收盤資料顯示半導體指數仍落後大型科技。",
+      "verification_status": "VERIFIED",
+      "importance": "MEDIUM"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "美股收盤反彈，科技股回穩但市場漲勢仍不均",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/b144145fdb7bc332a6b5bb1b7820dd50",
+      "published_at": "2026-12-08",
+      "published_at_taipei": "2026-12-08",
+      "source_timezone": "DATE_ONLY",
+      "publication_time_precision": "DATE_ONLY",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "美股市場",
+      "summary": "AP收盤報導指出，大型科技股回穩帶動美股主要指數反彈；但漲勢集中於大型股，市場廣度仍不平均。原文未提供精確發布時刻，本項保留日期精度；其內容為12月8日美股收盤報導，對應現金市場16:00 ET收盤。",
+      "verification_status": "VERIFIED",
+      "window_note": "Publisher supplied date but not clock time; the article is explicitly a 12/8 U.S. market-close wrap, whose close occurred at 16:00 ET (05:00 Taipei on 12/9), before the 05:25 cutoff."
+    },
+    {
+      "title": "AP NewsCast：Tesla與SpaceX未能就合併條件達成一致",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-9-am-est-22",
+      "published_at": "2026-12-08T09:00:00-05:00",
+      "published_at_taipei": "2026-12-08T22:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "企業治理／科技",
+      "summary": "AP NewsCast報導，Tesla與SpaceX未能就合併條件達成一致。此消息反映兩家公司在估值、治理與資本安排上仍有分歧；應區分媒體報導的談判未果與正式交易文件或公司公告。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "Nvidia向國會說明過往交易曾接受中國監管機關未公開條件",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
+      "published_at": "2026-12-08T06:00:00-05:00",
+      "published_at_taipei": "2026-12-08T19:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "半導體／美中科技監管",
+      "summary": "AP NewsCast報導，Nvidia法律團隊向美國國會說明，過往交易曾接受中國監管機關提出的未公開條件。這是既有交易與監管透明度的揭露，不代表新的美國出口禁令，但提高AI晶片跨境合規與市場准入的不確定性。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "AutoZone公布FY2027第一季業績，銷售成長但毛利需拆解LIFO因素",
+      "source": "SEC EDGAR／AutoZone",
+      "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/",
+      "published_at": "2026-12-08T06:55:00-05:00",
+      "published_at_taipei": "2026-12-08T19:55:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "企業財報／零售",
+      "summary": "AutoZone第一季營收約50億美元、年增約7.2%，稀釋EPS為37.51美元，同店銷售成長4.1%（匯率中性3.7%）。毛利率改善包含非現金LIFO因素，解讀獲利品質時不宜將毛利擴張全部視為可持續營運槓桿。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "航空業面臨補充航油庫存與重新調整避險策略的壓力",
+      "source": "Reuters（Socast轉載）",
+      "url": "https://d2233.cms.socastsrm.com/2026/12/08/aviation-sector-faces-race-to-rebuild-jet-fuel-stocks-rethink-hedging/",
+      "published_at": "2026-12-08T07:49:00-05:00",
+      "published_at_taipei": "2026-12-08T20:49:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "能源／航空運輸",
+      "summary": "Reuters指出，航空業者正面臨補充航油庫存、調整避險策略的壓力。若中東航運風險延續，燃料採購與避險成本可能壓縮航空公司利潤，並增加運輸服務價格的上行風險。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "德國AfD候選人當選薩克森-安哈特邦邦長",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates?page=with%3Ablock-6b17e24e8f08bf95a126df17",
+      "published_at": "2026-12-08T03:35:00-05:00",
+      "published_at_taipei": "2026-12-08T16:35:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "歐洲政治",
+      "summary": "德國AfD候選人當選薩克森-安哈特邦邦長，反映德國地方政治版圖變化。後續需觀察其對移民、能源與歐盟政策的影響；此結果不代表德國聯邦政府政策立即改變。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美股盤前AI科技股反彈，市場聚焦Fed、CPI與大型科技財報",
+      "source": "鉅亨網（Cnyes）",
+      "url": "https://news.cnyes.com/news/id/6684940",
+      "published_at": "2026-12-08T22:40:00+08:00",
+      "published_at_taipei": "2026-12-08T22:40:00+08:00",
+      "source_timezone": "Asia/Taipei (UTC+8)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "市場焦點",
+      "summary": "鉅亨網盤前報導指出，AI科技股在前期賣壓後反彈，市場焦點轉向FOMC決策、週四CPI，以及Broadcom、Adobe等大型科技公司財報。盤前情緒不能直接代表最終收盤表現；本Run收盤資料顯示半導體指數仍落後大型科技。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美國第三季非農生產力修正至年化4.9%，單位勞動成本下降",
+      "source": "美國勞工統計局（BLS）",
+      "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "宏觀經濟",
+      "summary": "BLS將第三季非農企業生產力修正至年化4.9%，為2020年第三季以來最強增幅；單位勞動成本下滑2.0%。但製造業生產力下降0.5%、單位勞動成本上升4.1%，總體改善並未平均擴散至所有產業。",
+      "supporting_url": "https://www.dol.gov/newsroom/economicdata/prod2_12082026.pdf",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "荷姆茲海峽航運風險升高，原油供應溢價重新受到關注",
+      "source": "Reuters（Fidelity轉載）",
+      "url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
+      "published_at": "2026-12-08T05:30:00-05:00",
+      "published_at_taipei": "2026-12-08T18:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "地緣政治／能源",
+      "summary": "Reuters報導中東衝突與荷姆茲海峽航運受擾，市場重新評估原油運輸、保險與供應風險。這反映的是供應風險溢價上升，尚不足以推論海峽全面封鎖或全球原油供應已中斷。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "英國首相與OpenAI執行長討論國際AI安全保障",
+      "source": "Reuters（Yahoo Finance轉載）",
+      "url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "AI治理／政策",
+      "summary": "英國首相與OpenAI執行長就國際AI安全保障進行討論，顯示模型安全、跨境治理與監管協調持續升溫。此為政策對話，尚非已生效的監管規則，對產業的直接成本影響仍待後續制度化。",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "sentiment": "短線風險偏好回升但仍偏保守：VIX與MOVE回落，然而fear_greed仍在Fear，且半導體與小型股落後，顯示市場尚未形成全面風險偏好。CNN Fear & Greed本輪採FGScore備援值30（Fear），並非CNN官方儀表板整數值31。",
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "中東航運風險仍是能源供應的尾端變數。Reuters報導荷姆茲海峽航運受擾，市場重新評估原油運輸、保險與供應風險；目前證據不足以認定海峽全面封鎖或全球原油供應已中斷。",
+        "美中科技監管方面，Nvidia向美國國會說明過往交易曾接受中國監管機關未公開條件，屬既有交易的監管揭露，不等同新的出口禁令。歐洲方面，德國AfD政治版圖變化，以及英國政府與OpenAI討論AI安全框架，均屬政策風向，尚非立即生效的新規。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜荷姆茲航運與原油風險",
+          "url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T05:30:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "AP NewsCast｜Nvidia中國監管條件",
+          "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T06:00:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "The Guardian｜德國AfD邦長選舉",
+          "url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates?page=with%3Ablock-6b17e24e8f08bf95a126df17",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T03:35:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "Reuters｜英國政府與OpenAI討論AI安全",
+          "url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T08:30:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "FOMC決策前夕，市場主流預期為升息25個基點，但本Run的FedWatch機率因當期Web Reader行證據未能核實而不予顯示。政策重點應放在聲明對2027年利率路徑、通膨與就業風險的描述，而非未經正式驗證的機率數字。",
+        "AI供應鏈並非單向利多：Nvidia中國監管條件、Broadcom與Adobe財報即將公布，以及費城半導體指數收盤落後大型科技，提醒市場從AI資本支出敘事轉向回報與合規檢驗。AutoZone第一季銷售成長顯示汽車維修需求仍具韌性，但毛利改善須拆解LIFO非現金因素。"
+      ],
+      "sources": [
+        {
+          "label": "AP NewsCast｜Tesla與SpaceX合併談判",
+          "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-9-am-est-22",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T09:00:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "AP NewsCast｜Nvidia中國監管條件",
+          "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T06:00:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "SEC EDGAR｜AutoZone第一季財報",
+          "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T06:55:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "Cnyes｜美股盤前AI科技與財報焦點",
+          "url": "https://news.cnyes.com/news/id/6684940",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T22:40:00+08:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "BLS將2026年第三季非農企業生產力修正至年化4.9%，為2020年第三季以來最強增幅；單位勞動成本下降2.0%。但製造業生產力下降0.5%、單位勞動成本上升4.1%，顯示改善集中於非農企業整體，不能解讀為所有產業成本壓力同步緩解。",
+        "接下來市場焦點轉向FOMC聲明與主席記者會，以及12月10日美國11月CPI。若生產力改善未能傳導至服務通膨或薪資，政策寬鬆空間仍受限；本Run的Stage3行事曆尚未寫入已公布的生產力實際值，Stage4僅引用已核實BLS數據，不回寫Stage3。"
+      ],
+      "sources": [
+        {
+          "label": "BLS｜第三季生產力與單位勞動成本修正值",
+          "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T08:30:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "BLS PDF｜第三季生產力與成本",
+          "url": "https://www.dol.gov/newsroom/economicdata/prod2_12082026.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T08:30:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "AP NewsCast｜FOMC政策預期",
+          "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T10:00:00-05:00",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股三大指數收高，但費城半導體指數與羅素2000指數下跌；11大產業ETF中，XLC、XLK領先，XLE、XLF小幅收紅，XLB、XLP、XLV、XLU、XLRE、XLY、XLI偏弱。指數上漲主要由大型科技與通訊股支撐，市場廣度尚未確認。",
+        "2年期美債殖利率、10年期美債殖利率與30年期美債殖利率同步上行，10年期殖利率收在5.024%；美元指數偏強、美元／日圓升至160.76，WTI原油期貨與Brent原油期貨同步走高。VIX回落至21.81、MOVE回落至93.51，但fear_greed仍為30／Fear；MOVE採TradingView備援，CNN Fear & Greed採FGScore備援值30，兩者均維持BACKUP_VERIFIED。"
+      ],
+      "sources": []
+    },
+    "strategy": {
+      "paragraphs": [
+        "FactSet截至2026年11月20日的Q3 2026財報追蹤顯示，93%公司已公布，EPS年增32.9%、營收年增14.6%；84%公司EPS優於預期、74%營收優於預期，但EPS surprise 3.5%低於五年均值7.5%。Mag 7 EPS成長27.0%低於其餘493家公司的34.7%，顯示獲利動能並非只集中於少數大型科技股；這是結構性財報資料，不代表本日機構資金流向。",
+        "基準情境：若FOMC如市場預期升息25個基點、但未進一步釋出更鷹訊號，且10年期美債殖利率回穩、費城半導體指數與羅素2000指數開始補漲，維持核心部位並分批配置廣泛市場與現金流穩定企業，不追逐單一AI題材。",
+        "風險情境：若Fed措辭偏鷹、CPI黏著且油價因荷姆茲航運風險續升，殖利率可能再上行，應降低高估值、長久期與高Beta曝險。嚴重情境：若航運風險演變為實際供應中斷、長端殖利率急升且費城半導體指數與羅素2000指數同步轉弱，優先降槓桿、提高流動性並暫停加碼，直到市場廣度與利率訊號重新穩定。"
+      ],
+      "sources": [
+        {
+          "label": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+          "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-11-20",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-09T05:48:00+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "status": "EVENT",
+        "summary": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。"
+      },
+      {
+        "domain": "us_china",
+        "status": "EVENT",
+        "summary": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。"
+      },
+      {
+        "domain": "geopolitics",
+        "status": "WATCH",
+        "summary": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "status": "WATCH",
+        "summary": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。"
+      },
+      {
+        "domain": "major_economies",
+        "status": "EVENT",
+        "summary": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。"
+      },
+      {
+        "domain": "energy_resources",
+        "status": "WATCH",
+        "summary": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。"
+      }
+    ],
+    "findings": [
+      {
+        "title": "FOMC政策決策與升息預期",
+        "domain": "us_policy",
+        "classification": "market_expectation",
+        "source_url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+        "published_at": "2026-12-08T10:00:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "政策利率若上調，將提高折現率並影響長久期科技股估值；實際市場反應仍取決於聲明與記者會對後續利率路徑的指引。"
+      },
+      {
+        "title": "Nvidia揭露中國監管機關對過往交易的未公開條件",
+        "domain": "us_china",
+        "classification": "political_statement",
+        "source_url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
+        "published_at": "2026-12-08T06:00:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "監管透明度與跨境合規要求可能提高AI晶片供應鏈成本，但此揭露不等同新出口禁令或已生效的新限制。"
+      },
+      {
+        "title": "荷姆茲海峽航運風險與原油供應溢價",
+        "domain": "geopolitics",
+        "classification": "unverified",
+        "source_url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
+        "published_at": "2026-12-08T05:30:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "若航運與保險成本持續上升，原油及航油價格可能推升運輸成本與通膨尾端風險；目前不將報導解讀為全面封鎖。"
+      },
+      {
+        "title": "英國政府與OpenAI討論國際AI安全保障",
+        "domain": "major_economies",
+        "classification": "political_statement",
+        "source_url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
+        "published_at": "2026-12-08T08:30:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "若政策對話轉化為跨境安全標準，可能增加模型評測、部署與合規成本；目前仍屬政策討論，非已生效法規。"
+      },
+      {
+        "title": "德國AfD候選人當選薩克森-安哈特邦邦長",
+        "domain": "major_economies",
+        "classification": "formally_effective",
+        "source_url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates?page=with%3Ablock-6b17e24e8f08bf95a126df17",
+        "published_at": "2026-12-08T03:35:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "地方政治版圖變化可能影響德國移民、能源與歐盟政策辯論，但尚不能推論聯邦政策立即轉向。"
+      },
+      {
+        "title": "航空業補充航油庫存並重新評估避險策略",
+        "domain": "energy_resources",
+        "classification": "unverified",
+        "source_url": "https://d2233.cms.socastsrm.com/2026/12/08/aviation-sector-faces-race-to-rebuild-jet-fuel-stocks-rethink-hedging/",
+        "published_at": "2026-12-08T07:49:00-05:00",
+        "checked_at": "2026-12-09T05:48:00+08:00",
+        "transmission": "航油庫存與避險成本上升可能壓縮航空公司利潤，並透過運輸服務價格增加通膨壓力；需持續確認實際庫存與供應變化。"
+      }
+    ],
+    "no_material_change_note": "貿易制裁方面，本窗口未確認新的全面關稅措施；日本、韓國、台灣及加拿大未見需立即重估資產配置的新增政策變化，加拿大央行決策仍屬待公布事件。"
+  },
+  "core_observation": {
+    "heading": "核心觀察",
+    "points": [
+      {
+        "title": "大型科技與市場廣度",
+        "label": "科技領漲是否擴散",
+        "signal": "XLC與XLK領先，但費城半導體指數、羅素2000指數落後，反映領漲集中。",
+        "confirm": "若SOX、Russell與等權指數同步轉強，且更多產業ETF翻紅，才可視為廣度改善。",
+        "invalidation": "若大型科技續漲但半導體、小型股與多數產業持續落後，指數上行仍屬狹窄反彈。"
+      },
+      {
+        "title": "利率與估值",
+        "label": "長端殖利率是否續升",
+        "signal": "2年、10年與30年期美債殖利率同步上行，10年期處於5%以上。",
+        "confirm": "若FOMC後長端殖利率持續走高，長久期與高估值資產折現壓力將擴大。",
+        "invalidation": "若政策聲明後殖利率回落且美元轉弱，利率壓力才算暫時緩解。"
+      },
+      {
+        "title": "能源與地緣風險",
+        "label": "荷姆茲航運風險是否升級",
+        "signal": "原油與航油市場重新計入中東航運及保險成本風險。",
+        "confirm": "若航運中斷、保險費率與油價同步上升，能源通膨風險將擴大。",
+        "invalidation": "若航運恢復且油價回吐風險溢價，供應衝擊情境降溫。"
+      },
+      {
+        "title": "政策與通膨",
+        "label": "Fed指引與CPI是否改變利率路徑",
+        "signal": "FOMC決策在即，市場預期升息，但本Run不提供未核實的FedWatch機率。",
+        "confirm": "觀察聲明、點陣圖與記者會是否暗示更高利率維持更久。",
+        "invalidation": "若Fed語氣偏中性且CPI回落，利率上行壓力可望緩和。"
+      }
+    ]
+  },
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "今日重點在於確認反彈能否擴散，以及利率與能源風險是否重新壓抑估值。",
+    "points": [
+      {
+        "label": "半導體與小型股補漲",
+        "text": "追蹤費城半導體指數與羅素2000指數能否由落後轉為領漲；若仍弱於大型科技，避免將指數反彈視為全面多頭。"
+      },
+      {
+        "label": "美債殖利率方向",
+        "text": "觀察FOMC後2年、10年與30年期殖利率是否續升；長端若再走高，優先降低高估值與長久期曝險。"
+      },
+      {
+        "label": "FOMC政策訊號",
+        "text": "聚焦聲明、點陣圖與主席記者會對通膨、就業及2027年利率路徑的描述，不以未核實的FedWatch機率替代官方訊號。"
+      },
+      {
+        "label": "油價與航運風險",
+        "text": "追蹤WTI原油期貨、Brent原油期貨及荷姆茲航運消息；若油價與航油成本同步上升，留意運輸與通膨傳導。"
+      },
+      {
+        "label": "市場廣度與情緒",
+        "text": "VIX與MOVE回落但fear_greed仍在Fear；需觀察更多產業ETF翻紅、半導體補漲，才能確認情緒改善具有持續性。"
+      }
+    ]
+  },
+  "key_levels": [
+    {
+      "label": "標普500指數",
+      "value": "7,256.93",
+      "type": "last_close_reference",
+      "note": "12/8收盤參考值；非技術支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/us-spx-500-historical-data"
+    },
+    {
+      "label": "那斯達克綜合指數",
+      "value": "24,025.16",
+      "type": "last_close_reference",
+      "note": "12/8收盤參考值；非技術支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/nasdaq-composite-historical-data"
+    },
+    {
+      "label": "10年期美債殖利率",
+      "value": "5.024%",
+      "type": "last_close_reference",
+      "note": "12/8歷史資料列收盤參考值。",
+      "source_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+    },
+    {
+      "label": "VIX",
+      "value": "21.81",
+      "type": "last_close_reference",
+      "note": "12/8歷史資料列收盤參考值。",
+      "source_url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487"
+    }
+  ],
+  "market_comments": {
+    "global_markets": "美股由大型科技與通訊股帶動反彈，但半導體與小型股落後；亞洲主要市場偏強，歐洲主要指數偏弱。",
+    "sectors": "通訊服務與資訊科技領先，能源與金融小幅收紅；材料、公用事業、必需消費與其他多數產業相對落後，產業內部仍呈現明顯分化。",
+    "bonds": "殖利率曲線各期限同步上行，長端利率維持高檔，對長久期資產形成估值壓力。",
+    "commodities": "油價因中東航運風險反彈，貴金屬表現分化；能源供應風險重新成為通膨觀察重點。",
+    "fx": "美元偏強、日圓續弱，匯率反映美日利差與政策預期。",
+    "risk": "VIX與MOVE回落，但Fear & Greed仍處Fear區，顯示短線波動緩和不等於市場情緒全面轉多。",
+    "earnings_calendar_note": "Stage3財報事件中TOL與AZO仍標示upcoming；AZO已於12/8公布第一季結果。Stage4不改寫Stage3財報資料，需由行事曆資料庫更新後再同步。"
+  },
+  "source_evidence": [
+    {
+      "claim": "美國第三季非農生產力修正至年化4.9%，單位勞動成本下降",
+      "source": "美國勞工統計局（BLS）",
+      "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "BLS將第三季非農企業生產力修正至年化4.9%，為2020年第三季以來最強增幅；單位勞動成本下滑2.0%。但製造業生產力下降0.5%、單位勞動成本上升4.1%，總體改善並未平均擴散至所有產業。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "FOMC進入決策日，市場主流預期升息25個基點",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+      "published_at": "2026-12-08T10:00:00-05:00",
+      "published_at_taipei": "2026-12-08T23:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "AP NewsCast報導，市場普遍預期聯準會本週將調升政策利率；12月會議決策聲明排定美東12月9日14:00公布，主席記者會於14:30舉行。當前政策區間為3.75%至4.00%；本Run未取得可供正式引用的當期FedWatch機率，因此不提供維持、升息或降息百分比。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "荷姆茲海峽航運風險升高，原油供應溢價重新受到關注",
+      "source": "Reuters（Fidelity轉載）",
+      "url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
+      "published_at": "2026-12-08T05:30:00-05:00",
+      "published_at_taipei": "2026-12-08T18:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "Reuters報導中東衝突與荷姆茲海峽航運受擾，市場重新評估原油運輸、保險與供應風險。這反映的是供應風險溢價上升，尚不足以推論海峽全面封鎖或全球原油供應已中斷。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "英國首相與OpenAI執行長討論國際AI安全保障",
+      "source": "Reuters（Yahoo Finance轉載）",
+      "url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
+      "published_at": "2026-12-08T08:30:00-05:00",
+      "published_at_taipei": "2026-12-08T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "英國首相與OpenAI執行長就國際AI安全保障進行討論，顯示模型安全、跨境治理與監管協調持續升溫。此為政策對話，尚非已生效的監管規則，對產業的直接成本影響仍待後續制度化。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "美股盤前AI科技股反彈，市場聚焦Fed、CPI與大型科技財報",
+      "source": "鉅亨網（Cnyes）",
+      "url": "https://news.cnyes.com/news/id/6684940",
+      "published_at": "2026-12-08T22:40:00+08:00",
+      "published_at_taipei": "2026-12-08T22:40:00+08:00",
+      "source_timezone": "Asia/Taipei (UTC+8)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "鉅亨網盤前報導指出，AI科技股在前期賣壓後反彈，市場焦點轉向FOMC決策、週四CPI，以及Broadcom、Adobe等大型科技公司財報。盤前情緒不能直接代表最終收盤表現；本Run收盤資料顯示半導體指數仍落後大型科技。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "美股收盤反彈，科技股回穩但市場漲勢仍不均",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/b144145fdb7bc332a6b5bb1b7820dd50",
+      "published_at": "2026-12-08",
+      "published_at_taipei": "2026-12-08",
+      "source_timezone": "DATE_ONLY",
+      "publication_time_precision": "DATE_ONLY",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "AP收盤報導指出，大型科技股回穩帶動美股主要指數反彈；但漲勢集中於大型股，市場廣度仍不平均。原文未提供精確發布時刻，本項保留日期精度；其內容為12月8日美股收盤報導，對應現金市場16:00 ET收盤。",
+      "window_note": "Publisher supplied date but not clock time; the article is explicitly a 12/8 U.S. market-close wrap, whose close occurred at 16:00 ET (05:00 Taipei on 12/9), before the 05:25 cutoff."
+    },
+    {
+      "claim": "AP NewsCast：Tesla與SpaceX未能就合併條件達成一致",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-9-am-est-22",
+      "published_at": "2026-12-08T09:00:00-05:00",
+      "published_at_taipei": "2026-12-08T22:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "AP NewsCast報導，Tesla與SpaceX未能就合併條件達成一致。此消息反映兩家公司在估值、治理與資本安排上仍有分歧；應區分媒體報導的談判未果與正式交易文件或公司公告。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "Nvidia向國會說明過往交易曾接受中國監管機關未公開條件",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
+      "published_at": "2026-12-08T06:00:00-05:00",
+      "published_at_taipei": "2026-12-08T19:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "AP NewsCast報導，Nvidia法律團隊向美國國會說明，過往交易曾接受中國監管機關提出的未公開條件。這是既有交易與監管透明度的揭露，不代表新的美國出口禁令，但提高AI晶片跨境合規與市場准入的不確定性。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "AutoZone公布FY2027第一季業績，銷售成長但毛利需拆解LIFO因素",
+      "source": "SEC EDGAR／AutoZone",
+      "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/",
+      "published_at": "2026-12-08T06:55:00-05:00",
+      "published_at_taipei": "2026-12-08T19:55:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "AutoZone第一季營收約50億美元、年增約7.2%，稀釋EPS為37.51美元，同店銷售成長4.1%（匯率中性3.7%）。毛利率改善包含非現金LIFO因素，解讀獲利品質時不宜將毛利擴張全部視為可持續營運槓桿。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "航空業面臨補充航油庫存與重新調整避險策略的壓力",
+      "source": "Reuters（Socast轉載）",
+      "url": "https://d2233.cms.socastsrm.com/2026/12/08/aviation-sector-faces-race-to-rebuild-jet-fuel-stocks-rethink-hedging/",
+      "published_at": "2026-12-08T07:49:00-05:00",
+      "published_at_taipei": "2026-12-08T20:49:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "Reuters指出，航空業者正面臨補充航油庫存、調整避險策略的壓力。若中東航運風險延續，燃料採購與避險成本可能壓縮航空公司利潤，並增加運輸服務價格的上行風險。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "德國AfD候選人當選薩克森-安哈特邦邦長",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates?page=with%3Ablock-6b17e24e8f08bf95a126df17",
+      "published_at": "2026-12-08T03:35:00-05:00",
+      "published_at_taipei": "2026-12-08T16:35:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "publication_time_precision": "MINUTE",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "summary": "德國AfD候選人當選薩克森-安哈特邦邦長，反映德國地方政治版圖變化。後續需觀察其對移民、能源與歐盟政策的影響；此結果不代表德國聯邦政府政策立即改變。",
+      "window_note": "Original publication timestamp is within the 2026-12-08 12:00 to 2026-12-09 05:25 Asia/Taipei news window."
+    },
+    {
+      "claim": "FOMC official schedule",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "event_at": "2026-12-09T14:00:00-05:00",
+      "press_conference_at": "2026-12-09T14:30:00-05:00",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "note": "Scheduled decision and press conference; this is an event time, not a news publication time."
+    },
+    {
+      "claim": "FactSet Q3 2026 Earnings Insight background snapshot",
+      "source": "FactSet",
+      "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+      "published_at": "2026-11-20",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "verification_status": "VERIFIED",
+      "note": "Background earnings-breadth context only; not counted as current-window news."
+    }
+  ],
+  "pending_items": [
+    {
+      "id": "fedwatch-current-probabilities",
+      "status": "TOOL_READ_FAILURE",
+      "detail": "Investing.com Fed Rate Monitor已由Box直接讀取，但Main驗證器要求當期Web Reader行證據；現有Web Reader頁面為舊快取，因此未將原始98.9%／1.1%讀值寫入正式FedWatch機率。"
+    },
+    {
+      "id": "calendar-actuals-and-earnings-status",
+      "status": "PENDING_UPDATE",
+      "detail": "Stage3 W50投影仍將12/8日本GDP與美國生產力actual留空，且TOL/AZO事件仍標示upcoming；BLS生產力實際值與AZO結果已另行核實，但Stage4不得回寫Stage3，需後續行事曆資料庫更新。"
+    }
+  ],
+  "warning_note": "本版為審核版。FedWatch升息機率未取得符合Main驗證規範的當期Web Reader行證據，因此不顯示機率數值；另Stage3行事曆的12/8經濟數據實際值與TOL/AZO財報狀態仍待資料庫同步。",
+  "quality_note": "Stage2 44/44行情列已驗證，Stage3 PASS；新聞依台北時間12/8 12:00至12/9 05:25截點整理。MOVE與Fear & Greed備援來源及FedWatch未核實狀態均已明確保留。"
+}
