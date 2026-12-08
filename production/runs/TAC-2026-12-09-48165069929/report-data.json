@@ -1657,7 +1657,197 @@
         "美股三大指數收高，但費城半導體指數與羅素2000指數下跌；11大產業ETF中，XLC、XLK領先，XLE、XLF小幅收紅，XLB、XLP、XLV、XLU、XLRE、XLY、XLI偏弱。指數上漲主要由大型科技與通訊股支撐，市場廣度尚未確認。",
         "2年期美債殖利率、10年期美債殖利率與30年期美債殖利率同步上行，10年期殖利率收在5.024%；美元指數偏強、美元／日圓升至160.76，WTI原油期貨與Brent原油期貨同步走高。VIX回落至21.81、MOVE回落至93.51，但fear_greed仍為30／Fear；MOVE採TradingView備援，CNN Fear & Greed採FGScore備援值30，兩者均維持BACKUP_VERIFIED。"
       ],
-      "sources": []
+      "sources": [
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com｜S&P 500 歷史資料頁",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
+          "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com｜10年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com｜30年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜USD/JPY 歷史資料",
+          "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "FGScore｜CNN Business Fear & Greed 備援歷史頁",
+          "url": "https://fgscore.com/en/markets/sp500",
+          "status": "BACKUP_VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "TradingView ICE:MOVE",
+          "url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "status": "BACKUP_VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜WTI原油期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Brent期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜黃金期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜白銀期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        }
+      ]
     },
     "strategy": {
       "paragraphs": [
@@ -1672,6 +1862,20 @@
           "status": "VERIFIED",
           "published_at": "2026-11-20",
           "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-09T05:36:24.329000+08:00"
         }
       ]
     }
@@ -1686,101 +1890,71 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "EVENT",
-        "summary": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。",
-        "note": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。"
-      },
-      {
-        "domain": "us_china",
-        "status": "EVENT",
-        "summary": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。",
-        "note": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "WATCH",
-        "summary": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。",
-        "note": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "WATCH",
-        "summary": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。",
-        "note": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "EVENT",
-        "summary": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。",
-        "note": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "WATCH",
-        "summary": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。",
-        "note": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。"
-      }
-    ],
     "findings": [
       {
-        "title": "FOMC政策決策與升息預期",
         "domain": "us_policy",
+        "title": "FOMC政策決策與升息預期",
         "classification": "market_expectation",
         "source_url": "https://www.marketscreener.com/news/dollar-near-21-month-high-as-risk-sentiment-stays-shaky-fed-in-focus-ce7851d3d081f42c",
         "published_at": "2026-12-08T03:51:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "政策利率若上調，將提高折現率並影響長久期科技股估值；實際市場反應仍取決於聲明與記者會對後續利率路徑的指引。"
+        "transmission": "FOMC政策決策與升息預期"
       },
       {
-        "title": "Nvidia揭露中國監管機關對過往交易的未公開條件",
         "domain": "us_china",
+        "title": "Nvidia揭露中國監管機關對過往交易的未公開條件",
         "classification": "political_statement",
         "source_url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-6-am-est-23",
         "published_at": "2026-12-08T06:00:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "監管透明度與跨境合規要求可能提高AI晶片供應鏈成本，但此揭露不等同新出口禁令或已生效的新限制。"
+        "transmission": "Nvidia揭露中國監管機關對過往交易的未公開條件"
       },
       {
-        "title": "荷姆茲海峽航運風險與原油供應溢價",
         "domain": "geopolitics",
+        "title": "荷姆茲海峽航運風險與原油供應溢價",
         "classification": "unverified",
         "source_url": "https://www.fidelity.com/news/article/international/202612080530RTRSNEWSCOMBINED_L1N47J02U_1",
         "published_at": "2026-12-08T05:30:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "若航運與保險成本持續上升，原油及航油價格可能推升運輸成本與通膨尾端風險；目前不將報導解讀為全面封鎖。"
+        "transmission": "荷姆茲海峽航運風險與原油供應溢價"
       },
       {
-        "title": "英國政府與OpenAI討論國際AI安全保障",
         "domain": "major_economies",
+        "title": "英國政府與OpenAI討論國際AI安全保障",
         "classification": "political_statement",
         "source_url": "https://malaysia.news.yahoo.com/uk-pm-burnham-openais-altman-133005165.html",
         "published_at": "2026-12-08T08:30:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "若政策對話轉化為跨境安全標準，可能增加模型評測、部署與合規成本；目前仍屬政策討論，非已生效法規。"
+        "transmission": "英國政府與OpenAI討論國際AI安全保障"
       },
       {
-        "title": "德國AfD候選人當選薩克森-安哈特邦邦長",
         "domain": "major_economies",
+        "title": "德國AfD候選人當選薩克森-安哈特邦邦長",
         "classification": "formally_effective",
         "source_url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates?page=with%3Ablock-6b17e24e8f08bf95a126df17",
         "published_at": "2026-12-08T03:35:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "地方政治版圖變化可能影響德國移民、能源與歐盟政策辯論，但尚不能推論聯邦政策立即轉向。"
+        "transmission": "德國AfD候選人當選薩克森-安哈特邦邦長"
       },
       {
-        "title": "航空業補充航油庫存並重新評估避險策略",
         "domain": "energy_resources",
+        "title": "航空業補充航油庫存並重新評估避險策略",
         "classification": "unverified",
         "source_url": "https://d2233.cms.socastsrm.com/2026/12/08/aviation-sector-faces-race-to-rebuild-jet-fuel-stocks-rethink-hedging/",
         "published_at": "2026-12-08T07:49:00-05:00",
         "checked_at": "2026-12-09T05:48:00+08:00",
-        "transmission": "航油庫存與避險成本上升可能壓縮航空公司利潤，並透過運輸服務價格增加通膨壓力；需持續確認實際庫存與供應變化。"
+        "transmission": "航空業補充航油庫存並重新評估避險策略"
       }
     ],
-    "no_material_change_note": "貿易制裁方面，本窗口未確認新的全面關稅措施；日本、韓國、台灣及加拿大未見需立即重估資產配置的新增政策變化，加拿大央行決策仍屬待公布事件。"
+    "no_material_change_note": "貿易制裁方面，本窗口未確認新的全面關稅措施；日本、韓國、台灣及加拿大未見需立即重估資產配置的新增政策變化，加拿大央行決策仍屬待公布事件。",
+    "domain_notes": {
+      "us_policy": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。",
+      "us_china": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。",
+      "geopolitics": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。",
+      "trade_sanctions": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。",
+      "major_economies": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。",
+      "energy_resources": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。"
+    }
   },
   "news_window": {},
   "run_metadata": {

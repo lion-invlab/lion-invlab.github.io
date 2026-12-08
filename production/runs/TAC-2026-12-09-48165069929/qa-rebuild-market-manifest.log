@@ -1,0 +1,6 @@
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_market_source_verification_manifest.py --report-date 2026-12-09 --data production/runs/TAC-2026-12-09-48165069929/report-data.json --output production/runs/TAC-2026-12-09-48165069929/market-source-verification-manifest.json --observations production/runs/TAC-2026-12-09-48165069929/market-history-browser-observations.json
+
+STDOUT:
+{"output": "production/runs/TAC-2026-12-09-48165069929/market-source-verification-manifest.json", "row_count": 44, "pending_count": 0, "verified_count": 44, "sha256": "1b8d14f83a660b14b66360d1b9a64c5681789e4247a409435cf7c10e0e7c63e5"}
+
+STDERR:

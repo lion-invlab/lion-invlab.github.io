@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "report_date": "2026-12-09",
+  "trading_date": "2026-12-08",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PASS",
+      "stage2_receipt_sha256": "84f5427fdc78f57c089224d436d29fc73b7124aeb8e814907f2402fe9827fff5",
+      "stage2_handoff_receipt_sha256": "e4d73124d1954f7d98420190f9fdd02b0b098fe7aaed3a422f41523e52ed98f3",
+      "stage2_summary_sha256": "d81f5090296a53429cec9e823a4202a9a19ec2848b792a0aabd8d903ab348e3e",
+      "stage3_receipt_sha256": "2e7e138ece76eba432a1b5be9359c59cae9c1de656737910f118da655ab1f1f2",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7382,
+        "rules_text_loaded": true,
+        "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+        "governance_compatibility": {
+          "status": "BASELINE_MATCH",
+          "approved_paths": [],
+          "mismatches": {}
+        },
+        "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_commit": "3fd238e8e1cc4e611be993530a3be655bd28fe03"
+      },
+      "stage4_receipt_sha256": "7c01c0017bc36e13fd2b893173abce2f0348e01c92e76051f57f4442a3c192c5",
+      "chart3_handoff_status": "APPENDED",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [],
+      "pending_items": [
+        {
+          "id": "fedwatch-current-probabilities",
+          "status": "TOOL_READ_FAILURE",
+          "detail": "Investing.com Fed Rate Monitor已由Box直接讀取，但Main驗證器要求當期Web Reader行證據；現有Web Reader頁面為舊快取，因此未將原始98.9%／1.1%讀值寫入正式FedWatch機率。"
+        },
+        {
+          "id": "calendar-actuals-and-earnings-status",
+          "status": "PENDING_UPDATE",
+          "detail": "Stage3 W50投影仍將12/8日本GDP與美國生產力actual留空，且TOL/AZO事件仍標示upcoming；BLS生產力實際值與AZO結果已另行核實，但Stage4不得回寫Stage3，需後續行事曆資料庫更新。"
+        }
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "30",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "stage5_editorial_adapter": {
+        "status": "APPLIED",
+        "layer_count": 5,
+        "source_count_by_layer": {
+          "political": 4,
+          "policy_industry": 4,
+          "macro": 4,
+          "markets": 27,
+          "strategy": 3
+        },
+        "political_domains_checked": 6,
+        "political_findings": 6,
+        "scenario_labels": [
+          "基準情境",
+          "風險情境",
+          "嚴重情境"
+        ],
+        "screenshot_evidence": {
+          "move": "NOT_PRESENT",
+          "fedwatch": "TOOL_READ_FAILURE"
+        }
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 124,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "macro": 4,
+        "political": 4,
+        "markets": 27,
+        "strategy": 3,
+        "policy_industry": 4
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [
+        "market_expectation",
+        "political_statement",
+        "unverified",
+        "political_statement",
+        "formally_effective",
+        "unverified"
+      ],
+      "policy_transmission_completeness": 6,
+      "scenario_analysis_coverage": 3,
+      "scenario_analysis_status": "PASS",
+      "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified."
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-09｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/09（三）審核版｜行情資料基準 2026-12-08｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-09-48165069929/visual/visual-regression.json",
+      "visual_content_findings": [],
+      "interaction_report": "production/runs/TAC-2026-12-09-48165069929/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 108,
+        "cnyes_links": 2,
+        "fear_greed_marker_test": {
+          "status": "VERIFIED",
+          "displayed_score": 30,
+          "rendered_position_pct": 30,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      },
+      "interaction_smoke_adapter": {
+        "status": "APPLIED",
+        "source_path": "production/runner/interaction_smoke.mjs",
+        "source_sha256": "dfe9e5bae0d66d68496e5eaaaccec450a29600f1843379735e71e206e6d436f4",
+        "adapter_path": "production/runs/TAC-2026-12-09-48165069929/interaction_smoke_run_adapter.mjs",
+        "adapter_sha256": "5e856ef996d539b2a760da78f7e2cdd8bc6748fa90b20473a34720a93e78a1d2",
+        "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+        "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "57d42a31c4481c26c8180bf86f1d5432a1eeee799cd6bd867c604d033d2995a2",
+      "render_manifest_sha256": "efe18ec98f4c5b19d6d510d784271c58650a03f073bbea8e07c12aa817161e1a"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-09-48165069929/review.html",
+    "sha256": "57d42a31c4481c26c8180bf86f1d5432a1eeee799cd6bd867c604d033d2995a2"
+  },
+  "tested_at_utc": "2026-12-08T22:07:53.019566+00:00"
+}
