@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "record_type": "TAC_HOMEPAGE_SUMMARY_LOCAL_DOM_PATCH",
+  "report_date": "2026-12-09",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "target_selector": "#overview .bluf h1 and #overview .bluf p existing three direct-child b/text slots",
+  "input_index_git_blob_sha": "a12865db65acc3f76a92fb62c3ba31994a598153",
+  "output_index_git_blob_sha": "14a70db4813e07077686b3b515199b4d3f1e690b",
+  "non_target_dom_unchanged": true,
+  "changed_files_scope": [
+    "index.html",
+    "history/index_2026-12-09.html",
+    "production/config/homepage-publication-lock.json",
+    "production/runs/TAC-2026-12-09-48165069929/homepage-summary-patch-receipt.json"
+  ],
+  "summary_points": [
+    {
+      "label": "市場結構",
+      "text": "大型科技、網路安全與部分晶片股帶動美股反彈，三大指數同步收高；但下跌家數仍多於上漲家數、那斯達克 52 週新低股偏多，顯示買盤集中於少數權值股，尚未形成全面回升。VIX 回落至 20 附近僅代表避險壓力略降，CTA 預期買盤縮減也使年末行情缺少明確的機械式資金推力。"
+    },
+    {
+      "label": "產業焦點",
+      "text": "量子運算推升後量子密碼升級需求，網路安全與企業軟體成為資金新焦點；微軟反彈反映市場更重視 AI 商業化與企業通路。另一方面，AppLovin 遭做空報告質疑、輝達延遲提交 10-Q，以及 Anthropic 解禁與指數納入爭議，凸顯 AI 題材仍伴隨治理、估值與籌碼供給風險。"
+    },
+    {
+      "label": "後市策略",
+      "text": "FOMC 決議與博通財報將牽動短線方向：聯準會聲明、點陣圖及主席談話影響利率預期，博通 AI 業務成長與毛利率則是檢驗客製化晶片及 AI 基建需求的關鍵。若半導體、小型股與更多產業未能跟進，反彈仍宜視為集中式修復；維持核心配置、避免追價，待市場廣度擴大、政策訊號明朗再提高曝險。"
+    }
+  ],
+  "stage5_status_preserved": "PARTIAL",
+  "stage6_rerun": false,
+  "stage1_to_stage6_rerun": false,
+  "method": "DOM-local text-slot replacement in the existing #overview .bluf block; CSS, JS, structure and all non-target content unchanged."
+}

@@ -7,7 +7,7 @@
   "preview_path": "preview/main/2026-12-09-review.html",
   "preview_git_blob_sha": "3d3c808aca7d9931f0442d4fdc8e65077b9fad7c",
   "index_path": "index.html",
-  "index_git_blob_sha": "a12865db65acc3f76a92fb62c3ba31994a598153",
+  "index_git_blob_sha": "14a70db4813e07077686b3b515199b4d3f1e690b",
   "commit_marker": "[publish-tac-report:2026-12-09]",
   "approval": {
     "approved_by_owner": true,
@@ -20,5 +20,5 @@
     "archived_path": "history/index_2026-12-08.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-09-review.html using the established 2026-12-08 publication transformation for visible top warning/status labels only. Stage 5 remains PARTIAL; current FedWatch probabilities remain TOOL_READ_FAILURE and W50 calendar actuals / TOL-AZO earnings status require calendar DB update. Preserve all unverified-data and source limitations; no QA or data status is promoted to PASS."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-09-review.html using the established 2026-12-08 publication transformation for visible top warning/status labels only. Stage 5 remains PARTIAL; current FedWatch probabilities remain TOOL_READ_FAILURE and W50 calendar actuals / TOL-AZO earnings status require calendar DB update. Preserve all unverified-data and source limitations; no QA or data status is promoted to PASS. Post-publication owner-directed summary-only DOM patch on 2026-12-09: updated #overview .bluf h1 and its three existing summary text slots only, based on the user-provided market summary. Non-target DOM/CSS/JS/interactive elements preserved; matching history snapshot synchronized. Stage 5 PARTIAL and all pre-existing data limitations remain unchanged; no Stage 1–6 rerun and no new market capture."
 }
