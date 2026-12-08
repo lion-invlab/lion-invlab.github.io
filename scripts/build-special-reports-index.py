@@ -58,9 +58,9 @@ def load_articles():
         except ValueError as exc:
             raise SystemExit(f"Invalid tac:priority in {path}: {meta.get('priority')}") from exc
         items.append((date, title, category, summary, tags, href, search, image, series, priority))
-    # Newer articles first; for the same date, explicit tac:priority wins,
-    # then title provides a deterministic fallback order.
-    return sorted(items, key=lambda item: (item[0], item[9], item[1]), reverse=True)
+    # Explicit priority controls curated series order; date and title are
+    # deterministic fallbacks. Higher priority appears first.
+    return sorted(items, key=lambda item: (item[9], item[0], item[1]), reverse=True)
 
 def render(item):
     date, title, category, summary, tags, href, search, image, series, _priority = item
@@ -96,8 +96,12 @@ def main():
     generated_count = len(re.findall(r'<article class="featured article"', generated_region))
     if generated_count != len(articles):
         raise SystemExit(f"Generated card count mismatch: expected {len(articles)}, found {generated_count}.")
-    # The current index layout no longer renders a separate archive-total
-    # counter; do not fail generation when that legacy target is absent.
+    counter_pattern = re.compile(r'(<b id="archive-total">)\\d+(</b>)')
+    html, counter_updates = counter_pattern.subn(
+        lambda _: rf"\\g<1>{len(articles):02d}\\g<2>", html, count=1
+    )
+    if counter_updates != 1:
+        raise SystemExit("Archive total target missing or duplicated.")
     INDEX.write_text(html, encoding="utf-8")
     print(f"Generated {len(articles)} published TAC research article(s).")
 
