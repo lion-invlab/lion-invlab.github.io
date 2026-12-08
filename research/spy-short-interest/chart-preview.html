@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAC｜風險監控－SPY 空頭未平倉比例</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--red:#b8202f;--navy:#111d30;--ink:#202630;--muted:#707b89;--line:#e3e7ed;--paper:#f4f5f7;--gold:#c7a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 56px}
+header{background:linear-gradient(120deg,#101b2e,#1c2c45 72%,#101b2e);color:#fff;border-radius:16px;padding:25px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #c7a66a55;border-radius:50%;right:-80px;top:-140px;box-shadow:0 0 0 24px #c7a66a0c,0 0 0 54px #c7a66a08}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#d8bd83;font-weight:900}h1{font-size:clamp(23px,4vw,34px);margin:10px 0 7px;font-weight:950}.sub{font-size:13px;line-height:1.8;color:#c9d2df;max-width:760px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{font-size:11px;border:1px solid #ffffff30;border-radius:99px;padding:6px 10px;color:#e7edf5}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}.kpi-label{font-size:11px;color:var(--muted);font-weight:750}.kpi-value{font-size:24px;font-weight:900;margin-top:5px;font-variant-numeric:tabular-nums}.kpi-foot{font-size:11px;color:var(--muted);margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 18px 14px;box-shadow:0 5px 22px #15203308}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}h2{font-size:17px;margin:0 0 5px}.desc{font-size:12px;line-height:1.7;color:var(--muted)}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 7px}.controls button{border:1px solid #d5dbe3;background:#fff;color:#3e4a5b;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:750;cursor:pointer}.controls button.active{background:#fff1f2;border-color:#e7b8be;color:#a51f2e}.chart-wrap{height:440px;position:relative;margin-top:4px}
+.legend-note{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#667181;margin:7px 0}.legend-dot{display:inline-block;width:17px;height:3px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.method{margin-top:15px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.method summary{padding:12px 14px;font-size:13px;font-weight:800;cursor:pointer;list-style:none}.method summary::-webkit-details-marker{display:none}.method summary:after{content:"＋";float:right;color:var(--muted)}.method[open] summary:after{content:"－"}.method-body{padding:0 14px 14px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:#586475}.method-body a{color:#315f9d}
+.notice{font-size:11px;line-height:1.7;color:#707b89;margin-top:12px}footer{font-size:11px;color:#8b95a2;line-height:1.7;margin-top:18px}
+@media(max-width:700px){main{padding:14px 10px 34px}header{padding:21px 17px}.kpis{grid-template-columns:1fr}.kpi{padding:12px 14px}.kpi-value{font-size:21px}.card{padding:14px 10px}.chart-wrap{height:390px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">TAC INVESTMENT RISK MONITOR</div>
+ <h1>風險監控－<strong>SPY 空頭未平倉比例</strong></h1>
+ <div class="sub">追蹤 SPY 空頭未平倉股數相對於基金流通單位數的比例，並以右軸對照 SPY 每月 NAV 走勢，觀察空頭部位變化與基金淨值的長期關係。</div>
+ <div class="meta"><span class="pill">空單資料：ChartMill</span><span class="pill">分母：State Street 同日 Shares Outstanding</span><span class="pill">NAV：月度取樣</span></div>
+</header>
+<section class="kpis">
+ <div class="kpi"><div class="kpi-label">最新空頭未平倉比例</div><div class="kpi-value" id="latestRatio">—</div><div class="kpi-foot" id="latestRatioDate">—</div></div>
+ <div class="kpi"><div class="kpi-label">最新 SPY NAV</div><div class="kpi-value" id="latestNav">—</div><div class="kpi-foot" id="latestNavDate">—</div></div>
+ <div class="kpi"><div class="kpi-label">有效空單比例觀測</div><div class="kpi-value" id="validCount">—</div><div class="kpi-foot">共 210 筆歷史觀測；1 筆缺少同日分母</div></div>
+</section>
+<section class="card">
+ <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc">左軸：空頭未平倉比例（%）｜右軸：SPY 每股淨值 NAV（美元）｜共用日期軸</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
+ <div class="controls" aria-label="時間範圍">
+  <button data-range="1">近 1 年</button><button data-range="3">近 3 年</button><button data-range="5">近 5 年</button><button data-range="all" class="active">完整期間</button>
+ </div>
+ <div class="chart-wrap"><canvas id="spyRiskChart" role="img" aria-label="SPY 空頭未平倉比例與 SPY NAV 雙 Y 軸互動式走勢圖"></canvas></div>
+ <div class="legend-note"><span><i class="legend-dot" style="background:#b8202f"></i>空頭未平倉比例（左軸）</span><span><i class="legend-dot" style="background:#294a70"></i>SPY NAV（右軸）</span><span>點選圖例可隱藏／顯示序列；滑鼠移至線上可查看日期與數值</span></div>
+</section>
+<details class="method" open>
+ <summary>資料來源與計算方式</summary>
+ <div class="method-body">
+  <p><strong>空頭未平倉比例</strong>＝Short Interest Shares ÷ Shares Outstanding × 100。空單資料取自 <a href="https://www.chartmill.com/stock/quote/SPY/ownership/short-interest" target="_blank" rel="noopener">ChartMill SPY Short Interest 歷史表</a>；分母採 State Street SPDR S&amp;P 500 ETF Trust 官方 NAV 歷史檔中與每筆 Settlement Date 完全相同日期的 Shares Outstanding。</p>
+  <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一筆可用交易日的原始 NAV 值呈現（2026/12 資料截至 12/04）；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
+  <p>空單資料涵蓋 2017/12/29–2026/11/13，共 210 筆；其中 209 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/04。</p>
+  <p>資料檔：<a href="../../data/spy-short-interest/spy-short-interest.json" target="_blank" rel="noopener">SPY Short Interest / NAV JSON</a>。</p>
+ </div>
+</details>
+<div class="notice">本圖表呈現歷史資料關係，不代表空頭部位變化必然導致 NAV 漲跌。空頭未平倉比例是基金流通單位數口徑，並非 Short Sale Volume 或 ChartMill 的 Short Float 欄位。</div>
+<footer>TAC 投資早報｜互動式投資決策圖表</footer>
+</main>
+<script>
+(async()=>{
+ const status=document.getElementById('dataAsOf');
+ try{
+  const res=await fetch('../../data/spy-short-interest/spy-short-interest.json',{cache:'no-store'});
+  if(!res.ok)throw new Error('資料檔讀取失敗（HTTP '+res.status+'）');
+  const raw=await res.json();
+  const base=Date.parse(raw.base_date+'T00:00:00Z');
+  const dateOf=n=>new Date(base+n*86400000);
+  const fmtDate=d=>new Intl.DateTimeFormat('zh-TW',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+  const short=raw.short_interest.filter(x=>x[2]!==null).map(x=>({x:x[0],y:x[1]/x[2]*100,shares:x[1],outstanding:x[2]}));
+  const nav=raw.nav_monthly.map(x=>({x:x[0],y:x[1]}));
+  const latestS=short[short.length-1],latestN=nav[nav.length-1];
+  document.getElementById('latestRatio').textContent=latestS.y.toFixed(2)+'%';
+  document.getElementById('latestRatioDate').textContent='空單結算日 '+fmtDate(dateOf(latestS.x));
+  document.getElementById('latestNav').textContent='$'+latestN.y.toFixed(2);
+  document.getElementById('latestNavDate').textContent='NAV 日期 '+fmtDate(dateOf(latestN.x));
+  document.getElementById('validCount').textContent=short.length+' / '+raw.short_interest.length;
+  status.textContent='空單最新 '+fmtDate(dateOf(latestS.x))+'｜NAV 最新 '+fmtDate(dateOf(latestN.x));
+  const chart=new Chart(document.getElementById('spyRiskChart'),{
+   type:'line',
+   data:{datasets:[
+    {label:'空頭未平倉比例',data:short,borderColor:'#b8202f',backgroundColor:'#b8202f',yAxisID:'yRatio',borderWidth:2.4,pointRadius:2.1,pointHoverRadius:5,tension:0.16,spanGaps:false},
+    {label:'SPY NAV',data:nav,borderColor:'#294a70',backgroundColor:'#294a70',yAxisID:'yNav',borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.18,spanGaps:false}
+   ]},
+   options:{
+    responsive:true,maintainAspectRatio:false,normalized:true,parsing:false,interaction:{mode:'nearest',intersect:false},
+    plugins:{
+     legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8,boxHeight:8}},
+     tooltip:{callbacks:{
+      title(items){return items.length?fmtDate(dateOf(items[0].parsed.x)):'';},
+      label(ctx){const p=ctx.raw;if(ctx.dataset.yAxisID==='yRatio')return '空頭未平倉比例：'+p.y.toFixed(2)+'%（空單 '+p.shares.toLocaleString('en-US')+' 股／流通 '+p.outstanding.toLocaleString('en-US')+' 股）';return 'SPY NAV：$'+p.y.toFixed(2);}
+     }}
+    },
+    scales:{
+     x:{type:'linear',grid:{color:'#edf0f4'},ticks:{maxTicksLimit:9,callback:v=>{const d=dateOf(v);return d.getUTCFullYear()+'/'+String(d.getUTCMonth()+1).padStart(2,'0');}}},
+     yRatio:{type:'linear',position:'left',title:{display:true,text:'空頭未平倉比例（%）',color:'#b8202f'},ticks:{callback:v=>v.toFixed(0)+'%'},grid:{color:'#edf0f4'}},
+     yNav:{type:'linear',position:'right',title:{display:true,text:'SPY NAV（美元）',color:'#294a70'},grid:{drawOnChartArea:false},ticks:{callback:v=>'$'+v.toFixed(0)}}
+    }
+   }
+  });
+  const min=short[0].x,max=latestN.x;
+  const rangeButtons=[...document.querySelectorAll('[data-range]')];
+  const setRange=v=>{
+   let start=min;
+   if(v!=='all'){const years=Number(v);const d=new Date(dateOf(max));d.setUTCFullYear(d.getUTCFullYear()-years);start=Math.max(min,Math.round((d.getTime()-base)/86400000));}
+   chart.options.scales.x.min=start;chart.options.scales.x.max=max;chart.update();
+   rangeButtons.forEach(b=>b.classList.toggle('active',b.dataset.range===String(v)));
+  };
+  rangeButtons.forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.range)));
+  setRange('all');
+ }catch(e){status.textContent=e.message;status.style.color='#b8202f';}
+})();
+</script>
+</body>
+</html>
