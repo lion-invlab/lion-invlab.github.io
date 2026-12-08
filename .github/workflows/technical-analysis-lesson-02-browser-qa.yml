@@ -1,0 +1,80 @@
+name: TAC Technical Analysis Lesson 2 Browser QA
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "research/tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html"
+      - "research/tac-technical-analysis-lesson-02B-chart-patterns-2026-12-08.html"
+      - ".github/scripts/test_technical_analysis_lesson_02_browser.py"
+      - ".github/workflows/technical-analysis-lesson-02-browser-qa.yml"
+      - "scripts/build-special-reports-index.py"
+      - "scripts/test-special-reports-index.py"
+  push:
+    branches:
+      - "education/technical-analysis-lesson-02-20261208"
+    paths:
+      - "research/tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html"
+      - "research/tac-technical-analysis-lesson-02B-chart-patterns-2026-12-08.html"
+      - ".github/scripts/test_technical_analysis_lesson_02_browser.py"
+      - ".github/workflows/technical-analysis-lesson-02-browser-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: technical-analysis-lesson-02-browser-qa
+  cancel-in-progress: false
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout tested PR revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and verify special reports index
+        run: |
+          python3 scripts/build-special-reports-index.py
+          python3 scripts/test-special-reports-index.py
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Start local preview server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/lesson-preview-server.log 2>&1 &
+          echo $! > /tmp/lesson-preview-server.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/research/tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/lesson-preview-server.log
+          exit 1
+
+      - name: Test both lessons on desktop and mobile
+        run: python .github/scripts/test_technical_analysis_lesson_02_browser.py
+
+      - name: Upload screenshots and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tac-technical-analysis-lesson-02-browser-qa-${{ github.run_id }}
+          path: artifacts/technical-analysis-lesson-02-browser-qa/
+          if-no-files-found: warn
+          retention-days: 30

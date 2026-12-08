@@ -43,90 +43,67 @@ main{max-width:1180px;margin:0 auto;padding:30px 34px 60px}.breadcrumb{font-size
 <button class="mobile-trigger" onclick="toggleTools(true)">☰ <span style="margin-left:7px">工具欄</span></button>
 <main id="special-index">
  <div class="breadcrumb">TAC 投資早報　/　工具欄　/　專題報導</div>
- <div class="pagehead"><div><div class="eyebrow">TAC RESEARCH LIBRARY</div><h1>專題報導</h1><p class="lead">市場不只看每日漲跌，更要理解背後的脈絡。<br>在這裡搜尋、整理與回顧 TAC 的深度市場研究。</p></div><div class="archive-count"><b id="archive-total">07</b><span>已收錄專題</span></div></div>
- <section class="search-panel"><div class="search-label">SEARCH THE RESEARCH ARCHIVE</div><div class="search"><span class="glass">⌕</span><input id="q" type="search" placeholder="搜尋專題標題、關鍵字或市場議題…" oninput="filterArticles()"></div><div class="search-hint">可搜尋：美股、選舉、利率政策、產業趨勢、投資策略</div>
- <div class="filters"><button class="filter active" data-cat="全部" onclick="setCategory('全部',this)">全部專題</button><button class="filter" data-cat="美股" onclick="setCategory('美股',this)">美股市場</button><button class="filter" data-cat="總體經濟" onclick="setCategory('總體經濟',this)">總體經濟</button><button class="filter" data-cat="產業分析" onclick="setCategory('產業分析',this)">產業分析</button><button class="filter" data-cat="投資策略" onclick="setCategory('投資策略',this)">投資策略</button></div></section>
- <div class="sectionbar"><div class="sectiontitle"><strong>精選與最新專題</strong></div><span class="count" id="count">06 篇專題</span></div>
- <!-- TAC_AUTO_ARTICLES_START -->
-
- <article class="featured article" data-category="投資教育" data-search="財報閱讀與投資判讀 六堂課 第四堂 MD&A 管理階層討論與分析 財報附註 Microsoft 微軟 GAAP 非GAAP 剩餘履約義務 稅務爭議 財報風險">
-  <div class="feature-art has-series series-art"><span class="art-label">TAC SPECIAL REPORT<span>財報閱讀與投資判讀的六堂課｜4</span></span></div>
-  <div class="feature-copy"><div class="feature-kicker">看懂企業財報：從零開始的六堂投資實戰課　／　第四課</div>
-   <h2>財報數字沒說的事：讀懂 MD&amp;A 與財報附註</h2>
-   <p>從管理階層如何解釋營運成果，到財報附註中的會計估計、剩餘履約義務與稅務爭議；以 Microsoft FY2027 Q1 官方 10-Q 為案例，練習交叉查證與五項風險檢查。</p>
-   <div class="tags"><span class="tag">財報零基礎</span><span class="tag">MD&amp;A</span><span class="tag">財報附註</span><span class="tag">Microsoft</span><span class="tag">第四課</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/11/19　·　投資教育</span><a class="read-link" href="research/tac-financial-statements-lesson-04-mda-notes-microsoft-fy27q1-2026-11-19.html">開始第四課　→</a></div></div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="財報判讀 營收增速 淨利增速 分析師預期 營運效率 總資產周轉率 存貨周轉率 應收帳款周轉率 現金流 經營活動 投資活動 融資活動 自由現金流 FCF 股票估值 PE PB PS PEG">
-  <div class="feature-art"><div class="art-label">FINANCIAL LITERACY　·　2026.11.12</div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">投資教育系列　／　四大主題</div>
-   <h2>投資人必學的四堂財務分析課：財報、周轉率、現金流與股票估值</h2>
-   <p>從財報四個觀察點、三大營運周轉率、五個現金流指標，到 PE、PB、PS、PEG，建立一套看懂企業體質與股票估值的實用框架。</p>
-   <div class="tags"><span class="tag">財報判讀</span><span class="tag">營運效率</span><span class="tag">現金流分析</span><span class="tag">股票估值</span><span class="tag">PE／PB／PS／PEG</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/11/12　·　投資策略</span><a class="read-link" href="research/tac-four-financial-analysis-lessons-2026-11-12.html">閱讀完整專題　→</a></div>
-  </div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="財報入門 六堂投資實戰課 損益表 Income Statement Microsoft 微軟 營收 Revenue 毛利 Gross Profit 營業利益 Operating Income 淨利 Net Income EPS GAAP Non-GAAP">
-  <div class="feature-art series-art"><div class="art-label">TAC SPECIAL REPORT<span>財報閱讀與投資判讀的六堂課｜1</span></div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">看懂企業財報：從零開始的六堂投資實戰課　／　第一課</div>
-   <h2>公司到底賺了多少錢？用微軟財報看懂損益表</h2>
-   <p>直接打開 Microsoft FY2027 Q1 原始財報，逐項中英對照翻譯營收、成本、毛利、營業利益、淨利與 EPS，從零開始學會閱讀損益表。</p>
-   <div class="tags"><span class="tag">財報零基礎</span><span class="tag">逐項中文翻譯</span><span class="tag">Microsoft</span><span class="tag">第一課｜損益表</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/11/16　·　投資教育</span><a class="read-link" href="research/tac-financial-statements-lesson-01-income-statement-microsoft-fy27q1-2026-11-16.html">開始第一課　→</a></div>
-  </div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="財報入門 六堂投資實戰課 資產負債表 Balance Sheet Microsoft 微軟 資產 Assets 負債 Liabilities 股東權益 Stockholders Equity 流動比率 現金比率 淨現金 AI 資料中心 資本支出">
-  <div class="feature-art series-art"><div class="art-label">TAC SPECIAL REPORT<span>財報閱讀與投資判讀的六堂課｜2</span></div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">看懂企業財報：從零開始的六堂投資實戰課　／　第二課</div>
-   <h2>公司真的有錢嗎？看懂資產負債表，摸清企業家底</h2>
-   <p>打開 Microsoft FY2027 Q1 原始財報，逐項中英對照認識資產、負債與股東權益，再用流動比率、現金比率與淨現金部位，判斷企業的財務緩衝與 AI 基礎建設投資。</p>
-   <div class="tags"><span class="tag">財報零基礎</span><span class="tag">逐項中文翻譯</span><span class="tag">Microsoft</span><span class="tag">第二課｜資產負債表</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/11/17　·　投資教育</span><a class="read-link" href="research/tac-financial-statements-lesson-02-balance-sheet-microsoft-fy27q1-2026-11-17.html">開始第二課　→</a></div>
-  </div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="財報閱讀與投資判讀 六堂課 第五堂 市場預期 市場共識 Consensus Earnings Surprise Beat Miss In-line EPS Guidance 財報公布 股價反應">
-  <div class="feature-art series-art"><div class="art-label">TAC SPECIAL REPORT<span>財報閱讀與投資判讀的六堂課｜5</span></div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">看懂企業財報：從零開始的六堂投資實戰課　／　第五課</div>
-   <h2>市場預期與財報比較：看懂 Beat、Miss 與未來指引</h2>
-   <p>從市場共識、營收與 EPS 預期落差，到 Guidance 未來指引，學會理解財報公布後股價為何有時與表面成績反向。</p>
-   <div class="tags"><span class="tag">市場共識</span><span class="tag">Beat／Miss</span><span class="tag">EPS</span><span class="tag">Guidance</span><span class="tag">第五課</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/12/02　·　投資教育</span><a class="read-link" href="research/tac-financial-statements-lesson-05-consensus.html">開始第五課　→</a></div>
-  </div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="技術分析實戰四堂課 第一堂 看懂股價圖表 K線 OHLC 開盤 最高 最低 收盤 趨勢 上升趨勢 下降趨勢 盤整 支撐 壓力 突破 假突破 SPY S&P 500 美股 投資教育">
-  <div class="feature-art series-art"><div class="art-label">TAC SPECIAL REPORT<span>技術分析實戰四堂課｜1</span></div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">技術分析實戰四堂課　／　第一課</div>
-   <h2>看懂股價圖表：從零認識技術分析</h2>
-   <p>從 OHLC、K 線結構、趨勢高低點，到支撐壓力、突破與假突破；以 SPY 美股假設案例練習圖表判讀，並整理新手最容易犯的七個錯誤。</p>
-   <div class="tags"><span class="tag">技術分析零基礎</span><span class="tag">K 線與趨勢</span><span class="tag">支撐／壓力</span><span class="tag">美股 SPY</span><span class="tag">第一堂</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/12/02　·　投資教育</span><a class="read-link" href="research/tac-technical-analysis-lesson-01-chart-basics-2026-12-02.html">開始第一堂　→</a></div>
-  </div>
- </article>
-
- <article class="article featured" data-category="投資策略" data-search="財報閱讀與投資判讀 六堂課 第六堂 綜合基本面分析 Growth Profitability Cash Flow Financial Health Valuation 成長 獲利 現金流 財務安全 估值">
-  <div class="feature-art series-art"><div class="art-label">TAC SPECIAL REPORT<span>財報閱讀與投資判讀的六堂課｜6</span></div></div>
-  <div class="feature-copy">
-   <div class="feature-kicker">看懂企業財報：從零開始的六堂投資實戰課　／　第六課</div>
-   <h2>綜合基本面投資判讀：從企業體質到合理估值</h2>
-   <p>整合成長、獲利、現金流、財務安全性與估值五大面向，建立一套可重複使用的企業分析流程，完成六堂財報閱讀課程。</p>
-   <div class="tags"><span class="tag">基本面分析</span><span class="tag">現金流</span><span class="tag">財務安全</span><span class="tag">企業估值</span><span class="tag">第六課</span></div>
-   <div class="feature-bottom"><span class="date-meta">發布日期｜2026/12/02　·　投資教育</span><a class="read-link" href="research/tac-financial-statements-lesson-06-fundamental-analysis.html">開始第六課　→</a></div>
-  </div>
- </article>
-
-
- 
-
+ <div class="pagehead"><div><div class="eyebrow">TAC RESEARCH LIBRARY</div><h1>專題報導</h1><p class="lead">市場不只看每日漲跌，更要理解背後的脈絡。<br>在這裡
+[... 3321 bytes omitted ...]
+ K 線與雙 K 組合</h2><p>從十字線、錘頭線、流星線到多空吞噬，學會把 K 線放回趨勢與價格位置解讀，並以 SPY 真實歷史行情練習。</p>
+ <div class="tags"><span class="tag">技術分析</span><span class="tag">K線</span><span class="tag">十字線</span><span class="tag">錘頭線</span><span class="tag">吞噬型態</span><span class="tag">SPY</span><span class="tag">第2堂上集</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.12.02</span>
+ <a class="read-link" href="/research/tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<!-- TAC_AUTO_ARTICLES_START -->
+ <article class="featured article" data-category="投資教育" data-search="K 線型態與市場心理（下）：反轉、整理與突破 投資教育 學會雙重頂底、頭肩頂底、三角形、旗形、楔形與缺口，並以 Nike、Alaska Air 真實歷史 K 線拆解頸線、突破、回測與失效。 技術分析 頭肩頂 頭肩底 雙重頂底 三角形 旗形 美股 第2堂下集">
+ <div class="feature-art has-series" style=""><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">技術分析實戰四堂課｜2B</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資教育　/　TAC 深度專題</div><h2>K 線型態與市場心理（下）：反轉、整理與突破</h2><p>學會雙重頂底、頭肩頂底、三角形、旗形、楔形與缺口，並以 Nike、Alaska Air 真實歷史 K 線拆解頸線、突破、回測與失效。</p>
+ <div class="tags"><span class="tag">技術分析</span><span class="tag">頭肩頂</span><span class="tag">頭肩底</span><span class="tag">雙重頂底</span><span class="tag">三角形</span><span class="tag">旗形</span><span class="tag">美股</span><span class="tag">第2堂下集</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.12.02</span>
+ <a class="read-link" href="/research/tac-technical-analysis-lesson-02B-chart-patterns-2026-12-08.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資策略" data-search="綜合基本面投資判讀：從企業體質到合理估值 投資策略 整合成長、獲利、現金流、財務安全性與估值五大面向，建立一套可重複使用的企業分析流程，完成六堂財報閱讀課程。 基本面分析 現金流 財務安全 企業估值 第6課">
+ <div class="feature-art has-series" style=""><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜6</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資策略　/　TAC 深度專題</div><h2>綜合基本面投資判讀：從企業體質到合理估值</h2><p>整合成長、獲利、現金流、財務安全性與估值五大面向，建立一套可重複使用的企業分析流程，完成六堂財報閱讀課程。</p>
+ <div class="tags"><span class="tag">基本面分析</span><span class="tag">現金流</span><span class="tag">財務安全</span><span class="tag">企業估值</span><span class="tag">第6課</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.12.02</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-06-fundamental-analysis.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資策略" data-search="市場預期與財報比較：看懂 Beat、Miss 與未來指引 投資策略 從市場共識、營收與 EPS 預期落差，到 Guidance 未來指引，學會理解財報公布後股價為何有時與表面成績反向。 市場共識 Beat／Miss EPS Guidance 第5課">
+ <div class="feature-art has-series" style=""><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜5</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資策略　/　TAC 深度專題</div><h2>市場預期與財報比較：看懂 Beat、Miss 與未來指引</h2><p>從市場共識、營收與 EPS 預期落差，到 Guidance 未來指引，學會理解財報公布後股價為何有時與表面成績反向。</p>
+ <div class="tags"><span class="tag">市場共識</span><span class="tag">Beat／Miss</span><span class="tag">EPS</span><span class="tag">Guidance</span><span class="tag">第5課</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.12.02</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-05-consensus.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資教育" data-search="財報數字沒說的事：讀懂 MD&amp;A 與財報附註 投資教育 零金融背景也能學會閱讀 MD&amp;A 與財報附註。以 Microsoft FY2027 Q1 官方 10-Q 為案例，交叉檢查管理階層說明、GAAP 與非 GAAP 獲利、剩餘履約義務及稅務爭議，建立五項財報風險檢查習慣。 財報入門 MD&amp;A 管理階層討論與分析 財報附註 Microsoft 微軟 GAAP 非GAAP 剩餘履約義務 稅務爭議 投資教育">
+ <div class="feature-art has-series" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://msftstories.thesourcemediaassets.com/sites/612/2021/06/Windows-11-PC-Devices-1000x750.jpg')"><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜4</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資教育　/　TAC 深度專題</div><h2>財報數字沒說的事：讀懂 MD&amp;A 與財報附註</h2><p>零金融背景也能學會閱讀 MD&amp;A 與財報附註。以 Microsoft FY2027 Q1 官方 10-Q 為案例，交叉檢查管理階層說明、GAAP 與非 GAAP 獲利、剩餘履約義務及稅務爭議，建立五項財報風險檢查習慣。</p>
+ <div class="tags"><span class="tag">財報入門</span><span class="tag">MD&amp;A</span><span class="tag">管理階層討論與分析</span><span class="tag">財報附註</span><span class="tag">Microsoft</span><span class="tag">微軟</span><span class="tag">GAAP</span><span class="tag">非GAAP</span><span class="tag">剩餘履約義務</span><span class="tag">稅務爭議</span><span class="tag">投資教育</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.19</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-04-mda-notes-microsoft-fy27q1-2026-11-19.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資教育" data-search="賺到的錢，真的進口袋了嗎？看懂現金流量表，拆解微軟 AI 投資的現金真相 投資教育 以 Microsoft FY2027 Q1 官方現金流量表為案例，逐項中英對照解釋營業、投資與籌資現金流，拆解 393.67 億美元設備現金支出、186.33 億美元自由現金流，以及 AI 基礎建設投資如何影響現金。 財報入門 現金流量表 Cash Flow Statement 微軟 Microsoft 營業現金流 資本支出 自由現金流 FCF AI 投資">
+ <div class="feature-art has-series" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://msftstories.thesourcemediaassets.com/sites/612/2021/06/Windows-11-PC-Devices-1000x750.jpg')"><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜3</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資教育　/　TAC 深度專題</div><h2>賺到的錢，真的進口袋了嗎？看懂現金流量表，拆解微軟 AI 投資的現金真相</h2><p>以 Microsoft FY2027 Q1 官方現金流量表為案例，逐項中英對照解釋營業、投資與籌資現金流，拆解 393.67 億美元設備現金支出、186.33 億美元自由現金流，以及 AI 基礎建設投資如何影響現金。</p>
+ <div class="tags"><span class="tag">財報入門</span><span class="tag">現金流量表</span><span class="tag">Cash Flow Statement</span><span class="tag">微軟</span><span class="tag">Microsoft</span><span class="tag">營業現金流</span><span class="tag">資本支出</span><span class="tag">自由現金流</span><span class="tag">FCF</span><span class="tag">AI 投資</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.18</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-03-cash-flow-statement-microsoft-fy27q1-2026-11-18.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資教育" data-search="公司真的有錢嗎？看懂資產負債表，摸清企業家底 投資教育 以 Microsoft FY2027 Q1 官方資產負債表為案例，逐項中英對照解釋資產、負債與股東權益，並用流動比率、現金比率、負債比率及淨現金部位，判讀企業財務體質與 AI 資料中心投資。 財報入門 資產負債表 Balance Sheet 微軟 Microsoft 資產 負債 股東權益 流動比率 現金比率 淨現金 AI 資料中心">
+ <div class="feature-art has-series" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://msftstories.thesourcemediaassets.com/2022/02/Surface-Family-3-519x260.jpg')"><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜2</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資教育　/　TAC 深度專題</div><h2>公司真的有錢嗎？看懂資產負債表，摸清企業家底</h2><p>以 Microsoft FY2027 Q1 官方資產負債表為案例，逐項中英對照解釋資產、負債與股東權益，並用流動比率、現金比率、負債比率及淨現金部位，判讀企業財務體質與 AI 資料中心投資。</p>
+ <div class="tags"><span class="tag">財報入門</span><span class="tag">資產負債表</span><span class="tag">Balance Sheet</span><span class="tag">微軟</span><span class="tag">Microsoft</span><span class="tag">資產</span><span class="tag">負債</span><span class="tag">股東權益</span><span class="tag">流動比率</span><span class="tag">現金比率</span><span class="tag">淨現金</span><span class="tag">AI 資料中心</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.17</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-02-balance-sheet-microsoft-fy27q1-2026-11-17.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資教育" data-search="公司到底賺了多少錢？用微軟財報看懂損益表 投資教育 從微軟 FY2027 Q1 原始損益表出發，逐項中英對照翻譯，白話解釋每個會計科目，並示範毛利率、營業利益率、淨利率與年增率的計算。 財報入門 損益表 Income Statement 微軟 Microsoft 營收 毛利 營業利益 淨利 EPS">
+ <div class="feature-art has-series" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://msftstories.thesourcemediaassets.com/2022/02/Surface-Family-3-519x260.jpg')"><span class="art-label">TAC SPECIAL REPORT</span><span class="art-series">財報閱讀與投資判讀的六堂課｜1</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資教育　/　TAC 深度專題</div><h2>公司到底賺了多少錢？用微軟財報看懂損益表</h2><p>從微軟 FY2027 Q1 原始損益表出發，逐項中英對照翻譯，白話解釋每個會計科目，並示範毛利率、營業利益率、淨利率與年增率的計算。</p>
+ <div class="tags"><span class="tag">財報入門</span><span class="tag">損益表</span><span class="tag">Income Statement</span><span class="tag">微軟</span><span class="tag">Microsoft</span><span class="tag">營收</span><span class="tag">毛利</span><span class="tag">營業利益</span><span class="tag">淨利</span><span class="tag">EPS</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.16</span>
+ <a class="read-link" href="/research/tac-financial-statements-lesson-01-income-statement-microsoft-fy27q1-2026-11-16.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="投資策略" data-search="投資人必學的四堂財務分析課：財報、周轉率、現金流與股票估值 投資策略 從財報四個觀察點、總資產／存貨／應收帳款周轉率，到經營／投資／融資現金流與自由現金流，再到 PE、PB、PS、PEG，建立一套實用的企業分析框架。 財報判讀 營運周轉率 現金流分析 自由現金流 股票估值 PE PB PS PEG">
+ <div class="feature-art" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85')"><span class="art-label">TAC SPECIAL REPORT</span></div>
+ <div class="feature-copy"><div class="feature-kicker">投資策略　/　TAC 深度專題</div><h2>投資人必學的四堂財務分析課：財報、周轉率、現金流與股票估值</h2><p>從財報四個觀察點、總資產／存貨／應收帳款周轉率，到經營／投資／融資現金流與自由現金流，再到 PE、PB、PS、PEG，建立一套實用的企業分析框架。</p>
+ <div class="tags"><span class="tag">財報判讀</span><span class="tag">營運周轉率</span><span class="tag">現金流分析</span><span class="tag">自由現金流</span><span class="tag">股票估值</span><span class="tag">PE</span><span class="tag">PB</span><span class="tag">PS</span><span class="tag">PEG</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.12</span>
+ <a class="read-link" href="/research/tac-four-financial-analysis-lessons-2026-11-12.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="美股" data-search="11月美股布局窗口：歷史季節性與2026實際走勢對照 美股 歷史上期中選舉後6至12個月美股報酬偏正面。本文以Citadel原始走勢圖及2026年S&amp;P 500實際價格路徑對照，評估11月分批布局的機會與風險。 美股 期中選舉 S&amp;P 500 11月布局 市場季節性">
+ <div class="feature-art" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1800&amp;q=85')"><span class="art-label">TAC SPECIAL REPORT</span></div>
+ <div class="feature-copy"><div class="feature-kicker">美股　/　TAC 深度專題</div><h2>11月美股布局窗口：歷史季節性與2026實際走勢對照</h2><p>歷史上期中選舉後6至12個月美股報酬偏正面。本文以Citadel原始走勢圖及2026年S&amp;P 500實際價格路徑對照，評估11月分批布局的機會與風險。</p>
+ <div class="tags"><span class="tag">美股</span><span class="tag">期中選舉</span><span class="tag">S&amp;P 500</span><span class="tag">11月布局</span><span class="tag">市場季節性</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.10</span>
+ <a class="read-link" href="/research/tac-midterm-election-market-setup-2026-11-10.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="產業分析" data-search="黃仁勳風暴：私人風波如何牽動 NVIDIA 與美中科技戰 產業分析 從 CEO 風險、歷史股價事件研究、川普與華府態度、華爾街估值到美中科技政策，拆解 NVIDIA 面臨的真正風險。 黃仁勳 NVIDIA 企業治理 美中科技戰 AI晶片">
+ <div class="feature-art" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=85')"><span class="art-label">TAC SPECIAL REPORT</span></div>
+ <div class="feature-copy"><div class="feature-kicker">產業分析　/　TAC 深度專題</div><h2>黃仁勳風暴：私人風波如何牽動 NVIDIA 與美中科技戰</h2><p>從 CEO 風險、歷史股價事件研究、川普與華府態度、華爾街估值到美中科技政策，拆解 NVIDIA 面臨的真正風險。</p>
+ <div class="tags"><span class="tag">黃仁勳</span><span class="tag">NVIDIA</span><span class="tag">企業治理</span><span class="tag">美中科技戰</span><span class="tag">AI晶片</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.09</span>
+ <a class="read-link" href="/research/jensen-huang-nvidia-governance-2026.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
+<article class="featured article" data-category="美股" data-search="美國期中選舉 × 美股投資機會 美股 從國會權力版圖與政策制衡出發，解析美國政治局勢變化對市場、產業及投資布局的可能影響。 美國期中選舉 國會權力 美股策略">
+ <div class="feature-art" style="background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/United_States_Capitol_-_west_front_edit.jpg/1280px-United_States_Capitol_-_west_front_edit.jpg')"><span class="art-label">TAC SPECIAL REPORT</span></div>
+ <div class="feature-copy"><div class="feature-kicker">美股　/　TAC 深度專題</div><h2>美國期中選舉 × 美股投資機會</h2><p>從國會權力版圖與政策制衡出發，解析美國政治局勢變化對市場、產業及投資布局的可能影響。</p>
+ <div class="tags"><span class="tag">美國期中選舉</span><span class="tag">國會權力</span><span class="tag">美股策略</span></div><div class="feature-bottom"><span class="date-meta">發布日期　2026.11.05</span>
+ <a class="read-link" href="/research/us-midterm-divided-government-2026.html" target="_blank" rel="noopener">閱讀完整專題 <span>↗</span></a></div></div></article>
  <!-- TAC_AUTO_ARTICLES_END -->
  <div class="empty" id="empty">目前沒有符合條件的專題，請調整關鍵字或分類。</div><div class="archive-foot"><span>RESEARCH ARCHIVE　·　TAC 投資早報</span><span>索引由已發布的 research/*.html 專題自動產生</span></div>
 </main>
