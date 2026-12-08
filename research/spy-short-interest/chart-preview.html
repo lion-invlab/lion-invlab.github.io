@@ -92,7 +92,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
      }}
     },
     scales:{
-     x:{type:'linear',grid:{color:'#edf0f4'},ticks:{maxTicksLimit:9,callback:v=>String(fmtDate(dateOf(v))).slice(0,7)}},
+     x:{type:'linear',grid:{color:'#edf0f4'},ticks:{maxTicksLimit:9,callback:v=>{const d=dateOf(v);return d.getUTCFullYear()+'/'+String(d.getUTCMonth()+1).padStart(2,'0');}}},
      yRatio:{type:'linear',position:'left',title:{display:true,text:'空頭未平倉比例（%）',color:'#b8202f'},ticks:{callback:v=>v.toFixed(0)+'%'},grid:{color:'#edf0f4'}},
      yNav:{type:'linear',position:'right',title:{display:true,text:'SPY NAV（美元）',color:'#294a70'},grid:{drawOnChartArea:false},ticks:{callback:v=>'$'+v.toFixed(0)}}
     }
