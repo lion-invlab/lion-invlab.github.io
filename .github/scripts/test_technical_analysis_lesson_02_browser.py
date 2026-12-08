@@ -30,6 +30,8 @@ with sync_playwright() as p:
             record(f"{lesson}_{label}_http_200", response is not None and response.status == 200, response.status if response else None)
             record(f"{lesson}_{label}_title", page.title().startswith(expected_title), page.title())
             record(f"{lesson}_{label}_h1", page.locator("h1").count() == 1 and page.locator("h1").inner_text().strip() == expected_title)
+            unit_count = page.locator(".tag").evaluate_all("(els) => els.filter(e => /^UNIT 0[1-7] ·/.test(e.innerText.trim())).length")
+            record(f"{lesson}_{label}_seven_teaching_units", unit_count == 7, unit_count)
             quizzes = page.locator(".quiz")
             record(f"{lesson}_{label}_five_quizzes", quizzes.count() == 5, quizzes.count())
             record(f"{lesson}_{label}_four_options_each", all(quizzes.nth(i).locator("button").count() == 4 for i in range(quizzes.count())))
