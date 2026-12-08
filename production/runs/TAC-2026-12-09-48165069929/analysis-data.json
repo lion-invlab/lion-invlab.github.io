@@ -96,20 +96,6 @@
   ],
   "headlines": [
     {
-      "title": "美股收盤反彈，科技股回穩但市場漲勢仍不均",
-      "source": "Associated Press",
-      "url": "https://apnews.com/article/b144145fdb7bc332a6b5bb1b7820dd50",
-      "published_at": "2026-12-08",
-      "published_at_taipei": "2026-12-08",
-      "source_timezone": "DATE_ONLY",
-      "publication_time_precision": "DATE_ONLY",
-      "checked_at": "2026-12-09T05:48:00+08:00",
-      "category": "美股市場",
-      "summary": "AP收盤報導指出，大型科技股回穩帶動美股主要指數反彈；但漲勢集中於大型股，市場廣度仍不平均。原文未提供精確發布時刻，本項保留日期精度；其內容為12月8日美股收盤報導，對應現金市場16:00 ET收盤。",
-      "verification_status": "VERIFIED",
-      "window_note": "Publisher supplied date but not clock time; the article is explicitly a 12/8 U.S. market-close wrap, whose close occurred at 16:00 ET (05:00 Taipei on 12/9), before the 05:25 cutoff."
-    },
-    {
       "title": "AP NewsCast：Tesla與SpaceX未能就合併條件達成一致",
       "source": "Associated Press NewsCast",
       "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-9-am-est-22",
@@ -216,6 +202,18 @@
       "checked_at": "2026-12-09T05:48:00+08:00",
       "category": "AI治理／政策",
       "summary": "英國首相與OpenAI執行長就國際AI安全保障進行討論，顯示模型安全、跨境治理與監管協調持續升溫。此為政策對話，尚非已生效的監管規則，對產業的直接成本影響仍待後續制度化。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "AP NewsCast：市場預期聯準會本週升息，決策焦點轉向後續利率路徑",
+      "source": "Associated Press NewsCast",
+      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+      "published_at": "2026-12-08T10:00:00-05:00",
+      "published_at_taipei": "2026-12-08T23:00:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-09T05:48:00+08:00",
+      "category": "貨幣政策",
+      "summary": "AP NewsCast指出，市場普遍預期聯準會本週調升政策利率25個基點。投資人更關注點陣圖、聲明與主席記者會對2027年利率路徑的指引；本Run不引用未經當期核實的FedWatch機率。",
       "verification_status": "VERIFIED"
     }
   ],
