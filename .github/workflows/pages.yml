@@ -69,7 +69,7 @@ jobs:
           preview=lock.get("preview_path")
           assert preview and blob(preview) == lock.get("preview_git_blob_sha"), "preview blob SHA differs from approved lock"
           html=Path("index.html").read_text(encoding="utf-8")
-          assert re.search(r"<title>\\s*TAC 投資早報[｜|]\\s*"+re.escape(date.replace("-","/"))+r"\\s*</title>",html), "homepage title date differs from publication lock"
+          assert re.search(r"<title>\s*TAC 投資早報[｜|]\s*"+re.escape(date.replace("-","/"))+r"\s*</title>",html), "homepage title date differs from publication lock"
           print(f"PASS: approved TAC publication lock verified for {date}")
           PY
 

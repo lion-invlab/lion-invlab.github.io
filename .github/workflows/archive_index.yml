@@ -49,7 +49,7 @@ jobs:
           assert blob("index.html") == lock.get("index_git_blob_sha"), "deployed homepage differs from approved lock"
           assert blob(lock.get("preview_path","")) == lock.get("preview_git_blob_sha"), "approved preview SHA mismatch"
           html=Path("index.html").read_text(encoding="utf-8")
-          assert re.search(r"<title>\\s*TAC 投資早報[｜|]\\s*"+re.escape(date.replace("-","/"))+r"\\s*</title>",html), "deployed homepage date mismatch"
+          assert re.search(r"<title>\s*TAC 投資早報[｜|]\s*"+re.escape(date.replace("-","/"))+r"\s*</title>",html), "deployed homepage date mismatch"
           print(f"PASS: archive authorized for approved TAC publication {date}")
           PY
 
