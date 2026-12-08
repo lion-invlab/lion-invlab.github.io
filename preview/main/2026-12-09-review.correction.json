@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "record_type": "TAC_REVIEW_ONLY_CORRECTIONS",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "report_date": "2026-12-09",
+  "recorded_at_taipei": "2026-12-09T06:28:00+08:00",
+  "scope": "review.html and preview/main/2026-12-09-review.html only; Stage 3 outputs and data/calendar/weeks/2026-W50.json unchanged",
+  "fedwatch": {
+    "meeting_taipei": "2026-12-10T03:00:00+08:00",
+    "update_time_taipei": "2026-12-09T05:55:01+08:00",
+    "probabilities": {
+      "4.00-4.25": 98.9,
+      "4.25-4.50": 1.1
+    },
+    "evidence": "User-provided Investing.com Fed Rate Monitor screenshot",
+    "displayed_as": "Native probability distribution card based on the supplied screenshot values"
+  },
+  "economic_actuals": [
+    {
+      "event_id": "w50-jp-gdp-q3-2026",
+      "actual": "-0.2% q/q; -0.8% annualized",
+      "source": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/gaiyou2632.pdf"
+    },
+    {
+      "event_id": "w50-us-productivity-q3-2026",
+      "actual": "Nonfarm productivity +4.9%; unit labor costs -2.0%; manufacturing productivity -0.5%; manufacturing unit labor costs +4.1%",
+      "source": "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
+    }
+  ],
+  "earnings_actuals": [
+    {
+      "ticker": "SNPS",
+      "eps": "GAAP $0.84; Non-GAAP $4.42",
+      "revenue": "$2.612B",
+      "source": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm"
+    },
+    {
+      "ticker": "CASY",
+      "eps": "$5.95",
+      "revenue": "$5.879B",
+      "source": "https://ivpressonline.marketminute.com/article/bizwire-2026-12-8-caseys-announces-second-quarter-results"
+    },
+    {
+      "ticker": "LULU",
+      "eps": "$1.74",
+      "revenue": "$2.343B",
+      "source": "https://corporate.lululemon.com/newsroom/press-releases/2026/12-08-2026-210549350"
+    },
+    {
+      "ticker": "TOL",
+      "eps": "$4.11",
+      "revenue": "$3.55B home sales revenue",
+      "source": "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-10312026x8kexh991.htm",
+      "consensus_comparison": "Not stated; no beat/miss conclusion"
+    },
+    {
+      "ticker": "AZO",
+      "eps": "$37.51",
+      "revenue": "$4.962B",
+      "source": "https://about.autozone.com/news-releases/news-release-details/autozone-1st-quarter-total-company-same-store-sales-increase-37"
+    }
+  ],
+  "factset": {
+    "as_of": "2026-12-04",
+    "q3_reporting_pct": 99,
+    "eps_beat_pct": 85,
+    "revenue_beat_pct": 75,
+    "q4_eps_growth_estimate_pct": 29.5,
+    "q4_revenue_growth_estimate_pct": 14.5,
+    "forward_pe": 17.5,
+    "q4_bottom_up_eps_estimate_2026_11_30": 95.05,
+    "revision_since_2026_09_30_pct": 1.6,
+    "sources": [
+      "https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf",
+      "https://insight.factset.com/analysts-continue-to-increase-eps-estimates-for-sp-500-companies-for-q4"
+    ]
+  },
+  "key_levels": {
+    "formula": "P=(H+L+C)/3; S1=2P-H; R1=2P-L",
+    "trading_date": "2026-12-08",
+    "levels": {
+      "S&P 500 (SPX)": {
+        "S1": 7217.85,
+        "P": 7243.97,
+        "R1": 7283.06
+      },
+      "Russell 2000 (RUT)": {
+        "S1": 2701.33,
+        "P": 2717.13,
+        "R1": 2732.51
+      },
+      "PHLX Semiconductor (SOX)": {
+        "S1": 8816.5,
+        "P": 8968.9,
+        "R1": 9086.2
+      },
+      "Dow Jones Industrial Average (DJI)": {
+        "S1": 50410.21,
+        "P": 50590.78,
+        "R1": 50919.0
+      },
+      "Nasdaq Composite (IXIC)": {
+        "S1": 23857.56,
+        "P": 23972.2,
+        "R1": 24139.81
+      }
+    }
+  },
+  "remaining_limitations": [
+    "公司財報平均市場共識未逐項完成來源優先序核實；審核版只呈現已核實實際值，不作無證據的 beat/miss 判斷。",
+    "Stage 3 weekly calendar JSON remains unchanged by design."
+  ],
+  "html_sha256": "8c83f7ae86582492ab1dd5245d327c9798714cc70df2aa4d626dcc66f2d05e75"
+}
