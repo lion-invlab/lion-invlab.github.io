@@ -30,6 +30,29 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
+      - name: Verify approved TAC homepage publication lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          lock=json.loads(Path("production/config/homepage-publication-lock.json").read_text(encoding="utf-8"))
+          assert lock.get("status") == "APPROVED_PUBLICATION", "homepage publication lock is not approved"
+          date=lock.get("report_date")
+          marker=f"[publish-tac-report:{date}]"
+          assert lock.get("commit_marker") == marker, "publication marker/date mismatch"
+          message=subprocess.check_output(["git","log","-1","--format=%B"],text=True)
+          assert marker in message, "deployed commit lacks exact publication marker"
+          def blob(path):
+              return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],text=True).strip()
+          assert blob("index.html") == lock.get("index_git_blob_sha"), "deployed homepage differs from approved lock"
+          assert blob(lock.get("preview_path","")) == lock.get("preview_git_blob_sha"), "approved preview SHA mismatch"
+          html=Path("index.html").read_text(encoding="utf-8")
+          assert re.search(r"<title>\\s*TAC 投資早報[｜|]\\s*"+re.escape(date.replace("-","/"))+r"\\s*</title>",html), "deployed homepage date mismatch"
+          print(f"PASS: archive authorized for approved TAC publication {date}")
+          PY
+
       - name: Capture report snapshot and date
         id: snapshot
         shell: bash

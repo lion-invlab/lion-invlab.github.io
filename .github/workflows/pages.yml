@@ -48,6 +48,31 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Verify approved TAC homepage publication lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          lock=json.loads(Path("production/config/homepage-publication-lock.json").read_text(encoding="utf-8"))
+          assert lock.get("status") == "APPROVED_PUBLICATION", "homepage publication lock is not approved"
+          date=lock.get("report_date")
+          assert date and lock.get("index_path") == "index.html", "publication lock identity/path invalid"
+          marker=f"[publish-tac-report:{date}]"
+          assert lock.get("commit_marker") == marker, "publication marker does not match report date"
+          message=subprocess.check_output(["git","log","-1","--format=%B"],text=True)
+          assert marker in message, "approved publication commit marker missing from HEAD commit"
+          def blob(path):
+              return subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],text=True).strip()
+          assert blob("index.html") == lock.get("index_git_blob_sha"), "homepage blob SHA differs from approved lock"
+          preview=lock.get("preview_path")
+          assert preview and blob(preview) == lock.get("preview_git_blob_sha"), "preview blob SHA differs from approved lock"
+          html=Path("index.html").read_text(encoding="utf-8")
+          assert re.search(r"<title>\\s*TAC 投資早報[｜|]\\s*"+re.escape(date.replace("-","/"))+r"\\s*</title>",html), "homepage title date differs from publication lock"
+          print(f"PASS: approved TAC publication lock verified for {date}")
+          PY
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

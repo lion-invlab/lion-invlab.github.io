@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-08",
+  "report_date": "2026-12-09",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-08-47924168371",
-  "preview_path": "preview/main/2026-12-08-review.html",
-  "preview_git_blob_sha": "c1a63296a79983cd207554ca9d63e0be8f727e82",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "preview_path": "preview/main/2026-12-09-review.html",
+  "preview_git_blob_sha": "3d3c808aca7d9931f0442d4fdc8e65077b9fad7c",
   "index_path": "index.html",
-  "index_git_blob_sha": "98a5d07518a5341540b113fde369fdeadaaa4f50",
-  "commit_marker": "[publish-tac-report:2026-12-08]",
+  "index_git_blob_sha": "a12865db65acc3f76a92fb62c3ba31994a598153",
+  "commit_marker": "[publish-tac-report:2026-12-09]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-08",
-    "evidence": "User explicitly instructed: 「不用管 我說上傳就是上傳」, confirming direct authorization to publish the exact 2026-12-08 Main preview edition to the official homepage."
+    "approved_at": "2026-12-09",
+    "evidence": "User explicitly instructed: 「12/9早報審核版可以成為正式版 請上傳首頁」, authorizing publication of the exact 2026-12-09 Main preview edition."
   },
   "prior_homepage": {
-    "report_date": "2026-12-07",
-    "git_blob_sha": "a438709ab2f43f08c8857167bd9bfb5a08d97a0c",
-    "archived_path": "history/index_2026-12-07.html",
+    "report_date": "2026-12-08",
+    "git_blob_sha": "98a5d07518a5341540b113fde369fdeadaaa4f50",
+    "archived_path": "history/index_2026-12-08.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-08-review.html; only the visible review-state wording is changed to formal-publication wording. Stage 2 remains PARTIAL (42/44 market data rows PENDING; MOVE and Fear & Greed are backup-verified only). Stage 5 remains PARTIAL; CME FedWatch is TOOL_READ_FAILURE and Fear & Greed 32 is from a backup historical page, not CNN's current dashboard. These disclosures remain visible. No QA or data status has been promoted to PASS."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-09-review.html using the established 2026-12-08 publication transformation for visible top warning/status labels only. Stage 5 remains PARTIAL; current FedWatch probabilities remain TOOL_READ_FAILURE and W50 calendar actuals / TOL-AZO earnings status require calendar DB update. Preserve all unverified-data and source limitations; no QA or data status is promoted to PASS."
 }
