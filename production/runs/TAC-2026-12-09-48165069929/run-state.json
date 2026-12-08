@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 19,
+  "state_version": 23,
   "run_id": "TAC-2026-12-09-48165069929",
   "report_date": "2026-12-09",
   "production_date": "2026-12-09",
@@ -8,9 +8,9 @@
   "main_commit_sha": "3fd238e8e1cc4e611be993530a3be655bd28fe03",
   "workflow_run_id": "48165069929",
   "created_at": "2026-12-08T21:26:04.634434Z",
-  "updated_at": "2026-12-08T21:57:27.964422Z",
-  "current_stage": "STAGE_5",
-  "last_passed_stage": "STAGE_4",
+  "updated_at": "2026-12-08T21:59:55.662450Z",
+  "current_stage": "STAGE_4",
+  "last_passed_stage": "STAGE_3",
   "overall_status": "RUNNING",
   "stages": {
     "STAGE_1": {
@@ -50,19 +50,19 @@
       "lease_expires_at": null
     },
     "STAGE_4": {
-      "status": "PASS",
-      "attempt": 3,
-      "started_at": "2026-12-08T21:57:25.876330Z",
-      "completed_at": "2026-12-08T21:57:27.964422Z",
-      "input_sha256": "ac1e7b23b1e85f42973dd14956e67e3c5adb538f7444c789e669497b3daa06df",
-      "output_sha256": "e78e39871c712c79de95e5ec651ee1892a62c829426cca538b1ded80700d4bd6",
-      "receipt_path": "production/runs/TAC-2026-12-09-48165069929/stage4-analysis-receipt.json",
+      "status": "SUBMITTED",
+      "attempt": 4,
+      "started_at": "2026-12-08T21:59:55.662339Z",
+      "completed_at": "2026-12-08T21:59:55.662450Z",
+      "input_sha256": null,
+      "output_sha256": "17acda437e114ad331e094d0fba15cbea9f2c38a296d3a5e7b7f9ac62e73afbf",
+      "receipt_path": "production/runs/TAC-2026-12-09-48165069929/stage4-editorial-content.json",
       "error_code": null,
       "lease_owner": null,
       "lease_expires_at": null
     },
     "STAGE_5": {
-      "status": "READY",
+      "status": "NOT_STARTED",
       "attempt": 0,
       "started_at": null,
       "completed_at": null,
@@ -102,6 +102,14 @@
       "replacement_artifact_sha256": "ac1e7b23b1e85f42973dd14956e67e3c5adb538f7444c789e669497b3daa06df",
       "archived_receipt_path": "production/runs/TAC-2026-12-09-48165069929/stage4-revisions/revision-002.json",
       "created_at": "2026-12-08T21:57:25.875934Z"
+    },
+    {
+      "stage": "STAGE_4",
+      "revision": 3,
+      "previous_artifact_sha256": "ac1e7b23b1e85f42973dd14956e67e3c5adb538f7444c789e669497b3daa06df",
+      "replacement_artifact_sha256": "17acda437e114ad331e094d0fba15cbea9f2c38a296d3a5e7b7f9ac62e73afbf",
+      "archived_receipt_path": "production/runs/TAC-2026-12-09-48165069929/stage4-revisions/revision-003.json",
+      "created_at": "2026-12-08T21:59:55.661829Z"
     }
   ]
 }
