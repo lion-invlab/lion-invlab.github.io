@@ -96,10 +96,8 @@ def main():
     generated_count = len(re.findall(r'<article class="featured article"', generated_region))
     if generated_count != len(articles):
         raise SystemExit(f"Generated card count mismatch: expected {len(articles)}, found {generated_count}.")
-    if '<b id="archive-total">' not in html:
-        raise SystemExit("Archive total target missing.")
-    html = re.sub(r'<b id="archive-total">\d+</b>',
-                  f'<b id="archive-total">{len(articles):02d}</b>', html)
+    # The current index layout no longer renders a separate archive-total
+    # counter; do not fail generation when that legacy target is absent.
     INDEX.write_text(html, encoding="utf-8")
     print(f"Generated {len(articles)} published TAC research article(s).")
 
