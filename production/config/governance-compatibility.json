@@ -732,9 +732,9 @@
         {
           "path": "production/runner/run_stage5.py",
           "from_blob_sha": "d5d913716f8be977fd4c198ec3543b77a61bff95",
-          "to_blob_sha": "edf7f13de6ae8a840e0225b130688297f0f8311f",
+          "to_blob_sha": "4580af94fe30f6a33186c51bdd954e35832ef535",
           "scope": "STAGE_5_ONLY",
-          "reason": "For this exact Run, rebuild the verification manifest from frozen same-Run observations before receipt QA, and map four fully labeled Stage 4 weekday core-observation records from the details field into the four mother slots. Reject malformed or non-four-record input. No market recapture, evidence mutation, status promotion, QA threshold change, Stage 1-4 rewrite, Stage 6 change, or homepage publication."
+          "reason": "Record the exact same-Run Stage 5 runner successor as one net baseline-to-final transition. The first approved change rebuilds the verification manifest from frozen observations and maps four fully labeled weekday core-observation records into mother slots; the second synchronizes the pending-aware interaction adapter with the approved smoke script's source-return block. All existing Stage 5 QA and source checks remain mandatory; no Stage 1–4 evidence, Stage 6 code, market data, or homepage publication is changed."
         },
         {
           "path": "production/runner/interaction_smoke.mjs",
@@ -742,13 +742,6 @@
           "to_blob_sha": "9f3aa46eb806914c8c639c6033a5370b4a874eae",
           "scope": "STAGE_5_ONLY",
           "reason": "Correct the Stage 5 interaction source-class allowlist to recognize a Reuters article carried by Fidelity syndication and Focus Taiwan/Central News Agency attribution. The check still requires exact URL equality with the Stage 4 record, HTTPS, an exact approved hostname, and matching source attribution. No editorial content, source URL, QA threshold, Stage 1-4 evidence, Stage 6 code, or publication path is changed."
-        },
-        {
-          "path": "production/runner/run_stage5.py",
-          "from_blob_sha": "edf7f13de6ae8a840e0225b130688297f0f8311f",
-          "to_blob_sha": "4580af94fe30f6a33186c51bdd954e35832ef535",
-          "scope": "STAGE_5_ONLY",
-          "reason": "Synchronize the pending-aware interaction smoke adapter's exact source-return block with the current approved smoke script, preserving Reuters/Fidelity and Focus Taiwan/CNA allowlist entries while adding the adapter's existing OECD handling. This fixes the adapter preflight ValueError before interaction QA; no QA threshold, Stage 1-4 evidence, market data, Stage 6 code, or homepage publication is changed."
         }
       ],
       "approval": {
