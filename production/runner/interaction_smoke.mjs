@@ -222,11 +222,16 @@ try {
         ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
         || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
           && source.includes("marketscreener"))
+        || ((host === "fidelity.com" || host.endsWith(".fidelity.com"))
+          && source.includes("fidelity"))
       );
+      const focusTaiwanCna = (host === "focustaiwan.tw" || host.endsWith(".focustaiwan.tw"))
+        && source.includes("focus taiwan") && source.includes("中央社");
       const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
         && source === "marketwatch";
       return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;
+        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+        || focusTaiwanCna || marketWatchOriginal;
     } catch { return false; }
   };
   if (!focusLinks.every((url, index) =>
