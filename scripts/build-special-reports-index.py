@@ -98,7 +98,7 @@ def main():
         raise SystemExit(f"Generated card count mismatch: expected {len(articles)}, found {generated_count}.")
     counter_pattern = re.compile(r'(<b id="archive-total">)\d+(</b>)')
     html, counter_updates = counter_pattern.subn(
-        lambda _: rf"\g<1>{len(articles):02d}\g<2>", html, count=1
+        lambda match: f"{match.group(1)}{len(articles):02d}{match.group(2)}", html, count=1
     )
     if counter_updates != 1:
         raise SystemExit("Archive total target missing or duplicated.")
