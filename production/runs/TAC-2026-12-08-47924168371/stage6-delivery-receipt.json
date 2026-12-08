@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-08-47924168371",
+  "report_date": "2026-12-08",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-08-47924168371",
+      "baseline_commit_sha": "22481eae6ebf7005bc958422772970feba88e11a",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/runner/build_market_source_verification_manifest.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/test_production_workflow_structure.py",
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "df338c93b429b3af65755dc32de04c46defc2c00",
+          "to": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03",
+          "to": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10"
+        },
+        "production/runner/build_market_source_verification_manifest.py": {
+          "from": "c24b0c1a5a03ab707c660805c2ca80b8ff3a8862",
+          "to": "7080c6b86d595110d5929fca28e058edf5a777fd"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "d5d913716f8be977fd4c198ec3543b77a61bff95",
+          "to": "4580af94fe30f6a33186c51bdd954e35832ef535"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167",
+          "to": "9f3aa46eb806914c8c639c6033a5370b4a874eae"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae",
+          "to": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-08",
+        "evidence": "The owner explicitly approved this exact Run's single-file STAGE_5_ONLY governance compatibility entry on 2026-12-08. Authorization is limited to the exact baseline-to-successor SHA transition for production/runner/validate_chatgpt_web_observations.py. Stage 1–4 evidence remains immutable; no Stage 2 recapture or status promotion, no QA waiver, no Stage 6 code authorization, no formal homepage publication, no schedule change, and no Simulation modification. The owner explicitly authorized on 2026-12-08 the exact workflow blob transition from a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae to 8ae0a5362ad7ed507de876aeb8502c1a4d9be968 under STAGE_5_ONLY. Authorization is limited to this exact Run and the workflow's Stage 4 same-Run amendment handoff; it does not authorize schedule, evidence, QA threshold, Stage 6, homepage, or Simulation changes. The owner authorized automatic continuation of this exact Run; this narrowly scoped Stage 5-only runner repair regenerates the derived manifest from frozen same-Run observations before the existing unchanged receipt QA. The owner authorized automatic continuation of this exact Run and the minimal Stage 5-only repair after QA identified four explicit weekday core-observation records submitted in details while points was empty. The repair maps only those fully labeled same-Run records into the four mother slots and rejects incomplete or non-four-record input; it does not rewrite Stage 4 content or relax QA. The owner authorized continuation of this exact Run after Stage 5 identified a false-negative in the focus-news source-class allowlist. This exact STAGE_5_ONLY adapter update accepts only Reuters-attributed Fidelity syndication and Focus Taiwan/CNA attribution with matching exact host and Stage 4 URL; it does not waive source validation or alter Stage 1–4 evidence. The owner authorized this exact Stage 5-only compatibility repair after attempt 4 logs proved the pending-aware adapter rejected the approved interaction smoke script's expanded source-return block before interaction QA could run. The adapter now matches the exact current source block and retains all source-attribution and URL checks."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "22481eae6ebf7005bc958422772970feba88e11a"
+  },
+  "payload_commit_sha": "dcd1ed37c5e181e09d4b765535c427253c4688bf",
+  "pages_deployment_commit_sha": "dcd1ed37c5e181e09d4b765535c427253c4688bf",
+  "final_receipt_commit_sha": "516bccec8e1ce064b702b25de1a1feba5df4391d",
+  "pages_workflow_run_id": 47952650174,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-08-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3",
+  "qa_sha256": "cb5b8084065312b9d192468b1be741c69c8259d15ed21c623da6070c8c351ffa",
+  "delivery_receipt_sha256": "d9e41468e79f25384089cedf0ed2cc6857b745100aeba723809c78f056111077",
+  "delivered_at_utc": "2026-12-08T00:20:25.381810+00:00",
+  "overall_status": "PARTIAL"
+}
