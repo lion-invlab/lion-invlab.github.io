@@ -20,18 +20,22 @@
       "importance": "HIGH"
     },
     {
-      "title": "FOMC進入決策日，市場主流預期升息25個基點",
-      "source": "Associated Press NewsCast",
-      "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
-      "published_at": "2026-12-08T10:00:00-05:00",
-      "published_at_taipei": "2026-12-08T23:00:00+08:00",
+      "title": "FOMC 12月會議進入決策日，政策聲明與主席記者會將於台灣12/10凌晨公布",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "published_at": null,
+      "publication_time_precision": "OFFICIAL_EVENT_SCHEDULE",
+      "event_at": "2026-12-09T14:00:00-05:00",
+      "event_at_taipei": "2026-12-10T03:00:00+08:00",
+      "press_conference_at": "2026-12-09T14:30:00-05:00",
+      "press_conference_at_taipei": "2026-12-10T03:30:00+08:00",
       "source_timezone": "America/New_York (EST, UTC-5)",
       "checked_at": "2026-12-09T05:48:00+08:00",
       "category": "貨幣政策",
-      "summary": "AP NewsCast報導，市場普遍預期聯準會本週將調升政策利率；12月會議決策聲明排定美東12月9日14:00公布，主席記者會於14:30舉行。當前政策區間為3.75%至4.00%；本Run未取得可供正式引用的當期FedWatch機率，因此不提供維持、升息或降息百分比。",
-      "supporting_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "verification_status": "VERIFIED",
-      "importance": "HIGH"
+      "importance": "HIGH",
+      "summary": "聯準會於12月8日至9日召開政策會議，聲明預定美東12月9日14:00公布，主席記者會14:30舉行。市場對25個基點升息的預期另有Reuters與AP報導佐證；本Run未取得可正式引用的當期FedWatch機率，因此不提供維持、升息或降息百分比。",
+      "supporting_source_url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
+      "verification_status": "VERIFIED"
     },
     {
       "title": "荷姆茲海峽航運風險升高，原油供應溢價重新受到關注",
@@ -1639,7 +1643,13 @@
           "checked_at": "2026-12-09T05:48:00+08:00"
         },
         {
-          "label": "AP NewsCast｜FOMC政策預期",
+          "label": "Federal Reserve｜FOMC官方會議日程",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "status": "VERIFIED",
+          "checked_at": "2026-12-09T05:48:00+08:00"
+        },
+        {
+          "label": "AP NewsCast｜FOMC政策預期補充報導",
           "url": "https://podscan.fm/podcasts/headline-news-from-the-associated-press/episodes/ap-newscast-10-am-est-25",
           "status": "VERIFIED",
           "published_at": "2026-12-08T10:00:00-05:00",
