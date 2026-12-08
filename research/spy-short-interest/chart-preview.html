@@ -85,7 +85,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
    options:{
     responsive:true,maintainAspectRatio:false,normalized:true,parsing:false,interaction:{mode:'nearest',intersect:false},
     plugins:{
-     legend:{display:false},
+     legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8,boxHeight:8}},
      tooltip:{callbacks:{
       title(items){return items.length?fmtDate(dateOf(items[0].parsed.x)):'';},
       label(ctx){const p=ctx.raw;if(ctx.dataset.yAxisID==='yRatio')return '空頭未平倉比例：'+p.y.toFixed(2)+'%（空單 '+p.shares.toLocaleString('en-US')+' 股／流通 '+p.outstanding.toLocaleString('en-US')+' 股）';return 'SPY NAV：$'+p.y.toFixed(2);}
