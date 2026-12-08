@@ -1,0 +1,68 @@
+from pathlib import Path
+import json
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8765"
+PAGES = {
+    "2A": ("/research/tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html", "K 線型態與市場心理（上）：單根 K 線與雙 K 組合", 1),
+    "2B": ("/research/tac-technical-analysis-lesson-02B-chart-patterns-2026-12-08.html", "K 線型態與市場心理（下）：反轉、整理與突破", 2),
+}
+OUT = Path("artifacts/technical-analysis-lesson-02-browser-qa")
+OUT.mkdir(parents=True, exist_ok=True)
+results, console_errors, page_errors, failed_requests = [], [], [], []
+
+def record(name, ok, detail=None):
+    results.append({"name": name, "status": "PASS" if ok else "FAIL", "detail": detail})
+    if not ok:
+        raise AssertionError(f"{name}: {detail}")
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    for lesson, (path, expected_title, expected_charts) in PAGES.items():
+        for label, width, height in [("desktop1440", 1440, 1000), ("mobile390", 390, 844), ("mobile320", 320, 800)]:
+            context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1,
+                                          is_mobile=label.startswith("mobile"), has_touch=label.startswith("mobile"))
+            page = context.new_page()
+            page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+            page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+            page.on("requestfailed", lambda req: failed_requests.append({"url": req.url, "error": req.failure}))
+            response = page.goto(BASE + path, wait_until="networkidle")
+            record(f"{lesson}_{label}_http_200", response is not None and response.status == 200, response.status if response else None)
+            record(f"{lesson}_{label}_title", page.title().startswith(expected_title), page.title())
+            record(f"{lesson}_{label}_h1", page.locator("h1").count() == 1 and page.locator("h1").inner_text().strip() == expected_title)
+            quizzes = page.locator(".quiz")
+            record(f"{lesson}_{label}_five_quizzes", quizzes.count() == 5, quizzes.count())
+            record(f"{lesson}_{label}_four_options_each", all(quizzes.nth(i).locator("button").count() == 4 for i in range(quizzes.count())))
+            record(f"{lesson}_{label}_five_explanations", quizzes.count() == 5 and all(quizzes.nth(i).locator(".answer").count() == 1 for i in range(quizzes.count())))
+            charts = page.locator(".chart-scroll")
+            record(f"{lesson}_{label}_chart_count", charts.count() == expected_charts, charts.count())
+            record(f"{lesson}_{label}_chart_overflow_contained",
+                   all(page.locator(".chartbox").nth(i).evaluate("(e)=>e.scrollWidth >= e.clientWidth") for i in range(page.locator(".chartbox").count())),
+                   page.locator(".chartbox").count())
+            record(f"{lesson}_{label}_zoom_controls", page.locator(".chart-tools button").count() == expected_charts * 3,
+                   page.locator(".chart-tools button").count())
+            if label == "desktop1440":
+                q = quizzes.first
+                q.locator("button").first.click()
+                record(f"{lesson}_quiz_feedback_after_click", bool(q.locator(".feedback").inner_text().strip()))
+                record(f"{lesson}_quiz_explanation_after_click", q.locator(".answer").is_visible())
+                record(f"{lesson}_quiz_options_disabled", all(q.locator("button").nth(i).is_disabled() for i in range(4)))
+                tools = page.locator(".chart-tools").first
+                before = page.locator(".chart-scroll svg").first.evaluate("(e)=>e.getBoundingClientRect().width")
+                tools.locator("button").nth(1).click()
+                after = page.locator(".chart-scroll svg").first.evaluate("(e)=>e.getBoundingClientRect().width")
+                record(f"{lesson}_zoom_in_changes_chart_width", after > before, {"before": before, "after": after})
+                page.screenshot(path=str(OUT / f"{lesson}-desktop-interactions.png"), full_page=True)
+            overflow = page.evaluate("({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})")
+            record(f"{lesson}_{label}_no_document_horizontal_overflow", overflow["scrollWidth"] <= overflow["width"], overflow)
+            page.screenshot(path=str(OUT / f"{lesson}-{label}.png"), full_page=True)
+            context.close()
+    record("no_console_errors", not console_errors, console_errors)
+    record("no_page_errors", not page_errors, page_errors)
+    record("no_failed_requests", not failed_requests, failed_requests)
+    browser.close()
+
+report = {"status":"PASS","test_count":len(results),"results":results,
+          "console_errors":console_errors,"page_errors":page_errors,"failed_requests":failed_requests}
+(OUT / "qa-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps(report, ensure_ascii=False, indent=2))
