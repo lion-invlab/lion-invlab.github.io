@@ -1,0 +1,10 @@
+{
+  "status": "APPLIED",
+  "source_path": "production/runner/interaction_smoke.mjs",
+  "source_sha256": "dfe9e5bae0d66d68496e5eaaaccec450a29600f1843379735e71e206e6d436f4",
+  "adapter_path": "production/runs/TAC-2026-12-08-47924168371/interaction_smoke_run_adapter.mjs",
+  "adapter_sha256": "5e856ef996d539b2a760da78f7e2cdd8bc6748fa90b20473a34720a93e78a1d2",
+  "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+  "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+  "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
+}

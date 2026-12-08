@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-07",
   "summary": "市場主軸｜AI交易由追逐算力成長，轉向檢驗企業營收、資本支出回收與融資品質；輝達財務內控疑慮、特斯拉與SpaceX合併談判破局，使科技股風險重新集中。\\n\\n核心矛盾｜美國勞動與通膨訊號仍需交叉判讀，聯準會12月8日至9日會議即將公布決策。現行聯邦基金利率目標區間為3.75%–4.00%；本Run的CME FedWatch讀取失敗，升息／維持機率不填入未核實數字。\\n\\n後續觀察｜先看聯準會聲明、點陣圖與主席記者會，再觀察12月10日美國CPI，以及AI企業資本支出、訂單與現金流是否相互匹配；若政策更鷹派或融資條件轉緊，成長股估值壓力可能延續。",
-  "sentiment": "風險趨避升溫，賣壓集中於AI與半導體相關資產；目前較像市場重新評估估值、現金流及融資風險，尚無證據可直接推論為全面性信用危機。MOVE與Fear & Greed僅有備援核實狀態，不能替代完整市場情緒資料。",
+  "sentiment": "風險趨避升溫，賣壓集中於AI與半導體相關資產；目前較像市場重新評估估值、現金流及融資風險，尚無證據可直接推論為全面性信用危機。MOVE與Fear & Greed僅有備援核實狀態，不能替代完整市場情緒資料。；CNN Fear & Greed 採用FGScore備援，分數32",
   "focus_news": [
     {
       "title": "AI疑慮與聯準會決策交疊，科技股成為市場焦點",
@@ -1389,8 +1389,20 @@
         "歐洲央行候任總裁對漸進緊縮的支持屬政策立場表態，不等於央行已作成新的利率決定。地緣政治及主要經濟體政策面，本窗口未取得足以確認為新升級或正式生效措施的原始證據。"
       ],
       "sources": [
-        "https://focustaiwan.tw/business/202612070013",
-        "https://www.reuters.com/business/finance/ecbs-next-boss-de-cos-backs-measured-tightening-2026-12-07/"
+        {
+          "label": "Focus Taiwan（中央社）",
+          "url": "https://focustaiwan.tw/business/202612070013",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07T17:26:00+08:00",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/finance/ecbs-next-boss-de-cos-backs-measured-tightening-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        }
       ]
     },
     "policy_industry": {
@@ -1399,10 +1411,34 @@
         "BIS指出，AI大型業者及其他AI企業的信用違約交換利差已較非AI企業更明顯擴大，反映市場開始區分企業現金流與融資能力。若雲端業者資本支出持續增加，但訂單、使用率與自由現金流未同步改善，晶片、伺服器及資料中心供應鏈將面臨估值與融資成本雙重壓力。"
       ],
       "sources": [
-        "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
-        "https://www.reuters.com/business/media-telecom/tesla-spacex-end-merger-talks-2026-12-07/",
-        "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/",
-        "https://focustaiwan.tw/business/202612070013"
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/media-telecom/tesla-spacex-end-merger-talks-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Focus Taiwan（中央社）",
+          "url": "https://focustaiwan.tw/business/202612070013",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07T17:26:00+08:00",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        }
       ]
     },
     "macro": {
@@ -1418,19 +1454,56 @@
           "published_at": "2026-10-28T14:00:00-04:00",
           "checked_at": "2026-12-08T06:43:39+08:00"
         },
-        "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary"
+        {
+          "label": "Kiplinger",
+          "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07T18:24:38.770Z",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        }
       ]
     },
     "markets": {
       "paragraphs": [
         "Reuters與AP的收盤報導均指出，週一美股主要指數走弱，壓力集中在AI相關科技與半導體；市場反應不只來自單一企業消息，而是同時重新評估資本支出回收、公司治理、晶片監管及政策利率。由於本Run Stage 2最終狀態為42項PENDING、2項BACKUP_VERIFIED，未核實的行情數字不作為本段分析依據。",
-        "目前僅MOVE 94.25（上升4.22%）及Fear & Greed 32（Fear）取得備援核實；Fear & Greed來自備援歷史頁，並非CNN官方當前儀表板。FedWatch讀取失敗，VIX及其他主要市場資料仍待Stage 5依凍結收據稽核，不能據此宣稱市場波動或信用壓力已全面擴散。"
+        "目前僅MOVE 94.25（上升4.22%）及Fear & Greed 32（Fear）取得備援核實；Fear & Greed來自備援歷史頁，並非CNN官方當前儀表板。FedWatch讀取失敗，VIX及其他主要市場資料仍待Stage 5依凍結收據稽核，不能據此宣稱市場波動或信用壓力已全面擴散。；CNN Fear & Greed 採用FGScore備援，分數32"
       ],
       "sources": [
-        "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
-        "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b",
-        "https://m.cnyes.com/news/id/6683755",
-        "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/"
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "鉅亨網",
+          "url": "https://m.cnyes.com/news/id/6683755",
+          "status": "VERIFIED",
+          "published_at": "2026-12-08T05:48:00+08:00",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-08T06:22:47.154000+08:00"
+        }
       ]
     },
     "strategy": {
@@ -1439,8 +1512,20 @@
         "後續若CPI未再加速、聯準會指引未較市場預期更鷹派，且雲端業者資本支出能由訂單、使用率及現金流支持，再分批評估品質型科技與供應鏈配置；若通膨再升、長端利率續揚，或企業融資成本與信用利差同步惡化，應延後加碼並提高流動性。若主要客戶下修資本支出且供應商現金流無法覆蓋投資承諾，則重新降低高Beta與槓桿曝險。"
       ],
       "sources": [
-        "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/",
-        "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-07",
+          "checked_at": "2026-12-08T06:43:39+08:00"
+        },
         {
           "label": "Federal Reserve｜2026年10月FOMC聲明",
           "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf#page=1",
@@ -1461,34 +1546,16 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "note": "本窗口內未取得新的美國重大行政命令或已生效政策；聯準會12月會議屬既定貨幣政策決策，非新政治措施。"
-      },
-      {
-        "domain": "us_china",
-        "note": "未取得本窗口內新的美中正式政策協議或已生效制裁；既有晶片出口管制仍須與新提案及政治表態分開。"
-      },
-      {
-        "domain": "geopolitics",
-        "note": "本窗口內未取得可確認已升級、且具直接市場影響的新軍事或地緣政治行動；不以未核實傳聞補足。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "note": "台灣經濟部正在檢討高階晶片與高科技產品出口管制，並與美方合作防止第三地轉運；目前是研議與諮商，尚非已公布生效的新禁令。"
-      },
-      {
-        "domain": "major_economies",
-        "note": "歐洲央行候任總裁支持漸進緊縮屬政策立場表態，並非新的ECB利率決策；本窗口未取得其他主要經濟體新重大政治決策。"
-      },
-      {
-        "domain": "energy_resources",
-        "note": "本窗口內未取得新的重大能源供應政策或戰略資源管制措施；不把既有能源價格波動誤寫為新政策事件。"
-      }
-    ],
     "findings": [],
-    "no_material_change_note": "本窗口內未找到可確認為新公布且已生效的重大政治決策、制裁或出口禁令。台灣出口管制擴大仍在研議，歐洲央行候任總裁的言論屬政策立場，均未構成新生效政策；因此本日政治掃描不觸發三情境分析。"
+    "no_material_change_note": "本窗口內未找到可確認為新公布且已生效的重大政治決策、制裁或出口禁令。台灣出口管制擴大仍在研議，歐洲央行候任總裁的言論屬政策立場，均未構成新生效政策；因此本日政治掃描不觸發三情境分析。",
+    "domain_notes": {
+      "us_policy": "本窗口內未取得新的美國重大行政命令或已生效政策；聯準會12月會議屬既定貨幣政策決策，非新政治措施。",
+      "us_china": "未取得本窗口內新的美中正式政策協議或已生效制裁；既有晶片出口管制仍須與新提案及政治表態分開。",
+      "geopolitics": "本窗口內未取得可確認已升級、且具直接市場影響的新軍事或地緣政治行動；不以未核實傳聞補足。",
+      "trade_sanctions": "台灣經濟部正在檢討高階晶片與高科技產品出口管制，並與美方合作防止第三地轉運；目前是研議與諮商，尚非已公布生效的新禁令。",
+      "major_economies": "歐洲央行候任總裁支持漸進緊縮屬政策立場表態，並非新的ECB利率決策；本窗口未取得其他主要經濟體新重大政治決策。",
+      "energy_resources": "本窗口內未取得新的重大能源供應政策或戰略資源管制措施；不把既有能源價格波動誤寫為新政策事件。"
+    }
   },
   "news_window": {},
   "run_metadata": {
