@@ -785,6 +785,15 @@ def main():
             or handoff_stage2_doc.get("report_date")!=report_date
             or handoff_stage2_doc.get("trading_date")!=context["trading_date"]):
         raise SystemExit("Stage 5 received a missing or mismatched Stage 2 handoff receipt")
+    # Rebuild the manifest from this exact Run's frozen browser observations before QA.
+    # The capture handoff can contain a manifest produced before the final browser bundle
+    # was committed; Stage 5 must reconcile the current 44-row Observation, never reuse
+    # stale PENDING rows or recapture market data.
+    execute([sys.executable,str(RUNNER/"build_market_source_verification_manifest.py"),
+        "--report-date",report_date,"--data",str(fixture.relative_to(ROOT)),
+        "--output",str(manifest.relative_to(ROOT)),
+        "--observations",str(observations.relative_to(ROOT))],
+        run_dir/"qa-rebuild-market-manifest.log")
     execute([sys.executable,str(RUNNER/"build_stage2_receipt.py"),
         "--report-date",report_date,"--data",str(fixture.relative_to(ROOT)),
         "--audit-output",str(audit.relative_to(ROOT)),"--manifest",str(manifest.relative_to(ROOT)),
