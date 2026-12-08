@@ -358,32 +358,38 @@
       {
         "domain": "us_policy",
         "status": "EVENT",
-        "summary": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。"
+        "summary": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。",
+        "note": "FOMC 12月會議進入決策日，市場主流預期升息25bp；本Run未核實FedWatch機率。"
       },
       {
         "domain": "us_china",
         "status": "EVENT",
-        "summary": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。"
+        "summary": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。",
+        "note": "Nvidia向國會說明過往交易涉及中國監管機關未公開條件；未確認新的出口禁令。"
       },
       {
         "domain": "geopolitics",
         "status": "WATCH",
-        "summary": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。"
+        "summary": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。",
+        "note": "荷姆茲海峽航運風險升高，尚無證據認定全面封鎖或全球供應中斷。"
       },
       {
         "domain": "trade_sanctions",
         "status": "WATCH",
-        "summary": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。"
+        "summary": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。",
+        "note": "關注既有伊朗石油運輸制裁與美中科技合規；本窗口未確認新的全面關稅措施。"
       },
       {
         "domain": "major_economies",
         "status": "EVENT",
-        "summary": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。"
+        "summary": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。",
+        "note": "英國政府與OpenAI討論AI安全框架，德國AfD地方政治版圖變化。"
       },
       {
         "domain": "energy_resources",
         "status": "WATCH",
-        "summary": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。"
+        "summary": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。",
+        "note": "航油庫存與避險壓力升高，能源價格可能向航空與運輸成本傳導。"
       }
     ],
     "findings": [
