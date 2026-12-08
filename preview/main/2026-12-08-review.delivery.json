@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-08",
+  "run_id": "TAC-2026-12-08-47924168371",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-08-47924168371/review.html",
+    "workflow_run_id": "47924168371",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "22481eae6ebf7005bc958422772970feba88e11a"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-08-review.html",
+    "qa": "preview/main/2026-12-08-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-08-review.delivery.json"
+  },
+  "html": {
+    "sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3",
+    "git_blob_sha": "1bfcb14bd2152bc73f7f5f5a447d81ef9b5a0b9d"
+  },
+  "qa": {
+    "sha256": "0cc16f539a6153ebc93e681b8ea3a25d253297f47603f81fdd58535155847962",
+    "source_qa_sha256": "0ec48bc6c8727c11efb340db4b1f7f15d2304d44ba29fdbbdfead1eefff5e6f5"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-08-47924168371",
+      "baseline_commit_sha": "22481eae6ebf7005bc958422772970feba88e11a",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/runner/build_market_source_verification_manifest.py",
+        "production/runner/interaction_smoke.mjs",
+        "production/runner/run_stage5.py",
+        "production/runner/test_production_workflow_structure.py",
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "df338c93b429b3af65755dc32de04c46defc2c00",
+          "to": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03",
+          "to": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10"
+        },
+        "production/runner/build_market_source_verification_manifest.py": {
+          "from": "c24b0c1a5a03ab707c660805c2ca80b8ff3a8862",
+          "to": "7080c6b86d595110d5929fca28e058edf5a777fd"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "d5d913716f8be977fd4c198ec3543b77a61bff95",
+          "to": "4580af94fe30f6a33186c51bdd954e35832ef535"
+        },
+        "production/runner/interaction_smoke.mjs": {
+          "from": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167",
+          "to": "9f3aa46eb806914c8c639c6033a5370b4a874eae"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae",
+          "to": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-08",
+        "evidence": "The owner explicitly approved this exact Run's single-file STAGE_5_ONLY governance compatibility entry on 2026-12-08. Authorization is limited to the exact baseline-to-successor SHA transition for production/runner/validate_chatgpt_web_observations.py. Stage 1–4 evidence remains immutable; no Stage 2 recapture or status promotion, no QA waiver, no Stage 6 code authorization, no formal homepage publication, no schedule change, and no Simulation modification. The owner explicitly authorized on 2026-12-08 the exact workflow blob transition from a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae to 8ae0a5362ad7ed507de876aeb8502c1a4d9be968 under STAGE_5_ONLY. Authorization is limited to this exact Run and the workflow's Stage 4 same-Run amendment handoff; it does not authorize schedule, evidence, QA threshold, Stage 6, homepage, or Simulation changes. The owner authorized automatic continuation of this exact Run; this narrowly scoped Stage 5-only runner repair regenerates the derived manifest from frozen same-Run observations before the existing unchanged receipt QA. The owner authorized automatic continuation of this exact Run and the minimal Stage 5-only repair after QA identified four explicit weekday core-observation records submitted in details while points was empty. The repair maps only those fully labeled same-Run records into the four mother slots and rejects incomplete or non-four-record input; it does not rewrite Stage 4 content or relax QA. The owner authorized continuation of this exact Run after Stage 5 identified a false-negative in the focus-news source-class allowlist. This exact STAGE_5_ONLY adapter update accepts only Reuters-attributed Fidelity syndication and Focus Taiwan/CNA attribution with matching exact host and Stage 4 URL; it does not waive source validation or alter Stage 1–4 evidence. The owner authorized this exact Stage 5-only compatibility repair after attempt 4 logs proved the pending-aware adapter rejected the approved interaction smoke script's expanded source-return block before interaction QA could run. The adapter now matches the exact current source block and retains all source-attribution and URL checks."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "22481eae6ebf7005bc958422772970feba88e11a"
+  },
+  "stage5_receipt_sha256": "84fa31541cd43caf93cbc127719b922b5da12141e144ddb787a61a8e3f2fd1ec",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}

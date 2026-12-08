@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-08-47924168371",
+  "report_date": "2026-12-08",
+  "trading_date": "2026-12-07",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PASS",
+      "stage2_receipt_sha256": "434ac078ab0fb3046418866e36fa88e269498407106f43355a88e10d278050cd",
+      "stage2_handoff_receipt_sha256": "10e0959bb55a0db221ced90e27d267f1246c3e039664862433e14424e5dd93f9",
+      "stage2_summary_sha256": "c26cd497b3e581516ee7f5dfca4c3544114ec557edb6e3ee9ded6c9d79877557",
+      "stage3_receipt_sha256": "6f90b315a662ac2404fdc314e2ad301c03af1123da8040dfa000464eafad7875",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7382,
+        "rules_text_loaded": true,
+        "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-12-08-47924168371",
+          "baseline_commit_sha": "22481eae6ebf7005bc958422772970feba88e11a",
+          "approved_paths": [
+            ".github/workflows/tac-production.yml",
+            "production/runner/build_market_source_verification_manifest.py",
+            "production/runner/interaction_smoke.mjs",
+            "production/runner/run_stage5.py",
+            "production/runner/test_production_workflow_structure.py",
+            "production/runner/validate_chatgpt_web_observations.py"
+          ],
+          "mismatches": {
+            "production/runner/test_production_workflow_structure.py": {
+              "from": "df338c93b429b3af65755dc32de04c46defc2c00",
+              "to": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f"
+            },
+            "production/runner/validate_chatgpt_web_observations.py": {
+              "from": "aaac737b1d129ae3500ec9b05e22a0d60aea6e03",
+              "to": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10"
+            },
+            "production/runner/build_market_source_verification_manifest.py": {
+              "from": "c24b0c1a5a03ab707c660805c2ca80b8ff3a8862",
+              "to": "7080c6b86d595110d5929fca28e058edf5a777fd"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "d5d913716f8be977fd4c198ec3543b77a61bff95",
+              "to": "4580af94fe30f6a33186c51bdd954e35832ef535"
+            },
+            "production/runner/interaction_smoke.mjs": {
+              "from": "b7465c0cfc91a6c3a5bb092e5d688f3bf351a167",
+              "to": "9f3aa46eb806914c8c639c6033a5370b4a874eae"
+            },
+            ".github/workflows/tac-production.yml": {
+              "from": "a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae",
+              "to": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-12-08",
+            "evidence": "The owner explicitly approved this exact Run's single-file STAGE_5_ONLY governance compatibility entry on 2026-12-08. Authorization is limited to the exact baseline-to-successor SHA transition for production/runner/validate_chatgpt_web_observations.py. Stage 1–4 evidence remains immutable; no Stage 2 recapture or status promotion, no QA waiver, no Stage 6 code authorization, no formal homepage publication, no schedule change, and no Simulation modification. The owner explicitly authorized on 2026-12-08 the exact workflow blob transition from a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae to 8ae0a5362ad7ed507de876aeb8502c1a4d9be968 under STAGE_5_ONLY. Authorization is limited to this exact Run and the workflow's Stage 4 same-Run amendment handoff; it does not authorize schedule, evidence, QA threshold, Stage 6, homepage, or Simulation changes. The owner authorized automatic continuation of this exact Run; this narrowly scoped Stage 5-only runner repair regenerates the derived manifest from frozen same-Run observations before the existing unchanged receipt QA. The owner authorized automatic continuation of this exact Run and the minimal Stage 5-only repair after QA identified four explicit weekday core-observation records submitted in details while points was empty. The repair maps only those fully labeled same-Run records into the four mother slots and rejects incomplete or non-four-record input; it does not rewrite Stage 4 content or relax QA. The owner authorized continuation of this exact Run after Stage 5 identified a false-negative in the focus-news source-class allowlist. This exact STAGE_5_ONLY adapter update accepts only Reuters-attributed Fidelity syndication and Focus Taiwan/CNA attribution with matching exact host and Stage 4 URL; it does not waive source validation or alter Stage 1–4 evidence. The owner authorized this exact Stage 5-only compatibility repair after attempt 4 logs proved the pending-aware adapter rejected the approved interaction smoke script's expanded source-return block before interaction QA could run. The adapter now matches the exact current source block and retains all source-attribution and URL checks."
+          }
+        },
+        "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_commit": "22481eae6ebf7005bc958422772970feba88e11a"
+      },
+      "stage4_receipt_sha256": "dfd5a19060ede0f135af3a6ad6d20a808901e1644b6b901a98b7a08265eeec7b",
+      "chart3_handoff_status": "APPENDED",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [],
+      "pending_items": [
+        "Stage 2：42/44項市場資料在最終摘要中仍為PENDING；Stage 5須依凍結收據執行一次完整市場QA，不得以研究包內觀察狀態覆蓋最終市場狀態。",
+        "FedWatch：TOOL_READ_FAILURE；current_target_range及各目標區間機率未取得，不引用未核實機率。",
+        "Fear & Greed：32（Fear）來自備援歷史頁，非CNN官方當前儀表板。",
+        "研究包記錄market-snapshot-audit.json尚未產生，交由Stage 5依WR產生市場QA稽核結果。"
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "32",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "stage5_editorial_adapter": {
+        "status": "APPLIED",
+        "layer_count": 5,
+        "source_count_by_layer": {
+          "political": 2,
+          "policy_industry": 4,
+          "macro": 2,
+          "markets": 5,
+          "strategy": 3
+        },
+        "political_domains_checked": 6,
+        "political_findings": 0,
+        "scenario_labels": [],
+        "screenshot_evidence": {
+          "move": "NOT_PRESENT",
+          "fedwatch": "USER_PROVIDED_SCREENSHOT_NO_URL"
+        }
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 136,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "strategy": 3,
+        "political": 2,
+        "markets": 5,
+        "macro": 2,
+        "policy_industry": 4
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [],
+      "policy_transmission_completeness": 0,
+      "scenario_analysis_coverage": 0,
+      "scenario_analysis_status": "NOT_APPLICABLE",
+      "scenario_analysis_reason": "本窗口內未找到可確認為新公布且已生效的重大政治決策、制裁或出口禁令。台灣出口管制擴大仍在研議，歐洲央行候任總裁的言論屬政策立場，均未構成新生效政策；因此本日政治掃描不觸發三情境分析。"
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-08｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/08（二）審核版｜行情資料基準 2026-12-07｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-08-47924168371/visual/visual-regression.json",
+      "visual_content_findings": [],
+      "interaction_report": "production/runs/TAC-2026-12-08-47924168371/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(1) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 110,
+        "cnyes_links": 2,
+        "fear_greed_marker_test": {
+          "status": "VERIFIED",
+          "displayed_score": 32,
+          "rendered_position_pct": 32,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": false,
+            "empty_width": 1096,
+            "empty_client_width": 1096,
+            "empty_scroll_width": 1096
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": false,
+            "empty_width": 298,
+            "empty_client_width": 298,
+            "empty_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": false,
+            "empty_width": 276,
+            "empty_client_width": 276,
+            "empty_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": false,
+            "empty_width": 246,
+            "empty_client_width": 246,
+            "empty_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": false,
+            "empty_width": 206,
+            "empty_client_width": 206,
+            "empty_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      },
+      "interaction_smoke_adapter": {
+        "status": "APPLIED",
+        "source_path": "production/runner/interaction_smoke.mjs",
+        "source_sha256": "dfe9e5bae0d66d68496e5eaaaccec450a29600f1843379735e71e206e6d436f4",
+        "adapter_path": "production/runs/TAC-2026-12-08-47924168371/interaction_smoke_run_adapter.mjs",
+        "adapter_sha256": "5e856ef996d539b2a760da78f7e2cdd8bc6748fa90b20473a34720a93e78a1d2",
+        "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+        "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3",
+      "render_manifest_sha256": "746a691956dbebdc4f1de1df3880b611b8f5ca1c9b5696ebd0d672e051af5d00"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-08-47924168371/review.html",
+    "sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3"
+  },
+  "tested_at_utc": "2026-12-08T00:19:11.432906+00:00",
+  "delivery": {
+    "status": "PAGES_DEPLOY_PENDING",
+    "branch": "main",
+    "path": "preview/main/2026-12-08-review.html",
+    "run_id": "TAC-2026-12-08-47924168371",
+    "html_sha256": "eeebd1d4d70189936cb52d371b8624c5c97c96db3e90c2fafeefbaa339bd2bf3",
+    "stage5_status": "PARTIAL"
+  }
+}
