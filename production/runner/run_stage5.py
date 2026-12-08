@@ -50,9 +50,11 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
       const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
         && source.includes("institute for supply management");"""
     source_return_old="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;"""
+        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+        || focusTaiwanCna || marketWatchOriginal;"""
     source_return_new="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialOecd || officialReleaseSyndication || reutersSyndication || marketWatchOriginal;"""
+        || officialFederalReserve || officialOecd || officialReleaseSyndication || reutersSyndication
+        || focusTaiwanCna || marketWatchOriginal;"""
     if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
@@ -82,7 +84,7 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
         "adapter_sha256":sha(output),
         "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
         "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
-        "source_policy_extension":"Allow only the official OECD domain when Stage 4 source attribution is OECD; all other original source-class checks remain unchanged."
+        "source_policy_extension":"Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
     }
     (run_dir/"interaction-smoke-adapter.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return output,record
