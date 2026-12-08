@@ -12,7 +12,7 @@
 ## 目前收錄
 
 1. 市場恐慌與金融壓力：`../research/tac-chart3/chart3-preview.html`
-2. SPY 空頭未平倉比例與 NAV：`../research/spy-short-interest/chart-preview.html`
+2. 美股市場空頭部位與價格背離監控：`../research/spy-short-interest/chart-preview.html`
 
 ## 發布原則
 
