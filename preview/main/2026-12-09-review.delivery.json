@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-09",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-09-48165069929/review.html",
+    "workflow_run_id": "48165069929",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "3fd238e8e1cc4e611be993530a3be655bd28fe03"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-09-review.html",
+    "qa": "preview/main/2026-12-09-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-09-review.delivery.json"
+  },
+  "html": {
+    "sha256": "57d42a31c4481c26c8180bf86f1d5432a1eeee799cd6bd867c604d033d2995a2",
+    "git_blob_sha": "da4cc57b0169f4f07e2ad1c33755b45806977210"
+  },
+  "qa": {
+    "sha256": "6e61502bebc93a83ce0a301df0cd817212ecba48714a91058059a8360834588a",
+    "source_qa_sha256": "8ea74adf5fd941004987cd9a1cbe5aecdaefa5c199328bb39814923f3e6553eb"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "BASELINE_MATCH",
+      "approved_paths": [],
+      "mismatches": {}
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "3fd238e8e1cc4e611be993530a3be655bd28fe03"
+  },
+  "stage5_receipt_sha256": "c8a954fc7438a50ea6ded42cc732a678f5061f72fb62b3f5d2fd65798fc2c921",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
