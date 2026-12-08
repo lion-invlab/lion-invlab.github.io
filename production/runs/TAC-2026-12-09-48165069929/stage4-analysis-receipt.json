@@ -39,7 +39,7 @@
   },
   "editorial_input": {
     "path": "production/runs/TAC-2026-12-09-48165069929/stage4-editorial-content.json",
-    "sha256": "065d8680ce1195f9480ab48805fd0b31ad6604813839c1cc40639f49dce2348f",
+    "sha256": "dab4ff67b5b544844c79358f47addea373a2ffc83fff7d465ebd5cfe6ce2a2b2",
     "parse_status": "PARSED",
     "parse_error": null
   },
@@ -52,10 +52,10 @@
     "wr_bytes_read": 7423,
     "rules_text_loaded": true
   },
-  "state_version_before": 33,
+  "state_version_before": 38,
   "research_bundle_sha256": "bb052ca27f682c92e96ef921c0680e6123388766fe3db4d912bef50ed4b0b03f",
   "outputs": {
-    "analysis-data.json": "cae6b029ae0a9e0cc1e4fa1f91e8e86e4f719a8f9d802b78c572ec4fab67b18d",
-    "report-data.json": "d944bd8120a08851c396f45f19655c89520c10c126f29bd65cac3c547123748a"
+    "analysis-data.json": "42fd4884be3ecfbb6b41816671b1f6668217d6b83ea78b165fdd7860116f2975",
+    "report-data.json": "471e12ad792eb6e0ae95ec86a1867b2318371ca2c6cc6ca11deb807732c919a7"
   }
 }
