@@ -30,7 +30,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <div class="eyebrow">TAC INVESTMENT RISK MONITOR</div>
  <h1>風險監控－<strong>SPY 空頭未平倉比例</strong></h1>
  <div class="sub">追蹤 SPY 空頭未平倉股數相對於基金流通單位數的比例，並以右軸對照 SPY 每月 NAV 走勢，觀察空頭部位變化與基金淨值的長期關係。</div>
- <div class="meta"><span class="pill">空單資料：ChartMill</span><span class="pill">分母：State Street 同日 Shares Outstanding</span><span class="pill">NAV：月末取樣</span></div>
+ <div class="meta"><span class="pill">空單資料：ChartMill</span><span class="pill">分母：State Street 同日 Shares Outstanding</span><span class="pill">NAV：月度取樣</span></div>
 </header>
 <section class="kpis">
  <div class="kpi"><div class="kpi-label">最新空頭未平倉比例</div><div class="kpi-value" id="latestRatio">—</div><div class="kpi-foot" id="latestRatioDate">—</div></div>
@@ -49,7 +49,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <summary>資料來源與計算方式</summary>
  <div class="method-body">
   <p><strong>空頭未平倉比例</strong>＝Short Interest Shares ÷ Shares Outstanding × 100。空單資料取自 <a href="https://www.chartmill.com/stock/quote/SPY/ownership/short-interest" target="_blank" rel="noopener">ChartMill SPY Short Interest 歷史表</a>；分母採 State Street SPDR S&amp;P 500 ETF Trust 官方 NAV 歷史檔中與每筆 Settlement Date 完全相同日期的 Shares Outstanding。</p>
-  <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一個交易日的原始 NAV 值呈現；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
+  <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一筆可用交易日的原始 NAV 值呈現（2026/12 資料截至 12/04）；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
   <p>空單資料涵蓋 2017/12/29–2026/11/13，共 210 筆；其中 209 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/04。</p>
   <p>資料檔：<a href="../../data/spy-short-interest/spy-short-interest.json" target="_blank" rel="noopener">SPY Short Interest / NAV JSON</a>。</p>
  </div>
