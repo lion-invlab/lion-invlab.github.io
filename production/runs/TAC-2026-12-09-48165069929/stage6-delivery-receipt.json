@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-09-48165069929",
+  "report_date": "2026-12-09",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "BASELINE_MATCH",
+      "approved_paths": [],
+      "mismatches": {}
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "3fd238e8e1cc4e611be993530a3be655bd28fe03"
+  },
+  "payload_commit_sha": "35465a5cfa6a7e6a62c7ec413b2129c495d2f9ea",
+  "pages_deployment_commit_sha": "35465a5cfa6a7e6a62c7ec413b2129c495d2f9ea",
+  "final_receipt_commit_sha": "d9d054ff0a101437accdb49e1d163f4ba29cf4ca",
+  "pages_workflow_run_id": 48172979480,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-09-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "57d42a31c4481c26c8180bf86f1d5432a1eeee799cd6bd867c604d033d2995a2",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "57d42a31c4481c26c8180bf86f1d5432a1eeee799cd6bd867c604d033d2995a2",
+  "qa_sha256": "dc1d4917080d12dca869890cd1672fe631f41532abe087fe1172d346e735f8e8",
+  "delivery_receipt_sha256": "ad15acc232a8a6bbffa3e52f96eabdc4cb552b98ec1907eb9c864d5664426c41",
+  "delivered_at_utc": "2026-12-08T22:09:08.127958+00:00",
+  "overall_status": "PARTIAL"
+}
