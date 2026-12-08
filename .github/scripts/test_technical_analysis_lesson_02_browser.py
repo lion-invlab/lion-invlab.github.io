@@ -32,6 +32,11 @@ with sync_playwright() as p:
             record(f"{lesson}_{label}_h1", page.locator("h1").count() == 1 and page.locator("h1").inner_text().strip() == expected_title)
             unit_count = page.locator(".tag").evaluate_all("(els) => els.filter(e => /^UNIT 0[1-7] ·/.test(e.innerText.trim())).length")
             record(f"{lesson}_{label}_seven_teaching_units", unit_count == 7, unit_count)
+            if lesson == "2A":
+                record(f"{lesson}_{label}_source_dataset_and_sha256", "Johnbrick123/sp500-data" in page.content() and "2804dfd6cc14ff0c2f0213882b25a6a03237cdc7b51c188daffafbae9cf1c01d" in page.content())
+            else:
+                body = page.locator("body").inner_text()
+                record(f"{lesson}_{label}_source_and_traceability_limit_disclosed", "Yahoo Finance" in body and "SHA-256 未留存" in body and page.locator('a[href*="finance.yahoo.com/quote/NKE/history"]').count() == 1 and page.locator('a[href*="finance.yahoo.com/quote/ALK/history"]').count() == 1)
             quizzes = page.locator(".quiz")
             record(f"{lesson}_{label}_five_quizzes", quizzes.count() == 5, quizzes.count())
             record(f"{lesson}_{label}_four_options_each", all(quizzes.nth(i).locator("button").count() == 4 for i in range(quizzes.count())))
