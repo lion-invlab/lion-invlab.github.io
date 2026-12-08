@@ -234,6 +234,34 @@ def normalize_core_observation_for_builder(value:object, mother_key:str)->tuple:
     """Adapt Stage 4 core observations to the selected locked mother without dropping evidence."""
     if isinstance(value,dict):
         points=value.get("points") or []
+        # Stage 4 may submit the four weekday signal/confirm/invalidation records in
+        # the legacy details field. Recover only the explicit, fully labeled records;
+        # never promote arbitrary prose or stale mother copy into observation slots.
+        if mother_key=="weekdays" and not points:
+            details=str(value.get("details") or "").strip()
+            if details:
+                import re
+                records=[]
+                for segment in re.split(r"(?<=。)",details):
+                    segment=segment.strip().rstrip("。；; ")
+                    if not segment:
+                        continue
+                    match=re.fullmatch(
+                        r"(?P<title>[^｜；。]+)｜訊號：(?P<signal>.*?)；確認條件：(?P<confirm>.*?)；失效條件：(?P<invalidation>.*)",
+                        segment
+                    )
+                    if not match:
+                        raise ValueError("Stage 5 weekday core-observation details contain an unlabeled or incomplete record")
+                    records.append(match.groupdict())
+                if len(records)!=4:
+                    raise ValueError(f"Stage 5 weekday core-observation requires exactly four labeled detail records; found {len(records)}")
+                normalized=normalize_core_observation_records(records)
+                return {"heading":"今日核心觀察","text":normalized["text"],"points":normalized["points"]},{
+                    "status":"NORMALIZED_STAGE4_DETAILS_TO_WEEKDAY_POINTS",
+                    "source_format":"FOUR_EXPLICIT_DETAILS_RECORDS",
+                    "source_point_count":len(records),"mother_point_slot_count":len(normalized["points"]),
+                    "reason":"Map the same-Run Stage 4's four explicitly labeled signal/confirmation/invalidation records from details into the weekday mother slots; do not retain stale mother examples."
+                }
         if not points or all(isinstance(item,dict) and str(item.get("label") or "").strip() and str(item.get("text") or "").strip() for item in points):
             return value,{"status":"NOT_REQUIRED","source_format":"BUILDER_NATIVE","source_point_count":len(points)}
         normalized=normalize_core_observation_records(points)
