@@ -1,0 +1,70 @@
+{
+  "revision": 2,
+  "created_at": "2026-12-08T21:57:25.875934Z",
+  "stage": "STAGE_4",
+  "previous_artifact_sha256": "2031a016d30062d70be5e310ac2ebb62d5b5f8afcd6bf4ce240c063add98abcd",
+  "previous_receipt_sha256": "1cec846cb0099677abef879d797105ff6534df8e2398bd83b6478e672bef6f37",
+  "previous_receipt_path": "production/runs/TAC-2026-12-09-48165069929/stage4-analysis-receipt.json",
+  "previous_receipt": {
+    "schema_version": "1.0",
+    "stage": "STAGE_4_NEWS_ANALYSIS",
+    "status": "PASS",
+    "run_id": "TAC-2026-12-09-48165069929",
+    "report_date": "2026-12-09",
+    "trading_date": "2026-12-08",
+    "news_counts": {
+      "focus_news": 5,
+      "headlines": 10
+    },
+    "publication_timestamp_normalizations": [],
+    "summary_points": 3,
+    "analysis_layers": [
+      "political",
+      "policy_industry",
+      "macro",
+      "markets",
+      "strategy"
+    ],
+    "political_domains": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "market_snapshot_sha256_before": "f210e3f8e51d34a60bd8627e2330cc48a24062210b0863c65c36bd8edd37d6a0",
+    "market_snapshot_sha256_after": "f210e3f8e51d34a60bd8627e2330cc48a24062210b0863c65c36bd8edd37d6a0",
+    "market_snapshot_unchanged": true,
+    "editorial_run_binding": {
+      "run_id": "TAC-2026-12-09-48165069929",
+      "market_snapshot_sha256": "f210e3f8e51d34a60bd8627e2330cc48a24062210b0863c65c36bd8edd37d6a0",
+      "research_bundle_sha256": "bb052ca27f682c92e96ef921c0680e6123388766fe3db4d912bef50ed4b0b03f"
+    },
+    "research_bundle": {
+      "sha256": "bb052ca27f682c92e96ef921c0680e6123388766fe3db4d912bef50ed4b0b03f"
+    },
+    "editorial_input": {
+      "path": "production/runs/TAC-2026-12-09-48165069929/stage4-editorial-content.json",
+      "sha256": "2031a016d30062d70be5e310ac2ebb62d5b5f8afcd6bf4ce240c063add98abcd",
+      "parse_status": "PARSED",
+      "parse_error": null
+    },
+    "stage_wr_loaded": {
+      "status": "PASS",
+      "stage": "STAGE_4",
+      "wr_path": "production/stages/STAGE_4_NEWS_ANALYSIS.md",
+      "wr_loaded": true,
+      "wr_read_mode": "FULL_UTF8_FILE_READ",
+      "wr_bytes_read": 7423,
+      "rules_text_loaded": true
+    },
+    "state_version_before": 13,
+    "research_bundle_sha256": "bb052ca27f682c92e96ef921c0680e6123388766fe3db4d912bef50ed4b0b03f",
+    "outputs": {
+      "analysis-data.json": "3e747a0edf6b952b19400640e2529f3a53c5a73ed9e39be281e237e474e75a12",
+      "report-data.json": "8409eb77dcb3cdb3d2f44a0592a35aa741c2b7d4f3faf6c9fb88e875ff069699"
+    }
+  },
+  "replacement_artifact_sha256": "ac1e7b23b1e85f42973dd14956e67e3c5adb538f7444c789e669497b3daa06df"
+}\n
