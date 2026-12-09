@@ -5,8 +5,8 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "created_at": "2026-12-05T04:31:49+08:00",
-  "updated_at": "2026-12-09T04:33:35+08:00",
-  "source_report_date": "2026-12-09",
+  "updated_at": "2026-12-10T04:35:54+08:00",
+  "source_report_date": "2026-12-10",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -49,17 +49,19 @@
         "importance_basis_source": "TAC 4 星：美國第三季非農生產力與單位勞動成本（修正值） 為本週重要宏觀事件。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "actual": "非農企業勞動生產力季增年率 4.9%；單位勞動成本季減年率 2.0%；實質時薪季增年率 1.0%（2026年第三季修正值）",
+        "status": "released",
+        "impact_judgment": "非農勞動生產力季增年率上修至 4.9%，高於初值 3.6%；單位勞動成本轉為季減 2.0%，顯示生產力增幅抵銷薪酬成本上升。",
         "source": {
-          "name": "BLS Schedule of Selected Releases",
-          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "name": "U.S. Bureau of Labor Statistics — Third Quarter 2026, Revised",
+          "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
           "publisher": "U.S. Bureau of Labor Statistics",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "BLS 官方日程：12/8 08:30 ET，換算台灣 21:30。",
-          "secondary_refs": []
+          "published_at": "2026-12-08T08:30:00-05:00",
+          "observed_at": "2026-12-10T04:35:54+08:00",
+          "notes": "BLS 原始發布稿：非農企業勞動生產力季增年率 4.9%、單位勞動成本季減年率 2.0%、實質時薪季增 1.0%；修正值，非初值。",
+          "secondary_refs": [
+            "https://www.bls.gov/schedule/news_release/prod2.htm"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -105,17 +107,19 @@
         "importance_basis_source": "TAC 5 星：FOMC 利率決策聲明（12月會議） 為本週重要宏觀事件。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "actual": "聯準會升息 1 碼，聯邦基金利率目標區間調升至 4.00%–4.25%",
+        "status": "released",
+        "impact_judgment": "聯準會再升息 1 碼至 4.00%–4.25%，政策立場進一步緊縮；後續須觀察通膨與就業數據是否支持持續升息。",
         "source": {
-          "name": "Federal Reserve Board Calendar",
-          "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
-          "publisher": "Federal Reserve",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "Fed 官方日程列 12/9 14:00 ET；台灣時間為 12/10 03:00。",
-          "secondary_refs": []
+          "name": "Federal Reserve — FOMC statement, December 9, 2026",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "observed_at": "2026-12-10T04:35:54+08:00",
+          "notes": "聯準會官方聲明：12-0 通過升息 1/4 個百分點，目標區間調升至 4%–4.25%。",
+          "secondary_refs": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -134,19 +138,19 @@
         "previous": null,
         "forecast": null,
         "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "status": "released",
+        "impact_judgment": "政策決策後記者會已依官方會議日程舉行；此為非數值事件，不適用數值型市場 forecast。",
         "source": {
           "name": "Federal Reserve Board Calendar",
           "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
           "publisher": "Federal Reserve",
           "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "Fed 官方日程列 12/9 14:30 ET；台灣時間為 12/10 03:30。",
+          "observed_at": "2026-12-10T04:35:54+08:00",
+          "notes": "Fed 官方 12 月會議日程列 12/9 14:30 ET 記者會（台灣 12/10 03:30）；截至本輪查核時間已過預定時段。非數值事件，forecast 不適用。",
           "secondary_refs": []
         },
         "previous_applicable": true,
-        "forecast_applicable": true,
+        "forecast_applicable": false,
         "data_unit": "NOT_APPLICABLE",
         "data_reference": "FOMC Press Conference December 2026",
         "time_known": true
@@ -1087,14 +1091,14 @@
         "https://www.federalreserve.gov/newsevents/2026-December.htm",
         "https://www.federalreserve.gov/newsevents.htm"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。 2026-12-08 本輪重新查核：BLS 12月官方日程仍列 12/8 08:30 ET 第三季 Productivity and Costs revised、12/10 08:30 ET 11月 CPI 與 Real Earnings；Fed 官方統計發布日曆另列 12/10 Z.1。原有日本 GDP、加拿大 BoC 日期／精確時間未取得本輪新的官方核實，維持待核實。數值型 forecast 仍不得以本輪查詢時間推估，未取得可靠公告前預期者維持 null。 2026-12-09 本輪再查：BLS 官方月曆及 Productivity 專頁確認 Q3 2026 revised 已於 12/8 08:30 ET 發布；DOL/BLS 原始 PDF 已公開，故原事件已非 upcoming，惟本輪未將 PDF 表格數值寫入 actual 欄位（需按現有 event actual 結構逐項解析後再寫），不得維持「尚未公布」敘述。Fed 官方 12 月日曆確認 12/9 14:00 ET FOMC meeting、14:30 ET press conference（台灣 12/10 03:00／03:30）；12/10 12:00 ET Z.1。CPI／Real Earnings 仍按 BLS 12/10 08:30 ET。日本 GDP 與加拿大 BoC 仍待各自官方來源核實。",
+      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。 2026-12-08 本輪重新查核：BLS 12月官方日程仍列 12/8 08:30 ET 第三季 Productivity and Costs revised、12/10 08:30 ET 11月 CPI 與 Real Earnings；Fed 官方統計發布日曆另列 12/10 Z.1。原有日本 GDP、加拿大 BoC 日期／精確時間未取得本輪新的官方核實，維持待核實。數值型 forecast 仍不得以本輪查詢時間推估，未取得可靠公告前預期者維持 null。 2026-12-09 本輪再查：BLS 官方月曆及 Productivity 專頁確認 Q3 2026 revised 已於 12/8 08:30 ET 發布；DOL/BLS 原始 PDF 已公開，故原事件已非 upcoming，惟本輪未將 PDF 表格數值寫入 actual 欄位（需按現有 event actual 結構逐項解析後再寫），不得維持「尚未公布」敘述。Fed 官方 12 月日曆確認 12/9 14:00 ET FOMC meeting、14:30 ET press conference（台灣 12/10 03:00／03:30）；12/10 12:00 ET Z.1。CPI／Real Earnings 仍按 BLS 12/10 08:30 ET。日本 GDP 與加拿大 BoC 仍待各自官方來源核實。 2026-12-10T04:35:54+08:00 本輪更新：已讀取 BLS 12/8 第三季 Productivity and Costs 修正值原始發布稿，回填非農勞動生產力 +4.9%、單位勞動成本 -2.0%、實質時薪 +1.0%，並將事件改為 released；已讀取 Fed 12/9 FOMC 官方聲明，回填目標利率區間 4.00%–4.25%，事件改為 released。FOMC 記者會依官方日程已過預定時間，改列 released，並明確標示非數值事件 forecast 不適用。日本 GDP、加拿大 BoC 尚未取得本輪官方原始發布值，CPI 尚未到 12/10 08:30 ET（台灣 21:30）發布時點，維持待更新；不以推測填值。",
       "forecast_available": 0,
       "forecast_missing_numeric": 5,
       "forecast_applicable": 5,
       "forecast_not_applicable": 1,
-      "actuals_pending": 6,
-      "released_events": 0,
-      "upcoming_events": 6
+      "actuals_pending": 3,
+      "released_events": 3,
+      "upcoming_events": 3
     },
     "earnings": {
       "status": "incomplete",
@@ -1104,7 +1108,7 @@
         "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
         "https://theearningsmadness.com/calendar?week=2026-12-07"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。 2026-12-08 本輪重新查核公開週財報清單：StockTitan／EarningsMadness 對 TOL、AZO、SNPS、CASY、LULU、AVGO、ADBE、CIEN、COST、PL 的週別與盤前／盤後分布提供交叉參考；惟彙整頁非公司 IR 原始公告，日期／時段仍須逐家公司 IR 核實。頁面顯示的 EPS 數字未視為 Yahoo Finance Average Estimate，也未視為具明確 data_as_of 的 PIT 共識；本輪未完成逐家公司、逐指標四級 First Available Wins，因此不寫入估值、selected source、attempt 或 snapshot，所有 10 家仍列 unresolved。 2026-12-09 本輪再查公開週曆：不同彙整源的覆蓋範圍及 EPS 數字存在差異，StockTitan/TheStreet/Earnings Whispers 僅作候選事件與日期參考，不作 Yahoo Average Estimate 或 PIT 共識證據。TOL、AZO、SNPS、CASY、LULU 等事件日期已到或已過，必須先逐筆核實公司 IR 正式發布及實際值，再判斷 release_status；本輪未完成逐公司 IR 與 Yahoo→Investing.com→LSEG→FactSet 的 EPS／Revenue 獨立階梯，故不改 estimate、actual、selected source、attempts 或 snapshots。",
+      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。 2026-12-08 本輪重新查核公開週財報清單：StockTitan／EarningsMadness 對 TOL、AZO、SNPS、CASY、LULU、AVGO、ADBE、CIEN、COST、PL 的週別與盤前／盤後分布提供交叉參考；惟彙整頁非公司 IR 原始公告，日期／時段仍須逐家公司 IR 核實。頁面顯示的 EPS 數字未視為 Yahoo Finance Average Estimate，也未視為具明確 data_as_of 的 PIT 共識；本輪未完成逐家公司、逐指標四級 First Available Wins，因此不寫入估值、selected source、attempt 或 snapshot，所有 10 家仍列 unresolved。 2026-12-09 本輪再查公開週曆：不同彙整源的覆蓋範圍及 EPS 數字存在差異，StockTitan/TheStreet/Earnings Whispers 僅作候選事件與日期參考，不作 Yahoo Average Estimate 或 PIT 共識證據。TOL、AZO、SNPS、CASY、LULU 等事件日期已到或已過，必須先逐筆核實公司 IR 正式發布及實際值，再判斷 release_status；本輪未完成逐公司 IR 與 Yahoo→Investing.com→LSEG→FactSet 的 EPS／Revenue 獨立階梯，故不改 estimate、actual、selected source、attempts 或 snapshots。 2026-12-10T04:35:54+08:00 本輪只完成週內事件狀態盤點，尚未逐家公司核實 IR 公告及 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 的 EPS／Revenue 獨立來源階梯；因此 10 家財報事件的 actual／estimate／attempt／snapshot 均不改寫，仍列待核實，不宣稱完成共識搜尋。",
       "consensus_adopted_eps": 0,
       "consensus_adopted_revenue": 0,
       "attempts_completed_eps": 0,
@@ -1345,21 +1349,53 @@
         "attempts_not_fabricated": true,
         "snapshots_not_fabricated": true
       }
+    },
+    {
+      "at": "2026-12-10T04:35:54+08:00",
+      "action": "Economic release verification and earnings unresolved status audit",
+      "report_date": "2026-12-10",
+      "week": "2026-W50",
+      "source_refs": [
+        "https://www.bls.gov/news.release/prod2.nr0.htm",
+        "https://www.bls.gov/schedule/news_release/prod2.htm",
+        "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+        "https://www.bls.gov/schedule/news_release/cpi.htm"
+      ],
+      "earnings_unresolved": [
+        "TOL",
+        "AZO",
+        "SNPS",
+        "CASY",
+        "LULU",
+        "AVGO",
+        "ADBE",
+        "CIEN",
+        "COST",
+        "PL"
+      ],
+      "economic_events_updated": [
+        "w50-us-productivity-q3-2026",
+        "w50-us-fomc-202612",
+        "w50-us-fomc-presser-202612"
+      ]
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-09T04:33:35+08:00",
-    "action": "W50 daily source refresh and event-state review",
-    "report_date": "2026-12-09",
+    "at": "2026-12-10T04:35:54+08:00",
+    "action": "W50 daily calendar refresh; verified released economic events and earnings backlog",
+    "report_date": "2026-12-10",
     "week": "2026-W50",
     "before": {
-      "blob_sha": "8a66a76983b04a814cbba5bffb4de821c4d61f69",
+      "blob_sha": "f29cb9d876b65ce44c303c75b79cf553141e9752",
       "economic_events": 6,
       "earnings_events": 10
     },
     "after": {
       "economic_events": 6,
       "earnings_events": 10,
+      "economic_released": 3,
+      "economic_upcoming": 3,
       "eps_attempts_added": 0,
       "revenue_attempts_added": 0,
       "eps_snapshots_added": 0,
@@ -1367,20 +1403,16 @@
       "consensus_adopted_eps": 0,
       "consensus_adopted_revenue": 0
     },
-    "reason": "BLS release calendar and original productivity release PDF, Federal Reserve December calendar, and three public earnings calendars reviewed. Productivity release has occurred; actual values not transcribed into the event because this pass did not validate the event-level actual schema mapping. Earnings source ladder and issuer IR verification remain incomplete. No consensus values or PIT snapshots fabricated.",
+    "reason": "Verified and updated the BLS Q3 productivity revision and the Federal Reserve December FOMC decision using primary official releases. The FOMC press conference is marked as elapsed/non-numeric. Japan GDP and Bank of Canada outcomes were not independently verified in this pass; CPI had not yet reached its scheduled release time. No earnings estimate, actual, attempt, or PIT snapshot was fabricated; all ten earnings issuers remain unresolved pending issuer IR and per-metric source ladder work.",
     "source_refs": [
-      "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "https://www.bls.gov/news.release/prod2.nr0.htm",
       "https://www.bls.gov/schedule/news_release/prod2.htm",
-      "https://www.dol.gov/newsroom/economicdata/prod2_12082026.pdf",
-      "https://www.federalreserve.gov/newsevents/2026-December.htm",
-      "https://www.federalreserve.gov/newsevents.htm",
-      "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
-      "https://pro.thestreet.com/earnings/week/2026-12-07",
-      "https://www.earningswhispers.com/calweek/20261207"
+      "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+      "https://www.bls.gov/schedule/news_release/cpi.htm"
     ],
     "wr_attestations": {
-      "read_completed_at": "2026-12-09T04:33:35+08:00",
+      "read_completed_at": "2026-12-10T04:35:54+08:00",
       "main_wr": {
         "path": "TAC_WORK_RULES.md",
         "version": "5.20",
@@ -1407,11 +1439,11 @@
         "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
       },
       "source_lists_reviewed": [
-        "2026-W50 coverage.economic.source_refs",
-        "2026-W50 coverage.earnings.source_refs",
+        "W50 coverage.economic.source_refs",
+        "W50 coverage.earnings.source_refs",
         "event-level source and secondary_refs"
       ],
-      "rule_resolution": "Main TAC_WORK_RULES.md 5.20 governs sole writer and JSON boundary; production MASTER_WR 1.12 and Stage 3 are pipeline context. SIM-1.4 source order: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates."
+      "rule_resolution": "Main TAC_WORK_RULES.md 5.20 is authoritative for the sole writer and JSON boundary. SIM-1.4 First Available Wins: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; EPS and Revenue are independent."
     },
     "preservation_checks": {
       "schema_version_unchanged": true,
