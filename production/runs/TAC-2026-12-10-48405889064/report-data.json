@@ -157,30 +157,6 @@
       "verification_status": "VERIFIED"
     },
     {
-      "title": "11月CPI將於今日公布，成為Fed升息後第一個關鍵驗證",
-      "source": "U.S. Bureau of Labor Statistics",
-      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "published_at": "2026-12-07",
-      "published_at_taipei": "2026-12-07",
-      "source_timezone": "BLS schedule page; last modified date shown as Dec 7",
-      "checked_at": "2026-12-10T05:45:32+08:00",
-      "category": "通膨／經濟日曆",
-      "summary": "BLS排定11月CPI於12月10日美東08:30公布（台北時間21:30）。在Fed已升息且2027年仍有緊縮預期下，核心服務與住房通膨若偏黏，可能推高前端利率與美元；若降溫，才有助緩和利率壓力。",
-      "verification_status": "VERIFIED"
-    },
-    {
-      "title": "Synopsys公布FY2026第四季創紀錄營收與約140億美元訂單積壓",
-      "source": "Synopsys Investor Relations",
-      "url": "https://investor.synopsys.com/news/news-details/2026/Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx",
-      "published_at": "2026-12-08",
-      "published_at_taipei": "2026-12-08",
-      "source_timezone": "Publication date only; timezone not specified",
-      "checked_at": "2026-12-10T05:45:32+08:00",
-      "category": "半導體設計軟體",
-      "summary": "Synopsys公布第四季營收26.12億美元、全年營收97.74億美元，並披露約140億美元訂單積壓，反映半導體設計工具需求仍具韌性。此為12月8日發布，早於本Run新聞窗口起點12月9日12:00台北時間，因此僅列為背景核對，不納入窗口新聞統計。",
-      "verification_status": "VERIFIED"
-    },
-    {
       "title": "Fed政策利率目標區間升至4.00%–4.25%，下一次會議市場偏向再升息",
       "source": "Federal Reserve／Investing.com Fed Rate Monitor",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -190,6 +166,30 @@
       "checked_at": "2026-12-10T05:45:32+08:00",
       "category": "政策定價",
       "summary": "現行政策區間為4.00%–4.25%。對2027年1月27日會議，FedWatch所列4.00%–4.25%機率26.1%應解讀為維持現行區間，4.25%–4.50%機率73.9%應解讀為再升息一碼；市場主定價偏向升息，而非降息。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "Fed升息後美股先跌後收斂，市場重新定價2027年利率路徑",
+      "source": "Reuters｜MarketScreener",
+      "url": "https://ca.marketscreener.com/news/wall-street-loses-ground-after-fed-raises-rates-flags-more-hikes-ce7850dbda8cf325",
+      "published_at": "2026-12-09T14:29:00-05:00",
+      "published_at_taipei": "2026-12-10T03:29:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-10T05:45:32+08:00",
+      "category": "美股／利率",
+      "summary": "Fed升息25個基點後，美股盤中跌勢擴大，市場重新評估2027年可能再升息兩碼的政策路徑。投資人焦點由本次升息轉向利率高檔維持時間；本報行情仍以同一Run的歷史收盤快照為準，不採用新聞盤中報價。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "Fed主席Warsh稱金融條件已收緊，但整體尚未達到緊縮程度",
+      "source": "Federal Reserve｜主席記者會逐字稿",
+      "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+      "published_at": "2026-12-09T14:30:00-05:00",
+      "published_at_taipei": "2026-12-10T03:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-10T05:45:32+08:00",
+      "category": "貨幣政策／金融條件",
+      "summary": "Warsh指出部分企業與產業已感受到金融條件收緊，但整體金融條件尚不能稱為緊縮；市場通膨補償指標已有改善，政策仍取決於實體經濟與物價後續變化。這代表Fed尚未因市場波動而承諾轉向，利率敏感資產仍須面對政策不確定性。",
       "verification_status": "VERIFIED"
     }
   ],
@@ -1510,7 +1510,7 @@
   },
   "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
   "market_sentiment": "波動率回落但風險偏好仍未全面修復：VIX收在20.53、下跌5.96%，但Fear & Greed為28（Fear）；MOVE未取得12/09有效資料，不以舊值補入。Fed升息後，市場焦點轉向2027年政策路徑，利率與通膨風險仍是估值主導因子。",
-  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。",
+  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。 Stage 4修訂版：移除兩則早於新聞窗口的背景項目，改列Fed決策後Reuters報導及Fed主席記者會；補足基準、風險、嚴重三種情境。",
   "report_cutoff_taipei": "2026-12-10 05:25",
   "news_window_taipei": {
     "start": "2026-12-09T12:00:00+08:00",
@@ -1667,7 +1667,8 @@
       "paragraphs": [
         "機構資金流向沒有可供本Run直接驗證的完整資料，因此不宣稱大型機構已加碼或撤出特定產業。可確認的是價格領先範圍擴大至工業、材料、科技與小型股，但通訊、金融、消費及醫療仍偏弱；這較接近風格與產業輪動，尚不能稱為全面風險資產行情。FactSet截至11月20日的Q3財報追蹤顯示，93%公司已公布、EPS年增32.9%、營收年增14.6%，但EPS surprise 3.5%低於五年均值7.5%，仍需驗證獲利成長能否支撐高估值。",
         "基準情境：若11月CPI降溫、2年與10年殖利率維持回落，且SOX、Russell與更多產業同步走強，可維持核心股票配置，分批增加廣泛市場、現金流穩健及估值合理的企業；不追逐單一AI題材。",
-        "風險情境：若CPI偏熱、FedWatch再升息機率進一步上升，且長端殖利率反彈，先降低高估值、長久期與高槓桿部位，增加短天期流動性。若市場廣度轉弱、信用利差擴大或企業再融資條件惡化，進一步降低槓桿並暫停加碼；只有在殖利率回穩、信用未惡化且產業領漲擴散後，才重新提高風險曝險。"
+        "風險情境：若CPI偏熱、FedWatch再升息機率進一步上升，且長端殖利率反彈，先降低高估值、長久期與高槓桿部位，增加短天期流動性。若市場廣度轉弱、信用利差擴大或企業再融資條件惡化，進一步降低槓桿並暫停加碼；只有在殖利率回穩、信用未惡化且產業領漲擴散後，才重新提高風險曝險。",
+        "嚴重情境：若核心通膨再度加速、利率預期上修，長端殖利率急升，同時AI資本支出回報疑慮擴大並伴隨信用利差快速擴張，將形成利率與信用雙重衝擊。優先大幅降低槓桿與高估值長久期曝險，提高現金及短天期高品質債券比重，暫停新增低評級信用與高度依賴外部融資的企業；僅保留資產負債表穩健、自由現金流充足的核心部位，待利率與信用市場同步穩定後再分段恢復風險配置。"
       ],
       "sources": [
         {
