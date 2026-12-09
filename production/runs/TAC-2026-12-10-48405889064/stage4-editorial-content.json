@@ -4,7 +4,7 @@
   "trading_date": "2026-12-09",
   "market_snapshot_sha256": "fbb1fa338620c092251754c9c47450562b7ff1482417c4fa786fba3ab45304dc",
   "research_bundle_sha256": "fcc19e21b6c53276743a54abf949506cfeb1fca08ad0227b14de479f42d64331",
-  "checked_at": "2026-12-10T05:45:32+08:00",
+  "checked_at": "2026-12-10T06:02:00+08:00",
   "news_window_taipei": {
     "start": "2026-12-09T12:00:00+08:00",
     "cutoff": "2026-12-10T05:25:00+08:00",
@@ -59,14 +59,14 @@
     },
     {
       "title": "加拿大央行再升息一碼至2.75%，通膨與成本壓力仍受關注",
-      "source": "加拿大央行（Bank of Canada）",
-      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-      "published_at": "2026-12-09T09:45:00-05:00",
-      "published_at_taipei": "2026-12-09T22:45:00+08:00",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/",
+      "published_at": "2026-12-09T09:59:00-05:00",
+      "published_at_taipei": "2026-12-09T22:59:00+08:00",
       "source_timezone": "America/Toronto (EST, UTC-5)",
       "checked_at": "2026-12-10T05:45:32+08:00",
       "category": "全球央行政策",
-      "summary": "加拿大央行將隔夜利率上調25個基點至2.75%，為連續第二次升息。央行指出經濟較先前評估強韌、通膨仍高於目標，關稅與進口成本仍可能向消費價格傳導；主要經濟體政策分歧與全球金融條件收緊值得留意。",
+      "summary": "加拿大央行將政策利率上調25個基點至2.75%，連續第二次升息；央行表示利率已回到中性區間中點，政策立場足以因應能源價格上漲帶來的風險，並刪除前次聲明中暗示可能進一步升息的措辭。這顯示升息雖反映通膨壓力，但後續政策未必持續單向緊縮。",
       "verification_status": "VERIFIED",
       "importance": "HIGH"
     },
@@ -555,15 +555,15 @@
     },
     {
       "claim": "加拿大央行升息25bp至2.75%",
-      "source": "Bank of Canada",
-      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-      "published_at": "2026-12-09T09:45:00-05:00",
-      "published_at_taipei": "2026-12-09T22:45:00+08:00",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/",
+      "published_at": "2026-12-09T09:59:00-05:00",
+      "published_at_taipei": "2026-12-09T22:59:00+08:00",
       "source_timezone": "America/Toronto (EST, UTC-5)",
       "publication_time_precision": "MINUTE",
       "checked_at": "2026-12-10T05:45:32+08:00",
       "verification_status": "VERIFIED",
-      "summary": "官方公告確認連續第二次升息，理由為通膨偏高及經濟較有韌性。",
+      "summary": "Reuters報導加拿大央行將政策利率提高至2.75%，並指出央行認為利率已位於中性區間中點。",
       "window_note": "Published within the report window."
     },
     {
@@ -707,5 +707,5 @@
     }
   ],
   "warning_note": "本版為審核版。MOVE缺少12/09有效資料；研究包缺少market-snapshot-audit.json。部分新聞來源僅能確認發布日期，精確發布時間未取得。FedWatch數值依目標利率區間重新判讀：維持現行4.00%–4.25%為26.1%，升至4.25%–4.50%為73.9%。",
-  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。 Stage 4修訂版：移除兩則早於新聞窗口的背景項目，改列Fed決策後Reuters報導及Fed主席記者會；補足基準、風險、嚴重三種情境。"
+  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。 Stage 4修訂版：移除兩則早於新聞窗口的背景項目，改列Fed決策後Reuters報導及Fed主席記者會；補足基準、風險、嚴重三種情境。 Stage 4修訂版2：加拿大央行焦點新聞改採Reuters當日決策後報導，與互動QA核對的來源類別一致。"
 }
