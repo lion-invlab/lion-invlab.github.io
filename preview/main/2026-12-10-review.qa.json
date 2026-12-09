@@ -144,7 +144,9 @@
       "status": "NOT_TESTED_AFTER_OWNER_REVISION",
       "visual_report": "production/runs/TAC-2026-12-10-48405889064/visual/visual-regression.json",
       "visual_content_findings": [
-        "Owner-directed visual/content revision committed; browser visual regression not rerun after this revision."
+        "Owner-directed visual/content revision committed; browser visual regression not rerun after this revision.",
+        "FOMC feature-card body copy contrast raised to near-white for dark background; visual browser check pending.",
+        "Summary rewritten to connect the verified FOMC rate path, index/sector divergence, Treasury yields, FX, commodities and sentiment; no unsupported single-stock catalyst attribution."
       ],
       "interaction_report": "production/runs/TAC-2026-12-10-48405889064/interaction-smoke.json",
       "interaction_summary": {
@@ -287,7 +289,7 @@
   },
   "html": {
     "path": "production/runs/TAC-2026-12-10-48405889064/review.html",
-    "sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c"
+    "sha256": "2ee38121b01f3f4d1433ce927693ab7d972e172b933586217ec518fba96d28bd"
   },
   "tested_at_utc": "2026-12-09T22:00:24.969126+00:00",
   "delivery": {
@@ -308,13 +310,11 @@
   "owner_revision": {
     "kind": "OWNER_DIRECTED_PREVIEW_CONTENT_REVISION",
     "items": [
-      "Restored four-card Market Sentiment layout from approved weekday mother template.",
-      "Rebuilt FOMC panel in the 12/09 established card style with next meeting 2027/01/26–01/27, statement 2027/01/28 03:00, current target range 4.00%–4.25%, press conference 03:30 Taiwan time.",
-      "Renamed 今日關鍵價位 to 政策與風險指標 because the values are policy/risk references, not technical support/resistance levels.",
-      "Added a dark blue and gold abstract background to the FOMC special-report link card.",
-      "Clarified MOVE 88.7464 (-5.11%) as user-provided 12/10 screenshot value, separate from Stage 2 12/09 SOURCE_NO_DATA."
+      "FOMC feature card body text changed to high-contrast near-white; heading remains white and link gold.",
+      "Rewrote the 2026-12-10 summary with causal analysis of the hawkish Fed repricing, divergent index and sector performance, Treasury yield/USD moves, precious metals, crude inventory and unresolved risk sentiment.",
+      "Kept MOVE 88.7464 as a user-provided 12/10 screenshot value, separate from the Stage 2 12/09 missing observation."
     ],
-    "html_sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
+    "html_sha256": "2ee38121b01f3f4d1433ce927693ab7d972e172b933586217ec518fba96d28bd",
     "visual_regression": "NOT_RUN_AFTER_OWNER_REVISION",
     "browser_public_verification": "PENDING"
   }

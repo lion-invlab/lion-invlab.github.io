@@ -18,11 +18,11 @@
     "delivery_receipt": "preview/main/2026-12-10-review.delivery.json"
   },
   "html": {
-    "sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
+    "sha256": "2ee38121b01f3f4d1433ce927693ab7d972e172b933586217ec518fba96d28bd",
     "git_blob_sha": "9b731588115a6aaed8c92da998e2047b7a6851d5"
   },
   "qa": {
-    "sha256": "758ecdcad267abf3de084e0a132a75891c4e9c3fe8126dcc4f69a278b3f8ba4f",
+    "sha256": "8e2790b046792bd0bcebfeb46f4c144b83ffe35ae36468b37f3ae8b39630c27a",
     "remote_git_blob_sha": "50aa8330b7756b3bcde928729a3ed07153dc14ea"
   },
   "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
@@ -83,7 +83,9 @@
       "Rebuilt FOMC panel in the 12/09 established card style with next meeting 2027/01/26–01/27, statement 2027/01/28 03:00, current target range 4.00%–4.25%, and press conference 03:30 Taiwan time.",
       "Renamed 今日關鍵價位 to 政策與風險指標; the displayed values are policy/risk references, not technical support/resistance levels.",
       "Added a dark blue/gold abstract background to the FOMC special-report link card.",
-      "Clarified MOVE 88.7464 (-5.11%) as user-provided 12/10 screenshot value; Stage 2 12/09 row remains SOURCE_NO_DATA."
+      "Clarified MOVE 88.7464 (-5.11%) as user-provided 12/10 screenshot value; Stage 2 12/09 row remains SOURCE_NO_DATA.",
+      "FOMC feature-card body copy changed to high-contrast near-white, heading white, link gold.",
+      "Rewrote summary with verified FOMC, market breadth, sector rotation, yield, dollar, commodity and sentiment analysis."
     ],
     "dom_parser": "NOT_RUN_AFTER_OWNER_REVISION",
     "dom_parse_validation": "NOT_TESTED",
