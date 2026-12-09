@@ -141,9 +141,11 @@
       }
     },
     "visual_interaction": {
-      "status": "PASS",
+      "status": "NOT_TESTED_AFTER_OWNER_REVISION",
       "visual_report": "production/runs/TAC-2026-12-10-48405889064/visual/visual-regression.json",
-      "visual_content_findings": [],
+      "visual_content_findings": [
+        "Owner-directed visual/content revision committed; browser visual regression not rerun after this revision."
+      ],
       "interaction_report": "production/runs/TAC-2026-12-10-48405889064/interaction-smoke.json",
       "interaction_summary": {
         "status": "PASS",
@@ -279,21 +281,21 @@
     "run_integration": {
       "status": "PASS",
       "same_run_id": true,
-      "html_sha256": "2d3a8c481c90ec4df5d960eb4256b9074f719998da84ed9f1df6633500d59b5a",
+      "html_sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
       "render_manifest_sha256": "86accdb660809d35db919a5f69ff292869432f18c5800710ec6460b15e110ec4"
     }
   },
   "html": {
     "path": "production/runs/TAC-2026-12-10-48405889064/review.html",
-    "sha256": "2d3a8c481c90ec4df5d960eb4256b9074f719998da84ed9f1df6633500d59b5a"
+    "sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c"
   },
   "tested_at_utc": "2026-12-09T22:00:24.969126+00:00",
   "delivery": {
-    "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+    "status": "REVISION_COMMITTED_PENDING_DEPLOYMENT",
     "branch": "main",
     "path": "preview/main/2026-12-10-review.html",
     "run_id": "TAC-2026-12-10-48405889064",
-    "html_sha256": "2d3a8c481c90ec4df5d960eb4256b9074f719998da84ed9f1df6633500d59b5a",
+    "html_sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
     "stage5_status": "PARTIAL",
     "payload_commit_sha": "ab60c5b41affc8096993480d94aec4420fd1215b",
     "pages_workflow_run_id": 48415467566,
@@ -302,5 +304,18 @@
     "public_url_verified": true,
     "public_html_sha256": "2d3a8c481c90ec4df5d960eb4256b9074f719998da84ed9f1df6633500d59b5a",
     "verified_at_utc": "2026-12-09T22:03:31.475700+00:00"
+  },
+  "owner_revision": {
+    "kind": "OWNER_DIRECTED_PREVIEW_CONTENT_REVISION",
+    "items": [
+      "Restored four-card Market Sentiment layout from approved weekday mother template.",
+      "Rebuilt FOMC panel in the 12/09 established card style with next meeting 2027/01/26–01/27, statement 2027/01/28 03:00, current target range 4.00%–4.25%, press conference 03:30 Taiwan time.",
+      "Renamed 今日關鍵價位 to 政策與風險指標 because the values are policy/risk references, not technical support/resistance levels.",
+      "Added a dark blue and gold abstract background to the FOMC special-report link card.",
+      "Clarified MOVE 88.7464 (-5.11%) as user-provided 12/10 screenshot value, separate from Stage 2 12/09 SOURCE_NO_DATA."
+    ],
+    "html_sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
+    "visual_regression": "NOT_RUN_AFTER_OWNER_REVISION",
+    "browser_public_verification": "PENDING"
   }
 }
