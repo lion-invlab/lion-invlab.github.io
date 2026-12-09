@@ -6,6 +6,22 @@
 .pattern-card .candles path{stroke-width:1.6;stroke:currentColor}.pattern-card .candles rect{stroke:currentColor;stroke-width:1;fill:currentColor}.pattern-card .candle-up{color:#c52b3b}.pattern-card .candle-down{color:#21836d}.pattern-card .candles{opacity:.98}
 
 /* Fidelity 中文示意圖取代舊自製示意 K 線 */
+/* Pattern source screenshots: responsive sizing and safe mobile layout */
+.source-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:100%;min-width:0;margin:16px 0}
+.source-image-card{display:block;min-width:0;max-width:100%;width:100%;margin:0;padding:12px;background:#f7f8fa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.source-image-card img{display:block;width:100%;max-width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center;background:#fff;border-radius:7px}
+.source-image-card figcaption{margin-top:9px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.source-image-card figcaption small{font-size:11px}
+.pattern-note{font-size:13px;color:var(--muted)}
+@media(max-width:680px){
+ .source-image-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .source-image-card{padding:10px}
+ .source-image-card img{width:100%;max-width:100%;max-height:none;height:auto;object-fit:contain}
+ .section,.wrap,main{min-width:0;max-width:100%}
+ .chartbox{max-width:100%;min-width:0}
+ .chart-scroll{max-width:100%;width:100%}
+}
+
 </style></head><body><div class="top"></div><main class="wrap"><header class="mast"><div class="brand">TAC 投資早報<small>TECHNICAL ANALYSIS · INVESTOR EDUCATION</small></div><a class="back" href="tac-technical-analysis-lesson-02A-candlesticks-2026-12-08.html">上集</a><a class="back" href="../special-reports.html">返回專題報導</a></header><section class="hero"><div class="lesson">技術分析實戰四堂課｜2B</div><div class="kicker">INVESTOR'S FIELD GUIDE</div><h1>K 線型態與市場心理（下）：反轉、整理與突破</h1><p>學會雙重頂底、頭肩頂底、三角形、旗形、楔形與缺口，並以 Nike、Alaska Air 真實歷史 K 線拆解頸線、突破、回測與失效。</p><div class="hero-stats"><div><b>價格型態</b>6 類</div><div><b>互動測驗</b>5 題</div><div><b>來源圖例</b>8 張</div></div></section>
 <section class="section"><div class="tag">TODAY'S LEARNING MAP</div><h2>下集學習地圖</h2><p class="lead">當觀察時間拉長，市場會留下更大型的價格結構。這些型態能幫助我們整理供需變化，但只有在關鍵位置被有效突破或跌破後，才算完成確認。</p><div class="grid"><div class="tile"><b>01｜雙重頂與雙重底</b><p>兩次測試相近高點或低點，觀察頸線確認。</p></div><div class="tile"><b>02｜頭肩頂與頭肩底</b><p>三個波段高點／低點及頸線結構。</p></div><div class="tile"><b>03｜三角形整理</b><p>高低點收斂，等待方向突破。</p></div><div class="tile"><b>04｜旗形與楔形</b><p>趨勢中的整理、收斂與突破風險。</p></div><div class="tile"><b>05｜缺口與型態失效</b><p>辨識跳空，建立突破與失效條件。</p></div></div></section>
 <section class="section"><div class="tag">UNIT 01 · DOUBLE TOP & BOTTOM</div><h2>雙重頂與雙重底：兩次測試，不等於已經反轉</h2><div class="grid"><div class="tile"><b>雙重頂 Double Top</b><p>價格上漲後兩次接近相似高點，中間有一次回落。跌破兩個高點之間的低點（頸線）後，型態才獲得確認。</p></div><div class="tile"><b>雙重底 Double Bottom</b><p>價格下跌後兩次接近相似低點，中間有一次反彈。突破兩個低點之間的高點（頸線）後，型態才獲得確認。</p></div></div><p>兩個頂部或底部不必完全相等，市場不會精準畫圖。第二次測試若成交量、動能或收盤表現與第一次不同，可作為觀察線索，但不能取代頸線突破確認。</p><div class="callout"><b>常見陷阱：</b>價格只是在區間內第二次碰到相近價位，若沒有跌破／突破頸線，仍可能只是整理，而不是已完成的反轉。</div><div class="source-image-grid"><figure class="source-image-card"><img src="tac-technical-analysis-lesson-02B-source-images/double-top-m-chart.png" alt="M頭雙重頂價格圖，標示兩個高點與頸線" loading="lazy"><figcaption>雙重頂 M 頭｜歷史圖表案例<br><small>圖例來源：<a href="https://neww.finance/manage-finances/technical-analysis/" target="_blank" rel="noopener">新識界股市新聞</a>（網頁截圖）</small></figcaption></figure><figure class="source-image-card"><img src="tac-technical-analysis-lesson-02B-source-images/double-bottom-w-chart.png" alt="W底雙重底價格圖，標示兩個低點與頸線" loading="lazy"><figcaption>雙重底 W 底｜歷史圖表案例<br><small>圖例來源：<a href="https://neww.finance/manage-finances/technical-analysis/" target="_blank" rel="noopener">新識界股市新聞</a>（網頁截圖）</small></figcaption></figure></div><p class="pattern-note">示意圖強調兩次測試與頸線位置；高點／低點不必完全相等，也不可只因第二次測試就宣告反轉。</p></section>
