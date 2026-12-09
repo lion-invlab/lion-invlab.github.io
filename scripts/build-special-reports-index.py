@@ -30,7 +30,7 @@ class MetaParser(HTMLParser):
         if self.in_title:
             self.title += data
 
-def load_articles():
+def load_articles(existing_hrefs):
     items = []
     for path in sorted(RESEARCH.rglob("*.html")):
         parser = MetaParser()
@@ -58,9 +58,14 @@ def load_articles():
         except ValueError as exc:
             raise SystemExit(f"Invalid tac:priority in {path}: {meta.get('priority')}") from exc
         items.append((date, title, category, summary, tags, href, search, image, series, priority))
-    # Explicit priority controls curated series order; date and title are
-    # deterministic fallbacks. Higher priority appears first.
-    return sorted(items, key=lambda item: (item[9], item[0], item[1]), reverse=True)
+    # Keep every existing article in its established relative position.
+    # Only new articles are inserted above the archive, newest first.
+    by_href = {item[5]: item for item in items}
+    existing = [by_href[href] for href in existing_hrefs if href in by_href]
+    existing_set = {item[5] for item in existing}
+    new_items = [item for item in items if item[5] not in existing_set]
+    new_items.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    return new_items + existing
 
 def render(item):
     date, title, category, summary, tags, href, search, image, series, _priority = item
@@ -86,7 +91,9 @@ def main():
     html = INDEX.read_text(encoding="utf-8")
     if html.count(START) != 1 or html.count(END) != 1:
         raise SystemExit("Index generation markers missing or duplicated.")
-    articles = load_articles()
+    current_region = html.split(START, 1)[1].split(END, 1)[0]
+    existing_hrefs = re.findall(r'<a class="read-link" href="([^"]+)"', current_region)
+    articles = load_articles(existing_hrefs)
     cards = "\n".join(render(item) for item in articles)
     # Replace the complete marker region, tolerating indentation/whitespace
     # around either marker. The previous exact-string replacement silently
