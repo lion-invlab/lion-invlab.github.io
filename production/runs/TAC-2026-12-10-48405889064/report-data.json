@@ -33,14 +33,14 @@
     },
     {
       "title": "加拿大央行再升息一碼至2.75%，通膨與成本壓力仍受關注",
-      "source": "加拿大央行（Bank of Canada）",
-      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-      "published_at": "2026-12-09T09:45:00-05:00",
-      "published_at_taipei": "2026-12-09T22:45:00+08:00",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/",
+      "published_at": "2026-12-09T09:59:00-05:00",
+      "published_at_taipei": "2026-12-09T22:59:00+08:00",
       "source_timezone": "America/Toronto (EST, UTC-5)",
       "checked_at": "2026-12-10T05:45:32+08:00",
       "category": "全球央行政策",
-      "summary": "加拿大央行將隔夜利率上調25個基點至2.75%，為連續第二次升息。央行指出經濟較先前評估強韌、通膨仍高於目標，關稅與進口成本仍可能向消費價格傳導；主要經濟體政策分歧與全球金融條件收緊值得留意。",
+      "summary": "加拿大央行將政策利率上調25個基點至2.75%，連續第二次升息；央行表示利率已回到中性區間中點，政策立場足以因應能源價格上漲帶來的風險，並刪除前次聲明中暗示可能進一步升息的措辭。這顯示升息雖反映通膨壓力，但後續政策未必持續單向緊縮。",
       "verification_status": "VERIFIED",
       "importance": "HIGH"
     },
@@ -1510,7 +1510,7 @@
   },
   "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
   "market_sentiment": "波動率回落但風險偏好仍未全面修復：VIX收在20.53、下跌5.96%，但Fear & Greed為28（Fear）；MOVE未取得12/09有效資料，不以舊值補入。Fed升息後，市場焦點轉向2027年政策路徑，利率與通膨風險仍是估值主導因子。",
-  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。 Stage 4修訂版：移除兩則早於新聞窗口的背景項目，改列Fed決策後Reuters報導及Fed主席記者會；補足基準、風險、嚴重三種情境。",
+  "quality_note": "Stage 2正式驗收44項Observation，43項取得資料、MOVE為SOURCE_NO_DATA；Stage 3 PASS。新聞窗口依Stage 4 bundle指定2026/12/9 12:00至12/10 05:25台北時間。未修改run-state、Stage 3行事曆、正式首頁或排程。 Stage 4修訂版：移除兩則早於新聞窗口的背景項目，改列Fed決策後Reuters報導及Fed主席記者會；補足基準、風險、嚴重三種情境。 Stage 4修訂版2：加拿大央行焦點新聞改採Reuters當日決策後報導，與互動QA核對的來源類別一致。",
   "report_cutoff_taipei": "2026-12-10 05:25",
   "news_window_taipei": {
     "start": "2026-12-09T12:00:00+08:00",
