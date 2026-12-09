@@ -65,6 +65,11 @@ def load_articles():
 def render(item):
     date, title, category, summary, tags, href, search, image, series, _priority = item
     tag_html = "".join(f'<span class="tag">{escape(tag)}</span>' for tag in tags)
+    # Give every lesson in the same educational series a consistent cover image.
+    if series.startswith("財報閱讀與投資判讀的六堂課"):
+        image = "https://msftstories.thesourcemediaassets.com/sites/612/2021/06/Windows-11-PC-Devices-1000x750.jpg"
+    elif series.startswith("技術分析實戰四堂課"):
+        image = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
     art_style = (
         "background-image:linear-gradient(90deg,rgba(12,25,45,.82),rgba(12,25,45,.42)),url('" + escape(image, quote=True) + "')"
         if image else ""
@@ -98,7 +103,8 @@ def main():
         raise SystemExit(f"Generated card count mismatch: expected {len(articles)}, found {generated_count}.")
     counter_pattern = re.compile(r'(<b id="archive-total">)\d+(</b>)')
     html, counter_updates = counter_pattern.subn(
-        lambda _: rf"\g<1>{len(articles):02d}\g<2>", html, count=1
+        lambda match: match.group(1) + f"{len(articles):02d}" + match.group(2),
+        html, count=1
     )
     if counter_updates != 1:
         raise SystemExit("Archive total target missing or duplicated.")
