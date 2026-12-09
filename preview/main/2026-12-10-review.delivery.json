@@ -18,8 +18,8 @@
     "delivery_receipt": "preview/main/2026-12-10-review.delivery.json"
   },
   "html": {
-    "sha256": "ac7a59c0eef5700933ca7a893fe0d88634002bce4549c9a6bd149837e160f488",
-    "git_blob_sha": "7e790564d3e8086dfa5e136f6a9514c0de884552"
+    "sha256": "b8cc56e5385b47b35193d7b8a5de4431d91c12857d88e77c95efa99e1aecb83d",
+    "git_blob_sha": "caabf31ac74efa4bf3d90e2e441d568c3af71280"
   },
   "qa": {
     "sha256": "e6891ad0c42dd60314df46b5cfe67f1224b78697fca93ad2ab8a920ce3b83a28",
@@ -56,14 +56,14 @@
   ],
   "formal_homepage_modified": false,
   "history_archive_modified": false,
-  "payload_commit_sha": "8eb76698f46ff92f1d6b54a0c53905fb0772748f",
-  "pages_deployment_commit_sha": "8eb76698f46ff92f1d6b54a0c53905fb0772748f",
-  "pages_workflow_run_id": 48427748366,
+  "payload_commit_sha": "94869c6da54e3236e5d22a40adfc7497b2125dc7",
+  "pages_deployment_commit_sha": "94869c6da54e3236e5d22a40adfc7497b2125dc7",
+  "pages_workflow_run_id": 48428119915,
   "pages_workflow_conclusion": "success",
   "public_url_verified": true,
   "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-10-review.html",
   "public_http_status": 200,
-  "public_html_sha256": "ac7a59c0eef5700933ca7a893fe0d88634002bce4549c9a6bd149837e160f488",
+  "public_html_sha256": "b8cc56e5385b47b35193d7b8a5de4431d91c12857d88e77c95efa99e1aecb83d",
   "finalized_at_utc": "2026-12-09T22:03:31.476691+00:00",
   "revision": {
     "kind": "OWNER_DIRECTED_PREVIEW_CONTENT_REVISION",
@@ -76,7 +76,9 @@
       "Removed S&P 500 earnings-health section.",
       "Replaced market deep-analysis panel with the deployed FOMC special-report link.",
       "Replaced empty key-level placeholders with verified policy/risk reference values.",
-      "Rewrote summary and market comments to interpret causes and implications instead of repeating returns."
+      "Rewrote summary and market comments to interpret causes and implications instead of repeating returns.",
+      "FOMC second card corrected to next press conference time 2027-01-28 03:30 Taipei; Fed source label updated to Dec 9 official statement.",
+      "AutoZone actual revenue displayed as approximately US$4.96B based on issuer filing."
     ],
     "dom_parser": "BeautifulSoup/lxml",
     "dom_parse_validation": "PASS",
@@ -85,9 +87,9 @@
     "stage2_status_preserved": "PARTIAL",
     "formal_homepage_modified": false,
     "homepage_publication_lock_modified": false,
-    "pages_workflow_run_id": 48427748366,
+    "pages_workflow_run_id": 48428119915,
     "pages_workflow_conclusion": "success",
-    "public_readback_sha256": "ac7a59c0eef5700933ca7a893fe0d88634002bce4549c9a6bd149837e160f488",
-    "verified_at": "2026-12-10T07:02:00+08:00"
+    "public_readback_sha256": "b8cc56e5385b47b35193d7b8a5de4431d91c12857d88e77c95efa99e1aecb83d",
+    "verified_at": "2026-12-10T07:15:00+08:00"
   }
 }
