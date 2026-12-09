@@ -50,6 +50,6 @@ for group in groups:
     page='''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'''+base_css+'''</style></head><body><main class="canvas"><div class="kicker">技術分析｜型態辨識</div><h1 class="title">'''+html.escape(title)+'''</h1><div class="rule"></div><section class="diagram'''+multi+'''">'''+''.join(cards)+'''</section><div class="caption">'''+html.escape(caption)+'''</div><div class="foot">教學示意圖｜非實際報價</div></main></body></html>'''
     html_path=Path(tempfile.gettempdir())/(slug+'-render.html'); png_path=out/(slug+'.png')
     html_path.write_text(page)
-    cmd=['google-chrome','--headless','--no-sandbox','--disable-gpu','--hide-scrollbars','--disable-dev-shm-usage',f'--screenshot={png_path}','--window-size=1600,900',f'file://{html_path}']
+    cmd=['google-chrome','--headless','--no-sandbox','--disable-gpu','--hide-scrollbars','--disable-dev-shm-usage','--run-all-compositor-stages-before-draw','--virtual-time-budget=5000',f'--screenshot={png_path}','--window-size=1600,900',f'file://{html_path}']
     subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=60)
     print(png_path.name,png_path.stat().st_size)
