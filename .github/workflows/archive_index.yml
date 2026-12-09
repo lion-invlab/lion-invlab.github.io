@@ -150,21 +150,18 @@ jobs:
 
 
       - name: Configure GitHub Pages
-        if: steps.scope.outputs.homepage_changed == 'true'
-        if: steps.archive.outputs.changed == 'true'
+        if: steps.scope.outputs.homepage_changed == 'true' && steps.archive.outputs.changed == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload site with archived report
-        if: steps.scope.outputs.homepage_changed == 'true'
-        if: steps.archive.outputs.changed == 'true'
+        if: steps.scope.outputs.homepage_changed == 'true' && steps.archive.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
           name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy site with updated history
-        if: steps.scope.outputs.homepage_changed == 'true'
-        if: steps.archive.outputs.changed == 'true'
+        if: steps.scope.outputs.homepage_changed == 'true' && steps.archive.outputs.changed == 'true'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
