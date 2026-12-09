@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "status": "REVISION_COMMITTED_PENDING_DEPLOYMENT",
   "report_date": "2026-12-10",
   "run_id": "TAC-2026-12-10-48405889064",
   "stage5_status": "PARTIAL",
@@ -18,12 +18,12 @@
     "delivery_receipt": "preview/main/2026-12-10-review.delivery.json"
   },
   "html": {
-    "sha256": "b8cc56e5385b47b35193d7b8a5de4431d91c12857d88e77c95efa99e1aecb83d",
-    "git_blob_sha": "caabf31ac74efa4bf3d90e2e441d568c3af71280"
+    "sha256": "738f4c43acdd2a7ace859c0ae32ea6c25d08bbf64e504be163f8dbe961ffc76c",
+    "git_blob_sha": "9b731588115a6aaed8c92da998e2047b7a6851d5"
   },
   "qa": {
-    "sha256": "e6891ad0c42dd60314df46b5cfe67f1224b78697fca93ad2ab8a920ce3b83a28",
-    "remote_git_blob_sha": "74c35f8e5fa2e8b3f9ef49c779299df82168309e"
+    "sha256": "758ecdcad267abf3de084e0a132a75891c4e9c3fe8126dcc4f69a278b3f8ba4f",
+    "remote_git_blob_sha": "50aa8330b7756b3bcde928729a3ed07153dc14ea"
   },
   "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
   "stage_wr_loaded": {
@@ -78,12 +78,17 @@
       "Replaced empty key-level placeholders with verified policy/risk reference values.",
       "Rewrote summary and market comments to interpret causes and implications instead of repeating returns.",
       "FOMC second card corrected to next press conference time 2027-01-28 03:30 Taipei; Fed source label updated to Dec 9 official statement.",
-      "AutoZone actual revenue displayed as approximately US$4.96B based on issuer filing."
+      "AutoZone actual revenue displayed as approximately US$4.96B based on issuer filing.",
+      "Restored the four-card Market Sentiment layout from the approved weekday mother template.",
+      "Rebuilt FOMC panel in the 12/09 established card style with next meeting 2027/01/26–01/27, statement 2027/01/28 03:00, current target range 4.00%–4.25%, and press conference 03:30 Taiwan time.",
+      "Renamed 今日關鍵價位 to 政策與風險指標; the displayed values are policy/risk references, not technical support/resistance levels.",
+      "Added a dark blue/gold abstract background to the FOMC special-report link card.",
+      "Clarified MOVE 88.7464 (-5.11%) as user-provided 12/10 screenshot value; Stage 2 12/09 row remains SOURCE_NO_DATA."
     ],
-    "dom_parser": "BeautifulSoup/lxml",
-    "dom_parse_validation": "PASS",
-    "visual_regression": "NOT_RUN_AFTER_REVISION",
-    "browser_public_verification": "PASS",
+    "dom_parser": "NOT_RUN_AFTER_OWNER_REVISION",
+    "dom_parse_validation": "NOT_TESTED",
+    "visual_regression": "NOT_RUN_AFTER_OWNER_REVISION",
+    "browser_public_verification": "PENDING_AFTER_REVISION",
     "stage2_status_preserved": "PARTIAL",
     "formal_homepage_modified": false,
     "homepage_publication_lock_modified": false,
