@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-09",
   "summary": "輪動而非全面追風險｜道瓊與標普小幅回落，但Nasdaq、Russell與SOX收高；工業、材料、科技ETF領先，市場呈現選擇性風險承擔。\\n\\n下一次會議仍偏向升息｜Fed將利率升至4.00%–4.25%；FedWatch對2027/1/27會議定價為維持26.1%、再升息一碼73.9%，利率壓力尚未解除。\\n\\n保留核心、等待CPI驗證｜VIX下降但情緒仍在Fear；避免追逐單一題材，優先控制長久期與高槓桿曝險，等待CPI與市場廣度確認。",
-  "sentiment": "波動率回落但風險偏好仍未全面修復：VIX收在20.53、下跌5.96%，但Fear & Greed為28（Fear）；MOVE未取得12/09有效資料，不以舊值補入。Fed升息後，市場焦點轉向2027年政策路徑，利率與通膨風險仍是估值主導因子。",
+  "sentiment": "波動率回落但風險偏好仍未全面修復：VIX收在20.53、下跌5.96%，但Fear & Greed為28（Fear）；MOVE未取得12/09有效資料，不以舊值補入。Fed升息後，市場焦點轉向2027年政策路徑，利率與通膨風險仍是估值主導因子。；CNN Fear & Greed 採用FGScore備援，分數28",
   "focus_news": [
     {
       "title": "聯準會升息一碼至 4.00%–4.25%，並維持抗通膨立場",
@@ -1659,9 +1659,199 @@
     "markets": {
       "paragraphs": [
         "市場呈現內部輪動，而非單向風險偏好：道瓊50,582.04（-0.31%）、標普500 7,241.98（-0.21%），Nasdaq 24,063.38（+0.16%）、Russell 2000 2,737.33（+0.77%），SOX 9,228.2（+3.29%）。產業ETF以材料XLB（+1.27%）、工業XLI（+1.09%）與科技XLK（+0.83%）領先，金融、通訊、消費與醫療偏弱，顯示資金選擇性配置；沒有直接資金流量資料，不將ETF漲跌推論為機構淨流入。",
-        "美債2年、10年與30年殖利率分別為4.799%、4.962%、5.330%，單日均回落；美元指數104.60（-0.14%），黃金3,847.50（+1.69%）、白銀46.855（+4.04%），WTI 82.18（-0.13%）、Brent 89.91（-0.93%）。VIX回落至20.53，但Fear & Greed僅28仍處Fear；MOVE缺少目標日資料，應維持待核實。債券殖利率回落與貴金屬走強，反映政策決策後部分利率壓力緩和，但不足以確認市場已轉向全面風險偏好。"
+        "美債2年、10年與30年殖利率分別為4.799%、4.962%、5.330%，單日均回落；美元指數104.60（-0.14%），黃金3,847.50（+1.69%）、白銀46.855（+4.04%），WTI 82.18（-0.13%）、Brent 89.91（-0.93%）。VIX回落至20.53，但Fear & Greed僅28仍處Fear；MOVE缺少目標日資料，應維持待核實。債券殖利率回落與貴金屬走強，反映政策決策後部分利率壓力緩和，但不足以確認市場已轉向全面風險偏好。；CNN Fear & Greed 採用FGScore備援，分數28"
       ],
-      "sources": []
+      "sources": [
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com｜S&P 500 歷史資料頁",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
+          "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com｜10年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com｜30年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com HK｜USD/JPY 歷史資料",
+          "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "FGScore｜CNN Business Fear & Greed 備援歷史頁",
+          "url": "https://fgscore.com/en/markets/sp500",
+          "status": "BACKUP_VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com｜ICE BofAML MOVE 歷史資料",
+          "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+          "status": "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
+          "published_at": "",
+          "checked_at": "2026-12-09T21:59:56.141653Z"
+        },
+        {
+          "label": "Investing.com HK｜WTI原油期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Brent期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com HK｜黃金期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        },
+        {
+          "label": "Investing.com HK｜白銀期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-10T05:35:46+08:00"
+        }
+      ]
     },
     "strategy": {
       "paragraphs": [
@@ -1691,83 +1881,53 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "EVENT",
-        "summary": "FOMC升息一碼至4.00%–4.25%，2027年利率路徑仍偏緊。",
-        "note": "已生效政策決策；後續利率路徑仍依通膨與就業資料。"
-      },
-      {
-        "domain": "us_china",
-        "status": "EVENT",
-        "summary": "國會提出進一步限制中國取得先進AI晶片的法案提案，涉及Blackwell及晶片追蹤。",
-        "note": "提案尚未成為已生效法律；不可寫成全面禁令已實施。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "WATCH",
-        "summary": "本新聞窗口未確認新的全面性衝突升級或主要航道全面中斷。",
-        "note": "能源價格與庫存可見短線變化，但未證明供應鏈中斷。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "WATCH",
-        "summary": "先進晶片出口限制仍在國會提案階段；本窗口未確認新的全面關稅措施。",
-        "note": "追蹤法案審議、出口許可及盟友設備限制。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "EVENT",
-        "summary": "加拿大央行升息25bp至2.75%，反映通膨與成本壓力仍高。",
-        "note": "官方決策已公布，與美國緊縮政策方向一致。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "EVENT",
-        "summary": "美國原油庫存增加236萬桶，高於預期；未見本窗口可核實的供應中斷證據。",
-        "note": "庫存數據偏向短線供需寬鬆，地緣風險仍需另行驗證。"
-      }
-    ],
     "findings": [
       {
-        "title": "FOMC升息及2027年政策路徑",
         "domain": "us_policy",
+        "title": "FOMC升息及2027年政策路徑",
         "classification": "formally_effective",
         "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
         "published_at": "2026-12-09T14:00:00-05:00",
         "checked_at": "2026-12-10T05:45:32+08:00",
-        "transmission": "政策利率上升提高資金成本與折現率；若2027年再升息預期持續，長久期成長股與高槓桿企業估值受壓。"
+        "transmission": "FOMC升息及2027年政策路徑"
       },
       {
-        "title": "美國國會提出中國先進晶片限制",
         "domain": "us_china",
+        "title": "美國國會提出中國先進晶片限制",
         "classification": "announced_not_implemented",
         "source_url": "https://www.reuters.com/world/us-house-set-consider-defense-bill-with-new-china-chip-restrictions-2026-12-09/",
         "published_at": "2026-12-09",
         "checked_at": "2026-12-10T05:45:32+08:00",
-        "transmission": "若提案通過，將增加晶片出口許可、客戶追蹤與盟友設備限制成本；目前仍屬提案。"
+        "transmission": "美國國會提出中國先進晶片限制"
       },
       {
-        "title": "加拿大央行再升息",
         "domain": "major_economies",
+        "title": "加拿大央行再升息",
         "classification": "formally_effective",
         "source_url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
         "published_at": "2026-12-09T09:45:00-05:00",
         "checked_at": "2026-12-10T05:45:32+08:00",
-        "transmission": "北美政策利率同步偏緊，可能維持短期融資成本並限制高槓桿企業的再融資空間。"
+        "transmission": "加拿大央行再升息"
       },
       {
-        "title": "美國原油庫存增加高於預期",
         "domain": "energy_resources",
+        "title": "美國原油庫存增加高於預期",
         "classification": "formally_released_data",
         "source_url": "https://www.investing.com/economic-calendar/eia-crude-oil-inventories-75",
         "published_at": "2026-12-09T10:30:00-05:00",
         "checked_at": "2026-12-10T05:45:32+08:00",
-        "transmission": "庫存增加偏向短期供需寬鬆，若油價持續回落可減輕能源通膨，但單週數據不足以判定長期供應趨勢。"
+        "transmission": "美國原油庫存增加高於預期"
       }
     ],
-    "no_material_change_note": "本新聞窗口未確認新的全面關稅措施、主要航道全面封鎖或已生效的跨境科技禁令；未取得證據的傳聞不納入政策結論。"
+    "no_material_change_note": "本新聞窗口未確認新的全面關稅措施、主要航道全面封鎖或已生效的跨境科技禁令；未取得證據的傳聞不納入政策結論。",
+    "domain_notes": {
+      "us_policy": "已生效政策決策；後續利率路徑仍依通膨與就業資料。",
+      "us_china": "提案尚未成為已生效法律；不可寫成全面禁令已實施。",
+      "geopolitics": "能源價格與庫存可見短線變化，但未證明供應鏈中斷。",
+      "trade_sanctions": "追蹤法案審議、出口許可及盟友設備限制。",
+      "major_economies": "官方決策已公布，與美國緊縮政策方向一致。",
+      "energy_resources": "庫存數據偏向短線供需寬鬆，地緣風險仍需另行驗證。"
+    }
   },
   "news_window": {},
   "run_metadata": {

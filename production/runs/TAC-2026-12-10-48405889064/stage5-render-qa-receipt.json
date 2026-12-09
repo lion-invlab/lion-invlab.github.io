@@ -1,0 +1,64 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-10-48405889064",
+  "report_date": "2026-12-10",
+  "trading_date": "2026-12-09",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "BASELINE_MATCH",
+      "approved_paths": [],
+      "mismatches": {}
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "54d8c8f74ed671518b8cf2f7a0f0fdd59ede0786"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "28",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "aa2f464ba25f954f1208d1c020b1257dbeb06b1592673c7de35a03c87bfaa116",
+  "stage2_qa_receipt_sha256": "ce497662df04b2867642bbceefb0a1a0ef0723b143087a7c9037418fe2530370",
+  "stage2_handoff_receipt_sha256": "d7064549297e32629d8297f15d6524f3f78a965a5c01a1334834f35b7bc9e53e",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "fcc19e21b6c53276743a54abf949506cfeb1fca08ad0227b14de479f42d64331",
+  "market_snapshot_sha256": "fbb1fa338620c092251754c9c47450562b7ff1482417c4fa786fba3ab45304dc",
+  "html_path": "production/runs/TAC-2026-12-10-48405889064/review.html",
+  "html_sha256": "2d3a8c481c90ec4df5d960eb4256b9074f719998da84ed9f1df6633500d59b5a",
+  "visual_interaction_status": "PASS",
+  "visual_content_findings": [],
+  "interaction_smoke_adapter": {
+    "status": "APPLIED",
+    "source_path": "production/runner/interaction_smoke.mjs",
+    "source_sha256": "dfe9e5bae0d66d68496e5eaaaccec450a29600f1843379735e71e206e6d436f4",
+    "adapter_path": "production/runs/TAC-2026-12-10-48405889064/interaction_smoke_run_adapter.mjs",
+    "adapter_sha256": "5e856ef996d539b2a760da78f7e2cdd8bc6748fa90b20473a34720a93e78a1d2",
+    "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+    "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+    "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
+  },
+  "render_manifest_sha256": "86accdb660809d35db919a5f69ff292869432f18c5800710ec6460b15e110ec4",
+  "qa_sidecar_sha256": "ecef975c486ba92b272a926200b09fa43030cdcc1123363b48e1dc2f82ca8b30",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 28.819
+}
