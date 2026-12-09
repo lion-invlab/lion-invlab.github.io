@@ -37,6 +37,27 @@ with sync_playwright() as p:
             else:
                 body = page.locator("body").inner_text()
                 record(f"{lesson}_{label}_source_and_traceability_limit_disclosed", "Yahoo Finance" in body and "SHA-256 未留存" in body and page.locator('a[href*="finance.yahoo.com/quote/NKE/history"]').count() == 1 and page.locator('a[href*="finance.yahoo.com/quote/ALK/history"]').count() == 1)
+                images = page.locator(".source-image-card img")
+                record(f"{lesson}_{label}_ten_chinese_standalone_images", images.count() == 10, images.count())
+                record(f"{lesson}_{label}_no_pdf_iframes", page.locator("iframe").count() == 0, page.locator("iframe").count())
+                images.evaluate_all("els => els.forEach(img => img.loading = 'eager')")
+                page.wait_for_function("Array.from(document.querySelectorAll('.source-image-card img')).every(img => img.complete && img.naturalWidth > 0)", timeout=15000)
+                image_sizes = images.evaluate_all("els => els.map(img => ({complete:img.complete,width:img.naturalWidth,height:img.naturalHeight}))")
+                record(f"{lesson}_{label}_all_images_loaded_1600x900", len(image_sizes) == 10 and all(x["complete"] and x["width"] == 1600 and x["height"] == 900 for x in image_sizes), image_sizes)
+                image_content = images.evaluate_all("""els => els.map(img => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 80; canvas.height = 45;
+                    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+                    ctx.drawImage(img, 0, 0, 80, 45);
+                    const data = ctx.getImageData(0, 0, 80, 45).data;
+                    let foreground = 0;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        if (Math.max(r, g, b) < 170 || (Math.max(r, g, b) - Math.min(r, g, b) > 55 && Math.min(r, g, b) < 205)) foreground++;
+                    }
+                    return {foreground_sample_pixels: foreground};
+                })""")
+                record(f"{lesson}_{label}_all_images_have_visible_diagram_content", len(image_content) == 10 and all(x["foreground_sample_pixels"] >= 12 for x in image_content), image_content)
             quizzes = page.locator(".quiz")
             record(f"{lesson}_{label}_five_quizzes", quizzes.count() == 5, quizzes.count())
             record(f"{lesson}_{label}_four_options_each", all(quizzes.nth(i).locator("button").count() == 4 for i in range(quizzes.count())))

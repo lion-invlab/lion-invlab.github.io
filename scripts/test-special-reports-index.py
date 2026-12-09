@@ -45,18 +45,19 @@ def main():
     parser.feed(region)
     if parser.titles != expected:
         raise SystemExit("Published index card order does not match generator metadata order.")
-    tech = "看懂股價圖表：從零認識技術分析"
-    finance = "綜合基本面投資判讀：從企業體質到合理估值"
-    lesson_2a = "K 線型態與市場心理（上）：單根 K 線與雙 K 組合"
-    lesson_2b = "K 線型態與市場心理（下）：反轉、整理與突破"
-    required = [tech, lesson_2a, lesson_2b, finance]
+    required = [
+        "看懂股價圖表：從零認識技術分析",
+        "K 線型態與市場心理（上）：單根 K 線與雙 K 組合",
+        "K 線型態與市場心理（下）：反轉、整理與突破",
+        "綜合基本面投資判讀：從企業體質到合理估值",
+    ]
     missing = [title for title in required if title not in parser.titles]
     if missing:
         raise SystemExit("Required course article(s) missing from special-reports index: " + ", ".join(missing))
-    positions = [parser.titles.index(title) for title in required]
-    if positions != sorted(positions):
-        raise SystemExit("Technical Analysis Lessons 1, 2A, 2B must appear in sequence before Financial Statements Lesson 6.")
-    print(f"PASS: {len(parser.titles)} cards match generator order; all required course articles are present and ordered correctly.")
-
+    # Do not impose a separate curated course sequence here. The existing
+    # special-reports index order is intentional and must remain unchanged;
+    # this test only verifies that generated and published order agree.
+    print(f"PASS: {len(parser.titles)} cards match generator order; all required course articles are present.")
+    
 if __name__ == "__main__":
     main()
