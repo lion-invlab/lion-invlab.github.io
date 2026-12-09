@@ -30,7 +30,23 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
+      - name: Determine whether deployed commit changes TAC homepage
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(git rev-parse HEAD:index.html)"
+          parent="$(git rev-parse HEAD^:index.html)"
+          if [ "$current" != "$parent" ]; then
+            echo "homepage_changed=true" >> "$GITHUB_OUTPUT"
+            echo "TAC homepage blob changed; full publication-lock and archive checks are required."
+          else
+            echo "homepage_changed=false" >> "$GITHUB_OUTPUT"
+            echo "TAC homepage blob is unchanged; this deployment must not create a TAC report archive."
+          fi
+
       - name: Verify approved TAC homepage publication lock
+        if: steps.scope.outputs.homepage_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -54,6 +70,7 @@ jobs:
           PY
 
       - name: Capture report snapshot and date
+        if: steps.scope.outputs.homepage_changed == 'true'
         id: snapshot
         shell: bash
         run: |
@@ -74,6 +91,7 @@ jobs:
           echo "report_date=$(cat /tmp/tac-report-date.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Update archive on latest main
+        if: steps.scope.outputs.homepage_changed == 'true'
         id: archive
         shell: bash
         env:
@@ -132,10 +150,12 @@ jobs:
 
 
       - name: Configure GitHub Pages
+        if: steps.scope.outputs.homepage_changed == 'true'
         if: steps.archive.outputs.changed == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload site with archived report
+        if: steps.scope.outputs.homepage_changed == 'true'
         if: steps.archive.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
@@ -143,6 +163,7 @@ jobs:
           name: tac-archive-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy site with updated history
+        if: steps.scope.outputs.homepage_changed == 'true'
         if: steps.archive.outputs.changed == 'true'
         uses: actions/deploy-pages@v4
         with:
