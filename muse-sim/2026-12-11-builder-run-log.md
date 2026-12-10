@@ -9,3 +9,15 @@
 - 驗證：HTML 標籤平衡、無巢狀 `<p>`、禁用語（「之後再觀察」「持續關注」）0 處；editorial.json 同步改動（僅 summary_points 與 market_analysis 兩鍵）。
 - 檔案：muse-sim/2026-12-11-review-builder.html（389,322 bytes，編輯前 389,420）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.orig.html、/tmp/2026-12-11-editorial.orig.json。
 - 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
+
+## 直接編輯 #2 — 2026-12-11 07:20 台北（使用者截圖指示）
+
+- 指示：深度解析多事件段落按事件分段（附小標題），五層皆比照辦理；總結更精簡，且總結內不再贅述指數行情漲跌幅。
+- 編輯方式：直接編輯審核版 HTML（edit_1211_direct2.py），未執行 Builder；builder-input.json 未動。
+- 改動內容：
+  - 總結精簡：3 點保留，904 → 739 字元；移除總結內全部指數／板塊漲跌幅（道瓊／標普／那斯達克 -3%、半導體／科技 -3.51%／-4.15%、VIX／金銀 %），主因、FedWatch 機率、2 年期 4.769%、關鍵樞紐與應對條件全數保留。
+  - 深度解析五層按事件分段：political 8 段、policy_industry 8 段、macro 7 段、markets 7 段、strategy 11 段；每段附小標題（例：Nvidia 出口管制調查／Nscale／撥款／瑞士央行；策略情境拆為基準／風險／嚴重）。
+  - 其餘內容（標題、行情、行事曆、新聞、連結、📌 美股觀察、五點核心觀察）皆未動。
+- 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 與 market_analysis 兩鍵，market_analysis 2890 → 3192 字元，增長僅因小標題）。
+- 檔案：muse-sim/2026-12-11-review-builder.html（390,121 bytes，編輯前 389,322）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit1.html、/tmp/2026-12-11-editorial.edit1.json。
+- 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
