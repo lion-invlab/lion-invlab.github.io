@@ -388,13 +388,13 @@
     ],
     "findings": [
       {
-        "title": "FOMC升息及2027年政策路徑",
+        "title": "Fed升息後的政策定價延續",
         "domain": "us_policy",
-        "classification": "formally_effective",
-        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-        "published_at": "2026-12-09T14:00:00-05:00",
+        "classification": "market_development",
+        "source_url": "https://hk.marketscreener.com/news/dollar-nears-21-month-highs-after-us-inflation-data-ce7850d8d98cf720",
+        "published_at": "2026-12-10T21:50:00+08:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
-        "transmission": "政策利率上升提高資金成本與折現率；若2027年利率中位數路徑維持偏高，長久期成長股與高槓桿企業估值受壓。"
+        "transmission": "美元在CPI公布後仍逼近21個月高點，反映市場持續消化Fed偏緊利率路徑；正式升息決策及2027年點陣圖仍以聯準會前一日官方聲明與SEP作政策背景。"
       },
       {
         "title": "Nvidia出席國會機密簡報，晶片流向中國遭檢視",
