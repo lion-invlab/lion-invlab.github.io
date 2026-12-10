@@ -34,3 +34,14 @@
 - 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 與 market_analysis 兩鍵）。
 - 檔案：muse-sim/2026-12-11-review-builder.html（390,116 bytes，編輯前 390,121）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit2.html、/tmp/2026-12-11-editorial.edit2.json。
 - 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
+
+## 直接編輯 #5 — 2026-12-11 07:47 台北（使用者指示）
+
+- 指示：之後總結請控制在 400 字以內（標題＋內文合計）。
+- 編輯方式：直接編輯審核版 HTML（edit_1211_direct5.py），未執行 Builder；builder-input.json 未動。
+- 改動內容：
+  - 總結三點全部改寫更短：559 → 390 字元（標題＋內文合計 396 字元，低於 400 字上限）；仍不拆成事實／推論／應對，仍無指數漲跌幅贅述；主因、FedWatch 76.3%、2 年期 4.769%、關鍵樞紐與應對條件全數保留。
+  - 其餘內容（標題、深度解析事件／▪️版式、行情、行事曆、新聞、連結）皆未動。
+- 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 一鍵）。
+- 檔案：muse-sim/2026-12-11-review-builder.html（389,743 bytes，編輯前 390,116）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit4.html、/tmp/2026-12-11-editorial.edit4.json。
+- 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
