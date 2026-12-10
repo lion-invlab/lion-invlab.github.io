@@ -153,8 +153,8 @@
   "limitations": [
     "Normalized source extracts are committed; original Treasury XML responses are reproducible from annual official URLs but are not stored as separate binary/XML files.",
     "Shiller original XLS binary was validated and its SHA-256 recorded in prior ingestion; the committed working dataset is normalized CSV.",
-    "Forward valuation numeric data are current through 2026-04 in the latest accessible table; 2026-11 report has no accessible numeric table.",
-    "Do not present the 2026-04 Fed table as a 2026-10 numerical observation."
+    "Do not present the 2026-04 Fed table as a 2026-10 numerical observation.",
+    "The Federal Reserve November 2026 Financial Stability Report accessibility tables contain numeric Forward P/E and Equity Premium data through 2026-10; this vintage is preserved separately and must not be conflated with the May 2026 or November 2025 vintages."
   ],
   "page": {
     "path": "research/tac-chart2/chart2-preview.html",
@@ -260,7 +260,7 @@
     "github_actions_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48533372997",
     "pages_url_validation": "PASS",
     "previous_pass_run_id": 48532365348,
-    "latest_ci_issue": "Previous GitHub Actions run found SVG data-* attributes unavailable to the browser QA selector despite local Playwright passing; renderSvg now writes them with setAttribute explicitly.",
+    "latest_ci_issue": "Resolved: renderSvg now writes SVG data-* attributes explicitly with setAttribute; latest GitHub Actions browser QA passed.",
     "pages_deploy_run_id": 48533373070,
     "pages_deploy_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48533373070",
     "pages_url_validation_date": "2026-12-10",
