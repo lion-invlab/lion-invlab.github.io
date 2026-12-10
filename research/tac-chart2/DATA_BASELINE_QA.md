@@ -72,7 +72,7 @@
 - 長期估值月資料：287 筆，2003-01 至 2026-11；由 Shiller 最新 XLS 與 Treasury 日資料重新配對及計算。
 - Fed 2026-11 Accessibility Tables：確認 Figure 1.4 Forward P/E 442 筆（1990-01 至 2026-10）；Figure 1.5 Equity Premium 421 筆（1991-10 至 2026-10）。最新值分別為 18.9761206339994 倍及 2.39470552267368 pp。報告發布日 2026-11-13，資料截止日 2026-10-28。
 - Fed 新 vintage 獨立保存為 `fed_forward_valuation_vintage_2026-11.csv`；2025-11 與 2026-05 舊版本不覆寫。
-- 本次已更新預覽頁預設版本、資料來源註記、Manifest 與規格文件；瀏覽器 QA 與 GitHub Pages 實際 URL 驗收待執行。
+- 本次資料、預覽頁、Manifest 與規格文件均已更新；本地與 GitHub Actions 瀏覽器 QA 均通過，正式 GitHub Pages 網址已完成驗收。
 
 
 ## 預覽頁瀏覽器 QA（2026-12-10 本地重跑）
@@ -87,4 +87,4 @@
 ## 快取更新修正（2026-12-10）
 
 - 正式 Pages 部署後發現瀏覽器可能重用舊版 CSV 快取；HTML 已改為對五份資料檔加上版本 query string，並以 `fetch(..., {cache: "no-store"})` 讀取。
-- 此修正不改動任何資料值；待 cache-busting 版本的 GitHub Actions browser QA 重新通過後，再完成最終 live URL 驗收。
+- 此修正不改動資料值。GitHub Actions 主分支 QA：**PASS，98/98 checks**，Run：[48533372997](https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48533372997)。\n- GitHub Pages 部署：**PASS**，Run：[48533373070](https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48533373070)。\n- 正式網址已用瀏覽器驗收：長期估值顯示 CAPE 38.37、CAPE EY 2.61%、TIPS 2.77%、spread -0.16 pp；Forward 模組顯示 P/E 18.98、Forward EY 5.27%、Equity Premium +2.39 pp。\n- 預設使用 Fed 2026-11 vintage；2026-05 與 2025-11 舊版本仍可切換。五份 CSV 已加入 `?v=20261210` 並使用 `cache: no-store`，避免舊資料快取。\n- 正式網址：https://lion-invlab.github.io/research/tac-chart2/chart2-preview.html
