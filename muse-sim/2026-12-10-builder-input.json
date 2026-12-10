@@ -885,23 +885,18 @@
   "report_date": "2026-12-10",
   "trading_date": "2026-12-09",
   "target_meeting": "2027-01-27",
-  "current_target_range": null,
+  "current_target_range": "4.00 - 4.25%",
   "updated_at_tw": "Dec 09, 2026 09:55PM EST (Fed Rate Monitor page time; no TW timestamp on page)",
   "probabilities": [
    {
-    "outcome": null,
+    "outcome": "hold",
     "rate_range": "4.00 - 4.25%",
     "probability": 28.5
    },
    {
-    "outcome": null,
+    "outcome": "hike",
     "rate_range": "4.25 - 4.50%",
     "probability": 71.5
-   },
-   {
-    "outcome": null,
-    "rate_range": "4.50 - 4.75%",
-    "probability": 0.0
    }
   ],
   "future_price": 95.835
@@ -1418,7 +1413,7 @@
  "run_metadata": {
   "run_id": "MUSE-SIM-2026-12-10",
   "fixture_path": "muse-sim/2026-12-10-builder-input.json",
-  "main_commit_sha": "bc39a57b5fbb2b03b465294bdcf6e39d248b471e"
+  "main_commit_sha": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b"
  },
  "last_week_calendar_impact_overrides": [],
  "stage2_market_bootstrap": {}

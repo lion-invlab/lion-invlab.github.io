@@ -464,14 +464,19 @@ def build(diagnostic=False):
                                           "note": "CNN official: 29/100 Fear; Last updated Dec 9 6:59:43 PM ET; Previous Close 30.",
                                           "read_method": "LIVE_BROWSER_DIRECT"}}
 
-    # ---- fedwatch: probability_pct -> probability; 3 outcomes stay 3 (Builder renders pending) ----
+    # ---- fedwatch: current target range verified from FOMC official statement
+    # (Dec 9, 2026, 12-0 vote, 4.00%-4.25%, effective Dec 10, 2026); the
+    # mother template has exactly 2 .fc-prob cards, so the 3-outcome
+    # distribution is collapsed to hold 28.5% / hike 71.5% (the 0% third
+    # outcome is kept in market-observations full_distribution; numerically
+    # lossless since 28.5+71.5=100). ----
     fw = market["fedwatch"]
     d["fedwatch"] = {"status": "VERIFIED",
                      "source_name": "Investing.com Fed Rate Monitor",
                      "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
                      "report_date": "2026-12-10", "trading_date": "2026-12-09",
                      "target_meeting": "2027-01-27",
-                     "current_target_range": None,
+                     "current_target_range": fw.get("current_target_range"),
                      "updated_at_tw": "Dec 09, 2026 09:55PM EST (Fed Rate Monitor page time; no TW timestamp on page)",
                      "probabilities": [{"outcome": p.get("outcome"),
                                         "rate_range": p["rate_range"].replace("%-", " - ").replace("%", "%"),
@@ -480,7 +485,10 @@ def build(diagnostic=False):
     # normalise rate_range spacing: "4.00%-4.25%" -> "4.00 - 4.25%"
     for p in d["fedwatch"]["probabilities"]:
         p["rate_range"] = re.sub(r"(\d+\.\d+)%-(\d+\.\d+)%", r"\1 - \2%", p["rate_range"])
-    log.append("FEDWATCH: 3 outcomes kept (Builder mother has 2 slots -> pending render, non-fatal); current_target_range stays null per WR 7a")
+    log.append(f"FEDWATCH: current_target_range={d['fedwatch']['current_target_range']}; "
+               f"{len(d['fedwatch']['probabilities'])} outcomes passed "
+               f"({[p['outcome'] for p in d['fedwatch']['probabilities']]}); "
+               f"0% third outcome kept only in observations full_distribution")
 
     # ---- news: published_at_tw only where a TW time is mechanically extractable ----
     def news_item(n):
