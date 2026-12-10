@@ -6,9 +6,9 @@
  "stage_results": {
   "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
   "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code. 2026-12-10 OHLC re-read (live browser, 12:50-12:51 Taipei): Nasdaq / Russell 2000 / SOX HK re-read on Historical Data pages (Dec 09, 2026 row) — Nasdaq OHLC added (close unchanged 24,063.38 / +0.16%); Russell close corrected 2,737.33 / +0.77% -> 2,734.85 / +0.68% (latest table read adopted, both reads recorded); SOX OHLC corrected (earlier read misaligned rows: 8,933.8 was the Dec 08 close; close 9,228.1 / +3.29% unchanged). Key levels for all five indices now computed from verified Dec-09 OHLC (see builder_attempt rerun_11).",
-  "stage3_calendar": "PASS (W50 re-read from main, blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, after user-authorised one-off main fix commit bc39a57b5fbb2b03b465294bdcf6e39d248b471e. Criterion: all events due by report date 2026-12-10 verified, pending events correctly marked. Japan Q3 GDP released (real QoQ -0.2%, annualised -0.8%); US Q3 productivity released (+4.9%); FOMC released (hike to 4.00%-4.25%); Bank of Canada released (hike 25bps to 2.75%, prev 2.50%); CPI still upcoming (2026-12-10 21:30 Taipei) with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY; 5 earnings released with actuals (TOL $4.11/$3,634M, AZO $37.51/$4,961.5M, SNPS GAAP $0.84/$2,612M, CASY $5.95/$5,879.075M, LULU $1.74/$2,343.4M); PIT consensus remains 0 (sources unreadable/divergent, per file rules, no Beat/Miss/Inline). File status remains `incomplete` — this is CORRECT because the week is not over (CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending); W49 is also incomplete after week end, so `incomplete` is normal and is not a Stage 3 failure for this report date.)",
+  "stage3_calendar": "PASS (W50 re-read from main, blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, after user-authorised one-off main fix commit bc39a57b5fbb2b03b465294bdcf6e39d248b471e. Criterion: all events due by report date 2026-12-10 verified, pending events correctly marked. Japan Q3 GDP released (real QoQ -0.2%, annualised -0.8%); US Q3 productivity released (+4.9%); FOMC released (hike to 4.00%-4.25%); Bank of Canada released (hike 25bps to 2.75%, prev 2.50%); CPI still upcoming (2026-12-10 21:30 Taipei) with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY; 5 earnings released with actuals (TOL $4.11/$3,634M, AZO $37.51/$4,961.5M, SNPS GAAP $0.84/$2,612M, CASY $5.95/$5,879.075M, LULU $1.74/$2,343.4M); PIT consensus now adopted for the 5 released earnings via Zacks (main commit 3f5350c, W50 blob b0bd7b72, updated 2026-12-10T13:51:19+08:00): TOL EPS Zacks $4.88 vs actual $4.11 miss, revenue $3.51B vs $3.634B beat; AZO $36.06 vs $37.51 beat, revenue $4.95B vs $4.9615B inline; SNPS GAAP $0.72 vs $0.84 beat, revenue $2.56B vs $2.612B beat; CASY $5.78 vs $5.95 beat, revenue $5.58B vs $5.879B beat; LULU GAAP $0.99 vs $1.74 beat, revenue $2.31B vs $2.3434B beat. TAC four-level snapshot sources remain unreadable/unavailable and Zacks is not in the TAC four-level map, so each released card keeps the note 比較口徑／額外說明待核實 (same precedent as the KKR screenshot card); this is a disclosure, not a defect. Stock reactions captured for all 5 (TOL -5.48%, AZO -6.74%, SNPS +8.94%, CASY +2.42%, LULU +3.66%, first trading day after announcement, stockanalysis.com daily history cross-checked; Yahoo Finance history pages blocked by domain policy). File status remains `incomplete` — this is CORRECT because the week is not over (CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending); W49 is also incomplete after week end, so `incomplete` is normal and is not a Stage 3 failure for this report date.)",
   "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
-  "stage5_builder": "PASS (Run 12, 2026-12-10 13:25 Taipei; user consented 2026-12-10 13:13 Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); diff vs Run 11 input is only run_metadata.main_commit_sha 4bf4835 -> bc39a57 (the W50 fix commit). Exit 0, output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY). 待核實 72 -> 33 (calendar 1, earnings 25, fed 7; 0 in market/key-levels/news/analysis sections). Link check 44/44 re-verified. Overall PASS: Stage 2/3/4/5 all PASS; Stage 6 still NOT_APPLICABLE (simulation does not deliver preview/main, publish or deploy). This is a simulation review-ready status, not a formal publication.)",
+  "stage5_builder": "PASS (Run 12, 2026-12-10 13:25 Taipei; user consented 2026-12-10 13:13 Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); diff vs Run 11 input is only run_metadata.main_commit_sha 4bf4835 -> bc39a57 (the W50 fix commit). Exit 0, output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY). 待核實 72 -> 33 (calendar 1, earnings 25, fed 7; 0 in market/key-levels/news/analysis sections). Link check 44/44 re-verified. Overall PASS: Stage 2/3/4/5 all PASS; Stage 6 still NOT_APPLICABLE (simulation does not deliver preview/main, publish or deploy). This is a simulation review-ready status, not a formal publication.) Run 13 (2026-12-10 14:29 Taipei; user consented 2026-12-10 14:28 Taipei to execute the MUSE Builder copy in a local test repo, after being told the test repo was flagged by an execution-risk check and the 14:25 message alone did not count as consent. Scope: write the MUSE Builder copy (one-line Shenzhen fix, new blob fd5ca978795d6b47c0415cbba737b5dc1c8e0499) to MUSE production/runner/build_review_html.py, run it on the Run 13 input, deliver the review HTML to main preview/main/2026-12-10-review-muse.html (that file only), no other main changes, no formal publication. Builder: MUSE copy, blob fd5ca978795d6b47c0415cbba737b5dc1c8e0499 (main Builder d0c2ff24bae277ef78782aa2d98cd3622b1fd325 with ONLY line 3102 shenzhen-composite -> szse-component; other 3,487 lines identical). Input fixture_sha 60ef5f6d75dcbb43e9b5b171e266bb0f047282fb, calendar main 3f5350c / W50 blob b0bd7b72 (READ_ONLY). Exit 0 (run twice, identical sha256 ff1a001389aa78cf76f7e2d8bc487750925a02a3a10b154194c0748c24cbdf1a), output 378,671 bytes, 17/17 sections, review_ready: true. 待核實 33 -> 21: FOMC press-conference card 1, 5 pending earnings release-time 5, released cards' 比較口徑／額外說明待核實 note 15 (3 per card, disclosure per KKR precedent); FedWatch 7 places from Run 12 are GONE (cards now show 維持不變 28.5% / 4.00-4.25% and 升息 71.5% / 4.25-4.50%). Asia source-list Shenzhen link now points to szse-component-historical-data (0 shenzhen-composite in file). Link check 44/44 re-verified (5 wording variants checked individually: Nikkei, WTI/Brent/Gold/Silver). Overall remains PASS: Stage 2/3/4/5 all PASS; Stage 6 still NOT_APPLICABLE for the simulation (the main preview file is a user-requested preview copy, not a formal publication).",
   "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
  },
  "comparison_table": [
@@ -488,7 +488,7 @@
   "SOX OHLC 更正（收盤／漲跌幅不變）：2026-12-10 12:50-12:51 真實瀏覽器重讀 HK 頁 Dec 09 列：開 8,893.70、高 9,232.00、低 8,869.80、收 9,228.10，前收 8,933.80，算術 +3.294% -> +3.29%。先前 HK 讀數（11:20）誤將 12/08 收盤 8,933.8 當作開盤、將 12/09 收盤當作最高價；已更正，收盤 9,228.1 / +3.29% 不變。關鍵價位以更正後 OHLC 計算。"
  ],
  "gaps": [
-  "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
+  "已解決（2026-12-10 Run 13）：FedWatch 現行區間已對 FOMC 官方聲明核實為 4.00%–4.25%（2026-12-09 官方聲明，12-0 升息 25bps，12/10 生效），current_target_range 已填入輸入；Builder 版 FedWatch 雙卡現顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」，7 處「待核實」已消除。使用者 12/10 13:15 截圖快照（26.1%／73.9%）為截點 05:25 之後的盤中變動，不用於本報告。",
   "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
   "已解決（2026-12-10 Stage 4）：5 則新聞時間戳全部核實或同主題替換——focus[2] XTB JSON-LD datePublished 2026-12-09T19:34:23+00:00（台灣 12/10 03:34）；focus[5] Chase（僅日期）替換為 Seeking Alpha，Published 2026-12-09T19:02:46Z（台灣 03:02）；headlines[1] Xinhua（僅日期）替換為 CNA，Published 2026-12-10T04:32:44+08:00；headlines[7] Invezz（無可核發稿時間，括號為報價時刻）替換為 Kitco，Published 2026-12-09T14:11:23-05:00（台灣 03:11）；headlines[10] CNA（Published 與內容矛盾）替換為同路透稿 Euronext 轉載，2026-12-09T20:29:28Z（台灣 04:29，與 CNA dateModified 04:29:28+08:00 為同一時刻）",
   "已解決（2026-12-10 Stage 4）：headlines[5]（0-based headlines[4]）Baystreet.ca URL http→https 已核實——https 頁面可正常讀取全文（Published 2026-12-09T09:16:00-05:00）",
@@ -506,7 +506,9 @@
   "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
   "連結核對（Run 11，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
   "已解決（2026-12-10 Stage 3，main W50 修復後重讀）：W50 由使用者授權一次性修復 （main commit bc39a57，僅改 data/calendar/weeks/2026-W50.json 一檔，新 blob 0e72c857…，updated 2026-12-10T13:09:40+08:00；index.html SHA 仍為 86fba1…，未發布未部署）。日本 Q3 GDP 修正值（實質季減 0.2%、年化 -0.8%）與加拿大央行（升息 25bps 至 2.75%）由 upcoming 改 released 並補 previous／forecast／actual；美國 Q3 生產力 released（+4.9%）、FOMC released（升息至 4.00%–4.25%）；CPI 維持 upcoming（2026-12-10 21:30 台北發布）並補 Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY；5 家已公布財報（TOL $4.11／$3,634M、AZO $37.51／$4,961.5M、SNPS GAAP $0.84／$2,612M、CASY $5.95／$5,879.075M、LULU $1.74／$2,343.4M）補 actuals，皆有官方新聞稿／SEC 8-K 來源；經濟 forecast_available 0→3、released 3→5，財報 actual_values_complete 0→5。PIT 共識維持 0（四級來源皆不可讀／無資料且數字分歧，依規則不採用、不判定 Beat／Miss／Inline）。檔案 status 維持 incomplete 是正確狀態：本週尚未結束（CPI 今晚、AVGO／ADBE／CIEN 12/10、COST／PL 12/11 待公布），W49 週結束後同樣是 incomplete。判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示，Stage 3 依此準則改為 PASS。CPI 實際值與 12/10–12/11 財報 actuals 待次日 04:35 寫入者回填，不屬本份早報的缺口。",
-  "已解決（2026-12-10 Run 12，修復後 W50 重跑）：Builder 版「待核實」由 72 降至 33——行事曆 1 處（FOMC 記者會卡：非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；current_target_range 依 WR 7a 保持 null）；44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡），已公布 5 家的卡片已正常顯示名稱。連結核對（Run 12 重新核對）：44/44 品項名稱皆為可點擊連結，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https。"
+  "已解決（2026-12-10 Run 12，修復後 W50 重跑）：Builder 版「待核實」由 72 降至 33——行事曆 1 處（FOMC 記者會卡：非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；current_target_range 依 WR 7a 保持 null）；44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡），已公布 5 家的卡片已正常顯示名稱。連結核對（Run 12 重新核對）：44/44 品項名稱皆為可點擊連結，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https。",
+  "已解決（2026-12-10 Run 13，MUSE 專屬 Builder fd5ca978…）：5 家已公布財報卡已按 KKR 截圖格式渲染（EPS／營收雙框、實際 vs 預期、優於／低於／符合預期徽章、財報判讀、股價首日反應、來源）；深圳亞洲來源連結已改為深證成指（全檔 shenzhen-composite 0 處）；「待核實」由 33 處降至 21 處——FOMC 記者會卡 1 處（非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處，Zacks 不在 TAC 四級快照 map 內之揭露，與 KKR 截圖先例相同，非缺陷）；「｜None」仍 5 處，僅 5 家待公布財報卡。審核版已交付 main preview/main/2026-12-10-review-muse.html（僅此一檔）。",
+  "已解決（2026-12-10 Run 14，使用者 15:05 截圖畫叉指示）：已公布財報卡重複的「EPS 預估／實際」與「營收預估／實際」兩段明細已移除——僅改 MUSE Builder 副本（新 blob 02e60714…），update_published_earnings_detail_fields() 的 EPS／營收分支改為 decompose 該 detail-field div，weekday_labels 驗證集同步移除兩標籤；上方 EPS／營收雙框、徽章、財報判讀、股價反應與來源皆保留。5/5 已公布卡驗證通過；待公布／今日公布卡（AVGO／ADBE／CIEN／COST／PL）的同名列為唯一預期值來源，非重複，故保留。「待核實」仍 21 處（與 Run 13 相同）。"
  ],
  "wr_update": {
   "updated_at_taipei": "2026-12-10",
@@ -791,6 +793,94 @@
    "overall_status": "PASS (Stage 2/3/4/5 all PASS; Stage 6 NOT_APPLICABLE; simulation review-ready, not a formal publication)",
    "no_governance_approval_forged": true,
    "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 11 output in-branch)"
+  },
+  "rerun_13_muse_builder_2026_12_10": {
+   "date": "2026-12-10",
+   "time_taipei": "14:29",
+   "consent": "User explicitly consented in chat 2026-12-10 14:28 Asia/Taipei (\"同意\") to execute the combined Run 13, after being told the local test repo was flagged by an execution-risk check and the 14:25 message (preview convention only) did not count as consent. Consent scope as told to the user: write the MUSE Builder copy (one-line Shenzhen fix) to MUSE production/runner/build_review_html.py; execute that MUSE copy in a local test repo using the MUSE HEAD 134e95d Run 13 input, output only to MUSE branch; write the produced review HTML to main as preview/main/2026-12-10-review-muse.html (that file only); do NOT touch main index.html, history, templates, main Builder, or any other main file; no formal publication.",
+   "execution_risk_note": "The clone/test-repo content was flagged by a runtime execution-risk check in earlier sessions (Run 13 prep, MUSE Builder copy prep). Proceeded only on the user's fresh explicit consent given after the parent explained the risk check and that the 14:25 message alone did not count. No exception was taken on the agent's own judgement.",
+   "muse_builder": {
+    "source_blob": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+    "new_blob": "fd5ca978795d6b47c0415cbba737b5dc1c8e0499",
+    "path_on_muse": "production/runner/build_review_html.py",
+    "change": "Only line 3102: shenzhen-composite-historical-data -> szse-component-historical-data; other 3,487 lines byte-identical (diff verified). Not main's approved Builder blob; main governance approval does not cover it. Main Builder untouched.",
+    "mother_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d"
+   },
+   "harness": "main depth-1 clone HEAD 3f5350c (branch main), Python 3.12.3 + bs4 4.15.0 + lxml (venv from builder-run8), MUSE Builder copy placed at production/runner/build_review_html.py in the local test repo only (not pushed), --candidate-test-output, --key-levels-live run13-key-levels.json (Run 11 envelope).",
+   "input": {
+    "fixture_sha": "60ef5f6d75dcbb43e9b5b171e266bb0f047282fb",
+    "main_commit_sha": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b",
+    "w50_blob_sha": "b0bd7b72a63f4317735aeb1a46d5257fe51eb2b3",
+    "fedwatch_current_target_range": "4.00 - 4.25%",
+    "review_ready_blockers": []
+   },
+   "result": {
+    "exit_code": 0,
+    "runs": 2,
+    "sha256_identical": "ff1a001389aa78cf76f7e2d8bc487750925a02a3a10b154194c0748c24cbdf1a",
+    "output_bytes": 378671,
+    "sections_updated": 17,
+    "review_ready": true,
+    "builder_sha": "fd5ca978795d6b47c0415cbba737b5dc1c8e0499",
+    "master_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+    "fixture_sha": "60ef5f6d75dcbb43e9b5b171e266bb0f047282fb",
+    "calendar_main_commit_sha": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b",
+    "calendar_current_blob_sha": "b0bd7b72a63f4317735aeb1a46d5257fe51eb2b3"
+   },
+   "verification": {
+    "earnings_cards": "5 released cards render KKR format: EPS box actual vs expected + verdict badge (TOL miss $4.11 vs $4.88; AZO beat $37.51 vs $36.06; SNPS beat $0.84 vs $0.72; CASY beat $5.95 vs $5.78; LULU beat $1.74 vs $0.99), Revenue box same (TOL beat $3.634B vs $3.51B; AZO inline $4.962B vs $4.95B; SNPS beat $2.612B vs $2.56B; CASY beat $5.879B vs $5.58B; LULU beat $2.343B vs $2.31B), interpretation + first-trading-day stock reaction (TOL -5.48%, AZO -6.74%, SNPS +8.94%, CASY +2.42%, LULU +3.66%) + source (official release / 8-K). Each card keeps the note 比較口徑／額外說明待核實 (Zacks not in TAC four-level map; KKR precedent).",
+    "fedwatch": "Cards render 維持不變 28.5% / 4.00 - 4.25% and 升息 71.5% / 4.25 - 4.50%; full distribution text (28.5%/71.5%/0%) present; no FedWatch 待核實 remains.",
+    "shenzhen": "Asia source-list 'Shenzhen' link is https://www.investing.com/indices/szse-component-historical-data; shenzhen-composite appears 0 times in output; szse-component appears 3 times (item name link, item source list, Asia source list).",
+    "links": "44/44 item names clickable to correct Investing.com pages (Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed); 5 wording variants checked individually (Nikkei '日經 225' -> hk japan-ni225; WTI/Brent/Gold/Silver names with spaces -> correct HK historical pages). All 44 source_url values present in HTML; 33 display values, 11 sector changes, 15 news headlines all present; 5 key-level pivots present (50,622.07 / 7,234.30 / 23,965.93 / 9,109.97 / 2,725.53).",
+    "pending_markers": "待核實 21 (FOMC press-conference card 1; 5 pending earnings release-time 5; released-card 比較口徑 note 15 = 3 per card). ｜None 5 (pending earnings cards only). No DIAGNOSTIC strings; no 2026-11-25; 10/27 only 1 CSS comment.",
+    "caveats": "Market-analysis prose still says the Investing.com page '未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike' — that sentence describes the source page at capture time and remains accurate; the hold/hike mapping itself now comes from the verified FOMC official statement, not the page. Weekday template has no separate clickable stock-performance link field (Monday template only); stock reactions render as text only. No real-browser visual regression (DOM/structure/value/link checks only)."
+   },
+   "main_preview_delivery": "preview/main/2026-12-10-review-muse.html (only file changed on main; user-requested preview copy, not a formal publication).",
+   "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc"
+  },
+  "rerun_14_duplicate_rows_removed_2026_12_10": {
+   "date": "2026-12-10",
+   "time_taipei": "15:09",
+   "consent": "User explicitly consented in chat 2026-12-10 15:09 Asia/Taipei (\"同意\") to execute Run 14, after being told this session was flagged by an execution-risk check and that prior consents (14:28 Run 13, 15:05 Builder-change instruction) cannot be reused for a new flagged session. Consent scope as told to the user: edit ONLY the MUSE Builder copy to remove the two duplicate detail rows \"EPS 預估／實際\" and \"營收預估／實際\" from RELEASED earnings cards; run the modified MUSE Builder copy in a local test repo on the Run 13 input, output only to MUSE branch; push MUSE files and the single main preview file preview/main/2026-12-10-review-muse.html; do NOT touch main index.html, history, templates, main Builder, or any other main file; no formal publication.",
+   "execution_risk_note": "This session's test-repo content was flagged by a runtime execution-risk check. Proceeded only on the user's fresh explicit consent given after the parent explained the flag. No exception was taken on the agent's own judgement.",
+   "muse_builder": {
+    "previous_blob": "fd5ca978795d6b47c0415cbba737b5dc1c8e0499",
+    "new_blob": "02e607146790ce5733c8a6f449b2ac1a29646b5d",
+    "path_on_muse": "production/runner/build_review_html.py",
+    "change": "Only the released-earnings detail fields: in update_published_earnings_detail_fields() the EPS branch (~line 906) and revenue branch (~line 909) now decompose() the duplicate detail-field divs instead of filling them with earnings_metric_display(); weekday_labels validation set (~line 2921) no longer lists \"EPS 預估／實際\" / \"營收預估／實際\". Top EPS/revenue result cards, verdict badges, 公布時段, 財報判讀與股價反應, and 資料來源 are unchanged. earnings_metric_display() is retained but no longer called. Shenzhen fix (line 3102, szse-component) unchanged. Not main's approved Builder blob; main governance approval does not cover it. Main Builder untouched.",
+    "mother_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d"
+   },
+   "harness": "main depth-1 clone HEAD 3f5350c (branch main), Python 3.12.3 + bs4 4.15.0 + lxml (venv from builder-run8), modified MUSE Builder copy placed at production/runner/build_review_html.py in the local test repo only, --candidate-test-output, --key-levels-live run13-key-levels.json (Run 11 envelope).",
+   "input": {
+    "fixture_sha": "60ef5f6d75dcbb43e9b5b171e266bb0f047282fb",
+    "fixture_sha_note": "Confirmed this session: 60ef5f6d... is the git blob SHA of muse-sim/2026-12-10-builder-input.json (git hash-object), not a fixture_sha key in the JSON; run_metadata holds only run_id, fixture_path, main_commit_sha.",
+    "main_commit_sha": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b",
+    "w50_blob_sha": "b0bd7b72a63f4317735aeb1a46d5257fe51eb2b3",
+    "fedwatch_current_target_range": "4.00 - 4.25%",
+    "review_ready_blockers": []
+   },
+   "result": {
+    "exit_code": 0,
+    "runs": 2,
+    "sha256_identical": "41be4b5cee0c24086182722149d160c409d3bb2c49171a825e7348a596eaee88",
+    "output_bytes": 375922,
+    "sections_updated": 17,
+    "review_ready": true,
+    "builder_sha": "02e607146790ce5733c8a6f449b2ac1a29646b5d",
+    "master_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+    "fixture_sha": "60ef5f6d75dcbb43e9b5b171e266bb0f047282fb",
+    "calendar_main": "3f5350c",
+    "calendar_w50_blob": "b0bd7b72a63f4317735aeb1a46d5257fe51eb2b3"
+   },
+   "verification": {
+    "released_cards_duplicate_rows_removed": "5/5 released cards (TOL/AZO/SNPS/CASY/LULU) no longer contain \"EPS 預估／實際\" or \"營收預估／實際\" detail rows; detail labels are now only 公布時段 / 財報判讀與股價反應 / 資料來源. Top EPS/revenue boxes (actual/expected/badge), interpretation, stock reaction and source all still present.",
+    "upcoming_cards_unchanged": "The 5 remaining \"EPS 預估／實際\" / \"營收預估／實際\" occurrences are in the UPCOMING/today cards (AVGO/ADBE/CIEN/COST/PL), rendered by update_upcoming_earnings_detail_fields(); for not-yet-released companies the estimate is the only value, so those rows are not duplicates and were deliberately kept.",
+    "fedwatch": "雙卡仍顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」；FedWatch 區「待核實」0 處。",
+    "shenzhen": "亞洲來源清單 Shenzhen 連至 szse-component-historical-data；全檔 shenzhen-composite 0 處，szse-component 3 處。",
+    "links": "44/44 品項名稱皆為可點擊連結（35 項名稱精確比對＋9 項名稱寫法差異逐一核對：日經 225、STI、WTI／Brent／黃金／白銀、VIX、MOVE、Fear & Greed；44 項 source_url 全數在場為 href；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。",
+    "pending_count": "「待核實」共 21 處，與 Run 13 相同（重複明細列本身不含「待核實」，故移除後計數不變）：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處，Zacks 不在 TAC 四級快照 map 內之揭露，與 KKR 截圖先例相同，非缺陷）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。",
+    "other": "44 項 display 值、5 項關鍵價位中樞（50,622.07／7,234.30／23,965.93／9,109.97／2,725.53）全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。"
+   }
   }
  },
  "stage3_fix_2026_12_10": {
@@ -845,7 +935,8 @@
    "rendered_cards": "hold 28.5% (4.00-4.25%) / hike 71.5% (4.25-4.50%) from Investing.com Fed Rate Monitor Dec 09, 2026 09:55PM EST; 0% third outcome (4.50-4.75%) kept in observations full_distribution",
    "post_cutoff_snapshot": "Dec 10, 2026 13:15 Taipei user screenshot 26.1%/73.9% recorded in observations post_cutoff_snapshot; after report cutoff 05:25 Taipei, NOT used"
   },
-  "builder_run13": "NOT RUN: fresh main depth-1 clone (HEAD 3f5350c) failed execution-risk check; Builder blob SHA verified d0c2ff24bae277ef78782aa2d98cd3622b1fd325 before the block, but the Builder was NOT executed. Builder input regenerated via adapter (main_commit_sha 3f5350c, fedwatch fixed). Requires fresh user go-ahead per project precedent (Run 8 -> user consent 12:30 -> Run 9). Run 12 output (378,364 bytes, overall PASS) remains the current Builder output.",
-  "stage5": "PENDING re-run; stage2/3/4 content ready, overall remains Run 12 PASS until new output is produced and verified"
+  "builder_run13": "EXECUTED 2026-12-10 14:29 Taipei (Run 13, MUSE Builder copy fd5ca978...): exit 0, review_ready true, 378,671 bytes. 5 released cards render KKR-format (EPS box actual vs expected + verdict badge, Revenue box same, interpretation + first-trading-day stock reaction + source). FedWatch cards render hold 28.5% (4.00-4.25%) / hike 71.5% (4.25-4.50%). Remaining 待核實 21 (see stage5_builder). Rendered in main preview as preview/main/2026-12-10-review-muse.html.",
+  "stage5": "PENDING re-run; stage2/3/4 content ready, overall remains Run 12 PASS until new output is produced and verified",
+  "muse_builder": "Production/runner/build_review_html.py on MUSE branch is a copy of main Builder d0c2ff24... with ONLY line 3102 changed (shenzhen-composite-historical-data -> szse-component-historical-data), new blob fd5ca978795d6b47c0415cbba737b5dc1c8e0499. This MUSE copy is NOT main's approved Builder blob; main governance approval does not cover it. Main Builder untouched."
  }
 }

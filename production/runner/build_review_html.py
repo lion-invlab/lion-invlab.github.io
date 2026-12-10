@@ -904,10 +904,14 @@ def update_published_earnings_detail_fields(details, item, clock):
             set_text(value_node, text_value)
             seen.add("timing")
         elif "EPS" in name and "營收" not in name:
-            set_text(value_node, earnings_metric_display(item, "eps"))
+            # MUSE Run 14 (2026-12-10): the EPS 預估／實際 detail row duplicates
+            # the top EPS actual/expected card, so remove the whole field.
+            field.decompose()
             seen.add("eps")
         elif "營收" in name:
-            set_text(value_node, earnings_metric_display(item, "revenue"))
+            # MUSE Run 14 (2026-12-10): the 營收預估／實際 detail row duplicates
+            # the top 營收 actual/expected card, so remove the whole field.
+            field.decompose()
             seen.add("revenue")
         elif "財報判讀" in name:
             reaction = item.get("price_reaction") or "股價反應待核實"
@@ -2918,7 +2922,7 @@ def main():
         direct_fields=published_details.find_all("div", class_="earnings-detail-field", recursive=False)
         required_labels={label.get_text(" ",strip=True) for field in direct_fields for label in field.find_all("label", recursive=False)}
         monday_labels={"財報判讀","股價當日表現","來源"}
-        weekday_labels={"公布時段","EPS 預估／實際","營收預估／實際","財報判讀與股價反應","資料來源"}
+        weekday_labels={"公布時段","財報判讀與股價反應","資料來源"}  # MUSE Run 14: EPS/營收預估／實際 detail rows removed as duplicates of the top result cards
         if not (monday_labels.issubset(required_labels) or weekday_labels.issubset(required_labels)):
             raise ValueError(f"published earnings card missing required mother sections: {ticker}; {sorted(required_labels)}")
     published_tickers={str(n.get_text(" ",strip=True)).split("｜",1)[0].strip().upper()
@@ -3099,7 +3103,7 @@ def main():
             ("https://www.investing.com/indices/taiwan-weighted-historical-data","TWSE"),
             ("https://www.investing.com/indices/hang-sen-40-historical-data","Hang Seng"),
             ("https://www.investing.com/indices/shanghai-composite-historical-data","Shanghai"),
-            ("https://www.investing.com/indices/shenzhen-composite-historical-data","Shenzhen")
+            ("https://www.investing.com/indices/szse-component-historical-data","Shenzhen")
         ]),
         (region_panel_specs[1][0], {"英國FTSE 100":"英國 FTSE 100","英國 FTSE100":"英國 FTSE 100","德國DAX":"德國 DAX","德國 DAX":"德國 DAX","法國CAC 40":"法國 CAC 40","法國 CAC 40":"法國 CAC 40","STOXX Europe 600":"STOXX Europe 600"}, 1, f"歐洲市場｜{previous_trade}各市場當地正式收盤", [
             ("https://www.investing.com/indices/uk-100-historical-data","FTSE 100"),

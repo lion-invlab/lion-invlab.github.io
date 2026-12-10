@@ -290,3 +290,41 @@
   - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；初版比對程式先標出 6 項名稱寫法差異——新加坡海峽時報指數 STI、黃金期貨、白銀期貨、VIX、MOVE、CNN Fear & Greed ｜恐懼與貪婪指數——逐一核對後皆連至正確頁面：STI 連 hk 商品頁、黃金／白銀連 HK Historical Data、VIX 連 hk 商品頁、MOVE 連 www 商品頁、Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
   - 「待核實」共 33 處（Run 11 為 72 處）：行事曆 1 處（FOMC 記者會卡，非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；`current_target_range` 依 WR 7a 保持 null）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡）。
 - Stage 3 狀態：**PASS**（判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示；檔案 status 維持 incomplete 是正確狀態，因本週尚未結束，W49 週結束後同樣 incomplete）。Stage 5 狀態：**PASS（不變）**。整體：**PASS**（Stage 2／3／4／5 皆 PASS；Stage 6 仍 NOT_APPLICABLE；此為模擬審核就緒狀態，非正式發布）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
+
+## Run 13 — MUSE 專屬 Builder 複製＋財報卡／FedWatch 修復重跑＋main preview 交付（2026-12-10 14:29 台北）
+
+- 同意依據：使用者於 2026-12-10 14:28 台北在對話中明確同意「同意」執行合併 Run 13；同意前主代理已說明本次本地測試倉庫被標示未通過執行風險檢查、14:25 那句話（僅審核版放 main preview 的慣例）不能直接當作同意。同意範圍：MUSE Builder 副本（僅深圳一行修正）寫入 MUSE 分支 `production/runner/build_review_html.py`；本地測試倉庫執行該副本（MUSE HEAD `134e95d` 的 Run 13 輸入），產出僅寫回 MUSE 分支；產出審核 HTML 以 `preview/main/2026-12-10-review-muse.html` 寫入 main（僅此一檔）；不動 main index.html、history、templates、main Builder 或其他 main 檔案；不做正式發布。
+- 執行風險檢查註記：本次 clone／測試倉庫內容在先前工作階段的工具結果交付時亦被標示未通過執行風險檢查。本次執行是依據使用者在知悉風險檢查後給出的新明確同意進行，非代理自行通融；執行範圍限於上述同意內容。
+- MUSE Builder 複製：來源 main Builder blob `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（執行前以 `git hash-object` 再驗；核准本身僅綁定 Run TAC-2026-12-02 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效）；寫入 MUSE `production/runner/build_review_html.py`，**僅第 3102 行改動**（shenzhen-composite → szse-component），其餘 3,487 行逐字相同（diff 驗證）；新 blob `fd5ca978795d6b47c0415cbba737b5dc1c8e0499`。此 MUSE 副本不是核准過的 main blob，main 治理核准不涵蓋它；main Builder 未動。存放路徑與 main 相同，因 Builder 以自身位置推算 repo 根目錄（`parents[2]`）。
+- Builder：MUSE 副本，blob `fd5ca978…`。母版 `ff051c…`。Harness：main depth-1 clone（branch `main`，HEAD `3f5350c`——Gate 0 要求分支為 main，故副本置於本地測試倉庫內執行，非在 MUSE checkout 內執行；測試倉庫本身未推送），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`，`--key-levels-live` 沿用 Run 11 信封。
+- 輸入：Run 13 輸入（MUSE HEAD `134e95d`，`muse-sim/2026-12-10-builder-input.json` blob `60ef5f6d…`），honest，無 diagnostic；`run_metadata.main_commit_sha` = `3f5350c…`；fedwatch `current_target_range: "4.00 - 4.25%"`，probabilities hold 28.5%／hike 71.5%；`review_ready_blockers: []`。行事曆 main 3f5350c／W50 blob `b0bd7b72…`（READ_ONLY）。
+- 結果：**成功，exit 0**（同一指令執行兩次取完整回執，第二次輸出一致，sha256 相同 `ff1a001389aa78cf76f7e2d8bc487750925a02a3a10b154194c0748c24cbdf1a`）。產出 `muse-sim/2026-12-10-review-builder.html` 378,671 bytes，17/17 section 全數更新，`review_ready: true`，builder_sha `fd5ca978…`、master_sha `ff051c…`、fixture_sha `60ef5f6d…`、calendar main 3f5350c／W50 `b0bd7b72…`。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 5 家已公布財報卡皆按 KKR 截圖格式渲染：EPS 框（實際／預期／徽章）、營收框（同式）、財報判讀、公告後首日股價反應、來源。TOL EPS $4.11 vs $4.88 低於預期、營收 $3.634B vs $3.51B 優於預期、股價 -5.48%；AZO EPS $37.51 vs $36.06 優於預期、營收 $4.962B vs $4.95B 符合預期、股價 -6.74%；SNPS EPS $0.84 vs $0.72 優於預期、營收 $2.612B vs $2.56B 優於預期、股價 +8.94%；CASY EPS $5.95 vs $5.78 優於預期、營收 $5.879B vs $5.58B 優於預期、股價 +2.42%；LULU EPS $1.74 vs $0.99 優於預期、營收 $2.343B vs $2.31B 優於預期、股價 +3.66%。每卡皆有「比較口徑／額外說明待核實」註記（Zacks 不在 TAC 四級快照 map 內之揭露，與 KKR 截圖先例相同，非缺陷）。
+  - FedWatch 雙卡現顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」；完整分布文字（28.5%／71.5%／0%）在場；FedWatch 區「待核實」0 處。
+  - 深圳連結：亞洲來源清單「Shenzhen」連至 szse-component-historical-data；全檔 shenzhen-composite 0 處，szse-component 3 處（品項名稱連結、品項來源清單、亞洲來源清單）。
+  - 44 項 display 值、11 項板塊漲跌幅、15 則新聞標題全數在場；五項關鍵價位中樞在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅剩 1 處 CSS 註解。
+  - 連結核對：**44/44 品項名稱皆為可點擊連結**（5 項名稱寫法差異逐一核對：日經「日經 225」連 hk japan-ni225 商品頁、WTI／Brent／黃金／白銀名稱含空格連正確 HK Historical Data 頁；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
+  - 「待核實」共 21 處（Run 12 為 33 處）：行事曆 1 處（FOMC 記者會卡，非數值事件）、財報 5 處（5 家待公布發布時間）、已公布卡「比較口徑／額外說明待核實」註記 15 處（每卡 3 處）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。
+  - 誠實限制：市場分析內文仍有一句「頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike」——該句描述 Investing.com 頁面在擷取當下的狀態，仍屬實；hold/hike 對應關係現來自已核實的 FOMC 官方聲明，非該頁面。平日母版無獨立可點擊股價表現連結欄位（僅週一母版有），股價反應僅以文字呈現。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
+- main preview 交付：`preview/main/2026-12-10-review-muse.html`（僅此一檔；main `index.html` SHA 仍為 `86fba1…`）。預覽網址：https://lion-invlab.github.io/preview/main/2026-12-10-review-muse.html 。此為使用者要求的預覽副本，非正式發布；正式發布仍須使用者明確核准特定日期與版本再手動提交。
+- 狀態：Stage 2／3／4／5 皆 PASS；整體 PASS（模擬審核就緒；Stage 6 仍 NOT_APPLICABLE——main preview 檔為使用者要求的預覽交付，非 Stage 6 的正式 preview/main 三件組交付／發布流程）。
+
+## Run 14 — 已公布財報卡重複明細移除並重跑（2026-12-10 15:09 台北）
+
+- 依據：使用者 2026-12-10 15:05 台北以截圖畫叉指示，已公布小卡重複的「EPS 預估／實際」與「營收預估／實際」兩段明細不需要，Builder 要改；使用者於 15:09 台北明確同意「同意」執行 Run 14。同意前主代理已說明本次工作階段被標示未通過執行風險檢查、14:28 與 15:05 的同意不能直接套用。同意範圍：僅改 MUSE Builder 副本（移除兩段重複明細）；本地測試倉庫執行改好的 MUSE Builder（Run 13 輸入），產出僅寫回 MUSE 分支；推送 MUSE 檔案與 main 僅 `preview/main/2026-12-10-review-muse.html` 一檔；不動 main index.html、history、templates、main Builder 或其他 main 檔案；不做正式發布。
+- 執行風險檢查註記：本次 clone／測試倉庫內容在工具結果交付時亦被標示未通過執行風險檢查。本次執行是依據使用者在知悉風險檢查後給出的新明確同意進行，非代理自行通融；執行範圍限於上述同意內容。
+- MUSE Builder 修改：`fd5ca978…` → 新 blob `02e607146790ce5733c8a6f449b2ac1a29646b5d`。`update_published_earnings_detail_fields()` 的 EPS 分支（約 906 行）與營收分支（約 909 行）改為 `decompose()` 該 detail-field div，不再以 `earnings_metric_display()` 填值；`weekday_labels` 驗證集（約 2921 行）同步移除兩標籤。`earnings_metric_display()` 保留但不再被呼叫。深圳修正（3102 行，szse-component）未變。Python 語法檢查通過。此 MUSE 副本不是核准過的 main blob，main 治理核准不涵蓋它；main Builder 未動。
+- Builder：MUSE 副本，blob `02e60714…`。母版 `ff051c…`。Harness：main depth-1 clone（HEAD `3f5350c`，分支 main），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`，`--key-levels-live` 沿用 Run 11 信封。
+- 輸入：Run 13 輸入（MUSE HEAD `134e95d`，blob `60ef5f6d…`），honest，無 diagnostic；`run_metadata.main_commit_sha` = `3f5350c…`；fedwatch `current_target_range: "4.00 - 4.25%"`，hold 28.5%／hike 71.5%；`review_ready_blockers: []`。行事曆 main 3f5350c／W50 blob `b0bd7b72…`（READ_ONLY）。附註：`fixture_sha` 值 `60ef5f6d…` 經本次確認為輸入檔的 git blob SHA，並非輸入 JSON 內的 `fixture_sha` 鍵。
+- 結果：**成功，exit 0**（同一指令執行兩次取完整回執，第二次輸出一致，sha256 相同 `41be4b5cee0c24086182722149d160c409d3bb2c49171a825e7348a596eaee88`）。產出 375,922 bytes（Run 13 為 378,671 bytes，減少即移除的 10 段重複明細），17/17 section 全數更新，`review_ready: true`，builder_sha `02e60714…`、master_sha `ff051c…`、fixture_sha `60ef5f6d…`、calendar main 3f5350c／W50 `b0bd7b72…`。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 5/5 已公布卡（TOL／AZO／SNPS／CASY／LULU）不再含「EPS 預估／實際」「營收預估／實際」明細列，detail labels 僅剩公布時段／財報判讀與股價反應／資料來源；上方 EPS／營收雙框（實際／預期／徽章）、財報判讀、股價反應與來源皆保留。
+  - 待公布／今日公布卡（AVGO／ADBE／CIEN／COST／PL）的同名列仍在——由 `update_upcoming_earnings_detail_fields()` 渲染，對尚未公布的公司而言預期值是唯一值，並非重複，故刻意保留。
+  - FedWatch 雙卡仍顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」；FedWatch 區「待核實」0 處。深圳連結仍為 szse-component，全檔 shenzhen-composite 0 處。
+  - 連結核對：**44/44 品項名稱皆為可點擊連結**（35 項名稱精確比對＋9 項名稱寫法差異逐一核對；44 項 source_url 全數在場為 href；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
+  - 「待核實」共 21 處（與 Run 13 相同）：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、已公布卡「比較口徑／額外說明待核實」註記 15 處（每卡 3 處）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。
+  - 44 項 display 值、五項關鍵價位中樞（50,622.07／7,234.30／23,965.93／9,109.97／2,725.53）全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。
+  - 誠實限制：Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。
+- main preview 交付：`preview/main/2026-12-10-review-muse.html`（僅此一檔；main `index.html` SHA 仍為 `86fba1…`）。預覽網址：https://lion-invlab.github.io/preview/main/2026-12-10-review-muse.html 。此為使用者要求的預覽副本，非正式發布；正式發布仍須使用者明確核准特定日期與版本再手動提交。更正：§18／Run 13 紀錄中「main preview 交付」是依計畫先寫的文字，Run 13 兩次推送實際因 GitHub 寫入核准逾時未執行；本次 Run 14 推送才真正包含該檔，本次 MUSE 提交亦同時包含 Run 13 未推出的內容。
+- 狀態：Stage 2／3／4／5 皆 PASS；整體 PASS（模擬審核就緒；Stage 6 仍 NOT_APPLICABLE）。
