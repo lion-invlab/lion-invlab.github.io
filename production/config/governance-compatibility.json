@@ -782,7 +782,7 @@
         {
           "path": ".github/workflows/tac-production.yml",
           "from_blob_sha": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
-          "to_blob_sha": "c70d57f47aa12fb81e9663e5b82cb69dfd4bf590",
+          "to_blob_sha": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
           "scope": "STAGE_5_ONLY",
           "reason": "For this exact Run's continue dispatch only, pin the Stage 2/3 handoff-validation job and Stage 4-6 delivery job to ubuntu-24.04. The prior ubuntu-latest runner resolved to Ubuntu 26.04, where Playwright install-deps failed because required font packages are unavailable. Preserve full Chromium dependency installation and all browser QA; do not skip tests, alter QA thresholds, rerun completed Stage 1-4 work, or change schedule, report data, templates, Stage 6 code, Simulation, or homepage publication."
         }
@@ -792,7 +792,17 @@
         "approved_by_owner": true,
         "approved_at": "2026-12-11",
         "evidence": "The owner explicitly authorized in the current conversation the narrowly scoped .github/workflows/tac-production.yml repair for this exact Run after review of the failed continuation logs. The workflow change selects ubuntu-24.04 only when mode is continue and run_id is TAC-2026-12-11-48654773506; all other runs retain ubuntu-latest. The change preserves Chromium installation and all Stage 5/6 QA gates and does not modify Stage 1 provenance, Stage 1-4 artifacts, schedule, market data, templates, Simulation, or formal homepage publication."
-      }
+      },
+      "amendments": [
+        {
+          "date": "2026-12-11",
+          "path": ".github/workflows/tac-production.yml",
+          "from_blob_sha": "c70d57f47aa12fb81e9663e5b82cb69dfd4bf590",
+          "new_to_blob_sha": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
+          "scope": "STAGE_5_ONLY",
+          "reason": "After the exact Run continuation successfully installed Chromium on ubuntu-24.04, the job failed only during setup-python post-job pip-cache cleanup because the cache directory did not exist (dependencies are installed in the project virtualenv). Remove pip caching from this exact Stage 2/3 job setup; preserve Python 3.12, full Chromium setup, all Stage 5/6 QA, and the exact Run-only ubuntu-24.04 condition. No stage rerun or QA waiver."
+        }
+      ]
     }
   ],
   "compatibility_module_blob_sha": "a1085e85d8b784b3e78ce3bba6d86346d56a7938"
