@@ -21,3 +21,16 @@
 - 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 與 market_analysis 兩鍵，market_analysis 2890 → 3192 字元，增長僅因小標題）。
 - 檔案：muse-sim/2026-12-11-review-builder.html（390,121 bytes，編輯前 389,322）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit1.html、/tmp/2026-12-11-editorial.edit1.json。
 - 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
+
+## 直接編輯 #4 — 2026-12-11 07:37 台北（使用者指示）
+
+- 指示：(1) 深度解析「事實」改叫「事件」；(2) 總結不要再拆成事實／推論／應對，總結更精簡。
+- 編輯方式：直接編輯審核版 HTML（edit_1211_direct4.py），未執行 Builder；builder-input.json 未動。
+- 改動內容：
+  - 深度解析五層皆改為使用者指定的版式：群組標籤（「事件 ｜」「推論 ｜」「應對 ｜」等）獨立一行，下方每個事件各一段、前面加 ▪️ 小標題（例：▪️Nvidia 出口管制調查／▪️Nscale 暫停建設／▪️美國政府撥款／▪️瑞士央行；策略情境拆為 ▪️基準／▪️風險／▪️嚴重）；單一事件的群組為標籤行＋純文字段。
+  - 「事實」→「事件」：五層皆改，HTML 內「事件 ｜」5 處、「事實 ｜」0 處；editorial.json market_analysis 五層皆由「事實：」改為「事件：」。
+  - 總結改寫：不再拆成事實／推論／應對，三點各寫成一段緊湊文字，739 → 559 字元；總結內仍無指數漲跌幅贅述。
+  - 其餘內容（標題、數字、觸發值、連結、行情、行事曆、新聞）皆未動。
+- 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 與 market_analysis 兩鍵）。
+- 檔案：muse-sim/2026-12-11-review-builder.html（390,116 bytes，編輯前 390,121）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit2.html、/tmp/2026-12-11-editorial.edit2.json。
+- 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
