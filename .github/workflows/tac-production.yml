@@ -573,7 +573,7 @@ jobs:
     outputs:
       run_id: ${{ needs['stage1-create-run'].outputs.run_id }}
       report_date: ${{ needs['stage1-create-run'].outputs.report_date }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.mode == 'continue' && inputs.run_id == 'TAC-2026-12-11-48654773506' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       contents: write
@@ -848,7 +848,7 @@ jobs:
   build-and-deliver:
     needs: [stage2-and-stage3]
     if: ${{ always() && needs['stage2-and-stage3'].result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.mode == 'continue' && inputs.run_id == 'TAC-2026-12-11-48654773506' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       contents: write
