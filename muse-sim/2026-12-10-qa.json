@@ -5,10 +5,10 @@
  "overall_status": "PARTIAL",
  "stage_results": {
   "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
-  "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code.",
+  "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code. 2026-12-10 OHLC re-read (live browser, 12:50-12:51 Taipei): Nasdaq / Russell 2000 / SOX HK re-read on Historical Data pages (Dec 09, 2026 row) — Nasdaq OHLC added (close unchanged 24,063.38 / +0.16%); Russell close corrected 2,737.33 / +0.77% -> 2,734.85 / +0.68% (latest table read adopted, both reads recorded); SOX OHLC corrected (earlier read misaligned rows: 8,933.8 was the Dec 08 close; close 9,228.1 / +3.29% unchanged). Key levels for all five indices now computed from verified Dec-09 OHLC (see builder_attempt rerun_11).",
   "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
   "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
-  "stage5_builder": "PASS (Run 10, 2026-12-10 04:47 UTC / 12:47 Taipei; user said 2026-12-10 \"補齊再繼續\" and had consented 12:30 Taipei to execute the unmodified Builder. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated properly with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations + editorial + official report-data-template.json. Exit 0, output muse-sim/2026-12-10-review-builder.html (375,600 bytes), 17/17 sections, review_ready: true, fixture_sha 9a2e2b21. Run 9 gaps 1-4 fixed by input (see gaps); gap 5 (key_levels) remains: Nasdaq/Russell Dec-09 OHLC never captured. Overall still PARTIAL, only Stage 3 (W50 incomplete) remains.)",
+  "stage5_builder": "PASS (Run 11, 2026-12-10 12:56 Taipei; user said 2026-12-10 \"補齊再繼續\" and had consented 12:30 Taipei to execute the unmodified Builder. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated properly with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations + editorial + official report-data-template.json; key_levels filled via --key-levels-live envelope muse-sim/2026-12-10-key-levels-live.json (all five indices, pivot formula, calculated from Dec-09 OHLC). First attempt failed at Builder validation because the envelope carried numeric levels (the Builder's final check does `item[field] not in levels_text`, requiring strings); envelope corrected to formatted display strings + readable OHLC strings (numeric OHLC preserved in market-observations.json), Builder NOT modified. Exit 0, output muse-sim/2026-12-10-review-builder.html (377,271 bytes), 17/17 sections, review_ready: true, fixture_sha f80d6c1ff06cc60ac5e7718bd5713239e0b592cd. Key-levels gap resolved; 待核實 78 -> 72 (all remaining in calendar/earnings/FedWatch). Overall still PARTIAL, only Stage 3 (W50 incomplete) remains.)",
   "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
  },
  "comparison_table": [
@@ -47,10 +47,10 @@
    "official_close": "2,737.33",
    "official_change_pct": "+0.77%",
    "official_status": "PAGE_CONTENT_READ_SUCCESS",
-   "muse_close": 2737.33,
-   "muse_change_pct": 0.77,
+   "muse_close": 2734.85,
+   "muse_change_pct": 0.68,
    "muse_status": "VERIFIED",
-   "verdict": "一致；已裁決：以 Investing.com 為準"
+   "verdict": "不一致（已裁決：以 Investing.com 最新表格讀數 2,734.85 / +0.68% 為準；先前讀數 2,737.33 / +0.77%，兩次讀數皆已記錄，見 material_discrepancies；官方值僅作對照，不再核實官方數據）"
   },
   {
    "name": "費城半導體指數",
@@ -60,7 +60,7 @@
    "muse_close": 9228.1,
    "muse_change_pct": 3.29,
    "muse_status": "VERIFIED",
-   "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。"
+   "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。OHLC 已更正：2026-12-10 12:50-12:51 重讀，開 8,893.70／高 9,232.00／低 8,869.80／收 9,228.10，前收 8,933.80；先前讀數誤將 12/08 收盤當作開盤，已更正，收盤／漲跌幅不變。"
   },
   {
    "name": "日經225",
@@ -483,7 +483,9 @@
   "Fear & Greed：已裁決：以 CNN 官方為準，29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。官方值 28（FGScore 備援）僅作對照，不再核實官方數據。",
   "美債：已裁決：以 Investing.com 為準，2Y 4.780% / -0.91%、10Y 4.937% / -1.34%、30Y 5.312% / -1.02%。官方值（2Y 4.799、10Y 4.962、30Y 5.330）僅作對照，不再核實官方數據。",
   "WTI：已裁決：以 Investing.com 為準，82.30 / +0.01%（CLF7 2027-01）。Brent：已裁決：以 Investing.com 為準，89.70 / -1.16%（LCOG7 2027-02）。官方值僅作對照，不再核實官方數據。",
-  "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。"
+  "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。",
+  "羅素2000：已裁決：以 Investing.com 最新表格讀數為準，2,734.85 / +0.68%（2026-12-10 12:50-12:51 真實瀏覽器重讀 Dec 09 列：開 2,717.22、高 2,742.05、低 2,699.70，前收 2,716.49，算術 +0.676% -> +0.68%，頁頂亦顯示 2,734.85 / +0.68%）。先前讀數（2026-12-10 上午）為表格 2,737.33 / +0.77%，當時頁頂已顯示 2,734.85 / +0.68%；兩次讀數皆已記錄，最新表格讀數為最終值。官方值 2,737.33 / +0.77% 僅作對照，不再核實官方數據。editorial.json 三處羅素提及已同步改為 2,734.85 / +0.68%。",
+  "SOX OHLC 更正（收盤／漲跌幅不變）：2026-12-10 12:50-12:51 真實瀏覽器重讀 HK 頁 Dec 09 列：開 8,893.70、高 9,232.00、低 8,869.80、收 9,228.10，前收 8,933.80，算術 +3.294% -> +3.29%。先前 HK 讀數（11:20）誤將 12/08 收盤 8,933.8 當作開盤、將 12/09 收盤當作最高價；已更正，收盤 9,228.1 / +3.29% 不變。關鍵價位以更正後 OHLC 計算。"
  ],
  "gaps": [
   "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
@@ -500,8 +502,9 @@
   "已解決（2026-12-10 Run 10 補齊）：5 則母版樣本「📌 觀察 10/27」段落已全數覆寫——editorial.json 新增 market_comments.sectors／bonds／fx／energy／metals（皆取自已驗證 12/09 收盤值），Builder 版「10/27」僅剩 1 處 CSS 註解（非可見內容）；另市場分析 view 區母版樣本 callout 已覆寫，core_observation_points 5 則（第一｜資料紀律～第五｜操作原則）全數渲染，Coca-Cola／UPS 10/27 字句已消失。首次嘗試以 5 個 points 執行時 Builder 報錯（母版 callout 共 5 個 <b> 槽位，第一個為標題槽，僅接受 4 個跟隨要點），已改為 heading＋lead text＋4 points 後重跑通過。",
   "已解決（2026-12-10 Run 10 補齊）：板塊「原始來源」已由 adapter 以已驗證 observations 覆寫——11/11 皆為 www.investing.com Historical Data 連結、data_date 2026-12-09、VERIFIED；Builder 版「2026-11-25」出現 0 次。",
   "已解決（2026-12-10 Run 10 補齊）：外匯收盤價已顯示完整精度——美元指數 104.314、美元／新台幣 33.014、歐元／美元 1.0889、英鎊／美元 1.3053、澳幣／美元 0.6603、美元／日圓 161.03。原因為 adapter 的 fmt_close 一律取 2 位小數，而 Builder 原樣渲染 display；已改用 fmt_display 保留已驗證精度，未修改 Builder 程式。附帶修正：白銀顯示由 46.92 改回已驗證的 46.925（同為 fmt_close 造成，display 須等於 history_close 以通過 Builder 商品稽核）。",
-  "未解決（Run 10 仍餘，原因已確認）：五大指數關鍵價位仍顯示「數值待核實」——輸入 key_levels 仍為空。已驗證的讀值僅有道瓊與標普 500 的 12/09 OHLC，Nasdaq／Russell 2000／SOX 的 OHLC 未曾記錄在案；Builder 的 --key-levels-live 信封要求五項齊全，缺項會 fail-closed，局部信封不可用，樞紐點數值不得憑空捏造。解鎖方式：以真實瀏覽器重讀 Nasdaq／Russell 2000（另補 SOX HK）Historical Data 的 12/09 OHLC 列，再以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算並標示為「由 12/09 OHLC 計算」。「待核實」共 78 處，與 Run 9 相同，全在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處。",
-  "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。"
+  "已解決（2026-12-10 Run 11）：五大指數關鍵價位已補齊——Nasdaq／Russell 2000／SOX HK 的 12/09 OHLC 已於 2026-12-10 12:50-12:51 以真實瀏覽器重讀（道瓊／標普 500 OHLC 為同日稍早已驗證讀值），以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算，標示為「由 12/09 OHLC 計算」；Builder 以 --key-levels-live 信封（muse-sim/2026-12-10-key-levels-live.json）執行通過，五項關鍵價位皆已渲染。Builder 版「待核實」由 78 降至 72，全在行事曆／財報卡與 FedWatch 區，44 項行情區與關鍵價位區為 0 處。",
+  "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
+  "連結核對（Run 11，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。"
  ],
  "wr_update": {
   "updated_at_taipei": "2026-12-10",
@@ -518,7 +521,11 @@
    "WTI 82.01/-0.34% -> 82.30/+0.01%",
    "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
    "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)",
-   "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification"
+   "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification",
+   "Nasdaq OHLC added (live-browser re-read 2026-12-10 12:50-12:51): open 23,920.44 / high 24,159.43 / low 23,674.98 / close 24,063.38 / +0.16% (prev close 24,026.11)",
+   "Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (latest Investing.com table read 2026-12-10 12:50-12:51 adopted; earlier read recorded, not silently overwritten)",
+   "SOX OHLC corrected (live-browser re-read 2026-12-10 12:50-12:51): open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10 (prev close 8,933.80); earlier read misaligned rows, close/change unchanged",
+   "Key levels computed for all five indices with standard pivot formula from verified Dec-09 OHLC (Run 11)"
   ]
  },
  "adjudication_2026_12_10": {
@@ -708,6 +715,61 @@
    "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
    "no_governance_approval_forged": true,
    "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 9 output in-branch)"
+  },
+  "rerun_11_key_levels_2026_12_10": {
+   "date": "2026-12-10",
+   "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
+   "ohlc_reread": "live browser 2026-12-10 12:50-12:51 Taipei, Investing.com Historical Data Daily tables: Nasdaq 24,063.38 (open 23,920.44 / high 24,159.43 / low 23,674.98, prev 24,026.11, +0.16%); Russell 2,734.85 (open 2,717.22 / high 2,742.05 / low 2,699.70, prev 2,716.49, +0.68%); SOX HK 9,228.1 (open 8,893.70 / high 9,232.00 / low 8,869.80, prev 8,933.80, +3.29%). Dow 50,735.17 (open 50,634.43 / high 50,979.72 / low 50,151.32, prev 50,738.80, -0.01%) and S&P 500 7,258.07 (open 7,239.39 / high 7,287.51 / low 7,157.31, prev 7,257.08, +0.01%) OHLC from earlier verified live-browser reads the same day.",
+   "russell_discrepancy": "Earlier verified read (2026-12-10 morning): table 2,737.33 / +0.77%, page-top summary already 2,734.85 / +0.68%. Latest table read (2026-12-10 12:50-12:51): 2,734.85 / +0.68%, page header agrees. Latest table read adopted as final; both reads recorded in market-observations.json, qa.json comparison_table/material_discrepancies and MUSE_SIM_NOTES.md §15. editorial.json three Russell mentions updated to 2,734.85 / +0.68%. No official-data re-verification.",
+   "sox_correction": "Earlier HK read (2026-12-10 11:20) misaligned rows: 8,933.8 was the Dec 08 close, 9,228.1 the Dec 09 close, 8,893.7 the Dec 09 open. Corrected OHLC from 12:50-12:51 re-read: open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10, prev close 8,933.80. Close/change unchanged.",
+   "key_levels": {
+    "dow": {
+     "s2": "49,793.67",
+     "s1": "50,264.42",
+     "p": "50,622.07",
+     "r1": "51,092.82",
+     "r2": "51,450.47"
+    },
+    "sp500": {
+     "s2": "7,104.10",
+     "s1": "7,181.08",
+     "p": "7,234.30",
+     "r1": "7,311.28",
+     "r2": "7,364.50"
+    },
+    "nasdaq": {
+     "s2": "23,481.48",
+     "s1": "23,772.43",
+     "p": "23,965.93",
+     "r1": "24,256.88",
+     "r2": "24,450.38"
+    },
+    "sox": {
+     "s2": "8,747.77",
+     "s1": "8,987.93",
+     "p": "9,109.97",
+     "r1": "9,350.13",
+     "r2": "9,472.17"
+    },
+    "russell2000": {
+     "s2": "2,683.18",
+     "s1": "2,709.02",
+     "p": "2,725.53",
+     "r1": "2,751.37",
+     "r2": "2,767.88"
+    }
+   },
+   "key_levels_formula": "P=(H+L+C)/3; S1=2P-H; R1=2P-L; S2=P-(H-L); R2=P+(H-L); computed from full-precision P, rounded half-up to 2 decimals; labelled as calculated from Dec-09 OHLC, not market-provided levels",
+   "envelope": "muse-sim/2026-12-10-key-levels-live.json (schema 1.0, report_date 2026-12-10, trading_date 2026-12-09, captured_at_taipei 2026-12-10T12:51:00+08:00, five rows in canonical order dow/sp500/nasdaq/sox/russell2000, quote_type cash_index, https source URLs). First Builder attempt failed at final validation because the envelope carried numeric levels (Builder does `item[field] not in levels_text`, requiring strings) and the only in-repo envelope example (TAC-2026-12-07 revision-008, never run) also used floats; envelope corrected to formatted display strings (e.g. \"50,622.07\") and readable OHLC strings (numeric OHLC preserved in market-observations.json). Builder NOT modified; no diagnostic placeholders used.",
+   "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); adapter now computes key_levels from verified observations; fixture_sha f80d6c1ff06cc60ac5e7718bd5713239e0b592cd. Diff vs Run 10 input is only Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (all occurrences) plus key_levels added.",
+   "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (377,271 bytes), 17/17 sections, review_ready: true",
+   "link_check": "44/44 item names clickable to Investing.com (re-checked Run 11; bond names are '2年期美債殖利率' etc. without a space, hence matched by exact text); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
+   "verification": "DOM/structure/value/link check with BeautifulSoup: all five key-level rows render with S2/S1/P/R1/R2 and the disclosure shows baseline 2026-12-09, the pivot formula and the OHLC strings with source links; Russell 2,734.85/+0.68% present, 2,737.33 and 0.77% absent from the whole file; SOX corrected OHLC string present, old '開 8,933.80' absent; all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, no 2026-11-25, 10/27 only 1 CSS comment; 待核實 72 (was 78; remaining 7 FedWatch + 4 calendar + 61 earnings, all W50-incomplete related; 0 in market/levels/news/analysis sections)",
+   "stage5_status": "PASS (unchanged; key-levels gap resolved)",
+   "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
+   "no_governance_approval_forged": true,
+   "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 10 output in-branch)"
   }
  }
 }

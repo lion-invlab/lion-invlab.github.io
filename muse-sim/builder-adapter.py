@@ -32,14 +32,21 @@ HONESTY RULES (this script's contract):
   sector_sources is overwritten from verified observations (data_date
   2026-12-09, www Historical Data URLs); FX and silver displays keep full
   verified precision (fmt_precise) instead of fmt_close's 2 decimals.
-  key_levels stays {}: Nasdaq/Russell Dec-09 OHLC was never captured in the
-  verified reads, and the Builder's --key-levels-live envelope requires all
-  five rows; a partial envelope would fail closed, so nothing is fabricated.
+  key_levels (gap 5, FIXED 2026-12-10 Run 11): all five indices now have
+  verified Dec-09 OHLC in market-observations.json (Nasdaq/Russell/SOX
+  re-read live-browser 2026-12-10 12:50-12:51 Taipei; Dow/S&P 500 OHLC from
+  earlier verified live-browser reads the same day). Pivot levels are
+  calculated with P=(H+L+C)/3, S1=2P-H, R1=2P-L, S2=P-(H-L), R2=P+(H-L)
+  from full-precision P, rounded half-up to 2 decimals, and labelled as
+  calculated from Dec-09 OHLC. The same five rows are written to
+  muse-sim/2026-12-10-key-levels-live.json and passed to the Builder with
+  --key-levels-live (the Builder replaces data["key_levels"] from it).
 
 Usage:
   python3 adapt_muse.py [--diagnostic] <main_commit_sha> <out.json>
 """
 import json, re, sys, copy
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 BASE = Path("/tmp/builder")
@@ -75,6 +82,11 @@ BOND_IDENTITY = {"2年期美債殖利率": "United States 2-Year Bond Yield",
 FX_IDENTITY = {"美元指數": "US Dollar Index Futures (DX, Mar 27) — Investing.com page is DX futures, not spot DXY",
                "美元／新台幣": "USD/TWD", "歐元／美元": "EUR/USD",
                "英鎊／美元": "GBP/USD", "澳幣／美元": "AUD/USD", "美元／日圓": "USD/JPY"}
+
+
+def round2(v):
+    """Round half-up to 2 decimals (same convention as the TAC-2026-12-07 live envelope)."""
+    return float(Decimal(str(v)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 def fmt_change(pct):
@@ -495,18 +507,54 @@ def build(diagnostic=False):
 
     d["calendar"] = {}
     d["earnings"] = {}
-    # key_levels stays {} (gap 5, NOT fixed): the Builder's --key-levels-live
-    # envelope requires all five indices (dow/sp500/nasdaq/sox/russell2000) with
-    # Dec-09 OHLC, and the verified reads captured OHLC only for Dow and S&P 500
-    # (see market-observations.json: Nasdaq/Russell/SOX have close only).
-    # A partial envelope fails closed; pivot levels must not be invented.
-    # Unblocker: one live-browser re-read of the Nasdaq / Russell 2000
-    # Historical Data Dec-09 rows (OHLC), plus SOX HK OHLC, then build the
-    # envelope with the standard pivot formula P=(H+L+C)/3, S1=2P-H, R1=2P-L,
-    # S2=P-(H-L), R2=P+(H-L), labelled as calculated from Dec-09 OHLC.
-    d["key_levels"] = {}
-    log.append("KEY_LEVELS: left empty (gap 5 remains) — Nasdaq/Russell Dec-09 OHLC never captured; "
-               "envelope requires all five rows, no partial/fabricated levels")
+    # key_levels (gap 5, FIXED Run 11): all five indices now have verified
+    # Dec-09 OHLC in market-observations.json (Nasdaq/Russell/SOX re-read
+    # live-browser 2026-12-10 12:50-12:51 Taipei; Dow/S&P 500 OHLC from
+    # earlier verified live-browser reads the same day). Pivot levels are
+    # calculated with P=(H+L+C)/3, S1=2P-H, R1=2P-L, S2=P-(H-L), R2=P+(H-L)
+    # from full-precision P, rounded half-up to 2 decimals; they are labelled
+    # as calculated from Dec-09 OHLC, not market-provided levels. The same
+    # five rows are written to muse-sim/2026-12-10-key-levels-live.json and
+    # passed to the Builder with --key-levels-live.
+    # Names follow the mother-template key-level labels (and the
+    # TAC-2026-12-07 live envelope): Dow in Chinese, the other four as the
+    # mother renders them. Levels are formatted display strings ("50,622.07"):
+    # the Builder's final check does `item[field] not in levels_text`, which
+    # requires strings, and it renders the values verbatim; the disclosure
+    # likewise renders item["ohlc"] raw, so ohlc is a readable string, not a
+    # dict (a dict would render as Python repr). Numeric OHLC is preserved
+    # in market-observations.json; the values here are the same numbers.
+    key_level_specs = [
+        ("dow", "道瓊工業指數"), ("sp500", "S&P 500"),
+        ("nasdaq", "Nasdaq Composite"), ("sox", "費城半導體指數（SOX）"),
+        ("russell2000", "Russell 2000"),
+    ]
+    key_level_obs_names = {
+        "dow": "道瓊工業指數", "sp500": "標普500指數",
+        "nasdaq": "那斯達克綜合指數", "sox": "費城半導體指數",
+        "russell2000": "羅素2000指數",
+    }
+    kl_items = []
+    for kl_key, kl_name in key_level_specs:
+        kl_obs = items[key_level_obs_names[kl_key]]
+        _o, _h, _l, _c = kl_obs["open"], kl_obs["high"], kl_obs["low"], kl_obs["close"]
+        _p = (_h + _l + _c) / 3
+        kl_items.append({
+            "key": kl_key, "name": kl_name, "trading_date": "2026-12-09",
+            "quote_type": "cash_index",
+            "ohlc": (f"開 {fmt_close(_o)}／高 {fmt_close(_h)}／低 {fmt_close(_l)}／收 {fmt_close(_c)}"),
+            "s2": f"{round2(_p - (_h - _l)):,.2f}", "s1": f"{round2(2 * _p - _h):,.2f}",
+            "p": f"{round2(_p):,.2f}", "r1": f"{round2(2 * _p - _l):,.2f}",
+            "r2": f"{round2(_p + (_h - _l)):,.2f}",
+            "source_name": kl_obs["source_name"], "url": kl_obs["source_url"],
+        })
+    d["key_levels"] = {
+        "baseline_date": "2026-12-09",
+        "formula": "傳統樞紐點公式：P=(H+L+C)/3；S1=2P-H；R1=2P-L；S2=P-(H-L)；R2=P+(H-L)。數值由 2026-12-09 OHLC 計算，非交易所提供之價位。",
+        "items": kl_items,
+    }
+    log.append("KEY_LEVELS: computed from verified Dec-09 OHLC for all five indices "
+               "(dow/sp500/nasdaq/sox/russell2000); levels are calculated, not market-provided")
     # HK re-read done 2026-12-10 (live browser): energy/metals instrument URLs are
     # now hk.investing.com links taken from market observations. review_ready still
     # depends on the Builder actually running (pending_items: builder-not-run).

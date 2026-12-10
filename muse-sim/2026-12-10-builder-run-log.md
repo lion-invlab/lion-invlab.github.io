@@ -250,3 +250,28 @@
   - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；17 全球指數、11 板塊、3 美債、6 外匯、4 能源／金屬皆連至 Investing.com 對應報價頁；Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
   - 「待核實」共 78 處，與 Run 9 相同，全在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處；關鍵價位仍顯示「數值待核實」（見上第 5 點）。
 - Stage 5 狀態：**PASS（不變）**。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
+
+## Run 11 — 關鍵價位補齊後重跑（2026-12-10 12:56 台北）
+
+- 依據：使用者 2026-12-10 說「補齊再繼續」；Builder 執行沿用使用者 12:30 台北明確同意的範圍（本地測試倉庫執行未修改 Builder 驗證 honest 輸入、產出 Builder 版審核 HTML；不含修改 Builder、修改 main、發布或寫入 preview/main、history、index.html）。
+- OHLC 重讀（真實瀏覽器 2026-12-10 12:50–12:51 台北，Investing.com Historical Data Daily 表格 12/09 列，12/08 前收驗算；12/10 盤中列未採用）：
+  - Nasdaq：收 24,063.38，開 23,920.44、高 24,159.43、低 23,674.98，前收 24,026.11，算術 +0.155% → +0.16%，與先前讀值一致，僅補 OHLC。
+  - Russell 2000：收 2,734.85，開 2,717.22、高 2,742.05、低 2,699.70，前收 2,716.49，算術 +0.676% → +0.68%，頁頂亦顯示 2,734.85 / +0.68%。**差異已記錄**：先前讀數（2026-12-10 上午）為表格 2,737.33 / +0.77%，當時頁頂已顯示 2,734.85 / +0.68%；最新表格讀數採為最終值，兩次讀數皆記錄於 market-observations.json、qa.json（comparison_table／material_discrepancies）與 MUSE_SIM_NOTES.md §15；editorial.json 三處羅素提及同步改為 2,734.85 / +0.68%。未對官方數據再核實。
+  - SOX（HK）：收 9,228.1，開 8,893.70、高 9,232.00、低 8,869.80，前收 8,933.80，算術 +3.294% → +3.29%。**更正**：先前 HK 讀數（11:20）誤將 12/08 收盤 8,933.8 當作開盤、將 12/09 收盤當作最高價；已更正，收盤／漲跌幅不變。
+  - 道瓊（收 50,735.17，開 50,634.43、高 50,979.72、低 50,151.32，前收 50,738.80）與標普 500（收 7,258.07，開 7,239.39、高 7,287.51、低 7,157.31，前收 7,257.08）OHLC 為同日稍早已驗證讀值。
+- 關鍵價位（標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L)，以未四捨五入的 P 計算、四捨五入至 2 位小數；與獨立 Decimal 驗算一致，恆等式在 0.02 內成立；標示為「由 12/09 OHLC 計算」）：
+  - 道瓊：S2 49,793.67｜S1 50,264.42｜P 50,622.07｜R1 51,092.82｜R2 51,450.47
+  - S&P 500：S2 7,104.10｜S1 7,181.08｜P 7,234.30｜R1 7,311.28｜R2 7,364.50
+  - Nasdaq：S2 23,481.48｜S1 23,772.43｜P 23,965.93｜R1 24,256.88｜R2 24,450.38
+  - SOX：S2 8,747.77｜S1 8,987.93｜P 9,109.97｜R1 9,350.13｜R2 9,472.17
+  - Russell 2000：S2 2,683.18｜S1 2,709.02｜P 2,725.53｜R1 2,751.37｜R2 2,767.88
+- 信封與首次失敗：adapter 改為自 observations 計算 key_levels；信封 `muse-sim/2026-12-10-key-levels-live.json`（schema 1.0，captured_at_taipei 2026-12-10T12:51:00+08:00，五項 canonical 順序，quote_type cash_index，https 來源連結）以 `--key-levels-live` 傳入。首次嘗試失敗於 Builder 終局檢查（`build_review_html.py:3272`，`item[field] not in levels_text` 要求字串，信封用數字價位導致 TypeError）；repo 內唯一信封範例 TAC-2026-12-07 revision-008 亦用數字價位，但該信封從未實際跑過 Builder。修正方式：價位改為格式化顯示字串（如 "50,622.07"）、OHLC 改為可讀字串（數值 OHLC 保留在 market-observations.json），名稱沿用母版標籤；Builder 程式未修改、未用 diagnostic 佔位值。
+- Builder：未修改，執行前以 `git hash-object` 再驗 blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（與 `production/config/builder-approval.json` 登記一致；核准本身僅綁定 Run TAC-2026-12-02 的 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效）。母版 `ff051c…`。Harness 為 main 的 depth-1 clone（HEAD `4bf4835`），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`。
+- 輸入：以 `builder-adapter.py` 正式重新產生（honest，無 `--diagnostic`），adapter log 無 GAP、新聞時間全可解析。與 Run 10 輸入逐值比對，差異僅限 Russell 2,737.33／+0.77% → 2,734.85／+0.68%（全部出現處）與新增 key_levels；其餘數值、連結、時間戳全部相同。`review_ready_blockers: []`，無 DIAGNOSTIC 字串。
+- 結果：**成功，exit 0**。產出 377,271 bytes。回執：`builder_sha d0c2ff24…`、`master_sha ff051c…`、`fixture_sha f80d6c1f…`、17 個 section 全數更新、`review_ready: true`、行事曆 main 4bf4835／W50 blob `32b17d71…`（READ_ONLY）。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 五項關鍵價位全數渲染（S2／S1／P／R1／R2），揭露區顯示基準日 2026-12-09、樞紐點公式與五項 OHLC 字串＋來源連結；頁尾 scope note 改為關鍵價位採 12/09 OHLC 樞紐點計算。
+  - Russell 2,734.85／+0.68% 在場；全檔無 2,737.33、無 0.77%；SOX 更正後 OHLC 字串在場，舊「開 8,933.80」不在場；44 項 display 值、15 則新聞標題全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅剩 1 處 CSS 註解。
+  - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；債券名稱為「2年期美債殖利率」等無空格寫法；Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
+  - 「待核實」共 72 處（Run 10 為 78 處），全在行事曆／財報卡與 FedWatch 區（FedWatch 7、行事曆 4、財報 61），44 項行情區、關鍵價位區、新聞與分析區為 0 處。
+- Stage 5 狀態：**PASS（不變）**，關鍵價位缺口已解決。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
