@@ -21,7 +21,7 @@
       "cape_valid_rows": 1751,
       "cape_coverage": "1881-01..2026-11",
       "normalized_file": "normalized/shiller_monthly.csv",
-      "git_blob_sha": "68c1efc098fce15419cc991a25dd8f06ee7be049",
+      "git_blob_sha": "9b4ed6fbc0e8e39a20e702243b420ec1a0987bf1",
       "notes": [
         "2026-11 CAPE is 38.3717 (display 38.37); source XLS notes Nov/Dec CPI estimated.",
         "2026-12 price is only through Dec 3 and is excluded from complete-month comparison.",
@@ -50,7 +50,7 @@
         {
           "path": "normalized/treasury_real_2019_2026.csv",
           "rows": 1985,
-          "git_blob_sha": "e8db637ffcef022b1bd2a1974ae90aa401398a7d",
+          "git_blob_sha": "d8c0700200c83b632451edae164c38a58bcb4656",
           "coverage": "2019-01-02..2026-12-09",
           "sha256": "e2231f29c0230b4265e87fb6a0d351ff52f19a1fe7b20f3acd5a2fbcda3621a4"
         }
@@ -94,7 +94,7 @@
         "numeric_accessible_tables": true,
         "file": "normalized/fed_forward_valuation_vintage_2026-11.csv",
         "source_file_sha256": "5a4f7ba08694abbbb6536e44ae331154bb947c8da07d834eecf81302acdba121",
-        "git_blob_sha": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1",
+        "git_blob_sha": "5ef9dfe99272c4beb226364d573bc640a3dd5b40",
         "latest_forward_pe": 18.9761206339994,
         "latest_equity_premium_pp": 2.39470552267368
       }
@@ -105,7 +105,7 @@
       "file": "normalized/long_term_valuation_monthly.csv",
       "rows": 287,
       "coverage": "2003-01..2026-11",
-      "git_blob_sha": "4f83eae5b110067d93d7678d2461006cfaf87990"
+      "git_blob_sha": "20391a7d39affdc4f0c857f57e6ee8ddf90e4b91"
     },
     "current_long_term_reference": {
       "month": "2026-11",
@@ -120,20 +120,20 @@
       "file": "normalized/fed_forward_valuation_vintage_2026-11.csv",
       "rows": 863,
       "coverage": "forward_pe 1990-01..2026-10; equity_premium 1991-10..2026-10",
-      "git_blob_sha": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1"
+      "git_blob_sha": "5ef9dfe99272c4beb226364d573bc640a3dd5b40"
     },
     "shiller_monthly": {
       "file": "normalized/shiller_monthly.csv",
       "rows": 1871,
       "cape_valid_rows": 1751,
       "coverage": "1871-01..2026-11",
-      "git_blob_sha": "68c1efc098fce15419cc991a25dd8f06ee7be049"
+      "git_blob_sha": "9b4ed6fbc0e8e39a20e702243b420ec1a0987bf1"
     },
     "treasury_2019_2026": {
       "file": "normalized/treasury_real_2019_2026.csv",
       "rows": 1985,
       "coverage": "2019-01-02..2026-12-09",
-      "git_blob_sha": "e8db637ffcef022b1bd2a1974ae90aa401398a7d"
+      "git_blob_sha": "d8c0700200c83b632451edae164c38a58bcb4656"
     }
   },
   "known_revisions": {
@@ -158,7 +158,7 @@
   ],
   "page": {
     "path": "research/tac-chart2/chart2-preview.html",
-    "git_blob_sha": "e593241c3a9c6911f085a0ceeb284b52923a9414",
+    "git_blob_sha": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
     "features": [
       "long-term yields comparison",
       "equity-real-yield spread view",
@@ -225,13 +225,13 @@
       "The official Shiller XLS and Treasury XML were downloaded and SHA-256 recorded; raw binary XLS is not committed in this refresh."
     ],
     "outputs_git_blob_shas": {
-      "html": "e593241c3a9c6911f085a0ceeb284b52923a9414",
-      "spec": "497a00ab6cae3073d6e281949c5656d5765401eb",
+      "html": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
+      "spec": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
       "qa": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
-      "shiller": "68c1efc098fce15419cc991a25dd8f06ee7be049",
-      "long": "4f83eae5b110067d93d7678d2461006cfaf87990",
-      "treasury": "e8db637ffcef022b1bd2a1974ae90aa401398a7d",
-      "fed": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1",
+      "shiller": "9b4ed6fbc0e8e39a20e702243b420ec1a0987bf1",
+      "long": "20391a7d39affdc4f0c857f57e6ee8ddf90e4b91",
+      "treasury": "d8c0700200c83b632451edae164c38a58bcb4656",
+      "fed": "5ef9dfe99272c4beb226364d573bc640a3dd5b40",
       "test": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5"
     }
   },
@@ -250,11 +250,11 @@
     "failed_requests": 0,
     "script": ".github/scripts/test_chart2_preview_browser.py",
     "note": "Local Playwright Chromium QA; GitHub Actions pull_request QA remains pending.",
-    "page_blob_sha": "e593241c3a9c6911f085a0ceeb284b52923a9414",
-    "spec_blob_sha": "497a00ab6cae3073d6e281949c5656d5765401eb",
+    "page_blob_sha": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
+    "spec_blob_sha": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
     "qa_doc_blob_sha": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
     "script_blob_sha": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5",
-    "github_actions_status": "pending rerun with SVG diagnostics",
+    "github_actions_status": "pending rerun after exact data-file boundary repair",
     "github_actions_pr": 432
   }
 }
