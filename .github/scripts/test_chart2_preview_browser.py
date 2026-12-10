@@ -114,4 +114,3 @@ finally:
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if report["status"]!="PASS":
     sys.exit(1)
-[exit status 0]
