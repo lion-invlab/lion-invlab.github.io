@@ -5,7 +5,7 @@
   "overall_status": "PARTIAL",
   "stage_results": {
     "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
-    "stage2_market": "PARTIAL (44/44 有值；0 VERIFIED / 44 BACKUP_VERIFIED；Investing.com 直讀全部被瀏覽器網域政策擋下)",
+    "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow/S&P/Nikkei re-checked with Dec 08+Dec 09 rows, arithmetic consistent; remaining value conflicts vs official are recorded in comparison_table, not hidden)",
     "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
     "stage4_news_analysis": "PARTIAL (焦點 5 則、頭條 10 則齊全；3 則時間戳不完全乾淨；Nvidia 10-Q 延遲在截點之後，未列入)",
     "stage5_builder": "PARTIAL (官方 Builder 未執行：SHA 鎖定於特定 Run TAC-2026-12-02 且需治理比對；改用母版結構手動組裝，明確標示模擬版)",
@@ -19,8 +19,8 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 50735.17,
       "muse_change_pct": -0.01,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_status": "VERIFIED",
+      "verdict": "不一致（待裁決：直播值與 12/08 前收算術一致，官方值無法以 WR 來源解釋）"
     },
     {
       "name": "標普500指數",
@@ -29,8 +29,8 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 7258.07,
       "muse_change_pct": 0.01,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_status": "VERIFIED",
+      "verdict": "不一致（待裁決：直播值與 12/08 前收算術一致，官方值無法以 WR 來源解釋；另有 7,258.05 vs 7,258.07 差 0.02）"
     },
     {
       "name": "那斯達克綜合指數",
@@ -39,7 +39,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 24063.38,
       "muse_change_pct": 0.16,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -47,30 +47,30 @@
       "official_close": "2,737.33",
       "official_change_pct": "+0.77%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 2734.85,
-      "muse_change_pct": 0.68,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "接近（口徑／時點差異）"
+      "muse_close": 2737.33,
+      "muse_change_pct": 0.77,
+      "muse_status": "VERIFIED",
+      "verdict": "一致"
     },
     {
       "name": "費城半導體指數",
       "official_close": "9,228.2",
       "official_change_pct": "+3.29%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 9228.14,
+      "muse_close": 9228.1,
       "muse_change_pct": 3.29,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "接近（口徑／時點差異）"
+      "muse_status": "VERIFIED",
+      "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）"
     },
     {
       "name": "日經225",
       "official_close": "59,354.99",
       "official_change_pct": "-1.10%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 59354.99,
-      "muse_change_pct": -1.1,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "一致"
+      "muse_close": 60331.5,
+      "muse_change_pct": 0.53,
+      "muse_status": "VERIFIED",
+      "verdict": "不一致（待裁決：Investing.com 表格 +0.53% vs 官方／Yonhap 現貨收盤 -1.10%，直接衝突）"
     },
     {
       "name": "韓國 KOSPI",
@@ -79,7 +79,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 5260.88,
       "muse_change_pct": -1.27,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -89,7 +89,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 38633.29,
       "muse_change_pct": -0.88,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -99,7 +99,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 4906.18,
       "muse_change_pct": -0.69,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -109,7 +109,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 9084.4,
       "muse_change_pct": -0.56,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -119,7 +119,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 3635.07,
       "muse_change_pct": -0.12,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -129,7 +129,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 10667.45,
       "muse_change_pct": -0.94,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -139,7 +139,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 22443.29,
       "muse_change_pct": -0.49,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -149,7 +149,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 10978.17,
       "muse_change_pct": 0.24,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "接近（口徑／時點差異）"
     },
     {
@@ -159,7 +159,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 25975.26,
       "muse_change_pct": 0.84,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -169,7 +169,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 8375.78,
       "muse_change_pct": 0.79,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -179,7 +179,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 656.02,
       "muse_change_pct": 0.43,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -189,7 +189,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 91.39,
       "muse_change_pct": -0.64,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -199,7 +199,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 183.81,
       "muse_change_pct": -0.7,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -209,7 +209,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 62.82,
       "muse_change_pct": 0.26,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -219,7 +219,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 43.72,
       "muse_change_pct": 0.0,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -229,7 +229,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 44.2,
       "muse_change_pct": 0.29,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "接近（口徑／時點差異）"
     },
     {
@@ -239,7 +239,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 56.2,
       "muse_change_pct": -0.3,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -249,7 +249,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 51.78,
       "muse_change_pct": 1.27,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -259,7 +259,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 111.34,
       "muse_change_pct": -0.38,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -269,7 +269,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 116.71,
       "muse_change_pct": -0.41,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -279,7 +279,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 168.58,
       "muse_change_pct": 1.09,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -289,7 +289,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 160.87,
       "muse_change_pct": 0.83,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "一致"
     },
     {
@@ -297,79 +297,79 @@
       "official_close": "4.799",
       "official_change_pct": "-0.53%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.78%",
-      "muse_change_pct": -1.04,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_close": "4.780%",
+      "muse_change_pct": -0.91,
+      "muse_status": "VERIFIED",
+      "verdict": "接近（同為 Investing.com，水準接近，漲跌幅口徑待核）"
     },
     {
       "name": "10年期美債殖利率",
       "official_close": "4.962",
       "official_change_pct": "-0.84%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.92%",
-      "muse_change_pct": -1.8,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_close": "4.937%",
+      "muse_change_pct": -1.34,
+      "muse_status": "VERIFIED",
+      "verdict": "接近（同為 Investing.com，水準接近，漲跌幅口徑待核）"
     },
     {
       "name": "30年期美債殖利率",
       "official_close": "5.330",
       "official_change_pct": "-0.70%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "5.31%",
-      "muse_change_pct": -1.3,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_close": "5.312%",
+      "muse_change_pct": -1.02,
+      "muse_status": "VERIFIED",
+      "verdict": "接近（同為 Investing.com，水準接近，漲跌幅口徑待核）"
     },
     {
       "name": "美元指數",
       "official_close": "104.60",
       "official_change_pct": "-0.14%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 104.58,
-      "muse_change_pct": -0.15,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "接近（口徑／時點差異）"
+      "muse_close": 104.314,
+      "muse_change_pct": -0.08,
+      "muse_status": "VERIFIED",
+      "verdict": "接近（口徑差異：本頁為 DX 期貨 Mar 27，非現貨指數）"
     },
     {
       "name": "美元／新台幣",
       "official_close": "33.007",
       "official_change_pct": "+0.10%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 33.016,
-      "muse_change_pct": 0.11,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "一致"
+      "muse_close": 33.014,
+      "muse_change_pct": 0.12,
+      "muse_status": "VERIFIED",
+      "verdict": "接近（口徑／時點差異）"
     },
     {
       "name": "歐元／美元",
       "official_close": "1.0890",
       "official_change_pct": "+0.24%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.08755,
-      "muse_change_pct": 0.1,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "接近（口徑／時點差異）"
+      "muse_close": 1.0889,
+      "muse_change_pct": 0.23,
+      "muse_status": "VERIFIED",
+      "verdict": "一致"
     },
     {
       "name": "英鎊／美元",
       "official_close": "1.3051",
       "official_change_pct": "+0.27%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.30443,
-      "muse_change_pct": 0.21,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "接近（口徑／時點差異）"
+      "muse_close": 1.3053,
+      "muse_change_pct": 0.28,
+      "muse_status": "VERIFIED",
+      "verdict": "一致"
     },
     {
       "name": "澳幣／美元",
       "official_close": "0.6599",
       "official_change_pct": "+0.30%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 0.65888,
-      "muse_change_pct": 0.15,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_close": 0.6603,
+      "muse_change_pct": 0.36,
+      "muse_status": "VERIFIED",
       "verdict": "接近（口徑／時點差異）"
     },
     {
@@ -377,9 +377,9 @@
       "official_close": "161.13",
       "official_change_pct": "+0.23%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 161.248,
-      "muse_change_pct": 0.31,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_close": 161.03,
+      "muse_change_pct": 0.17,
+      "muse_status": "VERIFIED",
       "verdict": "接近（口徑／時點差異）"
     },
     {
@@ -387,9 +387,9 @@
       "official_close": "82.18",
       "official_change_pct": "-0.13%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 82.01,
-      "muse_change_pct": -0.34,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_close": 82.3,
+      "muse_change_pct": 0.01,
+      "muse_status": "VERIFIED",
       "verdict": "不一致（待核）"
     },
     {
@@ -399,7 +399,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 89.7,
       "muse_change_pct": -1.16,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "不一致（待核）"
     },
     {
@@ -407,19 +407,19 @@
       "official_close": "3,847.50",
       "official_change_pct": "+1.69%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 3875.5,
-      "muse_change_pct": 2.06,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_close": 3847.5,
+      "muse_change_pct": 1.33,
+      "muse_status": "VERIFIED",
+      "verdict": "價格一致，漲跌幅不一致（待核）"
     },
     {
       "name": "白銀期貨 SI",
       "official_close": "46.855",
       "official_change_pct": "+4.04%",
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 47.16,
-      "muse_change_pct": 4.97,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_close": 46.925,
+      "muse_change_pct": 3.47,
+      "muse_status": "VERIFIED",
       "verdict": "不一致（待核）"
     },
     {
@@ -429,7 +429,7 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 20.73,
       "muse_change_pct": -5.04,
-      "muse_status": "BACKUP_VERIFIED",
+      "muse_status": "VERIFIED",
       "verdict": "不一致（待核）"
     },
     {
@@ -438,9 +438,9 @@
       "official_change_pct": null,
       "official_status": "SOURCE_NO_DATA",
       "muse_close": 88.74,
-      "muse_change_pct": -0.78,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "無法比較"
+      "muse_change_pct": -5.1,
+      "muse_status": "VERIFIED",
+      "verdict": "官方無資料，本模擬以 Investing.com 直讀補齊"
     },
     {
       "name": "fear_greed",
@@ -449,8 +449,8 @@
       "official_status": "PAGE_CONTENT_READ_SUCCESS",
       "muse_close": 29,
       "muse_change_pct": 0.0,
-      "muse_status": "BACKUP_VERIFIED",
-      "verdict": "不一致（待核）"
+      "muse_status": "VERIFIED",
+      "verdict": "不一致（1 分：官方為 FGScore 備援 28，本模擬為 CNN 官方直讀 29）"
     }
   ],
   "fedwatch_comparison": {
@@ -461,28 +461,55 @@
       "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED"
     },
     "muse": {
-      "current": "4.00%-4.25%",
-      "hold": 28.9,
-      "hike_25bp": 66.2,
-      "hike_50bp_plus": 4.9,
-      "source": "CME 期貨法鏡像交叉核對，Investing.com 直讀被擋"
+      "current": null,
+      "current_note": "Fed Rate Monitor 頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike",
+      "range_4.00-4.25": 28.5,
+      "range_4.25-4.50": 71.5,
+      "range_4.50-4.75": 0.0,
+      "future_price": 95.835,
+      "page_time": "Dec 09, 2026 09:55PM EST",
+      "target_meeting": "Jan 27, 2027 01:00PM ET",
+      "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED（真實瀏覽器）"
     },
-    "verdict": "方向一致（升息為主情境），機率水準不一致；官方僅列 2 個區間，本模擬另列 50bp 以上區間 4.9%"
+    "verdict": "機率水準接近官方（28.5 vs 26.1；71.5 vs 73.9），方向一致；但本模擬不自行標 hold/hike，因頁面未顯示獨立現行區間欄位，WR 7a 分類待 FOMC 官方現行區間核對後才可標註"
   },
   "material_discrepancies": [
-    "道瓊：官方 Investing.com 歷史列 50,582.04 / -0.31%；本模擬 Xinhua/AP 50,735.17 / -0.01%。兩系來源直接衝突，未解決——Investing.com 道瓊歷史列與通訊社收盤報導不一致，須以 live browser 直讀 Investing.com 原頁裁決。",
-    "標普500：官方 7,241.98 / -0.21%；本模擬 7,258.07 / +0.01%。同為 Investing.com 直讀 vs 通訊社衝突，未解決。",
-    "黃金／白銀：官方用 2027-01 合約（黃金 $3,847.50 / +1.69%、白銀 $46.855 / +4.04%）；本模擬用活躍合約（黃金 $3,875.50 / +2.06%、白銀 $47.16 / +4.97%）。合約月份口徑不一致，數字不可直接比較——本模擬未依 WR 要求從 Investing.com 歷史頁標題擷取合約標籤，屬品質缺口。",
-    "VIX：官方 20.53 / -5.96%；本模擬 20.73 / -5.04%。",
-    "MOVE：官方 SOURCE_NO_DATA（Investing.com 無 12/09 列）；本模擬 TradingView 備援 88.74 / -0.78%（BACKUP_VERIFIED），填補了官方缺口，但 Yahoo ^MOVE 另報 93.51，兩系衝突已揭露。",
-    "Fear & Greed：官方 28（FGScore 備援）；本模擬 29（FGScore 備援，2026-12-09 18:59 ET）。差 1 分，屬讀取時點差異。",
+    "道瓊：官方 50,582.04 / -0.31%；本模擬直播 Investing.com 表格 50,735.17 / -0.01%（12/08 50,738.80，算術一致）。官方值無法以 WR 釘選來源解釋，未解決。",
+    "標普500：官方 7,241.98 / -0.21%；本模擬直播 Investing.com 表格 7,258.07 / +0.01%（12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）。官方值無法以 WR 釘選來源解釋，未解決。",
+    "日經225：官方／Yonhap 現貨收盤 59,354.99 / -1.10%；本模擬直播 Investing.com 表格 60,331.50 / +0.53%（12/08 60,012.33，算術一致）。兩者直接衝突；相關商品頁無 -1.10% 的日經商品（最接近 Mini Futures -1.13%、Futures Dec 26 -1.07%）。未解決。",
+    "黃金／白銀：合約口徑已修正為 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03）。黃金價格與官方一致（3,847.50），漲跌幅不一致（+1.33% vs +1.69%）；白銀 46.925 / +3.47% vs 官方 46.855 / +4.04%。",
+    "VIX：官方 20.53 / -5.96%；本模擬直播 HK 頁 20.73 / -5.04%。",
+    "MOVE：官方 SOURCE_NO_DATA；本模擬直播 Investing.com 88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，已註明）。",
+    "Fear & Greed：官方 28（FGScore 備援）；本模擬 CNN 官方直讀 29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。",
+    "美債：同為 Investing.com 來源，水準接近（2Y 4.780 vs 4.799、10Y 4.937 vs 4.962、30Y 5.312 vs 5.330），漲跌幅口徑不一致（-0.91%/-1.34%/-1.02% vs -0.53%/-0.84%/-0.70%），待核。",
+    "WTI：官方 82.18 / -0.13%；本模擬直播 82.30 / +0.01%（CLF7 2027-01）。Brent：官方 89.91 / -0.93%；本模擬直播 89.70 / -1.16%（LCOG7 2027-02）。",
     "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。"
   ],
   "gaps": [
-    "0/44 為 Investing.com 直讀 VERIFIED——Muse 環境的 browser.open 對 investing.com 全站網域政策拒絕，這是本次模擬最大的方法限制，也是官方流程中 Box 瀏覽器直讀才能做到的部分",
-    "金銀合約月份未按 WR 擷取 contract_label",
+    "道瓊／標普／日經三項與官方值直接衝突且未解決——直播值與 12/08 前收算術一致，官方值無法以 WR 釘選來源解釋（見 material_discrepancies）",
+    "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對",
+    "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
+    "金銀／美債漲跌幅與官方口徑不一致（水準接近），待核",
     "3 則新聞時間戳不完全乾淨（Warsh XTB 未標時區、Chase 點陣圖僅有日期、CNA 油價稿 Published/Updated 矛盾）",
     "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註",
-    "審核版為手動組裝，非 Builder 產出；未做視覺回歸、互動測試、Pages 部署驗證"
-  ]
+    "審核版為手動組裝，非 Builder 產出；未做視覺回歸、互動測試、Pages 部署驗證",
+    "已解決（本次更新）：Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源"
+  ],
+  "wr_update": {
+    "updated_at_taipei": "2026-12-10",
+    "method": "WR-compliant live-browser direct reads (see market-observations.json wr_update)",
+    "stage2_before": "0 VERIFIED / 44 BACKUP_VERIFIED (browser.open blocked Investing.com)",
+    "stage2_after": "44 VERIFIED-equivalent direct reads (43 Investing.com Historical Data + CNN official for Fear & Greed)",
+    "corrections": [
+      "Treasury yields Treasury.gov -> Investing.com",
+      "FedWatch CME mirror -> Investing.com Fed Rate Monitor",
+      "SOX/VIX to HK pages per SOURCE_POLICY",
+      "MOVE TradingView backup -> Investing.com direct read",
+      "Fear & Greed FGScore backup -> CNN official direct read",
+      "Russell 2,734.85 -> 2,737.33 (table, not page-top)",
+      "WTI 82.01/-0.34% -> 82.30/+0.01%",
+      "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
+      "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)"
+    ]
+  }
 }

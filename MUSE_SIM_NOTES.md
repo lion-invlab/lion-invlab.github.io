@@ -25,18 +25,18 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - Stage 4 分析為本模擬自己寫作（三段式總結、五層市場分析、六領域政治掃描、盤面觀察），未抄官方 stage4-editorial-content.json；總結標題與官方不同（官方：Fed偏鷹壓抑大盤，半導體強彈但輪動未全面擴散）。
 
 ## 4. 與官方版的對照（摘要，完整表見 muse-sim/2026-12-10-qa.json）
-- 44 項行情：23 項一致、9 項接近（口徑／時點差異）、11 項不一致（待核）、1 項官方無資料（MOVE）。
-- 一致的包括：Nasdaq +0.16%、SOX +3.29%、日經 -1.10%、KOSPI -1.27%、台股 -0.88%、STI -0.69%、上證 -0.12%、深證 -0.94%、恆生 -0.49%、DAX +0.84%、CAC +0.79%、STOXX +0.43%、11 檔 ETF 中 10 檔（XLB +1.27%、XLI +1.09%、XLK +0.83% 等）。
-- 實質不一致（須裁決）：道瓊（官方 50,582.04 / -0.31% vs 本模擬 50,735.17 / -0.01%）、標普500（官方 7,241.98 / -0.21% vs 本模擬 7,258.07 / +0.01%）——Investing.com 直讀值與通訊社收盤報導直接衝突，須以 live browser 直讀 Investing.com 原頁裁決，本模擬無法裁決。
-- 口徑差異：黃金／白銀（官方 2027-01 合約 vs 本模擬活躍合約）、美債（官方 Investing.com 殖利率 vs 本模擬財政部 Par Yield）、匯率（報價時點差異，EUR/USD 1.0890 vs 1.08755 等）、WTI/Brent（官方 -0.13%/-0.93% vs 本模擬 -0.34%/-1.16%）、VIX（官方 20.53 / -5.96% vs 本模擬 20.73 / -5.04%）、Fear & Greed（官方 28 vs 本模擬 29）、FedWatch（官方維持 26.1%／升息 73.9% vs 本模擬 28.9%／66.2%／50bp以上 4.9%，方向一致、機率水準不一致）。
-- MOVE：官方 SOURCE_NO_DATA；本模擬以 TradingView 備援 88.74 / -0.78% 填補，但 Yahoo ^MOVE 另報 93.51，衝突已揭露。
+- 44 項行情（WR 合規更新後，見 §8）：24 項一致、11 項接近（口徑／時點差異，含黃金價格一致但漲跌幅不一致）、8 項不一致（待核）、1 項官方無資料（MOVE，現已以 Investing.com 直讀補齊）。原版為 23 一致、9 接近、11 不一致、1 官方無資料。
+- 一致的包括：Nasdaq +0.16%、SOX +3.29%（HK 9,228.1 vs 官方 9,228.2，差 0.1，列為接近）、KOSPI -1.27%、台股 -0.88%、STI -0.69%、上證 -0.12%、深證 -0.94%、恆生 -0.49%、DAX +0.84%、CAC +0.79%、STOXX +0.43%、Russell 2000 +0.77%（原版誤用頁頂 2,734.85 / +0.68%，已修正為表格 2,737.33）、11 檔 ETF 全部（XLB +1.27%、XLI +1.09%、XLK +0.83% 等）。日經不再列為一致：原版 59,354.99 / -1.10% 與 Investing.com 表格 60,331.50 / +0.53% 直接衝突，見 §8。
+- 實質不一致（須裁決，WR 合規更新後）：道瓊（官方 50,582.04 / -0.31% vs 本模擬直播 Investing.com 表格 50,735.17 / -0.01%，12/08 50,738.80，算術一致）、標普500（官方 7,241.98 / -0.21% vs 本模擬直播 Investing.com 表格 7,258.07 / +0.01%，12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）、日經（官方／Yonhap 現貨收盤 59,354.99 / -1.10% vs 本模擬直播 Investing.com 表格 60,331.50 / +0.53%，12/08 60,012.33，算術一致）。三項直播值均與 12/08 前收算術一致，官方值無法以 WR 釘選來源解釋，仍未解決。
+- 口徑差異（WR 合規更新後）：黃金／白銀合約已按 WR 擷取 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03），黃金價格與官方一致（3,847.50），漲跌幅仍不一致（+1.33% vs +1.69%）；美債已改回 Investing.com（2Y 4.780%/-0.91%、10Y 4.937%/-1.34%、30Y 5.312%/-1.02%，官方 4.799%/4.962%/5.330%，水準接近、漲跌幅口徑待核）；匯率已改回 Investing.com 表格（EUR/USD 1.0889 / +0.23%、GBP/USD 1.3053 / +0.28%、AUD/USD 0.6603 / +0.36%、USD/JPY 161.03 / +0.17%、USD/TWD 33.014 / +0.12%、美元指數 104.314 / -0.08%，惟美元指數頁為 DX 期貨 Mar 27 非現貨指數）；WTI（官方 -0.13% vs 本模擬 +0.01%，82.30，CLF7 2027-01）、Brent（官方 -0.93% vs 本模擬 -1.16%，89.70，LCOG7 2027-02）、VIX（官方 20.53 / -5.96% vs 本模擬 HK 頁 20.73 / -5.04%）、Fear & Greed（官方 28 FGScore 備援 vs 本模擬 CNN 官方直讀 29）、FedWatch（官方維持 26.1%／升息 73.9% vs 本模擬 Investing.com 直讀 4.00-4.25 28.5%／4.25-4.50 71.5%／4.50-4.75 0%，機率水準接近，但本模擬不自行標 hold/hike，見 §8）。
+- MOVE：官方 SOURCE_NO_DATA；WR 合規更新後改以 Investing.com 直讀 88.74 / -5.10% 補齊（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準；Yahoo ^MOVE 93.51 是 12/08 收盤，不是 12/09）。原版 TradingView 備援 -0.78% 已廢棄。
 - 新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；EIA 庫存官方 236 萬桶 vs 本模擬 240 萬桶（四捨五入／來源口徑）。頭條部分重合，官方的 Nvidia 10-Q 延遲與 Blackwell 出口限制因在截點之後被本模擬排除，改以 Megaspeed 起訴案覆蓋晶片出口主題。
 - 官方 Run 整體狀態 PARTIAL（Stage 2 PARTIAL、Stage 5 PARTIAL）；本模擬整體狀態亦為 PARTIAL，原因不同（見 QA）。
 
 ## 5. 自我品質評估
 - 內容品質：總結、五層分析與新聞摘要為獨立寫作，邏輯自洽、與本模擬的數據一致；焦點新聞主題覆蓋完整。行情數字 23/44 與官方完全一致，顯示備援交叉核實在多數項目上是可靠的。
-- 最大弱點：(1) 0 項 Investing.com 直讀，方法上不及官方的 Box 瀏覽器直讀；(2) 道瓊／標普 500 兩項核心指數與官方直接衝突且未解決；(3) 金銀合約月份口徑錯誤，未按 WR 擷取 contract_label；(4) FedWatch 機率非官方直讀；(5) 手動組裝 HTML 未經 Builder 驗證、視覺回歸與互動測試，版面精緻度不及正式審核版。
-- 結論：本模擬達到「可比較的審核草稿」水準，但未達到可直接發布的正式版水準；若要達到正式版，必須解決 Investing.com 直讀（live browser）與道瓊／標普衝突裁決，並以 Builder 重新組裝。
+- 最大弱點（WR 合規更新後）：(1) 已解決：Investing.com 直讀現為 44/44（見 §8）；(2) 道瓊／標普 500／日經三項核心指數與官方直接衝突且未解決，直播值與 12/08 前收算術一致、官方值無法以 WR 來源解釋；(3) 已解決：金銀合約標籤已按 WR 擷取（GCG7 2027-02、SIH7 2027-03）；(4) 已解決：FedWatch 已改為 Investing.com Fed Rate Monitor 直讀，但依 WR 7a 不自行標 hold/hike；(5) 手動組裝 HTML 未經 Builder 驗證、視覺回歸與互動測試，版面精緻度不及正式審核版。
+- 結論：本模擬達到「可比較的審核草稿」水準，但未達到可直接發布的正式版水準；WR 合規更新已解決 Investing.com 直讀、金銀合約、FedWatch 來源與 SOX/VIX HK 頁，若要達到正式版，仍須裁決道瓊／標普／日經與官方的衝突，並以 Builder 重新組裝。
 
 ## 6. 過程中最花時間／最容易卡住的環節
 1. Investing.com 全站無法直讀：44 頁全部被 browser.open 網域政策拒絕，是全程最大的方法卡點；改用備援交叉核實後，每項仍需 2 個以上來源比對，耗時最長。
@@ -50,3 +50,45 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - muse-sim/2026-12-10-editorial.json（Stage 4：總結、五層分析、政治掃描、新聞、行事曆註記）
 - muse-sim/2026-12-10-qa.json（自評＋完整官方對照表）
 - MUSE_SIM_NOTES.md（本檔案）
+
+## 8. WR 合規更新（2026-12-10，真實瀏覽器直讀，僅 MUSE 分支）
+
+使用者指示「遵守 WR 規定」後，本模擬的行情資料以真實瀏覽器（live browser，非 browser.open 文字抓取）重新直讀並更新。main 完全未動；本次更新只改 MUSE 分支的 muse-sim/2026-12-10-market-observations.json、muse-sim/2026-12-10-qa.json、muse-sim/2026-12-10-editorial.json、muse-sim/2026-12-10-review.html 與本檔案。
+
+### 8.1 來源規定（main 的 WR，查核時點）
+- `production/MASTER_WR.md` §4、`production/contracts/SOURCE_POLICY.md` v1.2、`production/stages/STAGE_2_MARKET.md`：44 項未由有效使用者截圖提供的欄位，一律以瀏覽器直接開啟指定的 Investing.com Historical Data 頁，讀取實際歷史表格的目標交易日列；不得以搜尋摘要、Yahoo、第三方 API 或其他未核准來源替代，不得繞過 Cloudflare。
+- 唯一例外僅 MOVE 可用 TradingView ICE:MOVE 備援，且僅限 risk.move。
+- 日經 225 釘選 `https://www.investing.com/indices/japan-ni225-historical-data`，不得改用 Nikkei Indexes 官方頁、Daily Summary、Yahoo 或第三方 API。
+- SOX 用 Investing.com HK 頁（Yahoo ^SOX 僅備援／交叉核對）；VIX 用 Investing.com HK 頁（Cboe 交叉核對、Yahoo ^VIX 備援）。
+- CNN Fear & Greed 以 CNN Business 儀表板現值＋Last updated 為先，Previous close 不是現值；再依 CNN graphdata、FGScore、Financial Context 順序。
+- FedWatch 主來源為 Investing.com Fed Rate Monitor，CME 僅方法／交叉核對；WR 7a 要求現行區間須先以 FOMC 官方聲明核實，才可把區間標為 hold／hike／cut，不得只從頁面 outcome 標籤反推。
+- 使用者截圖可辨識商品、日期、數值時，優先於全部 44 項。
+
+### 8.2 原版為何不合規
+原版（提交 67ce2e84）是 0 項 VERIFIED／44 項 BACKUP_VERIFIED：Muse 的 browser.open 對 investing.com 全站回「Opening this URL is not allowed by domain policy」，44 頁全部無法直讀，才改以至少 2 個獨立來源交叉核實。這是文字抓取工具的網域政策／爬蟲阻擋，不是 Investing.com 回 403。真實瀏覽器實測證明 Investing.com 歷史頁可正常載入，無 Cloudflare、無登入牆。
+
+### 8.3 本次更新的結果：44/44 VERIFIED-equivalent 直讀
+- 43 項：真實瀏覽器逐頁直讀 Investing.com Historical Data 表格 2026-12-09 列，狀態改為 VERIFIED，來源 URL 與表格證據（開／高／低／前收）寫入 market-observations.json。
+- 1 項 CNN Fear & Greed：Investing.com 無此頁（兩個網址皆 404，站內搜尋亦無），依 SOURCE_POLICY 改以 CNN 官方頁 `https://edition.cnn.com/markets/fear-and-greed` 直讀：29/100 Fear，Last updated Dec 9 6:59:43 PM ET（即 2026-12-09 讀數），Previous Close 30，1 week ago 43、1 month ago 31、1 year ago 40。Previous Close 頁面未註明日期，不推斷為 12/08。
+- 道瓊／標普／日經另做第二輪直讀，抄回 12/08＋12/09 兩列驗算漲跌幅（見 §8.5）。
+
+### 8.4 本次修正的偏離（原版 → 更新後）
+1. 美債殖利率：美國財政部 Par Yield（2Y 4.78%、10Y 4.92%、30Y 5.31%）→ Investing.com（2Y 4.780% / -0.91%，開 4.824／高 4.862／低 4.763；10Y 4.937% / -1.34%，開 5.014／高 5.018／低 4.923；30Y 5.312% / -1.02%，開 5.369／高 5.370／低 5.307）。
+2. FedWatch：CME 期貨法鏡像交叉核對（維持 28.9%／升息一碼 66.2%／50bp 以上 4.9%）→ Investing.com Fed Rate Monitor 直讀：目標會議 Jan 27, 2027 01:00PM ET，4.00-4.25 28.5%、4.25-4.50 71.5%、4.50-4.75 0%，合計 100%，Future Price 95.835，頁面時間 Dec 09, 2026 09:55PM EST。頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，market-observations.json 的 fedwatch.current_target_range 記為 null 並附註原因，probabilities 的 outcome 亦不標註；不得把 4.00-4.25 直接寫成 hold、4.25-4.50 寫成 hike。
+3. SOX／VIX：改為 HK 頁（SOURCE_POLICY）：SOX HK 9,228.1 / +3.29%（www 頁 9,228.2，差 0.1，漲跌幅一致）；VIX HK 20.73 / -5.04%。
+4. MOVE：TradingView 備援 88.74 / -0.78% → Investing.com 直讀 88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準）。
+5. Fear & Greed：FGScore 備援 29 → CNN 官方直讀 29（數值相同，來源合規化）。
+6. 羅素 2000：2,734.85 / +0.68%（頁頂摘要／備援）→ 表格 2,737.33 / +0.77%。
+7. 匯率：Finnhub OANDA 紐約日收備援 → Investing.com 表格（USD/TWD 33.014 / +0.12%、EUR/USD 1.0889 / +0.23%、GBP/USD 1.3053 / +0.28%、AUD/USD 0.6603 / +0.36%、USD/JPY 161.03 / +0.17%、美元指數 104.314 / -0.08%）。
+8. WTI：82.01 / -0.34% → 82.30 / +0.01%（CLF7 2027-01）；黃金：3,875.50 / +2.06%（活躍合約）→ 3,847.50 / +1.33%（GCG7 2027-02）；白銀：47.16 / +4.97% → 46.925 / +3.47%（SIH7 2027-03）；Brent 合約標籤補為 LCOG7 2027-02。金銀 contract_label 現已按 WR 從 Investing.com 歷史頁標題擷取。
+9. 美元指數口徑標註：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數。
+
+### 8.5 仍未解決的衝突（直播值與 12/08 前收算術一致，官方值無法以 WR 來源解釋）
+- 道瓊：直播 50,735.17 / -0.01%（12/08 50,738.80）vs 官方 50,582.04 / -0.31%。
+- 標普 500：直播 7,258.07 / +0.01%（12/08 7,257.08）vs 官方 7,241.98 / -0.21%。另記：第一次直播讀數為 7,258.05，第二次表格讀數與頁頂摘要皆為 7,258.07，差 0.02，漲跌幅同為 +0.01%；最終採用 7,258.07。
+- 日經 225：直播 Investing.com 表格 60,331.50 / +0.53%（12/08 60,012.33）vs 官方／Yonhap 現貨收盤 59,354.99 / -1.10%（較 12/08 跌 657.34）。相關商品頁無 -1.10% 的日經商品，最接近為 Nikkei 225 Mini Futures -1.13%、Nikkei 225 Futures（Dec 26）-1.07%；頁面右側 US Tech 100 顯示 -1.10%，但非日經商品。本更新依 WR 釘選來源採用 Investing.com 表格值，衝突明確記錄、未隱藏、未裁決。
+- 其餘口徑差異見 qa.json：美債／金銀／WTI／Brent／VIX 漲跌幅與官方不一致（水準多半接近）、FedWatch 機率水準接近但不標 hold/hike。
+
+### 8.6 本次更新未改動的部分
+- 新聞、行事曆、Stage 4 分析、Builder／Stage 1／Stage 6 的模擬限定（見 §1–§3）均未改動；review.html 僅更新行情數字、FedWatch、來源標示與自評摘要，未重寫分析。
+- main 分支完全未動；本次更新只在 MUSE 分支，以一次提交推送。
