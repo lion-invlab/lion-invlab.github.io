@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-11-48654773506",
+  "report_date": "2026-12-11",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-11-48654773506",
+      "baseline_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/runner/interaction_smoke.mjs"
+      ],
+      "mismatches": {
+        "production/runner/interaction_smoke.mjs": {
+          "from": "9f3aa46eb806914c8c639c6033a5370b4a874eae",
+          "to": "2910e54d5800722b34e6694b63bdca0a73302f44"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
+          "to": "8d2df2f25f4dda96cec8984e372a7c56302d336b"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-11",
+        "evidence": "The owner explicitly authorized this exact Run's STAGE_5_ONLY governance compatibility entry in the current conversation on 2026-12-11. Authorization is limited to the exact baseline-to-successor blob transition for production/runner/interaction_smoke.mjs. Preserve the immutable Stage 1 main SHA and Run Context, Stage 1–4 receipts and evidence, all Stage 5 QA requirements, and all Stage 6 code. This approval does not authorize any other file path, QA waiver, Stage 1–4 rerun, schedule change, mother-template change, Simulation modification, or formal homepage publication. The owner explicitly authorized in the current conversation the narrowly scoped .github/workflows/tac-production.yml repair for this exact Run after review of the failed continuation logs. The workflow change selects ubuntu-24.04 only when mode is continue and run_id is TAC-2026-12-11-48654773506; all other runs retain ubuntu-latest. The change preserves Chromium installation and all Stage 5/6 QA gates and does not modify Stage 1 provenance, Stage 1-4 artifacts, schedule, market data, templates, Simulation, or formal homepage publication. Registry normalization combines these two independently owner-approved exact-run Stage 5-only changes into one unique entry because the compatibility evaluator requires exactly one entry per Run. No new file path or SHA transition is authorized."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "4b5421ac25b8558a42df0699857f441e16b4cca6"
+  },
+  "payload_commit_sha": "932caa1fb67a26c16f40dfc0ba88543415d3207a",
+  "pages_deployment_commit_sha": "932caa1fb67a26c16f40dfc0ba88543415d3207a",
+  "final_receipt_commit_sha": "e71f30e358d8dc269f90200e0668c23af3221ef3",
+  "pages_workflow_run_id": 48670613807,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-11-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "bb23947069f8e9809ff191e157f84622a5e06e42f6af5266dad44985b5140f63",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "bb23947069f8e9809ff191e157f84622a5e06e42f6af5266dad44985b5140f63",
+  "qa_sha256": "4ebd5cb762c1fb31198744ac307bf22223de5444e7e3049bdc4adf90ac0a689d",
+  "delivery_receipt_sha256": "afe26d6a33c008366949f639a66a83909aa4ed16d5a4ae093767d2559018238a",
+  "delivered_at_utc": "2026-12-10T23:16:44.574237+00:00",
+  "overall_status": "PARTIAL"
+}
