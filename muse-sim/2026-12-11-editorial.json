@@ -1,0 +1,388 @@
+{
+ "calendar_note": "本週經濟行事曆 2026-12-07～2026-12-13（2026-W50，status incomplete，資料截點 2026-12-11 04:31 台灣時間）：已公布—日本 Q3 GDP 修正值（季減 0.2%、年化 -0.8%）、美國 Q3 生產力修正值（+4.9%）、FOMC 升息至 4.00%–4.25%（12-0）、Warsh 記者會、加拿大央行升息至 2.75%、美國 11 月 CPI（整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%，全數符合共識）。財報行事曆：已公布 8 家—TOL（EPS $4.11）、AZO（$37.51）、SNPS（非 GAAP $0.84）、CASY（$5.95）、LULU（$1.74）、AVGO（非 GAAP $3.91 vs $3.83、營收 $35.442B vs $34.90B）、ADBE（非 GAAP $6.38 vs $6.33、營收 $6.87B vs $6.83B）、CIEN（調整後 $1.89 vs $2.08 低於預期、營收 $1.80B vs $1.76B）；今晚盤後—COST（共識 EPS $4.94／營收 $75.02B）、PL（EPS -$0.03／營收 $104.29M），共識為 W50 首次取得值、PIT 未核實。AVGO／ADBE 盤後公布，首日股價反應為 12/11；CIEN 盤前公布，12/10 收盤 -11.61% 至 $233.57 即為首日反應（Finnhub 收盤價）。",
+ "core_observation_points": [
+  {
+   "label": "第一｜資料紀律",
+   "text": "CPI 達標、美股照跌 3%。11 月 CPI 全數符合共識，核心 MoM +0.2% 正好落在昨日「分批加碼」的觸發線，但道瓊 -3.13%、標普 -2.91%、那斯達克 -3.03%。觸發條件只對了一半：通膨降溫是真，但加碼的前提還要漲勢擴散與升息預期不續升，兩者都沒發生。不要因為 CPI 達標就按原計畫加碼；先看 2 年期與 FedWatch。"
+  },
+  {
+   "label": "第二｜經濟事件",
+   "text": "美國 11 月 CPI 已公布（整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%），初領失業金 19.3 萬人（預期 19.4 萬人）、續領 166.1 萬人（3 年半低點）。下週：BOJ 12/17–18 會議（市場預期升息至 1.50%）、ECB 12/17（升息機率 98%）、Fed 下次會議 2027/01/26–27。今晚盤後 COST 與 PL 財報，AVGO／ADBE 首日反應在今晚開盤見真章。"
+  },
+  {
+   "label": "第三｜財報品質",
+   "text": "AVGO AI 營收 223 億美元（+245%）、Q1 總營收指引約 387 億美元，數字硬但盤後僅 +1.4%，市場先看資金鏈不看單季；ADBE FY27 營收指引 279–281 億美元、低於預期的 290.2 億美元，盤後 -5%；CIEN 營收優於預期但 EPS 失手（$1.89 vs $2.08）、庫存減值壓低毛利率 3.4 個百分點，收跌 11.61%。財報判讀看指引與毛利率，不看單季 headline。"
+  },
+  {
+   "label": "第四｜政策風險",
+   "text": "FedWatch 1 月升息機率 76.3%（昨日 71.5%），點陣圖 9 位官員預期再升兩次、8 位三次，通膨預計 2029 年前回不到 2%。Nvidia 10-Q 揭露出口管制調查與可能重大罰款，黃仁勳週四出席眾院情報委員會閉門聽證。判讀標準是後續官員談話是否附和「再升息兩次」與 Nscale 融資進度；升息機率升破 80% 或 2 年期重回 4.780% 上方，重新防禦。"
+  },
+  {
+   "label": "第五｜操作原則",
+   "text": "先做什麼——控制整體曝險與槓桿，不因 CPI 達標加碼，不接 AI 硬體落下的刀。分批加碼的條件：2 年期守住 4.769% 下方、FedWatch 升息機率回落至 70% 以下、漲勢擴散至金融與中小型股。重新防禦的條件：標普跌破樞紐 7,117.19、升息機率升破 80%、AVGO／ADBE 首日反應續跌。失效條件：Nscale 融資有著落且 neocloud 股止跌，或 Fed 官員談話轉鴿使升息機率回落至 50% 以下，屆時重新評估。"
+  }
+ ],
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-10T16:10:00-05:00（2026-12-11 05:10 台灣）",
+   "source": "stocksandnews",
+   "summary": "道瓊 -1,586.58 點（-3.13%）至 49,148.59、標普 -2.91% 至 7,046.55、那斯達克 -3.03% 至 23,334.34；VIX 升至約 25.65，11 大板塊全數收低。CPI 符合預期，但 Nscale 暫停資料中心建設、Nvidia 10-Q 揭露調查，加上 Fed 1 月再升息機率升至約 76%，拖累市場。CAT -7%、NVDA -5%。Thune 撤回 mega 撥款法案，週五改表決縮小版法案、資金延至 3 月，避免政府關門。",
+   "title": "美股重挫：道瓊暴跌 1,587 點，AI 融資疑慮撞上鷹派 Fed",
+   "url": "https://stocksandnews.com/market-update/2026/12/10/thurs-dec-10-2026/"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-10T13:55:46Z（2026-12-10 21:55 台灣）",
+   "source": "FXStreet",
+   "summary": "11 月 CPI 整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%，全數符合共識。點陣圖：18 位官員中 9 位預期明年再升 50bps、8 位預期 75bps、1 位預期降 50bps；Warsh 談話後，通膨預計 2029 年前回不到 2%。美元指數報 105.00、升約 0.4%（發稿時）；CME FedWatch 1 月升息機率約 80%。",
+   "title": "美國 11 月 CPI 符合預期：整體 -0.1%、核心 +0.2%",
+   "url": "https://www.fxstreet.com/news/us-cpi-set-to-cool-as-markets-look-beyond-feds-december-rate-hike-202612100930"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-10T07:46:00Z（2026-12-10 15:46 台灣）",
+   "source": "Benzinga（defi.com 轉載）",
+   "summary": "CIEN 盤前公布（本篇發稿時為預期值）：預期 EPS $2.09、營收 $17.6 億，股價盤前 -1.6% 至 $260.00；AVGO 盤後：營收 $354.4 億（預期 $348.8 億）、調整後 EPS $3.91（預期 $3.81），盤後 +1.4% 至 $320.94；ADBE 盤後：FY27 調整後 EPS 指引 $28–28.20（預期 $27.54）、營收指引 $279–281 億（預期 $290.2 億），盤後 -5% 至 $197.77；COST 盤後公布，預期 EPS $4.94、營收 $748.5 億，盤前 -0.3% 至 $1,078.50；RH 預期 EPS $0.66、營收 $9.33 億。",
+   "title": "財報日：AVGO 營收優於預期、ADBE 指引偏弱、CIEN EPS 失手",
+   "url": "https://defi.com/news/article/ciena-adobe-and-3-stocks-to-watch-heading-into-thursday-1y0092l/"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-10T12:13:00-05:00（2026-12-11 01:13 台灣）",
+   "source": "Morningstar／Dow Jones",
+   "summary": "Nvidia 支持的 neocloud Nscale 暫停西維吉尼亞 Monarch 園區建設（Anthropic 約 450 億美元合約、8 GW、2,250 英畝），融資目標延至 2027 年 Q1、IPO 延至 2027 年；neocloud 股全數走低，NVDA -4.3%。Nvidia 正放慢以財務擔保支持 neocloud 的策略；Nvidia 10-Q 明寫，雲端承諾只在 neocloud 拿到融資時才生效。",
+   "title": "Nscale 暫停西維吉尼亞資料中心建設，AI 融資疑慮拖累 neocloud 股",
+   "url": "https://www.morningstar.com/news/dow-jones/202612107479/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-10T06:17:00-05:00（2026-12-10 19:17 台灣）",
+   "source": "CoinDesk",
+   "summary": "Nvidia 12 月 9 日在 SEC 期限前提交延遲的 10-Q，是 2006 年以來首次延遲申報。文件揭露 SEC、司法部、商務部與多州正調查 Megaspeed 案與台灣出貨，2025 年 12 月收到北加州大陪審團傳票；重大罰款「合理可能且可能重大」，金額無法估計；內控有兩項重大缺失。黃仁勳 2028 財年年薪降至 1 美元、放棄約 1.89 億美元未歸屬獎勵。財報數字與 11 月 17 日公布一致，未重編。",
+   "title": "Nvidia 延遲季報揭露：可能面臨重大出口管制罰款，黃仁勳年薪降至 1 美元",
+   "url": "https://www.coindesk.com/markets/2026/12/10/nvidia-cuts-jensen-huang-s-salary-to-usd1-and-warns-of-material-export-control-fines"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-10T15:42:00-05:00（2026-12-11 04:42 台灣）",
+   "source": "cranesfinancialnews（Kitco 數據）",
+   "summary": "美東下午 3:41，現貨金 3,698.80 美元（-3.49%）、白銀 43.79 美元（-6.85%）；美元指數 105.70（+1.0%），為 2025 年 3 月以來最高。Fed 升息後市場押注 1 月再升息，強美元壓抑貴金屬。",
+   "title": "金銀重挫、美元創 21 個月高點：現貨金 3,698.80 美元、白銀 43.79 美元",
+   "url": "https://cranesfinancialnews.com/2026/12/gold-silver-prices-fall-dollar-stocks-december-10-2026/"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-10T19:20:00Z（2026-12-11 03:20 台灣）",
+   "source": "The Edge",
+   "summary": "亞股：KOSPI +1.71%、深證 +1.20%、日經 +0.77%、台股 +0.64%、Topix +0.61%、上證 +0.49%、ASX +0.13%、STI +0.06%、恆生 -0.08%、Nifty -0.94%。歐股：Euro Stoxx 50 -1.44%、FTSE -0.92%（10,877.32）、DAX -1.43%（25,605.05）、CAC -1.37%（8,260.81）、STOXX 600 -1.25%（647.81）；SAP -3.43% 為 DAX 最弱成分股，Stoxx 科技板塊 -2.03%。",
+   "title": "亞股收高、歐股全數收低：日經 +0.77%、DAX -1.43%",
+   "url": "https://edgeconsultancykw.com/europe-market-wrap-10-december-2026/"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-10T14:33:46-06:00（2026-12-11 04:33 台灣）",
+   "source": "Barchart",
+   "summary": "美元指數 +1.01%，創 21 個月高點；市場押注 1 月升息機率 76%。初領失業金 +1.2 萬人至 19.3 萬人（預期 19.4 萬人）；續領 -5.1 萬人至 166.1 萬人，3 年半低點（預期 171 萬人）。歐元兌美元 -1.22% 至 20 個月低點；美元兌日圓 +0.42%，日圓 4 個半月低點。日本 11 月 PPI +0.6% MoM／+7.7% YoY（預期 +0.4%／+7.1%）；BOJ 12 月 18 日升息至 1.50% 的機率 100%；ECB 12 月 17 日升息機率 98%。",
+   "title": "美元創 21 個月高點：初領失業金 19.3 萬人、續領降至 3 年半低點",
+   "url": "https://www.barchart.com/story/news/9233353/dollar-rallies-on-fed-rate-hike-prospects"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-10T17:39:04+08:00（2026-12-10 17:39 台灣）",
+   "source": "Channel NewsAsia（路透稿）",
+   "summary": "布蘭特 89.44 美元（-0.29%）、WTI 81.67 美元（-0.4%）（格林威治 09:06 報價）。EIA：原油庫存 +240 萬桶至 4.246 億桶（預期 +130 萬桶）、汽油 +440 萬桶；IEA 預期 2026 年第 4 季供應過剩。荷姆茲海峽航運遇襲為油價提供底部支撐，但未能抵銷供應過剩的壓力。",
+   "title": "油價小跌：EIA 庫存增幅超預期，IEA 預期第 4 季供應過剩",
+   "url": "https://www.channelnewsasia.com/business/oil-edges-down-excess-supply-expectations-6665476"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-10T20:15:00+05:30（2026-12-10 22:45 台灣）",
+   "source": "TechBag",
+   "summary": "AVGO：AI 營收 223 億美元（+245%，占營收 63%）、Q1 總營收指引約 387 億美元（AI 約 260 億美元）、2026 財年營收 1,065 億美元（+67%）、股息 +11% 至 $0.72、回購 200 億美元。CIEN：2026 財年營收 64.7 億美元（+36%）、FY27 營收指引 86 億美元（±2 億美元）、Q1 指引 18.5 億美元（±0.5 億美元）、回購 50 億美元；庫存減值壓低毛利率約 3.4 個百分點。",
+   "title": "Broadcom AI 營收 223 億美元、年增 245%；Ciena 全年營收 +36%、指引 86 億美元",
+   "url": "https://www.thetechbag.com/blog/broadcom-ai-revenue-22-3bn-ciena-36-percent-ai-networking"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-10T10:23:00-05:00（2026-12-10 23:23 台灣）",
+   "source": "Morningstar／MarketWatch",
+   "summary": "Nscale 暫停西維吉尼亞 Monarch 園區（2,250 英畝，約 1,700 個足球場），Anthropic 446 億美元雲端合約的 Vera Rubin 晶片算力仰賴該園區；合約規定 Nscale 若在期限內拿不到融資，Anthropic 可無責解約或延後批次。Nscale 9 月底稱已募 33.6 億美元可轉換融資（含 Nvidia 10 億美元承諾，預計 11 月中到位），並放棄 16.5 億美元收購 Anyscale。NVDA 開盤後 -1% 至 $131.60、今年以來 -29%；Anthropic 股價 +4% 至 $123.61。黃仁勳週四出席眾院情報委員會閉門聽證。",
+   "title": "Anthropic 446 億美元雲端合約岌岌可危：Nscale 暫停建設，融資未到位可解約",
+   "url": "https://www.morningstar.com/news/marketwatch/20261210165/a-446-billion-ai-deal-with-anthropic-is-on-the-line-as-nvidia-backed-nscale-pauses-data-center-construction"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-10T21:47:00+05:30（2026-12-11 00:17 台灣）",
+   "source": "The Economic Times（即時部落格）",
+   "summary": "盤中道瓊一度跌 1,088.75 點（-2.15%）至 49,646.42，標普一度 -1.78% 至 7,128.87、那斯達克 -1.71% 至 23,651.99；賣壓貫穿全日，收盤跌幅進一步擴大。CPI 符合預期未能止跌，市場焦點轉向 AI 融資疑慮與 1 月再升息預期。",
+   "title": "美股盤中跌幅擴大：道瓊一度跌逾 1,000 點",
+   "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-meta-adobe-tesla-nvidia-fed-rate-warsh-hike-treasury-yield-news-10th-december-2026/liveblog/136625923.cms?from=mdr"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-10T12:30:00-05:00（2026-12-11 01:30 台灣）",
+   "source": "The Motley Fool",
+   "summary": "Anthropic 承諾至 2033 年租用約 450 億美元算力，Nscale 卻暫停建設。Fool 指出三個警訊：利率上升使資料中心融資更難、需求端疑慮、Nvidia 可能不再扮演最後貸款人。Nscale 稱融資目標 2027 年 Q1、IPO 延至 2027 年；Nvidia 10-Q 明寫雲端承諾以 neocloud 拿到融資為條件。問題不在 AI 需求消失，而在資金鏈。",
+   "title": "AI 交易出現第一道裂痕了嗎？Nscale 暫停建設的三個警訊",
+   "url": "https://www.fool.com/investing/2026/12/10/nscale-is-pausing-construction-of-a-data-center-that-anthropic-had-committed-usd45-billion-to-rent-compute-from-is-this-the-first-major-crack-in-the-ai-trade/"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-10T15:01:00+09:00（2026-12-10 14:01 台灣）",
+   "source": "Nikkei Asia",
+   "summary": "日經報導，日本央行將在 12 月 17–18 日會議升息一碼至 1.50%（目前 1.25%），並計畫 2027 年繼續升息，主因日圓走弱推升通膨壓力。升息後利率為 1995 年以來最高、今年第三次升息。美元兌日圓 161.68，日圓走弱是升息壓力來源之一。",
+   "title": "日經：日本央行下週升息至 1.50%，2027 年續升",
+   "url": "https://asia.nikkei.com/economy/bank-of-japan/boj-to-raise-policy-rate-to-1.5-poised-to-continue-hikes-in-2027"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-10T08:31:00Z（2026-12-10 16:31 台灣）",
+   "source": "FXStreet",
+   "summary": "瑞士央行維持政策利率 0%（連續第六次季度會議），符合預期；主席 Schlegel 稱目前利率「具擴張性」，實際上排除近期緊縮。央行上調 2027、2028 年通膨預測至 0.9%，並重申必要時干預匯市。Fed 升息、ECB 可望跟進之際，瑞士央行選擇按兵不動。",
+   "title": "瑞士央行連續第六次維持利率 0%，通膨警戒升級",
+   "url": "https://www.fxstreet.com/news/swiss-national-bank-leaves-interest-rates-unchanged-at-0-202612100831"
+  }
+ ],
+ "market_analysis": {
+  "macro": "宏觀經濟傳導：事實：美國 11 月 CPI 整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%，全數符合共識；分項是能源 -4.6%、汽油 -8.6% 壓低整體，食品 +0.5%、居住 +0.4% 仍黏。點陣圖：18 位官員中 9 位預期明年再升 50bps、8 位預期 75bps、1 位預期降 50bps；Warsh 談話後，通膨預計 2029 年前回不到 2%。初領失業金 +1.2 萬人至 19.3 萬人（預期 19.4 萬人），續領 -5.1 萬人至 166.1 萬人、3 年半低點。日本 11 月 PPI +0.6% MoM／+7.7% YoY（預期 +0.4%／+7.1%）。中國央行 11 月增持黃金 64 萬盎司至 7,894 萬盎司，連續第 25 個月。推論：通膨降溫是真，但降溫的來源是能源，不是核心服務與居住；決策層看的是核心黏性，所以 CPI 達標沒有改變升息路徑，FedWatch 反而升至 76.3%。勞動市場仍緊，續領人數創新低不支持降息預期。應對：不要把 CPI 達標當成升息預期見頂的訊號；判讀線是 2 年期 4.769% 與 FedWatch 76.3%，兩者同步上移就是警訊，下移才是加碼條件。",
+  "markets": "金融市場定價、情緒與風險：事實：美股三大指數全數大跌約 3%，11 大板塊全數收低，科技 -4.15% 最弱、必需消費 -1.61% 跌最少；VIX 25.96（+25.23%）、恐懼貪婪指數 24（Extreme Fear）。美債殖利率全線回落（2 年期 4.769%、10 年期 4.921%），美元指數 105.390（+1.03%，DX 期貨口徑）創 21 個月高點；黃金期貨 -2.47%、白銀 -5.32%。亞股 12 月 10 日多數收高（日經 +0.81%、KOSPI +1.71%），歐股全數收低（DAX -1.49%、CAC -1.37%）。推論：股債同跌、美元與波動同漲，是去風險，不是輪動；金銀跌是強美元與升息預期下的去槓桿，不是通膨預期降溫。亞股收高發生在美股開盤之前，不可能是美股大跌造成的；歐股收盤也在 Nscale 消息發酵之前，當天的跌幅反映的是 Fed 鷹派路徑與 CPI 後的利率預期。應對：用關鍵價位當判讀線——標普守住樞紐 7,117.19、那斯達克守住 23,611.18、SOX 守住 9,030.07，收復走勢才算站穩；跌破則重新防禦。金銀部位先不追價，若 10 年期重回 4.937% 上方或美元指數站穩 105 上方，再檢視金銀假設。",
+  "policy_industry": "政策傳導與企業／產業鏈影響：事實：Nscale 暫停西維吉尼亞 Monarch 園區建設，融資目標延至 2027 年 Q1、IPO 延至 2027 年，並放棄 16.5 億美元收購 Anyscale；Nvidia 正放慢以財務擔保支持 neocloud 的策略。AVGO：AI 營收 223 億美元（+245%，占營收 63%）、Q1 總營收指引約 387 億美元（AI 約 260 億美元）、2026 財年營收 1,065 億美元（+67%）、股息 +11%、回購 200 億美元，盤後僅 +1.4%。ADBE：FY27 營收指引 279–281 億美元、低於預期的 290.2 億美元，盤後 -5%。CIEN：營收優於預期但 EPS 失手（$1.89 vs $2.08），庫存減值壓低毛利率 3.4 個百分點，收跌 11.61%。推論：AI 投資的資金鏈比需求端先出問題——AVGO 數字硬但股價不漲，市場先看資金鏈不看單季；ADBE 與 CIEN 證明指引與毛利率才是判讀重點，單季 headline 優於預期不夠。應對：驗證只看硬數字——訂單、積壓、現金流、指引與毛利率，不看單日漲幅；Nscale 融資沒著落、neocloud 股沒止跌前，不把任何 AI 單日反彈當成加碼理由。",
+  "political": "政治與地緣政治局勢：事實：Nvidia 延遲提交的 10-Q 揭露 SEC、司法部、商務部與多州正調查 Megaspeed 案與台灣出貨，2025 年 12 月收到北加州大陪審團傳票，重大罰款「合理可能且可能重大」、金額無法估計；黃仁勳週四出席眾院情報委員會閉門聽證。Nscale 暫停建設使 Anthropic 約 446 億美元雲端合約岌岌可危，合約規定融資未到位可無責解約。美國政府撥款：Thune 撤回 mega 法案，週五改表決縮小版法案、資金延至 3 月，避免週五午夜政府關門。瑞士央行連續第六次維持利率 0%，主席 Schlegel 稱目前利率「具擴張性」，實際上排除近期緊縮。推論：出口管制從規則宣示進入刑事調查與財報揭露，AI 供應鏈的合規成本已是估值因子，不是背景雜音；政府撥款僵局是短期不確定性，不是長期財政轉向，週五表決結果只影響一週情緒。應對：持有 Nvidia 供應鏈或伺服器代工股者，檢查持股的最終用戶審查與轉運曝險，把出口管制執法列入持股檢查清單；不要因撥款法案消息追多或追空，判讀線是週五表決是否通過、以及 Nscale 融資有無進展。",
+  "strategy": "機構資金動向與投資策略：事實：資金全面去風險，沒有輪動去處——11 大板塊全數收低，防禦板塊只是跌得少；FactSet 12 月 4 日報告顯示 Q3 財報季 99% 已公布，85% 的公司 EPS 優於預期、75% 營收優於預期，但 EPS 超預期幅度僅 +3.1%，是 2022 年底以來最小，Forward 本益比 17.5 倍。AVGO 數字硬但盤後僅 +1.4%，ADBE 指引偏弱盤後 -5%，CIEN 收跌 11.61%。推論：企業獲利底氣仍在，但超預期的力道正在縮小，估值沒有犯錯空間；資金只敢買有訂單、有現金流的名字，現在連這樣的名字都漲不動，說明壓抑估值的是資金成本與資金鏈，不是單一公司的基本面。應對：先做什麼——控制整體曝險與槓桿，不因 CPI 達標加碼，不接 AI 硬體落下的刀；優先降低高估值、對利率敏感且無現金流支撐的部位。何種條件分批加碼——2 年期守住 4.769% 下方、FedWatch 升息機率回落至 70% 以下、漲勢擴散至金融與中小型股，三者同時成立再分批加碼。何種情況重新防禦——標普跌破樞紐 7,117.19、2 年期重回 4.780% 上方、FedWatch 升息機率升破 80%、AVGO／ADBE 首日反應續跌，任一成立即重新防禦。失效條件——Nscale 融資有著落且 neocloud 股止跌，或 Fed 官員談話轉鴿使升息機率回落至 50% 以下，屆時重新評估。情境框架——基準情境：Fed 依點陣圖在 2027 年再升息兩次、CPI 逐步降溫，Nscale 融資在 2027 年 Q1 落地，AI 資金鏈疑慮緩解，漲勢由半導體擴散至更多產業與中小型股。風險情境：升息機率續升、短端殖利率反彈、Nscale 融資延後，AI 硬體與高估值部位再承壓，應重新防禦。嚴重情境：通膨重新加速且 2027 年升息三次以上（18 位官員中有 8 位已預期三次），同時 Nscale 融資失敗、Anthropic 解約，AI 資本支出預期下修，屆時應全面轉向防禦並重新檢視全部風險假設。"
+ },
+ "market_analysis_sources": {
+  "macro": [
+   {
+    "label": "FXStreet：美國 11 月 CPI 符合預期",
+    "published_at": "2026-12-10T13:55:46Z",
+    "status": "VERIFIED",
+    "url": "https://www.fxstreet.com/news/us-cpi-set-to-cool-as-markets-look-beyond-feds-december-rate-hike-202612100930"
+   },
+   {
+    "label": "Barchart：美元創高，初領失業金 19.3 萬人、續領 166.1 萬人",
+    "published_at": "2026-12-10T14:33:46-06:00",
+    "status": "VERIFIED",
+    "url": "https://www.barchart.com/story/news/9233353/dollar-rallies-on-fed-rate-hike-prospects"
+   },
+   {
+    "checked_at": "2026-12-11T06:02:00+08:00",
+    "label": "Kitco News：金價跌破 3,800 美元，CPI 分項與荷姆茲航運",
+    "status": "CROSS_CHECKED",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-falls-below-3800-silver-tumbles-fed-signals-more-rate-hikes-kitco-am"
+   },
+   {
+    "label": "BLS：美國 Q3 非農生產力季增年率 4.9%、單位勞動成本季減年率 2.0%",
+    "published_at": "2026-12-08T08:30:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.bls.gov/news.release/prod2.nr0.htm"
+   }
+  ],
+  "markets": [
+   {
+    "label": "stocksandnews：美股收盤重挫",
+    "published_at": "2026-12-10T16:10:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://stocksandnews.com/market-update/2026/12/10/thurs-dec-10-2026/"
+   },
+   {
+    "label": "cranesfinancialnews：金銀重挫、美元創 21 個月高點",
+    "published_at": "2026-12-10T15:42:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://cranesfinancialnews.com/2026/12/gold-silver-prices-fall-dollar-stocks-december-10-2026/"
+   },
+   {
+    "label": "The Edge：亞股收高、歐股全數收低",
+    "published_at": "2026-12-10T19:20:00Z",
+    "status": "VERIFIED",
+    "url": "https://edgeconsultancykw.com/europe-market-wrap-10-december-2026/"
+   },
+   {
+    "label": "Barchart：美元創 21 個月高點",
+    "published_at": "2026-12-10T14:33:46-06:00",
+    "status": "VERIFIED",
+    "url": "https://www.barchart.com/story/news/9233353/dollar-rallies-on-fed-rate-hike-prospects"
+   }
+  ],
+  "policy_industry": [
+   {
+    "label": "Morningstar／Dow Jones：Nscale 暫停建設，neocloud 股走低",
+    "published_at": "2026-12-10T12:13:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.morningstar.com/news/dow-jones/202612107479/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries"
+   },
+   {
+    "label": "TechBag：Broadcom AI 營收 223 億美元、Ciena 指引 86 億美元",
+    "published_at": "2026-12-10T20:15:00+05:30",
+    "status": "VERIFIED",
+    "url": "https://www.thetechbag.com/blog/broadcom-ai-revenue-22-3bn-ciena-36-percent-ai-networking"
+   },
+   {
+    "label": "Benzinga（defi.com 轉載）：AVGO／ADBE／CIEN 財報日總覽",
+    "published_at": "2026-12-10T07:46:00Z",
+    "status": "VERIFIED",
+    "url": "https://defi.com/news/article/ciena-adobe-and-3-stocks-to-watch-heading-into-thursday-1y0092l/"
+   },
+   {
+    "label": "The Motley Fool：AI 交易出現第一道裂痕了嗎",
+    "published_at": "2026-12-10T12:30:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.fool.com/investing/2026/12/10/nscale-is-pausing-construction-of-a-data-center-that-anthropic-had-committed-usd45-billion-to-rent-compute-from-is-this-the-first-major-crack-in-the-ai-trade/"
+   }
+  ],
+  "political": [
+   {
+    "label": "FXStreet：美國 11 月 CPI 符合預期，點陣圖與 Warsh 談話",
+    "published_at": "2026-12-10T13:55:46Z",
+    "status": "VERIFIED",
+    "url": "https://www.fxstreet.com/news/us-cpi-set-to-cool-as-markets-look-beyond-feds-december-rate-hike-202612100930"
+   },
+   {
+    "label": "CoinDesk：Nvidia 延遲 10-Q 揭露出口管制調查與可能重大罰款",
+    "published_at": "2026-12-10T06:17:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.coindesk.com/markets/2026/12/10/nvidia-cuts-jensen-huang-s-salary-to-usd1-and-warns-of-material-export-control-fines"
+   },
+   {
+    "label": "Morningstar／MarketWatch：Anthropic 446 億美元合約岌岌可危",
+    "published_at": "2026-12-10T10:23:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.morningstar.com/news/marketwatch/20261210165/a-446-billion-ai-deal-with-anthropic-is-on-the-line-as-nvidia-backed-nscale-pauses-data-center-construction"
+   },
+   {
+    "label": "stocksandnews：美股收盤重挫，Thune 撤回 mega 撥款法案",
+    "published_at": "2026-12-10T16:10:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://stocksandnews.com/market-update/2026/12/10/thurs-dec-10-2026/"
+   }
+  ],
+  "strategy": [
+   {
+    "label": "Federal Reserve FOMC 聲明（2026-12-09）",
+    "published_at": "2026-12-09T14:00:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+   },
+   {
+    "label": "FXStreet：美國 11 月 CPI 符合預期，點陣圖",
+    "published_at": "2026-12-10T13:55:46Z",
+    "status": "VERIFIED",
+    "url": "https://www.fxstreet.com/news/us-cpi-set-to-cool-as-markets-look-beyond-feds-december-rate-hike-202612100930"
+   },
+   {
+    "label": "Morningstar／Dow Jones：Nscale 暫停建設，neocloud 股走低",
+    "published_at": "2026-12-10T12:13:00-05:00",
+    "status": "VERIFIED",
+    "url": "https://www.morningstar.com/news/dow-jones/202612107479/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries"
+   },
+   {
+    "label": "Nikkei Asia：BOJ 下週升息至 1.50%，2027 年續升",
+    "published_at": "2026-12-10T15:01:00+09:00",
+    "status": "VERIFIED",
+    "url": "https://asia.nikkei.com/economy/bank-of-japan/boj-to-raise-policy-rate-to-1.5-poised-to-continue-hikes-in-2027"
+   }
+  ]
+ },
+ "market_comments": {
+  "bonds": "美債殖利率全線回落，2 年期 4.769%、10 年期 4.921%、30 年期 5.294%，避險買盤進場。但這次回落不是利多訊號：FedWatch 1 月升息機率同步升至 76.3%，短端預期與長端殖利率走勢背離，反映的是升息前置、其後降息的路徑定價加上避險需求。判讀線是 2 年期 4.769% 與 10 年期 4.937%（昨日收盤）：10 年期重回 4.937% 上方，代表避險買盤退潮、實質利率壓力回來，金銀與成長股再承壓。",
+  "energy": "原油小跌，WTI 81.44 美元（-0.70%）、Brent 89.63 美元（-0.08%）。主因是供應：EIA 原油庫存 +240 萬桶至 4.246 億桶（預期 +130 萬桶）、汽油 +440 萬桶，IEA 預期第 4 季供應過剩。荷姆茲海峽航運遇襲（週六僅 5 艘商品船通過、週日 0 艘）為油價提供底部支撐，但 Brent 仍收在 90 美元下方，地緣消息目前是地板、不是推力。判讀線仍是 Brent 能否站回 90 美元，站不回就不要因單一航運消息追多原油。",
+  "fx": "美元走強，美元指數 105.390（+1.03%，DX 期貨口徑，非現貨指數），創 21 個月高點；歐元 -1.17%、英鎊 -1.08%、澳幣 -1.51% 全數走弱，美元兌日圓 161.68（+0.40%）、美元兌新台幣 33.063（+0.15%）。美元走強是金銀大跌與美股承壓的共同推手。判讀線是美元指數能否站穩 105 上方：站穩，風險資產壓力續存；回落至 104.3 下方，壓力才緩解。BOJ 下週料升息至 1.50%、ECB 料 12 月 17 日升息，兩者都可能改變美元走勢；今晚先看 COST 財報與 AVGO／ADBE 首日反應。",
+  "global_markets": [
+   "美股三大指數全數大跌約 3%，道瓊 -3.13%、標普 -2.91%、那斯達克 -3.03%，11 大板塊全數收低，科技 -4.15% 最弱。CPI 符合預期未能止跌：盤前 Nscale 暫停建設與 Nvidia 10-Q 揭露調查先壓低期貨，盤中賣壓擴大，收盤跌幅比盤中一度看到的 -2.15% 更深。判讀線是標普樞紐 7,117.19、那斯達克 23,611.18、SOX 9,030.07，收復前不加碼。",
+   "亞股 12 月 10 日多數收高，日經 +0.81%、KOSPI +1.71%、台股 +0.64%、深證 +1.20%、上證 +0.49%、ASX +0.13%、STI +0.06%、恆生 -0.08%。但要先講清楚時序：亞股 12 月 10 日收盤在美股 12 月 10 日開盤之前，當天的漲跌不可能是美股大跌造成的；亞股的漲勢反映的是 Fed 升息後的初步消化與各自的基本面，不是對美股收盤的反應。真正的考驗是今天亞股開盤是否跟隨美股重新定價。",
+   "歐股全數收低，FTSE -0.99%、DAX -1.49%、CAC -1.37%、STOXX 600 -1.25%。歐股收盤也在美股收盤之前，且在 Nscale 暫停消息發酵之前；當天的跌幅反映的是 Fed 鷹派路徑與 CPI 後的利率預期，不是 Nscale 消息。SAP -3.43% 為 DAX 最弱成分股，Stoxx 科技板塊 -2.03%，AI 疑慮在歐股已有傳導。"
+  ],
+  "metals": "貴金屬大跌要分口徑看：黃金期貨 3,707.90 美元（-2.47%）、白銀 43.450 美元（-5.32%）；現貨金美東下午報 3,698.80 美元（-3.49%）、現貨銀 43.79 美元（-6.85%），期貨與現貨數字不同、不能混用。跌幅主因是強美元與升息預期續升下的去槓桿，不是通膨預期降溫——CPI 才剛證實通膨仍黏。先不追價：10 年期重回 4.937% 上方或美元指數站穩 105 上方，金銀壓力續存；判讀線是美元指數 105 與 10 年期 4.937%。",
+  "sectors": "11 板塊全數收低，無一倖免：科技 -4.15%、原材料 -3.92%、工業 -3.65%、金融 -2.72%、醫療 -2.33%、非必需消費 -2.04%、公用事業 -1.92%、房地產 -1.86%、能源 -1.64%、通訊 -1.63%、必需消費 -1.61%。跌幅最大的是科技與原材料，最小的是必需消費與通訊——防禦板塊跌得少，不是漲。資金沒有輪動去處，是全面去風險。判讀標準只有一個：漲勢是否擴散到金融與中小型股，擴散才算輪動健康，沒擴散就還是去風險。"
+ },
+ "observations": "盤面觀察重點｜可驗證訊號：標普能否收復樞紐 7,117.19、那斯達克 23,611.18、SOX 9,030.07；2 年期殖利率守住 4.769% 下方；FedWatch 升息機率是否回落至 70% 以下；漲勢是否擴散到金融與中小型股。確認條件：AVGO／ADBE 首日反應（今晚開盤）、COST／PL 盤後財報。失效條件：標普跌破樞紐且 2 年期重回 4.780% 上方、升息機率升破 80%。",
+ "outlook": "接下來怎麼看｜今晚盤後 COST 與 PL 財報（COST 共識 EPS $4.94／營收 $75.02B；PL EPS -$0.03／營收 $104.29M），AVGO／ADBE 的首日反應在今晚美股開盤見真章（盤後 AVGO +1.4%、ADBE -5%）。下週：BOJ 12/17–18 會議（市場預期升息至 1.50%）、ECB 12/17（升息機率 98%）、Fed 下次會議 2027/01/26–27。分批加碼的條件：2 年期守住 4.769% 下方、FedWatch 升息機率回落至 70% 以下、漲勢擴散至金融與中小型股。重新防禦的條件：標普跌破樞紐 7,117.19 且 2 年期重回 4.780% 上方、升息機率升破 80%、AVGO／ADBE 首日反應續跌。",
+ "political_scan": {
+  "checked_at": "2026-12-11T06:15:00+08:00",
+  "domain_summaries": {
+   "中東／俄烏／台海／朝鮮半島": "荷姆茲海峽航運遇襲：週六僅 5 艘商品船通過（前一週末 31 艘）、週日 0 艘；本窗口內未見俄烏或台海的重大新進展，維持觀察。",
+   "日本／歐洲／中國及主要經濟體政治": "瑞士央行連續第六次維持利率 0%；日經報導 BOJ 下週升息至 1.50%、2027 年續升；ECB 12 月 17 日升息機率 98%；日本 11 月 PPI +7.7% YoY。",
+   "美中競爭": "Nvidia 10-Q 揭露 SEC、司法部、商務部與多州調查 Megaspeed 案與台灣出貨，2025 年 12 月大陪審團傳票；黃仁勳週四出席眾院情報委員會閉門聽證。",
+   "美國政策與政治": "FedWatch 1 月再升息機率升至 76.3%，點陣圖 9 位官員預期再升兩次、8 位三次；Thune 撤回 mega 撥款法案，週五改表決縮小版法案避免政府關門。",
+   "能源與戰略資源": "EIA 原油庫存增 240 萬桶至 4.246 億桶，汽油增 440 萬桶；IEA 預期第 4 季供應過剩；中國央行連 25 個月增持黃金。",
+   "貿易關稅制裁與出口管制": "出口管制執法延續：Nvidia 10-Q 明寫雲端承諾以 neocloud 拿到融資為條件，重大罰款「合理可能且可能重大」；Megaspeed 案刑事調查進行中。"
+  },
+  "domains_checked": [
+   "us_policy",
+   "us_china",
+   "geopolitics",
+   "trade_sanctions",
+   "major_economies",
+   "energy_resources"
+  ],
+  "findings": [
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "政策預期轉鷹",
+    "domain": "us_policy",
+    "published_at": "2026-12-10T16:15:00-05:00",
+    "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+    "title": "FedWatch 1 月再升息機率升至 76.3%，點陣圖 9 位官員預期再升兩次、8 位三次",
+    "transmission": "CPI 符合預期未能壓低升息預期，FedWatch 維持 4.00–4.25% 的機率 23.7%（前一日 26.1%）、再升息一碼 76.3%（前一日 73.9%，12 月 9 日讀值為 71.5%）；點陣圖顯示 9 位官員預期明年再升 50bps、8 位預期 75bps、1 位預期降 50bps；Warsh 談話後通膨預計 2029 年前回不到 2%。短端殖利率定價與美元同步走強，美股承壓。Thune 撤回 mega 撥款法案，週五改表決縮小版法案、資金延至 3 月，政府撥款僵局為短期不確定性。"
+   },
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "執法升級",
+    "domain": "us_china",
+    "published_at": "2026-12-10T06:17:00-05:00",
+    "source_url": "https://www.coindesk.com/markets/2026/12/10/nvidia-cuts-jensen-huang-s-salary-to-usd1-and-warns-of-material-export-control-fines",
+    "title": "Nvidia 延遲 10-Q 揭露多機構調查 Megaspeed 案與台灣出貨，黃仁勳出席眾院情報委員會閉門聽證",
+    "transmission": "Nvidia 12 月 9 日在 SEC 期限前提交延遲的 10-Q，是 2006 年以來首次延遲申報；SEC、司法部、商務部與多州調查 Megaspeed 案與台灣出貨，2025 年 12 月收到北加州大陪審團傳票，重大罰款「合理可能且可能重大」、金額無法估計，內控有兩項重大缺失。黃仁勳週四出席眾院情報委員會閉門聽證。AI 晶片供應鏈合規成本已是估值因子，伺服器代工與轉運環節面臨更嚴格的最終用戶審查。"
+   },
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "地緣風險上升",
+    "domain": "geopolitics",
+    "published_at": "2026-12-10T08:50:00-05:00",
+    "source_url": "https://www.kitco.com/news/article/2026-12-10/gold-falls-below-3800-silver-tumbles-fed-signals-more-rate-hikes-kitco-am",
+    "title": "荷姆茲海峽航運遇襲：週六僅 5 艘商品船通過、週日 0 艘，油價仍收跌",
+    "transmission": "荷姆茲海峽航運遇襲為油價提供底部支撐，但 EIA 庫存大增與 IEA 預期第 4 季供應過剩壓過地緣溢價，Brent 仍收跌至 89.63 美元、WTI 81.44 美元。地緣消息目前是地板、不是推力。本窗口內未見俄烏或台海的重大新進展，維持觀察。"
+   },
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "制裁與管制風險上升",
+    "domain": "trade_sanctions",
+    "published_at": "2026-12-10T12:13:00-05:00",
+    "source_url": "https://www.morningstar.com/news/dow-jones/202612107479/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries",
+    "title": "出口管制執法延續：Nvidia 10-Q 明寫雲端承諾以 neocloud 拿到融資為條件",
+    "transmission": "Nvidia 10-Q 明寫雲端承諾只在 neocloud 取得融資時才生效；Nscale 暫停建設後，Nvidia 正放慢以財務擔保支持 neocloud 的策略。出口管制執法與 AI 融資疑慮疊加，neocloud 的融資成本與可行性成為新的折現因子，半導體與科技板塊首當其衝。"
+   },
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "主要經濟體緊縮",
+    "domain": "major_economies",
+    "published_at": "2026-12-10T15:01:00+09:00",
+    "source_url": "https://asia.nikkei.com/economy/bank-of-japan/boj-to-raise-policy-rate-to-1.5-poised-to-continue-hikes-in-2027",
+    "title": "瑞士央行連續第六次維持利率 0%；BOJ 下週料升息至 1.50%、ECB 12 月 17 日升息機率 98%",
+    "transmission": "瑞士央行維持 0%（連續第六次季度會議），主席 Schlegel 稱目前利率「具擴張性」，實際上排除近期緊縮；日經報導 BOJ 將在 12 月 17–18 日會議升息至 1.50%（1995 年以來最高）、2027 年續升；ECB 12 月 17 日升息機率 98%。主要經濟體緊縮方向一致，僅瑞士例外；美元走強與日圓走弱（161.68）是升息壓力來源之一。"
+   },
+   {
+    "checked_at": "2026-12-11T06:15:00+08:00",
+    "classification": "供需轉寬鬆",
+    "domain": "energy_resources",
+    "published_at": "2026-12-10T14:33:46-06:00",
+    "source_url": "https://www.barchart.com/story/news/9233353/dollar-rallies-on-fed-rate-hike-prospects",
+    "title": "EIA 原油庫存增 240 萬桶至 4.246 億桶，汽油增 440 萬桶；中國央行連 25 個月增持黃金",
+    "transmission": "原油、汽油、餾分油庫存同步超預期增加，短線供需訊號偏寬鬆，IEA 預期第 4 季供應過剩，Brent 收在 90 美元下方；金銀則因強美元與升息預期大跌，中國央行 11 月增持黃金 64 萬盎司至 7,894 萬盎司、連續第 25 個月，未能抵銷去槓桿賣壓。"
+   }
+  ],
+  "no_material_change_note": ""
+ },
+ "report_date": "2026-12-11",
+ "run_id": "MUSE-SIM-2026-12-11",
+ "sentiment": "市場情緒明顯轉弱：CNN 恐懼貪婪指數 24（Extreme Fear，前一日 28）、VIX 25.96（+25.23%）。CPI 達標沒有修復情緒，因為壓垮市場的是 AI 融資疑慮與升息預期續升。修復的條件很具體：FedWatch 1 月升息機率回落至 70% 以下、2 年期殖利率守住 4.769% 下方、漲勢擴散至金融與中小型股。破壞的條件也很具體：標普跌破樞紐 7,117.19、升息機率升破 80%、AVGO／ADBE 首日反應續跌。",
+ "summary_points": [
+  "通膨達標但市場不買帳｜事實：11 月 CPI 整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%，全數符合共識；核心 MoM 正好落在昨日「分批加碼」的觸發線。但美股照跌約 3%，道瓊 -3.13%、標普 -2.91%、那斯達克 -3.03%。推論：壓垮市場的不是通膨數字，而是 AI 融資疑慮與 1 月再升息機率升至 76.3%。昨天的觸發條件只對了一半：通膨降溫是真，但加碼還要漲勢擴散與升息預期不續升，兩者都沒發生。應對：不要因 CPI 達標就按原計畫加碼；2 年期守住 4.769% 下方、升息機率回落至 70% 以下，再談分批加碼。",
+  "AI 融資疑慮｜事實：Nscale 暫停西維吉尼亞 Monarch 資料中心建設（Anthropic 約 446 億美元合約、8 GW、2,250 英畝），融資目標延至 2027 年 Q1、IPO 延後；Nvidia 延遲的 10-Q 揭露出口管制調查與可能重大罰款，並明寫雲端承諾只在 neocloud 拿到融資時才生效。半導體 -3.51%、科技 -4.15% 為 11 板塊最弱。推論：市場在重新定價 AI 投資的資金鏈——不是需求消失，是「誰出錢蓋」的環節出現裂縫；Nvidia 不再扮演最後貸款人，neocloud 的融資成本與可行性成為新的折現因子。應對：AI 硬體與 neocloud 相關部位先降曝險；Nscale 融資沒著落前不接落下的刀；Adobe FY27 營收指引低於預期、盤後 -5%，軟體股同樣先看指引不看單季。",
+  "利率與風險｜事實：FedWatch 1 月升息機率由 71.5% 升至 76.3%，2 年期 4.769%、10 年期 4.921% 回落；美元指數 105.390（+1.03%，DX 期貨口徑）創 21 個月高點；VIX 25.96（+25.23%）、恐懼貪婪指數 24（Extreme Fear）；黃金 -2.47%、白銀 -5.32%。推論：股債同跌、美元與波動同漲，是去風險，不是輪動；金銀跌不是通膨預期降溫，是強美元與升息預期下的去槓桿。應對：把標普樞紐 7,117.19、那斯達克 23,611.18、SOX 9,030.07 當判讀線，收復前不加碼；金銀先不追價，10 年期重回 4.937% 上方再檢視。"
+ ],
+ "summary_title": "CPI 符合預期，美股卻跌 3%：AI 融資疑慮接手",
+ "trading_date": "2026-12-10"
+}

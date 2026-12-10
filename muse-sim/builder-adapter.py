@@ -49,8 +49,8 @@ import json, re, sys, copy
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-BASE = Path("/tmp/builder")
-MUSE = BASE / "muse"
+BASE = Path("/home/hatch/workspace/builder-run17")
+MUSE = BASE / "muse-sim"
 TEMPLATE = BASE / "report-data-template.json"
 
 NAME_MAP = {
@@ -173,23 +173,23 @@ def source_tz(published_at):
 
 
 def build(diagnostic=False):
-    market = json.load(open(MUSE / "2026-12-10-market-observations.json"))
-    ed = json.load(open(MUSE / "2026-12-10-editorial.json"))
+    market = json.load(open(MUSE / "2026-12-11-market-observations.json"))
+    ed = json.load(open(MUSE / "2026-12-11-editorial.json"))
     tpl = json.load(open(TEMPLATE))
     items = {it["name"]: it for it in market["items"]}
     log = []
 
     d = copy.deepcopy(tpl)
-    d["report_date"] = "2026-12-10"
-    d["trading_date"] = "2026-12-09"
+    d["report_date"] = "2026-12-11"
+    d["trading_date"] = "2026-12-10"
     d["timezone"] = "Asia/Taipei"
-    d["report_cutoff_taipei"] = "2026-12-10 05:25"
-    d["news_cutoff_taipei"] = "2026-12-10 05:25"
-    d["news_window_taipei"] = {"start": "2026-12-09T12:00:00+08:00",
-                               "cutoff": "2026-12-10T05:25:00+08:00",
+    d["report_cutoff_taipei"] = "2026-12-11 05:25"
+    d["news_cutoff_taipei"] = "2026-12-11 05:25"
+    d["news_window_taipei"] = {"start": "2026-12-10T12:00:00+08:00",
+                               "cutoff": "2026-12-11T05:25:00+08:00",
                                "rule": "Tue–Fri window: previous calendar day 12:00 through production-day cutoff (MUSE sim)."}
-    d["run_metadata"] = {"run_id": "MUSE-SIM-2026-12-10",
-                         "fixture_path": "muse-sim/2026-12-10-builder-input.json"}
+    d["run_metadata"] = {"run_id": "MUSE-SIM-2026-12-11",
+                         "fixture_path": "muse-sim/2026-12-11-builder-input.json"}
     d["quality_note"] = ("MUSE 模擬版 Stage 5 Builder 測試輸入：44 項行情為 MUSE 真實瀏覽器直讀"
                          "（Investing.com 為準）；新聞與分析為 MUSE 獨立撰寫；Builder 尚未成功產出。")
     d["warning_note"] = ("MUSE 模擬 Builder 測試輸入，未經正式 Builder 產出，非正式審核版。")
@@ -302,7 +302,7 @@ def build(diagnostic=False):
             "display": fmt_close(it["close"]),
             "change_display": fmt_change(it["change_pct"]),
             "source": {"name": f"Investing.com{' HK' if hk else ''}｜{key}歷史資料",
-                       "url": it["source_url"], "data_date": "2026-12-09",
+                       "url": it["source_url"], "data_date": "2026-12-10",
                        "quote_type": "provider_index_reference_series",
                        "verification_status": "VERIFIED",
                        "instrument_identity": key, "source_page_fetched": True,
@@ -328,12 +328,12 @@ def build(diagnostic=False):
         it = items[t]
         d["sector_sources"][t] = {
             "name": "Investing.com｜SPDR Select Sector ETF historical data",
-            "url": it["source_url"], "data_date": "2026-12-09",
+            "url": it["source_url"], "data_date": "2026-12-10",
             "quote_type": "ETF_daily_close", "verification_status": "VERIFIED",
             "source_role": "PRIMARY", "instrument_identity": t,
             "source_page_fetched": True,
-            "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."}
-    log.append("SECTOR_SOURCES: overwritten from verified observations (data_date 2026-12-09, www Historical Data URLs, VERIFIED); "
+            "note": "Stage 2 verified 2026-12-10 close from the linked Historical Data page (live browser)."}
+    log.append("SECTOR_SOURCES: overwritten from verified observations (data_date 2026-12-10, www Historical Data URLs, VERIFIED); "
                "mother-template rows were 2026-11-25 PENDING")
 
     # ---- bonds (3) ----
@@ -343,7 +343,7 @@ def build(diagnostic=False):
         d["bonds"][key] = {"display": str(it["close"]),
                            "change_display": fmt_change(it["change_pct"]),
                            "source": {"name": f"Investing.com｜{key}歷史資料",
-                                      "url": it["source_url"], "data_date": "2026-12-09",
+                                      "url": it["source_url"], "data_date": "2026-12-10",
                                       "quote_type": "treasury_yield",
                                       "verification_status": "VERIFIED",
                                       "instrument_identity": BOND_IDENTITY[key],
@@ -355,7 +355,7 @@ def build(diagnostic=False):
                                       "source_role": "PRIMARY",
                                       "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"},
                            "instrument_url": it["source_url"]}
-    log.append("BONDS: change_display uses MUSE relative % (-0.91% etc.), official used bp format (-2.6 bp); format differs, values are MUSE reads")
+    log.append("BONDS: change_display uses MUSE relative % (-0.23%/-0.32%/-0.34%), official used bp format (-2.6 bp); format differs, values are MUSE reads")
 
     # ---- fx (6) ----
     for key in ["美元指數", "美元／新台幣", "歐元／美元", "英鎊／美元", "澳幣／美元", "美元／日圓"]:
@@ -364,7 +364,7 @@ def build(diagnostic=False):
         d["fx"][key] = {"display": fmt_display(it["close"]),
                         "change_display": fmt_change(it["change_pct"]),
                         "source": {"name": f"Investing.com｜{key}歷史資料",
-                                   "url": it["source_url"], "data_date": "2026-12-09",
+                                   "url": it["source_url"], "data_date": "2026-12-10",
                                    "quote_type": qt, "verification_status": "VERIFIED",
                                    "instrument_identity": FX_IDENTITY[key],
                                    "source_page_fetched": True,
@@ -373,7 +373,7 @@ def build(diagnostic=False):
                                    "history_change": fmt_change(it["change_pct"]),
                                    "source_role": "PRIMARY",
                                    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
-    log.append("FX: display keeps full verified precision (104.314 / 33.014 / 1.0889 / 1.3053 / 0.6603 / 161.03); "
+    log.append("FX: display keeps full verified precision (105.390 / 33.063 / 1.0762 / 1.2912 / 0.6503 / 161.68); "
                "Builder renders display verbatim, so fmt_close's 2 decimals were the loss")
     log.append("FX: 美元指數 keeps MUSE DX-futures URL (us-dollar-index); official used DXY spot (usdollar) — 口徑 note retained")
 
@@ -390,7 +390,7 @@ def build(diagnostic=False):
                             "instrument_url": url,
                             "display_name": disp_name, "contract_label": contract,
                             "source": {"name": f"Investing.com｜{disp_name}歷史數據",
-                                       "url": url, "data_date": "2026-12-09",
+                                       "url": url, "data_date": "2026-12-10",
                                        "quote_type": "investing_historical_close",
                                        "verification_status": "VERIFIED",
                                        "instrument_identity": disp_name,
@@ -412,7 +412,7 @@ def build(diagnostic=False):
                             "instrument_url": url,
                             "display_name": disp_name, "contract_label": contract,
                             "source": {"name": f"Investing.com｜{disp_name}歷史數據",
-                                       "url": url, "data_date": "2026-12-09",
+                                       "url": url, "data_date": "2026-12-10",
                                        "quote_type": "investing_historical_close",
                                        "verification_status": "VERIFIED",
                                        "instrument_identity": disp_name,
@@ -422,15 +422,15 @@ def build(diagnostic=False):
                                        "history_change": fmt_change(it["change_pct"]),
                                        "source_role": "PRIMARY",
                                        "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
-    log.append("METALS: silver display keeps full verified precision 46.925 (was fmt_close 46.92); "
-               "gold stays 3,847.50; display must equal history_close for the Builder commodity audit")
+    log.append("METALS: silver display keeps full verified precision 43.450 (was fmt_close 43.45); "
+               "gold 3,707.90; display must equal history_close for the Builder commodity audit")
     log.append("CONTRACTS: contract_label built from MUSE-verified code+month (OIL Jan 27 per HK page label, CLF7 was www code / LCOG7 Feb 27 / GCG7 Feb 27 / SIH7 Mar 27)")
 
     # ---- risk ----
     vix = items["vix"]; move = items["move"]; fg = items["fear_greed"]
     d["risk"]["vix"] = {"display": fmt_close(vix["close"]), "change_display": fmt_change(vix["change_pct"]),
                         "source": {"name": "Investing.com HK｜CBOE Volatility Index 歷史資料",
-                                   "url": vix["source_url"], "data_date": "2026-12-09",
+                                   "url": vix["source_url"], "data_date": "2026-12-10",
                                    "quote_type": "cash_index_close", "verification_status": "VERIFIED",
                                    "instrument_identity": "CBOE Volatility Index (VIX)",
                                    "source_page_fetched": True, "close_value": vix["close"],
@@ -439,48 +439,50 @@ def build(diagnostic=False):
                                    "history_change": fmt_change(vix["change_pct"]),
                                    "source_role": "PRIMARY",
                                    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
-    d["risk"]["move"] = {"display": fmt_close(move["close"]), "change_display": fmt_change(move["change_pct"]),
-                         "source": {"name": "Investing.com｜ICE BofAML MOVE 歷史資料",
-                                    "url": move["source_url"], "data_date": "2026-12-09",
+    d["risk"]["move"] = {"display": fmt_display(move["close"]), "change_display": fmt_change(move["change_pct"]),
+                         "source": {"name": "TradingView｜ICE BofAML MOVE（WR 7a 備援）",
+                                    "url": move["source_url"], "data_date": "2026-12-10",
                                     "quote_type": "displayed_close", "verification_status": "VERIFIED",
                                     "instrument_identity": "ICE BofAML MOVE (MOVE)",
                                     "source_page_fetched": True, "close_value": move["close"],
                                     "daily_change_percent": move["change_pct"],
-                                    "history_close": fmt_close(move["close"]),
+                                    "history_close": fmt_display(move["close"]),
                                     "history_change": fmt_change(move["change_pct"]),
-                                    "source_role": "PRIMARY",
-                                    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
-    d["risk"]["fear_greed"] = {"display": "29", "change_display": "Fear", "value": 29,
-                               "as_of": "2026-12-09",
+                                    "source_role": "BACKUP_1",
+                                    "note": "Investing.com 無 2026-12-10 列（最新 12/09：88.74）；依 WR 7a 情況 B，以 TradingView ICE:MOVE 非盤中時段最新值視為最近已完成交易日收盤（quote_basis=LATEST_NON_SESSION_QUOTE_AS_CLOSE）。",
+                                    "read_method": "LIVE_BROWSER_DIRECT"}}
+    d["risk"]["fear_greed"] = {"display": "24", "change_display": "Extreme Fear", "value": 24,
+                               "as_of": "2026-12-10",
                                "source": {"name": "CNN｜Fear & Greed Index 官方儀表板",
                                           "url": "https://edition.cnn.com/markets/fear-and-greed",
-                                          "data_date": "2026-12-09",
+                                          "data_date": "2026-12-10",
                                           "quote_type": "cnn_official_dashboard",
                                           "verification_status": "VERIFIED",
                                           "instrument_identity": "CNN Fear & Greed Index",
-                                          "source_page_fetched": True, "close_value": 29.0,
-                                          "history_close": 29, "score_value": 29,
+                                          "source_page_fetched": True, "close_value": 24.0,
+                                          "history_close": 24, "score_value": 24,
                                           "source_role": "PRIMARY",
-                                          "note": "CNN official: 29/100 Fear; Last updated Dec 9 6:59:43 PM ET; Previous Close 30.",
+                                          "note": "CNN official: 24/100 Extreme Fear; Last updated Dec 10 4:31:49 PM ET; Previous Close 28.",
                                           "read_method": "LIVE_BROWSER_DIRECT"}}
 
     # ---- fedwatch: current target range verified from FOMC official statement
     # (Dec 9, 2026, 12-0 vote, 4.00%-4.25%, effective Dec 10, 2026); the
-    # mother template has exactly 2 .fc-prob cards, so the 3-outcome
-    # distribution is collapsed to hold 28.5% / hike 71.5% (the 0% third
-    # outcome is kept in market-observations full_distribution; numerically
-    # lossless since 28.5+71.5=100). ----
+    # mother template has exactly 2 .fc-prob cards (Builder populate_fedwatch_two_slots
+    # renders pending unless len(probabilities)==2), so the 3-outcome
+    # distribution is collapsed to hold 23.7% / hike 76.3% (the 0% third
+    # outcome is kept in market-observations probabilities; numerically
+    # lossless since 23.7+76.3=100). ----
     fw = market["fedwatch"]
     d["fedwatch"] = {"status": "VERIFIED",
                      "source_name": "Investing.com Fed Rate Monitor",
                      "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
-                     "report_date": "2026-12-10", "trading_date": "2026-12-09",
+                     "report_date": "2026-12-11", "trading_date": "2026-12-10",
                      "target_meeting": "2027-01-27",
                      "current_target_range": fw.get("current_target_range"),
-                     "updated_at_tw": "Dec 09, 2026 09:55PM EST (Fed Rate Monitor page time; no TW timestamp on page)",
+                     "updated_at_tw": "Dec 10, 2026 04:15PM EST (Fed Rate Monitor page time; no TW timestamp on page)",
                      "probabilities": [{"outcome": p.get("outcome"),
                                         "rate_range": p["rate_range"].replace("%-", " - ").replace("%", "%"),
-                                        "probability": p["probability_pct"]} for p in fw["probabilities"]],
+                                        "probability": p["probability_pct"]} for p in fw["probabilities"] if p["probability_pct"] > 0],
                      "future_price": fw.get("future_price")}
     # normalise rate_range spacing: "4.00%-4.25%" -> "4.00 - 4.25%"
     for p in d["fedwatch"]["probabilities"]:
@@ -488,7 +490,7 @@ def build(diagnostic=False):
     log.append(f"FEDWATCH: current_target_range={d['fedwatch']['current_target_range']}; "
                f"{len(d['fedwatch']['probabilities'])} outcomes passed "
                f"({[p['outcome'] for p in d['fedwatch']['probabilities']]}); "
-               f"0% third outcome kept only in observations full_distribution")
+               f"0% third outcome dropped from builder-input only, kept in observations probabilities (23.7/76.3/0.0)")
 
     # ---- news: published_at_tw only where a TW time is mechanically extractable ----
     def news_item(n):
@@ -548,7 +550,7 @@ def build(diagnostic=False):
         _o, _h, _l, _c = kl_obs["open"], kl_obs["high"], kl_obs["low"], kl_obs["close"]
         _p = (_h + _l + _c) / 3
         kl_items.append({
-            "key": kl_key, "name": kl_name, "trading_date": "2026-12-09",
+            "key": kl_key, "name": kl_name, "trading_date": "2026-12-10",
             "quote_type": "cash_index",
             "ohlc": (f"開 {fmt_close(_o)}／高 {fmt_close(_h)}／低 {fmt_close(_l)}／收 {fmt_close(_c)}"),
             "s2": f"{round2(_p - (_h - _l)):,.2f}", "s1": f"{round2(2 * _p - _h):,.2f}",
@@ -557,11 +559,11 @@ def build(diagnostic=False):
             "source_name": kl_obs["source_name"], "url": kl_obs["source_url"],
         })
     d["key_levels"] = {
-        "baseline_date": "2026-12-09",
-        "formula": "傳統樞紐點公式：P=(H+L+C)/3；S1=2P-H；R1=2P-L；S2=P-(H-L)；R2=P+(H-L)。數值由 2026-12-09 OHLC 計算，非交易所提供之價位。",
+        "baseline_date": "2026-12-10",
+        "formula": "傳統樞紐點公式：P=(H+L+C)/3；S1=2P-H；R1=2P-L；S2=P-(H-L)；R2=P+(H-L)。數值由 2026-12-10 OHLC 計算，非交易所提供之價位。",
         "items": kl_items,
     }
-    log.append("KEY_LEVELS: computed from verified Dec-09 OHLC for all five indices "
+    log.append("KEY_LEVELS: computed from verified Dec-10 OHLC for all five indices "
                "(dow/sp500/nasdaq/sox/russell2000); levels are calculated, not market-provided")
     # HK re-read done 2026-12-10 (live browser): energy/metals instrument URLs are
     # now hk.investing.com links taken from market observations. review_ready still
@@ -599,8 +601,8 @@ def build(diagnostic=False):
     # (Q3 99% reported, EPS beat 85%, revenue beat 75%, blended +33.4%/+14.8%,
     # Forward P/E 17.5x). revenue_surprise is deliberately absent in that
     # file: the 12/04 report did not verify it; do not reuse the 11/20 +2.2%.
-    _eh_candidates = [Path(__file__).resolve().parent / "2026-12-10-earnings-health.json",
-                      MUSE / "2026-12-10-earnings-health.json"]
+    _eh_candidates = [Path(__file__).resolve().parent / "2026-12-11-earnings-health.json",
+                      MUSE / "2026-12-11-earnings-health.json"]
     _eh_path = next((p for p in _eh_candidates if p.is_file()), None)
     if _eh_path is not None:
         d["earnings_health"] = json.load(open(_eh_path, encoding="utf-8"))
@@ -621,7 +623,7 @@ if __name__ == "__main__":
     diagnostic = "--diagnostic" in sys.argv
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     main_commit = args[0] if args else ""
-    out = args[1] if len(args) > 1 else "/tmp/builder-work/stage5-muse-data.json"
+    out = args[1] if len(args) > 1 else "/home/hatch/workspace/builder-run17/muse-sim/2026-12-11-builder-input.json"
     data, log = build(diagnostic=diagnostic)
     if main_commit:
         data["run_metadata"]["main_commit_sha"] = main_commit
