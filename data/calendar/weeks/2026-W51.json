@@ -2305,16 +2305,16 @@
         "time_known": true,
         "time_type": "session_only",
         "eps_basis": null,
-        "eps_estimate": null,
+        "eps_estimate": 2.26,
         "eps_actual": null,
-        "revenue_estimate": null,
+        "revenue_estimate": 3.27,
         "revenue_actual": null,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
+        "financial_judgment": "尚未公布；Yahoo Finance Average Estimate 本輪不可讀，依 WR 下一順位採用 Investing.com：EPS US$2.26、Revenue US$3.27B。EPS 會計口徑未揭露。",
         "source": {
           "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
@@ -2327,23 +2327,113 @@
             "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
+        "consensus_source": {
+          "name": "Investing.com — Darden Restaurants Q2 FY2027 EPS Forecast",
+          "url": "https://www.investing.com/equities/dardem-rest-earnings",
+          "publisher": "Investing.com",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Dec 18, 2026 release row; period 11/2026; EPS Forecast USD 2.26. Yahoo Finance Analysis page not readable in this run; used next WR-ranked source."
+        },
+        "revenue_consensus_source": {
+          "name": "Investing.com — Darden Restaurants Q2 FY2027 Revenue Forecast",
+          "url": "https://www.investing.com/equities/dardem-rest-earnings",
+          "publisher": "Investing.com",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Dec 18, 2026 release row; period 11/2026; Revenue Forecast USD 3.27B. Yahoo Finance Analysis page not readable in this run; used next WR-ranked source."
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "listing_evidence": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "EPS",
+            "url": "https://finance.yahoo.com/quote/DRI/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪 Yahoo Finance 搜尋未取得 DRI Analysis 頁的可讀 Average Estimate 表格；以搜尋 DRI 專頁／分析頁仍未返回 estimates table，依 WR 順序進入 Investing.com。"
+          },
+          {
+            "source_level": 2,
+            "provider": "Investing.com",
+            "metric": "EPS",
+            "url": "https://www.investing.com/equities/dardem-rest-earnings",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "11/2026（Q2 FY2027）",
+            "value": 2.26,
+            "currency": "USD",
+            "unit": "USD/share",
+            "basis_code": null,
+            "statistic": "Forecast",
+            "analyst_count": null,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance 第一順位不可讀，依 WR 順序採用 Investing.com 同公司／同財報期間 Forecast。頁面未顯示分析師數與 EPS GAAP／Adjusted methodology，依來源原始標籤記錄，不推定口徑。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "REVENUE",
+            "url": "https://finance.yahoo.com/quote/DRI/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": null,
+            "value": null,
+            "currency": null,
+            "unit": null,
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": null,
+            "outcome": "unreadable",
+            "reason": "本輪 Yahoo Finance 搜尋未取得 DRI Analysis 頁的可讀 Average Estimate 表格；以搜尋 DRI 專頁／分析頁仍未返回 estimates table，依 WR 順序進入 Investing.com。"
+          },
+          {
+            "source_level": 2,
+            "provider": "Investing.com",
+            "metric": "REVENUE",
+            "url": "https://www.investing.com/equities/dardem-rest-earnings",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "11/2026（Q2 FY2027）",
+            "value": 3.27,
+            "currency": "USD",
+            "unit": "USD billions",
+            "basis_code": null,
+            "statistic": "Forecast",
+            "analyst_count": null,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance 第一順位不可讀，依 WR 順序採用 Investing.com 同公司／同財報期間 Forecast。頁面未顯示分析師數與 EPS GAAP／Adjusted methodology，依來源原始標籤記錄，不推定口徑。"
+          }
+        ],
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "timezone": "Asia/Taipei",
         "release_status": "upcoming",
-        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
+        "earnings_commentary": "財報候選日期 12/18 盤前；EPS 與 Revenue 分別先嘗試 Yahoo Finance，頁面不可讀後依順位採用 Investing.com 同期 Forecast。來源未揭露 EPS 會計口徑，不作推定。",
+        "eps_estimate_basis": "Investing.com EPS Forecast；來源未揭露 GAAP／Adjusted／Basic／Diluted methodology。",
+        "revenue_estimate_basis": "Investing.com Revenue Forecast；USD billions。",
+        "eps_estimate_period": "Q2 FY2027（11/2026）",
+        "revenue_estimate_period": "Q2 FY2027（11/2026）",
+        "eps_estimate_unit": "USD/share",
+        "revenue_estimate_unit": "USD_BILLION"
       }
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2374,16 +2464,17 @@
       "https://finance.yahoo.com/quote/GIS/analysis/",
       "https://finance.yahoo.com/quote/MU/analysis/",
       "https://finance.yahoo.com/quote/NKE/analysis/",
-      "https://finance.yahoo.com/quote/CCL/analysis/"
+      "https://finance.yahoo.com/quote/CCL/analysis/",
+      "https://finance.yahoo.com/quote/DRI/analysis/",
+      "https://www.investing.com/equities/dardem-rest-earnings"
     ],
     "pending": [
       "逐項回讀各國統計局及官方經濟日程，確認彙整日曆提供的非央行事件時間；未確認者維持 time_known=false 或明確註記",
       "核實所有未確認的 previous 與發布時段；不得以彙整網站數值冒充官方實際值",
-      "逐家公司以 IR／交易所資料確認財報日期與盤前／盤後時段（目前 ORCL、LEN 已取得公司 IR 確認，其餘仍待確認）",
       "對重要經濟事件補齊官方／可靠來源 forecast 與 previous；未取得者維持 null",
       "核對日本短觀、工業生產與印尼 BI-Rate 的官方發布時間及前值",
       "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間",
-      "DRI：Yahoo Finance Analysis 頁本輪未取得可讀 Average Estimate；須依 WR 順序嘗試 Investing.com、LSEG I/B/E/S、FactSet Estimates，EPS 與 Revenue 各自獨立。"
+      "逐家公司以 IR／交易所資料確認財報日期與盤前／盤後時段；目前 ORCL、LEN 已取得公司 IR 確認，其餘候選仍待確認"
     ]
   }
 }
