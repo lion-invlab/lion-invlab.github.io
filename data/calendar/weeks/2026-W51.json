@@ -1143,16 +1143,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$3.45（口徑切換狀態未顯示）、Revenue USD 828.75M。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Nordson — Q4 and FY2026 earnings release",
+          "url": "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Announces-Earnings-Release-and-Webcast-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-06",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司 IR 確認 12/15 收盤後發布 FY2026 Q4／全年財報；12/16 08:30 ET 為 webcast，非財報發布時間。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — NDSN EPS",
@@ -1172,7 +1169,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Nordson — Q4 and FY2026 earnings release",
+          "url": "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Announces-Earnings-Release-and-Webcast-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 NDSN 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1221,7 +1223,8 @@
         "eps_estimate_period": "Current Qtr. (Oct 2026)",
         "revenue_estimate_period": "Current Qtr. (Oct 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/15 收盤後；webcast：12/16 08:30 ET（台灣 12/16 21:30）"
       },
       {
         "id": "w51-jbl-20261216",
@@ -1250,16 +1253,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$4.05（口徑切換狀態未顯示）、Revenue USD 11.01B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Jabil — Q1 FY2027 earnings announcement",
+          "url": "https://investors.jabil.com/news/news-details/2026/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set/default.aspx",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-12-02",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司 IR 確認 12/16 開盤前發布 Q1 FY2027 財報；電話會議 08:30 ET。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — JBL EPS",
@@ -1279,7 +1279,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Jabil — Q1 FY2027 earnings announcement",
+          "url": "https://investors.jabil.com/news/news-details/2026/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set/default.aspx",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 JBL 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1328,7 +1333,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/16 開盤前；電話會議：08:30 ET（台灣 21:30）"
       },
       {
         "id": "w51-len-20261216",
@@ -1358,11 +1364,11 @@
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$1.44（口徑切換狀態未顯示）、Revenue USD 8.81B。",
         "source": {
           "name": "Lennar — Q4 FY2026 earnings announcement",
-          "url": "https://investors.lennar.com/tools/viewpdf.aspx?page=%7BE95C67E8-1FBD-450F-A584-A3803287547A%7D",
-          "publisher": "Lennar Investor Relations",
+          "url": "https://investors.lennar.com/press-releases/2026/12-02-2026-213019513",
+          "publisher": "Company Investor Relations",
           "published_at": "2026-12-02",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "公司公告確認 12/16 收盤後發布，12/17 11:00 ET 舉行電話會議。",
+          "notes": "公司 IR 確認 12/16 收盤後發布 Q4 FY2026 財報；電話會議於 12/17 11:00 ET。",
           "secondary_refs": []
         },
         "consensus_source": {
@@ -1383,7 +1389,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Lennar — Q4 FY2026 earnings announcement",
+          "url": "https://investors.lennar.com/press-releases/2026/12-02-2026-213019513",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 LEN 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1432,7 +1443,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/16 收盤後；電話會議：12/17 11:00 ET（台灣 12/18 00:00）"
       },
       {
         "id": "w51-ttc-20261216",
@@ -1461,15 +1473,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$0.98（口徑切換狀態未顯示）、Revenue USD 1.11B。",
         "source": {
-          "name": "ATLAS earnings calendar — Dec 16, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/day/2026-12-16",
-          "publisher": "ATLAS",
-          "published_at": "2026-12-10",
+          "name": "The Toro Company — FY2026 Q4 and full-year results announcement",
+          "url": "https://thetorocompany.gcs-web.com/news-releases/news-release-details/toro-company-announce-fiscal-2026-full-year-results",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-23",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "列示 12/16 盤前；僅作日期／時段候選，仍待公司 IR 確認。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar/2026-12-16"
-          ]
+          "notes": "公司 IR 確認 12/16 07:30 CT（08:30 ET）發布 Q4／全年財報；電話會議 10:00 CT。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — TTC EPS",
@@ -1489,7 +1499,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "The Toro Company — FY2026 Q4 and full-year results announcement",
+          "url": "https://thetorocompany.gcs-web.com/news-releases/news-release-details/toro-company-announce-fiscal-2026-full-year-results",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 TTC 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1538,7 +1553,8 @@
         "eps_estimate_period": "Current Qtr. (Oct 2026)",
         "revenue_estimate_period": "Current Qtr. (Oct 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/16 07:30 CT（08:30 ET）；電話會議：10:00 CT"
       },
       {
         "id": "w51-acn-20261217",
@@ -1567,16 +1583,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$3.94（口徑切換狀態未顯示）、Revenue USD 19.37B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Accenture — Q1 FY2027 earnings announcement",
+          "url": "https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-12-01",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司公告確認 12/17 08:00 ET 舉行 Q1 FY2027 財報電話會議，新聞稿於會前發布。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — ACN EPS",
@@ -1596,7 +1609,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Accenture — Q1 FY2027 earnings announcement",
+          "url": "https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 ACN 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1645,7 +1663,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "電話會議：12/17 08:00 ET（台灣 21:00）；新聞稿於會前發布"
       },
       {
         "id": "w51-ctas-20261217",
@@ -1674,16 +1693,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$1.36（口徑切換狀態未顯示）、Revenue USD 3.03B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Cintas — Q2 FY2027 results announcement",
+          "url": "https://www.cintas.com/about/newsroom/details/news/2026/12/03/cintas-corporation-announces-webcast-for-second-quarter-fiscal-year-2027-results/",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-12-03",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司公告確認 12/17 發布 Q2 FY2027 財報；電話會議 webcast 10:00 ET。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — CTAS EPS",
@@ -1703,7 +1719,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Cintas — Q2 FY2027 results announcement",
+          "url": "https://www.cintas.com/about/newsroom/details/news/2026/12/03/cintas-corporation-announces-webcast-for-second-quarter-fiscal-year-2027-results/",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 CTAS 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1752,7 +1773,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報日：12/17；電話會議：10:00 ET（台灣 23:00）"
       },
       {
         "id": "w51-fds-20261217",
@@ -1888,16 +1910,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$0.94（口徑切換狀態未顯示）、Revenue USD 4.71B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "General Mills — Q2 FY2027 earnings announcement",
+          "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-to-Webcast-Fiscal-2027-Second-Quarter-Earnings-Results-on-December-17-2026/default.aspx",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-19",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司公告確認 12/17 早晨發布 Q2 FY2027 財報；管理層 webcast Q&A 08:00 CT（09:00 ET）。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — GIS EPS",
@@ -1917,7 +1936,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "General Mills — Q2 FY2027 earnings announcement",
+          "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-to-Webcast-Fiscal-2027-Second-Quarter-Earnings-Results-on-December-17-2026/default.aspx",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 GIS 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -1966,7 +1990,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報於 12/17 早晨發布；webcast Q&A：08:00 CT（09:00 ET）"
       },
       {
         "id": "w51-mu-20261217",
@@ -1995,16 +2020,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$38.26（口徑切換狀態未顯示）、Revenue USD 61.92B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Micron — Q1 FY2027 earnings announcement",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-19",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司公告確認 12/17 發布 FY2027 Q1 財報；電話會議 14:30 MT（16:30 ET）。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — MU EPS",
@@ -2024,7 +2046,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Micron — Q1 FY2027 earnings announcement",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 MU 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -2073,7 +2100,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報日：12/17；電話會議：14:30 MT（16:30 ET）"
       },
       {
         "id": "w51-nke-20261217",
@@ -2102,16 +2130,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$0.37（口徑切換狀態未顯示）、Revenue USD 11.11B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "NIKE — Q2 FY2027 earnings announcement",
+          "url": "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-20",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司公告確認 12/17 約 13:15 PT（16:15 ET）收盤後發布 Q2 FY2027 財報；電話會議 14:00 PT。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — NKE EPS",
@@ -2131,7 +2156,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "NIKE — Q2 FY2027 earnings announcement",
+          "url": "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 NKE 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -2180,7 +2210,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/17 13:15 PT（16:15 ET，收盤後）；電話會議：14:00 PT"
       },
       {
         "id": "w51-ccl-20261218",
@@ -2209,16 +2240,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$0.22（口徑切換狀態未顯示）、Revenue USD 6.47B。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Carnival — Q4 FY2026 earnings call",
+          "url": "https://www.carnivalcorporation.com/investors",
+          "publisher": "Company Investor Relations",
+          "published_at": null,
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司 IR 投資人行事曆列示 12/18 10:00–11:00（美東時間）Fourth Quarter 2026 Earnings；目前確認會議日期與時段，財報新聞稿精確發布時刻未另列。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Yahoo Finance Average Estimate — CCL EPS",
@@ -2238,7 +2266,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Carnival — Q4 FY2026 earnings call",
+          "url": "https://www.carnivalcorporation.com/investors",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 CCL 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -2287,7 +2320,8 @@
         "eps_estimate_period": "Current Qtr. (Nov 2026)",
         "revenue_estimate_period": "Current Qtr. (Nov 2026)",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "公司 IR 行事曆：12/18 10:00–11:00 ET（台灣 23:00–翌日 00:00）"
       },
       {
         "id": "w51-dri-20261218",
@@ -2316,16 +2350,13 @@
         "revenue_comparison_status": null,
         "financial_judgment": "尚未公布；Yahoo Finance Average Estimate 本輪不可讀，依 WR 下一順位採用 Investing.com：EPS US$2.26、Revenue US$3.27B。EPS 會計口徑未揭露。",
         "source": {
-          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
-          "published_at": "2026-12-10",
+          "name": "Darden — Q2 FY2027 earnings announcement",
+          "url": "https://investor.darden.com/news-releases/news-release-details/darden-restaurants-release-fiscal-2027-second-quarter-results",
+          "publisher": "Company Investor Relations",
+          "published_at": "2026-11-18",
           "observed_at": "2026-12-11T08:30:00+08:00",
-          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "notes": "公司 IR 確認 12/18 開盤前發布 Q2 FY2027 財報；電話會議 08:30 ET。",
+          "secondary_refs": []
         },
         "consensus_source": {
           "name": "Investing.com — Darden Restaurants Q2 FY2027 EPS Forecast",
@@ -2345,7 +2376,12 @@
         },
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "listing_evidence": null,
+        "listing_evidence": {
+          "name": "Darden — Q2 FY2027 earnings announcement",
+          "url": "https://investor.darden.com/news-releases/news-release-details/darden-restaurants-release-fiscal-2027-second-quarter-results",
+          "publisher": "Company Investor Relations",
+          "notes": "官方公司公告確認 DRI 本次財報日期與／或發布時段。"
+        },
         "eps_consensus_attempts": [
           {
             "source_level": 1,
@@ -2428,12 +2464,13 @@
         "eps_estimate_period": "Q2 FY2027（11/2026）",
         "revenue_estimate_period": "Q2 FY2027（11/2026）",
         "eps_estimate_unit": "USD/share",
-        "revenue_estimate_unit": "USD_BILLION"
+        "revenue_estimate_unit": "USD_BILLION",
+        "event_time": "財報發布：12/18 開盤前；電話會議：08:30 ET（台灣 21:30）"
       }
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2466,7 +2503,18 @@
       "https://finance.yahoo.com/quote/NKE/analysis/",
       "https://finance.yahoo.com/quote/CCL/analysis/",
       "https://finance.yahoo.com/quote/DRI/analysis/",
-      "https://www.investing.com/equities/dardem-rest-earnings"
+      "https://www.investing.com/equities/dardem-rest-earnings",
+      "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Announces-Earnings-Release-and-Webcast-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx",
+      "https://investors.jabil.com/news/news-details/2026/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set/default.aspx",
+      "https://investors.lennar.com/press-releases/2026/12-02-2026-213019513",
+      "https://thetorocompany.gcs-web.com/news-releases/news-release-details/toro-company-announce-fiscal-2026-full-year-results",
+      "https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results",
+      "https://www.cintas.com/about/newsroom/details/news/2026/12/03/cintas-corporation-announces-webcast-for-second-quarter-fiscal-year-2027-results/",
+      "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-to-Webcast-Fiscal-2027-Second-Quarter-Earnings-Results-on-December-17-2026/default.aspx",
+      "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/",
+      "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call",
+      "https://www.carnivalcorporation.com/investors",
+      "https://investor.darden.com/news-releases/news-release-details/darden-restaurants-release-fiscal-2027-second-quarter-results"
     ],
     "pending": [
       "逐項回讀各國統計局及官方經濟日程，確認彙整日曆提供的非央行事件時間；未確認者維持 time_known=false 或明確註記",
@@ -2474,7 +2522,7 @@
       "對重要經濟事件補齊官方／可靠來源 forecast 與 previous；未取得者維持 null",
       "核對日本短觀、工業生產與印尼 BI-Rate 的官方發布時間及前值",
       "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間",
-      "逐家公司以 IR／交易所資料確認財報日期與盤前／盤後時段；目前 ORCL、LEN 已取得公司 IR 確認，其餘候選仍待確認"
+      "財報日期與時段已取得 13 家公司公告／投資人行事曆依據；仍須在下一輪檢查公告更新或改期，並在事件發生後補入實際 EPS／Revenue 與市場反應"
     ]
   }
 }
