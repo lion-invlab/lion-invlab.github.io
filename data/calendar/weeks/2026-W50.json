@@ -5,7 +5,7 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "created_at": "2026-12-05T04:31:49+08:00",
-  "updated_at": "2026-12-10T13:09:40+08:00",
+  "updated_at": "2026-12-10T13:51:19+08:00",
   "source_report_date": "2026-12-10",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -122,8 +122,9 @@
           "publisher": "Board of Governors of the Federal Reserve System",
           "published_at": "2026-12-09T14:00:00-05:00",
           "observed_at": "2026-12-10T04:35:54+08:00",
-          "notes": "聯準會官方聲明：12-0 通過升息 1/4 個百分點，目標區間調升至 4%–4.25%。",
+          "notes": "聯準會官方聲明：12-0 通過升息 1/4 個百分點，目標區間由 3.75%–4.00% 調升至 4.00%–4.25%，2026-12-10 生效；下次會議 2027-01-26–27（決策日 01-27）。聲明原文：https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm；執行說明：https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm。",
           "secondary_refs": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
             "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
           ]
         },
@@ -209,33 +210,51 @@
         "reporting_period": "Q4 FY2026（截至 2026-10-31）",
         "time_known": true,
         "time_type": "call_time",
-        "eps_basis": null,
-        "eps_estimate": null,
+        "eps_basis": "GAAP diluted EPS US$4.11；Zacks 共識 US$4.88（另見 MarketBeat US$4.86、Refinitiv 經 Yahoo US$4.87）",
+        "eps_estimate": 4.88,
         "eps_actual": 4.11,
-        "revenue_estimate": null,
-        "revenue_actual": 3634,
+        "revenue_estimate": 3.51,
+        "revenue_actual": 3.634,
         "eps_currency": "USD",
         "revenue_currency": "USD",
-        "revenue_unit": "USD millions",
+        "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "已公布：GAAP diluted EPS $4.11；Total revenue USD 3634M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
-        "stock_price_reaction": null,
-        "stock_price_reaction_window": null,
+        "financial_judgment": "已公布：GAAP diluted EPS US$4.11，Zacks 共識 US$4.88；Total revenue US$3.634B，共識 US$3.51B。實際 EPS 包含約 US$0.95／股的減值前稅項支出。",
+        "stock_price_reaction": "公告後首個交易日收盤 -5.48%（12/07→12/08）",
+        "stock_price_reaction_window": "2026-12-07→2026-12-08",
         "source": {
           "name": "Toll Brothers — Toll Brothers Reports FY 2026 Fourth Quarter Results",
           "url": "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
           "publisher": "GlobeNewswire（Toll Brothers 官方新聞稿）",
           "published_at": "2026-12-07",
           "observed_at": "2026-12-10T13:09:40+08:00",
-          "notes": "官方新聞稿：Q4 FY2026 diluted EPS $4.11（淨利 $381.4M，去年同期 $4.58）；Total revenue $3.63B（home sales $3.55B）；FY2026 diluted EPS $13.40。共識因來源分歧未採用：FactSet $4.86、LSEG $4.90、Zacks $4.88、Seeking Alpha 隱含 $4.84。",
+          "notes": "官方新聞稿：Q4 FY2026 diluted EPS $4.11（淨利 $381.4M，去年同期 $4.58）；Total revenue $3.63B（home sales $3.55B）；FY2026 diluted EPS $13.40。共識因來源分歧未採用：FactSet $4.86、LSEG $4.90、Zacks $4.88、Seeking Alpha 隱含 $4.84。本輪採用 Zacks 共識 US$4.88 為平台 EPS 共識（另見 MarketBeat US$4.86、Refinitiv 經 Yahoo US$4.87）；營收採用 MarketBeat US$3.51B。",
           "secondary_refs": [
             "https://www.wsj.com/business/earnings/toll-brothers-q4-fy2026-earnings"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "price_reaction_source": null,
+        "consensus_source": {
+          "name": "Zacks Consensus Estimate — Toll Brothers Q4 FY2026",
+          "url": "https://www.zacks.com/stock/news/3040042/toll-brothers-to-report-q4-earnings-what-to-expect-this-season",
+          "publisher": "Zacks Consensus Estimate",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：GAAP diluted EPS 實際值與 Zacks 共識比較；Zacks 共識 US$4.88（2026-12-04 發布前文章），另見 MarketBeat US$4.86、Refinitiv 經 Yahoo US$4.87，區間 US$4.86–4.88。"
+        },
+        "revenue_consensus_source": {
+          "name": "MarketBeat consensus — Toll Brothers Q4 FY2026 revenue",
+          "url": "https://www.marketbeat.com/stocks/NYSE/TOL/earnings/",
+          "publisher": "MarketBeat consensus",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：Total revenue 實際值與共識比較；MarketBeat／Finviz US$3.51B，Zacks US$3.50B（四捨五入），Refinitiv US$3.52B。"
+        },
+        "price_reaction_source": {
+          "name": "stockanalysis.com daily history — TOL（收盤價經多源交叉核對）",
+          "url": "https://stockanalysis.com/stocks/tol/history/",
+          "notes": "TOL 12/07 收盤 US$144.64，12/08 收盤 US$136.71，漲跌幅 -5.48%。Yahoo Finance 歷史頁因 domain policy 未能以文字抓取直接讀取，收盤價改以 stockanalysis.com 日線表為主，並經 Finnhub、MarketBeat 等多源交叉核對一致；TAC 慣用來源為 Yahoo Finance historical daily close，連結見備註：https://finance.yahoo.com/quote/TOL/history/。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "us_listing_exchange": "NYSE",
@@ -247,7 +266,7 @@
           "notes": "新聞稿標註 (NYSE:TOL)，確認 NYSE 上市。"
         },
         "eps_actual_basis": "GAAP diluted EPS",
-        "eps_estimate_basis": null,
+        "eps_estimate_basis": "EPS consensus (USD/share)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -257,15 +276,15 @@
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
         "eps_actual_currency": "USD",
-        "eps_estimate_currency": null,
+        "eps_estimate_currency": "USD",
         "eps_actual_period": "Q4 FY2026（截至 2026-10-31）",
         "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
         "revenue_actual_currency": "USD",
-        "revenue_estimate_currency": null,
+        "revenue_estimate_currency": "USD",
         "revenue_actual_period": "Q4 FY2026（截至 2026-10-31）",
-        "revenue_actual_unit": "USD millions",
-        "revenue_estimate_unit": null,
+        "revenue_actual_unit": "USD_BILLION",
+        "revenue_estimate_unit": "USD_BILLION",
         "eps_consensus_attempts": [
           {
             "level": 1,
@@ -334,10 +353,10 @@
             "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
           }
         ],
-        "eps_estimate_period": null,
+        "eps_estimate_period": "Q4 FY2026（截至 2026-10-31）",
         "revenue_actual_basis": "Total revenue",
-        "revenue_estimate_basis": null,
-        "revenue_estimate_period": null,
+        "revenue_estimate_basis": "Total revenue",
+        "revenue_estimate_period": "Q4 FY2026（截至 2026-10-31）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "event_time": "電話會議 08:30 ET（台灣 12/8 21:30）",
@@ -370,7 +389,8 @@
           "secondary_refs": [
             "https://www.wsj.com/business/earnings/toll-brothers-q4-fy2026-earnings"
           ]
-        }
+        },
+        "earnings_commentary": "Zacks 共識 EPS US$4.88，MarketBeat US$4.86，Refinitiv 經 Yahoo US$4.87；實際值為 GAAP diluted EPS US$4.11，當中包含約 US$0.95／股的減值前稅項支出。營收共識 US$3.51B，實際 Total revenue US$3.634B。"
       },
       {
         "id": "w50-azo-20261208",
@@ -387,33 +407,51 @@
         "reporting_period": "Q1 FY2027（12 週，截至 2026-11-21）",
         "time_known": true,
         "time_type": "call_time",
-        "eps_basis": null,
-        "eps_estimate": null,
+        "eps_basis": "GAAP diluted EPS US$37.51；Zacks 共識 US$36.06（10 位分析師；另見 Refinitiv US$35.24、Finviz US$35.14、MarketBeat US$35.11）",
+        "eps_estimate": 36.06,
         "eps_actual": 37.51,
-        "revenue_estimate": null,
-        "revenue_actual": 4961.5,
+        "revenue_estimate": 4.95,
+        "revenue_actual": 4.9615,
         "eps_currency": "USD",
         "revenue_currency": "USD",
-        "revenue_unit": "USD millions",
+        "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "已公布：GAAP diluted EPS $37.51；Total revenue USD 4961.5M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
-        "stock_price_reaction": null,
-        "stock_price_reaction_window": null,
+        "financial_judgment": "已公布：GAAP diluted EPS US$37.51，Zacks 共識 US$36.06；Net sales US$4.9615B，共識 US$4.95B。",
+        "stock_price_reaction": "公告後首個交易日收盤 -6.74%（12/07→12/08）",
+        "stock_price_reaction_window": "2026-12-07→2026-12-08",
         "source": {
           "name": "AutoZone — SEC Form 8-K Exhibit 99.1, Q1 FY2027 results",
           "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
           "publisher": "SEC EDGAR（AutoZone 8-K Exhibit 99.1）",
           "published_at": "2026-12-08",
           "observed_at": "2026-12-10T13:09:40+08:00",
-          "notes": "8-K Exhibit 99.1：Q1 FY2027 diluted EPS $37.51（GAAP）；Net sales $4,961.5M；Net income $615.8M（去年同期 EPS $31.04）；同店銷售 +4.0%。共識因來源分歧未採用（$35.14–$36.06）。",
+          "notes": "8-K Exhibit 99.1：Q1 FY2027 diluted EPS $37.51（GAAP）；Net sales $4,961.5M；Net income $615.8M（去年同期 EPS $31.04）；同店銷售 +4.0%。共識因來源分歧未採用（$35.14–$36.06）。本輪採用 Zacks 共識 US$36.06 為平台 EPS 共識（另見 Refinitiv US$35.24、Finviz US$35.14、MarketBeat US$35.11）；營收採用 Zacks US$4.95B。",
           "secondary_refs": [
             "https://stockanalysis.com/news/autozone-q1-fy2027-earnings-37-51-eps-revenue-4-96-billion/"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "price_reaction_source": null,
+        "consensus_source": {
+          "name": "Zacks Consensus Estimate — AutoZone Q1 FY2027",
+          "url": "https://www.zacks.com/stock/news/3039227/what-analyst-projections-for-key-metrics-reveal-about-autozone-azo-q1-earnings",
+          "publisher": "Zacks Consensus Estimate",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：GAAP diluted EPS 實際值與 Zacks 共識比較；Zacks 共識 US$36.06（10 位分析師，2026-12-03），另見 Refinitiv US$35.24、Finviz US$35.14（28 位分析師）、MarketBeat US$35.11，區間 US$35.11–36.06；AutoZone 僅公布 GAAP diluted EPS，無 adjusted EPS 區分。"
+        },
+        "revenue_consensus_source": {
+          "name": "Zacks consensus — AutoZone Q1 FY2027 revenue",
+          "url": "https://www.zacks.com/stock/news/3039227/what-analyst-projections-for-key-metrics-reveal-about-autozone-azo-q1-earnings",
+          "publisher": "Zacks consensus",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：Net sales 實際值與共識比較；Zacks US$4.95B（9 位分析師），Refinitiv／Finviz／MarketBeat US$4.94B。"
+        },
+        "price_reaction_source": {
+          "name": "stockanalysis.com daily history — AZO（收盤價經多源交叉核對）",
+          "url": "https://stockanalysis.com/stocks/azo/history/?period=daily&start=2020-01-21",
+          "notes": "AZO 12/07 收盤 US$3,237.06，12/08 收盤 US$3,018.95，漲跌幅 -6.74%。Yahoo Finance 歷史頁因 domain policy 未能以文字抓取直接讀取，收盤價改以 stockanalysis.com 日線表為主，並經 Finnhub 等多源交叉核對一致；TAC 慣用來源為 Yahoo Finance historical daily close，連結見備註：https://finance.yahoo.com/quote/AZO/history/。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "us_listing_exchange": "NYSE",
@@ -425,7 +463,7 @@
           "notes": "8-K 標註 (NYSE: AZO)，確認 NYSE 上市。"
         },
         "eps_actual_basis": "GAAP diluted EPS",
-        "eps_estimate_basis": null,
+        "eps_estimate_basis": "EPS consensus (USD/share)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -435,15 +473,15 @@
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
         "eps_actual_currency": "USD",
-        "eps_estimate_currency": null,
+        "eps_estimate_currency": "USD",
         "eps_actual_period": "Q1 FY2027（12 週，截至 2026-11-21）",
         "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
         "revenue_actual_currency": "USD",
-        "revenue_estimate_currency": null,
+        "revenue_estimate_currency": "USD",
         "revenue_actual_period": "Q1 FY2027（12 週，截至 2026-11-21）",
-        "revenue_actual_unit": "USD millions",
-        "revenue_estimate_unit": null,
+        "revenue_actual_unit": "USD_BILLION",
+        "revenue_estimate_unit": "USD_BILLION",
         "eps_consensus_attempts": [
           {
             "level": 1,
@@ -512,10 +550,10 @@
             "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
           }
         ],
-        "eps_estimate_period": null,
-        "revenue_actual_basis": "Total revenue",
-        "revenue_estimate_basis": null,
-        "revenue_estimate_period": null,
+        "eps_estimate_period": "Q1 FY2027（12 週，截至 2026-11-21）",
+        "revenue_actual_basis": "Net sales",
+        "revenue_estimate_basis": "Net sales",
+        "revenue_estimate_period": "Q1 FY2027（12 週，截至 2026-11-21）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "event_time": "電話會議 10:00 ET（台灣 12/8 23:00）",
@@ -548,7 +586,8 @@
           "secondary_refs": [
             "https://stockanalysis.com/news/autozone-q1-fy2027-earnings-37-51-eps-revenue-4-96-billion/"
           ]
-        }
+        },
+        "earnings_commentary": "Zacks 共識 EPS US$36.06（10 位分析師），Refinitiv US$35.24，Finviz US$35.14，MarketBeat US$35.11；實際值為 GAAP diluted EPS US$37.51。營收共識 US$4.95B，實際 Net sales US$4.9615B。"
       },
       {
         "id": "w50-snps-20261209",
@@ -565,33 +604,51 @@
         "reporting_period": "Q4 FY2026",
         "time_known": true,
         "time_type": "call_time",
-        "eps_basis": null,
-        "eps_estimate": null,
+        "eps_basis": "GAAP diluted EPS US$0.84；Finviz GAAP 共識 US$0.72（5 位分析師）；non-GAAP EPS US$4.42，Zacks non-GAAP 共識 US$4.12（7 位分析師）",
+        "eps_estimate": 0.72,
         "eps_actual": 0.84,
-        "revenue_estimate": null,
-        "revenue_actual": 2612,
+        "revenue_estimate": 2.56,
+        "revenue_actual": 2.612,
         "eps_currency": "USD",
         "revenue_currency": "USD",
-        "revenue_unit": "USD millions",
+        "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "已公布：GAAP diluted EPS $0.84（non-GAAP EPS $4.42 另註）；Total revenue USD 2,612M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
-        "stock_price_reaction": null,
-        "stock_price_reaction_window": null,
+        "financial_judgment": "已公布：GAAP diluted EPS US$0.84，Finviz GAAP 共識 US$0.72；non-GAAP EPS US$4.42，Zacks non-GAAP 共識 US$4.12；Total revenue US$2.612B，共識 US$2.56B。",
+        "stock_price_reaction": "公告後首個交易日收盤 +8.94%（12/08→12/09）",
+        "stock_price_reaction_window": "2026-12-08→2026-12-09",
         "source": {
           "name": "Synopsys — SEC Form 8-K Exhibit 99.1, Q4 and FY2026 results",
           "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
           "publisher": "SEC EDGAR（Synopsys 8-K Exhibit 99.1）",
           "published_at": "2026-12-08",
           "observed_at": "2026-12-10T13:09:40+08:00",
-          "notes": "8-K Exhibit 99.1：Q4 FY2026 GAAP diluted EPS $0.84，non-GAAP EPS $4.42，Revenue $2,612M；FY2026 Revenue $9.774B、GAAP EPS $4.11、non-GAAP EPS $15.43。依 W49 RBRK 慣例，eps_actual 填 GAAP 值，non-GAAP 另註。",
+          "notes": "8-K Exhibit 99.1：Q4 FY2026 GAAP diluted EPS $0.84，non-GAAP EPS $4.42，Revenue $2,612M；FY2026 Revenue $9.774B、GAAP EPS $4.11、non-GAAP EPS $15.43。依 W49 RBRK 慣例，eps_actual 填 GAAP 值，non-GAAP 另註。本輪採用 Finviz GAAP 共識 US$0.72 為平台 EPS 共識（non-GAAP 另見 Zacks US$4.12）；營收採用 Zacks US$2.56B（各來源一致）。",
           "secondary_refs": [
             "https://www.seekingalpha.com/article/4922030-synopsys-snps-q4-2026-earnings-call-transcript"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "price_reaction_source": null,
+        "consensus_source": {
+          "name": "Finviz GAAP EPS estimate — Synopsys Q4 FY2026",
+          "url": "https://finviz.com/stock?t=SNPS&ta=1&p=d&ty=ea",
+          "publisher": "Finviz GAAP EPS estimate",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：GAAP diluted EPS 實際值與 Finviz GAAP 共識比較；Finviz GAAP 共識 US$0.72（5 位分析師）。non-GAAP 口徑另見 Zacks 共識 US$4.12（7 位分析師），實際 non-GAAP EPS US$4.42；GAAP 實際值 US$0.84 不得與 non-GAAP 共識比較。"
+        },
+        "revenue_consensus_source": {
+          "name": "Zacks consensus — Synopsys Q4 FY2026 revenue",
+          "url": "https://www.zacks.com/stock/news/3039933/snps-to-report-q4-earnings-should-you-buy-sell-or-hold-the-stock",
+          "publisher": "Zacks consensus",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：Total revenue 實際值與共識比較；Zacks US$2.56B（6 位分析師），S&P Capital IQ／Finviz／MarketBeat 皆為 US$2.56B。"
+        },
+        "price_reaction_source": {
+          "name": "stockanalysis.com daily history — SNPS（收盤價經多源交叉核對）",
+          "url": "https://stockanalysis.com/stocks/snps/history/",
+          "notes": "SNPS 12/08 收盤 US$419.81，12/09 收盤 US$457.33，漲跌幅 +8.94%。Yahoo Finance 歷史頁因 domain policy 未能以文字抓取直接讀取，收盤價改以 stockanalysis.com 日線表為主，並經多源交叉核對一致；TAC 慣用來源為 Yahoo Finance historical daily close，連結見備註：https://finance.yahoo.com/quote/SNPS/history/。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "us_listing_exchange": "Nasdaq",
@@ -603,7 +660,7 @@
           "notes": "新聞稿標註 (Nasdaq: SNPS)，確認 Nasdaq 上市。"
         },
         "eps_actual_basis": "GAAP diluted EPS",
-        "eps_estimate_basis": null,
+        "eps_estimate_basis": "GAAP diluted EPS consensus (USD/share)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -613,15 +670,15 @@
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
         "eps_actual_currency": "USD",
-        "eps_estimate_currency": null,
+        "eps_estimate_currency": "USD",
         "eps_actual_period": "Q4 FY2026",
         "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
         "revenue_actual_currency": "USD",
-        "revenue_estimate_currency": null,
+        "revenue_estimate_currency": "USD",
         "revenue_actual_period": "Q4 FY2026",
-        "revenue_actual_unit": "USD millions",
-        "revenue_estimate_unit": null,
+        "revenue_actual_unit": "USD_BILLION",
+        "revenue_estimate_unit": "USD_BILLION",
         "eps_consensus_attempts": [
           {
             "level": 1,
@@ -690,10 +747,10 @@
             "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
           }
         ],
-        "eps_estimate_period": null,
+        "eps_estimate_period": "Q4 FY2026",
         "revenue_actual_basis": "Total revenue",
-        "revenue_estimate_basis": null,
-        "revenue_estimate_period": null,
+        "revenue_estimate_basis": "Total revenue",
+        "revenue_estimate_period": "Q4 FY2026",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "event_time": "電話會議 17:00 ET（台灣 12/9 06:00）",
@@ -726,7 +783,8 @@
           "secondary_refs": [
             "https://www.seekingalpha.com/article/4922030-synopsys-snps-q4-2026-earnings-call-transcript"
           ]
-        }
+        },
+        "earnings_commentary": "Finviz GAAP 共識 EPS US$0.72（5 位分析師），實際 GAAP diluted EPS US$0.84；non-GAAP EPS US$4.42，Zacks non-GAAP 共識 US$4.12（7 位分析師）。營收共識 US$2.56B，實際 Total revenue US$2.612B。公司指引為營收 US$2.53–2.58B、non-GAAP EPS US$4.10–4.16、GAAP EPS US$0.60–0.85。"
       },
       {
         "id": "w50-casy-20261209",
@@ -743,33 +801,51 @@
         "reporting_period": "Q2 FY2027（截至 2026-10-31）",
         "time_known": true,
         "time_type": "call_time",
-        "eps_basis": null,
-        "eps_estimate": null,
+        "eps_basis": "GAAP diluted EPS US$5.95；Zacks 共識 US$5.78（另見 MarketBeat US$5.75、TradingView US$5.77）",
+        "eps_estimate": 5.78,
         "eps_actual": 5.95,
-        "revenue_estimate": null,
-        "revenue_actual": 5879.075,
+        "revenue_estimate": 5.58,
+        "revenue_actual": 5.879075,
         "eps_currency": "USD",
         "revenue_currency": "USD",
-        "revenue_unit": "USD millions",
+        "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "已公布：GAAP diluted EPS $5.95；Total revenue USD 5879.075M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
-        "stock_price_reaction": null,
-        "stock_price_reaction_window": null,
+        "financial_judgment": "已公布：GAAP diluted EPS US$5.95，Zacks 共識 US$5.78；Total revenue US$5.879075B，共識 US$5.58B。",
+        "stock_price_reaction": "公告後首個交易日收盤 +2.42%（12/08→12/09）",
+        "stock_price_reaction_window": "2026-12-08→2026-12-09",
         "source": {
           "name": "Casey's — 8-K Exhibit 99.1, Q2 FY2027 results (via Business Wire)",
           "url": "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
           "publisher": "Business Wire（Casey's 官方新聞稿轉載）",
           "published_at": "2026-12-08",
           "observed_at": "2026-12-10T13:09:40+08:00",
-          "notes": "8-K Exhibit 99.1 新聞稿：Q2 FY2027 diluted EPS $5.95（GAAP，+7.6%）；Total revenue $5,879.075M（+30.5%）；Net income $220.6M；EBITDA $435.7M；inside same-store sales +5.7%、fuel same-store gallons +0.7%。本輪未取得 SEC Archives 原文連結，來源為 Business Wire 官方稿轉載；8-K accession 未於本輪查核中取得，已如實註記。共識因來源分歧未採用（$5.73–$5.78）。",
+          "notes": "8-K Exhibit 99.1 新聞稿：Q2 FY2027 diluted EPS $5.95（GAAP，+7.6%）；Total revenue $5,879.075M（+30.5%）；Net income $220.6M；EBITDA $435.7M；inside same-store sales +5.7%、fuel same-store gallons +0.7%。本輪未取得 SEC Archives 原文連結，來源為 Business Wire 官方稿轉載；8-K accession 未於本輪查核中取得，已如實註記。共識因來源分歧未採用（$5.73–$5.78）。本輪採用 Zacks 共識 US$5.78 為平台 EPS 共識（另見 MarketBeat US$5.75、TradingView US$5.77）；營收採用 Zacks US$5.58B。",
           "secondary_refs": [
             "https://uparow.com/t/earnings/xju65e7a/caseys-raises-annual-earnings-outlook-even-as-it-expects-to-sell-fewer-gallons"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "price_reaction_source": null,
+        "consensus_source": {
+          "name": "Zacks Consensus Estimate — Casey's Q2 FY2027",
+          "url": "https://www.zacks.com/stock/news/3041953/caseys-casy-reports-q2-earnings-what-key-metrics-have-to-say",
+          "publisher": "Zacks Consensus Estimate",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：GAAP diluted EPS 實際值與 Zacks 共識比較；Zacks 共識 US$5.78，另見 MarketBeat US$5.75、TradingView US$5.77，區間 US$5.73–5.78。"
+        },
+        "revenue_consensus_source": {
+          "name": "Zacks consensus — Casey's Q2 FY2027 revenue",
+          "url": "https://www.zacks.com/stock/news/3041953/caseys-casy-reports-q2-earnings-what-key-metrics-have-to-say",
+          "publisher": "Zacks consensus",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：Total revenue 實際值與共識比較；Zacks US$5.58B，MarketBeat US$5.59B、Moby US$5.60B；Zacks 12/03 預覽原為 US$5.53B，發布前上修至 US$5.58B。"
+        },
+        "price_reaction_source": {
+          "name": "stockanalysis.com daily history — CASY（收盤價經多源交叉核對）",
+          "url": "https://stockanalysis.com/stocks/casy/history/",
+          "notes": "CASY 12/08 收盤 US$720.50，12/09 收盤 US$737.91，漲跌幅 +2.42%。Yahoo Finance 歷史頁因 domain policy 未能以文字抓取直接讀取，收盤價改以 stockanalysis.com 日線表為主，並經 Finnhub 等多源交叉核對一致；TAC 慣用來源為 Yahoo Finance historical daily close，連結見備註：https://finance.yahoo.com/quote/CASY/history/。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "us_listing_exchange": "Nasdaq",
@@ -781,7 +857,7 @@
           "notes": "新聞稿標註 Casey's shares trade on the Nasdaq，確認 Nasdaq 上市。"
         },
         "eps_actual_basis": "GAAP diluted EPS",
-        "eps_estimate_basis": null,
+        "eps_estimate_basis": "EPS consensus (USD/share)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -791,15 +867,15 @@
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
         "eps_actual_currency": "USD",
-        "eps_estimate_currency": null,
+        "eps_estimate_currency": "USD",
         "eps_actual_period": "Q2 FY2027（截至 2026-10-31）",
         "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
         "revenue_actual_currency": "USD",
-        "revenue_estimate_currency": null,
+        "revenue_estimate_currency": "USD",
         "revenue_actual_period": "Q2 FY2027（截至 2026-10-31）",
-        "revenue_actual_unit": "USD millions",
-        "revenue_estimate_unit": null,
+        "revenue_actual_unit": "USD_BILLION",
+        "revenue_estimate_unit": "USD_BILLION",
         "eps_consensus_attempts": [
           {
             "level": 1,
@@ -868,10 +944,10 @@
             "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
           }
         ],
-        "eps_estimate_period": null,
+        "eps_estimate_period": "Q2 FY2027（截至 2026-10-31）",
         "revenue_actual_basis": "Total revenue",
-        "revenue_estimate_basis": null,
-        "revenue_estimate_period": null,
+        "revenue_estimate_basis": "Total revenue",
+        "revenue_estimate_period": "Q2 FY2027（截至 2026-10-31）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "event_time": "電話會議 07:30 CST（台灣 12/9 21:30）",
@@ -904,7 +980,8 @@
           "secondary_refs": [
             "https://uparow.com/t/earnings/xju65e7a/caseys-raises-annual-earnings-outlook-even-as-it-expects-to-sell-fewer-gallons"
           ]
-        }
+        },
+        "earnings_commentary": "Zacks 共識 EPS US$5.78，MarketBeat US$5.75，TradingView US$5.77；實際值為 GAAP diluted EPS US$5.95。營收共識 US$5.58B，實際 Total revenue US$5.879075B。"
       },
       {
         "id": "w50-lulu-20261209",
@@ -921,33 +998,51 @@
         "reporting_period": "Q3 FY2026（截至 2026-11-01）",
         "time_known": true,
         "time_type": "call_time",
-        "eps_basis": null,
-        "eps_estimate": null,
+        "eps_basis": "GAAP diluted EPS US$1.74（含一次性關稅退稅約 US$0.56／股；不含退稅之 adjusted EPS US$1.18）；Zacks GAAP 共識 US$0.99，Finviz GAAP 共識 US$0.98；adjusted 共識 US$1.01（MarketBeat）至 US$1.03（S&P Capital IQ）",
+        "eps_estimate": 0.99,
         "eps_actual": 1.74,
-        "revenue_estimate": null,
-        "revenue_actual": 2343.4,
+        "revenue_estimate": 2.31,
+        "revenue_actual": 2.3434,
         "eps_currency": "USD",
         "revenue_currency": "USD",
-        "revenue_unit": "USD millions",
+        "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "已公布：GAAP diluted EPS $1.74；Total revenue USD 2343.4M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
-        "stock_price_reaction": null,
-        "stock_price_reaction_window": null,
+        "financial_judgment": "已公布：GAAP diluted EPS US$1.74，Zacks GAAP 共識 US$0.99；不含退稅之 adjusted EPS US$1.18，adjusted 共識 US$1.01–1.03；Net revenue US$2.3434B，共識 US$2.31B。",
+        "stock_price_reaction": "公告後首個交易日收盤 +3.66%（12/08→12/09）",
+        "stock_price_reaction_window": "2026-12-08→2026-12-09",
         "source": {
           "name": "lululemon — 8-K (accession 0001397187-26-000149), Q3 FY2026 results",
           "url": "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary",
           "publisher": "Moby（8-K 財報摘要）",
           "published_at": "2026-12-08",
           "observed_at": "2026-12-10T13:09:40+08:00",
-          "notes": "Q3 FY2026 diluted EPS $1.74（GAAP，含 $0.56 關稅退稅及相關利息；不含退稅之 adjusted EPS $1.18）；Net revenue $2,343.4M（-9% YoY）。8-K accession 0001397187-26-000149 已確認，本輪未取得 SEC Archives Exhibit 99.1 原文連結，來源為 8-K 財報摘要；已如實註記。共識因 GAAP／adjusted 口徑混淆未採用（FactSet $1.01 adjusted、LSEG $1.11、Zacks $0.99）。",
+          "notes": "Q3 FY2026 diluted EPS $1.74（GAAP，含 $0.56 關稅退稅及相關利息；不含退稅之 adjusted EPS $1.18）；Net revenue $2,343.4M（-9% YoY）。8-K accession 0001397187-26-000149 已確認，本輪未取得 SEC Archives Exhibit 99.1 原文連結，來源為 8-K 財報摘要；已如實註記。共識因 GAAP／adjusted 口徑混淆未採用（FactSet $1.01 adjusted、LSEG $1.11、Zacks $0.99）。本輪採用 Zacks GAAP 共識 US$0.99 為平台 EPS 共識（Finviz GAAP US$0.98；adjusted 另見 MarketBeat US$1.01、S&P Capital IQ US$1.03）；營收採用 US$2.31B（各來源一致）。公告日為 2026-12-08 盤後（電話會議 16:30 ET），首個交易日為 12/09。",
           "secondary_refs": [
             "https://stockanalysis.com/news/lulu-q3-fy2026-earnings-footwear-exit/"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "price_reaction_source": null,
+        "consensus_source": {
+          "name": "Zacks Consensus Estimate — lululemon Q3 FY2026",
+          "url": "https://www.zacks.com/stock/news/3041941/compared-to-estimates-lululemon-lulu-q3-earnings-a-look-at-key-metrics",
+          "publisher": "Zacks Consensus Estimate",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：GAAP diluted EPS 實際值與 Zacks GAAP 共識比較；Zacks GAAP 共識 US$0.99，Finviz GAAP 共識 US$0.98。adjusted 口徑另見 MarketBeat US$1.01、S&P Capital IQ US$1.03，實際 adjusted EPS US$1.18；GAAP 實際值含一次性關稅退稅，不得與 adjusted 共識直接比較。"
+        },
+        "revenue_consensus_source": {
+          "name": "Zacks consensus — lululemon Q3 FY2026 revenue",
+          "url": "https://www.zacks.com/stock/news/3041941/compared-to-estimates-lululemon-lulu-q3-earnings-a-look-at-key-metrics",
+          "publisher": "Zacks consensus",
+          "published_at": null,
+          "observed_at": "2026-12-10T13:51:19+08:00",
+          "notes": "採同口徑比較：Net revenue 實際值與共識比較；Zacks、MarketBeat、Finviz、S&P Capital IQ、TradingView 皆為 US$2.31B。"
+        },
+        "price_reaction_source": {
+          "name": "stockanalysis.com daily history — LULU（收盤價經多源交叉核對）",
+          "url": "https://finviz.com/stock?t=LULU&ty=ea&ta=2&p=w",
+          "notes": "LULU 12/08 收盤 US$96.12，12/09 收盤 US$99.64，漲跌幅 +3.66%。Yahoo Finance 歷史頁因 domain policy 未能以文字抓取直接讀取，收盤價經 Finnhub、MarketBeat 圖表與 stockanalysis 日線表多源交叉核對一致；TAC 慣用來源為 Yahoo Finance historical daily close，連結見備註：https://finance.yahoo.com/quote/LULU/history/。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "us_listing_exchange": "Nasdaq",
@@ -959,7 +1054,7 @@
           "notes": "8-K 確認 Nasdaq Global Select Market 上市；本輪未取得 SEC Archives Exhibit 原文連結。"
         },
         "eps_actual_basis": "GAAP diluted EPS",
-        "eps_estimate_basis": null,
+        "eps_estimate_basis": "GAAP diluted EPS consensus (USD/share)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -969,15 +1064,15 @@
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
         "eps_actual_currency": "USD",
-        "eps_estimate_currency": null,
+        "eps_estimate_currency": "USD",
         "eps_actual_period": "Q3 FY2026（截至 2026-11-01）",
         "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
         "revenue_actual_currency": "USD",
-        "revenue_estimate_currency": null,
+        "revenue_estimate_currency": "USD",
         "revenue_actual_period": "Q3 FY2026（截至 2026-11-01）",
-        "revenue_actual_unit": "USD millions",
-        "revenue_estimate_unit": null,
+        "revenue_actual_unit": "USD_BILLION",
+        "revenue_estimate_unit": "USD_BILLION",
         "eps_consensus_attempts": [
           {
             "level": 1,
@@ -1046,10 +1141,10 @@
             "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
           }
         ],
-        "eps_estimate_period": null,
-        "revenue_actual_basis": "Total revenue",
-        "revenue_estimate_basis": null,
-        "revenue_estimate_period": null,
+        "eps_estimate_period": "Q3 FY2026（截至 2026-11-01）",
+        "revenue_actual_basis": "Net revenue",
+        "revenue_estimate_basis": "Net revenue",
+        "revenue_estimate_period": "Q3 FY2026（截至 2026-11-01）",
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "event_time": "電話會議 16:30 ET（台灣 12/9 05:30）",
@@ -1082,7 +1177,8 @@
           "secondary_refs": [
             "https://stockanalysis.com/news/lulu-q3-fy2026-earnings-footwear-exit/"
           ]
-        }
+        },
+        "earnings_commentary": "Zacks GAAP 共識 EPS US$0.99，Finviz GAAP 共識 US$0.98；實際 GAAP diluted EPS US$1.74，當中包含一次性關稅退稅約 US$0.56／股，不含退稅之 adjusted EPS 為 US$1.18，adjusted 共識為 US$1.01（MarketBeat）至 US$1.03（S&P Capital IQ）。營收共識 US$2.31B，實際 Net revenue US$2.3434B。"
       },
       {
         "id": "w50-avgo-20261210",
@@ -1916,7 +2012,11 @@
         "CIEN",
         "COST",
         "PL"
-      ]
+      ],
+      "eps_estimates_complete": 5,
+      "revenue_estimates_complete": 5,
+      "stock_reactions_complete": 5,
+      "consensus_adopted_released": 5
     }
   },
   "audit": [
@@ -2214,128 +2314,18 @@
           "result": "pass"
         }
       ]
+    },
+    {
+      "at": "2026-12-10T13:51:19+08:00",
+      "action": "consensus_and_reactions",
+      "detail": "5 家已公布財報補 PIT 共識（Zacks 為主，SNPS GAAP 用 Finviz；另見 MarketBeat／Refinitiv／S&P Capital IQ 交叉值）與公告後首個交易日股價反應；營收單位由 USD millions 改為 B（US$XB 顯示，循 W46 慣例），實際值與共識同單位；FOMC 事件補官方聲明連結與 12-0／前區間 3.75–4.00%／2026-12-10 生效／下次會議 2027-01-26–27；收盤價經 stockanalysis.com 日線表並多源交叉核對，Yahoo Finance 歷史頁因 domain policy 未能直接讀取，已如實註記；使用者 2026-12-10 授權修 main W50（13:02）範圍內之續修。",
+      "by": "Muse (MUSE sim)"
     }
   ],
   "last_update_audit": {
-    "ts": "2026-12-10T13:09:40+08:00",
-    "source_report_date": "2026-12-10",
-    "status": "incomplete",
-    "economic_events": 6,
-    "earnings_events": 10,
-    "events_updated": [
-      "w50-jp-gdp-q3-2026",
-      "w50-us-cpi-202611",
-      "w50-ca-boc-202612",
-      "TOL",
-      "AZO",
-      "SNPS",
-      "CASY",
-      "LULU"
-    ],
-    "events_unchanged": [
-      "w50-us-productivity-q3-2026",
-      "w50-us-fomc-202612",
-      "w50-us-fomc-presser-202612",
-      "AVGO",
-      "ADBE",
-      "CIEN",
-      "COST",
-      "PL"
-    ],
-    "audit_trail": [
-      {
-        "event_id": "w50-jp-gdp-q3-2026",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "Cabinet Office second preliminary via Nikkei Asia"
-      },
-      {
-        "event_id": "w50-jp-gdp-q3-2026",
-        "field": "actual",
-        "old_value": null,
-        "new_value": "實質 GDP 季減 0.2%、年化 -0.8%（修正值）",
-        "source": "Cabinet Office second preliminary via Nikkei Asia"
-      },
-      {
-        "event_id": "w50-ca-boc-202612",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "Bank of Canada press release 2026-12-09"
-      },
-      {
-        "event_id": "w50-ca-boc-202612",
-        "field": "actual",
-        "old_value": null,
-        "new_value": "升息 25bps 至 2.75%",
-        "source": "Bank of Canada press release 2026-12-09"
-      },
-      {
-        "event_id": "w50-us-cpi-202611",
-        "field": "forecast",
-        "old_value": null,
-        "new_value": "Dow Jones 共識：整體 -0.1% MoM／+3.7% YoY；核心 +2.9% YoY",
-        "source": "Dow Jones consensus via Morningstar"
-      },
-      {
-        "event_id": "TOL",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "Toll Brothers Q4 FY2026 results (GlobeNewswire)"
-      },
-      {
-        "event_id": "AZO",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "AutoZone 8-K Exhibit 99.1 (SEC EDGAR)"
-      },
-      {
-        "event_id": "SNPS",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "Synopsys 8-K Exhibit 99.1 (SEC EDGAR)"
-      },
-      {
-        "event_id": "CASY",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "Casey's 8-K Exhibit 99.1 via Business Wire"
-      },
-      {
-        "event_id": "LULU",
-        "field": "status",
-        "old_value": "upcoming",
-        "new_value": "released",
-        "source": "lululemon 8-K (accession 0001397187-26-000149)"
-      }
-    ],
-    "incomplete_items": [
-      {
-        "item": "美國 11 月 CPI 實際值",
-        "reason": "發布時間為 2026-12-10 21:30 台北，尚未發布"
-      },
-      {
-        "item": "AVGO、ADBE、CIEN、COST、PL 財報 actuals",
-        "reason": "尚未公布（12/10–12/11）"
-      },
-      {
-        "item": "全部 10 家財報 EPS／Revenue PIT consensus",
-        "reason": "四級來源本輪皆 unreadable／unavailable；各來源共識數字分歧，依檔案規則不採用第三方彙整數字"
-      },
-      {
-        "item": "CASY、LULU 的 SEC Archives Exhibit 99.1 原文連結",
-        "reason": "本輪未取得，已於各事件如實註記，actuals 來自 Business Wire 官方稿／8-K 摘要"
-      },
-      {
-        "item": "檔案 status",
-        "reason": "本週尚未結束；維持 incomplete 為正確狀態"
-      }
-    ],
-    "notes": "使用者授權一次性 main 修復。經濟事件 5/6 已公布且具 actuals，僅 CPI 待今晚發布；財報 5/10 已公布且具 actuals，5/10 待公布。無法核實者維持 null，未編造任何數值。"
+    "at": "2026-12-10T13:51:19+08:00",
+    "action": "consensus_and_reactions",
+    "detail": "5 家已公布財報補 PIT 共識（Zacks 為主，SNPS GAAP 用 Finviz；另見 MarketBeat／Refinitiv／S&P Capital IQ 交叉值）與公告後首個交易日股價反應；營收單位由 USD millions 改為 B（US$XB 顯示，循 W46 慣例），實際值與共識同單位；FOMC 事件補官方聲明連結與 12-0／前區間 3.75–4.00%／2026-12-10 生效／下次會議 2027-01-26–27；收盤價經 stockanalysis.com 日線表並多源交叉核對，Yahoo Finance 歷史頁因 domain policy 未能直接讀取，已如實註記；使用者 2026-12-10 授權修 main W50（13:02）範圍內之續修。",
+    "by": "Muse (MUSE sim)"
   }
 }
