@@ -275,3 +275,18 @@
   - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；債券名稱為「2年期美債殖利率」等無空格寫法；Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
   - 「待核實」共 72 處（Run 10 為 78 處），全在行事曆／財報卡與 FedWatch 區（FedWatch 7、行事曆 4、財報 61），44 項行情區、關鍵價位區、新聞與分析區為 0 處。
 - Stage 5 狀態：**PASS（不變）**，關鍵價位缺口已解決。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
+
+## Run 12 — 修復後 W50 重跑，Stage 3 改 PASS、整體改 PASS（2026-12-10 13:25 台北）
+
+- 依據：使用者 2026-12-10 13:13 台北明確同意「同意執行未修改的 Builder，用修好的 W50 重跑」；同意前主代理已說明前一工作階段因執行風險檢查未能執行、12:30 的同意不能直接套用。同意範圍：本地測試倉庫執行未修改 Builder（blob `d0c2ff24…`），以修復後的 W50 行事曆為輸入，產出 Builder 版審核 HTML，僅寫入 MUSE 分支，不動 main、不發布。
+- 執行風險檢查註記：本次 clone／測試倉庫內容在工具結果交付時亦被標示未通過執行風險檢查。本次執行是依據使用者在知悉風險檢查後給出的新明確同意進行，非代理自行通融；執行範圍限於上述同意內容。
+- W50 核實（執行前以 GitHub connector 直讀 main，blob `0e72c857dc2a2b24321a71a53f3edea5e866d0a8`，updated 2026-12-10T13:09:40+08:00，status incomplete——正確，本週尚未結束）：經濟 6 項——日本 Q3 GDP released（實質季減 0.2%、年化 -0.8%）、美國 Q3 生產力 released（+4.9%）、FOMC released（升息至 4.00%–4.25%）、FOMC 記者會 released、加拿大央行 released（升息 25bps 至 2.75%，前值 2.50%）、CPI upcoming（2026-12-10 21:30 台北，Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY）；財報 10 項——TOL／AZO／SNPS／CASY／LULU released 有 actuals，AVGO／ADBE／CIEN（12/10）與 COST／PL（12/11）upcoming；PIT 共識維持 0（依檔案規則不採用、不判定 Beat／Miss／Inline）。main `index.html` SHA 仍為 `86fba1…`（未變）。
+- Builder：未修改，執行前以 `git hash-object` 再驗 blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（與 `production/config/builder-approval.json` 登記一致；核准本身僅綁定 Run TAC-2026-12-02 的 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效）。母版 `ff051c…`。Harness 為 main 的全新 depth-1 clone（HEAD `bc39a57`，即 W50 修復提交），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`。
+- 輸入：以 `builder-adapter.py` 正式重新產生（honest，無 `--diagnostic`），adapter log 無 GAP、新聞時間全可解析。與 Run 11 輸入逐值比對，差異僅限 `run_metadata.main_commit_sha` 4bf4835 → bc39a57；其餘數值、連結、時間戳全部相同。`review_ready_blockers: []`，無 DIAGNOSTIC 字串。key-levels 信封沿用 Run 11 的 `muse-sim/2026-12-10-key-levels-live.json`。
+- 結果：**成功，exit 0**（同一指令執行兩次取完整回執，第二次輸出一致，sha256 相同 `a077f831…`）。產出 378,364 bytes。回執：`builder_sha d0c2ff24…`、`master_sha ff051c…`、`fixture_sha 777fdaa4…`、17 個 section 全數更新、`review_ready: true`、行事曆 main bc39a57／W50 blob `0e72c857…`（READ_ONLY）。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 已公布行事曆值全數渲染：日本 GDP -0.8%、BoC 2.75%、CPI 共識 -0.1%／+3.7%／核心 +2.9%、TOL $4.11、AZO $37.51、SNPS $0.84、CASY $5.95、LULU $1.74，營收 3,634／4,961／2,612／5,879／2,343 在場。
+  - 五項關鍵價位全數渲染；Russell 2,734.85／+0.68% 在場，全檔無 2,737.33；44 項 display 值、15 則新聞標題全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅剩 1 處 CSS 註解。
+  - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；初版比對程式先標出 6 項名稱寫法差異——新加坡海峽時報指數 STI、黃金期貨、白銀期貨、VIX、MOVE、CNN Fear & Greed ｜恐懼與貪婪指數——逐一核對後皆連至正確頁面：STI 連 hk 商品頁、黃金／白銀連 HK Historical Data、VIX 連 hk 商品頁、MOVE 連 www 商品頁、Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
+  - 「待核實」共 33 處（Run 11 為 72 處）：行事曆 1 處（FOMC 記者會卡，非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；`current_target_range` 依 WR 7a 保持 null）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡）。
+- Stage 3 狀態：**PASS**（判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示；檔案 status 維持 incomplete 是正確狀態，因本週尚未結束，W49 週結束後同樣 incomplete）。Stage 5 狀態：**PASS（不變）**。整體：**PASS**（Stage 2／3／4／5 皆 PASS；Stage 6 仍 NOT_APPLICABLE；此為模擬審核就緒狀態，非正式發布）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。
