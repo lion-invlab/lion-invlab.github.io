@@ -16,7 +16,7 @@
 | Fed 2025-11 vintage | PASS | Forward P/E 442 筆；Equity Premium 409 筆 |
 | Fed 2026-05 vintage | PASS | Forward P/E 436 筆；Equity Premium 415 筆 |
 | Fed 修訂保留 | PASS | 兩版本獨立存檔，沒有覆寫 |
-| 最新 Fed 數值限制 | PASS | 2026-11 PDF 沒有可解析 numeric accessibility table；數值最新仍標示 2026-04 |
+| 最新 Fed 數值表 | PASS | 2026-12-10 已確認 2026-11 Accessibility Tables 可解析；Forward P/E 至 2026-10（442 筆），Equity Premium 至 2026-10（421 筆） |
 
 ## 長期估值基準核對
 
@@ -40,7 +40,7 @@
 1. Shiller Excess CAPE Yield 不作為 CAPE Earnings Yield 或本專案 spread。
 2. TR CAPE 不與傳統 CAPE 混用。
 3. Treasury 2026-11 是未完成月份；不納入完整月比較。
-4. Fed 2026-11 報告的資料截止日為 2026-10-28，但沒有可直接使用的數值表；不可從圖形目測反推數值。
+4. Fed 2026-11 報告資料截止日為 2026-10-28；官方 Accessibility Tables 已提供可解析數值表。禁止從 PDF 圖形目測反推數值。
 5. Treasury 原始 XML 可由官方年度 URL 重建；本次已提交標準化日資料，未另存每份 XML 原始檔。
 6. 此 QA 只代表資料基準 Gate；圖表功能、瀏覽器視覺與 GitHub Pages 上線 Gate 尚未執行。
 
@@ -60,3 +60,27 @@
 - QA 截圖與 report.json 已上傳為 GitHub Actions artifact，artifact SHA-256：`8e1aa827688bc12c214bbcf31cc49a60b706faf40352c956d2627ddf0c259888`。
 
 此 Gate 代表目前 Chart 2 預覽頁在三種視窗下的瀏覽器功能與版面測試通過；尚未代表已加入互動式圖表正式索引或完成使用者視覺驗收。
+
+
+## 資料更新 QA（2026-12-10）
+
+- Shiller 官方 XLS：下載成功，SHA-256 `fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447`；資料最新列至 2026-12，但 2026-12 僅截至 12/03，故完整月比較只納入至 2026-11。
+- Shiller 傳統 CAPE：2026-10 最新來源修訂為 40.2669（顯示 40.27）；2026-11 為 38.3717（顯示 38.37）。來源註記 Nov/Dec CPI estimated，2026-11 數值須標示為暫估。
+- Treasury 官方 2026 Daily Treasury Real Yield XML：下載成功，235 筆唯一日期，涵蓋 2026-01-02 至 2026-12-09；最新 10Y TIPS 實質殖利率 2.81%。XML SHA-256 `8ab07cb9888584da1cd1b3dddf9299e67b2f04df3fd6a30f598b06058526d5c9`。
+- Treasury 2026-11：19 個交易日，10Y TIPS 月平均 2.76684211%。
+- 2026-11 長期估值：CAPE 38.37；CAPE Earnings Yield 2.60620276%；10Y TIPS 月平均 2.76684211%；Spread -0.16063934 pp。
+- 長期估值月資料：287 筆，2003-01 至 2026-11；由 Shiller 最新 XLS 與 Treasury 日資料重新配對及計算。
+- Fed 2026-11 Accessibility Tables：確認 Figure 1.4 Forward P/E 442 筆（1990-01 至 2026-10）；Figure 1.5 Equity Premium 421 筆（1991-10 至 2026-10）。最新值分別為 18.9761206339994 倍及 2.39470552267368 pp。報告發布日 2026-11-13，資料截止日 2026-10-28。
+- Fed 新 vintage 獨立保存為 `fed_forward_valuation_vintage_2026-11.csv`；2025-11 與 2026-05 舊版本不覆寫。
+- 本次已更新預覽頁預設版本、資料來源註記、Manifest 與規格文件；瀏覽器 QA 與 GitHub Pages 實際 URL 驗收待執行。
+
+
+## 預覽頁瀏覽器 QA（2026-12-10 本地重跑）
+
+- 結果：**PASS，98 項檢查全部通過**。
+- 測試環境：Playwright Chromium；本地靜態 HTTP server。
+- 視窗：桌面 1440px、手機 390px、窄螢幕 320px。
+- 驗證：最新 KPI、287 個月共同歷史、1,751 筆有效 CAPE 歷史、Fed 2026-11 最新數值、舊 vintage 切換、縮放／拖曳、缺值處理、來源註記、無橫向溢出。
+- Console errors：0；page errors：0；failed requests：0。
+- QA 報告與六張桌面／手機截圖已於本次 Box 暫存工作目錄產生；正式 GitHub Actions PR QA 尚待執行。
+[exit status 0]
