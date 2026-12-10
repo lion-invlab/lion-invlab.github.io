@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T08:18:00+08:00",
+  "updated_at": "2026-12-11T08:30:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -980,69 +980,15 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
-        },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "issuer_country": "United States",
-        "us_exchange_listed": true,
-        "listing_evidence": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
-        "eps_consensus_snapshots": [],
-        "revenue_consensus_snapshots": [],
-        "timezone": "Asia/Taipei",
-        "release_status": "upcoming",
-        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
-      },
-      {
-        "id": "w51-hei-20261215",
-        "ticker": "HEI",
-        "company": "HEICO Corporation",
-        "event_date": "2026-12-15",
-        "session": "after_market",
-        "status": "upcoming",
-        "importance_stars": 4,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "大型／重要美國上市公司財報事件。",
-        "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": "航太與國防零組件",
-        "reporting_period": "Q4 FY2026",
-        "time_known": true,
-        "time_type": "session_only",
-        "eps_basis": null,
-        "eps_estimate": null,
-        "eps_actual": null,
-        "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": "USD",
-        "revenue_currency": "USD",
-        "revenue_unit": "B",
-        "eps_comparison_status": null,
-        "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
-        "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "name": "Oracle — Q2 FY2027 earnings announcement",
+          "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+          "publisher": "Oracle Investor Relations",
+          "published_at": "2026-12-07",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "公司公告確認 12/14 收盤後發布；電話會議 4:00 p.m. CT。",
+          "secondary_refs": []
         },
         "consensus_source": null,
         "revenue_consensus_source": null,
@@ -1082,17 +1028,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1133,17 +1079,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1184,18 +1130,15 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
+          "name": "Lennar — Q4 FY2026 earnings announcement",
+          "url": "https://investors.lennar.com/tools/viewpdf.aspx?page=%7BE95C67E8-1FBD-450F-A584-A3803287547A%7D",
+          "publisher": "Lennar Investor Relations",
+          "published_at": "2026-12-02",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "公司公告確認 12/16 收盤後發布，12/17 11:00 ET 舉行電話會議。",
+          "secondary_refs": []
         },
         "consensus_source": null,
         "revenue_consensus_source": null,
@@ -1209,6 +1152,56 @@
         "timezone": "Asia/Taipei",
         "release_status": "upcoming",
         "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
+      },
+      {
+        "id": "w51-ttc-20261216",
+        "ticker": "TTC",
+        "company": "The Toro Company",
+        "event_date": "2026-12-16",
+        "session": "before_market",
+        "status": "upcoming",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "美國大型工業／戶外設備公司財報事件。",
+        "importance_rating_source": "TAC internal major earnings assessment",
+        "industry": "工業設備與戶外用品",
+        "reporting_period": "Q4 FY2026",
+        "time_known": true,
+        "time_type": "session_only",
+        "eps_basis": null,
+        "eps_estimate": null,
+        "eps_actual": null,
+        "revenue_estimate": null,
+        "revenue_actual": null,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "B",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
+        "source": {
+          "name": "ATLAS earnings calendar — Dec 16, 2026",
+          "url": "https://www.atlas-stocks.com/calendar/earnings/day/2026-12-16",
+          "publisher": "ATLAS",
+          "published_at": "2026-12-10",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "列示 12/16 盤前；僅作日期／時段候選，仍待公司 IR 確認。",
+          "secondary_refs": [
+            "https://investingly.io/earnings-calendar/2026-12-16"
+          ]
+        },
+        "consensus_source": null,
+        "revenue_consensus_source": null,
+        "issuer_country": "United States",
+        "us_exchange_listed": true,
+        "listing_evidence": null,
+        "eps_consensus_attempts": [],
+        "revenue_consensus_attempts": [],
+        "eps_consensus_snapshots": [],
+        "revenue_consensus_snapshots": [],
+        "timezone": "Asia/Taipei",
+        "release_status": "upcoming",
+        "earnings_commentary": "日期與時段為彙整日曆候選；共識尚未依指定順位查找。"
       },
       {
         "id": "w51-acn-20261217",
@@ -1235,17 +1228,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1286,68 +1279,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
-          ]
-        },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
-        "issuer_country": "United States",
-        "us_exchange_listed": true,
-        "listing_evidence": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
-        "eps_consensus_snapshots": [],
-        "revenue_consensus_snapshots": [],
-        "timezone": "Asia/Taipei",
-        "release_status": "upcoming",
-        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
-      },
-      {
-        "id": "w51-gis-20261217",
-        "ticker": "GIS",
-        "company": "General Mills, Inc.",
-        "event_date": "2026-12-17",
-        "session": "before_market",
-        "status": "upcoming",
-        "importance_stars": 4,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "大型／重要美國上市公司財報事件。",
-        "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": "食品",
-        "reporting_period": "Q2 FY2027",
-        "time_known": true,
-        "time_type": "session_only",
-        "eps_basis": null,
-        "eps_estimate": null,
-        "eps_actual": null,
-        "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": "USD",
-        "revenue_currency": "USD",
-        "revenue_unit": "B",
-        "eps_comparison_status": null,
-        "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
-        "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
-          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
-          "secondary_refs": [
-            "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1388,17 +1330,68 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
+          ]
+        },
+        "consensus_source": null,
+        "revenue_consensus_source": null,
+        "issuer_country": "United States",
+        "us_exchange_listed": true,
+        "listing_evidence": null,
+        "eps_consensus_attempts": [],
+        "revenue_consensus_attempts": [],
+        "eps_consensus_snapshots": [],
+        "revenue_consensus_snapshots": [],
+        "timezone": "Asia/Taipei",
+        "release_status": "upcoming",
+        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
+      },
+      {
+        "id": "w51-gis-20261217",
+        "ticker": "GIS",
+        "company": "General Mills, Inc.",
+        "event_date": "2026-12-17",
+        "session": "before_market",
+        "status": "upcoming",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "大型／重要美國上市公司財報事件。",
+        "importance_rating_source": "TAC internal major earnings assessment",
+        "industry": "食品",
+        "reporting_period": "Q2 FY2027",
+        "time_known": true,
+        "time_type": "session_only",
+        "eps_basis": null,
+        "eps_estimate": null,
+        "eps_actual": null,
+        "revenue_estimate": null,
+        "revenue_actual": null,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "B",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
+        "source": {
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
+          "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
+          "published_at": "2026-12-10",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
+          "secondary_refs": [
+            "https://investingly.io/earnings-calendar",
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1439,17 +1432,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1490,17 +1483,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1541,17 +1534,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1592,17 +1585,17 @@
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序分開查找。本輪尚未完成來源頁面讀取，數值留空待核實。",
+        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
         "source": {
-          "name": "ATLAS — Earnings Calendar, week of Dec 14–18, 2026",
+          "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
-          "publisher": "ATLAS（彙整公司公告及交易所資料）",
+          "publisher": "ATLAS（公司公告與交易所彙整；Investingly 作交叉參考）",
           "published_at": "2026-12-10",
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "僅用於建立財報日期與交易時段候選；未視為共識數值來源。個別公司日期及時段仍須以公司 IR 公告確認。",
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "僅採用於財報日期與盤前／盤後時段候選。EPS 與 Revenue 共識尚未依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 順序完成查找，故維持 null，不以此日曆的估計值代替。",
           "secondary_refs": [
             "https://investingly.io/earnings-calendar",
-            "https://www.investing20.com/most-anticipated-weekly-earnings-calendar/"
+            "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
         "consensus_source": null,
@@ -1621,7 +1614,7 @@
     ]
   },
   "audit": {
-    "update_note": "第三輪：補入日本短觀、工業生產、印尼央行決策與日本央行決策；修正英國 CPI、英國零售銷售、ECB 決策及日本 CPI 的台灣時間。來源時間與前值仍有部分待官方頁面回讀，保留 incomplete。",
+    "update_note": "第四輪：重新核對 W51 財報候選，移除未獲本輪來源支持的 HEI，補入 Toro（TTC）；ORCL 與 LEN 已取得公司 IR 日期／時段確認。其餘公司日期仍以彙整日曆作候選，EPS／Revenue 共識未依指定來源順位完成前維持空值。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -1631,7 +1624,11 @@
       "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "https://economyfacts.us/calendar/2026-12",
       "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/research%20monitor/research%20monitor%20%281dec26%29.pdf",
-      "https://plainrecordlabs.com/economic-release-calendar"
+      "https://plainrecordlabs.com/economic-release-calendar",
+      "https://investingly.io/earnings-calendar",
+      "https://investing20.com/most-anticipated-weekly-earnings-calendar/",
+      "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+      "https://investors.lennar.com/tools/viewpdf.aspx?page=%7BE95C67E8-1FBD-450F-A584-A3803287547A%7D"
     ],
     "pending": [
       "逐項回讀各國央行、統計局與官方經濟日程，確認目前以彙整日曆建立的事件時間",
@@ -1640,7 +1637,8 @@
       "逐家公司以 IR／交易所資料確認財報日期與時段",
       "EPS 與 Revenue 依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 獨立查找首筆有效共識",
       "對重要事件補齊官方／可靠來源的 forecast 與 previous；未取得者維持 null",
-      "核對日本短觀、工業生產、BOJ 會議與印尼 BI-Rate 的官方發布時間及前值"
+      "核對日本短觀、工業生產、BOJ 會議與印尼 BI-Rate 的官方發布時間及前值",
+      "財報日期與盤前／盤後時段除 ORCL、LEN 外仍須逐家公司以 IR 公告確認；不得把第三方 EPS estimate 當成 Yahoo Finance consensus"
     ]
   }
 }
