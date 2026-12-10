@@ -1,8 +1,8 @@
 {
   "project": "TAC Chart 2｜股債相對估值",
   "branch": "main",
-  "status": "preview-built-browser-qa-passed-awaiting-user-visual-review",
-  "snapshot_date": "2026-11-15",
+  "status": "local-browser-qa-passed-github-actions-pending",
+  "snapshot_date": "2026-12-10",
   "conventions": {
     "shiller_month": "Shiller date tokens 1871.1 through .12 are parsed using the source convention: .01-.09 = Jan-Sep; .1=.Oct; .11=Nov; .12=Dec",
     "treasury_monthly": "Arithmetic mean of all available daily observations in each calendar month; partial current month retained in source daily data but excluded from complete-month comparison",
@@ -11,25 +11,31 @@
   },
   "sources": {
     "shiller": {
-      "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/1449043e-a1ed-4e2e-8e9c-7b9a2a064493/ie_data.xls?ver=1791297298731",
-      "source_file_sha256": "98a54927942e842ec07ffe73000998e793953708c345b6b27bb363e9ada8366a",
-      "source_bytes": 1675264,
-      "extraction": "Firecrawl XLS table extraction; source columns retained for CAPE, TR CAPE and Excess CAPE Yield",
-      "coverage": "1871-01..2026-10",
-      "rows": 1870,
-      "cape_valid_rows": 1750,
-      "cape_coverage": "1881-01..2026-10",
+      "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969",
+      "source_file_sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+      "source_bytes": 1666560,
+      "retrieved_date": "2026-12-10",
+      "extraction": "Official Shiller XLS; traditional CAPE from Data sheet column CAPE, TR CAPE retained separately; excess CAPE yield is informational only.",
+      "coverage": "1871-01..2026-11",
+      "rows": 1871,
+      "cape_valid_rows": 1751,
+      "cape_coverage": "1881-01..2026-11",
       "normalized_file": "normalized/shiller_monthly.csv",
-      "git_blob_sha": "5028633912070c324b2afae85aa4420afd59ea08"
+      "git_blob_sha": "68c1efc098fce15419cc991a25dd8f06ee7be049",
+      "notes": [
+        "2026-11 CAPE is 38.3717 (display 38.37); source XLS notes Nov/Dec CPI estimated.",
+        "2026-12 price is only through Dec 3 and is excluded from complete-month comparison.",
+        "2026-10 CAPE was revised in the latest source vintage to 40.2669 (display 40.27)."
+      ]
     },
     "treasury_real": {
       "url_template": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value={year}",
       "series": "tc_10year",
-      "retrieved_at_utc": "2026-11-15T01:15Z",
-      "coverage": "2003-01-02..2026-11-13",
-      "rows": 5971,
-      "unique_dates": 5971,
-      "monthly_aggregation": "Arithmetic mean by YYYY-MM",
+      "retrieved_at_utc": "2026-12-10",
+      "coverage": "2003-01-02..2026-12-09",
+      "rows": 5988,
+      "unique_dates": 5988,
+      "monthly_aggregation": "Arithmetic mean by YYYY-MM; December 2026 is partial and excluded from monthly valuation comparison.",
       "files": [
         {
           "path": "normalized/treasury_real_2003_2010.csv",
@@ -43,10 +49,19 @@
         },
         {
           "path": "normalized/treasury_real_2019_2026.csv",
-          "rows": 1968,
-          "git_blob_sha": "43cb49ac7380049717298bbf3d30493dcfd17a81"
+          "rows": 1985,
+          "git_blob_sha": "e8db637ffcef022b1bd2a1974ae90aa401398a7d",
+          "coverage": "2019-01-02..2026-12-09",
+          "sha256": "e2231f29c0230b4265e87fb6a0d351ff52f19a1fe7b20f3acd5a2fbcda3621a4"
         }
-      ]
+      ],
+      "current_year_rows": 235,
+      "current_year_unique_dates": 235,
+      "latest_observation": {
+        "date": "2026-12-09",
+        "tc_10year": 2.81
+      },
+      "source_file_sha256_2026": "8ab07cb9888584da1cd1b3dddf9299e67b2f04df3fd6a30f598b06058526d5c9"
     },
     "fed": {
       "source": "Federal Reserve Financial Stability Report accessibility tables; underlying data source stated as LSEG I/B/E/S North American Summary & Detail Estimates Level 2",
@@ -69,28 +84,56 @@
         "git_blob_sha": "3fa4b40288fddeba39ad71b0953bad467c7b092d"
       },
       "nov_2026": {
-        "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+        "url": "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-accessibility-tables.htm",
         "release_date": "2026-11-13",
         "data_asof": "2026-10-28",
-        "numeric_accessible_tables": false,
-        "note": "PDF chart/qualitative update only; do not digitize chart graphics as exact values"
+        "forward_pe_rows": 442,
+        "forward_pe_coverage": "1990-01..2026-10",
+        "equity_premium_rows": 421,
+        "equity_premium_coverage": "1991-10..2026-10",
+        "numeric_accessible_tables": true,
+        "file": "normalized/fed_forward_valuation_vintage_2026-11.csv",
+        "source_file_sha256": "5a4f7ba08694abbbb6536e44ae331154bb947c8da07d834eecf81302acdba121",
+        "git_blob_sha": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1",
+        "latest_forward_pe": 18.9761206339994,
+        "latest_equity_premium_pp": 2.39470552267368
       }
     }
   },
   "normalized": {
     "long_term_monthly": {
       "file": "normalized/long_term_valuation_monthly.csv",
-      "rows": 286,
-      "coverage": "2003-01..2026-10",
-      "git_blob_sha": "2dc6df25bb9ef364bc1f254e6b917461af8ee229"
+      "rows": 287,
+      "coverage": "2003-01..2026-11",
+      "git_blob_sha": "4f83eae5b110067d93d7678d2461006cfaf87990"
     },
     "current_long_term_reference": {
-      "month": "2026-10",
-      "cape": 40.71,
-      "cape_earnings_yield_pct": 2.45639892,
-      "treasury_real_yield_monthly_mean_pct": 2.78238095,
-      "spread_pp": -0.32598203,
-      "treasury_trading_days": 21
+      "month": "2026-11",
+      "cape": 38.3716630360165,
+      "cape_earnings_yield_pct": 2.60620276,
+      "treasury_real_yield_monthly_mean_pct": 2.76684211,
+      "spread_pp": -0.16063934,
+      "treasury_trading_days": 19,
+      "shiller_cpi_status": "estimated"
+    },
+    "fed_nov_2026": {
+      "file": "normalized/fed_forward_valuation_vintage_2026-11.csv",
+      "rows": 863,
+      "coverage": "forward_pe 1990-01..2026-10; equity_premium 1991-10..2026-10",
+      "git_blob_sha": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1"
+    },
+    "shiller_monthly": {
+      "file": "normalized/shiller_monthly.csv",
+      "rows": 1871,
+      "cape_valid_rows": 1751,
+      "coverage": "1871-01..2026-11",
+      "git_blob_sha": "68c1efc098fce15419cc991a25dd8f06ee7be049"
+    },
+    "treasury_2019_2026": {
+      "file": "normalized/treasury_real_2019_2026.csv",
+      "rows": 1985,
+      "coverage": "2019-01-02..2026-12-09",
+      "git_blob_sha": "e8db637ffcef022b1bd2a1974ae90aa401398a7d"
     }
   },
   "known_revisions": {
@@ -115,7 +158,7 @@
   ],
   "page": {
     "path": "research/tac-chart2/chart2-preview.html",
-    "git_blob_sha": "94a5a6208db31c58113348c68325f53fa1635d4c",
+    "git_blob_sha": "e593241c3a9c6911f085a0ceeb284b52923a9414",
     "features": [
       "long-term yields comparison",
       "equity-real-yield spread view",
@@ -123,8 +166,12 @@
       "Fed Forward P/E and Equity Premium",
       "Fed vintage selector",
       "10Y/20Y/full-range buttons",
-      "mouse-wheel zoom and horizontal drag pan"
-    ]
+      "mouse-wheel zoom and horizontal drag pan",
+      "Fed 2026-11 accessibility-table vintage",
+      "Shiller monthly data through 2026-11 with provisional CPI disclosure",
+      "Treasury real-yield data through 2026-12-09"
+    ],
+    "data_asof": "2026-11"
   },
   "browser_qa": {
     "workflow": ".github/workflows/chart2-preview-browser-qa.yml",
@@ -155,5 +202,59 @@
       "horizontal overflow",
       "wheel zoom and drag pan"
     ]
+  },
+  "refresh_2026_12_10": {
+    "source_hashes": {
+      "shiller_xls": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+      "treasury_xml_2026": "8ab07cb9888584da1cd1b3dddf9299e67b2f04df3fd6a30f598b06058526d5c9",
+      "fed_nov_2026_html": "5a4f7ba08694abbbb6536e44ae331154bb947c8da07d834eecf81302acdba121"
+    },
+    "outputs_sha256": {
+      "long_term_valuation_monthly.csv": "49d676c3c1e0f400528895a44ba241e32d3fcf21002b6e162d96e4fa1d067a48",
+      "shiller_monthly.csv": "6632a9d369c542ba33399997a8f47879d2674d9b33a1f96d3e5a423122c44744",
+      "treasury_real_2019_2026.csv": "e2231f29c0230b4265e87fb6a0d351ff52f19a1fe7b20f3acd5a2fbcda3621a4",
+      "fed_forward_valuation_vintage_2026-11.csv": "44ce9b5c5cd957f09b27cb62da8b90bd6e1078efde1a192f6b35a1c17d5fdd7d",
+      "chart2-preview.html": "ef5264027449e7835691c38d51e13116e56f8d7a0bb7e0e304336a3d74c7d3fe",
+      "test_chart2_preview_browser.py": "ac5026b79dd7c2d6b0b9105301866fcf43425763f3fe9e2628ae4cd25f5ff467",
+      "CHART2_SPEC.md": "ceb9d4045f1ce79c4f7317dadebe4cffeca776bd787091596056905b2c2bd13d",
+      "DATA_BASELINE_QA.md": "e1f7de7eea0501e5fc8d7454f250e378944103b74015cc68c8810e940a7b43f4"
+    },
+    "limitations": [
+      "Shiller 2026-11 CAPE uses estimated November CPI as noted in source XLS; treat as provisional until CPI is finalized.",
+      "December 2026 Shiller observation is partial through Dec 3 and is excluded from complete-month valuation comparison.",
+      "The official Shiller XLS and Treasury XML were downloaded and SHA-256 recorded; raw binary XLS is not committed in this refresh."
+    ],
+    "outputs_git_blob_shas": {
+      "html": "e593241c3a9c6911f085a0ceeb284b52923a9414",
+      "spec": "497a00ab6cae3073d6e281949c5656d5765401eb",
+      "qa": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
+      "shiller": "68c1efc098fce15419cc991a25dd8f06ee7be049",
+      "long": "4f83eae5b110067d93d7678d2461006cfaf87990",
+      "treasury": "e8db637ffcef022b1bd2a1974ae90aa401398a7d",
+      "fed": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1",
+      "test": "ebc5591439e3b81e691695a76d0cf5f7b53a4239"
+    }
+  },
+  "refresh_qa": {
+    "date": "2026-12-10",
+    "status": "local-pass-github-actions-pending",
+    "checks_passed": 98,
+    "checks_failed": 0,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "console_errors": 0,
+    "page_errors": 0,
+    "failed_requests": 0,
+    "script": ".github/scripts/test_chart2_preview_browser.py",
+    "note": "Local Playwright Chromium QA; GitHub Actions pull_request QA remains pending.",
+    "page_blob_sha": "e593241c3a9c6911f085a0ceeb284b52923a9414",
+    "spec_blob_sha": "497a00ab6cae3073d6e281949c5656d5765401eb",
+    "qa_doc_blob_sha": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
+    "script_blob_sha": "ebc5591439e3b81e691695a76d0cf5f7b53a4239",
+    "github_actions_status": "pending pull_request workflow",
+    "github_actions_pr": null
   }
 }
