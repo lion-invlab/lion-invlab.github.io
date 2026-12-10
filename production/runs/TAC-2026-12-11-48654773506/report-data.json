@@ -33,8 +33,8 @@
     },
     {
       "title": "Nscale暫停西維吉尼亞AI資料中心建設，融資成為瓶頸",
-      "source": "MarketScreener / Dow Jones",
-      "url": "https://www.marketscreener.com/news/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries-ce7850d8db8af327",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
       "published_at": "2026-12-10T12:14:00-05:00",
       "published_at_taipei": "2026-12-11T01:14:00+08:00",
       "source_timezone": "America/New_York (EST, UTC-5)",
@@ -46,8 +46,8 @@
     },
     {
       "title": "全球公債殖利率維持多月低位，避險買盤抵銷Fed升息壓力",
-      "source": "FXSAM / Investing.com feed",
-      "url": "https://www.fxsam.com/forecast?item=mf-d9fab22dba77b0d03b91ceb48bfe1984&lang=en&section=brief",
+      "source": "Investing.com / Reuters",
+      "url": "https://www.investing.com/news/forex-news/global-yields-cling-near-multimonth-lows-as-haven-flows-defy-fed-hike-5078455",
       "published_at": "2026-12-10T09:15:39Z",
       "published_at_taipei": "2026-12-10T17:15:39+08:00",
       "source_timezone": "UTC",
@@ -1610,8 +1610,8 @@
           "checked_at": "2026-12-11T06:06:34+08:00"
         },
         {
-          "label": "MarketScreener / Dow Jones｜Nscale融資延遲",
-          "url": "https://www.marketscreener.com/news/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries-ce7850d8db8af327",
+          "label": "Reuters｜Nscale融資延遲",
+          "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
           "status": "VERIFIED",
           "published_at": "2026-12-10T12:14:00-05:00",
           "checked_at": "2026-12-11T06:06:34+08:00"
@@ -1691,8 +1691,8 @@
           "checked_at": "2026-12-11T06:06:34+08:00"
         },
         {
-          "label": "MarketScreener / Dow Jones｜Nscale融資延遲",
-          "url": "https://www.marketscreener.com/news/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries-ce7850d8db8af327",
+          "label": "Reuters｜Nscale融資延遲",
+          "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
           "status": "VERIFIED",
           "published_at": "2026-12-10T12:14:00-05:00",
           "checked_at": "2026-12-11T06:06:34+08:00"
@@ -1780,7 +1780,7 @@
         "title": "Nscale資料中心專案融資延遲",
         "domain": "energy_resources",
         "classification": "corporate_financing_event",
-        "source_url": "https://www.marketscreener.com/news/neocloud-stocks-fall-as-nscale-data-center-delay-fuels-ai-financing-worries-ce7850d8db8af327",
+        "source_url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
         "published_at": "2026-12-10T12:14:00-05:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
         "transmission": "AI基建投資受到資金、土地及電力條件約束，可能延後設備交付與供應商收入認列。"
