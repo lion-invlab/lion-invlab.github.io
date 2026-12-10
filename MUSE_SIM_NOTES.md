@@ -308,3 +308,11 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - 產出驗證：Fed 面板（下次會議／聲明／記者會／最新資料 2026/12/10、Fed 12/09 聲明連結）全數正確、舊值 0 處；盈餘健康度完整渲染新 FactSet 數據、舊 11/20 與 17.1 全檔 0 處；FedWatch 維持 28.5%／升息 71.5%；5/5 已公布卡仍無重複明細列；深圳連結仍 szse-component；連結 44/44；「待核實」仍 21 處（與 Run 13/14 相同）；無 DIAGNOSTIC 字串。
 - main preview 交付：`preview/main/2026-12-10-review-muse.html`（僅此一檔；main `index.html` SHA 仍為 `86fba1…`）。預覽網址：https://lion-invlab.github.io/preview/main/2026-12-10-review-muse.html 。此為使用者要求的預覽副本，非正式發布；正式發布仍須使用者明確核准特定日期與版本再手動提交。
 - 狀態：Stage 2／3／4／5 皆 PASS；整體 PASS（模擬審核就緒；Stage 6 仍 NOT_APPLICABLE）。
+
+## 21. 總結／📌評論／深度解析重寫與 Builder 重跑（Run 16，2026-12-10，使用者 16:29 回饋；僅 MUSE 分支；main preview 交付）
+
+- 使用者 2026-12-10 16:29 台北回饋：總結和📌評論、深度解析等區應依 Work Rule 規範撰寫；文章盡量不要再贅述漲跌幅，應指出造成市場漲跌的主因、該如何應對，不要太曖昧的官話（例如「之後再觀察……」），讀者看了要有方向。使用者於 16:40 台北明確同意「同意」執行 Run 16（同意前主代理已說明本次工作階段被標示未通過執行風險檢查、16:34 的同意不能直接套用）。
+- WR 依據：MASTER_WR §6（策略必須有行動、觸發條件、風險、失效條件；事實、推論、情境與策略分開）；STAGE_4_NEWS_ANALYSIS.md（總結小卡 30 秒掌握主軸、核心矛盾、主要風險及明確立場，避免逐項抄行情；建議必須具體回答先做什麼、優先降低何種風險、何種條件分批加碼、何種情況重新防禦及失效條件；每項重大判斷說明傳導機制、受影響資產、定價及投資動作）。全 repo 搜尋後沒有 WR 明文禁用詞彙表，禁用檢查清單是本次回饋的新增寫作標準，是否寫回 WR 留待使用者決定，本次未改 WR。
+- 重寫（run16-prep.md §4 全文，逐字套用）：新標題「Fed 升息一碼，市場交易的是明年再升兩次」（21 字）；summary_points、outlook、五層文章、sentiment、observations、core_observation_points、market_comments 全部改為「事實／推論／應對」三節；漲跌幅只留在數字本身就是事件處或判讀線；每個條件句配觸發數值與具體動作（CPI 核心 MoM ≤0.2% → 分批加碼，≥0.3% → 重新防禦）。修正三處成因錯誤：亞股「受 Fed 鷹派路徑壓抑」是時序錯誤（亞股 12/9 收盤在 Fed 決議之前），重寫明寫成因未建立、不臆測；金銀「反映避險需求」無證據，重寫分開期金收盤與現貨金決議後回吐至約 3,720 美元兩個口徑；「市場交易的是 2027 年利率路徑」是推論被寫成事實，重寫標示為推論並給失效條件（1 月 FedWatch 升息機率跌破 50%）。另刪 summary 過時的 WR 7a 句。唯一機械調整：prep §4.7 的 core_observation_points 文字以標籤前綴開頭，但 label 是獨立欄位且 Builder 渲染 heading＋text，保留前綴會印兩次標籤，故僅從 text 剝除該前綴，其餘逐字不變。
+- BLS 補核：macro 段生產力句已補核通過——BLS「Productivity and Costs, Third Quarter 2026, Revised」（USDL 26-1763，2026-12-08 08:30 a.m. ET），非農生產力 +4.9%、單位勞動成本 -2.0%，來源已加入 market_analysis_sources.macro，該句保留。
+- Builder：MUSE 副本 blob `0a0be324…`，**未修改**。Run 16 產出 381,575 bytes，17/17 section，`review_ready: true`，sha256 `1b1e3f20672e6331aa7f51bbc33380fe0996670b99fef14ad9d944e31a57ac7a`（兩次執行一致）。禁用檢查在重寫文字中零命中；殘留一處「美元指數升破 105」在新聞第 07 則 Kitco 摘要內文（有來源連結的來源新聞摘要，自 Run 15 即存在，非 §4 重寫範圍，故未擅自改動）。FedWatch 維持 28.5%／升息 71.5%、已公布卡無重複明細、深圳連結已修、44/44 連結、「待核實」21 處不變。Stage 2／3／4／5 皆 PASS，整體 PASS。

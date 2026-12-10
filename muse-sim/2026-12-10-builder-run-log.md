@@ -349,3 +349,28 @@
   - 誠實限制：Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。Summary 內文仍有一句「頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike」——該句描述 Investing.com 頁面在擷取當下的狀態，仍屬實；hold/hike 對應關係來自已核實的 FOMC 官方聲明。
 - main preview 交付：`preview/main/2026-12-10-review-muse.html`（僅此一檔；main `index.html` SHA 仍為 `86fba1…`）。預覽網址：https://lion-invlab.github.io/preview/main/2026-12-10-review-muse.html 。此為使用者要求的預覽副本，非正式發布；正式發布仍須使用者明確核准特定日期與版本再手動提交。
 - 狀態：Stage 2／3／4／5 皆 PASS；整體 PASS（模擬審核就緒；Stage 6 仍 NOT_APPLICABLE）。
+
+## Run 16 — 總結／📌評論／深度解析重寫（2026-12-10 16:40 台北）
+
+- 依據：使用者 2026-12-10 16:29 台北回饋：總結和📌評論、深度解析等區應依 Work Rule 規範撰寫；文章盡量不要再贅述漲跌幅，應指出造成市場漲跌的主因、該如何應對，不要太曖昧的官話（例如「之後再觀察……」），讀者看了要有方向。使用者於 16:40 台北明確同意「同意」執行 Run 16。同意前主代理已說明本次工作階段被標示未通過執行風險檢查、16:34 的同意不能直接套用。同意範圍：只改 MUSE 分支的編輯資料（run16-prep.md §4 全文，macro 段補 BLS 來源）與其衍生的 builder-input／qa／run-log／notes；以未修改的 MUSE Builder（blob `0a0be324…`）在本地測試倉庫重跑 Run 16，產出只寫回 MUSE 分支；推送 MUSE 提交與 main 僅 `preview/main/2026-12-10-review-muse.html` 一檔；不動 main index.html、history、templates、main Builder 或其他 main 檔案；不做正式發布。
+- 執行風險檢查註記：本次 clone／測試倉庫內容在工具結果交付時亦被標示未通過執行風險檢查。本次執行是依據使用者在知悉風險檢查後給出的新明確同意進行，非代理自行通融；執行範圍限於上述同意內容。
+- WR 依據（run16-prep.md §1）：MASTER_WR §6（策略必須有行動、觸發條件、風險、失效條件；事實、推論、情境與策略分開）；STAGE_4_NEWS_ANALYSIS.md（總結小卡 30 秒掌握主軸、核心矛盾、主要風險及明確立場，避免逐項抄行情；建議必須具體回答先做什麼、優先降低何種風險、何種條件分批加碼、何種情況重新防禦及失效條件；每項重大判斷說明傳導機制、受影響資產、定價及投資動作；FedWatch 須在總結／宏觀／策略一致呈現現行區間、下次會議日期、機率及市場主定價對殖利率、美元、股市估值的傳導）。誠實記錄：全 repo 搜尋後沒有 WR 明文禁用詞彙表，禁用檢查清單是本次回饋的新增寫作標準，是否寫回 WR 留待使用者決定，本次未改 WR。
+- 重寫內容（run16-prep.md §4 全文，逐字套用；唯一機械調整見下）：新標題「Fed 升息一碼，市場交易的是明年再升兩次」（21 字）；summary_points 3 則、outlook、五層 market_analysis、sentiment、observations、core_observation_points 5 則、market_comments 8 組，全部改為「事實／推論／應對」三節；漲跌幅只留在數字本身就是事件處（FedWatch 機率、點陣圖、CPI 共識）或判讀線（殖利率、關鍵價位）；每個條件句配觸發數值與具體動作（今晚 21:30 CPI 核心 MoM ≤0.2% → 分批加碼，須同時滿足 10Y 守住 4.937% 下方、漲勢擴散至金融與中小型股；≥0.3% → 重新防禦）。判讀線統一：2Y 4.780%、10Y 4.937%、標普樞紐 7,234.30、SOX 樞紐 9,109.97、羅素樞紐 2,725.53、Brent 90 美元、FedWatch 升息 71.5%。機械調整：prep §4.7 的 core_observation_points 文字以標籤前綴開頭（如「第一｜資料紀律：……」），但 label 是獨立欄位且 Builder 渲染 heading＋text，保留前綴會印兩次標籤，故僅從 text 剝除該前綴，其餘內容逐字不變。
+- 修正的三處成因錯誤：(1) 亞股「受 Fed 鷹派路徑壓抑」是時序錯誤（亞股 12/9 收盤在 Fed 決議台北 12/10 03:00 之前），重寫明寫成因在已核實證據中未建立、不臆測；(2) 金銀「反映避險需求」無證據，重寫分開期金收盤（3,847.50）與現貨金決議後回吐至約 3,720 美元兩個口徑；(3) 「市場交易的是 2027 年利率路徑」是推論被寫成事實，重寫標示為推論並給失效條件（1 月 FedWatch 升息機率跌破 50% 則失效）。另刪 summary 第 0 則過時的 WR 7a 句（現行區間已核實，hold 28.5%／升息 71.5% 對應關係已確立）；不採用 Kitco「美元指數升破 105」（與已核實收盤 104.314 衝突）。
+- BLS 補核：macro 段生產力句（Q3 非農生產力季增年率 4.9%、單位勞動成本季減年率 2.0%）已補核通過——BLS「Productivity and Costs, Third Quarter 2026, Revised」（USDL 26-1763，2026-12-08 08:30 a.m. ET），來源 https://www.bls.gov/news.release/prod2.nr0.htm 已加入 market_analysis_sources.macro（第 4 條），該句保留。
+- Builder：MUSE 副本，blob `0a0be324…`，**未修改**。母版 `ff051c…`。Harness：main depth-1 clone（HEAD `3f5350c`，分支 main；沿用 Run 13 測試倉庫，其 build_review_html.py 已是 MUSE 副本 blob `0a0be324…`，執行前以 `git hash-object` 再驗），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`，`--key-levels-live` 沿用 Run 11 信封。
+- 輸入：以 adapter 正式重產生（honest，無 diagnostic），adapter log 無 GAP；與 Run 15 輸入逐值比對，差異僅上述編輯欄位＋macro 來源 3→4（BLS）；`run_metadata.main_commit_sha` = `3f5350c…`（完整 SHA）；fedwatch `current_target_range: "4.00 - 4.25%"`，hold 28.5%／hike 71.5%；`review_ready_blockers: []`。行事曆 main 3f5350c／W50 blob `b0bd7b72…`（READ_ONLY）。
+- 結果：**成功，exit 0**（同一指令執行兩次取完整回執，第二次輸出一致，sha256 相同 `1b1e3f20672e6331aa7f51bbc33380fe0996670b99fef14ad9d944e31a57ac7a`）。產出 381,575 bytes（Run 15 為 376,302 bytes），17/17 section 全數更新，`review_ready: true`，builder_sha `0a0be324…`、master_sha `ff051c…`、fixture_sha `ed0b644c…`、calendar main 3f5350c／W50 `b0bd7b72…`。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 新標題與重寫全文在場；五層文章順序不變，每層含事實／推論／應對；策略層含先做什麼／分批加碼條件／重新防禦條件／失效條件／三情境；「推論」在渲染文字中出現 9 次。
+  - 禁用檢查：重寫的編輯文字中「之後再觀察」「持續關注」「靜待」「密切關注」「值得追蹤」「須留意後續」「有待觀察」「仍需觀察」「可能面臨」「才有條件確認」「避險需求」「受 Fed 鷹派路徑壓抑」「美元指數升破 105」「頁面未以獨立欄位標示現行區間」「實際公布後再與共識比較」皆為 0 處。
+  - 殘留一處「美元指數升破 105」：在新聞第 07 則 Kitco 摘要內文（有來源連結與時間戳的來源新聞摘要），自 Run 15 即存在，非 §4 重寫範圍（prep §2.4：不採用於重寫），故未擅自改動新聞資料；已核實的 12/9 收盤仍為 104.314（DX 期貨 Mar 27 口徑）。
+  - FedWatch 雙卡仍顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」；Fed 面板仍為下次會議 2027/01/26–01/27、聲明 2027/01/28 03:00、記者會 01/28 03:30、Fed官方最新資料 2026/12/10；舊值 2026/10/29 全檔 0 處。
+  - 盈餘健康度仍為 FactSet 2026/12/04 快照（99% 已公布、85%/75%、混合 +33.4%/+14.8%、EPS 超預期 +3.1%、Forward P/E 17.5）；舊 2026/11/20 全檔 0 處。
+  - 5/5 已公布卡仍無「EPS 預估／實際」「營收預估／實際」明細列；全檔各剩 5 處，皆在待公布卡（AVGO/ADBE/CIEN/COST/PL），刻意保留。
+  - 深圳連結仍為 szse-component，全檔 shenzhen-composite 0 處。
+  - 連結核對：**44/44 品項**（44 項 source_url 全數在場為 href；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。44 項 display 值、五項關鍵價位中樞（50,622.07／7,234.30／23,965.93／9,109.97／2,725.53）全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。
+  - 「待核實」共 21 處（與 Run 13/14/15 相同）：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡「比較口徑／額外說明待核實」註記 15 處（每卡 3 處）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區、FedWatch 區、盈餘健康度區為 0 處。
+  - 誠實限制：Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。
+- main preview 交付：`preview/main/2026-12-10-review-muse.html`（僅此一檔；main `index.html` SHA 仍為 `86fba1…`）。預覽網址：https://lion-invlab.github.io/preview/main/2026-12-10-review-muse.html 。此為使用者要求的預覽副本，非正式發布；正式發布仍須使用者明確核准特定日期與版本再手動提交。
+- 狀態：Stage 2／3／4／5 皆 PASS；整體 PASS（模擬審核就緒；Stage 6 仍 NOT_APPLICABLE）。

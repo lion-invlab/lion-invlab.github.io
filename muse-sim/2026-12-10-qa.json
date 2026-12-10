@@ -930,6 +930,58 @@
     "pending_count": "「待核實」共 21 處，與 Run 13/14 相同：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區、FedWatch 區、盈餘健康度區為 0 處。無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。",
     "honest_limits": "Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。Summary 內文仍有一句「頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike」——該句描述 Investing.com 頁面在擷取當下的狀態，仍屬實；hold/hike 對應關係來自已核實的 FOMC 官方聲明。"
    }
+  },
+  "rerun_16_editorial_rewrite_2026_12_10": {
+   "date": "2026-12-10",
+   "time_taipei": "16:40",
+   "consent": "User explicitly consented in chat 2026-12-10 16:40 Asia/Taipei (\"同意\") to execute Run 16, AFTER being told this Run 16 session's local test repo was flagged by an execution-risk check and that the 16:34 consent cannot be reused. Consent scope as told to the user: edit ONLY MUSE branch editorial data (run16-prep.md section 4 full replacement text, macro section adds the BLS source) and its derived builder-input/qa/run-log/notes; re-run the UNMODIFIED MUSE Builder copy (blob 0a0be32465aa0d31244f5a98d495c9a1c2e66243) in a local test repo, output only to MUSE branch; push the MUSE commit and the single main preview file preview/main/2026-12-10-review-muse.html; do NOT touch main index.html, history, templates, main Builder, or any other main file; no formal publication.",
+   "execution_risk_note": "This session's test-repo content was flagged by a runtime execution-risk check. Proceeded only on the user's fresh explicit consent given after the parent explained the flag. No exception was taken on the agent's own judgement.",
+   "muse_builder": {
+    "blob": "0a0be32465aa0d31244f5a98d495c9a1c2e66243",
+    "modified": false,
+    "path_on_muse": "production/runner/build_review_html.py"
+   },
+   "editorial_rewrite": {
+    "source": "workspace/run16-prep.md section 4 (verbatim), per user feedback 2026-12-10 16:29 Taipei",
+    "wr_basis": "MASTER_WR section 6 (strategy needs action, trigger, risk, invalidation; facts/inference/scenarios/strategy separated); STAGE_4_NEWS_ANALYSIS.md (summary card: 30-second grasp of main theme, core contradiction, main risks, clear stance; avoid copying market data item by item; recommendations must answer what to do first, which risk to reduce first, under what conditions to add in tranches, when to re-defend, and invalidation conditions; every major judgement states transmission mechanism, affected assets, pricing, and investment action; FedWatch must present current range, next meeting date, probabilities consistently plus market pricing and its transmission to yields, USD, equity valuations). No WR banned-word list exists in the repo; the banned check is this run's checklist, not a WR rule.",
+    "fields_replaced": [
+     "summary_title (21 chars)",
+     "summary_points (3)",
+     "outlook",
+     "market_analysis (5 layers)",
+     "sentiment",
+     "observations",
+     "core_observation_points (5)",
+     "market_comments (global_markets 3 + sectors/bonds/fx/energy/metals)"
+    ],
+    "fixes": [
+     "Removed % restatements: market_comments global_markets had 18 %, sectors 10 %; summary_points[1][2] were quote lists. % now only where the number IS the event (FedWatch probabilities, dot plot, CPI consensus) or a judgement line (yields, key levels).",
+     "Removed 8 vague phrases (prep section 2.3); every conditional now pairs a trigger value with a concrete action (CPI core MoM <=0.2% -> add in tranches if 10Y below 4.937% and broadening to financials/small caps; >=0.3% -> re-defend).",
+     "Fixed 3 causal errors: (1) Asia stocks 'suppressed by Fed hawkish path' was a timing error (Asia closed Dec 9 before the Dec 9 Fed decision at Taipei Dec 10 03:00); rewrite states the cause is not established in verified evidence, no speculation. (2) Gold/silver 'safe-haven demand' unsupported; rewrite splits futures close (gold 3,847.50) from spot gold giving back to ~$3,720 after the decision. (3) 'Market is trading the 2027 rate path' was inference written as fact; now labelled 推論 with invalidation condition (Jan FedWatch hike probability below 50%).",
+     "Deleted the outdated WR 7a sentence in summary point 0 ('page does not show current range'); current range 4.00%-4.25% verified by FOMC statement, hold 28.5% / hike 71.5% mapping established.",
+     "BLS source added to market_analysis_sources.macro: BLS 'Productivity and Costs, Third Quarter 2026, Revised' (USDL 26-1763, released 2026-12-08 08:30 a.m. ET), nonfarm productivity +4.9% annualized, unit labor costs -2.0% annualized, https://www.bls.gov/news.release/prod2.nr0.htm. Verified by web search during execution; the macro productivity sentence is kept.",
+     "Mechanical note: prep section 4.7 core_observation_points texts begin with their label prefix (e.g. '第一｜資料紀律：...'); the label is a separate field and the Builder renders heading + text, so the prefix was stripped from the text only to avoid printing the label twice. Content otherwise verbatim."
+    ],
+    "harness": "main depth-1 clone HEAD 3f5350c (branch main; reused the Run 13 test repo, whose build_review_html.py was already the MUSE copy blob 0a0be324, re-verified with git hash-object before running), Python 3.12.3 + bs4 4.15.0 + lxml, --candidate-test-output, --key-levels-live reusing the Run 11 envelope.",
+    "input": "Regenerated honestly by builder-adapter.py (no diagnostic). Diff vs Run 15 input: ONLY the editorial fields above plus market_analysis.macro sources 3 -> 4 (BLS added). review_ready_blockers: []. Fixture sha (new input): 2204351e6be4 (first 12).",
+    "result": "exit 0, run twice, outputs identical sha256 1b1e3f20672e6331aa7f51bbc33380fe0996670b99fef14ad9d944e31a57ac7a. Output 381,575 bytes (Run 15: 376,302). 17/17 sections updated, review_ready: true, builder_sha 0a0be324..., master_sha ff051c..., fixture_sha ed0b644c..., calendar main 3f5350c / W50 b0bd7b72... (READ_ONLY).",
+    "verification": {
+     "new_summary_title": "Fed 升息一碼，市場交易的是明年再升兩次 (21 chars) present",
+     "fact_inference_action_sections": "present in all five layers and summary points; 推論 appears 9 times in rendered text",
+     "banned_check": "Zero hits in the rewritten editorial text for: 之後再觀察/持續關注/靜待/密切關注/值得追蹤/須留意後續/有待觀察/仍需觀察/可能面臨/才有條件確認/避險需求/受 Fed 鷹派路徑壓抑/美元指數升破 105/頁面未以獨立欄位標示現行區間/實際公布後再與共識比較",
+     "residual_banned_phrase": "One remaining occurrence of '美元指數升破 105' in the whole HTML: news item 07, a Kitco article summary (attributed source news with link and timestamp), pre-existing since Run 15. It was not part of the section 4 rewrite scope (prep section 2.4: '不採用於重寫'), so it was left as-is and is flagged here rather than silently edited. The verified Dec 9 close remains 104.314 (DX futures Mar 27).",
+     "fedwatch": "hold 28.5% / hike 71.5% unchanged; Fed cards still next meeting 2027/01/26-01/27, statement 2027/01/28 03:00 Taipei, press conf 01/28 03:30, Fed latest data 2026/12/10; old 2026/10/29 zero occurrences",
+     "factset": "Dec 4, 2026 report intact: 99% reported, EPS beat 85%, revenue beat 75%, blended +33.4%/+14.8%, EPS surprise +3.1%, Forward P/E 17.5; old 2026/11/20 zero occurrences",
+     "released_earnings_cards": "5/5 still without EPS 預估／實際 / 營收預估／實際 detail rows; each string remains 5 times in the file, all in pending cards (AVGO/ADBE/CIEN/COST/PL), intentionally kept",
+     "shenzhen": "szse-component present, shenzhen-composite 0",
+     "links": "44/44 market items: all 44 source_url values present as href; Fear & Greed links https://edition.cnn.com/markets/fear-and-greed; no http:// investing.com links",
+     "key_levels": "pivots 50,622.07 / 7,234.30 / 23,965.93 / 9,109.97 / 2,725.53 all present",
+     "pending_verification": "21 places, same as Run 15: calendar 1 (FOMC press conference card), 5 pending earnings release times, 15 released-card comparison-calibre notes. '｜None' still 5 (pending earnings cards only). No DIAGNOSTIC strings; no 2026-11-25; '10/27' only 1 CSS comment.",
+     "honest_limits": "No real-browser visual regression (DOM/structure/value/link checks only). Weekday mother template has no independent clickable stock-reaction link field; stock reaction is text only."
+    },
+    "stage5_status": "PASS",
+    "overall_status": "PASS (simulation review-ready; Stage 6 NOT_APPLICABLE; main preview is user-requested preview delivery, not formal publication)"
+   }
   }
  },
  "stage3_fix_2026_12_10": {
