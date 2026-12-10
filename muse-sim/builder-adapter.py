@@ -589,6 +589,25 @@ def build(diagnostic=False):
             break
     if remaining_gaps:
         log.append(f"REMAINING GAPS: {sorted(set(remaining_gaps))}")
+    # Run 15 (2026-12-10): earnings_health override. The template skeleton
+    # (main production/config/report-data-template.json) still carries the
+    # 2026/11/20 FactSet snapshot; the adapter has no earnings_health logic,
+    # so the template value would survive every regeneration. If a MUSE
+    # earnings-health JSON exists next to this adapter (muse-sim checkout)
+    # or in the staging dir (MUSE), override d["earnings_health"] with it.
+    # The file is the verified FactSet Earnings Insight 2026/12/04 snapshot
+    # (Q3 99% reported, EPS beat 85%, revenue beat 75%, blended +33.4%/+14.8%,
+    # Forward P/E 17.5x). revenue_surprise is deliberately absent in that
+    # file: the 12/04 report did not verify it; do not reuse the 11/20 +2.2%.
+    _eh_candidates = [Path(__file__).resolve().parent / "2026-12-10-earnings-health.json",
+                      MUSE / "2026-12-10-earnings-health.json"]
+    _eh_path = next((p for p in _eh_candidates if p.is_file()), None)
+    if _eh_path is not None:
+        d["earnings_health"] = json.load(open(_eh_path, encoding="utf-8"))
+        log.append(f"EARNINGS_HEALTH: overridden from {_eh_path} "
+                   f"({d['earnings_health'].get('source')}; as_of {d['earnings_health'].get('as_of_date')})")
+    else:
+        log.append("EARNINGS_HEALTH: no MUSE override file found; template snapshot kept (STALE 11/20)")
     # HK re-read resolved 2026-12-10 (Stage 4 item 7 done): no review_ready_blockers
     # from energy/metals. The Builder itself has still not run (see pending_items).
     d["review_ready_blockers"] = []

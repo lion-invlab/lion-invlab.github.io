@@ -508,7 +508,8 @@
   "已解決（2026-12-10 Stage 3，main W50 修復後重讀）：W50 由使用者授權一次性修復 （main commit bc39a57，僅改 data/calendar/weeks/2026-W50.json 一檔，新 blob 0e72c857…，updated 2026-12-10T13:09:40+08:00；index.html SHA 仍為 86fba1…，未發布未部署）。日本 Q3 GDP 修正值（實質季減 0.2%、年化 -0.8%）與加拿大央行（升息 25bps 至 2.75%）由 upcoming 改 released 並補 previous／forecast／actual；美國 Q3 生產力 released（+4.9%）、FOMC released（升息至 4.00%–4.25%）；CPI 維持 upcoming（2026-12-10 21:30 台北發布）並補 Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY；5 家已公布財報（TOL $4.11／$3,634M、AZO $37.51／$4,961.5M、SNPS GAAP $0.84／$2,612M、CASY $5.95／$5,879.075M、LULU $1.74／$2,343.4M）補 actuals，皆有官方新聞稿／SEC 8-K 來源；經濟 forecast_available 0→3、released 3→5，財報 actual_values_complete 0→5。PIT 共識維持 0（四級來源皆不可讀／無資料且數字分歧，依規則不採用、不判定 Beat／Miss／Inline）。檔案 status 維持 incomplete 是正確狀態：本週尚未結束（CPI 今晚、AVGO／ADBE／CIEN 12/10、COST／PL 12/11 待公布），W49 週結束後同樣是 incomplete。判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示，Stage 3 依此準則改為 PASS。CPI 實際值與 12/10–12/11 財報 actuals 待次日 04:35 寫入者回填，不屬本份早報的缺口。",
   "已解決（2026-12-10 Run 12，修復後 W50 重跑）：Builder 版「待核實」由 72 降至 33——行事曆 1 處（FOMC 記者會卡：非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；current_target_range 依 WR 7a 保持 null）；44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡），已公布 5 家的卡片已正常顯示名稱。連結核對（Run 12 重新核對）：44/44 品項名稱皆為可點擊連結，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https。",
   "已解決（2026-12-10 Run 13，MUSE 專屬 Builder fd5ca978…）：5 家已公布財報卡已按 KKR 截圖格式渲染（EPS／營收雙框、實際 vs 預期、優於／低於／符合預期徽章、財報判讀、股價首日反應、來源）；深圳亞洲來源連結已改為深證成指（全檔 shenzhen-composite 0 處）；「待核實」由 33 處降至 21 處——FOMC 記者會卡 1 處（非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處，Zacks 不在 TAC 四級快照 map 內之揭露，與 KKR 截圖先例相同，非缺陷）；「｜None」仍 5 處，僅 5 家待公布財報卡。審核版已交付 main preview/main/2026-12-10-review-muse.html（僅此一檔）。",
-  "已解決（2026-12-10 Run 14，使用者 15:05 截圖畫叉指示）：已公布財報卡重複的「EPS 預估／實際」與「營收預估／實際」兩段明細已移除——僅改 MUSE Builder 副本（新 blob 02e60714…），update_published_earnings_detail_fields() 的 EPS／營收分支改為 decompose 該 detail-field div，weekday_labels 驗證集同步移除兩標籤；上方 EPS／營收雙框、徽章、財報判讀、股價反應與來源皆保留。5/5 已公布卡驗證通過；待公布／今日公布卡（AVGO／ADBE／CIEN／COST／PL）的同名列為唯一預期值來源，非重複，故保留。「待核實」仍 21 處（與 Run 13 相同）。"
+  "已解決（2026-12-10 Run 14，使用者 15:05 截圖畫叉指示）：已公布財報卡重複的「EPS 預估／實際」與「營收預估／實際」兩段明細已移除——僅改 MUSE Builder 副本（新 blob 02e60714…），update_published_earnings_detail_fields() 的 EPS／營收分支改為 decompose 該 detail-field div，weekday_labels 驗證集同步移除兩標籤；上方 EPS／營收雙框、徽章、財報判讀、股價反應與來源皆保留。5/5 已公布卡驗證通過；待公布／今日公布卡（AVGO／ADBE／CIEN／COST／PL）的同名列為唯一預期值來源，非重複，故保留。「待核實」仍 21 處（與 Run 13 相同）。",
+  "已解決（2026-12-10 Run 15，使用者 15:54 截圖回饋）：Fed 面板改為下一次會議（FOMC 會議 2027/01/26–01/27、政策聲明 2027/01/28 03:00 台北、記者會 01/28（四）03:30 台北，Fed 官方日曆核實；聲明來源連結改為 Fed 12/09 官方聲明）；「Fed官方最新資料」改為 2026/12/10（12/09 聲明的台北日期）；盈餘健康度換為 FactSet Earnings Insight 2026/12/04 新報告（Q3 99% 已公布、EPS 優於預期 85%、營收 75%、混合 +33.4%/+14.8%、EPS 超預期 +3.1%、Forward P/E 17.5 倍）。僅改 MUSE Builder 副本（新 blob 0a0be32…）與 MUSE adapter（earnings_health 覆寫機制）。「待核實」仍 21 處。"
  ],
  "wr_update": {
   "updated_at_taipei": "2026-12-10",
@@ -880,6 +881,54 @@
     "links": "44/44 品項名稱皆為可點擊連結（35 項名稱精確比對＋9 項名稱寫法差異逐一核對：日經 225、STI、WTI／Brent／黃金／白銀、VIX、MOVE、Fear & Greed；44 項 source_url 全數在場為 href；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。",
     "pending_count": "「待核實」共 21 處，與 Run 13 相同（重複明細列本身不含「待核實」，故移除後計數不變）：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處，Zacks 不在 TAC 四級快照 map 內之揭露，與 KKR 截圖先例相同，非缺陷）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區為 0 處。",
     "other": "44 項 display 值、5 項關鍵價位中樞（50,622.07／7,234.30／23,965.93／9,109.97／2,725.53）全數在場；無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。"
+   }
+  },
+  "rerun_15_fed_factset_2026_12_10": {
+   "date": "2026-12-10",
+   "time_taipei": "16:10",
+   "consent": "User explicitly consented in chat 2026-12-10 16:10 Asia/Taipei (\"同意\") to execute Run 15, after being told this session was flagged by an execution-risk check and that the 15:09 Run 14 consent cannot be reused. Consent scope as told to the user: edit ONLY the MUSE Builder copy (Fed 5 fixes) and the MUSE adapter (FactSet earnings_health override); run the modified MUSE Builder copy in a local test repo, output only to MUSE branch; push MUSE files and the single main preview file preview/main/2026-12-10-review-muse.html; do NOT touch main index.html, history, templates, main Builder, or any other main file; no formal publication.",
+   "execution_risk_note": "This session's test-repo content was flagged by a runtime execution-risk check. Proceeded only on the user's fresh explicit consent given after the parent explained the flag. No exception was taken on the agent's own judgement.",
+   "muse_builder": {
+    "previous_blob": "02e607146790ce5733c8a6f449b2ac1a29646b5d",
+    "new_blob": "0a0be32465aa0d31244f5a98d495c9a1c2e66243",
+    "path_on_muse": "production/runner/build_review_html.py",
+    "change": "Fed panel, 5 edits in the #fed block (~lines 3033-3058): (1) FOMC meeting card 2026/12/08-12/09 -> 2027/01/26-01/27 (next meeting, Fed official calendar fomccalendars.htm, last update Dec 09, 2026); (2) policy statement card 2026/12/10 03:30 -> 2027/01/28 03:00 (Jan 27, 2027 2:00 p.m. ET, decision day; the old 03:30 was the press-conference time mistaken for the statement time); (3) Fed-official-latest-data label 2026/10/29 -> 2026/12/10 (Taipei date of the Dec 9, 2026 statement, same convention as Oct 28 statement -> Oct 29 Taipei); (4) Fed source list 10/28 official statement link -> https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm (Fed 12/09官方聲明); (5) press-conference card .fc-fomc-observation b: new override 01/28（四）03:30 (Jan 27, 2027 2:30 p.m. ET), replacing the mother-template residual 10/29（四）02:30 and the Preserve comment. Dark card 4.00 - 4.25% unchanged (Dec 9 decision). Not main's approved Builder blob; main governance approval does not cover it. Main Builder untouched.",
+    "mother_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d"
+   },
+   "adapter_earnings_health": {
+    "change": "New MUSE file muse-sim/2026-12-10-earnings-health.json (FactSet Earnings Insight 2026/12/04) + builder-adapter.py override: in build(), just before return, if the JSON exists next to the adapter (muse-sim checkout) or in the staging dir (MUSE), d['earnings_health'] is replaced with it and the source is logged; otherwise the template snapshot is kept and logged STALE. Reason: the adapter deep-copies main production/config/report-data-template.json, which still carries the 2026/11/20 FactSet snapshot, and the adapter had no earnings_health logic, so editing builder-input.json alone would be overwritten on the next regeneration.",
+    "new_object_source": "FactSet｜S&P 500 Earnings Insight（2026/12/04）, John Butters, https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf",
+    "figures": "Q3 2026, 99% reported; EPS beat 85%, revenue beat 75%; blended EPS +33.4% / revenue +14.8%; EPS surprise +3.1% (smallest since end-2022; 5-yr avg 7.5%, 10-yr avg 8.0%); Forward 12M P/E 17.5 (5-yr avg 19.7 corrected from 19.8, 10-yr avg 19.1); Q4 est EPS +29.5% / revenue +14.5%; CY26 EPS +34.4% / revenue +13.7%; CY27 EPS +16.5% / revenue +10.0%; Q4 net margin est 15.0% (Q3 actual 15.1%, year-ago 13.3%, 5-yr avg 12.6%); Mag 7 EPS +27.0% / other 493 +34.7% (kept with source-limitation note: not restated in the 12/04 text, repeated from secondary sources citing FactSet). revenue_surprise deliberately NOT included: the 12/04 report did not verify it; the 11/20 +2.2% was not reused."
+   },
+   "harness": "main depth-1 clone HEAD 3f5350c (branch main; fresh clone attempt was abandoned after 150s+ with no output and the Run 13 testrepo at the same HEAD was reused instead), Python 3.12.3 + bs4 4.15.0 + lxml (venv from builder-run8), modified MUSE Builder copy placed at production/runner/build_review_html.py in the local test repo only, --candidate-test-output, --key-levels-live muse-sim/2026-12-10-key-levels-live.json (Run 11 envelope).",
+   "input": {
+    "fixture_sha": "f6bd25efedba632a2f26ebc517bcdb3de743b372",
+    "fixture_sha_note": "git blob SHA of the regenerated muse-sim/2026-12-10-builder-input.json (adapter run with full main_commit_sha 3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b). Diff vs Run 14 input: ONLY earnings_health (new FactSet 12/04 object); all other values/links/timestamps identical.",
+    "run_metadata_main_commit_sha": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b",
+    "review_ready_blockers": []
+   },
+   "result": {
+    "exit_code": 0,
+    "runs": 2,
+    "sha256_identical": "fb7211a9aa45701031bb6b8e78a169f9ebcc8e16f9e655bf30f4d2a223f13d32",
+    "output_bytes": 376302,
+    "sections_updated": 17,
+    "review_ready": true,
+    "builder_sha": "0a0be32465aa0d31244f5a98d495c9a1c2e66243",
+    "master_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+    "fixture_sha": "f6bd25efedba632a2f26ebc517bcdb3de743b372",
+    "calendar_main": "3f5350c",
+    "calendar_w50_blob": "b0bd7b72a63f4317735aeb1a46d5257fe51eb2b3"
+   },
+   "verification": {
+    "fed_cards": "FOMC 會議 2027/01/26–01/27; 政策聲明（台灣時間）2027/01/28 03:00; 記者會（台灣時間）01/28（四）03:30; dark card 4.00 - 4.25% with Fed官方最新資料：2026/12/10. Old values gone: 2026/12/08–12/09, 10/29（四）02:30, Fed官方最新資料：2026/10/29, monetary20261028a.htm link. New Fed 12/09 statement link present.",
+    "factset": "盈餘健康度 section renders the new FactSet 2026/12/04 snapshot: source + as_of 2026-12-04, Q3 2026, 99% reported, blended +33.4%/+14.8%, EPS beat 85% (5-yr 78% / 10-yr 77%), revenue beat 75% (70%/68%), EPS surprise +3.1% (5-yr 7.5% / 10-yr 8.0%), Forward 12M P/E 17.5 (5-yr 19.7 / 10-yr 19.1), Mag 7 +27.0% / other 493 +34.7%, Q4 est +29.5%/+14.5%, full new interpretation. Old 2026/11/20 and forward P/E 17.1 gone. revenue_surprise not rendered (omitted by design).",
+    "fedwatch": "雙卡仍顯示「維持不變 28.5% / 4.00 - 4.25%」與「升息 71.5% / 4.25 - 4.50%」；FedWatch 區「待核實」0 處。",
+    "released_cards": "5/5 released cards (TOL/AZO/SNPS/CASY/LULU) still contain no \"EPS 預估／實際\" or \"營收預估／實際\" detail rows (Run 14 fix intact). The 5 remaining occurrences of each label are in the UPCOMING cards (AVGO/ADBE/CIEN/COST/PL), deliberately kept.",
+    "shenzhen": "亞洲來源清單 Shenzhen 連至 szse-component-historical-data；全檔 shenzhen-composite 0 處，szse-component 3 處。",
+    "links": "44/44 品項名稱皆為可點擊連結（44 項 source_url 全數在場為 href；Fear & Greed 連 https://edition.cnn.com/markets/fear-and-greed；全數 https）。44 項 display 值、五項關鍵價位中樞（50,622.07／7,234.30／23,965.93／9,109.97／2,725.53）全數在場；15 則新聞標題全數在場。",
+    "pending_count": "「待核實」共 21 處，與 Run 13/14 相同：行事曆 1 處（FOMC 記者會卡，非數值事件）、5 家待公布財報發布時間 5 處、5 家已公布卡的「比較口徑／額外說明待核實」註記 15 處（每卡 3 處）。「｜None」仍 5 處（僅 5 家待公布財報卡）。44 項行情區、關鍵價位區、新聞與分析區、FedWatch 區、盈餘健康度區為 0 處。無 DIAGNOSTIC 字串；無 2026-11-25；「10/27」僅 1 處 CSS 註解。",
+    "honest_limits": "Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。平日母版無獨立可點擊股價表現連結欄位，股價反應僅以文字呈現。Summary 內文仍有一句「頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike」——該句描述 Investing.com 頁面在擷取當下的狀態，仍屬實；hold/hike 對應關係來自已核實的 FOMC 官方聲明。"
    }
   }
  },

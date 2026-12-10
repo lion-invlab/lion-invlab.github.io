@@ -3030,17 +3030,22 @@ def main():
     fed = soup.select_one("#fed")
     if fed:
         meeting = fed.select_one(".fc-fomc-meeting b")
-        if meeting: set_text(meeting, "2026/12/08–12/09")
+        if meeting: set_text(meeting, "2027/01/26–01/27")
         press = fed.select_one(".fc-fomc-press b")
-        if press: set_text(press, "2026/12/10 03:30")
+        if press: set_text(press, "2027/01/28 03:00")
         rate = fed.select_one(".fc-fomc-rate b")
         current_target_range = data.get("fedwatch", {}).get("current_target_range") or "待核實"
         if rate: set_text(rate, current_target_range.replace("–", "%–") + ("%" if current_target_range != "待核實" and not current_target_range.endswith("%") else ""))
         rate_date = fed.select_one(".fc-fomc-rate small")
-        if rate_date: set_text(rate_date, "Fed官方最新資料：2026/10/29")
-        # Preserve the mother-template's existing FOMC observation node.
-        # Verified weekly Fed speaker events are rendered only in the fixed
-        # .fc-fomc-weekly-events mother-template slot below.
+        if rate_date: set_text(rate_date, "Fed官方最新資料：2026/12/10")
+        # Next FOMC press conference (Jan 27, 2027 2:30 p.m. ET = Jan 28 03:30
+        # Taipei): overwrite the mother-template residual "10/29（四）02:30"
+        # so the Fed panel consistently shows NEXT meeting / statement /
+        # press conference. The just-concluded Dec 9, 2026 press conference
+        # (Taipei Dec 10 03:30) remains recorded in the calendar FOMC event
+        # card (released) and the news scan.
+        observation = fed.select_one(".fc-fomc-observation b")
+        if observation: set_text(observation, "01/28（四）03:30")
         fed_source = fed.select_one(".fc-source")
         if fed_source:
             fed_source.clear()
@@ -3048,7 +3053,7 @@ def main():
             for url, label in [
                 ("https://www.investing.com/central-banks/fed-rate-monitor","Investing.com Fed Rate Monitor"),
                 ("https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html","CME FedWatch"),
-                ("https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm","Fed 10/28官方聲明"),
+                ("https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm","Fed 12/09官方聲明"),
                 ("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm","Fed官方會議日曆")
             ]:
                 fed_source.append(source_link(url,label)); fed_source.append("｜")
