@@ -10,6 +10,17 @@ HONESTY RULES (this script's contract):
   probability_pct -> probability, contract code+month -> contract_label.
 - Anything that cannot be converted mechanically is left EMPTY ("", [], {})
   so the Builder fails loudly on it. Nothing is invented to make the Builder pass.
+- Stage 4 (2026-12-10) editorial schema additions, all from verified sources:
+  political_scan is now an object {checked_at, domains_checked, findings[]}
+  (findings carry title/domain/classification/source_url/published_at/checked_at/
+  transmission; the original six Chinese domain texts are kept under
+  domain_summaries); market_analysis_sources carries per-layer evidence;
+  sentiment and market_comments.global_markets are editorial text.
+  News items carry a verified publication time (see MUSE_SIM_NOTES §11);
+  three items were replaced with same-topic items whose publication time is
+  verifiable (Chase->Seeking Alpha, Xinhua->CNA, Invezz->Kitco, CNA oil->
+  Euronext/Reuters wire). Energy/metals URLs are NOT rewritten to HK:
+  HK re-reads need a live browser and are still pending (Stage 4 item 7).
 - --diagnostic fills already-recorded blockers with clearly labelled
   DIAGNOSTIC-PLACEHOLDER values ONLY to reveal the NEXT Builder error.
   Diagnostic output must never be committed as a real fixture.
@@ -109,7 +120,7 @@ def source_tz(published_at):
         return "UTC-05:00"
     if "-06:00" in s:
         return "UTC-06:00"
-    if s.strip().endswith("Z") or "Z（" in s:
+    if s.strip().endswith("Z") or "Z（" in s or "+00:00" in s:
         return "UTC"
     if "+08:00" in s:
         return "Asia/Taipei"
@@ -146,31 +157,42 @@ def build(diagnostic=False):
         points.append({"title": label, "label": label, "text": text})
     d["summary_points"] = points
     d["summary"] = "\n\n".join(f"{p['label']} ｜ {p['text']}" for p in points)
-    # MUSE editorial has no sentiment field; outlook is repurposed for core_observation.
-    d["sentiment"] = ""
-    d["market_sentiment"] = ""
-    if diagnostic:
+    # Stage 4: sentiment is editorial text (Fear & Greed 29, VIX 20.73, CPI test ahead).
+    # Outlook is still repurposed for core_observation (see below).
+    d["sentiment"] = ed.get("sentiment", "")
+    d["market_sentiment"] = ed.get("sentiment", "")
+    if not d["sentiment"]:
+        log.append("GAP: sentiment missing in MUSE editorial (left empty, interpretation card will be empty)")
+    if diagnostic and not d["sentiment"]:
         d["sentiment"] = "DIAGNOSTIC-PLACEHOLDER: sentiment missing in MUSE editorial; using outlook text."
         log.append("DIAGNOSTIC: sentiment filled with placeholder")
 
-    # ---- market_analysis: paragraphs only; sources cannot be invented ----
+    # ---- market_analysis: paragraphs verbatim; sources from editorial (Stage 4) ----
     d["market_analysis"] = {}
+    layer_sources = ed.get("market_analysis_sources", {})
     for key in ["political", "policy_industry", "macro", "markets", "strategy"]:
         text = ed["market_analysis"][key]
-        d["market_analysis"][key] = {"paragraphs": [text], "sources": []}
+        d["market_analysis"][key] = {"paragraphs": [text], "sources": layer_sources.get(key, [])}
+        if not layer_sources.get(key):
+            log.append(f"GAP: market_analysis.{key}.sources missing in MUSE editorial (left empty)")
     if diagnostic:
         for key in d["market_analysis"]:
-            d["market_analysis"][key]["sources"] = [{
-                "label": "DIAGNOSTIC-PLACEHOLDER source (not real evidence linkage)",
-                "url": "https://www.reuters.com/world/us-house-set-consider-defense-bill-with-new-china-chip-restrictions-2026-12-09/",
-                "status": "DIAGNOSTIC", "published_at": "2026-12-09"}]
+            if not d["market_analysis"][key]["sources"]:
+                d["market_analysis"][key]["sources"] = [{
+                    "label": "DIAGNOSTIC-PLACEHOLDER source (not real evidence linkage)",
+                    "url": "https://www.reuters.com/world/us-house-set-consider-defense-bill-with-new-china-chip-restrictions-2026-12-09/",
+                    "status": "DIAGNOSTIC", "published_at": "2026-12-09"}]
         log.append("DIAGNOSTIC: market_analysis sources filled with placeholder")
 
-    # ---- political_scan: checked_at/findings cannot be invented ----
-    d["political_scan"] = {"checked_at": "",
-                           "domains_checked": [POLITICAL_DOMAIN_MAP[k] for k in ed["political_scan"].keys()],
-                           "findings": [], "no_material_change_note": ""}
-    if diagnostic:
+    # ---- political_scan: Stage 4 editorial object (checked_at + 6 findings) ----
+    scan = ed.get("political_scan", {})
+    d["political_scan"] = {"checked_at": scan.get("checked_at", ""),
+                           "domains_checked": scan.get("domains_checked", []),
+                           "findings": scan.get("findings", []),
+                           "no_material_change_note": scan.get("no_material_change_note", "")}
+    if not d["political_scan"]["checked_at"] or not d["political_scan"]["findings"]:
+        log.append("GAP: political_scan checked_at/findings missing in MUSE editorial (left empty)")
+    if diagnostic and not d["political_scan"]["findings"]:
         d["political_scan"]["checked_at"] = "2026-12-10T05:25:00+08:00"
         d["political_scan"]["no_material_change_note"] = (
             "DIAGNOSTIC-PLACEHOLDER: findings empty with a note only to reveal the next Builder error; "
@@ -184,8 +206,10 @@ def build(diagnostic=False):
     d["core_observation"] = {"heading": out_label or "接下來怎麼看", "text": out_text, "points": []}
     log.append("ADAPTER JUDGEMENT: outlook repurposed as core_observation (no new words added)")
 
-    # ---- market_comments: MUSE has none; honest gap (diagnostic derives from market data) ----
-    d["market_comments"] = {"global_markets": []}
+    # ---- market_comments: Stage 4 editorial text (US/Asia/Europe, from verified closes) ----
+    d["market_comments"] = {"global_markets": ed.get("market_comments", {}).get("global_markets", [])}
+    if len(d["market_comments"]["global_markets"]) != 3:
+        log.append(f"GAP: market_comments.global_markets has {len(d['market_comments']['global_markets'])} entries, expected 3 (US/Asia/Europe)")
     if diagnostic:
         def diag_line(name, keys):
             parts = []
@@ -399,9 +423,31 @@ def build(diagnostic=False):
     d["calendar"] = {}
     d["earnings"] = {}
     d["key_levels"] = {}
+    # Remaining known gap after Stage 4 fixes: energy/metals instrument URLs are
+    # www.investing.com pages; Builder requires hk.investing.com links, and HK
+    # re-reads need a live browser (Stage 4 item 7, still pending). Listed here
+    # honestly so review_ready stays false until that re-read is done.
+    remaining_gaps = []
+    if not d["sentiment"]:
+        remaining_gaps.append("sentiment")
+    if len(d["market_comments"]["global_markets"]) != 3:
+        remaining_gaps.append("market_comments")
+    for key in d["market_analysis"]:
+        if not d["market_analysis"][key]["sources"]:
+            remaining_gaps.append(f"market_analysis.{key}.sources")
+    if not d["political_scan"]["checked_at"] or not d["political_scan"]["findings"]:
+        remaining_gaps.append("political_scan")
+    for n in d["focus_news"] + d["headlines"]:
+        if not n["published_at_tw"]:
+            remaining_gaps.append("news published_at_tw")
+            break
+    if remaining_gaps:
+        log.append(f"REMAINING GAPS: {sorted(set(remaining_gaps))}")
     d["review_ready_blockers"] = [
-        {"id": "stage5-builder-input-gaps", "status": "BLOCKER",
-         "detail": "MUSE editorial lacks Builder-schema fields: market_analysis sources, political_scan checked_at/findings, sentiment, market_comments, 5 news published_at_tw."}]
+        {"id": "stage2-energy-metals-hk-reread", "status": "BLOCKER",
+         "detail": "WTI/Brent/Gold/Silver values were read on www.investing.com Historical Data pages; "
+                   "Builder requires hk.investing.com instrument links and the HK pages must be re-read "
+                   "in a live browser before the URLs can be changed (Stage 4 item 7, pending)."}]
     d["pending_items"] = [
         {"id": "builder-not-run", "status": "PENDING",
          "detail": "Builder has not produced a review HTML from MUSE data (see builder run log)."}]

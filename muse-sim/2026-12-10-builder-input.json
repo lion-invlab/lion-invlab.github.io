@@ -3,7 +3,7 @@
  "timezone": "Asia/Taipei",
  "trading_date": "2026-12-09",
  "summary": "政策衝擊 ｜ 聯準會 12 月會議升息 25 個基點至 4.00%–4.25%，全票通過；新版點陣圖把 2027 年底利率中位數由 9 月的 4.1% 上調至 4.6%，18 位官員中有 17 位預計至少再升息兩次。市場焦點已從本次升息轉向緊縮是否延續：Investing.com Fed Rate Monitor 直讀顯示，2027 年 1 月 27 日會議 4.00%-4.25% 機率 28.5%、4.25%-4.50% 機率 71.5%、4.50%-4.75% 機率 0%，合計 100%，Future Price 95.835（頁面時間 Dec 09, 2026 09:55PM EST）；頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike。\n\n盤面分化 ｜ 道瓊微跌 0.01%、標普 500 微漲 0.01%，但那斯達克漲 0.16%、羅素 2000 漲 0.77%、費城半導體大漲 3.29%。產業 ETF 以材料 XLB（+1.27%）、工業 XLI（+1.09%）及科技 XLK（+0.83%）領先，金融、通訊、非必需消費與醫療收低。資金願意承擔部分風險，但集中在半導體與特定產業，尚非全面性買盤。\n\n利率與風險 ｜ Fed 訊號偏鷹，但美債殖利率回落：2 年期 4.780%（-0.91%）、10 年期 4.937%（-1.34%）、30 年期 5.312%（-1.02%，Investing.com 口徑）；美元指數跌 0.08% 至 104.314（DX 期貨 Mar 27 口徑）。避險資產走強：黃金漲 1.33%（GCG7 2027-02，3,847.50）、白銀漲 3.47%（SIH7 2027-03，46.925）。VIX 回落 5.04% 至 20.73，但 Fear & Greed 僅 29、仍處 Fear，情緒未同步轉樂觀。原油庫存增 240 萬桶、高於預期，WTI 漲 0.01% 至 82.30、Brent 跌 1.16% 至 89.70。",
- "sentiment": "",
+ "sentiment": "市場情緒仍偏謹慎：CNN Fear & Greed 僅 29（Fear），VIX 20.73 雖較前日回落 5.04%，仍處 20 上方，顯示波動回落不等於情緒修復。美股在 Fed 鷹派點陣圖公布後盤中一度跌近 1%，收盤僅漲跌互見，資金集中於半導體與材料等少數題材；金銀大漲與殖利率回落並存，反映避險需求與政策不確定性同時存在。今晚美國 11 月 CPI 是下一個關鍵驗證：若核心通膨降溫且殖利率維持回落，情緒才有條件修復；若偏黏，升息預期續升將再度壓抑風險偏好。",
  "focus_news": [
   {
    "title": "FOMC 升息 1 碼至 4.00%–4.25%，12-0 全票通過",
@@ -19,10 +19,10 @@
    "title": "Warsh 記者會：經濟強勁、通膨仍太高，不排除進一步行動",
    "summary": "Warsh 稱第四季成長看來相當強勁、勞動市場大致平衡，但通膨仍太高且波及面廣，52% 的 PCE 項目漲幅逾 3%。他否認 Fed 落後於曲線，稱「準備好為通膨採取必要行動」，並稱未提交個人利率點陣預測、2027 年將檢討 Fed 溝通與點陣圖做法。",
    "url": "https://www.xtb.com/int/market-analysis/news-and-research/fed-chair-warsh-speaks-live",
-   "published_at": "2026-12-09 19:34（頁面未標時區，待核）",
-   "published_at_tw": "",
-   "published_at_source": "2026-12-09 19:34",
-   "source_timezone": "待核",
+   "published_at": "2026-12-09T19:34:23+00:00（2026-12-10 03:34 台灣）",
+   "published_at_tw": "2026-12-10 03:34",
+   "published_at_source": "2026-12-09T19:34:23+00:00",
+   "source_timezone": "UTC",
    "source": "XTB 記者會即時紀錄"
   },
   {
@@ -47,25 +47,25 @@
   },
   {
    "title": "Fed 點陣圖轉鷹：2027 年中位數升至 4.6%，暗示至少再升息兩次",
-   "summary": "新版經濟預測將 2027 年底聯邦基金利率中位數由 9 月的 4.1% 上調至 4.6%，相當於再升息兩次；18 位官員中有 17 位預計至少再升兩次、8 位預計三次。2027 年核心 PCE 預測由 2.5% 上調至 2.7%，長期中性利率由 3.2% 上調至 3.4%。",
-   "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-   "published_at": "2026-12-09（僅有日期，無時刻，待核）",
-   "published_at_tw": "",
-   "published_at_source": "2026-12-09",
-   "source_timezone": "待核",
-   "source": "Chase / J.P. Morgan Wealth Management"
+   "summary": "Fed 最新經濟預測將 2027 年底聯邦基金利率中位數由 9 月的 4.1% 上調至 4.6%，相當於再升息兩次，之後 2028、2029 年隨通膨回落而降息。18 位官員中 9 位預期落在 4.50%–4.75%、8 位預期 4.75%–5.00%、1 位預期 3.50%–3.75%，分歧明顯。",
+   "url": "https://seekingalpha.com/news/4680909-fed-sees-two-rate-hikes-in-2027---december-dot-plot",
+   "published_at": "2026-12-09T19:02:46Z（2026-12-10 03:02 台灣）",
+   "published_at_tw": "2026-12-10 03:02",
+   "published_at_source": "2026-12-09T19:02:46Z",
+   "source_timezone": "UTC",
+   "source": "Seeking Alpha"
   }
  ],
  "headlines": [
   {
-   "title": "美股收盤漲跌互見：道瓊微跌、標普與那斯達克小漲，盤中一度跌近 1% 後收復",
-   "summary": "道瓊 -3.63 點（-0.01%）至 50,735.17；標普 +0.99 點（+0.01%）至 7,258.07；那斯達克 +37.28 點（+0.16%）至 24,063.38。10 年期美債殖利率 4.937%（-1.34%，Investing.com），緩和了跌勢。",
-   "url": "https://english.news.cn/20261210/f6e4eb7f820a446f80498fff2ef71a34/c.html",
-   "published_at": "2026-12-10（發稿時刻未核實）",
-   "published_at_tw": "",
-   "published_at_source": "2026-12-10",
-   "source_timezone": "待核",
-   "source": "Xinhua"
+   "title": "美股收盤漲跌互見：道瓊微跌、標普與那斯達克小漲，Nvidia 盤後上漲",
+   "summary": "道瓊 -3.63 點（-0.01%）至 50,735.17；標普 +0.99 點（+0.01%）至 7,258.07；那斯達克 +37.28 點（+0.16%）至 24,063.38。10 年期美債殖利率回落 7.7bp 至 4.931%。Nvidia 盤後上漲約 1%，此前提交了延遲的季報；加拿大央行同日升息至 2.75%。",
+   "url": "https://www.channelnewsasia.com/business/us-stocks-end-flat-yields-fall-after-fed-hikes-nvidia-up-after-hours-6642396",
+   "published_at": "2026-12-10T04:32:44+08:00（2026-12-10 04:32 台灣）",
+   "published_at_tw": "2026-12-10 04:32",
+   "published_at_source": "2026-12-10T04:32:44+08:00",
+   "source_timezone": "Asia/Taipei",
+   "source": "Channel NewsAsia（路透稿）"
   },
   {
    "title": "Micron 暴漲 11.1%：CHIPS 法案回購限制到期，350 億美元回購額度解鎖",
@@ -100,7 +100,7 @@
   {
    "title": "Casey's Q2 EPS $5.95、營收 $58.8 億雙雙優於預期，上調全年 EBITDA 指引",
    "summary": "2027 財年 Q2 EPS $5.95（年增 7.6%）、營收 $58.79 億（年增 30.5%），均優於預期；燃油毛利每加侖 $0.435。公司將全年 EBITDA 成長指引上調至 10–12%，並將年度開店目標擴至約 140 家。",
-   "url": "http://www.baystreet.ca/stockstowatch/24570/Caseys-General-Stores-Posts-Strong-Financial-Results",
+   "url": "https://www.baystreet.ca/stockstowatch/24570/Caseys-General-Stores-Posts-Strong-Financial-Results",
    "published_at": "2026-12-09T09:16:00-05:00（2026-12-09 22:16 台灣）",
    "published_at_tw": "2026-12-09 22:16",
    "published_at_source": "2026-12-09T09:16:00-05:00",
@@ -118,14 +118,14 @@
    "source": "Al Jazeera-news.com（網域非 aljazeera.com，權威性待核，已與其他報導交叉核對）"
   },
   {
-   "title": "金價 Fed 決議後急跌 1.3%，COMEX 期金一度觸及 $3,740",
-   "summary": "COMEX 2 月期金於英國時間 19:39 報 $3,759.80，較決議公布時跌 $50.90（-1.3%），盤中低見 $3,740；美元指數決議後由 104.73 升至 105.20。金價不付息，升息與美元走強構成壓力，但 Warsh 記者會進行期間金價已收復部分跌幅。",
-   "url": "https://invezz.com/news/2026/12/09/gold-price-today-gold-slides-1-3-as-fed-hikes-and-signals-more-in-2027/",
-   "published_at": "2026-12-09 19:39 英國時間（2026-12-10 03:39 台灣，報價時刻）",
-   "published_at_tw": "",
-   "published_at_source": "2026-12-09 19:39 英國時間",
-   "source_timezone": "待核",
-   "source": "Invezz"
+   "title": "金價 Fed 決議後急跌，現貨金回落至 3,720 美元附近",
+   "summary": "決議前金價一度高於 3,760 美元，Fed 升息並暗示 2027 年進一步緊縮後回吐全部漲幅，現貨金報 3,720 美元、日跌約 1%。美元指數升破 105。點陣圖顯示 2027 年中位數 4.6%（9 月為 4.1%），2028 年 4.1%、2029 年 3.6%；2027 年核心 PCE 預測由 2.5% 上調至 2.7%。",
+   "url": "https://www.kitco.com/news/article/2026-12-09/gold-prices-hit-wave-selling-fed-raises-rates-signals-two-more-hikes-2027",
+   "published_at": "2026-12-09T14:11:23-05:00（2026-12-10 03:11 台灣）",
+   "published_at_tw": "2026-12-10 03:11",
+   "published_at_source": "2026-12-09T14:11:23-05:00",
+   "source_timezone": "UTC-05:00",
+   "source": "Kitco News"
   },
   {
    "title": "Chewy Q3 優於預期並擴大回購 12.5 億美元，股價飆漲約 28%",
@@ -148,14 +148,14 @@
    "source": "DIGITIMES"
   },
   {
-   "title": "油價收跌約 1 美元：EIA 庫存增幅大於預期，布蘭特收 $89.70",
-   "summary": "布蘭特收跌 $1.05（-1.16%）至 $89.70，為兩週多最低收盤；WTI 收 82.30（+0.01%）。EIA 原油增 240 萬桶，高於路透調查預期的 130 萬桶；汽油、餾分油增幅亦大於預期。Fed 升息推升美元亦壓抑油價，惟荷姆茲海峽航運遇襲為油價提供底部支撐。",
-   "url": "https://www.channelnewsasia.com/business/oil-settles-1-lower-hefty-us-crude-stock-build-6642226",
-   "published_at": "Updated 2026-12-10T04:29:28+08:00（窗內；Published 欄位 12/9 09:31+08 與內容矛盾，已註明）",
-   "published_at_tw": "",
-   "published_at_source": "Updated 2026-12-10T04:29:28+08:00",
-   "source_timezone": "Asia/Taipei",
-   "source": "Channel NewsAsia（路透稿）"
+   "title": "油價收跌約 1 美元：EIA 庫存增幅大於預期，布蘭特收 89.70 美元",
+   "summary": "布蘭特收跌 1.05 美元（-1.16%）至 89.70 美元，為兩週多最低收盤；WTI 結算價 82.01 美元（-0.34%）。EIA 原油增 240 萬桶至 4.246 億桶，高於路透調查預期的 130 萬桶；汽油、餾分油增幅亦大於預期。Fed 升息推升美元亦壓抑油價，惟荷姆茲海峽航運遇襲為油價提供底部支撐。（註：路透 WTI 結算價 82.01 美元與 Investing.com 歷史表收盤 82.30 美元口徑不同。）",
+   "url": "https://live.euronext.com/en/financial-news/oil-settles-1-lower-hefty-us-crude-stock-build",
+   "published_at": "2026-12-09T20:29:28Z（2026-12-10 04:29 台灣）",
+   "published_at_tw": "2026-12-10 04:29",
+   "published_at_source": "2026-12-09T20:29:28Z",
+   "source_timezone": "UTC",
+   "source": "Reuters（Euronext 轉載）"
   }
  ],
  "global_markets": {
@@ -915,7 +915,11 @@
  "earnings": {},
  "summary_title": "Fed 升息一碼且 2027 年利率路徑上修，美股漲跌互見、半導體獨強",
  "market_comments": {
-  "global_markets": []
+  "global_markets": [
+   "美股漲跌互見：道瓊 50,735.17（-0.01%）、標普 7,258.07（+0.01%）、那斯達克 24,063.38（+0.16%），盤中一度跌近 1% 後收復，顯示升息本身已大致定價，市場交易的是 2027 年利率路徑。半導體獨強，費城半導體 9,228.1（+3.29%）、羅素 2000 2,737.33（+0.77%），小型股與晶片股領漲。",
+   "亞股多數收跌：日經 60,331.50（+0.53%）逆勢收高，韓國 KOSPI 5,260.88（-1.27%）、台灣加權 38,633.29（-0.88%）、新加坡 STI 4,906.18（-0.69%）、澳洲 ASX 200 9,084.40（-0.56%）、上海綜合 3,635.07（-0.12%）、深證成指 10,667.45（-0.94%）、香港恆生 22,443.29（-0.49%）。日本 Q3 GDP 修正轉負未擋日經收高，亞股整體仍受 Fed 鷹派路徑與出口疑慮壓抑。",
+   "歐股收高：英國 FTSE 100 10,978.17（+0.24%）、德國 DAX 25,975.26（+0.84%）、法國 CAC 40 8,375.78（+0.79%）、STOXX Europe 600 656.02（+0.43%），於 Fed 決議前收盤，尚未反映點陣圖轉鷹的影響。"
+  ]
  },
  "last_week_calendar": {},
  "last_week_earnings": {},
@@ -1243,7 +1247,7 @@
   "points": []
  },
  "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
- "market_sentiment": "",
+ "market_sentiment": "市場情緒仍偏謹慎：CNN Fear & Greed 僅 29（Fear），VIX 20.73 雖較前日回落 5.04%，仍處 20 上方，顯示波動回落不等於情緒修復。美股在 Fed 鷹派點陣圖公布後盤中一度跌近 1%，收盤僅漲跌互見，資金集中於半導體與材料等少數題材；金銀大漲與殖利率回落並存，反映避險需求與政策不確定性同時存在。今晚美國 11 月 CPI 是下一個關鍵驗證：若核心通膨降溫且殖利率維持回落，情緒才有條件修復；若偏黏，升息預期續升將再度壓抑風險偏好。",
  "quality_note": "MUSE 模擬版 Stage 5 Builder 測試輸入：44 項行情為 MUSE 真實瀏覽器直讀（Investing.com 為準）；新聞與分析為 MUSE 獨立撰寫；Builder 尚未成功產出。",
  "report_cutoff_taipei": "2026-12-10 05:25",
  "news_window_taipei": {
@@ -1262,9 +1266,9 @@
  ],
  "review_ready_blockers": [
   {
-   "id": "stage5-builder-input-gaps",
+   "id": "stage2-energy-metals-hk-reread",
    "status": "BLOCKER",
-   "detail": "MUSE editorial lacks Builder-schema fields: market_analysis sources, political_scan checked_at/findings, sentiment, market_comments, 5 news published_at_tw."
+   "detail": "WTI/Brent/Gold/Silver values were read on www.investing.com Historical Data pages; Builder requires hk.investing.com instrument links and the HK pages must be re-read in a live browser before the URLs can be changed (Stage 4 item 7, pending)."
   }
  ],
  "earnings_health": {
@@ -1305,35 +1309,130 @@
    "paragraphs": [
     "政治與地緣政治局勢：美司法部起訴中國商人涉嫌經 Megaspeed 將約 25 億美元含 Nvidia 晶片的伺服器轉運至中國，出口管制執法升級；同時國會層面對中晶片限制的討論仍在進行，科技供應鏈的合規成本上升。荷姆茲海峽航運遇襲的消息為油價提供底部支撐，地緣風險仍是油價的雙向變數。整體而言，地緣政治未出現單一主導市場的突發事件，但科技出口管制是本輪最值得追蹤的政策風險線。"
    ],
-   "sources": []
+   "sources": [
+    {
+     "label": "Federal Reserve FOMC 聲明（2026-12-09）",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T14:00:00-05:00"
+    },
+    {
+     "label": "Al Jazeera-news：美司法部起訴 Megaspeed 轉運 Nvidia 伺服器案",
+     "url": "https://www.aljazeera-news.com/news/us-charges-megaspeed-nvidia-chips-china/",
+     "status": "CROSS_CHECKED",
+     "published_at": "2026-12-09T09:06:03Z"
+    },
+    {
+     "label": "Reuters（Euronext 轉載）：油價收跌，荷姆茲航運遇襲",
+     "url": "https://live.euronext.com/en/financial-news/oil-settles-1-lower-hefty-us-crude-stock-build",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T20:29:28Z"
+    }
+   ]
   },
   "policy_industry": {
    "paragraphs": [
     "政策傳導與企業／產業鏈影響：Fed 與加拿大央行同日偏緊，全球資金成本不易快速回落，對高槓桿與再融資需求高的企業較不利。產業面出現明顯分化：Micron 因 CHIPS 法案回購限制到期、350 億美元回購額度解鎖而暴漲 11.1%，顯示資本回報政策可直接改變個股評價；AMD 收購 Robotec.ai 強化實體 AI 布局，對標 Nvidia 的全端策略。財報方面，Synopsys Q4 優於預期並上調 FY27 財測、積壓訂單約 140 億美元；Lululemon 獲利優於預期但下修全年財測並把 2027 年定為「重置年」；Chewy 優於預期並擴大回購，股價大漲。半導體與 AI 供應鏈仍是資金主線，但評價已不便宜，須以訂單與現金流驗證。"
    ],
-   "sources": []
+   "sources": [
+    {
+     "label": "The Motley Fool：Micron 回購限制到期暴漲 11.1%",
+     "url": "https://www.fool.com/investing/2026/12/09/why-micron-stock-suddenly-popped-today/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T10:20:00-05:00"
+    },
+    {
+     "label": "AlphaStreet：Synopsys Q4 優於預期並上調 FY27 財測",
+     "url": "https://news.alphastreet.com/synopsys-releases-q4-2026-financial-results/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T08:09:18-05:00"
+    },
+    {
+     "label": "Morningstar／MarketWatch：Lululemon 下修全年財測",
+     "url": "https://www.morningstar.com/news/marketwatch/20261209121/lululemon-is-staring-down-yet-another-reset-our-beloved-icons-became-stale",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T09:17:00-05:00"
+    }
+   ]
   },
   "macro": {
    "paragraphs": [
     "宏觀經濟傳導：日本第三季 GDP 修正值季減 0.2%、年化 -0.8%，較初值轉弱，主因出口拖累，顯示外需對亞洲出口經濟的壓力。美國第三季非農生產力修正至季增年率 4.9%、單位勞動成本季減年率 2.0%，生產力增幅抵銷薪酬成本上升，是通膨壓力邊際緩和的正面訊號，但 Fed 仍以「通膨太高」為由升息，顯示決策層更重視通膨黏性而非單一生產力數據。今晚 CPI 將直接檢驗這一判斷：若核心通膨降溫，2027 年再升息兩次的點陣圖預期可能被市場重新定價。"
    ],
-   "sources": []
+   "sources": [
+    {
+     "label": "Nikkei Asia（路透稿）：日本 Q3 GDP 修正為年化 -0.8%",
+     "url": "https://asia.nikkei.com/economy/japan-revises-q3-gdp-down-to-annualized-0.8-contraction",
+     "status": "VERIFIED",
+     "published_at": "2026-12-08T02:45:49Z"
+    },
+    {
+     "label": "Federal Reserve FOMC 聲明：通膨仍偏高",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T14:00:00-05:00"
+    },
+    {
+     "label": "Morningstar／Dow Jones：加拿大央行升息至 2.75%",
+     "url": "https://www.morningstar.com/news/dow-jones/202612095176/bank-of-canada-raises-policy-rate-to-275-to-curb-inflation-risks-update",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T10:08:00-05:00"
+    }
+   ]
   },
   "markets": {
    "paragraphs": [
     "金融市場定價、情緒與風險：美股盤中一度跌近 1% 後收復，顯示升息本身已被部分定價，市場交易的是「2027 年路徑」而非本次決議。殖利率回落與美元走弱緩和了股票折現率壓力，但 VIX 仍在 20.73、Fear & Greed 僅 29，波動回落不等於情緒修復。金銀大漲與殖利率回落並存，反映避險需求與政策不確定性同時存在；若 CPI 重新推升實質利率，金銀漲勢可能面臨反向壓力。原油庫存連續增加使短線供需訊號偏寬鬆，但單週庫存不足以單獨判定全球供應過剩。"
    ],
-   "sources": []
+   "sources": [
+    {
+     "label": "Channel NewsAsia（路透稿）：美股收盤漲跌互見",
+     "url": "https://www.channelnewsasia.com/business/us-stocks-end-flat-yields-fall-after-fed-hikes-nvidia-up-after-hours-6642396",
+     "status": "VERIFIED",
+     "published_at": "2026-12-10T04:32:44+08:00"
+    },
+    {
+     "label": "Kitco News：金價 Fed 決議後急跌",
+     "url": "https://www.kitco.com/news/article/2026-12-09/gold-prices-hit-wave-selling-fed-raises-rates-signals-two-more-hikes-2027",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T14:11:23-05:00"
+    },
+    {
+     "label": "Seeking Alpha：Fed 點陣圖暗示 2027 年再升息兩次",
+     "url": "https://seekingalpha.com/news/4680909-fed-sees-two-rate-hikes-in-2027---december-dot-plot",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T19:02:46Z"
+    }
+   ]
   },
   "strategy": {
    "paragraphs": [
-    "機構資金動向與投資策略：資金選擇性承擔風險，集中在半導體、材料與工業等景氣與資本投資題材，金融、消費與醫療未同步轉強，輪動仍集中。操作上：先做什麼——在 CPI 公布前控制整體曝險與槓桿，勿因半導體單日強勢追價；優先降低高估值、對利率敏感且無現金流支撐的部位。何種條件分批加碼——CPI 降溫且殖利率維持回落、漲勢擴散至更多產業與中小型股時，再確認輪動健康。何種情況重新防禦——核心 CPI 偏黏、短端殖利率反彈、FedWatch 升息機率續升。失效條件——若半導體漲勢僅由個別公司消息驅動且未擴散，或金價與美元同步走強，皆應重新檢視風險假設。"
+    "機構資金動向與投資策略：資金選擇性承擔風險，集中在半導體、材料與工業等景氣與資本投資題材，金融、消費與醫療未同步轉強，輪動仍集中。操作上：先做什麼——在 CPI 公布前控制整體曝險與槓桿，勿因半導體單日強勢追價；優先降低高估值、對利率敏感且無現金流支撐的部位。何種條件分批加碼——CPI 降溫且殖利率維持回落、漲勢擴散至更多產業與中小型股時，再確認輪動健康。何種情況重新防禦——核心 CPI 偏黏、短端殖利率反彈、FedWatch 升息機率續升。失效條件——若半導體漲勢僅由個別公司消息驅動且未擴散，或金價與美元同步走強，皆應重新檢視風險假設。情境框架——基準情境：Fed 依點陣圖在 2027 年再升息兩次、CPI 逐步降溫，殖利率維持回落，漲勢由半導體擴散至更多產業與中小型股，輪動轉為較健康的反彈。風險情境：核心 CPI 偏黏、短端殖利率反彈、FedWatch 升息機率續升，高估值與高槓桿部位再承壓，應重新防禦。嚴重情境：通膨重新加速且 2027 年升息三次以上（18 位官員中有 8 位已預期三次），同時半導體漲勢未擴散、金價與美元同步走強，屆時應全面轉向防禦並重新檢視全部風險假設。"
    ],
-   "sources": []
+   "sources": [
+    {
+     "label": "Federal Reserve FOMC 聲明（2026-12-09）",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T14:00:00-05:00"
+    },
+    {
+     "label": "Seeking Alpha：Fed 點陣圖暗示 2027 年再升息兩次",
+     "url": "https://seekingalpha.com/news/4680909-fed-sees-two-rate-hikes-in-2027---december-dot-plot",
+     "status": "VERIFIED",
+     "published_at": "2026-12-09T19:02:46Z"
+    },
+    {
+     "label": "Channel NewsAsia（路透稿）：美股收盤漲跌互見",
+     "url": "https://www.channelnewsasia.com/business/us-stocks-end-flat-yields-fall-after-fed-hikes-nvidia-up-after-hours-6642396",
+     "status": "VERIFIED",
+     "published_at": "2026-12-10T04:32:44+08:00"
+    }
+   ]
   }
  },
  "political_scan": {
-  "checked_at": "",
+  "checked_at": "2026-12-10T12:09:00+08:00",
   "domains_checked": [
    "us_policy",
    "us_china",
@@ -1342,7 +1441,62 @@
    "major_economies",
    "energy_resources"
   ],
-  "findings": [],
+  "findings": [
+   {
+    "title": "FOMC 升息一碼至 4.00%–4.25%，12-0 全票通過；點陣圖暗示 2027 年至少再升息兩次",
+    "domain": "us_policy",
+    "classification": "重大政策變化",
+    "source_url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+    "published_at": "2026-12-09T14:00:00-05:00",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "升息本身大致符合預期，但 2027 年中位數由 9 月的 4.1% 上調至 4.6% 為鷹派意外：短端殖利率定價與 FedWatch 升息機率上修，美股盤中一度跌近 1%，美元與殖利率先升後回落；Warsh 記者會安撫市場後跌幅收斂。"
+   },
+   {
+    "title": "美司法部起訴中國商人涉嫌經 Megaspeed 轉運約 25 億美元 Nvidia 伺服器至中國，違反出口管制",
+    "domain": "us_china",
+    "classification": "執法升級",
+    "source_url": "https://www.aljazeera-news.com/news/us-charges-megaspeed-nvidia-chips-china/",
+    "published_at": "2026-12-09T09:06:03Z",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "出口管制由規則宣示進入刑事執法：AI 晶片供應鏈合規成本上升，伺服器代工與轉運環節面臨更嚴格的最終用戶審查；同一起訴亦見於 CNN、Barron's、WSJ 的報導，內容交叉核對一致。半導體供應鏈為直接傳導對象。"
+   },
+   {
+    "title": "荷姆茲海峽航運遇襲與胡塞武裝攻擊沙烏地設施，油價獲底部支撐",
+    "domain": "geopolitics",
+    "classification": "地緣風險上升",
+    "source_url": "https://live.euronext.com/en/financial-news/oil-settles-1-lower-hefty-us-crude-stock-build",
+    "published_at": "2026-12-09T20:29:28Z",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "航運遇襲與沙烏地設施遭攻擊為油價提供底部支撐，抵銷 EIA 庫存大增的利空；地緣風險仍是油價的雙向變數，Brent 仍收跌 1.16% 至 89.70 美元。本窗口內未見俄烏或台海的重大新進展，維持觀察。"
+   },
+   {
+    "title": "美國對伊朗石油運輸網絡實施新制裁；出口管制執法與立法討論並行",
+    "domain": "trade_sanctions",
+    "classification": "制裁升級",
+    "source_url": "https://live.euronext.com/en/financial-news/oil-settles-1-lower-hefty-us-crude-stock-build",
+    "published_at": "2026-12-09T20:29:28Z",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "制裁針對伊朗石油運輸網絡，疊加荷姆茲海峽航運風險，使原油供應風險溢價不易完全消退；同時 Lululemon 財報提及關稅退稅對 EPS 的一次性貢獻，顯示關稅仍在影響企業獲利口徑。"
+   },
+   {
+    "title": "加拿大央行連續第二次升息一碼至 2.75%，回到中性水準；日本 Q3 GDP 修正轉負",
+    "domain": "major_economies",
+    "classification": "主要經濟體緊縮",
+    "source_url": "https://www.morningstar.com/news/dow-jones/202612095176/bank-of-canada-raises-policy-rate-to-275-to-curb-inflation-risks-update",
+    "published_at": "2026-12-09T10:08:00-05:00",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "Fed 與加拿大央行同日偏緊，全球資金成本不易快速回落；日本 Q3 GDP 修正為年化 -0.8%（出口拖累），但市場仍預期日本央行 12 月升息，顯示主要經濟體政策分化但緊縮方向一致。"
+   },
+   {
+    "title": "EIA 原油庫存增 240 萬桶至 4.246 億桶，汽油與餾分油同步大增；金銀大漲",
+    "domain": "energy_resources",
+    "classification": "供需轉寬鬆",
+    "source_url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
+    "published_at": "2026-12-09T09:44:00-06:00",
+    "checked_at": "2026-12-10T12:09:00+08:00",
+    "transmission": "原油、汽油、餾分油庫存同步超預期增加，短線供需訊號偏寬鬆，Brent 跌破 90 美元；金銀則因避險需求與政策不確定性大漲，能源與貴金屬走勢分化。"
+   }
+  ],
   "no_material_change_note": ""
  },
  "news_window": {},

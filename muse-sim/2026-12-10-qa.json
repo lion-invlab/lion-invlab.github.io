@@ -1,562 +1,599 @@
 {
-  "run_id": "MUSE-SIM-2026-12-10",
-  "report_date": "2026-12-10",
-  "trading_date": "2026-12-09",
-  "overall_status": "PARTIAL",
-  "stage_results": {
-    "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
-    "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.)",
-    "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
-    "stage4_news_analysis": "PARTIAL (焦點 5 則、頭條 10 則齊全；3 則時間戳不完全乾淨；Nvidia 10-Q 延遲在截點之後，未列入)",
-    "stage5_builder": "PARTIAL (Builder attempt 2026-12-10: unmodified official Builder d0c2ff24… run in a local main-branch test harness; honest MUSE fixture stops at political_scan.checked_at is required (build_review_html.py:1751); with 10 labelled DIAGNOSTIC placeholders the same Builder completes and emits a 371,105-byte candidate HTML (NOT committed, contains placeholder text); a MUSE-branch checkout is additionally blocked by Gate 0 (branch must be main). See muse-sim/2026-12-10-builder-run-log.md, muse-sim/2026-12-10-builder-input.json, muse-sim/builder-adapter.py. Manual review HTML remains the only review draft.)",
-    "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
+ "run_id": "MUSE-SIM-2026-12-10",
+ "report_date": "2026-12-10",
+ "trading_date": "2026-12-09",
+ "overall_status": "PARTIAL",
+ "stage_results": {
+  "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
+  "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.)",
+  "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
+  "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
+  "stage5_builder": "PARTIAL (Builder re-run 2026-12-10 with honest Stage 4-fixed fixture: unmodified official Builder d0c2ff24… in local main-branch test harness passed Gate 0, mother SHA, summary, market_analysis (incl. political_scan 6 findings + 3 scenario labels), sentiment, news (15/15 with published_at_tw, all HTTPS), global_markets, sectors, bonds and FX, then stopped at commodity instrument link must target the corresponding Investing.com HK page (build_review_html.py:380, update_contract_link_label, first energy record WTI). Energy/metals URLs remain www.investing.com because HK pages still need live-browser re-reads (Stage 4 item 7, blocked: this subagent has no live browser; browser.open on hk.investing.com is blocked by domain policy). No Builder output HTML was produced from the honest fixture; the earlier diagnostic candidate (371,105 bytes, 9 placeholders) remains uncommitted. Manual review HTML remains the only review draft, now stale vs fixed editorial.json. See muse-sim/2026-12-10-builder-run-log.md Run 7.)",
+  "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
+ },
+ "comparison_table": [
+  {
+   "name": "道瓊工業指數",
+   "official_close": "50,582.04",
+   "official_change_pct": "-0.31%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 50735.17,
+   "muse_change_pct": -0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（50,735.17 / -0.01%；與 12/08 前收 50,738.80 算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。"
   },
-  "comparison_table": [
-    {
-      "name": "道瓊工業指數",
-      "official_close": "50,582.04",
-      "official_change_pct": "-0.31%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 50735.17,
-      "muse_change_pct": -0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（50,735.17 / -0.01%；與 12/08 前收 50,738.80 算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "標普500指數",
-      "official_close": "7,241.98",
-      "official_change_pct": "-0.21%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 7258.07,
-      "muse_change_pct": 0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（7,258.07 / +0.01%；與 12/08 前收 7,257.08 算術一致；另有一次讀數 7,258.05，差 0.02，已記錄）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "那斯達克綜合指數",
-      "official_close": "24,063.38",
-      "official_change_pct": "+0.16%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 24063.38,
-      "muse_change_pct": 0.16,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "羅素2000指數",
-      "official_close": "2,737.33",
-      "official_change_pct": "+0.77%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 2737.33,
-      "muse_change_pct": 0.77,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "費城半導體指數",
-      "official_close": "9,228.2",
-      "official_change_pct": "+3.29%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 9228.1,
-      "muse_change_pct": 3.29,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "日經225",
-      "official_close": "59,354.99",
-      "official_change_pct": "-1.10%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 60331.5,
-      "muse_change_pct": 0.53,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（60,331.50 / +0.53%；與 12/08 前收 60,012.33 算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "韓國 KOSPI",
-      "official_close": "5,260.88",
-      "official_change_pct": "-1.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 5260.88,
-      "muse_change_pct": -1.27,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "台灣加權指數",
-      "official_close": "38,633.29",
-      "official_change_pct": "-0.88%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 38633.29,
-      "muse_change_pct": -0.88,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "新加坡海峽時報指數 STI",
-      "official_close": "4,906.18",
-      "official_change_pct": "-0.69%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 4906.18,
-      "muse_change_pct": -0.69,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "澳洲 S&P/ASX 200",
-      "official_close": "9,084.40",
-      "official_change_pct": "-0.56%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 9084.4,
-      "muse_change_pct": -0.56,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "上海綜合指數",
-      "official_close": "3,635.07",
-      "official_change_pct": "-0.12%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 3635.07,
-      "muse_change_pct": -0.12,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "深證成指",
-      "official_close": "10,667.45",
-      "official_change_pct": "-0.94%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 10667.45,
-      "muse_change_pct": -0.94,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "香港恆生指數",
-      "official_close": "22,443.29",
-      "official_change_pct": "-0.49%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 22443.29,
-      "muse_change_pct": -0.49,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "英國 FTSE 100",
-      "official_close": "10,980.99",
-      "official_change_pct": "+0.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 10978.17,
-      "muse_change_pct": 0.24,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "德國 DAX",
-      "official_close": "25,975.26",
-      "official_change_pct": "+0.84%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 25975.26,
-      "muse_change_pct": 0.84,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "法國 CAC 40",
-      "official_close": "8,375.78",
-      "official_change_pct": "+0.79%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 8375.78,
-      "muse_change_pct": 0.79,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "STOXX Europe 600",
-      "official_close": "656.02",
-      "official_change_pct": "+0.43%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 656.02,
-      "muse_change_pct": 0.43,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLP",
-      "official_close": "91.39",
-      "official_change_pct": "-0.64%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 91.39,
-      "muse_change_pct": -0.64,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLV",
-      "official_close": "183.81",
-      "official_change_pct": "-0.70%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 183.81,
-      "muse_change_pct": -0.7,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLE",
-      "official_close": "62.82",
-      "official_change_pct": "+0.26%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 62.82,
-      "muse_change_pct": 0.26,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLU",
-      "official_close": "43.72",
-      "official_change_pct": "0.00%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 43.72,
-      "muse_change_pct": 0.0,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLRE",
-      "official_close": "44.14",
-      "official_change_pct": "+0.16%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 44.2,
-      "muse_change_pct": 0.29,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "XLF",
-      "official_close": "56.20",
-      "official_change_pct": "-0.30%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 56.2,
-      "muse_change_pct": -0.3,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLB",
-      "official_close": "51.78",
-      "official_change_pct": "+1.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 51.78,
-      "muse_change_pct": 1.27,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLC",
-      "official_close": "111.34",
-      "official_change_pct": "-0.38%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 111.34,
-      "muse_change_pct": -0.38,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLY",
-      "official_close": "116.71",
-      "official_change_pct": "-0.41%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 116.71,
-      "muse_change_pct": -0.41,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLI",
-      "official_close": "168.58",
-      "official_change_pct": "+1.09%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 168.58,
-      "muse_change_pct": 1.09,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLK",
-      "official_close": "160.87",
-      "official_change_pct": "+0.83%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 160.87,
-      "muse_change_pct": 0.83,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "2年期美債殖利率",
-      "official_close": "4.799",
-      "official_change_pct": "-0.53%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.780%",
-      "muse_change_pct": -0.91,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "10年期美債殖利率",
-      "official_close": "4.962",
-      "official_change_pct": "-0.84%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.937%",
-      "muse_change_pct": -1.34,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "30年期美債殖利率",
-      "official_close": "5.330",
-      "official_change_pct": "-0.70%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "5.312%",
-      "muse_change_pct": -1.02,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "美元指數",
-      "official_close": "104.60",
-      "official_change_pct": "-0.14%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 104.314,
-      "muse_change_pct": -0.08,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑差異：本頁為 DX 期貨 Mar 27，非現貨指數）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "美元／新台幣",
-      "official_close": "33.007",
-      "official_change_pct": "+0.10%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 33.014,
-      "muse_change_pct": 0.12,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "歐元／美元",
-      "official_close": "1.0890",
-      "official_change_pct": "+0.24%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.0889,
-      "muse_change_pct": 0.23,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "英鎊／美元",
-      "official_close": "1.3051",
-      "official_change_pct": "+0.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.3053,
-      "muse_change_pct": 0.28,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "澳幣／美元",
-      "official_close": "0.6599",
-      "official_change_pct": "+0.30%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 0.6603,
-      "muse_change_pct": 0.36,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "美元／日圓",
-      "official_close": "161.13",
-      "official_change_pct": "+0.23%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 161.03,
-      "muse_change_pct": 0.17,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "WTI原油期貨",
-      "official_close": "82.18",
-      "official_change_pct": "-0.13%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 82.3,
-      "muse_change_pct": 0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（82.30 / +0.01%，CLF7 2027-01）。官方值 82.18 / -0.13% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "Brent原油期貨",
-      "official_close": "89.91",
-      "official_change_pct": "-0.93%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 89.7,
-      "muse_change_pct": -1.16,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（89.70 / -1.16%，LCOG7 2027-02）。官方值 89.91 / -0.93% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "黃金期貨 GC",
-      "official_close": "3,847.50",
-      "official_change_pct": "+1.69%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 3847.5,
-      "muse_change_pct": 1.33,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（3,847.50 / +1.33%，GCG7 2027-02；價格與官方一致，漲跌幅以 Investing.com 表格為準）。官方漲跌幅 +1.69% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "白銀期貨 SI",
-      "official_close": "46.855",
-      "official_change_pct": "+4.04%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 46.925,
-      "muse_change_pct": 3.47,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（46.925 / +3.47%，SIH7 2027-03）。官方值 46.855 / +4.04% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "vix",
-      "official_close": "20.53",
-      "official_change_pct": "-5.96%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 20.73,
-      "muse_change_pct": -5.04,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com HK 為準（20.73 / -5.04%）。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "move",
-      "official_close": null,
-      "official_change_pct": null,
-      "official_status": "SOURCE_NO_DATA",
-      "muse_close": 88.74,
-      "muse_change_pct": -5.1,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（88.74 / -5.10%）；官方無資料，僅作對照。"
-    },
-    {
-      "name": "fear_greed",
-      "official_close": 28,
-      "official_change_pct": "Fear",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 29,
-      "muse_change_pct": 0.0,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 CNN 官方為準（29；Last updated Dec 9 6:59:43 PM ET）。官方 FGScore 備援 28 僅作對照，不再核實官方數據。"
-    }
-  ],
-  "fedwatch_comparison": {
-    "official": {
-      "current": "4.00 - 4.25%",
-      "hold_26.1": 26.1,
-      "hike_73.9": 73.9,
-      "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED"
-    },
-    "muse": {
-      "current": null,
-      "current_note": "Fed Rate Monitor 頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike",
-      "range_4.00-4.25": 28.5,
-      "range_4.25-4.50": 71.5,
-      "range_4.50-4.75": 0.0,
-      "future_price": 95.835,
-      "page_time": "Dec 09, 2026 09:55PM EST",
-      "target_meeting": "Jan 27, 2027 01:00PM ET",
-      "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED（真實瀏覽器）"
-    },
-    "verdict": "已裁決：以 Investing.com Fed Rate Monitor 為準（Jan 27, 2027：4.00-4.25 28.5%、4.25-4.50 71.5%、4.50-4.75 0%，合計 100%）。官方機率（維持 26.1%／升息 73.9%）僅作對照，不再核實官方數據。hold/hike 分類仍依 WR 7a，須以 FOMC 官方現行區間核對後才可標註，頁面未顯示獨立現行區間欄位，故不自行標註。"
+  {
+   "name": "標普500指數",
+   "official_close": "7,241.98",
+   "official_change_pct": "-0.21%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 7258.07,
+   "muse_change_pct": 0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（7,258.07 / +0.01%；與 12/08 前收 7,257.08 算術一致；另有一次讀數 7,258.05，差 0.02，已記錄）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。"
   },
-  "material_discrepancies": [
-    "道瓊：已裁決：以 Investing.com 為準，50,735.17 / -0.01%（12/08 50,738.80，算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。",
-    "標普500：已裁決：以 Investing.com 為準，7,258.07 / +0.01%（12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。",
-    "日經225：已裁決：以 Investing.com 為準，60,331.50 / +0.53%（12/08 60,012.33，算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。",
-    "黃金／白銀：已裁決：以 Investing.com 為準。合約口徑為 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03）。黃金 3,847.50 / +1.33%（價格與官方一致，漲跌幅以 Investing.com 為準）；白銀 46.925 / +3.47%。官方漲跌幅僅作對照，不再核實官方數據。",
-    "VIX：已裁決：以 Investing.com HK 為準，20.73 / -5.04%。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。",
-    "MOVE：已裁決：以 Investing.com 為準，88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準）。官方 SOURCE_NO_DATA，僅作對照。",
-    "Fear & Greed：已裁決：以 CNN 官方為準，29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。官方值 28（FGScore 備援）僅作對照，不再核實官方數據。",
-    "美債：已裁決：以 Investing.com 為準，2Y 4.780% / -0.91%、10Y 4.937% / -1.34%、30Y 5.312% / -1.02%。官方值（2Y 4.799、10Y 4.962、30Y 5.330）僅作對照，不再核實官方數據。",
-    "WTI：已裁決：以 Investing.com 為準，82.30 / +0.01%（CLF7 2027-01）。Brent：已裁決：以 Investing.com 為準，89.70 / -1.16%（LCOG7 2027-02）。官方值僅作對照，不再核實官方數據。",
-    "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。"
-  ],
-  "gaps": [
-    "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
-    "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
-    "3 則新聞時間戳不完全乾淨（Warsh XTB 未標時區、Chase 點陣圖僅有日期、CNA 油價稿 Published/Updated 矛盾）",
-    "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註",
-    "審核版為手動組裝，非 Builder 產出；未做視覺回歸、互動測試、Pages 部署驗證",
-    "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源",
-    "Stage 5 Builder：honest 輸入於 political_scan.checked_at 停止（詳見 builder_attempt_2026_12_10）；diagnostic 佔位補齊後 Builder 可跑完，缺口全在 Stage 2／Stage 4 內容形狀，非 Builder 程式問題",
-    "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
-    "Stage 5 Builder：能源／金屬須重讀 Investing.com HK 頁（MUSE 讀值來自 www 頁）；headlines[4] Baystreet.ca 為 http，須核實 HTTPS",
-    "Stage 4 新聞時間戳：機械可抽取者 10/15，缺 5 則（focus[2][5]、headlines[1][7][10]）；headlines[7] 括號內為報價時刻，不可誤作發稿時間"
-  ],
-  "wr_update": {
-    "updated_at_taipei": "2026-12-10",
-    "method": "WR-compliant live-browser direct reads (see market-observations.json wr_update)",
-    "stage2_before": "0 VERIFIED / 44 BACKUP_VERIFIED (browser.open blocked Investing.com)",
-    "stage2_after": "44 VERIFIED-equivalent direct reads (43 Investing.com Historical Data + CNN official for Fear & Greed)",
-    "corrections": [
-      "Treasury yields Treasury.gov -> Investing.com",
-      "FedWatch CME mirror -> Investing.com Fed Rate Monitor",
-      "SOX/VIX to HK pages per SOURCE_POLICY",
-      "MOVE TradingView backup -> Investing.com direct read",
-      "Fear & Greed FGScore backup -> CNN official direct read",
-      "Russell 2,734.85 -> 2,737.33 (table, not page-top)",
-      "WTI 82.01/-0.34% -> 82.30/+0.01%",
-      "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
-      "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)",
-      "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification"
-    ]
+  {
+   "name": "那斯達克綜合指數",
+   "official_close": "24,063.38",
+   "official_change_pct": "+0.16%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 24063.38,
+   "muse_change_pct": 0.16,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
   },
-  "adjudication_2026_12_10": {
-    "date": "2026-12-10",
-    "decision": "Investing.com is authoritative for market data; do not spend time re-verifying official data.",
-    "wr_basis": "production/MASTER_WR.md §4、production/contracts/SOURCE_POLICY.md v1.2、production/stages/STAGE_2_MARKET.md — 44 items not supplied by a valid user screenshot must be read from the designated Investing.com Historical Data page, no substitution. Exceptions as already recorded: CNN Fear & Greed CNN official first (29), FedWatch Investing.com Fed Rate Monitor, MOVE Investing.com direct, SOX/VIX HK pages.",
-    "final_values": {
-      "dow": "50,735.17 / -0.01%",
-      "sp500": "7,258.07 / +0.01%",
-      "nikkei": "60,331.50 / +0.53%"
-    },
-    "tally": "44/44 VERIFIED, all resolved in favour of Investing.com (43 Investing.com + CNN official for Fear & Greed). Of these, 24 were consistent with official, 11 close, 8 previously inconsistent now adjudicated, 1 official-no-data (MOVE) now filled by Investing.com. Official values retained in comparison_table as reference only.",
-    "overall_status": "PARTIAL (unchanged) — remaining reasons only: Stage 3 PARTIAL (W50 incomplete), Stage 4 PARTIAL (3 news timestamps not fully clean), Stage 5 PARTIAL (official Builder not executed, manual HTML assembly).",
-    "market_values_unchanged": true,
-    "official_values_reverified": false
+  {
+   "name": "羅素2000指數",
+   "official_close": "2,737.33",
+   "official_change_pct": "+0.77%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 2737.33,
+   "muse_change_pct": 0.77,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
   },
-  "builder_attempt_2026_12_10": {
-    "date": "2026-12-10",
-    "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
-    "builder_modified": false,
-    "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
-    "harness_commit_local_only": "6f90aa2e19c03f126401272e0d9aaa346805a5ae",
-    "harness_calendar_w50_blob_sha": "32b17d7123c3f5792232ad07f934731a1e35f205",
-    "main_head_at_test": "4bf483578fcd98906ad4b21739fe6c3196eccff9",
-    "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
-    "honest_fixture": "muse-sim/2026-12-10-builder-input.json",
-    "adapter": "muse-sim/builder-adapter.py",
-    "run_log": "muse-sim/2026-12-10-builder-run-log.md",
-    "honest_result": "FAILED at political_scan.checked_at is required (build_review_html.py:1751, validate_political_scan). Earlier gates passed: Gate 0 calendar (main checkout), mother-template SHA, summary_title (35 chars), summary_points.",
-    "diagnostic_result": "With 10 labelled DIAGNOSTIC placeholders the unmodified Builder completed (exit 0), emitted a 371,105-byte candidate HTML with all 17 sections updated, review_ready=false (fixture carried one review_ready_blocker). All MUSE market values rendered correctly; contract labels CLF7/LCOG7/GCG7/SIH7 only in source details; FedWatch rendered as pending (mother has 2 slots, MUSE has 3 outcomes). The diagnostic HTML contains 9 visible DIAGNOSTIC-PLACEHOLDER strings and was NOT committed.",
-    "muse_branch_gate0": "Running the unmodified Builder in a MUSE-branch checkout fails at Gate 0: calendar source Gate 0 rejected checkout branch 'MUSE'; expected 'main'. No fallback is permitted.",
-    "blockers_in_builder_order": [
-      "political_scan.checked_at missing (MUSE editorial has only 6 Chinese domain texts, no checked_at/findings) — Stage 4",
-      "market_analysis sources missing per layer (MUSE has paragraph text only) — Stage 4; strategy also lacks 基準情境/風險情境/嚴重情境 labels",
-      "sentiment missing (MUSE editorial has no sentiment field; empty card would fail content QA) — Stage 4",
-      "market_comments.global_markets missing (US/Asia/Europe observation strings) — Stage 4",
-      "published_at_tw missing for 5 news items: focus[2] Warsh XTB (no timezone), focus[5] Chase dot plot (date only), headlines[1] Xinhua (date only), headlines[7] Invezz (parenthetical is a quote time, not publication time), headlines[10] CNA (Published/Updated conflict) — Stage 4",
-      "headlines[4] Baystreet.ca source URL is http://, Builder requires HTTPS — Stage 4",
-      "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
-      "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
-    ],
-    "stage5_status": "PARTIAL (unchanged)",
-    "overall_status": "PARTIAL (unchanged)",
-    "no_governance_approval_forged": true,
-    "builder_output_committed": false
+  {
+   "name": "費城半導體指數",
+   "official_close": "9,228.2",
+   "official_change_pct": "+3.29%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 9228.1,
+   "muse_change_pct": 3.29,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "日經225",
+   "official_close": "59,354.99",
+   "official_change_pct": "-1.10%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 60331.5,
+   "muse_change_pct": 0.53,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（60,331.50 / +0.53%；與 12/08 前收 60,012.33 算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "韓國 KOSPI",
+   "official_close": "5,260.88",
+   "official_change_pct": "-1.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 5260.88,
+   "muse_change_pct": -1.27,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "台灣加權指數",
+   "official_close": "38,633.29",
+   "official_change_pct": "-0.88%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 38633.29,
+   "muse_change_pct": -0.88,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "新加坡海峽時報指數 STI",
+   "official_close": "4,906.18",
+   "official_change_pct": "-0.69%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 4906.18,
+   "muse_change_pct": -0.69,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "澳洲 S&P/ASX 200",
+   "official_close": "9,084.40",
+   "official_change_pct": "-0.56%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 9084.4,
+   "muse_change_pct": -0.56,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "上海綜合指數",
+   "official_close": "3,635.07",
+   "official_change_pct": "-0.12%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 3635.07,
+   "muse_change_pct": -0.12,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "深證成指",
+   "official_close": "10,667.45",
+   "official_change_pct": "-0.94%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 10667.45,
+   "muse_change_pct": -0.94,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "香港恆生指數",
+   "official_close": "22,443.29",
+   "official_change_pct": "-0.49%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 22443.29,
+   "muse_change_pct": -0.49,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "英國 FTSE 100",
+   "official_close": "10,980.99",
+   "official_change_pct": "+0.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 10978.17,
+   "muse_change_pct": 0.24,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "德國 DAX",
+   "official_close": "25,975.26",
+   "official_change_pct": "+0.84%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 25975.26,
+   "muse_change_pct": 0.84,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "法國 CAC 40",
+   "official_close": "8,375.78",
+   "official_change_pct": "+0.79%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 8375.78,
+   "muse_change_pct": 0.79,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "STOXX Europe 600",
+   "official_close": "656.02",
+   "official_change_pct": "+0.43%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 656.02,
+   "muse_change_pct": 0.43,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLP",
+   "official_close": "91.39",
+   "official_change_pct": "-0.64%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 91.39,
+   "muse_change_pct": -0.64,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLV",
+   "official_close": "183.81",
+   "official_change_pct": "-0.70%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 183.81,
+   "muse_change_pct": -0.7,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLE",
+   "official_close": "62.82",
+   "official_change_pct": "+0.26%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 62.82,
+   "muse_change_pct": 0.26,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLU",
+   "official_close": "43.72",
+   "official_change_pct": "0.00%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 43.72,
+   "muse_change_pct": 0.0,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLRE",
+   "official_close": "44.14",
+   "official_change_pct": "+0.16%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 44.2,
+   "muse_change_pct": 0.29,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "XLF",
+   "official_close": "56.20",
+   "official_change_pct": "-0.30%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 56.2,
+   "muse_change_pct": -0.3,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLB",
+   "official_close": "51.78",
+   "official_change_pct": "+1.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 51.78,
+   "muse_change_pct": 1.27,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLC",
+   "official_close": "111.34",
+   "official_change_pct": "-0.38%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 111.34,
+   "muse_change_pct": -0.38,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLY",
+   "official_close": "116.71",
+   "official_change_pct": "-0.41%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 116.71,
+   "muse_change_pct": -0.41,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLI",
+   "official_close": "168.58",
+   "official_change_pct": "+1.09%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 168.58,
+   "muse_change_pct": 1.09,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLK",
+   "official_close": "160.87",
+   "official_change_pct": "+0.83%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 160.87,
+   "muse_change_pct": 0.83,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "2年期美債殖利率",
+   "official_close": "4.799",
+   "official_change_pct": "-0.53%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "4.780%",
+   "muse_change_pct": -0.91,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "10年期美債殖利率",
+   "official_close": "4.962",
+   "official_change_pct": "-0.84%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "4.937%",
+   "muse_change_pct": -1.34,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "30年期美債殖利率",
+   "official_close": "5.330",
+   "official_change_pct": "-0.70%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "5.312%",
+   "muse_change_pct": -1.02,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "美元指數",
+   "official_close": "104.60",
+   "official_change_pct": "-0.14%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 104.314,
+   "muse_change_pct": -0.08,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑差異：本頁為 DX 期貨 Mar 27，非現貨指數）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "美元／新台幣",
+   "official_close": "33.007",
+   "official_change_pct": "+0.10%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 33.014,
+   "muse_change_pct": 0.12,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "歐元／美元",
+   "official_close": "1.0890",
+   "official_change_pct": "+0.24%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 1.0889,
+   "muse_change_pct": 0.23,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "英鎊／美元",
+   "official_close": "1.3051",
+   "official_change_pct": "+0.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 1.3053,
+   "muse_change_pct": 0.28,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "澳幣／美元",
+   "official_close": "0.6599",
+   "official_change_pct": "+0.30%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 0.6603,
+   "muse_change_pct": 0.36,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "美元／日圓",
+   "official_close": "161.13",
+   "official_change_pct": "+0.23%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 161.03,
+   "muse_change_pct": 0.17,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "WTI原油期貨",
+   "official_close": "82.18",
+   "official_change_pct": "-0.13%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 82.3,
+   "muse_change_pct": 0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（82.30 / +0.01%，CLF7 2027-01）。官方值 82.18 / -0.13% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "Brent原油期貨",
+   "official_close": "89.91",
+   "official_change_pct": "-0.93%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 89.7,
+   "muse_change_pct": -1.16,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（89.70 / -1.16%，LCOG7 2027-02）。官方值 89.91 / -0.93% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "黃金期貨 GC",
+   "official_close": "3,847.50",
+   "official_change_pct": "+1.69%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 3847.5,
+   "muse_change_pct": 1.33,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（3,847.50 / +1.33%，GCG7 2027-02；價格與官方一致，漲跌幅以 Investing.com 表格為準）。官方漲跌幅 +1.69% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "白銀期貨 SI",
+   "official_close": "46.855",
+   "official_change_pct": "+4.04%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 46.925,
+   "muse_change_pct": 3.47,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（46.925 / +3.47%，SIH7 2027-03）。官方值 46.855 / +4.04% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "vix",
+   "official_close": "20.53",
+   "official_change_pct": "-5.96%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 20.73,
+   "muse_change_pct": -5.04,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com HK 為準（20.73 / -5.04%）。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "move",
+   "official_close": null,
+   "official_change_pct": null,
+   "official_status": "SOURCE_NO_DATA",
+   "muse_close": 88.74,
+   "muse_change_pct": -5.1,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（88.74 / -5.10%）；官方無資料，僅作對照。"
+  },
+  {
+   "name": "fear_greed",
+   "official_close": 28,
+   "official_change_pct": "Fear",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 29,
+   "muse_change_pct": 0.0,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 CNN 官方為準（29；Last updated Dec 9 6:59:43 PM ET）。官方 FGScore 備援 28 僅作對照，不再核實官方數據。"
   }
+ ],
+ "fedwatch_comparison": {
+  "official": {
+   "current": "4.00 - 4.25%",
+   "hold_26.1": 26.1,
+   "hike_73.9": 73.9,
+   "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED"
+  },
+  "muse": {
+   "current": null,
+   "current_note": "Fed Rate Monitor 頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike",
+   "range_4.00-4.25": 28.5,
+   "range_4.25-4.50": 71.5,
+   "range_4.50-4.75": 0.0,
+   "future_price": 95.835,
+   "page_time": "Dec 09, 2026 09:55PM EST",
+   "target_meeting": "Jan 27, 2027 01:00PM ET",
+   "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED（真實瀏覽器）"
+  },
+  "verdict": "已裁決：以 Investing.com Fed Rate Monitor 為準（Jan 27, 2027：4.00-4.25 28.5%、4.25-4.50 71.5%、4.50-4.75 0%，合計 100%）。官方機率（維持 26.1%／升息 73.9%）僅作對照，不再核實官方數據。hold/hike 分類仍依 WR 7a，須以 FOMC 官方現行區間核對後才可標註，頁面未顯示獨立現行區間欄位，故不自行標註。"
+ },
+ "material_discrepancies": [
+  "道瓊：已裁決：以 Investing.com 為準，50,735.17 / -0.01%（12/08 50,738.80，算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。",
+  "標普500：已裁決：以 Investing.com 為準，7,258.07 / +0.01%（12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。",
+  "日經225：已裁決：以 Investing.com 為準，60,331.50 / +0.53%（12/08 60,012.33，算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。",
+  "黃金／白銀：已裁決：以 Investing.com 為準。合約口徑為 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03）。黃金 3,847.50 / +1.33%（價格與官方一致，漲跌幅以 Investing.com 為準）；白銀 46.925 / +3.47%。官方漲跌幅僅作對照，不再核實官方數據。",
+  "VIX：已裁決：以 Investing.com HK 為準，20.73 / -5.04%。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。",
+  "MOVE：已裁決：以 Investing.com 為準，88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準）。官方 SOURCE_NO_DATA，僅作對照。",
+  "Fear & Greed：已裁決：以 CNN 官方為準，29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。官方值 28（FGScore 備援）僅作對照，不再核實官方數據。",
+  "美債：已裁決：以 Investing.com 為準，2Y 4.780% / -0.91%、10Y 4.937% / -1.34%、30Y 5.312% / -1.02%。官方值（2Y 4.799、10Y 4.962、30Y 5.330）僅作對照，不再核實官方數據。",
+  "WTI：已裁決：以 Investing.com 為準，82.30 / +0.01%（CLF7 2027-01）。Brent：已裁決：以 Investing.com 為準，89.70 / -1.16%（LCOG7 2027-02）。官方值僅作對照，不再核實官方數據。",
+  "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。"
+ ],
+ "gaps": [
+  "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
+  "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
+  "已解決（2026-12-10 Stage 4）：5 則新聞時間戳全部核實或同主題替換——focus[2] XTB JSON-LD datePublished 2026-12-09T19:34:23+00:00（台灣 12/10 03:34）；focus[5] Chase（僅日期）替換為 Seeking Alpha，Published 2026-12-09T19:02:46Z（台灣 03:02）；headlines[1] Xinhua（僅日期）替換為 CNA，Published 2026-12-10T04:32:44+08:00；headlines[7] Invezz（無可核發稿時間，括號為報價時刻）替換為 Kitco，Published 2026-12-09T14:11:23-05:00（台灣 03:11）；headlines[10] CNA（Published 與內容矛盾）替換為同路透稿 Euronext 轉載，2026-12-09T20:29:28Z（台灣 04:29，與 CNA dateModified 04:29:28+08:00 為同一時刻）",
+  "已解決（2026-12-10 Stage 4）：headlines[5]（0-based headlines[4]）Baystreet.ca URL http→https 已核實——https 頁面可正常讀取全文（Published 2026-12-09T09:16:00-05:00）",
+  "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註；Megaspeed political_scan finding 採 CROSS_CHECKED，並以 CNN／Barron's／WSJ 同案報導交叉核對",
+  "審核版為手動組裝，非 Builder 產出；未做視覺回歸、互動測試、Pages 部署驗證；Stage 4 修正後手動版 review.html 與 editorial.json 已產生落差（4 則新聞替換、sentiment／market_comments 未反映），須待 Builder 產出後以 builder 版為準",
+  "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源",
+  "Stage 5 Builder：honest Stage 4 修正版輸入於能源 WTI 的 HK 連結檢查停止（build_review_html.py:380）；先前 political_scan／market_analysis／sentiment／market_comments／新聞時間戳／Baystreet HTTPS 等 6 項缺口已補齊並通過 Builder 驗證（詳見 builder_attempt_2026_12_10.rerun_stage4_2026_12_10）",
+  "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
+  "Stage 4 item 7 仍待辦：能源／金屬（WTI、Brent、黃金、白銀）須在真實瀏覽器重讀 hk.investing.com Historical Data 頁（Dec 09, 2026），不可僅改寫 URL；本子任務無真實瀏覽器，且 browser.open 對 hk.investing.com 回「blocked by policy」，故未執行；HK 值若與 www 值不同，須記錄兩者並以 HK 為準"
+ ],
+ "wr_update": {
+  "updated_at_taipei": "2026-12-10",
+  "method": "WR-compliant live-browser direct reads (see market-observations.json wr_update)",
+  "stage2_before": "0 VERIFIED / 44 BACKUP_VERIFIED (browser.open blocked Investing.com)",
+  "stage2_after": "44 VERIFIED-equivalent direct reads (43 Investing.com Historical Data + CNN official for Fear & Greed)",
+  "corrections": [
+   "Treasury yields Treasury.gov -> Investing.com",
+   "FedWatch CME mirror -> Investing.com Fed Rate Monitor",
+   "SOX/VIX to HK pages per SOURCE_POLICY",
+   "MOVE TradingView backup -> Investing.com direct read",
+   "Fear & Greed FGScore backup -> CNN official direct read",
+   "Russell 2,734.85 -> 2,737.33 (table, not page-top)",
+   "WTI 82.01/-0.34% -> 82.30/+0.01%",
+   "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
+   "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)",
+   "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification"
+  ]
+ },
+ "adjudication_2026_12_10": {
+  "date": "2026-12-10",
+  "decision": "Investing.com is authoritative for market data; do not spend time re-verifying official data.",
+  "wr_basis": "production/MASTER_WR.md §4、production/contracts/SOURCE_POLICY.md v1.2、production/stages/STAGE_2_MARKET.md — 44 items not supplied by a valid user screenshot must be read from the designated Investing.com Historical Data page, no substitution. Exceptions as already recorded: CNN Fear & Greed CNN official first (29), FedWatch Investing.com Fed Rate Monitor, MOVE Investing.com direct, SOX/VIX HK pages.",
+  "final_values": {
+   "dow": "50,735.17 / -0.01%",
+   "sp500": "7,258.07 / +0.01%",
+   "nikkei": "60,331.50 / +0.53%"
+  },
+  "tally": "44/44 VERIFIED, all resolved in favour of Investing.com (43 Investing.com + CNN official for Fear & Greed). Of these, 24 were consistent with official, 11 close, 8 previously inconsistent now adjudicated, 1 official-no-data (MOVE) now filled by Investing.com. Official values retained in comparison_table as reference only.",
+  "overall_status": "PARTIAL (unchanged) — remaining reasons only: Stage 3 PARTIAL (W50 incomplete), Stage 4 PARTIAL (3 news timestamps not fully clean), Stage 5 PARTIAL (official Builder not executed, manual HTML assembly).",
+  "market_values_unchanged": true,
+  "official_values_reverified": false
+ },
+ "builder_attempt_2026_12_10": {
+  "date": "2026-12-10",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "builder_modified": false,
+  "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "harness_commit_local_only": "6f90aa2e19c03f126401272e0d9aaa346805a5ae",
+  "harness_calendar_w50_blob_sha": "32b17d7123c3f5792232ad07f934731a1e35f205",
+  "main_head_at_test": "4bf483578fcd98906ad4b21739fe6c3196eccff9",
+  "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
+  "honest_fixture": "muse-sim/2026-12-10-builder-input.json",
+  "adapter": "muse-sim/builder-adapter.py",
+  "run_log": "muse-sim/2026-12-10-builder-run-log.md",
+  "honest_result": "FAILED at political_scan.checked_at is required (build_review_html.py:1751, validate_political_scan). Earlier gates passed: Gate 0 calendar (main checkout), mother-template SHA, summary_title (35 chars), summary_points.",
+  "diagnostic_result": "With 10 labelled DIAGNOSTIC placeholders the unmodified Builder completed (exit 0), emitted a 371,105-byte candidate HTML with all 17 sections updated, review_ready=false (fixture carried one review_ready_blocker). All MUSE market values rendered correctly; contract labels CLF7/LCOG7/GCG7/SIH7 only in source details; FedWatch rendered as pending (mother has 2 slots, MUSE has 3 outcomes). The diagnostic HTML contains 9 visible DIAGNOSTIC-PLACEHOLDER strings and was NOT committed.",
+  "muse_branch_gate0": "Running the unmodified Builder in a MUSE-branch checkout fails at Gate 0: calendar source Gate 0 rejected checkout branch 'MUSE'; expected 'main'. No fallback is permitted.",
+  "blockers_in_builder_order": [
+   "political_scan.checked_at missing (MUSE editorial has only 6 Chinese domain texts, no checked_at/findings) — Stage 4",
+   "market_analysis sources missing per layer (MUSE has paragraph text only) — Stage 4; strategy also lacks 基準情境/風險情境/嚴重情境 labels",
+   "sentiment missing (MUSE editorial has no sentiment field; empty card would fail content QA) — Stage 4",
+   "market_comments.global_markets missing (US/Asia/Europe observation strings) — Stage 4",
+   "published_at_tw missing for 5 news items: focus[2] Warsh XTB (no timezone), focus[5] Chase dot plot (date only), headlines[1] Xinhua (date only), headlines[7] Invezz (parenthetical is a quote time, not publication time), headlines[10] CNA (Published/Updated conflict) — Stage 4",
+   "headlines[4] Baystreet.ca source URL is http://, Builder requires HTTPS — Stage 4",
+   "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
+   "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
+  ],
+  "stage5_status": "PARTIAL (unchanged)",
+  "overall_status": "PARTIAL (unchanged)",
+  "no_governance_approval_forged": true,
+  "builder_output_committed": false,
+  "rerun_stage4_2026_12_10": {
+   "date": "2026-12-10",
+   "fixture": "muse-sim/2026-12-10-builder-input.json (regenerated by updated muse-sim/builder-adapter.py, honest, no --diagnostic)",
+   "result": "STOPPED at commodity instrument link must target the corresponding Investing.com HK page (build_review_html.py:380, update_contract_link_label; main line 2590, first energy record WTI原油期貨). No output HTML produced.",
+   "passed_in_this_run": [
+    "Gate 0 calendar (main checkout)",
+    "mother-template SHA ff051c…",
+    "summary_title/summary_points",
+    "market_analysis incl. validate_political_scan (checked_at 2026-12-10T12:09+08:00, 6 findings, scenario coverage 3/3)",
+    "sentiment (non-empty, rendered)",
+    "news 15/15 title/summary/HTTPS URL/published_at_tw",
+    "global_markets (17)",
+    "sectors (11)",
+    "bonds (3)",
+    "fx (6)",
+    "market_comments Asia/Europe required-observation check (line 2366)"
+   ],
+   "not_yet_reached": [
+    "final regional observation render (US/Asia/Europe, main ~line 3385)",
+    "risk (VIX/MOVE/Fear & Greed)",
+    "fedwatch render",
+    "calendar/earnings cards",
+    "review readiness"
+   ],
+   "remaining_blocker": "Stage 4 item 7: WTI/Brent/Gold/Silver instrument URLs are www.investing.com; Builder requires https://hk.investing.com/…-historical-data and the HK pages must be re-read in a live browser first. This subagent has no live browser; browser.open on hk.investing.com returns 'blocked by policy'. Flagged to parent agent for a browser-capable agent.",
+   "stage4_items_fixed": {
+    "1_political_scan": "FIXED (checked_at + 6 findings, FOMC hike context included; no 'no material change' claim)",
+    "2_market_analysis_sources_scenarios": "FIXED (3 verified sources per layer; strategy 基準/風險/嚴重情境 3/3)",
+    "3_sentiment": "FIXED",
+    "4_market_comments": "FIXED (US/Asia/Europe from verified 44 closes)",
+    "5_news_timestamps": "FIXED (1 verified in place: XTB; 4 replaced same-topic in-window: Chase->Seeking Alpha, Xinhua->CNA, Invezz->Kitco, CNA oil->Euronext/Reuters)",
+    "6_baystreet_https": "FIXED (http->https verified via text fetch of the https URL returning the full article; live-browser re-verification still open)",
+    "7_energy_metals_hk_reread": "STILL BLOCKED (needs live browser; not done)"
+   },
+   "review_ready": false,
+   "note": "Fixture review_ready_blockers now lists only the HK re-read blocker (stage2-energy-metals-hk-reread); the previous stage5-builder-input-gaps blocker is removed because all its items are fixed."
+  }
+ }
 }

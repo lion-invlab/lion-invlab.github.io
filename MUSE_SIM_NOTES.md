@@ -102,46 +102,17 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - 整體狀態仍為 PARTIAL，未改為 PASS，原因只剩以下三項，與行情無關：Stage 3 PARTIAL（W50 檔案 status incomplete）、Stage 4 PARTIAL（3 則新聞時間戳不完全乾淨）、Stage 5 PARTIAL（官方 Builder 未執行，審核版為手動組裝）。
 - 此後不再花時間核實官方數據；官方值僅作對照記錄。
 
-## 10. Stage 5 Builder 執行測試（2026-12-10，僅 MUSE 分支）
+## 10. Stage 4 修正（2026-12-10，Builder 重跑後）
 
-- 目標：以未修改的官方 Builder（`production/runner/build_review_html.py`，blob SHA
-  `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`，與 `builder-approval.json` 登記的核准 SHA 一致）
-  從 MUSE 模擬資料產出 Builder 版審核 HTML。main 未動；Builder 程式未修改。
-- 方法：local 唯讀測試倉庫（branch `main`、remote 為 GitHub repo URL，僅 local、不推送），
-  內容為 main 當日檔案的逐位元複製（母版 SHA `ff051c…`、W50 blob SHA `32b17d71…` 皆與
-  GitHub API 讀值一致；main HEAD 當日仍為 `4bf4835`）。輸入由新增的
-  `muse-sim/builder-adapter.py` 自 MUSE 市場＋編輯資料機械轉換為 Builder 輸入格式
-  （`muse-sim/2026-12-10-builder-input.json`），骨架為官方 `report-data-template.json`，
-  未匯入任何官方 Run 數值。執行模式為 `--candidate-test-output`。
-- 結果：**Builder 未以 honest 輸入跑完；Stage 5 維持 PARTIAL。**
-  Honest 輸入在 `political_scan.checked_at is required`（`build_review_html.py:1751`）停止。
-  此前關卡皆已通過：Gate 0 行事曆（main checkout，W50 讀自 main 提交）、母版 SHA 比對、
-  `summary_title`（35 字）、`summary_points`（機械拆 label／text）。
-- 阻擋清單（依 Builder 執行順序；詳見 `muse-sim/2026-12-10-builder-run-log.md`）：
-  1. `political_scan.checked_at` 缺失（MUSE 只有 6 則中文領域文字，無 checked_at／findings）——Stage 4。
-  2. `market_analysis` 每層缺 `sources`（MUSE 只有段落文字）；strategy 亦缺
-     基準／風險／嚴重三情境標籤——Stage 4。
-  3. `sentiment` 缺失（留空不報錯，但解讀卡為空，內容 QA 不合格）——Stage 4。
-  4. `market_comments.global_markets` 缺失（美／亞／歐三則觀察文字）——Stage 4。
-  5. 新聞 `published_at_tw` 缺 5 則（focus[2][5]、headlines[1][7][10]；其中 headlines[7]
-     括號內為報價時刻，不可誤作發稿時間）——Stage 4。
-  6. headlines[4] Baystreet.ca 來源 URL 為 `http://`，Builder 要求 HTTPS——Stage 4。
-  7. 能源／金屬 instrument URL 須為 Investing.com HK 頁（MUSE 讀值來自 www 頁；
-     僅改寫 URL 而不重讀 HK 頁等於虛構來源）——Stage 2 須重讀 HK 頁。
-  8. MUSE 分支 checkout 本身受 Gate 0 阻擋（分支須為 `main`）；本次未修改門禁。
-- 對照實驗：以 10 個標示清楚的 `DIAGNOSTIC-PLACEHOLDER` 補齊上述缺口後，
-  同一份未修改 Builder 可全程跑完（exit 0），產出 371,105 bytes 候選 HTML，
-  17 個 section 全數更新，全部 MUSE 關鍵值正確渲染（道瓊 50,735.17、標普 7,258.07、
-  日經 60,331.50、SOX 9,228.10、VIX 20.73、MOVE 88.74、美債 4.780%／4.937%／5.312%、
-  黃金 3,847.50、白銀 46.925、WTI 82.30、Brent 89.70、Fear & Greed 29），
-  合約標籤 CLF7／LCOG7／GCG7／SIH7 僅在 source details；FedWatch 因母版僅 2 卡位、
-  MUSE 有 3 個區間，改為 pending 呈現（非錯誤）。
-  該候選 HTML 含 9 處可見 `DIAGNOSTIC-PLACEHOLDER` 文字，**不能視為合格審核版，未提交**；
-  其作用僅為證明缺口全在 Stage 2／Stage 4 內容形狀，非 Builder 程式問題。
-- 與手動版對照：手動版 30,393 bytes、9 個 section id；Builder 候選版為完整母版
-  （371,105 bytes，含全部互動元件），可見文字量約兩倍；手動版缺少「今日核心觀察」
-  與 sentiment「核心解讀」卡；手動版未列出 CLF7 合約標籤。
-- 治理：未偽造任何核准、未主張 Builder SHA 對 MUSE 模擬有效。核准 SHA `d0c2ff24…`
-  依 `builder-approval.json` 僅綁定 Run TAC-2026-12-02 的 Stage 5。
-  main `index.html` SHA 驗證仍為 `86fba1…`（未變）。
-- 下一步（使用者已核准順序）：Stage 4（補上述第 1–6 項），再 Stage 3。
+- 順序：使用者核准 Builder → Stage 4 → Stage 3。Builder 初次測試（見 `muse-sim/2026-12-10-builder-run-log.md`）列出 8 項阻擋，本次修正其中 Stage 4 的 6 項；第 7 項（能源／金屬 HK 重讀）仍待辦。
+- 修正內容（皆在 `muse-sim/2026-12-10-editorial.json`，adapter 同步更新見 `muse-sim/builder-adapter.py`）：
+  1. `political_scan`：新增 `checked_at`（2026-12-10T12:09:00+08:00，為本次修正實際查核時間；findings 僅含截點 05:25 前的事件）與 6 則 findings（一領域一則，皆含 title／domain／classification／HTTPS 來源／published_at／checked_at／transmission）。FOMC 升息為「重大政策變化」，未寫「無重大變化」。原六則中文領域文字保留於 `domain_summaries`。
+  2. `market_analysis`：每層新增 3 則已核實來源（label／HTTPS URL／status／published_at），strategy 段落新增「基準情境／風險情境／嚴重情境」三標籤（scenario coverage 3/3）。
+  3. `sentiment`：新增（Fear & Greed 29、VIX 20.73、今晚 CPI 為關鍵驗證）。
+  4. `market_comments.global_markets`：新增美／亞／歐三則觀察，全部數值取自已核實的 44 項行情。
+  5. 新聞發稿時間 5 則全部解決——focus[2] XTB：頁面 JSON-LD `datePublished 2026-12-09T19:34:23+00:00`（台灣 12/10 03:34），原地保留；focus[5] Chase（全頁僅有日期，無時刻）同主題替換為 Seeking Alpha，Published `2026-12-09T19:02:46Z`（台灣 03:02）；headlines[1] Xinhua（僅 dateline，無發稿時間）同主題替換為 CNA（路透稿），Published `2026-12-10T04:32:44+08:00`；headlines[7] Invezz（無可核發稿時間，括號內為報價時刻）同主題替換為 Kitco，Published `2026-12-09T14:11:23-05:00`（台灣 03:11），同時修正原 Invezz 摘要「報價時刻誤作發稿時間」的資料品質問題；headlines[10] CNA（Published 欄位與內容矛盾）替換為同一路透稿的 Euronext 轉載，`2026-12-09T20:29:28Z`（台灣 04:29，與 CNA dateModified 04:29:28+08:00 為同一時刻）。全部替換項皆在新聞時間窗（12/9 12:00–12/10 05:25 台灣）內。
+  6. headlines[5]（Builder 0-based 編號 headlines[4]）Baystreet.ca：`http://` 改為 `https://`，已核實——https 頁面可正常讀取全文（Published 2026-12-09T09:16:00-05:00）。
+  7. 能源／金屬 HK 重讀：**未執行**。本子任務無真實瀏覽器；`browser.open` 對 `hk.investing.com` 回「blocked by policy」。WTI／Brent／黃金／白銀的數值與 URL 維持 www.investing.com 原讀值，未改寫 URL（改寫而不重讀等於虛構來源）。待真實瀏覽器代理重讀 HK 頁後再更新。
+- Builder 重跑（Run 7，未修改 Builder，blob `d0c2ff24…`，local main-checkout harness）：honest 修正版輸入通過 Gate 0、母版 SHA、摘要、market_analysis（含 political_scan 6 findings＋情境 3/3）、sentiment、新聞 15/15、全球股市、板塊、美債、外匯，於能源 WTI 的 HK 連結檢查停止（`build_review_html.py:380`，`commodity instrument link must target the corresponding Investing.com HK page`）。未產出 Builder 版 HTML。Stage 5 維持 PARTIAL。
+- 狀態更新：Stage 4 由 PARTIAL 改為 PASS（見 `muse-sim/2026-12-10-qa.json`，附殘留註記：Megaspeed 來源為 aljazeera-news.com，採 CROSS_CHECKED；手動版 review.html 與修正後 editorial.json 已產生落差）。整體仍為 PARTIAL（Stage 3 PARTIAL、Stage 5 PARTIAL）。Stage 3 未開始。
+- 手動版 `muse-sim/2026-12-10-review.html` 本次未改：它仍含舊的 4 則新聞與缺失的 sentiment／market_comments，待 Builder 產出後以 Builder 版為準，不再手工修補。

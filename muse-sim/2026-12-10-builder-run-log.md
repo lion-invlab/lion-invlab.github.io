@@ -168,3 +168,13 @@
   Run TAC-2026-12-02 的 Stage 5；本次測試未主張該 SHA 對 MUSE 模擬有效、
   未偽造任何治理核准、未寫入 main／preview／history／index.html。
   main `index.html` SHA 驗證仍為 `86fba1dadfffa7702c8c90905da4acc9e5de9ecc`（未變）。
+
+## Run 7 — honest Stage 4-fixed fixture（2026-12-10 12:09–12:20 台北）
+
+- 輸入：`muse-sim/2026-12-10-builder-input.json`（由更新版 `builder-adapter.py` 自修正後 editorial.json 重新產生，honest，無 `--diagnostic`）。Adapter 變更：sentiment／market_comments／market_analysis sources／political_scan 改讀 editorial 新增欄位；`source_tz` 新增 `+00:00` → UTC；`review_ready_blockers` 改為僅列 HK 重讀一項（其餘缺口已補齊）。
+- Builder：未修改，blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（執行前以 `git hash-object` 再驗）；母版 `ff051c…`；local main-checkout harness（commit `6f90aa2`），Gate 0 通過。
+- 結果：**停止**，未產出 HTML。錯誤：`ValueError: commodity instrument link must target the corresponding Investing.com HK page`（`build_review_html.py:380`，`update_contract_link_label`；`main:2590`，第一筆能源紀錄 WTI 原油期貨）。
+- 本次通過的關卡（皆為 honest 輸入首次通過）：Gate 0、母版 SHA、summary、market_analysis（含 `validate_political_scan`：checked_at、6 findings、scenario coverage 3/3）、sentiment、新聞 15/15（title／summary／HTTPS URL／published_at_tw）、全球股市 17 項、板塊 11 項、美債 3 項、外匯 6 項、market_comments 亞／歐必要觀察檢查（line 2366）。
+- 尚未到達：最終區域觀察渲染（美／亞／歐，main 約 line 3385）、risk、FedWatch 渲染、行事曆／財報卡、review readiness。待 HK 重讀完成後重跑，方可驗證。
+- 唯一剩餘阻擋：Stage 4 item 7——WTI／Brent／黃金／白銀的 instrument URL 仍為 www.investing.com，Builder 要求 `https://hk.investing.com/…-historical-data`，且須先以真實瀏覽器重讀 HK 頁。本子任務無真實瀏覽器；`browser.open` 對 hk.investing.com 回「blocked by policy」（與先前 www 站相同政策），故未執行、未改寫 URL。HK 值若與 www 值不同，須記錄兩者並以 HK 為準。
+- Stage 5 狀態：**PARTIAL（不變）**。Stage 4 狀態改為 PASS（見 qa.json）。整體仍 PARTIAL。
