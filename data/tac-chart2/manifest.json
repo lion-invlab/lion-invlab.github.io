@@ -1,7 +1,7 @@
 {
   "project": "TAC Chart 2｜股債相對估值",
   "branch": "main",
-  "status": "browser-qa-passed-pages-url-validation-pending",
+  "status": "cache-busting-fix-pending-browser-qa",
   "snapshot_date": "2026-12-10",
   "conventions": {
     "shiller_month": "Shiller date tokens 1871.1 through .12 are parsed using the source convention: .01-.09 = Jan-Sep; .1=.Oct; .11=Nov; .12=Dec",
@@ -158,7 +158,7 @@
   ],
   "page": {
     "path": "research/tac-chart2/chart2-preview.html",
-    "git_blob_sha": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
+    "git_blob_sha": "455cb5e23bbe06c6c676ba2a382dbdedd9b30a14",
     "features": [
       "long-term yields comparison",
       "equity-real-yield spread view",
@@ -214,10 +214,10 @@
       "shiller_monthly.csv": "6632a9d369c542ba33399997a8f47879d2674d9b33a1f96d3e5a423122c44744",
       "treasury_real_2019_2026.csv": "e2231f29c0230b4265e87fb6a0d351ff52f19a1fe7b20f3acd5a2fbcda3621a4",
       "fed_forward_valuation_vintage_2026-11.csv": "44ce9b5c5cd957f09b27cb62da8b90bd6e1078efde1a192f6b35a1c17d5fdd7d",
-      "chart2-preview.html": "ef5264027449e7835691c38d51e13116e56f8d7a0bb7e0e304336a3d74c7d3fe",
+      "chart2-preview.html": "90694168ae24bfccb59c5c55bcbabe55d1e54e5ce28e3517b3ebe189b077c89a",
       "test_chart2_preview_browser.py": "b0a05e6d7f6225de22ea223deb0e9e99297fe22d043fc4c199fee45e3f35b646",
       "CHART2_SPEC.md": "ceb9d4045f1ce79c4f7317dadebe4cffeca776bd787091596056905b2c2bd13d",
-      "DATA_BASELINE_QA.md": "66d9aa18715f8f221a8705d7cc216e6b611ef593744d9ece3e0f02683d3bb92d"
+      "DATA_BASELINE_QA.md": "3eddc5fe5583f3207e947de3561a6607818bf89007df2c07ba61b89c3f28922f"
     },
     "limitations": [
       "Shiller 2026-11 CAPE uses estimated November CPI as noted in source XLS; treat as provisional until CPI is finalized.",
@@ -225,9 +225,9 @@
       "The official Shiller XLS and Treasury XML were downloaded and SHA-256 recorded; raw binary XLS is not committed in this refresh."
     ],
     "outputs_git_blob_shas": {
-      "html": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
+      "html": "5c0f97fe1d49d46758ed3ad0556ae5e9a27eb47a",
       "spec": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
-      "qa": "743e082c3bb5ace8c7d51cbecc11b8e3522cb983",
+      "qa": "30874d25509995e06e60097058082ce3cb45a89f",
       "shiller": "9b4ed6fbc0e8e39a20e702243b420ec1a0987bf1",
       "long": "20391a7d39affdc4f0c857f57e6ee8ddf90e4b91",
       "treasury": "d8c0700200c83b632451edae164c38a58bcb4656",
@@ -237,7 +237,7 @@
   },
   "refresh_qa": {
     "date": "2026-12-10",
-    "status": "local-and-github-actions-pass-pages-url-validation-pending",
+    "status": "cache-busting-fix-pending-browser-qa",
     "checks_passed": 98,
     "checks_failed": 0,
     "viewports": [
@@ -249,15 +249,17 @@
     "page_errors": 0,
     "failed_requests": 0,
     "script": ".github/scripts/test_chart2_preview_browser.py",
-    "note": "Local and GitHub Actions browser QA both passed; GitHub Pages URL validation remains pending merge and deployment.",
-    "page_blob_sha": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
+    "note": "Versioned query strings and cache:no-store were added to all Chart 2 CSV fetches to prevent stale browser/CDN cache. Previous data/page QA passed; this cache-busting revision is pending a fresh browser QA run.",
+    "page_blob_sha": "455cb5e23bbe06c6c676ba2a382dbdedd9b30a14",
     "spec_blob_sha": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
-    "qa_doc_blob_sha": "743e082c3bb5ace8c7d51cbecc11b8e3522cb983",
+    "qa_doc_blob_sha": "30874d25509995e06e60097058082ce3cb45a89f",
     "script_blob_sha": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5",
-    "github_actions_status": "success",
+    "github_actions_status": "rerun pending after explicit SVG data-attribute fix",
     "github_actions_pr": 432,
-    "github_actions_run_id": 48531728394,
-    "github_actions_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48531728394",
-    "pages_url_validation": "pending merge and GitHub Pages deployment"
+    "github_actions_run_id": null,
+    "github_actions_run_url": null,
+    "pages_url_validation": "pending cache-busting deployment and live URL check",
+    "previous_pass_run_id": 48532365348,
+    "latest_ci_issue": "Previous GitHub Actions run found SVG data-* attributes unavailable to the browser QA selector despite local Playwright passing; renderSvg now writes them with setAttribute explicitly."
   }
 }

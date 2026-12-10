@@ -83,3 +83,8 @@
 - 驗證：最新 KPI、287 個月共同歷史、1,751 筆有效 CAPE 歷史、Fed 2026-11 最新數值、舊 vintage 切換、縮放／拖曳、缺值處理、來源註記、無橫向溢出。
 - Console errors：0；page errors：0；failed requests：0。
 - GitHub Actions PR 瀏覽器 QA：**PASS，98/98 checks**；桌面 1440px、手機 390px、窄螢幕 320px；Console errors 0、page errors 0、failed requests 0。Run：[48531728394](https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48531728394)。QA 截圖與 report.json 已作為該 Run artifact 保存。
+
+## 快取更新修正（2026-12-10）
+
+- 正式 Pages 部署後發現瀏覽器可能重用舊版 CSV 快取；HTML 已改為對五份資料檔加上版本 query string，並以 `fetch(..., {cache: "no-store"})` 讀取。
+- 此修正不改動任何資料值；待 cache-busting 版本的 GitHub Actions browser QA 重新通過後，再完成最終 live URL 驗收。
