@@ -215,7 +215,7 @@
       "treasury_real_2019_2026.csv": "e2231f29c0230b4265e87fb6a0d351ff52f19a1fe7b20f3acd5a2fbcda3621a4",
       "fed_forward_valuation_vintage_2026-11.csv": "44ce9b5c5cd957f09b27cb62da8b90bd6e1078efde1a192f6b35a1c17d5fdd7d",
       "chart2-preview.html": "ef5264027449e7835691c38d51e13116e56f8d7a0bb7e0e304336a3d74c7d3fe",
-      "test_chart2_preview_browser.py": "ac5026b79dd7c2d6b0b9105301866fcf43425763f3fe9e2628ae4cd25f5ff467",
+      "test_chart2_preview_browser.py": "b0a05e6d7f6225de22ea223deb0e9e99297fe22d043fc4c199fee45e3f35b646",
       "CHART2_SPEC.md": "ceb9d4045f1ce79c4f7317dadebe4cffeca776bd787091596056905b2c2bd13d",
       "DATA_BASELINE_QA.md": "e1f7de7eea0501e5fc8d7454f250e378944103b74015cc68c8810e940a7b43f4"
     },
@@ -232,7 +232,7 @@
       "long": "4f83eae5b110067d93d7678d2461006cfaf87990",
       "treasury": "e8db637ffcef022b1bd2a1974ae90aa401398a7d",
       "fed": "21b7ab32148f6773606d54ef1e2a8f69ee0694e1",
-      "test": "ebc5591439e3b81e691695a76d0cf5f7b53a4239"
+      "test": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5"
     }
   },
   "refresh_qa": {
@@ -253,8 +253,8 @@
     "page_blob_sha": "e593241c3a9c6911f085a0ceeb284b52923a9414",
     "spec_blob_sha": "497a00ab6cae3073d6e281949c5656d5765401eb",
     "qa_doc_blob_sha": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
-    "script_blob_sha": "ebc5591439e3b81e691695a76d0cf5f7b53a4239",
-    "github_actions_status": "pull_request workflow running",
+    "script_blob_sha": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5",
+    "github_actions_status": "pending rerun with SVG diagnostics",
     "github_actions_pr": 432
   }
 }
