@@ -8,538 +8,453 @@
   "headlines": [],
   "global_markets": {
     "道瓊工業指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "49,148.59",
+      "change_display": "-3.13%",
       "source": {
         "name": "Investing.com HK｜Dow Jones 30 歷史資料",
         "url": "https://hk.investing.com/indices/us-30-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Dow Jones Industrial Average (DJI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 49148.59,
+        "daily_change_percent": -3.13,
+        "history_close": 49148.59,
+        "history_change": -3.13,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "49,148.59",
+        "observed_change": "-3.13%",
+        "browser_observation_record_sha256": "a39f9368d90f2fa3f12c500dfb50561ac3267892fdccd1d7f7ca9043007cd532"
       }
     },
     "標普500指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "7,046.57",
+      "change_display": "-2.91%",
       "source": {
         "name": "Investing.com｜S&P 500 歷史資料頁",
         "url": "https://www.investing.com/indices/us-spx-500-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "S&P 500 (SPX)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 7046.57,
+        "daily_change_percent": -2.91,
+        "history_close": 7046.57,
+        "history_change": -2.91,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "7,046.57",
+        "observed_change": "-2.91%",
+        "browser_observation_record_sha256": "310fb0d552d35a43fa68a6885ae5c54910e7cdcee9e4fdaac5ef704123792592"
       }
     },
     "那斯達克綜合指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "23,334.34",
+      "change_display": "-3.03%",
       "source": {
         "name": "Investing.com HK｜Nasdaq Composite 歷史資料",
         "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Nasdaq Composite (IXIC)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 23334.34,
+        "daily_change_percent": -3.03,
+        "history_close": 23334.34,
+        "history_change": -3.03,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "23,334.34",
+        "observed_change": "-3.03%",
+        "browser_observation_record_sha256": "e9303f0a5802c6d178f3e5a1d8f97838a122bc2d6bfc8ea1598d4fb59e0b407d"
       }
     },
     "羅素2000指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "2,654.86",
+      "change_display": "-2.92%",
       "source": {
         "name": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
         "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Russell 2000 (RUT)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 2654.86,
+        "daily_change_percent": -2.92,
+        "history_close": 2654.86,
+        "history_change": -2.92,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "2,654.86",
+        "observed_change": "-2.92%",
+        "browser_observation_record_sha256": "f8faec3a9cde77079fba20ab7a24999fbe5f77843f68f6eb8dbcf31dabb24508"
       }
     },
     "費城半導體指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "8,794.9",
+      "change_display": "-4.69%",
       "source": {
         "name": "Investing.com HK｜PHLX Semiconductor 歷史資料",
         "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "PHLX Semiconductor (SOX)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 1,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 8794.9,
+        "daily_change_percent": -4.69,
+        "history_close": 8794.9,
+        "history_change": -4.69,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "8,794.9",
+        "observed_change": "-4.69%",
+        "browser_observation_record_sha256": "126abc253795077802e34d901535e2f105a8779b2910e2bec9fa20d41f46f5d2"
       }
     },
     "日經225": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "59,836.00",
+      "change_display": "+0.81%",
       "source": {
         "name": "Investing.com｜Nikkei 225 Historical Data",
         "url": "https://www.investing.com/indices/japan-ni225-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "investing_provider_index_reference_series",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Nikkei 225 (N225)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 59836.0,
+        "daily_change_percent": 0.81,
+        "history_close": 59836.0,
+        "history_change": 0.81,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "59,836.00",
+        "observed_change": "+0.81%",
+        "browser_observation_record_sha256": "fe3c8491b35487633e84d5a67b64472fbd74240baed40ccb8680d0319cb08c5b"
       }
     },
     "韓國 KOSPI": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "5,351.09",
+      "change_display": "+1.71%",
       "source": {
         "name": "Investing.com HK｜KOSPI 歷史資料",
         "url": "https://hk.investing.com/indices/kospi-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "KOSPI (KS11)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 5351.09,
+        "daily_change_percent": 1.71,
+        "history_close": 5351.09,
+        "history_change": 1.71,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "5,351.09",
+        "observed_change": "+1.71%",
+        "browser_observation_record_sha256": "a5aaaf17e1972f344bf861126ffc12e983323b2d266e6a87d1c6b60a59138143"
       }
     },
     "台灣加權指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "38,880.12",
+      "change_display": "+0.64%",
       "source": {
         "name": "Investing.com HK｜Taiwan Weighted 歷史資料",
         "url": "https://hk.investing.com/indices/taiwan-weighted-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Taiwan Weighted (TWII)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 38880.12,
+        "daily_change_percent": 0.64,
+        "history_close": 38880.12,
+        "history_change": 0.64,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "38,880.12",
+        "observed_change": "+0.64%",
+        "browser_observation_record_sha256": "a71ad5a3f41e3d25855b9cbe2d976edbcf1c7869aa6c2866b13585acd83d3536"
       }
     },
     "新加坡海峽時報指數 STI": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "4,909.14",
+      "change_display": "+0.06%",
       "source": {
         "name": "Investing.com HK｜Singapore Straits Times 歷史資料",
         "url": "https://hk.investing.com/indices/singapore-straits-time-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "FTSE Straits Times Singapore (STI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 4909.14,
+        "daily_change_percent": 0.06,
+        "history_close": 4909.14,
+        "history_change": 0.06,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "4,909.14",
+        "observed_change": "+0.06%",
+        "browser_observation_record_sha256": "e4d51f2e86a93b791258784aa9ec17ae4b146af485fbb39fe7668354e2f3e144"
       }
     },
     "澳洲 S&P/ASX 200": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "9,096.50",
+      "change_display": "+0.13%",
       "source": {
         "name": "Investing.com HK｜S&P/ASX 200 歷史資料",
         "url": "https://hk.investing.com/indices/aus-200-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "S&P/ASX 200 (AXJO)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 9096.5,
+        "daily_change_percent": 0.13,
+        "history_close": 9096.5,
+        "history_change": 0.13,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "9,096.50",
+        "observed_change": "+0.13%",
+        "browser_observation_record_sha256": "10423646e2eaaf5c5518d4395a40f0da0c47c016d5291a694a6d0b222a9317d4"
       }
     },
     "上海綜合指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "3,652.71",
+      "change_display": "+0.49%",
       "source": {
         "name": "Investing.com HK｜Shanghai Composite 歷史資料",
         "url": "https://hk.investing.com/indices/shanghai-composite-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Shanghai Composite (SSEC)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 3652.71,
+        "daily_change_percent": 0.49,
+        "history_close": 3652.71,
+        "history_change": 0.49,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "3,652.71",
+        "observed_change": "+0.49%",
+        "browser_observation_record_sha256": "ae59ccd9cee15abde0d5d1bab0ba9df9d1ce6d32d1216f608ae8340dbbdfa29c"
       }
     },
     "深證成指": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "10,795.10",
+      "change_display": "+1.20%",
       "source": {
         "name": "Investing.com HK｜SZSE Component 歷史資料",
         "url": "https://hk.investing.com/indices/szse-component-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "SZSE Component (SZI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 10795.1,
+        "daily_change_percent": 1.2,
+        "history_close": 10795.1,
+        "history_change": 1.2,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "10,795.10",
+        "observed_change": "+1.20%",
+        "browser_observation_record_sha256": "fd7d070be987a9195503e3bd4fc877732044a420b5c5007673f5494243a17035"
       }
     },
     "香港恆生指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "22,424.43",
+      "change_display": "-0.08%",
       "source": {
         "name": "Investing.com｜Hang Seng 歷史數據（Real-time derived）",
         "url": "https://www.investing.com/indices/hang-sen-40-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Hang Seng (HSI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 22424.43,
+        "daily_change_percent": -0.08,
+        "history_close": 22424.43,
+        "history_change": -0.08,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "22,424.43",
+        "observed_change": "-0.08%",
+        "browser_observation_record_sha256": "7adb4210983c04af51f7600e98ee8797e795498b1c5fcb79c7931891bbb45cdc"
       }
     },
     "英國 FTSE 100": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "10,869.79",
+      "change_display": "-0.99%",
       "source": {
         "name": "Investing.com｜FTSE 100 歷史數據（Real-time derived）",
         "url": "https://www.investing.com/indices/uk-100-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "FTSE 100 (FTSE)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 10869.79,
+        "daily_change_percent": -0.99,
+        "history_close": 10869.79,
+        "history_change": -0.99,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "10,869.79",
+        "observed_change": "-0.99%",
+        "browser_observation_record_sha256": "5820ccb968158f5a4b5b007054820a25cd61e4e1bdcf0d033dc2cf3c5e7723f2"
       }
     },
     "德國 DAX": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "25,605.05",
+      "change_display": "-1.43%",
       "source": {
         "name": "Investing.com｜DAX 歷史數據（Xetra）",
         "url": "https://www.investing.com/indices/germany-30-historical-data?cid=23657",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "DAX (GDAXI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 25605.05,
+        "daily_change_percent": -1.43,
+        "history_close": 25605.05,
+        "history_change": -1.43,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "25,605.05",
+        "observed_change": "-1.43%",
+        "browser_observation_record_sha256": "5fe16546836c747e7ff17d9b3417a8f48f8a21e7133dd7b5b47c633660d61f37"
       }
     },
     "法國 CAC 40": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "8,260.81",
+      "change_display": "-1.37%",
       "source": {
         "name": "Investing.com HK｜CAC 40 歷史資料",
         "url": "https://hk.investing.com/indices/france-40-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "CAC 40 (FCHI)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 8260.81,
+        "daily_change_percent": -1.37,
+        "history_close": 8260.81,
+        "history_change": -1.37,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "8,260.81",
+        "observed_change": "-1.37%",
+        "browser_observation_record_sha256": "dd05aa99a9cd5ce18fa9184e7e926d258f40ade8cf2001229c4d2b9345759de1"
       }
     },
     "STOXX Europe 600": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "647.80",
+      "change_display": "-1.25%",
       "source": {
         "name": "Investing.com｜STOXX 600 歷史數據（Real-time derived）",
         "url": "https://www.investing.com/indices/stoxx-600-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
         "instrument_type": "cash_index",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "STOXX 600 (STOXX)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 647.8,
+        "daily_change_percent": -1.25,
+        "history_close": 647.8,
+        "history_change": -1.25,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "647.80",
+        "observed_change": "-1.25%",
+        "browser_observation_record_sha256": "9046717ad167e8280f74ea3f74911b922281347fdf21400a282050a497eb6c5a"
       }
     }
   },
   "sectors": {
-    "XLP": "待擷取",
-    "XLV": "待擷取",
-    "XLE": "待擷取",
-    "XLU": "待擷取",
-    "XLRE": "待擷取",
-    "XLF": "待擷取",
-    "XLB": "待擷取",
-    "XLC": "待擷取",
-    "XLY": "待擷取",
-    "XLI": "待擷取",
-    "XLK": "待擷取"
+    "XLP": "-1.62%",
+    "XLV": "-2.27%",
+    "XLE": "-1.64%",
+    "XLU": "-1.92%",
+    "XLRE": "-1.88%",
+    "XLF": "-2.72%",
+    "XLB": "-3.92%",
+    "XLC": "-1.63%",
+    "XLY": "-2.01%",
+    "XLI": "-3.63%",
+    "XLK": "-4.15%"
   },
   "bonds": {
     "2年期美債殖利率": {
-      "display": "待擷取",
+      "display": "4.773%",
       "source": {
         "name": "Investing.com｜2年期美債殖利率歷史資料",
         "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
@@ -547,30 +462,25 @@
         "quote_type": "treasury_yield",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "instrument_identity": "United States 2-Year Bond Yield",
-        "_stage2_format": {
-          "close": {
-            "decimals": 3,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          },
-          "change": {
-            "decimals": 1,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 4.773,
+        "daily_change_percent": -0.14,
+        "history_close": 4.773,
+        "history_change": -0.14,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "4.773",
+        "observed_change": "-0.14%",
+        "browser_observation_record_sha256": "2584a4ad9cc0565cbdcf33663f5c518702aace4a7814c6ef8a0c2b3d716ae2d3"
       },
-      "change_display": "待擷取"
+      "change_display": "-0.7 bp"
     },
     "10年期美債殖利率": {
-      "display": "待擷取",
+      "display": "4.910%",
       "source": {
         "name": "Investing.com｜10年期美債殖利率歷史資料",
         "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
@@ -578,30 +488,25 @@
         "quote_type": "treasury_yield",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "instrument_identity": "United States 10-Year Bond Yield",
-        "_stage2_format": {
-          "close": {
-            "decimals": 3,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          },
-          "change": {
-            "decimals": 1,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 4.91,
+        "daily_change_percent": -0.55,
+        "history_close": 4.91,
+        "history_change": -0.55,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "4.910",
+        "observed_change": "-0.55%",
+        "browser_observation_record_sha256": "bdf1f1178cd06091384769aa0c8e1ff9316323827f0ab3160975a9aa76954665"
       },
-      "change_display": "待擷取"
+      "change_display": "-2.7 bp"
     },
     "30年期美債殖利率": {
-      "display": "待擷取",
+      "display": "5.284%",
       "source": {
         "name": "Investing.com｜30年期美債殖利率歷史資料",
         "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
@@ -609,248 +514,209 @@
         "quote_type": "treasury_yield",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "instrument_identity": "United States 30-Year Bond Yield",
-        "_stage2_format": {
-          "close": {
-            "decimals": 3,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          },
-          "change": {
-            "decimals": 1,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 5.284,
+        "daily_change_percent": -0.53,
+        "history_close": 5.284,
+        "history_change": -0.53,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "5.284",
+        "observed_change": "-0.53%",
+        "browser_observation_record_sha256": "fab3e43ae16f827371a271cfb4e962b77368cc89dffe1f27bcb4d16af8282a4d"
       },
-      "change_display": "待擷取"
+      "change_display": "-2.8 bp"
     }
   },
   "fx": {
     "美元指數": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "105.70",
+      "change_display": "+1.00%",
       "source": {
         "name": "Investing.com Global｜US Dollar Index 歷史資料",
         "url": "https://www.investing.com/indices/usdollar-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "provider_index_reference_series",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "US Dollar Index (DXY)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 105.7,
+        "daily_change_percent": 1.0,
+        "history_close": 105.7,
+        "history_change": 1.0,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "105.70",
+        "observed_change": "+1.00%",
+        "browser_observation_record_sha256": "bd90fecce5089baf83fe7f4d7bd83c539d25edc22ccc69af2dd9d0ee8d7b2bb0"
       }
     },
     "美元／新台幣": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "33.069",
+      "change_display": "+0.17%",
       "source": {
         "name": "Investing.com HK｜USD/TWD 歷史資料",
         "url": "https://hk.investing.com/currencies/usd-twd-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "spot_daily_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "USD/TWD",
-        "_stage2_format": {
-          "close": {
-            "decimals": 3,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 33.069,
+        "daily_change_percent": 0.17,
+        "history_close": 33.069,
+        "history_change": 0.17,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "33.069",
+        "observed_change": "+0.17%",
+        "browser_observation_record_sha256": "bba43b9260bff050e4f55bbc7e599c22c65410ba389b99a240ddfedc2f7802d2"
       }
     },
     "歐元／美元": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "1.0762",
+      "change_display": "-1.17%",
       "source": {
         "name": "Investing.com HK｜EUR/USD 歷史資料",
         "url": "https://hk.investing.com/currencies/eur-usd-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "spot_daily_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "EUR/USD",
-        "_stage2_format": {
-          "close": {
-            "decimals": 4,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 1.0762,
+        "daily_change_percent": -1.17,
+        "history_close": 1.0762,
+        "history_change": -1.17,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "1.0762",
+        "observed_change": "-1.17%",
+        "browser_observation_record_sha256": "0c9b85d8946cecc297b45f931272a9ad94b8374f8c01cebbcd9e62f02ee8786a"
       }
     },
     "英鎊／美元": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "1.2908",
+      "change_display": "-1.11%",
       "source": {
         "name": "Investing.com HK｜GBP/USD 歷史資料",
         "url": "https://hk.investing.com/currencies/gbp-usd-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "spot_daily_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "GBP/USD",
-        "_stage2_format": {
-          "close": {
-            "decimals": 4,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 1.2908,
+        "daily_change_percent": -1.11,
+        "history_close": 1.2908,
+        "history_change": -1.11,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "1.2908",
+        "observed_change": "-1.11%",
+        "browser_observation_record_sha256": "42a194d8aec8a7aa1639bfa781e9aded01f19789f27df31a180d7f4d08e735f8"
       }
     },
     "澳幣／美元": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "0.6504",
+      "change_display": "-1.50%",
       "source": {
         "name": "Investing.com HK｜AUD/USD 歷史資料",
         "url": "https://hk.investing.com/currencies/aud-usd-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "spot_daily_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "AUD/USD",
-        "_stage2_format": {
-          "close": {
-            "decimals": 4,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 0.6504,
+        "daily_change_percent": -1.5,
+        "history_close": 0.6504,
+        "history_change": -1.5,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "0.6504",
+        "observed_change": "-1.50%",
+        "browser_observation_record_sha256": "adee325f2523eee163a398130e8733f884e7c3f41ba3ad5d3a81eeb40182c84d"
       }
     },
     "美元／日圓": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "161.65",
+      "change_display": "+0.39%",
       "source": {
         "name": "Investing.com HK｜USD/JPY 歷史資料",
         "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
         "data_date": "2026-12-10",
         "quote_type": "spot_daily_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "USD/JPY",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": false
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 161.65,
+        "daily_change_percent": 0.39,
+        "history_close": 161.65,
+        "history_change": 0.39,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "161.65",
+        "observed_change": "+0.39%",
+        "browser_observation_record_sha256": "74b45b36e85ae60410437ade9f476638cdf30bc6c959beb240260a15755eca28"
       }
     }
   },
   "energy": {
     "WTI原油期貨": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "81.43",
+      "change_display": "-0.71%",
       "source": {
         "name": "Investing.com HK｜WTI原油期貨歷史數據",
         "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
         "data_date": "2026-12-10",
         "quote_type": "investing_historical_close",
         "link_label": "Investing.com 歷史數據",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "WTI Crude Oil Futures",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 81.43,
+        "daily_change_percent": -0.71,
+        "history_close": "81.43",
+        "history_change": "-0.71%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "81.43",
+        "observed_change": "-0.71%",
+        "browser_observation_record_sha256": "3c34ae9ee85db8b51b1e3748d4dc34ef1ef246b24aa00a2218f392033c2cd287"
       },
       "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
-      "display_name": "WTI 原油期貨"
+      "display_name": "WTI 原油期貨",
+      "contract_label": "WTI原油期貨 - 2027年1月 (OIL)"
     },
     "Brent原油期貨": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "89.62",
+      "change_display": "-0.49%",
       "source": {
         "name": "Investing.com HK｜Brent期貨歷史數據",
         "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
@@ -858,132 +724,115 @@
         "quote_type": "investing_historical_close",
         "link_label": "Investing.com 歷史數據",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "instrument_identity": "Brent Oil Futures",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 89.62,
+        "daily_change_percent": -0.49,
+        "history_close": "89.62",
+        "history_change": "-0.49%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "89.62",
+        "observed_change": "-0.49%",
+        "browser_observation_record_sha256": "ab8e49b3111ea837fa0a37f65c2bcad52c643ae920c6b04a5762466ceb68f788"
       },
       "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
-      "display_name": "Brent 原油期貨"
+      "display_name": "Brent 原油期貨",
+      "contract_label": "倫敦布倫特原油期貨 - 2027年2月 (LCOG7)"
     }
   },
   "metals": {
     "黃金期貨 GC": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "3,694.70",
+      "change_display": "-2.46%",
       "source": {
         "name": "Investing.com HK｜黃金期貨歷史數據",
         "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
         "data_date": "2026-12-10",
         "quote_type": "investing_historical_close",
         "link_label": "Investing.com 歷史數據",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Gold Futures",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": true,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 3694.7,
+        "daily_change_percent": -2.46,
+        "history_close": "3,694.70",
+        "history_change": "-2.46%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "3,694.70",
+        "observed_change": "-2.46%",
+        "browser_observation_record_sha256": "a849591902c8001008d6a5379c00aa36f7a311f819685f097b52408579a9f300"
       },
       "instrument_url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
-      "display_name": "黃金期貨"
+      "display_name": "黃金期貨",
+      "contract_label": "黃金期貨 - 2027年1月 (GCG7)"
     },
     "白銀期貨 SI": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "43.175",
+      "change_display": "-5.28%",
       "source": {
         "name": "Investing.com HK｜白銀期貨歷史數據",
         "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
         "data_date": "2026-12-10",
         "quote_type": "investing_historical_close",
         "link_label": "Investing.com 歷史數據",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "Silver Futures",
-        "_stage2_format": {
-          "close": {
-            "decimals": 3,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 43.175,
+        "daily_change_percent": -5.28,
+        "history_close": "43.175",
+        "history_change": "-5.28%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "43.175",
+        "observed_change": "-5.28%",
+        "browser_observation_record_sha256": "4fdcb7343940878c843cfbd7610ea6929bac705d0e7af4dad9bb93930cab2018"
       },
       "instrument_url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
-      "display_name": "白銀期貨"
+      "display_name": "白銀期貨",
+      "contract_label": "白銀期貨 - 2027年1月 (SIH7)"
     }
   },
   "risk": {
     "vix": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "26.23",
+      "change_display": "+26.53%",
       "source": {
         "name": "Investing.com Global｜CBOE Volatility Index 歷史資料",
         "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
         "data_date": "2026-12-10",
         "quote_type": "cash_index_close",
-        "verification_status": "PENDING",
+        "verification_status": "VERIFIED",
         "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
         "instrument_identity": "CBOE Volatility Index (VIX)",
-        "_stage2_format": {
-          "close": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "",
-            "plus": false
-          },
-          "change": {
-            "decimals": 2,
-            "commas": false,
-            "prefix": "",
-            "suffix": "%",
-            "plus": true
-          }
-        },
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "close_value": 26.23,
+        "daily_change_percent": 26.53,
+        "history_close": 26.23,
+        "history_change": 26.53,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-11T05:56:01+08:00",
+        "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": "26.23",
+        "observed_change": "+26.53%",
+        "browser_observation_record_sha256": "dad3c7a51ee8a5368f769d5adae9407826364155144c4ff821715103b22bc293"
       }
     },
     "move": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "待核實",
+      "change_display": "待核實",
       "source": {
         "name": "Investing.com｜ICE BofAML MOVE 歷史資料",
         "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
@@ -1012,12 +861,13 @@
           "https://www.tradingview.com/symbols/ICE-MOVE/"
         ],
         "source_role": "PRIMARY",
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "read_status": "SOURCE_NO_DATA"
       }
     },
     "fear_greed": {
-      "display": "待擷取",
-      "change_display": "待擷取",
+      "display": "待核實",
+      "change_display": "待核實",
       "source": {
         "name": "FGScore｜CNN Business Fear & Greed 備援歷史頁",
         "url": "https://fgscore.com/en/markets/sp500",
@@ -1051,11 +901,28 @@
           "https://fgscore.com/en/markets/sp500",
           "https://staging.fcontext.com/en/fear-and-greed"
         ],
-        "source_page_fetched": false
+        "source_page_fetched": true,
+        "read_status": "SOURCE_NO_DATA"
       }
     }
   },
-  "fedwatch": {},
+  "fedwatch": {
+    "status": "TOOL_READ_FAILURE",
+    "source_name": "Investing.com Fed Rate Monitor",
+    "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+    "report_date": "2026-12-11",
+    "trading_date": "2026-12-10",
+    "captured_at_utc": "2026-12-10T21:51:16Z",
+    "target_meeting": "2027-01-27",
+    "current_target_range": "4.00 - 4.25%",
+    "updated_at_tw": "2026-12-11 05:25 Asia/Taipei",
+    "probabilities": [],
+    "web_reader_ref": null,
+    "web_line_start": null,
+    "web_line_end": null,
+    "reason": "Box 直接瀏覽器可讀取 Investing.com Fed Rate Monitor，頁面顯示 2027-01-27 會議機率 4.00–4.25：26.1%、4.25–4.50：73.9%，更新時間 Dec 10, 2026 04:25PM EST；聯準會 2026-12-09 官方聲明確認現行目標區間為 4.00–4.25%。但本輪 Web Reader 回傳的是過期頁面快照，無法提供與當次 Box 擷取相符的 Web Reader 行號；依證據契約不偽造 web_reader_ref／行號，因此不將機率標 VERIFIED。原始頁面數值保留於 observed_probabilities_unverified 與 browser_evidence。",
+    "observation_sha256": "5ad3d197346aa172d90b6ba6e14defcb889a3151dc8420030f47738711fbb8c8"
+  },
   "observation": {},
   "calendar": {},
   "earnings": {},
@@ -1071,286 +938,242 @@
       "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLE",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 61.79,
+      "daily_change_percent": -1.64,
+      "history_close": 61.79,
+      "history_change": -1.64,
+      "change_display": "-1.64%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "61.79",
+      "observed_change": "-1.64%",
+      "browser_observation_record_sha256": "3e9b81f30d767541596d8d2e3695b0d323a7774ed95148eae7d90bb364b349d6"
     },
     "XLF": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLF",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 54.67,
+      "daily_change_percent": -2.72,
+      "history_close": 54.67,
+      "history_change": -2.72,
+      "change_display": "-2.72%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "54.67",
+      "observed_change": "-2.72%",
+      "browser_observation_record_sha256": "e11d04205b74e51f64118fd16d773cb52c8e30338e85f2d77265a24165c1f072"
     },
     "XLK": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLK",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": false
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 154.2,
+      "daily_change_percent": -4.15,
+      "history_close": 154.2,
+      "history_change": -4.15,
+      "change_display": "-4.15%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "154.20",
+      "observed_change": "-4.15%",
+      "browser_observation_record_sha256": "884a7b5c4d7a044deb8ad98f15453e57adfc29cf7d50972046c1b3e08eff6486"
     },
     "XLI": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLI",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 162.46,
+      "daily_change_percent": -3.63,
+      "history_close": 162.46,
+      "history_change": -3.63,
+      "change_display": "-3.63%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "162.46",
+      "observed_change": "-3.63%",
+      "browser_observation_record_sha256": "28b832e089bcd12549e48953f765852f97aa897bfad889c45bb89c6dcd51a5ef"
     },
     "XLC": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLC",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 109.53,
+      "daily_change_percent": -1.63,
+      "history_close": 109.53,
+      "history_change": -1.63,
+      "change_display": "-1.63%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "109.53",
+      "observed_change": "-1.63%",
+      "browser_observation_record_sha256": "04d7a4f86c44fdce7d57fd187ea462f2c09f8cd691a8a67e24734ab3c57718b0"
     },
     "XLB": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLB",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 49.75,
+      "daily_change_percent": -3.92,
+      "history_close": 49.75,
+      "history_change": -3.92,
+      "change_display": "-3.92%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "49.75",
+      "observed_change": "-3.92%",
+      "browser_observation_record_sha256": "34c12819f4de1edc43453d562112f2446173720cc32dfa3b63f640c6b7ee31d2"
     },
     "XLU": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLU",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 42.88,
+      "daily_change_percent": -1.92,
+      "history_close": 42.88,
+      "history_change": -1.92,
+      "change_display": "-1.92%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "42.88",
+      "observed_change": "-1.92%",
+      "browser_observation_record_sha256": "276aaeaa66ed2f4e1e51a28607482ee5309882f977a660c388b37c028bfb1f8d"
     },
     "XLRE": {
       "name": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
       "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLRE",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 43.37,
+      "daily_change_percent": -1.88,
+      "history_close": 43.37,
+      "history_change": -1.88,
+      "change_display": "-1.88%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "43.37",
+      "observed_change": "-1.88%",
+      "browser_observation_record_sha256": "69407a1f661821e8f911f705b7955c36638d72a86aad967fa87bbd8916546750"
     },
     "XLY": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLY",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": false
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 114.36,
+      "daily_change_percent": -2.01,
+      "history_close": 114.36,
+      "history_change": -2.01,
+      "change_display": "-2.01%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "114.36",
+      "observed_change": "-2.01%",
+      "browser_observation_record_sha256": "f905f171779efc22c35306f25d7f1c20ebeba99c32e23c327afba25e14356e72"
     },
     "XLP": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLP",
-      "_stage2_format": {
-        "close": {
-          "decimals": 1,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": true
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 89.91,
+      "daily_change_percent": -1.62,
+      "history_close": 89.91,
+      "history_change": -1.62,
+      "change_display": "-1.62%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "89.91",
+      "observed_change": "-1.62%",
+      "browser_observation_record_sha256": "466fe8bf7cc7bc14ee8c422beca3a7e1cc4fddd3ac849b818b83d987678f5711"
     },
     "XLV": {
       "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
       "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
       "data_date": "2026-12-10",
       "quote_type": "ETF_daily_close",
-      "verification_status": "PENDING",
+      "verification_status": "VERIFIED",
       "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
       "instrument_identity": "XLV",
-      "_stage2_format": {
-        "close": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "",
-          "plus": false
-        },
-        "change": {
-          "decimals": 2,
-          "commas": false,
-          "prefix": "",
-          "suffix": "%",
-          "plus": false
-        }
-      },
-      "source_page_fetched": false
+      "source_page_fetched": true,
+      "close_value": 179.64,
+      "daily_change_percent": -2.27,
+      "history_close": 179.64,
+      "history_change": -2.27,
+      "change_display": "-2.27%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-11T05:56:01+08:00",
+      "read_method": "BOX_BROWSER_DIRECT_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": "179.64",
+      "observed_change": "-2.27%",
+      "browser_observation_record_sha256": "558725876c700c93d1c8ab52395036ee113e155b21b6c3d9733faca0795365a0"
     }
   },
   "key_levels": {},
@@ -1430,16 +1253,25 @@
     "run_dir": "production/runs/TAC-2026-12-11-48654773506",
     "fixture_path": "production/runs/TAC-2026-12-11-48654773506/report-data.json",
     "stage1_fixture_path": "production/runs/TAC-2026-12-11-48654773506/stage1-fixture.json",
-    "main_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6"
+    "main_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+    "market_audit_path": "production/runs/TAC-2026-12-11-48654773506/market-snapshot-audit.json",
+    "market_manifest_path": "production/runs/TAC-2026-12-11-48654773506/market-source-verification-manifest.json",
+    "observations_path": "production/runs/TAC-2026-12-11-48654773506/market-history-browser-observations.json",
+    "stage2_receipt_path": "production/runs/TAC-2026-12-11-48654773506/stage2-market-snapshot-receipt.json"
   },
   "last_week_calendar_impact_overrides": [],
   "stage2_market_bootstrap": {
-    "status": "BLANK_INPUT",
+    "status": "PARTIAL",
     "preexisting_market_values_used": false,
-    "screenshot_row_count": 0,
-    "screenshot_field_count": 0,
     "row_count": 44,
+    "verified_count": 42,
+    "pending_count": 2,
+    "pending_rows": [
+      "risk/move",
+      "risk/fear_greed"
+    ],
     "report_date": "2026-12-11",
-    "trading_date": "2026-12-10"
+    "trading_date": "2026-12-10",
+    "observation_bundle_sha256": "7bfa270f76865c85e05c57cef9a2f4aa0958df4c9f71d9e50c8b66e3869b082c"
   }
 }
