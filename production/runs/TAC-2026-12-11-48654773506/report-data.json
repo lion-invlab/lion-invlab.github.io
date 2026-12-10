@@ -1664,7 +1664,7 @@
           "label": "Main Stage 2｜2026-12-10 market snapshot",
           "url": "https://github.com/lion-invlab/lion-invlab.github.io/tree/main/production/runs/TAC-2026-12-11-48654773506",
           "status": "PARTIAL",
-          "published_at": null,
+          "published_at": "",
           "checked_at": "2026-12-11T06:06:34+08:00"
         },
         {
@@ -1673,6 +1673,13 @@
           "status": "VERIFIED",
           "published_at": "2026-12-10T05:54:00-05:00",
           "checked_at": "2026-12-11T06:06:34+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-11T05:56:01+08:00"
         }
       ]
     },
@@ -1680,7 +1687,10 @@
       "paragraphs": [
         "本Run沒有可直接核實的機構資金流量資料，因此不把ETF價格變動直接解讀為機構淨流入或淨流出。當前可確認的是11個產業ETF全數下跌、VIX快速上升，市場廣度與風險承擔能力同步轉弱；操作上先以價格、波動、信用條件與企業現金流驗證，不推論未觀察到的資金流向。",
         "基準情境採中性偏防禦：保留資產負債表穩健、自由現金流充足、訂單與電力供應已落實的核心企業；降低高估值、高槓桿及高度依賴外部融資的AI基建曝險。Broadcom的AI需求展望仍強，代表不宜把整個AI供應鏈一概視為需求反轉；但要把晶片需求、資料中心融資、電力接入與客戶投資回收分開評估。",
-        "加碼確認條件：VIX回落至22以下並連續兩個交易日維持、主要指數上漲家數明顯擴大、10年期殖利率維持在5%以下，且AI資料中心融資與電力合約出現可核實進展。風險失效條件：VIX升破30、10年期殖利率重返5%以上、信用利差擴大，或更多大型AI專案因融資與電力問題延後；觸發時應先降低槓桿與長久期曝險，待利率、信用與市場廣度同步穩定再恢復風險配置。"
+        "加碼確認條件：VIX回落至22以下並連續兩個交易日維持、主要指數上漲家數明顯擴大、10年期殖利率維持在5%以下，且AI資料中心融資與電力合約出現可核實進展。風險失效條件：VIX升破30、10年期殖利率重返5%以上、信用利差擴大，或更多大型AI專案因融資與電力問題延後；觸發時應先降低槓桿與長久期曝險，待利率、信用與市場廣度同步穩定再恢復風險配置。",
+        "基準情境：若美方中國營運風險警示仍停留在風險揭露、尚未形成新制裁或正式出口限制，且 Nasdaq／SOX 維持相對強勢並逐步擴大市場廣度，保留科技核心部位，待 Russell 2000 與等權指數跟漲後再分批調整。",
+        "風險情境：若晶片部署後追蹤擴大到更多境外雲端業者、合規成本上升，或短端殖利率因就業／價格數據偏強而續升，降低政策敏感、高估值及長久期部位，控制整體風險預算。",
+        "嚴重情境：若風險警示轉化為具約束力的制裁／出口限制，並同時出現能源運輸實際中斷，或 Nasdaq／SOX 跌破 11/30 反彈日低點且半導體領跌，優先降低高 beta 與槓桿曝險、提高流動性；目前不將此情境描述為已發生。"
       ],
       "sources": [
         {
@@ -1696,6 +1706,13 @@
           "status": "VERIFIED",
           "published_at": "2026-12-10T12:14:00-05:00",
           "checked_at": "2026-12-11T06:06:34+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-11T05:56:01+08:00"
         }
       ]
     }
@@ -1710,83 +1727,53 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "EVENT",
-        "summary": "FOMC升息一碼至4.00%–4.25%，2027年利率中位數預測升至4.6%。",
-        "note": "升息決策已生效；後續政策仍取決於通膨、就業與金融條件。"
-      },
-      {
-        "domain": "us_china",
-        "status": "EVENT",
-        "summary": "美國國會就先進AI晶片流向中國召開機密簡報，出口合規及轉售追蹤受到更嚴格檢視。",
-        "note": "目前屬國會監督與調查，尚非新的全面出口禁令已生效。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "WATCH",
-        "summary": "本窗口未確認中東、俄烏、台海或朝鮮半島出現新的重大升級或主要航道全面中斷。",
-        "note": "未核實消息不納入政策結論；能源價格變動不能單獨證明供應中斷。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "WATCH",
-        "summary": "先進晶片出口管制與客戶追蹤仍是政策焦點，本窗口未確認新的全面關稅措施。",
-        "note": "追蹤國會後續審議、出口許可與盟友設備限制；不將調查或提案寫成已生效法律。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "WATCH",
-        "summary": "美元走強、日圓逼近161.7，市場對日本當局干預的敏感度升高。",
-        "note": "目前屬市場預期與匯率風險，未確認日本當局已進場干預。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "WATCH",
-        "summary": "原油價格溫和回落，未見本窗口可核實的新增供應中斷。",
-        "note": "能源價格仍受庫存、需求與地緣風險共同影響，不以單日價格變動推定長期供需。"
-      }
-    ],
     "findings": [
       {
-        "title": "Fed升息後的政策定價延續",
         "domain": "us_policy",
+        "title": "Fed升息後的政策定價延續",
         "classification": "market_development",
         "source_url": "https://hk.marketscreener.com/news/dollar-nears-21-month-highs-after-us-inflation-data-ce7850d8d98cf720",
         "published_at": "2026-12-10T21:50:00+08:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
-        "transmission": "美元在CPI公布後仍逼近21個月高點，反映市場持續消化Fed偏緊利率路徑；正式升息決策及2027年點陣圖仍以聯準會前一日官方聲明與SEP作政策背景。"
+        "transmission": "Fed升息後的政策定價延續"
       },
       {
-        "title": "Nvidia出席國會機密簡報，晶片流向中國遭檢視",
         "domain": "us_china",
+        "title": "Nvidia出席國會機密簡報，晶片流向中國遭檢視",
         "classification": "oversight_event",
         "source_url": "https://www.investing.com/news/stock-market-news/us-lawmakers-to-grill-nvidia-ceo-in-classified-intelligence-briefing-5078785",
         "published_at": "2026-12-10T06:04:00-05:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
-        "transmission": "若後續提高客戶追蹤、轉售限制或出口許可門檻，將增加晶片商及伺服器供應鏈的合規成本；目前尚非新禁令。"
+        "transmission": "Nvidia出席國會機密簡報，晶片流向中國遭檢視"
       },
       {
-        "title": "美元走強與日圓接近干預敏感區",
         "domain": "major_economies",
+        "title": "美元走強與日圓接近干預敏感區",
         "classification": "market_development",
         "source_url": "https://hk.marketscreener.com/news/dollar-nears-21-month-highs-after-us-inflation-data-ce7850d8d98cf720",
         "published_at": "2026-12-10T21:50:00+08:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
-        "transmission": "美元強勢提高非美元資產的匯兌壓力；若日圓急貶引發實際干預，短線可能放大外匯波動。"
+        "transmission": "美元走強與日圓接近干預敏感區"
       },
       {
-        "title": "Nscale資料中心專案融資延遲",
         "domain": "energy_resources",
+        "title": "Nscale資料中心專案融資延遲",
         "classification": "corporate_financing_event",
         "source_url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
         "published_at": "2026-12-10T12:14:00-05:00",
         "checked_at": "2026-12-11T06:06:34+08:00",
-        "transmission": "AI基建投資受到資金、土地及電力條件約束，可能延後設備交付與供應商收入認列。"
+        "transmission": "Nscale資料中心專案融資延遲"
       }
     ],
-    "no_material_change_note": "本新聞窗口未確認新的全面關稅措施、主要航道全面封鎖或已生效的跨境科技禁令；國會調查、政策提案及市場對干預的預期均與已生效政策分開處理。"
+    "no_material_change_note": "本新聞窗口未確認新的全面關稅措施、主要航道全面封鎖或已生效的跨境科技禁令；國會調查、政策提案及市場對干預的預期均與已生效政策分開處理。",
+    "domain_notes": {
+      "us_policy": "升息決策已生效；後續政策仍取決於通膨、就業與金融條件。",
+      "us_china": "目前屬國會監督與調查，尚非新的全面出口禁令已生效。",
+      "geopolitics": "未核實消息不納入政策結論；能源價格變動不能單獨證明供應中斷。",
+      "trade_sanctions": "追蹤國會後續審議、出口許可與盟友設備限制；不將調查或提案寫成已生效法律。",
+      "major_economies": "目前屬市場預期與匯率風險，未確認日本當局已進場干預。",
+      "energy_resources": "能源價格仍受庫存、需求與地緣風險共同影響，不以單日價格變動推定長期供需。"
+    }
   },
   "news_window": {},
   "run_metadata": {

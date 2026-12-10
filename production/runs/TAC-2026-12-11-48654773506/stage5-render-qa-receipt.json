@@ -1,0 +1,76 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-11-48654773506",
+  "report_date": "2026-12-11",
+  "trading_date": "2026-12-10",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-11-48654773506",
+      "baseline_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/runner/interaction_smoke.mjs"
+      ],
+      "mismatches": {
+        "production/runner/interaction_smoke.mjs": {
+          "from": "9f3aa46eb806914c8c639c6033a5370b4a874eae",
+          "to": "2910e54d5800722b34e6694b63bdca0a73302f44"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
+          "to": "8d2df2f25f4dda96cec8984e372a7c56302d336b"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-11",
+        "evidence": "The owner explicitly authorized this exact Run's STAGE_5_ONLY governance compatibility entry in the current conversation on 2026-12-11. Authorization is limited to the exact baseline-to-successor blob transition for production/runner/interaction_smoke.mjs. Preserve the immutable Stage 1 main SHA and Run Context, Stage 1–4 receipts and evidence, all Stage 5 QA requirements, and all Stage 6 code. This approval does not authorize any other file path, QA waiver, Stage 1–4 rerun, schedule change, mother-template change, Simulation modification, or formal homepage publication. The owner explicitly authorized in the current conversation the narrowly scoped .github/workflows/tac-production.yml repair for this exact Run after review of the failed continuation logs. The workflow change selects ubuntu-24.04 only when mode is continue and run_id is TAC-2026-12-11-48654773506; all other runs retain ubuntu-latest. The change preserves Chromium installation and all Stage 5/6 QA gates and does not modify Stage 1 provenance, Stage 1-4 artifacts, schedule, market data, templates, Simulation, or formal homepage publication. Registry normalization combines these two independently owner-approved exact-run Stage 5-only changes into one unique entry because the compatibility evaluator requires exactly one entry per Run. No new file path or SHA transition is authorized."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "4b5421ac25b8558a42df0699857f441e16b4cca6"
+  },
+  "stage5_input_compatibility": {
+    "status": "NOT_REQUIRED",
+    "reason": "Fear & Greed is not marked BACKUP_VERIFIED"
+  },
+  "stage4_receipt_sha256": "9c82d8fdf7eb1c1926c7e7f19ed827ff83087e6043dc542b64bce16051837517",
+  "stage2_qa_receipt_sha256": "5ccb1e9028b469b652d4f603386bdbc529c5daf6afab12d94b192a7b0e88f99c",
+  "stage2_handoff_receipt_sha256": "4b1ba7d5864f7569b26c7bc7a10796ba388886594ab3ba80f32cb41144ff9dc2",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "research_bundle_sha256": "4886b8230dab9e9ca8b703d8c7eff33c1071a7cc8ce8e1f3795a73608b6b6a3c",
+  "market_snapshot_sha256": "9002282a6ec8aaf6777054c20f45e29beefd314df897db046dbe1359d3e135d9",
+  "html_path": "production/runs/TAC-2026-12-11-48654773506/review.html",
+  "html_sha256": "bb23947069f8e9809ff191e157f84622a5e06e42f6af5266dad44985b5140f63",
+  "visual_interaction_status": "PASS",
+  "visual_content_findings": [],
+  "interaction_smoke_adapter": {
+    "status": "APPLIED",
+    "source_path": "production/runner/interaction_smoke.mjs",
+    "source_sha256": "a5bfe1265b519dd2f0b538139d538a56a35cd31b54f82ec238ccb930c7d4696a",
+    "adapter_path": "production/runs/TAC-2026-12-11-48654773506/interaction_smoke_run_adapter.mjs",
+    "adapter_sha256": "36639f78a2d8bcbb9204fbdf5e2d7dce6c5b6cce0df5f3f7eb79fcdb21dcdb34",
+    "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+    "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+    "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication and Focus Taiwan/CNA while adding the pre-existing OECD allowance; all other source-class checks remain unchanged."
+  },
+  "render_manifest_sha256": "ad4c56cc54de5836e314869a4b6a1464b879d1529884f2ae77d1f64585762dd5",
+  "qa_sidecar_sha256": "feddb7803a258de2dd39b9afa1347e3810cd44be9055d5c3c14015ba4159c22f",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 30.898
+}

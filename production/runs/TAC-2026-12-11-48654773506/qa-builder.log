@@ -1,0 +1,57 @@
+$ /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/.venv/bin/python /home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runner/build_review_html.py --data production/runs/TAC-2026-12-11-48654773506/stage5-builder-data.json --market-source-manifest production/runs/TAC-2026-12-11-48654773506/market-source-verification-manifest.json --output production/runs/TAC-2026-12-11-48654773506/review.html --expected-master-sha ff051c0cd22cf9267420c41e3952fa3178f0e45d
+
+STDOUT:
+{"market_source_status": {"verified_count": 42, "pending_count": 2, "closed_count": 0, "status": "PARTIAL"}}
+{
+  "output": "/home/runner/work/lion-invlab.github.io/lion-invlab.github.io/production/runs/TAC-2026-12-11-48654773506/review.html",
+  "master_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "report_date": "2026-12-11",
+  "template": "weekdays",
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "fixture_sha": "09e4305d5e43da8bf24856333cdcd5faa1e853bc",
+  "calendar_main_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+  "calendar_current_blob_sha": "36013a03d09f05e4a71ae692f5b0ea72ecfb9582",
+  "calendar_previous_blob_sha": null,
+  "sections_updated": [
+    "title",
+    "summary",
+    "market_analysis",
+    "sentiment",
+    "news",
+    "global_markets",
+    "sectors",
+    "bonds",
+    "fx",
+    "energy",
+    "metals",
+    "risk",
+    "fedwatch",
+    "calendar headings",
+    "five-index OHLC key levels",
+    "commodity contract labels",
+    "review readiness and data audit"
+  ],
+  "review_ready": true,
+  "calendar_source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "main_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+    "current": {
+      "repository": "lion-invlab/lion-invlab.github.io",
+      "branch": "main",
+      "path": "data/calendar/weeks/2026-W50.json",
+      "commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "blob_sha": "36013a03d09f05e4a71ae692f5b0ea72ecfb9582",
+      "week_id": "2026-W50",
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13",
+      "updated_at": "2026-12-11T04:31:06+08:00",
+      "economic_count": 6,
+      "earnings_count": 10
+    },
+    "previous": null,
+    "mode": "READ_ONLY"
+  }
+}
+
+STDERR:
