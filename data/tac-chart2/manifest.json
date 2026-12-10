@@ -1,7 +1,7 @@
 {
   "project": "TAC Chart 2｜股債相對估值",
   "branch": "main",
-  "status": "local-browser-qa-passed-github-actions-pending",
+  "status": "browser-qa-passed-pages-url-validation-pending",
   "snapshot_date": "2026-12-10",
   "conventions": {
     "shiller_month": "Shiller date tokens 1871.1 through .12 are parsed using the source convention: .01-.09 = Jan-Sep; .1=.Oct; .11=Nov; .12=Dec",
@@ -217,7 +217,7 @@
       "chart2-preview.html": "ef5264027449e7835691c38d51e13116e56f8d7a0bb7e0e304336a3d74c7d3fe",
       "test_chart2_preview_browser.py": "b0a05e6d7f6225de22ea223deb0e9e99297fe22d043fc4c199fee45e3f35b646",
       "CHART2_SPEC.md": "ceb9d4045f1ce79c4f7317dadebe4cffeca776bd787091596056905b2c2bd13d",
-      "DATA_BASELINE_QA.md": "e1f7de7eea0501e5fc8d7454f250e378944103b74015cc68c8810e940a7b43f4"
+      "DATA_BASELINE_QA.md": "66d9aa18715f8f221a8705d7cc216e6b611ef593744d9ece3e0f02683d3bb92d"
     },
     "limitations": [
       "Shiller 2026-11 CAPE uses estimated November CPI as noted in source XLS; treat as provisional until CPI is finalized.",
@@ -227,7 +227,7 @@
     "outputs_git_blob_shas": {
       "html": "a7e81b779ef3758141e78d7a1f7ede06a853b0bd",
       "spec": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
-      "qa": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
+      "qa": "743e082c3bb5ace8c7d51cbecc11b8e3522cb983",
       "shiller": "9b4ed6fbc0e8e39a20e702243b420ec1a0987bf1",
       "long": "20391a7d39affdc4f0c857f57e6ee8ddf90e4b91",
       "treasury": "d8c0700200c83b632451edae164c38a58bcb4656",
@@ -237,7 +237,7 @@
   },
   "refresh_qa": {
     "date": "2026-12-10",
-    "status": "local-pass-github-actions-pending",
+    "status": "local-and-github-actions-pass-pages-url-validation-pending",
     "checks_passed": 98,
     "checks_failed": 0,
     "viewports": [
@@ -254,7 +254,10 @@
     "spec_blob_sha": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
     "qa_doc_blob_sha": "50b37213ecd033c38f6dd4c86f0401fd1113b177",
     "script_blob_sha": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5",
-    "github_actions_status": "pending rerun after exact data-file boundary repair",
-    "github_actions_pr": 432
+    "github_actions_status": "success",
+    "github_actions_pr": 432,
+    "github_actions_run_id": 48531728394,
+    "github_actions_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/48531728394",
+    "pages_url_validation": "pending merge and GitHub Pages deployment"
   }
 }
