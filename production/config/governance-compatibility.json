@@ -751,6 +751,27 @@
         "evidence": "The owner explicitly approved this exact Run's single-file STAGE_5_ONLY governance compatibility entry on 2026-12-08. Authorization is limited to the exact baseline-to-successor SHA transition for production/runner/validate_chatgpt_web_observations.py. Stage 1–4 evidence remains immutable; no Stage 2 recapture or status promotion, no QA waiver, no Stage 6 code authorization, no formal homepage publication, no schedule change, and no Simulation modification. The owner explicitly authorized on 2026-12-08 the exact workflow blob transition from a233c8d5c88b5cac70ced98c2b44ca0e6f6d07ae to 8ae0a5362ad7ed507de876aeb8502c1a4d9be968 under STAGE_5_ONLY. Authorization is limited to this exact Run and the workflow's Stage 4 same-Run amendment handoff; it does not authorize schedule, evidence, QA threshold, Stage 6, homepage, or Simulation changes. The owner authorized automatic continuation of this exact Run; this narrowly scoped Stage 5-only runner repair regenerates the derived manifest from frozen same-Run observations before the existing unchanged receipt QA. The owner authorized automatic continuation of this exact Run and the minimal Stage 5-only repair after QA identified four explicit weekday core-observation records submitted in details while points was empty. The repair maps only those fully labeled same-Run records into the four mother slots and rejects incomplete or non-four-record input; it does not rewrite Stage 4 content or relax QA. The owner authorized continuation of this exact Run after Stage 5 identified a false-negative in the focus-news source-class allowlist. This exact STAGE_5_ONLY adapter update accepts only Reuters-attributed Fidelity syndication and Focus Taiwan/CNA attribution with matching exact host and Stage 4 URL; it does not waive source validation or alter Stage 1–4 evidence. The owner authorized this exact Stage 5-only compatibility repair after attempt 4 logs proved the pending-aware adapter rejected the approved interaction smoke script's expanded source-return block before interaction QA could run. The adapter now matches the exact current source block and retains all source-attribution and URL checks."
       },
       "purpose": "Allow only this exact Run to continue Stage 5 with the exact owner-approved validator successor SHA. Preserve Stage 1–4 artifacts, evidence, source status, and all Stage 5 QA thresholds. No Stage 6 path or formal homepage publication is authorized. The Stage 5 runner rebuilds the derived manifest from the frozen observation bundle before validating the Stage 2 receipt; all original QA checks remain mandatory. The interaction smoke source allowlist is narrowly corrected for exact Stage 4 Reuters/Fidelity syndication and Focus Taiwan/CNA attribution; exact URL matching and HTTPS validation remain mandatory. Adapter preflight source-block matching is synchronized to the current smoke script so the interaction QA actually executes."
+    },
+    {
+      "run_id": "TAC-2026-12-11-48654773506",
+      "report_date": "2026-12-11",
+      "baseline_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/runner/interaction_smoke.mjs",
+          "from_blob_sha": "9f3aa46eb806914c8c639c6033a5370b4a874eae",
+          "to_blob_sha": "2910e54d5800722b34e6694b63bdca0a73302f44",
+          "scope": "STAGE_5_ONLY",
+          "reason": "For this exact Run only, register the owner-approved successor of the Stage 5 interaction smoke test. The successor switches to a populated economic-calendar tab before testing expansion/collapse, correcting the false-negative caused by testing a hidden event panel. All interaction checks, source validation, and Stage 5 QA gates remain mandatory; Stage 1–4 evidence, Stage 6 code, report content, schedule, templates, and homepage publication are unchanged."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-11",
+        "evidence": "The owner explicitly authorized this exact Run's STAGE_5_ONLY governance compatibility entry in the current conversation on 2026-12-11. Authorization is limited to the exact baseline-to-successor blob transition for production/runner/interaction_smoke.mjs. Preserve the immutable Stage 1 main SHA and Run Context, Stage 1–4 receipts and evidence, all Stage 5 QA requirements, and all Stage 6 code. This approval does not authorize any other file path, QA waiver, Stage 1–4 rerun, schedule change, mother-template change, Simulation modification, or formal homepage publication."
+      }
     }
   ],
   "compatibility_module_blob_sha": "a1085e85d8b784b3e78ce3bba6d86346d56a7938"
