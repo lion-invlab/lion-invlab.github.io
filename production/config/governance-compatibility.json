@@ -772,6 +772,27 @@
         "approved_at": "2026-12-11",
         "evidence": "The owner explicitly authorized this exact Run's STAGE_5_ONLY governance compatibility entry in the current conversation on 2026-12-11. Authorization is limited to the exact baseline-to-successor blob transition for production/runner/interaction_smoke.mjs. Preserve the immutable Stage 1 main SHA and Run Context, Stage 1–4 receipts and evidence, all Stage 5 QA requirements, and all Stage 6 code. This approval does not authorize any other file path, QA waiver, Stage 1–4 rerun, schedule change, mother-template change, Simulation modification, or formal homepage publication."
       }
+    },
+    {
+      "run_id": "TAC-2026-12-11-48654773506",
+      "report_date": "2026-12-11",
+      "baseline_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": ".github/workflows/tac-production.yml",
+          "from_blob_sha": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
+          "to_blob_sha": "c70d57f47aa12fb81e9663e5b82cb69dfd4bf590",
+          "scope": "STAGE_5_ONLY",
+          "reason": "For this exact Run's continue dispatch only, pin the Stage 2/3 handoff-validation job and Stage 4-6 delivery job to ubuntu-24.04. The prior ubuntu-latest runner resolved to Ubuntu 26.04, where Playwright install-deps failed because required font packages are unavailable. Preserve full Chromium dependency installation and all browser QA; do not skip tests, alter QA thresholds, rerun completed Stage 1-4 work, or change schedule, report data, templates, Stage 6 code, Simulation, or homepage publication."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-11",
+        "evidence": "The owner explicitly authorized in the current conversation the narrowly scoped .github/workflows/tac-production.yml repair for this exact Run after review of the failed continuation logs. The workflow change selects ubuntu-24.04 only when mode is continue and run_id is TAC-2026-12-11-48654773506; all other runs retain ubuntu-latest. The change preserves Chromium installation and all Stage 5/6 QA gates and does not modify Stage 1 provenance, Stage 1-4 artifacts, schedule, market data, templates, Simulation, or formal homepage publication."
+      }
     }
   ],
   "compatibility_module_blob_sha": "a1085e85d8b784b3e78ce3bba6d86346d56a7938"
