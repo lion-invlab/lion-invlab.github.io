@@ -1028,16 +1028,16 @@
         "time_known": true,
         "time_type": "session_only",
         "eps_basis": null,
-        "eps_estimate": null,
+        "eps_estimate": 1.89,
         "eps_actual": null,
-        "revenue_estimate": null,
+        "revenue_estimate": 21.32,
         "revenue_actual": null,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
+        "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$1.89（口徑切換狀態未顯示）、Revenue US$21.32B。",
         "source": {
           "name": "Oracle — Q2 FY2027 earnings announcement",
           "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
@@ -1047,18 +1047,74 @@
           "notes": "公司公告確認 12/14 收盤後發布；電話會議 4:00 p.m. CT。",
           "secondary_refs": []
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
+        "consensus_source": {
+          "name": "Yahoo Finance Average Estimate — ORCL EPS",
+          "url": "https://finance.yahoo.com/quote/ORCL/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Current Qtr. (Nov 2026) Avg. Estimate USD 1.89；33 位分析師。頁面列有 GAAP／Normalized 切換，擷取文字未顯示選取狀態，口徑不作推定。"
+        },
+        "revenue_consensus_source": {
+          "name": "Yahoo Finance Average Estimate — ORCL Revenue",
+          "url": "https://finance.yahoo.com/quote/ORCL/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Current Qtr. (Nov 2026) Avg. Estimate USD 21.32B；29 位分析師。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "listing_evidence": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "EPS",
+            "url": "https://finance.yahoo.com/quote/ORCL/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "Current Qtr. (Nov 2026)",
+            "value": 1.89,
+            "currency": "USD",
+            "unit": "USD/share",
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": 33,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance Analysis 頁可讀；同公司 Q2 FY2027 對應 Current Qtr. Nov 2026，採第一順位 Average Estimate。口徑切換狀態未顯示，故不標示 GAAP／Normalized。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "REVENUE",
+            "url": "https://finance.yahoo.com/quote/ORCL/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "Current Qtr. (Nov 2026)",
+            "value": 21.32,
+            "currency": "USD",
+            "unit": "USD billions",
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": 29,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance Analysis 頁可讀；同公司 Q2 FY2027 對應 Current Qtr. Nov 2026，採第一順位 Average Estimate。"
+          }
+        ],
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "timezone": "Asia/Taipei",
         "release_status": "upcoming",
-        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
+        "earnings_commentary": "財報日期與時段由 Oracle IR 確認；EPS 與 Revenue 已分別採用 Yahoo Finance Current Qtr. (Nov 2026) Average Estimate。EPS GAAP／Normalized 切換狀態未顯示，不推定其會計口徑。",
+        "eps_estimate_basis": "Yahoo Finance Average Estimate；來源頁提供 GAAP／Normalized 切換，擷取列未能確認目前切換口徑，故不推定 GAAP／Adjusted。",
+        "revenue_estimate_basis": "Yahoo Finance Average Estimate Revenue",
+        "eps_estimate_period": "Current Qtr. (Nov 2026)；對應 Oracle Q2 FY2027",
+        "revenue_estimate_period": "Current Qtr. (Nov 2026)；對應 Oracle Q2 FY2027",
+        "eps_estimate_unit": "USD/share",
+        "revenue_estimate_unit": "USD_BILLION"
       },
       {
         "id": "w51-ndsn-20261215",
@@ -1374,20 +1430,20 @@
         "importance_basis_source": "大型／重要美國上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
         "industry": "金融資訊服務",
-        "reporting_period": "Q2 FY2027",
+        "reporting_period": "Q1 FY2027",
         "time_known": true,
         "time_type": "session_only",
         "eps_basis": null,
-        "eps_estimate": null,
+        "eps_estimate": 5,
         "eps_actual": null,
-        "revenue_estimate": null,
+        "revenue_estimate": 0.64339,
         "revenue_actual": null,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": "尚未公布；EPS 與 Revenue 共識尚未完成指定來源順位查找，數值留空待核實。",
+        "financial_judgment": "尚未公布；Yahoo Finance Average Estimate：EPS US$5.00（口徑切換狀態未顯示）、Revenue US$643.39M。",
         "source": {
           "name": "ATLAS / Investingly earnings calendar — week of Dec 14–18, 2026",
           "url": "https://www.atlas-stocks.com/calendar/earnings/week/2026-W51",
@@ -1400,18 +1456,74 @@
             "https://investing20.com/most-anticipated-weekly-earnings-calendar/"
           ]
         },
-        "consensus_source": null,
-        "revenue_consensus_source": null,
+        "consensus_source": {
+          "name": "Yahoo Finance Average Estimate — FDS EPS",
+          "url": "https://finance.yahoo.com/quote/FDS/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Current Qtr. (Nov 2026) Avg. Estimate USD 5.00；16 位分析師。頁面列有 GAAP／Normalized 切換，擷取列未顯示選取狀態，口徑不作推定。"
+        },
+        "revenue_consensus_source": {
+          "name": "Yahoo Finance Average Estimate — FDS Revenue",
+          "url": "https://finance.yahoo.com/quote/FDS/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "Current Qtr. (Nov 2026) Avg. Estimate USD 643.39M；14 位分析師，換算 USD 0.64339B。"
+        },
         "issuer_country": "United States",
         "us_exchange_listed": true,
         "listing_evidence": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "EPS",
+            "url": "https://finance.yahoo.com/quote/FDS/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "Current Qtr. (Nov 2026)",
+            "value": 5,
+            "currency": "USD",
+            "unit": "USD/share",
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": 16,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance Analysis 頁可讀；FDS 財報期為 Q1 FY2027，對應 Current Qtr. Nov 2026，採第一順位 Average Estimate。口徑切換狀態未顯示，故不標示 GAAP／Normalized。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "source_level": 1,
+            "provider": "Yahoo Finance Average Estimate",
+            "metric": "REVENUE",
+            "url": "https://finance.yahoo.com/quote/FDS/analysis/",
+            "observed_at": "2026-12-11T08:30:00+08:00",
+            "data_as_of": null,
+            "period": "Current Qtr. (Nov 2026)",
+            "value": 643.39,
+            "currency": "USD",
+            "unit": "USD millions",
+            "basis_code": null,
+            "statistic": "Avg. Estimate",
+            "analyst_count": 14,
+            "outcome": "adopted",
+            "reason": "Yahoo Finance Analysis 頁可讀；FDS 財報期為 Q1 FY2027，對應 Current Qtr. Nov 2026，採第一順位 Average Estimate；換算為欄位 USD_BILLION 0.64339。"
+          }
+        ],
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "timezone": "Asia/Taipei",
         "release_status": "upcoming",
-        "earnings_commentary": "財報日期與時段為日曆彙整資料；共識數值尚未依指定順位完成查找，故不填入第三方彙整網站估計值。"
+        "earnings_commentary": "財報期修正為 Q1 FY2027；EPS 與 Revenue 已分別採用 Yahoo Finance Current Qtr. (Nov 2026) Average Estimate。EPS GAAP／Normalized 切換狀態未顯示，不推定其會計口徑。",
+        "eps_estimate_basis": "Yahoo Finance Average Estimate；來源頁提供 GAAP／Normalized 切換，擷取列未能確認目前切換口徑，故不推定 GAAP／Adjusted。",
+        "revenue_estimate_basis": "Yahoo Finance Average Estimate Revenue；原始值 USD 643.39M，換算 USD 0.64339B。",
+        "eps_estimate_period": "Current Qtr. (Nov 2026)；對應 FactSet Q1 FY2027",
+        "revenue_estimate_period": "Current Qtr. (Nov 2026)；對應 FactSet Q1 FY2027",
+        "eps_estimate_unit": "USD/share",
+        "revenue_estimate_unit": "USD_BILLION"
       },
       {
         "id": "w51-gis-20261217",
@@ -1671,7 +1783,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -1689,16 +1801,19 @@
       "https://www.riksbank.se/en-gb/press-and-published",
       "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
       "https://www.boj.or.jp/en/about/calendar/index.htm",
-      "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+      "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+      "https://finance.yahoo.com/quote/ORCL/analysis/",
+      "https://finance.yahoo.com/quote/FDS/analysis/",
+      "https://www.google.com/finance/earnings"
     ],
     "pending": [
       "逐項回讀各國統計局及官方經濟日程，確認彙整日曆提供的非央行事件時間；未確認者維持 time_known=false 或明確註記",
       "核實所有未確認的 previous 與發布時段；不得以彙整網站數值冒充官方實際值",
       "逐家公司以 IR／交易所資料確認財報日期與盤前／盤後時段（目前 ORCL、LEN 已取得公司 IR 確認，其餘仍待確認）",
-      "EPS 與 Revenue 依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 分別查找首筆有效共識；各指標獨立選源，無有效值維持 null",
       "對重要經濟事件補齊官方／可靠來源 forecast 與 previous；未取得者維持 null",
       "核對日本短觀、工業生產與印尼 BI-Rate 的官方發布時間及前值",
-      "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間"
+      "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間",
+      "其餘 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）EPS 與 Revenue 仍須依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 分別查找；無可讀／期間相符資料者記錄查找結果後再進下一順位"
     ]
   }
 }
