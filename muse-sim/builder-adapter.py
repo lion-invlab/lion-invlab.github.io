@@ -19,8 +19,10 @@ HONESTY RULES (this script's contract):
   News items carry a verified publication time (see MUSE_SIM_NOTES §11);
   three items were replaced with same-topic items whose publication time is
   verifiable (Chase->Seeking Alpha, Xinhua->CNA, Invezz->Kitco, CNA oil->
-  Euronext/Reuters wire). Energy/metals URLs are NOT rewritten to HK:
-  HK re-reads need a live browser and are still pending (Stage 4 item 7).
+  Euronext/Reuters wire). Energy/metals URLs now come from the HK source_url
+  in market observations (HK re-read done 2026-12-10, live browser; Stage 4
+  item 7 resolved, see MUSE_SIM_NOTES §12). WTI contract code is (OIL) per
+  HK page label, not CLF7 (www-page code).
 - --diagnostic fills already-recorded blockers with clearly labelled
   DIAGNOSTIC-PLACEHOLDER values ONLY to reveal the NEXT Builder error.
   Diagnostic output must never be committed as a real fixture.
@@ -52,7 +54,8 @@ POLITICAL_DOMAIN_MAP = {
 POLITICAL_DOMAINS = ["us_policy", "us_china", "geopolitics",
                      "trade_sanctions", "major_economies", "energy_resources"]
 CONTRACTS = {
-    "WTI原油期貨": ("WTI 原油期貨", "WTI原油期貨 - 2027年1月 (CLF7)"),
+    # WTI: HK page label is (OIL), not CLF7; CLF7 was the www-page code (HK re-read 2026-12-10).
+    "WTI原油期貨": ("WTI 原油期貨", "WTI原油期貨 - 2027年1月 (OIL)"),
     "Brent原油期貨": ("Brent 原油期貨", "Brent原油期貨 - 2027年2月 (LCOG7)"),
     "黃金期貨 GC": ("黃金期貨", "黃金期貨 - 2027年2月 (GCG7)"),
     "白銀期貨 SI": ("白銀期貨", "白銀期貨 - 2027年3月 (SIH7)"),
@@ -339,7 +342,7 @@ def build(diagnostic=False):
                                        "history_change": fmt_change(it["change_pct"]),
                                        "source_role": "PRIMARY",
                                        "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
-    log.append("CONTRACTS: contract_label built from MUSE-verified code+month (CLF7 Jan 27 / LCOG7 Feb 27 / GCG7 Feb 27 / SIH7 Mar 27)")
+    log.append("CONTRACTS: contract_label built from MUSE-verified code+month (OIL Jan 27 per HK page label, CLF7 was www code / LCOG7 Feb 27 / GCG7 Feb 27 / SIH7 Mar 27)")
 
     # ---- risk ----
     vix = items["vix"]; move = items["move"]; fg = items["fear_greed"]
@@ -423,10 +426,9 @@ def build(diagnostic=False):
     d["calendar"] = {}
     d["earnings"] = {}
     d["key_levels"] = {}
-    # Remaining known gap after Stage 4 fixes: energy/metals instrument URLs are
-    # www.investing.com pages; Builder requires hk.investing.com links, and HK
-    # re-reads need a live browser (Stage 4 item 7, still pending). Listed here
-    # honestly so review_ready stays false until that re-read is done.
+    # HK re-read done 2026-12-10 (live browser): energy/metals instrument URLs are
+    # now hk.investing.com links taken from market observations. review_ready still
+    # depends on the Builder actually running (pending_items: builder-not-run).
     remaining_gaps = []
     if not d["sentiment"]:
         remaining_gaps.append("sentiment")
@@ -443,11 +445,9 @@ def build(diagnostic=False):
             break
     if remaining_gaps:
         log.append(f"REMAINING GAPS: {sorted(set(remaining_gaps))}")
-    d["review_ready_blockers"] = [
-        {"id": "stage2-energy-metals-hk-reread", "status": "BLOCKER",
-         "detail": "WTI/Brent/Gold/Silver values were read on www.investing.com Historical Data pages; "
-                   "Builder requires hk.investing.com instrument links and the HK pages must be re-read "
-                   "in a live browser before the URLs can be changed (Stage 4 item 7, pending)."}]
+    # HK re-read resolved 2026-12-10 (Stage 4 item 7 done): no review_ready_blockers
+    # from energy/metals. The Builder itself has still not run (see pending_items).
+    d["review_ready_blockers"] = []
     d["pending_items"] = [
         {"id": "builder-not-run", "status": "PENDING",
          "detail": "Builder has not produced a review HTML from MUSE data (see builder run log)."}]

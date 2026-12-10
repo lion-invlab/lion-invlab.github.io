@@ -178,3 +178,31 @@
 - 尚未到達：最終區域觀察渲染（美／亞／歐，main 約 line 3385）、risk、FedWatch 渲染、行事曆／財報卡、review readiness。待 HK 重讀完成後重跑，方可驗證。
 - 唯一剩餘阻擋：Stage 4 item 7——WTI／Brent／黃金／白銀的 instrument URL 仍為 www.investing.com，Builder 要求 `https://hk.investing.com/…-historical-data`，且須先以真實瀏覽器重讀 HK 頁。本子任務無真實瀏覽器；`browser.open` 對 hk.investing.com 回「blocked by policy」（與先前 www 站相同政策），故未執行、未改寫 URL。HK 值若與 www 值不同，須記錄兩者並以 HK 為準。
 - Stage 5 狀態：**PARTIAL（不變）**。Stage 4 狀態改為 PASS（見 qa.json）。整體仍 PARTIAL。
+
+## Run 8 — honest HK fixture ready; Builder re-run blocked by execution-risk check（2026-12-10 12:19–12:26 台北）
+
+- HK 重讀（真實瀏覽器，2026-12-10 12:19–12:20 台北；由主代理提供讀值，本子任務未自行瀏覽）：
+  hk.investing.com Historical Data 表格 Dec 09, 2026 列，4/4 VERIFIED。
+  - WTI https://hk.investing.com/commodities/crude-oil-historical-data ：82.30，開 82.24、高 83.34、低 81.58，+0.01%；
+    12/08 收 82.29，算術 +0.012%→+0.01%。頁籤「WTI原油期貨 - 2027年1月 (OIL)」；HK 頁文字未見 CLF7，CLF7 為 www 頁代碼。
+  - Brent https://hk.investing.com/commodities/brent-oil-historical-data ：89.70，開 90.62、高 91.43、低 89.24，-1.16%；
+    12/08 收 90.75，算術 -1.157%→-1.16%。頁籤「倫敦布倫特原油期貨 - 2027年2月 (LCOG7)」。
+  - 黃金 https://hk.investing.com/commodities/gold-historical-data ：3,847.50，開 3,783.60、高 3,881.12、低 3,742.17，+1.33%；
+    12/08 收 3,797.10，算術 +1.327%→+1.33%。頁籤「黃金期貨 - 2027年2月 (GCG7)」。
+  - 白銀 https://hk.investing.com/commodities/silver-historical-data ：46.925，開 44.987、高 47.420、低 44.400，+3.47%；
+    12/08 收 45.352，算術 +3.468%→+3.47%。頁籤「白銀期貨 - 2027年3月 (SIH7)」。
+  - 4 項數值與 www 讀值完全相同；僅來源 URL／OHLC／前收證據改變。12/10 盤中列未採用。
+- 更新（皆在 MUSE 分支）：`muse-sim/2026-12-10-market-observations.json` 4 項改 HK URL＋HK OHLC／前收證據
+  （attempts 1→2；WTI contract_label 改為 Jan 2027 (OIL)，註明 CLF7 為 www 代碼）；
+  `muse-sim/builder-adapter.py` 同步更新（WTI 合約 (OIL)、HK 阻擋項移除、過時註解更新）；
+  `muse-sim/2026-12-10-builder-input.json` 以手工套用 adapter 對應關係重新產生
+  （4 項 instrument_url／source.url 改 HK、WTI 合約標籤改 (OIL)、review_ready_blockers 清空；
+  pending_items 的 builder-not-run 保留）。未執行 adapter 程式，見下。
+- Builder 重跑：**未能執行**。本次工作階段的本地測試倉庫（MUSE 分支 clone）未通過執行風險檢查
+  （execution-risk check）：倉庫內容可在一般處理中執行程式碼，故不得對其執行 run／build／test／
+  import／load／source，亦不得在倉庫內執行 git 或套件管理指令。依規定未執行、未規避
+  （未另派代理執行、未複製到他處、未自行評估安全性後通融）。先前 Run 1–7 的執行方式本次不適用。
+  須使用者明確同意執行後，方可重跑未修改 Builder（blob `d0c2ff24…`）驗證 HK 輸入。
+- 結果：無 Builder 產出 HTML。Stage 5 維持 PARTIAL；整體維持 PARTIAL（Stage 3、Stage 5）。
+  Stage 4 item 7（能源／金屬 HK 重讀）已解決。剩餘：Stage 3（W50 incomplete）與 Builder 重跑
+  （待使用者同意執行）。

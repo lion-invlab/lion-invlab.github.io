@@ -729,12 +729,12 @@
   "WTI原油期貨": {
    "display": "82.30",
    "change_display": "+0.01%",
-   "instrument_url": "https://www.investing.com/commodities/crude-oil-historical-data",
+   "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data",
    "display_name": "WTI 原油期貨",
-   "contract_label": "WTI原油期貨 - 2027年1月 (CLF7)",
+   "contract_label": "WTI原油期貨 - 2027年1月 (OIL)",
    "source": {
     "name": "Investing.com｜WTI 原油期貨歷史數據",
-    "url": "https://www.investing.com/commodities/crude-oil-historical-data",
+    "url": "https://hk.investing.com/commodities/crude-oil-historical-data",
     "data_date": "2026-12-09",
     "quote_type": "investing_historical_close",
     "verification_status": "VERIFIED",
@@ -751,12 +751,12 @@
   "Brent原油期貨": {
    "display": "89.70",
    "change_display": "-1.16%",
-   "instrument_url": "https://www.investing.com/commodities/brent-oil-historical-data",
+   "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data",
    "display_name": "Brent 原油期貨",
    "contract_label": "Brent原油期貨 - 2027年2月 (LCOG7)",
    "source": {
     "name": "Investing.com｜Brent 原油期貨歷史數據",
-    "url": "https://www.investing.com/commodities/brent-oil-historical-data",
+    "url": "https://hk.investing.com/commodities/brent-oil-historical-data",
     "data_date": "2026-12-09",
     "quote_type": "investing_historical_close",
     "verification_status": "VERIFIED",
@@ -775,12 +775,12 @@
   "黃金期貨 GC": {
    "display": "3,847.50",
    "change_display": "+1.33%",
-   "instrument_url": "https://www.investing.com/commodities/gold-historical-data",
+   "instrument_url": "https://hk.investing.com/commodities/gold-historical-data",
    "display_name": "黃金期貨",
    "contract_label": "黃金期貨 - 2027年2月 (GCG7)",
    "source": {
     "name": "Investing.com｜黃金期貨歷史數據",
-    "url": "https://www.investing.com/commodities/gold-historical-data",
+    "url": "https://hk.investing.com/commodities/gold-historical-data",
     "data_date": "2026-12-09",
     "quote_type": "investing_historical_close",
     "verification_status": "VERIFIED",
@@ -797,12 +797,12 @@
   "白銀期貨 SI": {
    "display": "46.92",
    "change_display": "+3.47%",
-   "instrument_url": "https://www.investing.com/commodities/silver-historical-data",
+   "instrument_url": "https://hk.investing.com/commodities/silver-historical-data",
    "display_name": "白銀期貨",
    "contract_label": "白銀期貨 - 2027年3月 (SIH7)",
    "source": {
     "name": "Investing.com｜白銀期貨歷史數據",
-    "url": "https://www.investing.com/commodities/silver-historical-data",
+    "url": "https://hk.investing.com/commodities/silver-historical-data",
     "data_date": "2026-12-09",
     "quote_type": "investing_historical_close",
     "verification_status": "VERIFIED",
@@ -1264,13 +1264,7 @@
    "detail": "Builder has not produced a review HTML from MUSE data (see builder run log)."
   }
  ],
- "review_ready_blockers": [
-  {
-   "id": "stage2-energy-metals-hk-reread",
-   "status": "BLOCKER",
-   "detail": "WTI/Brent/Gold/Silver values were read on www.investing.com Historical Data pages; Builder requires hk.investing.com instrument links and the HK pages must be re-read in a live browser before the URLs can be changed (Stage 4 item 7, pending)."
-  }
- ],
+ "review_ready_blockers": [],
  "earnings_health": {
   "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
   "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",

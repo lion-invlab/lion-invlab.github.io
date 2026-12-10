@@ -160,3 +160,32 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - Builder 重跑（Run 7，未修改 Builder，blob `d0c2ff24…`，local main-checkout harness）：honest 修正版輸入通過 Gate 0、母版 SHA、摘要、market_analysis（含 political_scan 6 findings＋情境 3/3）、sentiment、新聞 15/15、全球股市、板塊、美債、外匯，於能源 WTI 的 HK 連結檢查停止（`build_review_html.py:380`，`commodity instrument link must target the corresponding Investing.com HK page`）。未產出 Builder 版 HTML。Stage 5 維持 PARTIAL。
 - 狀態更新：Stage 4 由 PARTIAL 改為 PASS（見 `muse-sim/2026-12-10-qa.json`，附殘留註記：Megaspeed 來源為 aljazeera-news.com，採 CROSS_CHECKED；手動版 review.html 與修正後 editorial.json 已產生落差）。整體仍為 PARTIAL（Stage 3 PARTIAL、Stage 5 PARTIAL）。Stage 3 未開始。
 - 手動版 `muse-sim/2026-12-10-review.html` 本次未改：它仍含舊的 4 則新聞與缺失的 sentiment／market_comments，待 Builder 產出後以 Builder 版為準，不再手工修補。
+
+## 12. 能源／金屬 HK 重讀與 Builder 重跑受阻（2026-12-10，僅 MUSE 分支）
+
+- HK 重讀（真實瀏覽器，2026-12-10 12:19–12:20 台北）：WTI／Brent／黃金／白銀皆在
+  `hk.investing.com` Historical Data 表格 12/09 列驗證，4/4 VERIFIED，無 TOOL_READ_FAILURE／
+  SOURCE_NO_DATA；12/10 列為盤中未完成列，未採用。數值與 www 讀值**完全相同**，僅來源 URL
+  與 OHLC 證據改變：
+  - WTI：82.30／+0.01%（開 82.24、高 83.34、低 81.58；12/08 收 82.29；算術 +0.012%→+0.01%），
+    https://hk.investing.com/commodities/crude-oil-historical-data
+  - Brent：89.70／-1.16%（開 90.62、高 91.43、低 89.24；12/08 收 90.75；算術 -1.157%→-1.16%），
+    https://hk.investing.com/commodities/brent-oil-historical-data
+  - 黃金：3,847.50／+1.33%（開 3,783.60、高 3,881.12、低 3,742.17；12/08 收 3,797.10；算術 +1.327%→+1.33%），
+    https://hk.investing.com/commodities/gold-historical-data
+  - 白銀：46.925／+3.47%（開 44.987、高 47.420、低 44.400；12/08 收 45.352；算術 +3.468%→+3.47%），
+    https://hk.investing.com/commodities/silver-historical-data
+- WTI 合約代碼注意：HK 頁標籤為「WTI原油期貨 - 2027年1月 (OIL)」，頁面文字未出現 CLF7；
+  CLF7 為 www 頁代碼。`market-observations.json` 與 `builder-input.json` 的 WTI contract_label
+  已改為 (OIL)，並註明此點；Brent (LCOG7)、黃金 (GCG7)、白銀 (SIH7) 與 HK 頁標籤一致，不變。
+- `builder-adapter.py` 同步更新（WTI 合約改 (OIL)；HK 阻擋項移除；Stage 4 item 7 過時註解更新）。
+  `builder-input.json` 以手工套用 adapter 對應關係重新產生（4 項 instrument_url／source.url 改 HK、
+  WTI 合約標籤改 (OIL)、`review_ready_blockers` 清空；`pending_items` 的 builder-not-run 保留），
+  未執行 adapter 程式，見下一點。
+- **Builder 重跑未能執行**：本次工作階段的本地測試倉庫未通過執行風險檢查
+  （execution-risk check），依安全規定不得執行該倉庫內的程式碼（`build_review_html.py`、
+  `builder-adapter.py`），亦不得在該倉庫內執行 git 指令；本次未執行、未嘗試規避
+  （未另派代理執行、未複製到他處）。Builder 輸入已就緒（HK 連結、honest、無 diagnostic
+  佔位值），待使用者明確同意執行後再重跑。Stage 5 維持 PARTIAL，整體維持 PARTIAL
+  （Stage 3、Stage 5）。Stage 4 item 7 已解決；剩餘為 Stage 3（W50 incomplete）與 Builder 重跑。
+- main 未動，`index.html` SHA 仍為 `86fba1…`。
