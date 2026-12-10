@@ -189,3 +189,14 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
   佔位值），待使用者明確同意執行後再重跑。Stage 5 維持 PARTIAL，整體維持 PARTIAL
   （Stage 3、Stage 5）。Stage 4 item 7 已解決；剩餘為 Stage 3（W50 incomplete）與 Builder 重跑。
 - main 未動，`index.html` SHA 仍為 `86fba1…`。
+
+## 13. Builder 重跑成功（Run 9，2026-12-10，僅 MUSE 分支）
+
+- 使用者於 2026-12-10 12:30 台北明確同意執行未修改的 Builder 重跑（同意前已知前一工作階段因執行風險檢查未能執行）。同意範圍僅限本地測試倉庫執行未修改 Builder 驗證 honest HK 輸入、產出 Builder 版審核 HTML；不含修改 Builder、修改 main、發布或寫入 preview/main、history、index.html。
+- Builder 未修改，執行前以 `git hash-object` 再驗 blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（與 `builder-approval.json` 登記一致；核准本身僅綁定 Run TAC-2026-12-02 的 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效）。母版 `ff051c…`。Harness 為 main 的 depth-1 clone（HEAD `4bf4835`），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`。
+- 輸入以 `builder-adapter.py` 正式重新產生（honest，無 diagnostic），與分支上手動套用版逐值比對僅差 `run_metadata.main_commit_sha`——本次為真實 main HEAD `4bf4835`（先前用合成 local 提交 `6f90aa2`，內容為 main 當日檔案逐位元複製；本次測試倉庫內容即 main HEAD 本身，改用真實 SHA）。`review_ready_blockers: []`，無 DIAGNOSTIC 字串。
+- 結果：**exit 0，成功**。產出 `muse-sim/2026-12-10-review-builder.html`（375,601 bytes），17/17 section 全數更新，`review_ready: true`，fixture_sha `abf2e18e…`，行事曆 main 4bf4835／W50 blob `32b17d71…`。Stage 5 改為 **PASS**，整體仍 **PARTIAL**（只剩 Stage 3，W50 incomplete）。
+- 連結核對（使用者 2026-12-10 要求：44 項名稱皆可點擊，開對應 Investing.com 報價頁；Fear & Greed 連 CNN）：**44/44 名稱皆為可點擊連結**。全球指數名稱連至 hk.investing.com 商品頁（另附「歷史數據」連至已驗證的 www Historical Data 頁）；板塊代號＋中文名連至 hk ETF 商品頁；美債／外匯／能源／金屬名稱連至 Historical Data 頁；VIX／MOVE 名稱連至商品頁另附「查看原始資料」；Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed。手動版僅 0/44 精確 URL 連結，Builder 版為大幅改進。注意：板塊「原始來源」的 URL／日期來自母版範本既有的 `sector_sources`（data_date 2026-11-25、PENDING），非 MUSE 驗證來源，渲染出的板塊來源日期為 2026-11-25。
+- Builder 版輸出缺口（已記入 qa.json gaps，未手動修補）：(1) 5 則母版樣本「📌 觀察 10/27」段落未被覆寫（產業／美債／匯率／原油／貴金屬），因 MUSE `market_comments` 僅有 global_markets 三則；樣本數字與 12/09 實際值矛盾；(2) 市場分析 view 區一則母版樣本 callout 提及 10/27（Coca-Cola／UPS）；(3) 板塊來源日期 2026-11-25（見上）；(4) 外匯收盤價僅顯示至小數 2 位（完整精度未出現在 HTML 中）；(5) 五大指數關鍵價位顯示「數值待核實」（輸入 `key_levels` 為空，模擬未做 live OHLC 擷取，Builder fail-closed）。「待核實」共 78 處皆在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處。
+- 數值：44 項收盤／漲跌幅皆正確渲染（外匯精度除外）；11 項板塊漲跌幅正確；15 則新聞標題全在；FedWatch 為 pending 呈現＋完整分布 28.5%／71.5%／0%；合約標籤 LCOG7／GCG7／SIH7 在場，WTI 為 (OIL)（CLF7 為 www 頁代碼）。
+- main 未動，`index.html` SHA 仍為 `86fba1…`。下一步只剩 Stage 3（W50 incomplete，須動 main 行事曆資料庫或 04:35 更新排程，需使用者另外決定）。

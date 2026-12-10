@@ -1497,7 +1497,7 @@
  "run_metadata": {
   "run_id": "MUSE-SIM-2026-12-10",
   "fixture_path": "muse-sim/2026-12-10-builder-input.json",
-  "main_commit_sha": "6f90aa2e19c03f126401272e0d9aaa346805a5ae"
+  "main_commit_sha": "4bf483578fcd98906ad4b21739fe6c3196eccff9"
  },
  "last_week_calendar_impact_overrides": [],
  "stage2_market_bootstrap": {}

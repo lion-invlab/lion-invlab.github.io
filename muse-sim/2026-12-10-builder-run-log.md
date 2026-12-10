@@ -206,3 +206,27 @@
 - 結果：無 Builder 產出 HTML。Stage 5 維持 PARTIAL；整體維持 PARTIAL（Stage 3、Stage 5）。
   Stage 4 item 7（能源／金屬 HK 重讀）已解決。剩餘：Stage 3（W50 incomplete）與 Builder 重跑
   （待使用者同意執行）。
+
+## Run 9 — honest HK fixture, Builder re-run EXECUTED with user consent（2026-12-10 12:37–12:38 台北）
+
+- 同意依據：使用者於 2026-12-10 12:30 台北在對話中明確同意「同意執行未修改的 Builder 重跑」；同意前主代理已說明前一工作階段因執行風險檢查未能執行。同意範圍僅限於在本地測試倉庫執行未修改 Builder（blob `d0c2ff24…`）驗證 honest HK 輸入、產出 Builder 版審核 HTML；不含修改 Builder、修改 main、發布、寫入 preview/main、history 或 index.html。
+- 執行風險檢查註記：本次 clone／測試倉庫內容在工具結果交付時亦被標示未通過執行風險檢查。本次執行是依據使用者在知悉風險檢查後給出的明確同意進行，非代理自行通融；執行範圍限於上述同意內容。
+- Builder：未修改，執行前以 `git hash-object` 再驗 blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（與 `production/config/builder-approval.json` 登記的核准 SHA 一致；核准本身僅綁定 Run TAC-2026-12-02 的 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效、未偽造任何治理核准）。母版 `ff051c0cd22cf9267420c41e3952fa3178f0e45d`（與 Manifest 一致）。
+- Harness：depth-1 clone of main（branch `main`，remote `https://github.com/lion-invlab/lion-invlab.github.io.git`），HEAD `4bf483578fcd98906ad4b21739fe6c3196eccff9`（與先前測試相同，未變動）；Python 3.12.3 + beautifulsoup4 4.15.0 + lxml（venv）。執行模式 `--candidate-test-output`，輸出僅限 `production/runs/candidate-validation/2026-12-10-candidate.html`（local 測試倉庫內，僅作驗證）。
+- 輸入：以 `muse-sim/builder-adapter.py` 正式重新產生（honest，無 `--diagnostic`），來源為 MUSE `market-observations.json`＋`editorial.json`＋官方 `production/config/report-data-template.json`。Adapter log：無 GAP、無未解析新聞時間（`published_at_tw unparseable: []`）。與分支上手動套用版逐值比對：僅 `run_metadata.main_commit_sha` 不同——本次為真實 main HEAD `4bf483578fcd98906ad4b21739fe6c3196eccff9`（先前 Run 1–8 用合成 local 提交 `6f90aa2e19c03f126401272e0d9aaa346805a5ae`，其內容為 main 當日檔案逐位元複製；本次測試倉庫內容即 main HEAD 本身，改用真實 SHA 更誠實）。其餘數值、連結、時間戳全部相同。`review_ready_blockers: []`；輸出無 DIAGNOSTIC 字串。
+- 結果：**成功，exit 0**（同一指令執行兩次取完整回執，第二次輸出一致）。產出 375,601 bytes。回執：`builder_sha d0c2ff24…`、`master_sha ff051c…`、`fixture_sha abf2e18e1d8265800f057dcd43f86dc0408c23d8`、`calendar_main_commit_sha 4bf4835…`、`calendar_current_blob_sha 32b17d71…`、17 個 section 全數更新（title、summary、market_analysis、sentiment、news、global_markets、sectors、bonds、fx、energy、metals、risk、fedwatch、calendar headings、five-index OHLC key levels、commodity contract labels、review readiness and data audit）、`review_ready: true`。行事曆來源 main 4bf4835，W50（2026-W50，6 經濟／10 財報，updated 2026-12-10T04:35:54+08:00），READ_ONLY。
+- 產出檔案：`muse-sim/2026-12-10-review-builder.html`（375,601 bytes，Builder 候選輸出原樣提交；手動版 `2026-12-10-review.html` 保留作對照，不再是唯一審核版草稿）。
+- 與手動版對照（DOM／結構／數值／連結檢查，BeautifulSoup）：
+  - 骨架：手動版 30,393 bytes 精簡靜態頁（9 個 section id）；Builder 版 375,601 bytes 完整母版（含全部 CSS／JS／互動元件，161 個連結 vs 手動版 15 個），可見文字約 21,640 字元 vs 手動版約 10,689 字元。
+  - 44 項行情值：逐值核對一致（道瓊 50,735.17、標普 7,258.07、日經 60,331.50、SOX 9,228.10、VIX 20.73、MOVE 88.74、美債 4.780%／4.937%／5.312%、黃金 3,847.50、白銀 46.925、WTI 82.30、Brent 89.70、美元指數 104.314、Fear & Greed 29）；11 項板塊漲跌幅全數正確；15 則新聞標題全數在場；summary_title、sentiment、五層 market_analysis、political_scan 驗證（checked_at 2026-12-10T12:09、6 findings）皆在場。唯一數值呈現差異：外匯收盤價僅顯示至小數 2 位（USD/TWD 33.01、EUR/USD 1.09、GBP/USD 1.31、AUD/USD 0.66；完整精度 33.014／1.0889／1.3053／0.6603 未出現在 HTML 中，母版格式；漲跌幅正確；USD/JPY 161.03 不受影響）。
+  - 合約標籤：LCOG7／GCG7／SIH7 在場；WTI 為 (OIL)（HK 頁標籤，CLF7 為 www 頁代碼，已如實記錄），CLF7 未出現。
+  - FedWatch：pending 呈現＋完整分布文字（28.5%／71.5%／0%），母版僅 2 卡位，非錯誤；`current_target_range` 保持 null（WR 7a）。
+  - 連結核對（使用者 2026-12-10 要求：44 項名稱皆可點擊，開對應 Investing.com 報價頁；Fear & Greed 連 CNN）：**44/44 名稱皆為可點擊連結**。17 項全球指數名稱連至 `hk.investing.com/indices/<slug>` 商品頁，另附「歷史數據」連結至已驗證的 www Historical Data 頁；11 項板塊代號＋中文名連至 `hk.investing.com/etfs/<slug>` 商品頁，另附「原始來源」連結至 Historical Data 頁；3 項美債名稱連至 Historical Data 頁；6 項外匯名稱連至 Historical Data 頁；4 項能源／金屬名稱連至 HK Historical Data 頁；VIX 名稱連至 hk 商品頁＋「查看原始資料」連 HK Historical Data，MOVE 名稱連至 www 商品頁＋「查看原始資料」連 www Historical Data；Fear & Greed 名稱連至 https://edition.cnn.com/markets/fear-and-greed。無未連結或連錯品項。手動版僅 0/44 精確 URL 連結（全檔 15 個連結），Builder 版為大幅改進。注意：板塊「原始來源」的 URL／日期來自母版範本既有的 `sector_sources`（data_date 2026-11-25、PENDING，10/11 為 hk 連結，僅 XLRE 為 www），非 MUSE 驗證的 www 來源；adapter 未以 observations 覆寫 `sector_sources`，渲染出的板塊來源日期為 2026-11-25（見下缺口）。
+  - 「待核實」共 78 處，全部在行事曆／財報卡與關鍵價位區（W50 incomplete、共識全 null），44 項行情區為 0 處。
+- Builder 版輸出缺口（已記入 qa.json gaps；屬 Stage 4 輸入／母版範本缺口，非 Builder 執行失敗；未手動修補產出）：
+  1. 5 則母版樣本「📌 觀察 10/27」段落未被覆寫（產業／美債／匯率／原油／貴金屬 `.market-reason` 卡）：MUSE `market_comments` 僅有 `global_markets` 美／亞／歐三則，Builder 依設計僅在有值時覆寫，無值時保留母版樣本文字。樣本數字與 12/09 實際值矛盾（產業 XLK +1.70% vs 實際 +0.83%、DXY +0.22% vs -0.08%、WTI -1.67% vs +0.01%、黃金 +0.90% vs +1.33%）。
+  2. 市場分析 view 區一則母版樣本 callout 未被覆寫（「Coca-Cola 與 UPS 的官方財報連結已列於行事曆；股價反應尚待以 10/27 正常交易時段收盤核對」；母版內共 3 處 Coca-Cola）。「10/27 已核實」字串本身未出現；全檔 7 處「10/27」為 1 處 CSS 註解＋5 則觀察段落＋此 callout。
+  3. 板塊「原始來源」日期為 2026-11-25（範本 `sector_sources` 陳舊，見上）。
+  4. 外匯收盤價僅顯示至小數 2 位（見上）。
+  5. 五大指數關鍵價位顯示「數值待核實；本次不提供支撐／中樞／壓力數值」：輸入 `key_levels` 為空（模擬未做 live OHLC 擷取），Builder 依 fail-closed 設計不沿用母版舊數值。
+- Stage 5 狀態：**PASS**（Builder 以 honest 輸入執行成功，自身 QA 綠燈：review_ready true；上述缺口已明確記錄，屬下一階段 Stage 4 補齊範圍）。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，不再手動修補，以 Builder 版為準。
