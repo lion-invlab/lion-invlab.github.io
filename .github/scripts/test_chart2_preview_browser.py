@@ -33,7 +33,7 @@ def validate(page, label):
     check(label+"_tips_real_yield", page.locator("#k-real").inner_text() == "2.77%", page.locator("#k-real").inner_text())
     check(label+"_spread", page.locator("#k-spread").inner_text() == "-0.16", page.locator("#k-spread").inner_text())
     svg = page.locator("#long-chart")
-    check(label+"_long_term_chart_287_months", svg.get_attribute("data-points") == "287")
+    check(label+"_long_term_chart_287_months", svg.get_attribute("data-points") == "287", {"points":svg.get_attribute("data-points"),"first":svg.get_attribute("data-first-date"),"last":svg.get_attribute("data-last-date"),"attributes":svg.evaluate("e=>Array.from(e.attributes).map(a=>[a.name,a.value])")})
     check(label+"_long_term_history_start", svg.get_attribute("data-first-date") == "2003-01")
     check(label+"_long_term_history_end", svg.get_attribute("data-last-date") == "2026-11")
     check(label+"_two_yield_series", svg.locator("path.series").count() == 2)
