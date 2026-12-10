@@ -8,7 +8,7 @@
     "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.)",
     "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
     "stage4_news_analysis": "PARTIAL (焦點 5 則、頭條 10 則齊全；3 則時間戳不完全乾淨；Nvidia 10-Q 延遲在截點之後，未列入)",
-    "stage5_builder": "PARTIAL (官方 Builder 未執行：SHA 鎖定於特定 Run TAC-2026-12-02 且需治理比對；改用母版結構手動組裝，明確標示模擬版)",
+    "stage5_builder": "PARTIAL (Builder attempt 2026-12-10: unmodified official Builder d0c2ff24… run in a local main-branch test harness; honest MUSE fixture stops at political_scan.checked_at is required (build_review_html.py:1751); with 10 labelled DIAGNOSTIC placeholders the same Builder completes and emits a 371,105-byte candidate HTML (NOT committed, contains placeholder text); a MUSE-branch checkout is additionally blocked by Gate 0 (branch must be main). See muse-sim/2026-12-10-builder-run-log.md, muse-sim/2026-12-10-builder-input.json, muse-sim/builder-adapter.py. Manual review HTML remains the only review draft.)",
     "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
   },
   "comparison_table": [
@@ -491,7 +491,11 @@
     "3 則新聞時間戳不完全乾淨（Warsh XTB 未標時區、Chase 點陣圖僅有日期、CNA 油價稿 Published/Updated 矛盾）",
     "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註",
     "審核版為手動組裝，非 Builder 產出；未做視覺回歸、互動測試、Pages 部署驗證",
-    "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源"
+    "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源",
+    "Stage 5 Builder：honest 輸入於 political_scan.checked_at 停止（詳見 builder_attempt_2026_12_10）；diagnostic 佔位補齊後 Builder 可跑完，缺口全在 Stage 2／Stage 4 內容形狀，非 Builder 程式問題",
+    "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
+    "Stage 5 Builder：能源／金屬須重讀 Investing.com HK 頁（MUSE 讀值來自 www 頁）；headlines[4] Baystreet.ca 為 http，須核實 HTTPS",
+    "Stage 4 新聞時間戳：機械可抽取者 10/15，缺 5 則（focus[2][5]、headlines[1][7][10]）；headlines[7] 括號內為報價時刻，不可誤作發稿時間"
   ],
   "wr_update": {
     "updated_at_taipei": "2026-12-10",
@@ -524,5 +528,35 @@
     "overall_status": "PARTIAL (unchanged) — remaining reasons only: Stage 3 PARTIAL (W50 incomplete), Stage 4 PARTIAL (3 news timestamps not fully clean), Stage 5 PARTIAL (official Builder not executed, manual HTML assembly).",
     "market_values_unchanged": true,
     "official_values_reverified": false
+  },
+  "builder_attempt_2026_12_10": {
+    "date": "2026-12-10",
+    "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+    "builder_modified": false,
+    "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+    "harness_commit_local_only": "6f90aa2e19c03f126401272e0d9aaa346805a5ae",
+    "harness_calendar_w50_blob_sha": "32b17d7123c3f5792232ad07f934731a1e35f205",
+    "main_head_at_test": "4bf483578fcd98906ad4b21739fe6c3196eccff9",
+    "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
+    "honest_fixture": "muse-sim/2026-12-10-builder-input.json",
+    "adapter": "muse-sim/builder-adapter.py",
+    "run_log": "muse-sim/2026-12-10-builder-run-log.md",
+    "honest_result": "FAILED at political_scan.checked_at is required (build_review_html.py:1751, validate_political_scan). Earlier gates passed: Gate 0 calendar (main checkout), mother-template SHA, summary_title (35 chars), summary_points.",
+    "diagnostic_result": "With 10 labelled DIAGNOSTIC placeholders the unmodified Builder completed (exit 0), emitted a 371,105-byte candidate HTML with all 17 sections updated, review_ready=false (fixture carried one review_ready_blocker). All MUSE market values rendered correctly; contract labels CLF7/LCOG7/GCG7/SIH7 only in source details; FedWatch rendered as pending (mother has 2 slots, MUSE has 3 outcomes). The diagnostic HTML contains 9 visible DIAGNOSTIC-PLACEHOLDER strings and was NOT committed.",
+    "muse_branch_gate0": "Running the unmodified Builder in a MUSE-branch checkout fails at Gate 0: calendar source Gate 0 rejected checkout branch 'MUSE'; expected 'main'. No fallback is permitted.",
+    "blockers_in_builder_order": [
+      "political_scan.checked_at missing (MUSE editorial has only 6 Chinese domain texts, no checked_at/findings) — Stage 4",
+      "market_analysis sources missing per layer (MUSE has paragraph text only) — Stage 4; strategy also lacks 基準情境/風險情境/嚴重情境 labels",
+      "sentiment missing (MUSE editorial has no sentiment field; empty card would fail content QA) — Stage 4",
+      "market_comments.global_markets missing (US/Asia/Europe observation strings) — Stage 4",
+      "published_at_tw missing for 5 news items: focus[2] Warsh XTB (no timezone), focus[5] Chase dot plot (date only), headlines[1] Xinhua (date only), headlines[7] Invezz (parenthetical is a quote time, not publication time), headlines[10] CNA (Published/Updated conflict) — Stage 4",
+      "headlines[4] Baystreet.ca source URL is http://, Builder requires HTTPS — Stage 4",
+      "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
+      "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
+    ],
+    "stage5_status": "PARTIAL (unchanged)",
+    "overall_status": "PARTIAL (unchanged)",
+    "no_governance_approval_forged": true,
+    "builder_output_committed": false
   }
 }
