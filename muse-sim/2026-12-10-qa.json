@@ -1,851 +1,851 @@
 {
-  "run_id": "MUSE-SIM-2026-12-10",
-  "report_date": "2026-12-10",
-  "trading_date": "2026-12-09",
-  "overall_status": "PASS",
-  "stage_results": {
-    "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
-    "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code. 2026-12-10 OHLC re-read (live browser, 12:50-12:51 Taipei): Nasdaq / Russell 2000 / SOX HK re-read on Historical Data pages (Dec 09, 2026 row) — Nasdaq OHLC added (close unchanged 24,063.38 / +0.16%); Russell close corrected 2,737.33 / +0.77% -> 2,734.85 / +0.68% (latest table read adopted, both reads recorded); SOX OHLC corrected (earlier read misaligned rows: 8,933.8 was the Dec 08 close; close 9,228.1 / +3.29% unchanged). Key levels for all five indices now computed from verified Dec-09 OHLC (see builder_attempt rerun_11).",
-    "stage3_calendar": "PASS (W50 re-read from main, blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, after user-authorised one-off main fix commit bc39a57b5fbb2b03b465294bdcf6e39d248b471e. Criterion: all events due by report date 2026-12-10 verified, pending events correctly marked. Japan Q3 GDP released (real QoQ -0.2%, annualised -0.8%); US Q3 productivity released (+4.9%); FOMC released (hike to 4.00%-4.25%); Bank of Canada released (hike 25bps to 2.75%, prev 2.50%); CPI still upcoming (2026-12-10 21:30 Taipei) with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY; 5 earnings released with actuals (TOL $4.11/$3,634M, AZO $37.51/$4,961.5M, SNPS GAAP $0.84/$2,612M, CASY $5.95/$5,879.075M, LULU $1.74/$2,343.4M); PIT consensus remains 0 (sources unreadable/divergent, per file rules, no Beat/Miss/Inline). File status remains `incomplete` — this is CORRECT because the week is not over (CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending); W49 is also incomplete after week end, so `incomplete` is normal and is not a Stage 3 failure for this report date.)",
-    "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
-    "stage5_builder": "PASS (Run 12, 2026-12-10 13:25 Taipei; user consented 2026-12-10 13:13 Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); diff vs Run 11 input is only run_metadata.main_commit_sha 4bf4835 -> bc39a57 (the W50 fix commit). Exit 0, output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY). 待核實 72 -> 33 (calendar 1, earnings 25, fed 7; 0 in market/key-levels/news/analysis sections). Link check 44/44 re-verified. Overall PASS: Stage 2/3/4/5 all PASS; Stage 6 still NOT_APPLICABLE (simulation does not deliver preview/main, publish or deploy). This is a simulation review-ready status, not a formal publication.)",
-    "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
+ "run_id": "MUSE-SIM-2026-12-10",
+ "report_date": "2026-12-10",
+ "trading_date": "2026-12-09",
+ "overall_status": "PASS",
+ "stage_results": {
+  "stage1_sim": "PASS (branch created from main HEAD 4bf4835; no production Run created, simulation run_id MUSE-SIM-2026-12-10)",
+  "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code. 2026-12-10 OHLC re-read (live browser, 12:50-12:51 Taipei): Nasdaq / Russell 2000 / SOX HK re-read on Historical Data pages (Dec 09, 2026 row) — Nasdaq OHLC added (close unchanged 24,063.38 / +0.16%); Russell close corrected 2,737.33 / +0.77% -> 2,734.85 / +0.68% (latest table read adopted, both reads recorded); SOX OHLC corrected (earlier read misaligned rows: 8,933.8 was the Dec 08 close; close 9,228.1 / +3.29% unchanged). Key levels for all five indices now computed from verified Dec-09 OHLC (see builder_attempt rerun_11).",
+  "stage3_calendar": "PASS (W50 re-read from main, blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, after user-authorised one-off main fix commit bc39a57b5fbb2b03b465294bdcf6e39d248b471e. Criterion: all events due by report date 2026-12-10 verified, pending events correctly marked. Japan Q3 GDP released (real QoQ -0.2%, annualised -0.8%); US Q3 productivity released (+4.9%); FOMC released (hike to 4.00%-4.25%); Bank of Canada released (hike 25bps to 2.75%, prev 2.50%); CPI still upcoming (2026-12-10 21:30 Taipei) with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY; 5 earnings released with actuals (TOL $4.11/$3,634M, AZO $37.51/$4,961.5M, SNPS GAAP $0.84/$2,612M, CASY $5.95/$5,879.075M, LULU $1.74/$2,343.4M); PIT consensus remains 0 (sources unreadable/divergent, per file rules, no Beat/Miss/Inline). File status remains `incomplete` — this is CORRECT because the week is not over (CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending); W49 is also incomplete after week end, so `incomplete` is normal and is not a Stage 3 failure for this report date.)",
+  "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
+  "stage5_builder": "PASS (Run 12, 2026-12-10 13:25 Taipei; user consented 2026-12-10 13:13 Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); diff vs Run 11 input is only run_metadata.main_commit_sha 4bf4835 -> bc39a57 (the W50 fix commit). Exit 0, output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY). 待核實 72 -> 33 (calendar 1, earnings 25, fed 7; 0 in market/key-levels/news/analysis sections). Link check 44/44 re-verified. Overall PASS: Stage 2/3/4/5 all PASS; Stage 6 still NOT_APPLICABLE (simulation does not deliver preview/main, publish or deploy). This is a simulation review-ready status, not a formal publication.)",
+  "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
+ },
+ "comparison_table": [
+  {
+   "name": "道瓊工業指數",
+   "official_close": "50,582.04",
+   "official_change_pct": "-0.31%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 50735.17,
+   "muse_change_pct": -0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（50,735.17 / -0.01%；與 12/08 前收 50,738.80 算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。"
   },
-  "comparison_table": [
-    {
-      "name": "道瓊工業指數",
-      "official_close": "50,582.04",
-      "official_change_pct": "-0.31%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 50735.17,
-      "muse_change_pct": -0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（50,735.17 / -0.01%；與 12/08 前收 50,738.80 算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "標普500指數",
-      "official_close": "7,241.98",
-      "official_change_pct": "-0.21%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 7258.07,
-      "muse_change_pct": 0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（7,258.07 / +0.01%；與 12/08 前收 7,257.08 算術一致；另有一次讀數 7,258.05，差 0.02，已記錄）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "那斯達克綜合指數",
-      "official_close": "24,063.38",
-      "official_change_pct": "+0.16%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 24063.38,
-      "muse_change_pct": 0.16,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "羅素2000指數",
-      "official_close": "2,737.33",
-      "official_change_pct": "+0.77%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 2734.85,
-      "muse_change_pct": 0.68,
-      "muse_status": "VERIFIED",
-      "verdict": "不一致（已裁決：以 Investing.com 最新表格讀數 2,734.85 / +0.68% 為準；先前讀數 2,737.33 / +0.77%，兩次讀數皆已記錄，見 material_discrepancies；官方值僅作對照，不再核實官方數據）"
-    },
-    {
-      "name": "費城半導體指數",
-      "official_close": "9,228.2",
-      "official_change_pct": "+3.29%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 9228.1,
-      "muse_change_pct": 3.29,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。OHLC 已更正：2026-12-10 12:50-12:51 重讀，開 8,893.70／高 9,232.00／低 8,869.80／收 9,228.10，前收 8,933.80；先前讀數誤將 12/08 收盤當作開盤，已更正，收盤／漲跌幅不變。"
-    },
-    {
-      "name": "日經225",
-      "official_close": "59,354.99",
-      "official_change_pct": "-1.10%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 60331.5,
-      "muse_change_pct": 0.53,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（60,331.50 / +0.53%；與 12/08 前收 60,012.33 算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "韓國 KOSPI",
-      "official_close": "5,260.88",
-      "official_change_pct": "-1.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 5260.88,
-      "muse_change_pct": -1.27,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "台灣加權指數",
-      "official_close": "38,633.29",
-      "official_change_pct": "-0.88%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 38633.29,
-      "muse_change_pct": -0.88,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "新加坡海峽時報指數 STI",
-      "official_close": "4,906.18",
-      "official_change_pct": "-0.69%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 4906.18,
-      "muse_change_pct": -0.69,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "澳洲 S&P/ASX 200",
-      "official_close": "9,084.40",
-      "official_change_pct": "-0.56%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 9084.4,
-      "muse_change_pct": -0.56,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "上海綜合指數",
-      "official_close": "3,635.07",
-      "official_change_pct": "-0.12%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 3635.07,
-      "muse_change_pct": -0.12,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "深證成指",
-      "official_close": "10,667.45",
-      "official_change_pct": "-0.94%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 10667.45,
-      "muse_change_pct": -0.94,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "香港恆生指數",
-      "official_close": "22,443.29",
-      "official_change_pct": "-0.49%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 22443.29,
-      "muse_change_pct": -0.49,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "英國 FTSE 100",
-      "official_close": "10,980.99",
-      "official_change_pct": "+0.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 10978.17,
-      "muse_change_pct": 0.24,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "德國 DAX",
-      "official_close": "25,975.26",
-      "official_change_pct": "+0.84%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 25975.26,
-      "muse_change_pct": 0.84,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "法國 CAC 40",
-      "official_close": "8,375.78",
-      "official_change_pct": "+0.79%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 8375.78,
-      "muse_change_pct": 0.79,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "STOXX Europe 600",
-      "official_close": "656.02",
-      "official_change_pct": "+0.43%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 656.02,
-      "muse_change_pct": 0.43,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLP",
-      "official_close": "91.39",
-      "official_change_pct": "-0.64%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 91.39,
-      "muse_change_pct": -0.64,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLV",
-      "official_close": "183.81",
-      "official_change_pct": "-0.70%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 183.81,
-      "muse_change_pct": -0.7,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLE",
-      "official_close": "62.82",
-      "official_change_pct": "+0.26%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 62.82,
-      "muse_change_pct": 0.26,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLU",
-      "official_close": "43.72",
-      "official_change_pct": "0.00%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 43.72,
-      "muse_change_pct": 0.0,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLRE",
-      "official_close": "44.14",
-      "official_change_pct": "+0.16%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 44.2,
-      "muse_change_pct": 0.29,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "XLF",
-      "official_close": "56.20",
-      "official_change_pct": "-0.30%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 56.2,
-      "muse_change_pct": -0.3,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLB",
-      "official_close": "51.78",
-      "official_change_pct": "+1.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 51.78,
-      "muse_change_pct": 1.27,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLC",
-      "official_close": "111.34",
-      "official_change_pct": "-0.38%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 111.34,
-      "muse_change_pct": -0.38,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLY",
-      "official_close": "116.71",
-      "official_change_pct": "-0.41%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 116.71,
-      "muse_change_pct": -0.41,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLI",
-      "official_close": "168.58",
-      "official_change_pct": "+1.09%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 168.58,
-      "muse_change_pct": 1.09,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "XLK",
-      "official_close": "160.87",
-      "official_change_pct": "+0.83%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 160.87,
-      "muse_change_pct": 0.83,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "2年期美債殖利率",
-      "official_close": "4.799",
-      "official_change_pct": "-0.53%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.780%",
-      "muse_change_pct": -0.91,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "10年期美債殖利率",
-      "official_close": "4.962",
-      "official_change_pct": "-0.84%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "4.937%",
-      "muse_change_pct": -1.34,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "30年期美債殖利率",
-      "official_close": "5.330",
-      "official_change_pct": "-0.70%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": "5.312%",
-      "muse_change_pct": -1.02,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "美元指數",
-      "official_close": "104.60",
-      "official_change_pct": "-0.14%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 104.314,
-      "muse_change_pct": -0.08,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑差異：本頁為 DX 期貨 Mar 27，非現貨指數）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "美元／新台幣",
-      "official_close": "33.007",
-      "official_change_pct": "+0.10%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 33.014,
-      "muse_change_pct": 0.12,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "歐元／美元",
-      "official_close": "1.0890",
-      "official_change_pct": "+0.24%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.0889,
-      "muse_change_pct": 0.23,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "英鎊／美元",
-      "official_close": "1.3051",
-      "official_change_pct": "+0.27%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 1.3053,
-      "muse_change_pct": 0.28,
-      "muse_status": "VERIFIED",
-      "verdict": "一致；已裁決：以 Investing.com 為準"
-    },
-    {
-      "name": "澳幣／美元",
-      "official_close": "0.6599",
-      "official_change_pct": "+0.30%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 0.6603,
-      "muse_change_pct": 0.36,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "美元／日圓",
-      "official_close": "161.13",
-      "official_change_pct": "+0.23%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 161.03,
-      "muse_change_pct": 0.17,
-      "muse_status": "VERIFIED",
-      "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
-    },
-    {
-      "name": "WTI原油期貨",
-      "official_close": "82.18",
-      "official_change_pct": "-0.13%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 82.3,
-      "muse_change_pct": 0.01,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（82.30 / +0.01%，CLF7 2027-01）。官方值 82.18 / -0.13% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "Brent原油期貨",
-      "official_close": "89.91",
-      "official_change_pct": "-0.93%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 89.7,
-      "muse_change_pct": -1.16,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（89.70 / -1.16%，LCOG7 2027-02）。官方值 89.91 / -0.93% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "黃金期貨 GC",
-      "official_close": "3,847.50",
-      "official_change_pct": "+1.69%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 3847.5,
-      "muse_change_pct": 1.33,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（3,847.50 / +1.33%，GCG7 2027-02；價格與官方一致，漲跌幅以 Investing.com 表格為準）。官方漲跌幅 +1.69% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "白銀期貨 SI",
-      "official_close": "46.855",
-      "official_change_pct": "+4.04%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 46.925,
-      "muse_change_pct": 3.47,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（46.925 / +3.47%，SIH7 2027-03）。官方值 46.855 / +4.04% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "vix",
-      "official_close": "20.53",
-      "official_change_pct": "-5.96%",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 20.73,
-      "muse_change_pct": -5.04,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com HK 為準（20.73 / -5.04%）。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。"
-    },
-    {
-      "name": "move",
-      "official_close": null,
-      "official_change_pct": null,
-      "official_status": "SOURCE_NO_DATA",
-      "muse_close": 88.74,
-      "muse_change_pct": -5.1,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 Investing.com 為準（88.74 / -5.10%）；官方無資料，僅作對照。"
-    },
-    {
-      "name": "fear_greed",
-      "official_close": 28,
-      "official_change_pct": "Fear",
-      "official_status": "PAGE_CONTENT_READ_SUCCESS",
-      "muse_close": 29,
-      "muse_change_pct": 0.0,
-      "muse_status": "VERIFIED",
-      "verdict": "已裁決：以 CNN 官方為準（29；Last updated Dec 9 6:59:43 PM ET）。官方 FGScore 備援 28 僅作對照，不再核實官方數據。"
-    }
-  ],
-  "fedwatch_comparison": {
-    "official": {
-      "current": "4.00 - 4.25%",
-      "hold_26.1": 26.1,
-      "hike_73.9": 73.9,
-      "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED"
-    },
-    "muse": {
-      "current": null,
-      "current_note": "Fed Rate Monitor 頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike",
-      "range_4.00-4.25": 28.5,
-      "range_4.25-4.50": 71.5,
-      "range_4.50-4.75": 0.0,
-      "future_price": 95.835,
-      "page_time": "Dec 09, 2026 09:55PM EST",
-      "target_meeting": "Jan 27, 2027 01:00PM ET",
-      "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED（真實瀏覽器）"
-    },
-    "verdict": "已裁決：以 Investing.com Fed Rate Monitor 為準（Jan 27, 2027：4.00-4.25 28.5%、4.25-4.50 71.5%、4.50-4.75 0%，合計 100%）。官方機率（維持 26.1%／升息 73.9%）僅作對照，不再核實官方數據。hold/hike 分類仍依 WR 7a，須以 FOMC 官方現行區間核對後才可標註，頁面未顯示獨立現行區間欄位，故不自行標註。"
+  {
+   "name": "標普500指數",
+   "official_close": "7,241.98",
+   "official_change_pct": "-0.21%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 7258.07,
+   "muse_change_pct": 0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（7,258.07 / +0.01%；與 12/08 前收 7,257.08 算術一致；另有一次讀數 7,258.05，差 0.02，已記錄）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。"
   },
-  "material_discrepancies": [
-    "道瓊：已裁決：以 Investing.com 為準，50,735.17 / -0.01%（12/08 50,738.80，算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。",
-    "標普500：已裁決：以 Investing.com 為準，7,258.07 / +0.01%（12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。",
-    "日經225：已裁決：以 Investing.com 為準，60,331.50 / +0.53%（12/08 60,012.33，算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。",
-    "黃金／白銀：已裁決：以 Investing.com 為準。合約口徑為 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03）。黃金 3,847.50 / +1.33%（價格與官方一致，漲跌幅以 Investing.com 為準）；白銀 46.925 / +3.47%。官方漲跌幅僅作對照，不再核實官方數據。",
-    "VIX：已裁決：以 Investing.com HK 為準，20.73 / -5.04%。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。",
-    "MOVE：已裁決：以 Investing.com 為準，88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準）。官方 SOURCE_NO_DATA，僅作對照。",
-    "Fear & Greed：已裁決：以 CNN 官方為準，29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。官方值 28（FGScore 備援）僅作對照，不再核實官方數據。",
-    "美債：已裁決：以 Investing.com 為準，2Y 4.780% / -0.91%、10Y 4.937% / -1.34%、30Y 5.312% / -1.02%。官方值（2Y 4.799、10Y 4.962、30Y 5.330）僅作對照，不再核實官方數據。",
-    "WTI：已裁決：以 Investing.com 為準，82.30 / +0.01%（CLF7 2027-01）。Brent：已裁決：以 Investing.com 為準，89.70 / -1.16%（LCOG7 2027-02）。官方值僅作對照，不再核實官方數據。",
-    "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。",
-    "羅素2000：已裁決：以 Investing.com 最新表格讀數為準，2,734.85 / +0.68%（2026-12-10 12:50-12:51 真實瀏覽器重讀 Dec 09 列：開 2,717.22、高 2,742.05、低 2,699.70，前收 2,716.49，算術 +0.676% -> +0.68%，頁頂亦顯示 2,734.85 / +0.68%）。先前讀數（2026-12-10 上午）為表格 2,737.33 / +0.77%，當時頁頂已顯示 2,734.85 / +0.68%；兩次讀數皆已記錄，最新表格讀數為最終值。官方值 2,737.33 / +0.77% 僅作對照，不再核實官方數據。editorial.json 三處羅素提及已同步改為 2,734.85 / +0.68%。",
-    "SOX OHLC 更正（收盤／漲跌幅不變）：2026-12-10 12:50-12:51 真實瀏覽器重讀 HK 頁 Dec 09 列：開 8,893.70、高 9,232.00、低 8,869.80、收 9,228.10，前收 8,933.80，算術 +3.294% -> +3.29%。先前 HK 讀數（11:20）誤將 12/08 收盤 8,933.8 當作開盤、將 12/09 收盤當作最高價；已更正，收盤 9,228.1 / +3.29% 不變。關鍵價位以更正後 OHLC 計算。"
-  ],
-  "gaps": [
-    "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
-    "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
-    "已解決（2026-12-10 Stage 4）：5 則新聞時間戳全部核實或同主題替換——focus[2] XTB JSON-LD datePublished 2026-12-09T19:34:23+00:00（台灣 12/10 03:34）；focus[5] Chase（僅日期）替換為 Seeking Alpha，Published 2026-12-09T19:02:46Z（台灣 03:02）；headlines[1] Xinhua（僅日期）替換為 CNA，Published 2026-12-10T04:32:44+08:00；headlines[7] Invezz（無可核發稿時間，括號為報價時刻）替換為 Kitco，Published 2026-12-09T14:11:23-05:00（台灣 03:11）；headlines[10] CNA（Published 與內容矛盾）替換為同路透稿 Euronext 轉載，2026-12-09T20:29:28Z（台灣 04:29，與 CNA dateModified 04:29:28+08:00 為同一時刻）",
-    "已解決（2026-12-10 Stage 4）：headlines[5]（0-based headlines[4]）Baystreet.ca URL http→https 已核實——https 頁面可正常讀取全文（Published 2026-12-09T09:16:00-05:00）",
-    "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註；Megaspeed political_scan finding 採 CROSS_CHECKED，並以 CNN／Barron's／WSJ 同案報導交叉核對",
-    "已解決（2026-12-10 Run 9）：Builder 版審核 HTML 已產出（muse-sim/2026-12-10-review-builder.html，375,601 bytes），手動版 review.html 不再是唯一審核版草稿；手動版仍落後於修正後的 editorial.json，應以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。",
-    "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源",
-    "已解決（2026-12-10 Run 9）：HK 重讀後 Builder 重跑已執行並通過，WTI HK 連結檢查不再阻擋；Stage 5 改為 PASS。",
-    "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
-    "已解決（2026-12-10 HK 重讀，真實瀏覽器 12:19–12:20 台北）：能源／金屬（WTI、Brent、黃金、白銀）已在 hk.investing.com Historical Data 頁重讀 12/09 列，4/4 VERIFIED，數值與 www 讀值完全相同，僅來源 URL／OHLC 證據改變；WTI 合約為 (OIL)（HK 頁標籤），CLF7 為 www 頁代碼。builder-input.json 已更新為 HK 連結。",
-    "已解決（2026-12-10 Run 9，使用者 12:30 明確同意執行未修改 Builder）：Builder 重跑已執行，exit 0，產出 muse-sim/2026-12-10-review-builder.html（375,601 bytes，17/17 sections，review_ready: true）。輸入以 builder-adapter.py 重新產生（honest，無 diagnostic），與手動套用版僅差 run_metadata.main_commit_sha（改為真實 main HEAD 4bf4835，取代先前合成提交 6f90aa2）。見 builder_attempt_2026_12_10.rerun_9_2026_12_10 與 run log Run 9。",
-    "已解決（2026-12-10 Run 10 補齊）：5 則母版樣本「📌 觀察 10/27」段落已全數覆寫——editorial.json 新增 market_comments.sectors／bonds／fx／energy／metals（皆取自已驗證 12/09 收盤值），Builder 版「10/27」僅剩 1 處 CSS 註解（非可見內容）；另市場分析 view 區母版樣本 callout 已覆寫，core_observation_points 5 則（第一｜資料紀律～第五｜操作原則）全數渲染，Coca-Cola／UPS 10/27 字句已消失。首次嘗試以 5 個 points 執行時 Builder 報錯（母版 callout 共 5 個 <b> 槽位，第一個為標題槽，僅接受 4 個跟隨要點），已改為 heading＋lead text＋4 points 後重跑通過。",
-    "已解決（2026-12-10 Run 10 補齊）：板塊「原始來源」已由 adapter 以已驗證 observations 覆寫——11/11 皆為 www.investing.com Historical Data 連結、data_date 2026-12-09、VERIFIED；Builder 版「2026-11-25」出現 0 次。",
-    "已解決（2026-12-10 Run 10 補齊）：外匯收盤價已顯示完整精度——美元指數 104.314、美元／新台幣 33.014、歐元／美元 1.0889、英鎊／美元 1.3053、澳幣／美元 0.6603、美元／日圓 161.03。原因為 adapter 的 fmt_close 一律取 2 位小數，而 Builder 原樣渲染 display；已改用 fmt_display 保留已驗證精度，未修改 Builder 程式。附帶修正：白銀顯示由 46.92 改回已驗證的 46.925（同為 fmt_close 造成，display 須等於 history_close 以通過 Builder 商品稽核）。",
-    "已解決（2026-12-10 Run 11）：五大指數關鍵價位已補齊——Nasdaq／Russell 2000／SOX HK 的 12/09 OHLC 已於 2026-12-10 12:50-12:51 以真實瀏覽器重讀（道瓊／標普 500 OHLC 為同日稍早已驗證讀值），以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算，標示為「由 12/09 OHLC 計算」；Builder 以 --key-levels-live 信封（muse-sim/2026-12-10-key-levels-live.json）執行通過，五項關鍵價位皆已渲染。Builder 版「待核實」由 78 降至 72，全在行事曆／財報卡與 FedWatch 區，44 項行情區與關鍵價位區為 0 處。",
-    "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
-    "連結核對（Run 11，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
-    "已解決（2026-12-10 Stage 3，main W50 修復後重讀）：W50 由使用者授權一次性修復 （main commit bc39a57，僅改 data/calendar/weeks/2026-W50.json 一檔，新 blob 0e72c857…，updated 2026-12-10T13:09:40+08:00；index.html SHA 仍為 86fba1…，未發布未部署）。日本 Q3 GDP 修正值（實質季減 0.2%、年化 -0.8%）與加拿大央行（升息 25bps 至 2.75%）由 upcoming 改 released 並補 previous／forecast／actual；美國 Q3 生產力 released（+4.9%）、FOMC released（升息至 4.00%–4.25%）；CPI 維持 upcoming（2026-12-10 21:30 台北發布）並補 Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY；5 家已公布財報（TOL $4.11／$3,634M、AZO $37.51／$4,961.5M、SNPS GAAP $0.84／$2,612M、CASY $5.95／$5,879.075M、LULU $1.74／$2,343.4M）補 actuals，皆有官方新聞稿／SEC 8-K 來源；經濟 forecast_available 0→3、released 3→5，財報 actual_values_complete 0→5。PIT 共識維持 0（四級來源皆不可讀／無資料且數字分歧，依規則不採用、不判定 Beat／Miss／Inline）。檔案 status 維持 incomplete 是正確狀態：本週尚未結束（CPI 今晚、AVGO／ADBE／CIEN 12/10、COST／PL 12/11 待公布），W49 週結束後同樣是 incomplete。判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示，Stage 3 依此準則改為 PASS。CPI 實際值與 12/10–12/11 財報 actuals 待次日 04:35 寫入者回填，不屬本份早報的缺口。",
-    "已解決（2026-12-10 Run 12，修復後 W50 重跑）：Builder 版「待核實」由 72 降至 33——行事曆 1 處（FOMC 記者會卡：非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；current_target_range 依 WR 7a 保持 null）；44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡），已公布 5 家的卡片已正常顯示名稱。連結核對（Run 12 重新核對）：44/44 品項名稱皆為可點擊連結，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https。"
-  ],
-  "wr_update": {
-    "updated_at_taipei": "2026-12-10",
-    "method": "WR-compliant live-browser direct reads (see market-observations.json wr_update)",
-    "stage2_before": "0 VERIFIED / 44 BACKUP_VERIFIED (browser.open blocked Investing.com)",
-    "stage2_after": "44 VERIFIED-equivalent direct reads (43 Investing.com Historical Data + CNN official for Fear & Greed)",
-    "corrections": [
-      "Treasury yields Treasury.gov -> Investing.com",
-      "FedWatch CME mirror -> Investing.com Fed Rate Monitor",
-      "SOX/VIX to HK pages per SOURCE_POLICY",
-      "MOVE TradingView backup -> Investing.com direct read",
-      "Fear & Greed FGScore backup -> CNN official direct read",
-      "Russell 2,734.85 -> 2,737.33 (table, not page-top)",
-      "WTI 82.01/-0.34% -> 82.30/+0.01%",
-      "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
-      "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)",
-      "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification",
-      "Nasdaq OHLC added (live-browser re-read 2026-12-10 12:50-12:51): open 23,920.44 / high 24,159.43 / low 23,674.98 / close 24,063.38 / +0.16% (prev close 24,026.11)",
-      "Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (latest Investing.com table read 2026-12-10 12:50-12:51 adopted; earlier read recorded, not silently overwritten)",
-      "SOX OHLC corrected (live-browser re-read 2026-12-10 12:50-12:51): open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10 (prev close 8,933.80); earlier read misaligned rows, close/change unchanged",
-      "Key levels computed for all five indices with standard pivot formula from verified Dec-09 OHLC (Run 11)"
-    ]
+  {
+   "name": "那斯達克綜合指數",
+   "official_close": "24,063.38",
+   "official_change_pct": "+0.16%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 24063.38,
+   "muse_change_pct": 0.16,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
   },
-  "adjudication_2026_12_10": {
-    "date": "2026-12-10",
-    "decision": "Investing.com is authoritative for market data; do not spend time re-verifying official data.",
-    "wr_basis": "production/MASTER_WR.md §4、production/contracts/SOURCE_POLICY.md v1.2、production/stages/STAGE_2_MARKET.md — 44 items not supplied by a valid user screenshot must be read from the designated Investing.com Historical Data page, no substitution. Exceptions as already recorded: CNN Fear & Greed CNN official first (29), FedWatch Investing.com Fed Rate Monitor, MOVE Investing.com direct, SOX/VIX HK pages.",
-    "final_values": {
-      "dow": "50,735.17 / -0.01%",
-      "sp500": "7,258.07 / +0.01%",
-      "nikkei": "60,331.50 / +0.53%"
-    },
-    "tally": "44/44 VERIFIED, all resolved in favour of Investing.com (43 Investing.com + CNN official for Fear & Greed). Of these, 24 were consistent with official, 11 close, 8 previously inconsistent now adjudicated, 1 official-no-data (MOVE) now filled by Investing.com. Official values retained in comparison_table as reference only.",
-    "overall_status": "PARTIAL (unchanged) — remaining reasons only: Stage 3 PARTIAL (W50 incomplete), Stage 4 PARTIAL (3 news timestamps not fully clean), Stage 5 PARTIAL (official Builder not executed, manual HTML assembly).",
-    "market_values_unchanged": true,
-    "official_values_reverified": false
+  {
+   "name": "羅素2000指數",
+   "official_close": "2,737.33",
+   "official_change_pct": "+0.77%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 2734.85,
+   "muse_change_pct": 0.68,
+   "muse_status": "VERIFIED",
+   "verdict": "不一致（已裁決：以 Investing.com 最新表格讀數 2,734.85 / +0.68% 為準；先前讀數 2,737.33 / +0.77%，兩次讀數皆已記錄，見 material_discrepancies；官方值僅作對照，不再核實官方數據）"
   },
-  "builder_attempt_2026_12_10": {
-    "date": "2026-12-10",
-    "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
-    "builder_modified": false,
-    "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
-    "harness_commit_local_only": "6f90aa2e19c03f126401272e0d9aaa346805a5ae",
-    "harness_calendar_w50_blob_sha": "32b17d7123c3f5792232ad07f934731a1e35f205",
-    "main_head_at_test": "4bf483578fcd98906ad4b21739fe6c3196eccff9",
-    "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
-    "honest_fixture": "muse-sim/2026-12-10-builder-input.json",
-    "adapter": "muse-sim/builder-adapter.py",
-    "run_log": "muse-sim/2026-12-10-builder-run-log.md",
-    "honest_result": "FAILED at political_scan.checked_at is required (build_review_html.py:1751, validate_political_scan). Earlier gates passed: Gate 0 calendar (main checkout), mother-template SHA, summary_title (35 chars), summary_points.",
-    "diagnostic_result": "With 10 labelled DIAGNOSTIC placeholders the unmodified Builder completed (exit 0), emitted a 371,105-byte candidate HTML with all 17 sections updated, review_ready=false (fixture carried one review_ready_blocker). All MUSE market values rendered correctly; contract labels CLF7/LCOG7/GCG7/SIH7 only in source details; FedWatch rendered as pending (mother has 2 slots, MUSE has 3 outcomes). The diagnostic HTML contains 9 visible DIAGNOSTIC-PLACEHOLDER strings and was NOT committed.",
-    "muse_branch_gate0": "Running the unmodified Builder in a MUSE-branch checkout fails at Gate 0: calendar source Gate 0 rejected checkout branch 'MUSE'; expected 'main'. No fallback is permitted.",
-    "blockers_in_builder_order": [
-      "political_scan.checked_at missing (MUSE editorial has only 6 Chinese domain texts, no checked_at/findings) — Stage 4",
-      "market_analysis sources missing per layer (MUSE has paragraph text only) — Stage 4; strategy also lacks 基準情境/風險情境/嚴重情境 labels",
-      "sentiment missing (MUSE editorial has no sentiment field; empty card would fail content QA) — Stage 4",
-      "market_comments.global_markets missing (US/Asia/Europe observation strings) — Stage 4",
-      "published_at_tw missing for 5 news items: focus[2] Warsh XTB (no timezone), focus[5] Chase dot plot (date only), headlines[1] Xinhua (date only), headlines[7] Invezz (parenthetical is a quote time, not publication time), headlines[10] CNA (Published/Updated conflict) — Stage 4",
-      "headlines[4] Baystreet.ca source URL is http://, Builder requires HTTPS — Stage 4",
-      "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
-      "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
-    ],
-    "stage5_status": "PASS (Run 12, W50-fixed re-run; see rerun_12_w50_2026_12_10)",
-    "overall_status": "PASS (Stage 2/3/4/5 all PASS after Run 12; Stage 6 NOT_APPLICABLE; simulation review-ready, not a formal publication)",
-    "no_governance_approval_forged": true,
-    "builder_output_committed": false,
-    "rerun_stage4_2026_12_10": {
-      "date": "2026-12-10",
-      "fixture": "muse-sim/2026-12-10-builder-input.json (regenerated by updated muse-sim/builder-adapter.py, honest, no --diagnostic)",
-      "result": "STOPPED at commodity instrument link must target the corresponding Investing.com HK page (build_review_html.py:380, update_contract_link_label; main line 2590, first energy record WTI原油期貨). No output HTML produced.",
-      "passed_in_this_run": [
-        "Gate 0 calendar (main checkout)",
-        "mother-template SHA ff051c…",
-        "summary_title/summary_points",
-        "market_analysis incl. validate_political_scan (checked_at 2026-12-10T12:09+08:00, 6 findings, scenario coverage 3/3)",
-        "sentiment (non-empty, rendered)",
-        "news 15/15 title/summary/HTTPS URL/published_at_tw",
-        "global_markets (17)",
-        "sectors (11)",
-        "bonds (3)",
-        "fx (6)",
-        "market_comments Asia/Europe required-observation check (line 2366)"
-      ],
-      "not_yet_reached": [
-        "final regional observation render (US/Asia/Europe, main ~line 3385)",
-        "risk (VIX/MOVE/Fear & Greed)",
-        "fedwatch render",
-        "calendar/earnings cards",
-        "review readiness"
-      ],
-      "remaining_blocker": "Stage 4 item 7: WTI/Brent/Gold/Silver instrument URLs are www.investing.com; Builder requires https://hk.investing.com/…-historical-data and the HK pages must be re-read in a live browser first. This subagent has no live browser; browser.open on hk.investing.com returns 'blocked by policy'. Flagged to parent agent for a browser-capable agent.",
-      "stage4_items_fixed": {
-        "1_political_scan": "FIXED (checked_at + 6 findings, FOMC hike context included; no 'no material change' claim)",
-        "2_market_analysis_sources_scenarios": "FIXED (3 verified sources per layer; strategy 基準/風險/嚴重情境 3/3)",
-        "3_sentiment": "FIXED",
-        "4_market_comments": "FIXED (US/Asia/Europe from verified 44 closes)",
-        "5_news_timestamps": "FIXED (1 verified in place: XTB; 4 replaced same-topic in-window: Chase->Seeking Alpha, Xinhua->CNA, Invezz->Kitco, CNA oil->Euronext/Reuters)",
-        "6_baystreet_https": "FIXED (http->https verified via text fetch of the https URL returning the full article; live-browser re-verification still open)",
-        "7_energy_metals_hk_reread": "STILL BLOCKED (needs live browser; not done)"
-      },
-      "review_ready": false,
-      "note": "Fixture review_ready_blockers now lists only the HK re-read blocker (stage2-energy-metals-hk-reread); the previous stage5-builder-input-gaps blocker is removed because all its items are fixed."
-    },
-    "rerun_hk_2026_12_10": {
-      "date": "2026-12-10",
-      "hk_reread": {
-        "method": "live browser, 2026-12-10 12:19-12:20 Asia/Taipei; hk.investing.com Historical Data tables, Dec 09, 2026 row; Dec 08 close for arithmetic check; Dec 10 intraday row NOT used",
-        "wti": {
-          "url": "https://hk.investing.com/commodities/crude-oil-historical-data",
-          "page_label": "WTI原油期貨 - 2027年1月 (OIL)",
-          "close": 82.3,
-          "open": 82.24,
-          "high": 83.34,
-          "low": 81.58,
-          "change_pct": 0.01,
-          "prev_close_dec08": 82.29,
-          "arithmetic_pct": 0.012,
-          "contract_note": "HK page text did NOT show CLF7; CLF7 was the www-page code. contract_label now Jan 2027 (OIL)."
-        },
-        "brent": {
-          "url": "https://hk.investing.com/commodities/brent-oil-historical-data",
-          "page_label": "倫敦布倫特原油期貨 - 2027年2月 (LCOG7)",
-          "close": 89.7,
-          "open": 90.62,
-          "high": 91.43,
-          "low": 89.24,
-          "change_pct": -1.16,
-          "prev_close_dec08": 90.75,
-          "arithmetic_pct": -1.157
-        },
-        "gold": {
-          "url": "https://hk.investing.com/commodities/gold-historical-data",
-          "page_label": "黃金期貨 - 2027年2月 (GCG7)",
-          "close": 3847.5,
-          "open": 3783.6,
-          "high": 3881.12,
-          "low": 3742.17,
-          "change_pct": 1.33,
-          "prev_close_dec08": 3797.1,
-          "arithmetic_pct": 1.327
-        },
-        "silver": {
-          "url": "https://hk.investing.com/commodities/silver-historical-data",
-          "page_label": "白銀期貨 - 2027年3月 (SIH7)",
-          "close": 46.925,
-          "open": 44.987,
-          "high": 47.42,
-          "low": 44.4,
-          "change_pct": 3.47,
-          "prev_close_dec08": 45.352,
-          "arithmetic_pct": 3.468
-        },
-        "values_unchanged_vs_www": true,
-        "status": "4/4 VERIFIED, no TOOL_READ_FAILURE / SOURCE_NO_DATA"
-      },
-      "adapter_updated": "builder-adapter.py: WTI contract (OIL) per HK label; HK review_ready_blocker removed; stale Stage 4 item 7 comments updated",
-      "builder_input_regenerated": "by hand, applying the adapter mapping exactly (HK instrument_url/source.url x4, WTI contract_label -> (OIL), review_ready_blockers -> []); the adapter script itself was NOT executed in this session (see builder_rerun)",
-      "builder_rerun": "NOT EXECUTED. The local test checkout failed the runtime execution-risk check: the checkout content can run code during ordinary processing, so build_review_html.py and builder-adapter.py must not be run, loaded, built, tested or sourced from it, and no git or package-manager commands may be run inside it. No workaround was attempted (no other agent was asked to run it, no copy was made elsewhere). The honest Builder input is ready (HK links, no diagnostic placeholders). Re-run requires the user's explicit go-ahead.",
-      "stage5_status": "PARTIAL (unchanged)",
-      "overall_status": "PARTIAL (unchanged; Stage 3 and Stage 5)",
-      "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc"
-    },
-    "rerun_9_2026_12_10": {
-      "date": "2026-12-10",
-      "time_utc": "04:37-04:38",
-      "consent": "User explicitly consented in chat 2026-12-10 12:30 Asia/Taipei to execute the unmodified Builder re-run, after being told the previous session was blocked by an execution-risk check. Consent covers executing the unmodified Builder (blob d0c2ff24...) in a local test repo only; no Builder modification, no main changes, no publishing.",
-      "execution_risk_note": "The clone/test-repo content was flagged by a runtime execution-risk check in the delivery of the clone result. Proceeded only on the user's explicit consent given after the parent explained the risk check. No exception was taken on the agent's own judgement.",
-      "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
-      "builder_modified": false,
-      "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
-      "harness": "depth-1 clone of main at 4bf483578fcd98906ad4b21739fe6c3196eccff9 (branch main), Python 3.12.3, beautifulsoup4 4.15.0, lxml; --candidate-test-output; output production/runs/candidate-validation/2026-12-10-candidate.html (local only)",
-      "input": "Regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations.json + editorial.json + official report-data-template.json; main_commit_sha now the real main HEAD 4bf483578fcd98906ad4b21739fe6c3196eccff9 (previous runs used synthetic local commit 6f90aa2). Diff vs hand-applied branch input: only run_metadata.main_commit_sha differs; all values identical. review_ready_blockers: []. No DIAGNOSTIC strings.",
-      "result": "exit 0. Output muse-sim/2026-12-10-review-builder.html, 375,601 bytes. Receipt: builder_sha d0c2ff24..., master_sha ff051c..., fixture_sha abf2e18e1d8265800f057dcd43f86dc0408c23d8, 17/17 sections updated (title, summary, market_analysis, sentiment, news, global_markets, sectors, bonds, fx, energy, metals, risk, fedwatch, calendar headings, five-index OHLC key levels, commodity contract labels, review readiness and data audit), review_ready: true, calendar main 4bf483578fcd98906ad4b21739fe6c3196eccff9 / W50 blob 32b17d7123c3f5792232ad07f934731a1e35f205.",
-      "link_check": {
-        "requirement": "User requirement 2026-12-10: all 44 market item names are clickable links opening the corresponding Investing.com quote page; Fear & Greed links to CNN https://edition.cnn.com/markets/fear-and-greed.",
-        "result": "44/44 item names are clickable links. 17 global indices: name links to hk.investing.com instrument page (e.g. https://hk.investing.com/indices/us-30); the verified www Historical Data URL appears as the '歷史數據' source link. 11 sectors: ticker + Chinese name link to hk.investing.com/etfs/<slug> product pages; '原始來源' links to Historical Data URLs. 3 bonds: name links to Historical Data URL. 6 FX: name links to Historical Data URL. 4 energy/metals: name links to HK Historical Data URL. VIX: name links to hk product page + '查看原始資料' to HK Historical Data. MOVE: name links to www product page + '查看原始資料' to www Historical Data. Fear & Greed: name links to https://edition.cnn.com/markets/fear-and-greed. Manual review.html has 0/44 exact-URL links (15 anchors total), so the Builder version is a major improvement. No item name is unlinked and no link points to a wrong instrument.",
-        "caveats": [
-          "Sector '原始來源' URLs/dates come from stale template sector_sources (data_date 2026-11-25, verification_status PENDING, hk for 10/11, www only for XLRE) because the adapter does not populate sector_sources from MUSE observations; the rendered sector source date is 2026-11-25, not 2026-12-09.",
-          "Global-index/VIX/MOVE/sector name links go to instrument product pages, not the Historical Data pages; the Historical Data URLs are present as secondary source links."
-        ]
-      },
-      "value_check": "All 44 closes/change% render correctly except FX closes displayed rounded to 2 decimals (USD/TWD 33.01, EUR/USD 1.09, GBP/USD 1.31, AUD/USD 0.66; full precision 33.014/1.0889/1.3053/0.6603 absent from HTML — mother-template formatting; change % correct). All 11 sector changes correct. All 15 news titles present. Summary title, sentiment, 5-layer market_analysis, political_scan validation (checked_at 2026-12-10T12:09, 6 findings) present. FedWatch pending render with full distribution 28.5%/71.5%/0%. Contract labels LCOG7/GCG7/SIH7 present; WTI shows (OIL) per HK page label, CLF7 absent (as recorded). '待核實' x78, all in calendar/earnings/key-levels areas (W50 incomplete); 0 in the 44 market-item sections.",
-      "output_gaps": [
-        "5 stale '📌 觀察 10/27' market-reason paragraphs retained from the mother-template sample (sectors, bonds, fx, energy, metals): MUSE market_comments only has global_markets (US/Asia/Europe), so the Builder leaves the template sample text. Its numbers contradict 12/09 data (e.g. 產業 XLK +1.70% vs actual +0.83%; DXY +0.22% vs -0.08%; WTI -1.67% vs +0.01%; 黃金 +0.90% vs +1.33%).",
-        "1 stale callout in the market-analysis view section from the mother template sample ('Coca-Cola 與 UPS...尚待以 10/27 正常交易時段收盤核對'); not overwritten by the Builder. (Note: '10/27 已核實' itself does not appear; the 7 '10/27' occurrences are 1 CSS comment + 5 observation paragraphs + this callout.)",
-        "Sector '原始來源' source dates render as 2026-11-25 (stale template sector_sources, PENDING) instead of 2026-12-09.",
-        "FX closes rounded to 2 decimals in display; full precision absent from HTML.",
-        "Key levels for the 5 indices render '數值待核實；本次不提供支撐／中樞／壓力數值' because the input key_levels is empty (no live OHLC capture in this simulation; Builder fails closed by design instead of reusing template sample numbers)."
-      ],
-      "stage5": "PASS (Builder executed on honest input, own QA green: review_ready true). Output gaps above are recorded; they are Stage 4 input/template gaps, not Builder execution failures. Overall stays PARTIAL because Stage 3 (W50 incomplete) remains PARTIAL."
-    },
-    "rerun_10_gapfill_2026_12_10": {
-      "date": "2026-12-10",
-      "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
-      "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
-      "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); fixture_sha 9a2e2b213f3e63db81fb03c163d7c0e433563433",
-      "gaps_fixed": {
-        "gap1_market_comments": "editorial.json added market_comments.sectors/bonds/fx/energy/metals from verified 12/09 closes; all 5 mother-sample 10/27 paragraphs overwritten (10/27 now only 1 CSS comment)",
-        "gap2_core_callout": "editorial.json added core_observation_points (5 blocks); adapter maps first block to heading+lead text and other four to points (Builder callout has 5 <b> slots = heading + 4 follow-up points; a first attempt with 5 points failed with 'requires 4 follow-up points; found 5')",
-        "gap3_sector_sources": "adapter overwrites sector_sources from verified observations: 11/11 www Historical Data URLs, data_date 2026-12-09, VERIFIED; 2026-11-25 now 0 occurrences",
-        "gap4_fx_precision": "adapter fmt_display keeps full verified precision (104.314/33.014/1.0889/1.3053/0.6603/161.03); silver display fixed 46.92 -> 46.925 (same fmt_close cause); Builder NOT modified",
-        "gap5_key_levels": "REMAINS: key_levels still empty; Nasdaq/Russell Dec-09 OHLC never captured, envelope requires all five rows, no partial/fabricated levels; unblocker is a live-browser re-read of Nasdaq/Russell (+SOX HK) Dec-09 OHLC rows"
-      },
-      "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (375,600 bytes), 17/17 sections, review_ready: true",
-      "link_check": "44/44 item names clickable to Investing.com (re-checked Run 10); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
-      "verification": "DOM/structure/value/link check with BeautifulSoup: all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, 待核實 78 (same as Run 9, all calendar/earnings/key-levels), no 2026-11-25, no visible 10/27",
-      "stage5_status": "PASS (unchanged)",
-      "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
-      "no_governance_approval_forged": true,
-      "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 9 output in-branch)"
-    },
-    "rerun_11_key_levels_2026_12_10": {
-      "date": "2026-12-10",
-      "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
-      "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
-      "ohlc_reread": "live browser 2026-12-10 12:50-12:51 Taipei, Investing.com Historical Data Daily tables: Nasdaq 24,063.38 (open 23,920.44 / high 24,159.43 / low 23,674.98, prev 24,026.11, +0.16%); Russell 2,734.85 (open 2,717.22 / high 2,742.05 / low 2,699.70, prev 2,716.49, +0.68%); SOX HK 9,228.1 (open 8,893.70 / high 9,232.00 / low 8,869.80, prev 8,933.80, +3.29%). Dow 50,735.17 (open 50,634.43 / high 50,979.72 / low 50,151.32, prev 50,738.80, -0.01%) and S&P 500 7,258.07 (open 7,239.39 / high 7,287.51 / low 7,157.31, prev 7,257.08, +0.01%) OHLC from earlier verified live-browser reads the same day.",
-      "russell_discrepancy": "Earlier verified read (2026-12-10 morning): table 2,737.33 / +0.77%, page-top summary already 2,734.85 / +0.68%. Latest table read (2026-12-10 12:50-12:51): 2,734.85 / +0.68%, page header agrees. Latest table read adopted as final; both reads recorded in market-observations.json, qa.json comparison_table/material_discrepancies and MUSE_SIM_NOTES.md §15. editorial.json three Russell mentions updated to 2,734.85 / +0.68%. No official-data re-verification.",
-      "sox_correction": "Earlier HK read (2026-12-10 11:20) misaligned rows: 8,933.8 was the Dec 08 close, 9,228.1 the Dec 09 close, 8,893.7 the Dec 09 open. Corrected OHLC from 12:50-12:51 re-read: open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10, prev close 8,933.80. Close/change unchanged.",
-      "key_levels": {
-        "dow": {
-          "s2": "49,793.67",
-          "s1": "50,264.42",
-          "p": "50,622.07",
-          "r1": "51,092.82",
-          "r2": "51,450.47"
-        },
-        "sp500": {
-          "s2": "7,104.10",
-          "s1": "7,181.08",
-          "p": "7,234.30",
-          "r1": "7,311.28",
-          "r2": "7,364.50"
-        },
-        "nasdaq": {
-          "s2": "23,481.48",
-          "s1": "23,772.43",
-          "p": "23,965.93",
-          "r1": "24,256.88",
-          "r2": "24,450.38"
-        },
-        "sox": {
-          "s2": "8,747.77",
-          "s1": "8,987.93",
-          "p": "9,109.97",
-          "r1": "9,350.13",
-          "r2": "9,472.17"
-        },
-        "russell2000": {
-          "s2": "2,683.18",
-          "s1": "2,709.02",
-          "p": "2,725.53",
-          "r1": "2,751.37",
-          "r2": "2,767.88"
-        }
-      },
-      "key_levels_formula": "P=(H+L+C)/3; S1=2P-H; R1=2P-L; S2=P-(H-L); R2=P+(H-L); computed from full-precision P, rounded half-up to 2 decimals; labelled as calculated from Dec-09 OHLC, not market-provided levels",
-      "envelope": "muse-sim/2026-12-10-key-levels-live.json (schema 1.0, report_date 2026-12-10, trading_date 2026-12-09, captured_at_taipei 2026-12-10T12:51:00+08:00, five rows in canonical order dow/sp500/nasdaq/sox/russell2000, quote_type cash_index, https source URLs). First Builder attempt failed at final validation because the envelope carried numeric levels (Builder does `item[field] not in levels_text`, requiring strings) and the only in-repo envelope example (TAC-2026-12-07 revision-008, never run) also used floats; envelope corrected to formatted display strings (e.g. \"50,622.07\") and readable OHLC strings (numeric OHLC preserved in market-observations.json). Builder NOT modified; no diagnostic placeholders used.",
-      "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); adapter now computes key_levels from verified observations; fixture_sha f80d6c1ff06cc60ac5e7718bd5713239e0b592cd. Diff vs Run 10 input is only Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (all occurrences) plus key_levels added.",
-      "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (377,271 bytes), 17/17 sections, review_ready: true",
-      "link_check": "44/44 item names clickable to Investing.com (re-checked Run 11; bond names are '2年期美債殖利率' etc. without a space, hence matched by exact text); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
-      "verification": "DOM/structure/value/link check with BeautifulSoup: all five key-level rows render with S2/S1/P/R1/R2 and the disclosure shows baseline 2026-12-09, the pivot formula and the OHLC strings with source links; Russell 2,734.85/+0.68% present, 2,737.33 and 0.77% absent from the whole file; SOX corrected OHLC string present, old '開 8,933.80' absent; all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, no 2026-11-25, 10/27 only 1 CSS comment; 待核實 72 (was 78; remaining 7 FedWatch + 4 calendar + 61 earnings, all W50-incomplete related; 0 in market/levels/news/analysis sections)",
-      "stage5_status": "PASS (unchanged; key-levels gap resolved)",
-      "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
-      "no_governance_approval_forged": true,
-      "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 10 output in-branch)"
-    },
-    "rerun_12_w50_2026_12_10": {
-      "date": "2026-12-10",
-      "time_taipei": "13:25",
-      "consent": "User explicitly consented in chat 2026-12-10 13:13 Asia/Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Consent scope as told to the user: execute the UNMODIFIED Builder (blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325) in a local test repo, using the fixed W50 calendar as input, to produce muse-sim/2026-12-10-review-builder.html, writing only to the MUSE branch, no main changes, no publishing.",
-      "execution_risk_note": "The clone/test-repo content was flagged by a runtime execution-risk check in the delivery of the clone results (as in Run 9). Proceeded only on the user's fresh explicit consent given after the parent explained the risk check and that the 12:30 consent could not be reused. No exception was taken on the agent's own judgement. A prior agent had prepared a draft of the QA/notes changes at workspace/stage3-w50-draft.md; every claim in it was re-verified against main before applying (W50 blob, statuses, values).",
-      "w50_verified": "Re-read from main via GitHub connector before running: blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, status incomplete (correct, week not over). Economic 6: JP GDP released (-0.2% QoQ, -0.8% annualised), US Q3 productivity released (+4.9%), FOMC released (hike to 4.00%-4.25%), FOMC presser released, BoC released (hike 25bps to 2.75%, prev 2.50%), CPI upcoming 2026-12-10T21:30+08:00 with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY. Earnings 10: TOL/AZO/SNPS/CASY/LULU released with actuals; AVGO/ADBE/CIEN (Dec 10) and COST/PL (Dec 11) upcoming. Coverage: economic forecast_available 3, released 5, upcoming 1; earnings actual_values_complete 5, consensus_adopted 0. Main index.html SHA verified unchanged 86fba1dadfffa7702c8c90905da4acc9e5de9ecc.",
-      "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
-      "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
-      "harness": "Fresh depth-1 clone of main at bc39a57b5fbb2b03b465294bdcf6e39d248b471e (branch main), Python 3.12.3, beautifulsoup4 4.15.0, lxml; --candidate-test-output; output production/runs/candidate-validation/2026-12-10-candidate.html (local only)",
-      "input": "Regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations.json + editorial.json + official report-data-template.json; adapter log: no GAPs, published_at_tw unparseable []. Diff vs Run 11 input: only run_metadata.main_commit_sha 4bf4835 -> bc39a57. review_ready_blockers: []. key-levels envelope muse-sim/2026-12-10-key-levels-live.json unchanged (Run 11).",
-      "result": "exit 0 (run twice, identical sha256 a077f8310d3e600208b8ff13374b153e029bfc600118c703863aedc0a6fa32ef). Output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY).",
-      "verification": "DOM/structure/value/link check with BeautifulSoup: released calendar values render (Japan GDP -0.8%, BoC 2.75%, CPI consensus -0.1%/+3.7%/core +2.9%, TOL $4.11, AZO $37.51, SNPS $0.84, CASY $5.95, LULU $1.74, revenues 3,634/4,961/2,612/5,879/2,343); all five key-level rows render; Russell 2,734.85/+0.68% present, 2,737.33 absent; all 44 display values and 15 news titles present; no DIAGNOSTIC string; no 2026-11-25; 10/27 only 1 CSS comment. 待核實 33 (was 72): calendar 1 (FOMC presser, non-numeric event), earnings 25 (5 upcoming x 1 release-time + 5 released x 4 comparison-basis/price-reaction), fed 7 (2-slot mother vs 3 outcomes, pending render; current_target_range null per WR 7a). 0 in market/key-levels/news/analysis sections. ｜None 10 -> 5 (only the 5 upcoming earnings cards). Builder output NOT visually regression-tested in a live browser (DOM/structure/value/link only).",
-      "link_check": "44/44 item names clickable to Investing.com (re-checked Run 12; the 6 names the naive matcher first flagged were display-name variants: 新加坡海峽時報指數 STI -> hk.investing.com/indices/singapore-straits-time, 黃金期貨 -> hk gold-historical-data, 白銀期貨 -> hk silver-historical-data, VIX -> hk volatility-s-p-500, MOVE -> www ice-bofaml-move, CNN Fear & Greed ｜恐懼與貪婪指數 -> https://edition.cnn.com/markets/fear-and-greed); all https, no unlinked or mislinked item.",
-      "stage3_status": "PASS (criterion: all events due by report date verified, pending events correctly marked; file status incomplete is correct because the week is not over)",
-      "stage5_status": "PASS (unchanged)",
-      "overall_status": "PASS (Stage 2/3/4/5 all PASS; Stage 6 NOT_APPLICABLE; simulation review-ready, not a formal publication)",
-      "no_governance_approval_forged": true,
-      "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 11 output in-branch)"
-    }
+  {
+   "name": "費城半導體指數",
+   "official_close": "9,228.2",
+   "official_change_pct": "+3.29%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 9228.1,
+   "muse_change_pct": 3.29,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（HK 9,228.1 vs 官方 9,228.2，差 0.1，漲跌幅一致）；已裁決：以 Investing.com HK 為準，官方值僅作對照，不再核實官方數據。OHLC 已更正：2026-12-10 12:50-12:51 重讀，開 8,893.70／高 9,232.00／低 8,869.80／收 9,228.10，前收 8,933.80；先前讀數誤將 12/08 收盤當作開盤，已更正，收盤／漲跌幅不變。"
   },
-  "stage3_fix_2026_12_10": {
-    "date": "2026-12-10",
-    "main_commit": "bc39a57b5fbb2b03b465294bdcf6e39d248b471e",
-    "main_commit_message": "[calendar] Fix W50 2026-12-10: fill consensus/actuals, correct Japan GDP/BoC statuses",
-    "file_changed_on_main": "data/calendar/weeks/2026-W50.json (only file; +1,231/-350 lines)",
-    "w50_blob_sha": "0e72c857dc2a2b24321a71a53f3edea5e866d0a8",
-    "w50_updated_at": "2026-12-10T13:09:40+08:00",
-    "w50_status": "incomplete (correct: week not over; CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending; W49 also incomplete after week end)",
-    "authorization": "User authorised the main W50 fix in chat 2026-12-10 13:02 Asia/Taipei; scope limited to data/calendar/weeks/2026-W50.json only. Recorded in the W50 audit as a one-off exception to the 'only the 04:35 writer writes the calendar' convention.",
-    "criterion": "All events due by report date 2026-12-10 verified, pending events correctly marked.",
-    "builder_run": "Run 12 (see builder_attempt_2026_12_10.rerun_12_w50_2026_12_10)",
-    "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
-    "pending_after_fix": "CPI actuals (2026-12-10 21:30 Taipei) and Dec 10-11 earnings actuals (AVGO/ADBE/CIEN, COST/PL) belong to the 04:35 writer's next update, not this report."
+  {
+   "name": "日經225",
+   "official_close": "59,354.99",
+   "official_change_pct": "-1.10%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 60331.5,
+   "muse_change_pct": 0.53,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（60,331.50 / +0.53%；與 12/08 前收 60,012.33 算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。"
   },
-  "earnings_fedwatch_fix_2026_12_10": {
-    "date": "2026-12-10",
-    "user_feedback": "2026-12-10 13:40 Asia/Taipei, KKR-card screenshot (2026/11/13) + FedWatch screenshot",
-    "main_commit": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b (W50 only; index.html SHA unchanged 86fba1dadfffa7702c8c90905da4acc9e5de9ecc)",
-    "consensus": {
-      "TOL": {
-        "eps": "Zacks US$4.88 vs actual GAAP US$4.11 -> miss",
-        "revenue": "US$3.51B vs US$3.634B -> beat",
-        "reaction": "-5.48% (12/07->12/08)"
-      },
-      "AZO": {
-        "eps": "Zacks US$36.06 vs actual GAAP US$37.51 -> beat",
-        "revenue": "US$4.95B vs US$4.9615B -> inline",
-        "reaction": "-6.74% (12/07->12/08)"
-      },
-      "SNPS": {
-        "eps": "Finviz GAAP US$0.72 vs actual GAAP US$0.84 -> beat (non-GAAP US$4.42 vs Zacks US$4.12 in commentary only)",
-        "revenue": "US$2.56B vs US$2.612B -> beat",
-        "reaction": "+8.94% (12/08->12/09)"
-      },
-      "CASY": {
-        "eps": "Zacks US$5.78 vs actual GAAP US$5.95 -> beat",
-        "revenue": "US$5.58B vs US$5.879075B -> beat",
-        "reaction": "+2.42% (12/08->12/09)"
-      },
-      "LULU": {
-        "eps": "Zacks GAAP US$0.99 vs actual GAAP US$1.74 -> beat (incl. US$0.56/share tariff refunds; adjusted US$1.18 vs US$1.01-1.03)",
-        "revenue": "US$2.31B vs US$2.3434B -> beat",
-        "reaction": "+3.66% (12/08->12/09)"
-      }
-    },
-    "verdicts_engine_dryrun": "projection via calendar_source_guard._earnings_records on updated W50 (Builder not run): TOL miss/beat, AZO beat/inline, SNPS beat/beat, CASY beat/beat, LULU beat/beat; revenue displays US$X.XXXB",
-    "stock_reaction_source": "stockanalysis.com daily history, cross-checked vs Finnhub/MarketBeat; Yahoo Finance history pages blocked by domain policy (finance.yahoo.com), recorded honestly in each price_reaction_source.notes; weekday template has no separate clickable stock-performance link field (Monday template only)",
-    "fedwatch": {
-      "current_target_range": "4.00 - 4.25% (verified vs FOMC official statement Dec 9, 2026, 12-0 vote, effective Dec 10, 2026; https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)",
-      "rendered_cards": "hold 28.5% (4.00-4.25%) / hike 71.5% (4.25-4.50%) from Investing.com Fed Rate Monitor Dec 09, 2026 09:55PM EST; 0% third outcome (4.50-4.75%) kept in observations full_distribution",
-      "post_cutoff_snapshot": "Dec 10, 2026 13:15 Taipei user screenshot 26.1%/73.9% recorded in observations post_cutoff_snapshot; after report cutoff 05:25 Taipei, NOT used"
-    },
-    "builder_run13": "NOT RUN: fresh main depth-1 clone (HEAD 3f5350c) failed execution-risk check; Builder blob SHA verified d0c2ff24bae277ef78782aa2d98cd3622b1fd325 before the block, but the Builder was NOT executed. Builder input regenerated via adapter (main_commit_sha 3f5350c, fedwatch fixed). Requires fresh user go-ahead per project precedent (Run 8 -> user consent 12:30 -> Run 9). Run 12 output (378,364 bytes, overall PASS) remains the current Builder output.",
-    "stage5": "PENDING re-run; stage2/3/4 content ready, overall remains Run 12 PASS until new output is produced and verified"
+  {
+   "name": "韓國 KOSPI",
+   "official_close": "5,260.88",
+   "official_change_pct": "-1.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 5260.88,
+   "muse_change_pct": -1.27,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "台灣加權指數",
+   "official_close": "38,633.29",
+   "official_change_pct": "-0.88%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 38633.29,
+   "muse_change_pct": -0.88,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "新加坡海峽時報指數 STI",
+   "official_close": "4,906.18",
+   "official_change_pct": "-0.69%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 4906.18,
+   "muse_change_pct": -0.69,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "澳洲 S&P/ASX 200",
+   "official_close": "9,084.40",
+   "official_change_pct": "-0.56%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 9084.4,
+   "muse_change_pct": -0.56,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "上海綜合指數",
+   "official_close": "3,635.07",
+   "official_change_pct": "-0.12%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 3635.07,
+   "muse_change_pct": -0.12,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "深證成指",
+   "official_close": "10,667.45",
+   "official_change_pct": "-0.94%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 10667.45,
+   "muse_change_pct": -0.94,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "香港恆生指數",
+   "official_close": "22,443.29",
+   "official_change_pct": "-0.49%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 22443.29,
+   "muse_change_pct": -0.49,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "英國 FTSE 100",
+   "official_close": "10,980.99",
+   "official_change_pct": "+0.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 10978.17,
+   "muse_change_pct": 0.24,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "德國 DAX",
+   "official_close": "25,975.26",
+   "official_change_pct": "+0.84%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 25975.26,
+   "muse_change_pct": 0.84,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "法國 CAC 40",
+   "official_close": "8,375.78",
+   "official_change_pct": "+0.79%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 8375.78,
+   "muse_change_pct": 0.79,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "STOXX Europe 600",
+   "official_close": "656.02",
+   "official_change_pct": "+0.43%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 656.02,
+   "muse_change_pct": 0.43,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLP",
+   "official_close": "91.39",
+   "official_change_pct": "-0.64%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 91.39,
+   "muse_change_pct": -0.64,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLV",
+   "official_close": "183.81",
+   "official_change_pct": "-0.70%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 183.81,
+   "muse_change_pct": -0.7,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLE",
+   "official_close": "62.82",
+   "official_change_pct": "+0.26%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 62.82,
+   "muse_change_pct": 0.26,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLU",
+   "official_close": "43.72",
+   "official_change_pct": "0.00%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 43.72,
+   "muse_change_pct": 0.0,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLRE",
+   "official_close": "44.14",
+   "official_change_pct": "+0.16%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 44.2,
+   "muse_change_pct": 0.29,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "XLF",
+   "official_close": "56.20",
+   "official_change_pct": "-0.30%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 56.2,
+   "muse_change_pct": -0.3,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLB",
+   "official_close": "51.78",
+   "official_change_pct": "+1.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 51.78,
+   "muse_change_pct": 1.27,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLC",
+   "official_close": "111.34",
+   "official_change_pct": "-0.38%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 111.34,
+   "muse_change_pct": -0.38,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLY",
+   "official_close": "116.71",
+   "official_change_pct": "-0.41%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 116.71,
+   "muse_change_pct": -0.41,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLI",
+   "official_close": "168.58",
+   "official_change_pct": "+1.09%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 168.58,
+   "muse_change_pct": 1.09,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "XLK",
+   "official_close": "160.87",
+   "official_change_pct": "+0.83%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 160.87,
+   "muse_change_pct": 0.83,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "2年期美債殖利率",
+   "official_close": "4.799",
+   "official_change_pct": "-0.53%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "4.780%",
+   "muse_change_pct": -0.91,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "10年期美債殖利率",
+   "official_close": "4.962",
+   "official_change_pct": "-0.84%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "4.937%",
+   "muse_change_pct": -1.34,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "30年期美債殖利率",
+   "official_close": "5.330",
+   "official_change_pct": "-0.70%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": "5.312%",
+   "muse_change_pct": -1.02,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（同為 Investing.com，水準接近）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "美元指數",
+   "official_close": "104.60",
+   "official_change_pct": "-0.14%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 104.314,
+   "muse_change_pct": -0.08,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑差異：本頁為 DX 期貨 Mar 27，非現貨指數）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "美元／新台幣",
+   "official_close": "33.007",
+   "official_change_pct": "+0.10%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 33.014,
+   "muse_change_pct": 0.12,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "歐元／美元",
+   "official_close": "1.0890",
+   "official_change_pct": "+0.24%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 1.0889,
+   "muse_change_pct": 0.23,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "英鎊／美元",
+   "official_close": "1.3051",
+   "official_change_pct": "+0.27%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 1.3053,
+   "muse_change_pct": 0.28,
+   "muse_status": "VERIFIED",
+   "verdict": "一致；已裁決：以 Investing.com 為準"
+  },
+  {
+   "name": "澳幣／美元",
+   "official_close": "0.6599",
+   "official_change_pct": "+0.30%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 0.6603,
+   "muse_change_pct": 0.36,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "美元／日圓",
+   "official_close": "161.13",
+   "official_change_pct": "+0.23%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 161.03,
+   "muse_change_pct": 0.17,
+   "muse_status": "VERIFIED",
+   "verdict": "接近（口徑／時點差異）；已裁決：以 Investing.com 為準，官方值僅作對照，不再核實官方數據"
+  },
+  {
+   "name": "WTI原油期貨",
+   "official_close": "82.18",
+   "official_change_pct": "-0.13%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 82.3,
+   "muse_change_pct": 0.01,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（82.30 / +0.01%，CLF7 2027-01）。官方值 82.18 / -0.13% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "Brent原油期貨",
+   "official_close": "89.91",
+   "official_change_pct": "-0.93%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 89.7,
+   "muse_change_pct": -1.16,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（89.70 / -1.16%，LCOG7 2027-02）。官方值 89.91 / -0.93% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "黃金期貨 GC",
+   "official_close": "3,847.50",
+   "official_change_pct": "+1.69%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 3847.5,
+   "muse_change_pct": 1.33,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（3,847.50 / +1.33%，GCG7 2027-02；價格與官方一致，漲跌幅以 Investing.com 表格為準）。官方漲跌幅 +1.69% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "白銀期貨 SI",
+   "official_close": "46.855",
+   "official_change_pct": "+4.04%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 46.925,
+   "muse_change_pct": 3.47,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（46.925 / +3.47%，SIH7 2027-03）。官方值 46.855 / +4.04% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "vix",
+   "official_close": "20.53",
+   "official_change_pct": "-5.96%",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 20.73,
+   "muse_change_pct": -5.04,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com HK 為準（20.73 / -5.04%）。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。"
+  },
+  {
+   "name": "move",
+   "official_close": null,
+   "official_change_pct": null,
+   "official_status": "SOURCE_NO_DATA",
+   "muse_close": 88.74,
+   "muse_change_pct": -5.1,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 Investing.com 為準（88.74 / -5.10%）；官方無資料，僅作對照。"
+  },
+  {
+   "name": "fear_greed",
+   "official_close": 28,
+   "official_change_pct": "Fear",
+   "official_status": "PAGE_CONTENT_READ_SUCCESS",
+   "muse_close": 29,
+   "muse_change_pct": 0.0,
+   "muse_status": "VERIFIED",
+   "verdict": "已裁決：以 CNN 官方為準（29；Last updated Dec 9 6:59:43 PM ET）。官方 FGScore 備援 28 僅作對照，不再核實官方數據。"
   }
+ ],
+ "fedwatch_comparison": {
+  "official": {
+   "current": "4.00 - 4.25%",
+   "hold_26.1": 26.1,
+   "hike_73.9": 73.9,
+   "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED"
+  },
+  "muse": {
+   "current": null,
+   "current_note": "Fed Rate Monitor 頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike",
+   "range_4.00-4.25": 28.5,
+   "range_4.25-4.50": 71.5,
+   "range_4.50-4.75": 0.0,
+   "future_price": 95.835,
+   "page_time": "Dec 09, 2026 09:55PM EST",
+   "target_meeting": "Jan 27, 2027 01:00PM ET",
+   "source": "Investing.com Fed Rate Monitor 直讀 VERIFIED（真實瀏覽器）"
+  },
+  "verdict": "已裁決：以 Investing.com Fed Rate Monitor 為準（Jan 27, 2027：4.00-4.25 28.5%、4.25-4.50 71.5%、4.50-4.75 0%，合計 100%）。官方機率（維持 26.1%／升息 73.9%）僅作對照，不再核實官方數據。hold/hike 分類仍依 WR 7a，須以 FOMC 官方現行區間核對後才可標註，頁面未顯示獨立現行區間欄位，故不自行標註。"
+ },
+ "material_discrepancies": [
+  "道瓊：已裁決：以 Investing.com 為準，50,735.17 / -0.01%（12/08 50,738.80，算術一致）。官方值 50,582.04 / -0.31% 僅作對照，不再核實官方數據。",
+  "標普500：已裁決：以 Investing.com 為準，7,258.07 / +0.01%（12/08 7,257.08，算術一致；另有一次讀數 7,258.05，差 0.02）。官方值 7,241.98 / -0.21% 僅作對照，不再核實官方數據。",
+  "日經225：已裁決：以 Investing.com 為準，60,331.50 / +0.53%（12/08 60,012.33，算術一致）。官方／Yonhap 值 59,354.99 / -1.10% 僅作對照，不再核實官方數據。",
+  "黃金／白銀：已裁決：以 Investing.com 為準。合約口徑為 Investing.com 標籤（黃金 GCG7 2027-02、白銀 SIH7 2027-03）。黃金 3,847.50 / +1.33%（價格與官方一致，漲跌幅以 Investing.com 為準）；白銀 46.925 / +3.47%。官方漲跌幅僅作對照，不再核實官方數據。",
+  "VIX：已裁決：以 Investing.com HK 為準，20.73 / -5.04%。官方值 20.53 / -5.96% 僅作對照，不再核實官方數據。",
+  "MOVE：已裁決：以 Investing.com 為準，88.74 / -5.10%（12/08 表格 93.51，算術一致；頁面 Prev Close 欄位 95.74 與表格前收不一致，以表格為準）。官方 SOURCE_NO_DATA，僅作對照。",
+  "Fear & Greed：已裁決：以 CNN 官方為準，29（Last updated Dec 9 6:59:43 PM ET，Previous Close 30）。官方值 28（FGScore 備援）僅作對照，不再核實官方數據。",
+  "美債：已裁決：以 Investing.com 為準，2Y 4.780% / -0.91%、10Y 4.937% / -1.34%、30Y 5.312% / -1.02%。官方值（2Y 4.799、10Y 4.962、30Y 5.330）僅作對照，不再核實官方數據。",
+  "WTI：已裁決：以 Investing.com 為準，82.30 / +0.01%（CLF7 2027-01）。Brent：已裁決：以 Investing.com 為準，89.70 / -1.16%（LCOG7 2027-02）。官方值僅作對照，不再核實官方數據。",
+  "新聞：焦點 5 則主題與官方完全重合（Fed 升息、點陣圖、BoC、原油庫存、Warsh 記者會）；頭條部分重合——官方有 Nvidia 10-Q 延遲與 Blackwell 出口限制（其發布時間在 05:25 截點之後，本模擬依時間窗排除，改以 Megaspeed 起訴案覆蓋晶片出口主題）。EIA 庫存：官方 236 萬桶，本模擬 240 萬桶（四捨五入／來源口徑差異）。",
+  "羅素2000：已裁決：以 Investing.com 最新表格讀數為準，2,734.85 / +0.68%（2026-12-10 12:50-12:51 真實瀏覽器重讀 Dec 09 列：開 2,717.22、高 2,742.05、低 2,699.70，前收 2,716.49，算術 +0.676% -> +0.68%，頁頂亦顯示 2,734.85 / +0.68%）。先前讀數（2026-12-10 上午）為表格 2,737.33 / +0.77%，當時頁頂已顯示 2,734.85 / +0.68%；兩次讀數皆已記錄，最新表格讀數為最終值。官方值 2,737.33 / +0.77% 僅作對照，不再核實官方數據。editorial.json 三處羅素提及已同步改為 2,734.85 / +0.68%。",
+  "SOX OHLC 更正（收盤／漲跌幅不變）：2026-12-10 12:50-12:51 真實瀏覽器重讀 HK 頁 Dec 09 列：開 8,893.70、高 9,232.00、低 8,869.80、收 9,228.10，前收 8,933.80，算術 +3.294% -> +3.29%。先前 HK 讀數（11:20）誤將 12/08 收盤 8,933.8 當作開盤、將 12/09 收盤當作最高價；已更正，收盤 9,228.1 / +3.29% 不變。關鍵價位以更正後 OHLC 計算。"
+ ],
+ "gaps": [
+  "FedWatch：頁面未以獨立欄位標示現行區間，依 WR 7a 不自行標 hold/hike，分類待 FOMC 官方現行區間核對（此為分類問題，非行情數值與官方的核實）",
+  "美元指數：Investing.com 頁面為 DX 期貨 Mar 27，非現貨指數，口徑已標註",
+  "已解決（2026-12-10 Stage 4）：5 則新聞時間戳全部核實或同主題替換——focus[2] XTB JSON-LD datePublished 2026-12-09T19:34:23+00:00（台灣 12/10 03:34）；focus[5] Chase（僅日期）替換為 Seeking Alpha，Published 2026-12-09T19:02:46Z（台灣 03:02）；headlines[1] Xinhua（僅日期）替換為 CNA，Published 2026-12-10T04:32:44+08:00；headlines[7] Invezz（無可核發稿時間，括號為報價時刻）替換為 Kitco，Published 2026-12-09T14:11:23-05:00（台灣 03:11）；headlines[10] CNA（Published 與內容矛盾）替換為同路透稿 Euronext 轉載，2026-12-09T20:29:28Z（台灣 04:29，與 CNA dateModified 04:29:28+08:00 為同一時刻）",
+  "已解決（2026-12-10 Stage 4）：headlines[5]（0-based headlines[4]）Baystreet.ca URL http→https 已核實——https 頁面可正常讀取全文（Published 2026-12-09T09:16:00-05:00）",
+  "Al Jazeera-news.com（非 aljazeera.com）權威性待核，已標註；Megaspeed political_scan finding 採 CROSS_CHECKED，並以 CNN／Barron's／WSJ 同案報導交叉核對",
+  "已解決（2026-12-10 Run 9）：Builder 版審核 HTML 已產出（muse-sim/2026-12-10-review-builder.html，375,601 bytes），手動版 review.html 不再是唯一審核版草稿；手動版仍落後於修正後的 editorial.json，應以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。",
+  "已解決（2026-12-10 使用者決定）：行情與官方的數值衝突一律以 Investing.com 為準裁決，不再核實官方數據（見 adjudication_2026_12_10）；Investing.com 直讀（44/44 直讀）、金銀合約標籤、FedWatch 來源、SOX/VIX HK 頁、MOVE 與 Fear & Greed 來源",
+  "已解決（2026-12-10 Run 9）：HK 重讀後 Builder 重跑已執行並通過，WTI HK 連結檢查不再阻擋；Stage 5 改為 PASS。",
+  "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
+  "已解決（2026-12-10 HK 重讀，真實瀏覽器 12:19–12:20 台北）：能源／金屬（WTI、Brent、黃金、白銀）已在 hk.investing.com Historical Data 頁重讀 12/09 列，4/4 VERIFIED，數值與 www 讀值完全相同，僅來源 URL／OHLC 證據改變；WTI 合約為 (OIL)（HK 頁標籤），CLF7 為 www 頁代碼。builder-input.json 已更新為 HK 連結。",
+  "已解決（2026-12-10 Run 9，使用者 12:30 明確同意執行未修改 Builder）：Builder 重跑已執行，exit 0，產出 muse-sim/2026-12-10-review-builder.html（375,601 bytes，17/17 sections，review_ready: true）。輸入以 builder-adapter.py 重新產生（honest，無 diagnostic），與手動套用版僅差 run_metadata.main_commit_sha（改為真實 main HEAD 4bf4835，取代先前合成提交 6f90aa2）。見 builder_attempt_2026_12_10.rerun_9_2026_12_10 與 run log Run 9。",
+  "已解決（2026-12-10 Run 10 補齊）：5 則母版樣本「📌 觀察 10/27」段落已全數覆寫——editorial.json 新增 market_comments.sectors／bonds／fx／energy／metals（皆取自已驗證 12/09 收盤值），Builder 版「10/27」僅剩 1 處 CSS 註解（非可見內容）；另市場分析 view 區母版樣本 callout 已覆寫，core_observation_points 5 則（第一｜資料紀律～第五｜操作原則）全數渲染，Coca-Cola／UPS 10/27 字句已消失。首次嘗試以 5 個 points 執行時 Builder 報錯（母版 callout 共 5 個 <b> 槽位，第一個為標題槽，僅接受 4 個跟隨要點），已改為 heading＋lead text＋4 points 後重跑通過。",
+  "已解決（2026-12-10 Run 10 補齊）：板塊「原始來源」已由 adapter 以已驗證 observations 覆寫——11/11 皆為 www.investing.com Historical Data 連結、data_date 2026-12-09、VERIFIED；Builder 版「2026-11-25」出現 0 次。",
+  "已解決（2026-12-10 Run 10 補齊）：外匯收盤價已顯示完整精度——美元指數 104.314、美元／新台幣 33.014、歐元／美元 1.0889、英鎊／美元 1.3053、澳幣／美元 0.6603、美元／日圓 161.03。原因為 adapter 的 fmt_close 一律取 2 位小數，而 Builder 原樣渲染 display；已改用 fmt_display 保留已驗證精度，未修改 Builder 程式。附帶修正：白銀顯示由 46.92 改回已驗證的 46.925（同為 fmt_close 造成，display 須等於 history_close 以通過 Builder 商品稽核）。",
+  "已解決（2026-12-10 Run 11）：五大指數關鍵價位已補齊——Nasdaq／Russell 2000／SOX HK 的 12/09 OHLC 已於 2026-12-10 12:50-12:51 以真實瀏覽器重讀（道瓊／標普 500 OHLC 為同日稍早已驗證讀值），以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算，標示為「由 12/09 OHLC 計算」；Builder 以 --key-levels-live 信封（muse-sim/2026-12-10-key-levels-live.json）執行通過，五項關鍵價位皆已渲染。Builder 版「待核實」由 78 降至 72，全在行事曆／財報卡與 FedWatch 區，44 項行情區與關鍵價位區為 0 處。",
+  "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
+  "連結核對（Run 11，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。",
+  "已解決（2026-12-10 Stage 3，main W50 修復後重讀）：W50 由使用者授權一次性修復 （main commit bc39a57，僅改 data/calendar/weeks/2026-W50.json 一檔，新 blob 0e72c857…，updated 2026-12-10T13:09:40+08:00；index.html SHA 仍為 86fba1…，未發布未部署）。日本 Q3 GDP 修正值（實質季減 0.2%、年化 -0.8%）與加拿大央行（升息 25bps 至 2.75%）由 upcoming 改 released 並補 previous／forecast／actual；美國 Q3 生產力 released（+4.9%）、FOMC released（升息至 4.00%–4.25%）；CPI 維持 upcoming（2026-12-10 21:30 台北發布）並補 Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY；5 家已公布財報（TOL $4.11／$3,634M、AZO $37.51／$4,961.5M、SNPS GAAP $0.84／$2,612M、CASY $5.95／$5,879.075M、LULU $1.74／$2,343.4M）補 actuals，皆有官方新聞稿／SEC 8-K 來源；經濟 forecast_available 0→3、released 3→5，財報 actual_values_complete 0→5。PIT 共識維持 0（四級來源皆不可讀／無資料且數字分歧，依規則不採用、不判定 Beat／Miss／Inline）。檔案 status 維持 incomplete 是正確狀態：本週尚未結束（CPI 今晚、AVGO／ADBE／CIEN 12/10、COST／PL 12/11 待公布），W49 週結束後同樣是 incomplete。判定準則：截至報告日應公布事件皆已核實、待公布事件正確標示，Stage 3 依此準則改為 PASS。CPI 實際值與 12/10–12/11 財報 actuals 待次日 04:35 寫入者回填，不屬本份早報的缺口。",
+  "已解決（2026-12-10 Run 12，修復後 W50 重跑）：Builder 版「待核實」由 72 降至 33——行事曆 1 處（FOMC 記者會卡：非數值事件，實際值不適用）、財報 25 處（5 家待公布各 1 處發布時間待核實；5 家已公布各 4 處：EPS／營收比較口徑與股價反應待核實，因 PIT 共識未採用、股價反應未擷取）、FedWatch 7 處（母版僅 2 卡位 vs 3 個區間，pending 呈現；current_target_range 依 WR 7a 保持 null）；44 項行情區、關鍵價位區、新聞與分析區為 0 處。「｜None」由 Run 11 的 10 處降至 5 處（僅 5 家待公布財報卡），已公布 5 家的卡片已正常顯示名稱。連結核對（Run 12 重新核對）：44/44 品項名稱皆為可點擊連結，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https。"
+ ],
+ "wr_update": {
+  "updated_at_taipei": "2026-12-10",
+  "method": "WR-compliant live-browser direct reads (see market-observations.json wr_update)",
+  "stage2_before": "0 VERIFIED / 44 BACKUP_VERIFIED (browser.open blocked Investing.com)",
+  "stage2_after": "44 VERIFIED-equivalent direct reads (43 Investing.com Historical Data + CNN official for Fear & Greed)",
+  "corrections": [
+   "Treasury yields Treasury.gov -> Investing.com",
+   "FedWatch CME mirror -> Investing.com Fed Rate Monitor",
+   "SOX/VIX to HK pages per SOURCE_POLICY",
+   "MOVE TradingView backup -> Investing.com direct read",
+   "Fear & Greed FGScore backup -> CNN official direct read",
+   "Russell 2,734.85 -> 2,737.33 (table, not page-top)",
+   "WTI 82.01/-0.34% -> 82.30/+0.01%",
+   "Gold/Silver contract labels captured (GCG7 Feb 2027 / SIH7 Mar 2027)",
+   "Nikkei 59,354.99/-1.10% -> Investing.com table 60,331.50/+0.53% (conflict with cash close flagged, unresolved)",
+   "2026-12-10 adjudication: market-data conflicts vs official RESOLVED in favour of Investing.com per WR; no further official-data verification",
+   "Nasdaq OHLC added (live-browser re-read 2026-12-10 12:50-12:51): open 23,920.44 / high 24,159.43 / low 23,674.98 / close 24,063.38 / +0.16% (prev close 24,026.11)",
+   "Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (latest Investing.com table read 2026-12-10 12:50-12:51 adopted; earlier read recorded, not silently overwritten)",
+   "SOX OHLC corrected (live-browser re-read 2026-12-10 12:50-12:51): open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10 (prev close 8,933.80); earlier read misaligned rows, close/change unchanged",
+   "Key levels computed for all five indices with standard pivot formula from verified Dec-09 OHLC (Run 11)"
+  ]
+ },
+ "adjudication_2026_12_10": {
+  "date": "2026-12-10",
+  "decision": "Investing.com is authoritative for market data; do not spend time re-verifying official data.",
+  "wr_basis": "production/MASTER_WR.md §4、production/contracts/SOURCE_POLICY.md v1.2、production/stages/STAGE_2_MARKET.md — 44 items not supplied by a valid user screenshot must be read from the designated Investing.com Historical Data page, no substitution. Exceptions as already recorded: CNN Fear & Greed CNN official first (29), FedWatch Investing.com Fed Rate Monitor, MOVE Investing.com direct, SOX/VIX HK pages.",
+  "final_values": {
+   "dow": "50,735.17 / -0.01%",
+   "sp500": "7,258.07 / +0.01%",
+   "nikkei": "60,331.50 / +0.53%"
+  },
+  "tally": "44/44 VERIFIED, all resolved in favour of Investing.com (43 Investing.com + CNN official for Fear & Greed). Of these, 24 were consistent with official, 11 close, 8 previously inconsistent now adjudicated, 1 official-no-data (MOVE) now filled by Investing.com. Official values retained in comparison_table as reference only.",
+  "overall_status": "PARTIAL (unchanged) — remaining reasons only: Stage 3 PARTIAL (W50 incomplete), Stage 4 PARTIAL (3 news timestamps not fully clean), Stage 5 PARTIAL (official Builder not executed, manual HTML assembly).",
+  "market_values_unchanged": true,
+  "official_values_reverified": false
+ },
+ "builder_attempt_2026_12_10": {
+  "date": "2026-12-10",
+  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "builder_modified": false,
+  "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+  "harness_commit_local_only": "6f90aa2e19c03f126401272e0d9aaa346805a5ae",
+  "harness_calendar_w50_blob_sha": "32b17d7123c3f5792232ad07f934731a1e35f205",
+  "main_head_at_test": "4bf483578fcd98906ad4b21739fe6c3196eccff9",
+  "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
+  "honest_fixture": "muse-sim/2026-12-10-builder-input.json",
+  "adapter": "muse-sim/builder-adapter.py",
+  "run_log": "muse-sim/2026-12-10-builder-run-log.md",
+  "honest_result": "FAILED at political_scan.checked_at is required (build_review_html.py:1751, validate_political_scan). Earlier gates passed: Gate 0 calendar (main checkout), mother-template SHA, summary_title (35 chars), summary_points.",
+  "diagnostic_result": "With 10 labelled DIAGNOSTIC placeholders the unmodified Builder completed (exit 0), emitted a 371,105-byte candidate HTML with all 17 sections updated, review_ready=false (fixture carried one review_ready_blocker). All MUSE market values rendered correctly; contract labels CLF7/LCOG7/GCG7/SIH7 only in source details; FedWatch rendered as pending (mother has 2 slots, MUSE has 3 outcomes). The diagnostic HTML contains 9 visible DIAGNOSTIC-PLACEHOLDER strings and was NOT committed.",
+  "muse_branch_gate0": "Running the unmodified Builder in a MUSE-branch checkout fails at Gate 0: calendar source Gate 0 rejected checkout branch 'MUSE'; expected 'main'. No fallback is permitted.",
+  "blockers_in_builder_order": [
+   "political_scan.checked_at missing (MUSE editorial has only 6 Chinese domain texts, no checked_at/findings) — Stage 4",
+   "market_analysis sources missing per layer (MUSE has paragraph text only) — Stage 4; strategy also lacks 基準情境/風險情境/嚴重情境 labels",
+   "sentiment missing (MUSE editorial has no sentiment field; empty card would fail content QA) — Stage 4",
+   "market_comments.global_markets missing (US/Asia/Europe observation strings) — Stage 4",
+   "published_at_tw missing for 5 news items: focus[2] Warsh XTB (no timezone), focus[5] Chase dot plot (date only), headlines[1] Xinhua (date only), headlines[7] Invezz (parenthetical is a quote time, not publication time), headlines[10] CNA (Published/Updated conflict) — Stage 4",
+   "headlines[4] Baystreet.ca source URL is http://, Builder requires HTTPS — Stage 4",
+   "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
+   "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
+  ],
+  "stage5_status": "PASS (Run 12, W50-fixed re-run; see rerun_12_w50_2026_12_10)",
+  "overall_status": "PASS (Stage 2/3/4/5 all PASS after Run 12; Stage 6 NOT_APPLICABLE; simulation review-ready, not a formal publication)",
+  "no_governance_approval_forged": true,
+  "builder_output_committed": false,
+  "rerun_stage4_2026_12_10": {
+   "date": "2026-12-10",
+   "fixture": "muse-sim/2026-12-10-builder-input.json (regenerated by updated muse-sim/builder-adapter.py, honest, no --diagnostic)",
+   "result": "STOPPED at commodity instrument link must target the corresponding Investing.com HK page (build_review_html.py:380, update_contract_link_label; main line 2590, first energy record WTI原油期貨). No output HTML produced.",
+   "passed_in_this_run": [
+    "Gate 0 calendar (main checkout)",
+    "mother-template SHA ff051c…",
+    "summary_title/summary_points",
+    "market_analysis incl. validate_political_scan (checked_at 2026-12-10T12:09+08:00, 6 findings, scenario coverage 3/3)",
+    "sentiment (non-empty, rendered)",
+    "news 15/15 title/summary/HTTPS URL/published_at_tw",
+    "global_markets (17)",
+    "sectors (11)",
+    "bonds (3)",
+    "fx (6)",
+    "market_comments Asia/Europe required-observation check (line 2366)"
+   ],
+   "not_yet_reached": [
+    "final regional observation render (US/Asia/Europe, main ~line 3385)",
+    "risk (VIX/MOVE/Fear & Greed)",
+    "fedwatch render",
+    "calendar/earnings cards",
+    "review readiness"
+   ],
+   "remaining_blocker": "Stage 4 item 7: WTI/Brent/Gold/Silver instrument URLs are www.investing.com; Builder requires https://hk.investing.com/…-historical-data and the HK pages must be re-read in a live browser first. This subagent has no live browser; browser.open on hk.investing.com returns 'blocked by policy'. Flagged to parent agent for a browser-capable agent.",
+   "stage4_items_fixed": {
+    "1_political_scan": "FIXED (checked_at + 6 findings, FOMC hike context included; no 'no material change' claim)",
+    "2_market_analysis_sources_scenarios": "FIXED (3 verified sources per layer; strategy 基準/風險/嚴重情境 3/3)",
+    "3_sentiment": "FIXED",
+    "4_market_comments": "FIXED (US/Asia/Europe from verified 44 closes)",
+    "5_news_timestamps": "FIXED (1 verified in place: XTB; 4 replaced same-topic in-window: Chase->Seeking Alpha, Xinhua->CNA, Invezz->Kitco, CNA oil->Euronext/Reuters)",
+    "6_baystreet_https": "FIXED (http->https verified via text fetch of the https URL returning the full article; live-browser re-verification still open)",
+    "7_energy_metals_hk_reread": "STILL BLOCKED (needs live browser; not done)"
+   },
+   "review_ready": false,
+   "note": "Fixture review_ready_blockers now lists only the HK re-read blocker (stage2-energy-metals-hk-reread); the previous stage5-builder-input-gaps blocker is removed because all its items are fixed."
+  },
+  "rerun_hk_2026_12_10": {
+   "date": "2026-12-10",
+   "hk_reread": {
+    "method": "live browser, 2026-12-10 12:19-12:20 Asia/Taipei; hk.investing.com Historical Data tables, Dec 09, 2026 row; Dec 08 close for arithmetic check; Dec 10 intraday row NOT used",
+    "wti": {
+     "url": "https://hk.investing.com/commodities/crude-oil-historical-data",
+     "page_label": "WTI原油期貨 - 2027年1月 (OIL)",
+     "close": 82.3,
+     "open": 82.24,
+     "high": 83.34,
+     "low": 81.58,
+     "change_pct": 0.01,
+     "prev_close_dec08": 82.29,
+     "arithmetic_pct": 0.012,
+     "contract_note": "HK page text did NOT show CLF7; CLF7 was the www-page code. contract_label now Jan 2027 (OIL)."
+    },
+    "brent": {
+     "url": "https://hk.investing.com/commodities/brent-oil-historical-data",
+     "page_label": "倫敦布倫特原油期貨 - 2027年2月 (LCOG7)",
+     "close": 89.7,
+     "open": 90.62,
+     "high": 91.43,
+     "low": 89.24,
+     "change_pct": -1.16,
+     "prev_close_dec08": 90.75,
+     "arithmetic_pct": -1.157
+    },
+    "gold": {
+     "url": "https://hk.investing.com/commodities/gold-historical-data",
+     "page_label": "黃金期貨 - 2027年2月 (GCG7)",
+     "close": 3847.5,
+     "open": 3783.6,
+     "high": 3881.12,
+     "low": 3742.17,
+     "change_pct": 1.33,
+     "prev_close_dec08": 3797.1,
+     "arithmetic_pct": 1.327
+    },
+    "silver": {
+     "url": "https://hk.investing.com/commodities/silver-historical-data",
+     "page_label": "白銀期貨 - 2027年3月 (SIH7)",
+     "close": 46.925,
+     "open": 44.987,
+     "high": 47.42,
+     "low": 44.4,
+     "change_pct": 3.47,
+     "prev_close_dec08": 45.352,
+     "arithmetic_pct": 3.468
+    },
+    "values_unchanged_vs_www": true,
+    "status": "4/4 VERIFIED, no TOOL_READ_FAILURE / SOURCE_NO_DATA"
+   },
+   "adapter_updated": "builder-adapter.py: WTI contract (OIL) per HK label; HK review_ready_blocker removed; stale Stage 4 item 7 comments updated",
+   "builder_input_regenerated": "by hand, applying the adapter mapping exactly (HK instrument_url/source.url x4, WTI contract_label -> (OIL), review_ready_blockers -> []); the adapter script itself was NOT executed in this session (see builder_rerun)",
+   "builder_rerun": "NOT EXECUTED. The local test checkout failed the runtime execution-risk check: the checkout content can run code during ordinary processing, so build_review_html.py and builder-adapter.py must not be run, loaded, built, tested or sourced from it, and no git or package-manager commands may be run inside it. No workaround was attempted (no other agent was asked to run it, no copy was made elsewhere). The honest Builder input is ready (HK links, no diagnostic placeholders). Re-run requires the user's explicit go-ahead.",
+   "stage5_status": "PARTIAL (unchanged)",
+   "overall_status": "PARTIAL (unchanged; Stage 3 and Stage 5)",
+   "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc"
+  },
+  "rerun_9_2026_12_10": {
+   "date": "2026-12-10",
+   "time_utc": "04:37-04:38",
+   "consent": "User explicitly consented in chat 2026-12-10 12:30 Asia/Taipei to execute the unmodified Builder re-run, after being told the previous session was blocked by an execution-risk check. Consent covers executing the unmodified Builder (blob d0c2ff24...) in a local test repo only; no Builder modification, no main changes, no publishing.",
+   "execution_risk_note": "The clone/test-repo content was flagged by a runtime execution-risk check in the delivery of the clone result. Proceeded only on the user's explicit consent given after the parent explained the risk check. No exception was taken on the agent's own judgement.",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+   "builder_modified": false,
+   "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+   "harness": "depth-1 clone of main at 4bf483578fcd98906ad4b21739fe6c3196eccff9 (branch main), Python 3.12.3, beautifulsoup4 4.15.0, lxml; --candidate-test-output; output production/runs/candidate-validation/2026-12-10-candidate.html (local only)",
+   "input": "Regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations.json + editorial.json + official report-data-template.json; main_commit_sha now the real main HEAD 4bf483578fcd98906ad4b21739fe6c3196eccff9 (previous runs used synthetic local commit 6f90aa2). Diff vs hand-applied branch input: only run_metadata.main_commit_sha differs; all values identical. review_ready_blockers: []. No DIAGNOSTIC strings.",
+   "result": "exit 0. Output muse-sim/2026-12-10-review-builder.html, 375,601 bytes. Receipt: builder_sha d0c2ff24..., master_sha ff051c..., fixture_sha abf2e18e1d8265800f057dcd43f86dc0408c23d8, 17/17 sections updated (title, summary, market_analysis, sentiment, news, global_markets, sectors, bonds, fx, energy, metals, risk, fedwatch, calendar headings, five-index OHLC key levels, commodity contract labels, review readiness and data audit), review_ready: true, calendar main 4bf483578fcd98906ad4b21739fe6c3196eccff9 / W50 blob 32b17d7123c3f5792232ad07f934731a1e35f205.",
+   "link_check": {
+    "requirement": "User requirement 2026-12-10: all 44 market item names are clickable links opening the corresponding Investing.com quote page; Fear & Greed links to CNN https://edition.cnn.com/markets/fear-and-greed.",
+    "result": "44/44 item names are clickable links. 17 global indices: name links to hk.investing.com instrument page (e.g. https://hk.investing.com/indices/us-30); the verified www Historical Data URL appears as the '歷史數據' source link. 11 sectors: ticker + Chinese name link to hk.investing.com/etfs/<slug> product pages; '原始來源' links to Historical Data URLs. 3 bonds: name links to Historical Data URL. 6 FX: name links to Historical Data URL. 4 energy/metals: name links to HK Historical Data URL. VIX: name links to hk product page + '查看原始資料' to HK Historical Data. MOVE: name links to www product page + '查看原始資料' to www Historical Data. Fear & Greed: name links to https://edition.cnn.com/markets/fear-and-greed. Manual review.html has 0/44 exact-URL links (15 anchors total), so the Builder version is a major improvement. No item name is unlinked and no link points to a wrong instrument.",
+    "caveats": [
+     "Sector '原始來源' URLs/dates come from stale template sector_sources (data_date 2026-11-25, verification_status PENDING, hk for 10/11, www only for XLRE) because the adapter does not populate sector_sources from MUSE observations; the rendered sector source date is 2026-11-25, not 2026-12-09.",
+     "Global-index/VIX/MOVE/sector name links go to instrument product pages, not the Historical Data pages; the Historical Data URLs are present as secondary source links."
+    ]
+   },
+   "value_check": "All 44 closes/change% render correctly except FX closes displayed rounded to 2 decimals (USD/TWD 33.01, EUR/USD 1.09, GBP/USD 1.31, AUD/USD 0.66; full precision 33.014/1.0889/1.3053/0.6603 absent from HTML — mother-template formatting; change % correct). All 11 sector changes correct. All 15 news titles present. Summary title, sentiment, 5-layer market_analysis, political_scan validation (checked_at 2026-12-10T12:09, 6 findings) present. FedWatch pending render with full distribution 28.5%/71.5%/0%. Contract labels LCOG7/GCG7/SIH7 present; WTI shows (OIL) per HK page label, CLF7 absent (as recorded). '待核實' x78, all in calendar/earnings/key-levels areas (W50 incomplete); 0 in the 44 market-item sections.",
+   "output_gaps": [
+    "5 stale '📌 觀察 10/27' market-reason paragraphs retained from the mother-template sample (sectors, bonds, fx, energy, metals): MUSE market_comments only has global_markets (US/Asia/Europe), so the Builder leaves the template sample text. Its numbers contradict 12/09 data (e.g. 產業 XLK +1.70% vs actual +0.83%; DXY +0.22% vs -0.08%; WTI -1.67% vs +0.01%; 黃金 +0.90% vs +1.33%).",
+    "1 stale callout in the market-analysis view section from the mother template sample ('Coca-Cola 與 UPS...尚待以 10/27 正常交易時段收盤核對'); not overwritten by the Builder. (Note: '10/27 已核實' itself does not appear; the 7 '10/27' occurrences are 1 CSS comment + 5 observation paragraphs + this callout.)",
+    "Sector '原始來源' source dates render as 2026-11-25 (stale template sector_sources, PENDING) instead of 2026-12-09.",
+    "FX closes rounded to 2 decimals in display; full precision absent from HTML.",
+    "Key levels for the 5 indices render '數值待核實；本次不提供支撐／中樞／壓力數值' because the input key_levels is empty (no live OHLC capture in this simulation; Builder fails closed by design instead of reusing template sample numbers)."
+   ],
+   "stage5": "PASS (Builder executed on honest input, own QA green: review_ready true). Output gaps above are recorded; they are Stage 4 input/template gaps, not Builder execution failures. Overall stays PARTIAL because Stage 3 (W50 incomplete) remains PARTIAL."
+  },
+  "rerun_10_gapfill_2026_12_10": {
+   "date": "2026-12-10",
+   "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
+   "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); fixture_sha 9a2e2b213f3e63db81fb03c163d7c0e433563433",
+   "gaps_fixed": {
+    "gap1_market_comments": "editorial.json added market_comments.sectors/bonds/fx/energy/metals from verified 12/09 closes; all 5 mother-sample 10/27 paragraphs overwritten (10/27 now only 1 CSS comment)",
+    "gap2_core_callout": "editorial.json added core_observation_points (5 blocks); adapter maps first block to heading+lead text and other four to points (Builder callout has 5 <b> slots = heading + 4 follow-up points; a first attempt with 5 points failed with 'requires 4 follow-up points; found 5')",
+    "gap3_sector_sources": "adapter overwrites sector_sources from verified observations: 11/11 www Historical Data URLs, data_date 2026-12-09, VERIFIED; 2026-11-25 now 0 occurrences",
+    "gap4_fx_precision": "adapter fmt_display keeps full verified precision (104.314/33.014/1.0889/1.3053/0.6603/161.03); silver display fixed 46.92 -> 46.925 (same fmt_close cause); Builder NOT modified",
+    "gap5_key_levels": "REMAINS: key_levels still empty; Nasdaq/Russell Dec-09 OHLC never captured, envelope requires all five rows, no partial/fabricated levels; unblocker is a live-browser re-read of Nasdaq/Russell (+SOX HK) Dec-09 OHLC rows"
+   },
+   "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (375,600 bytes), 17/17 sections, review_ready: true",
+   "link_check": "44/44 item names clickable to Investing.com (re-checked Run 10); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
+   "verification": "DOM/structure/value/link check with BeautifulSoup: all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, 待核實 78 (same as Run 9, all calendar/earnings/key-levels), no 2026-11-25, no visible 10/27",
+   "stage5_status": "PASS (unchanged)",
+   "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
+   "no_governance_approval_forged": true,
+   "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 9 output in-branch)"
+  },
+  "rerun_11_key_levels_2026_12_10": {
+   "date": "2026-12-10",
+   "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
+   "ohlc_reread": "live browser 2026-12-10 12:50-12:51 Taipei, Investing.com Historical Data Daily tables: Nasdaq 24,063.38 (open 23,920.44 / high 24,159.43 / low 23,674.98, prev 24,026.11, +0.16%); Russell 2,734.85 (open 2,717.22 / high 2,742.05 / low 2,699.70, prev 2,716.49, +0.68%); SOX HK 9,228.1 (open 8,893.70 / high 9,232.00 / low 8,869.80, prev 8,933.80, +3.29%). Dow 50,735.17 (open 50,634.43 / high 50,979.72 / low 50,151.32, prev 50,738.80, -0.01%) and S&P 500 7,258.07 (open 7,239.39 / high 7,287.51 / low 7,157.31, prev 7,257.08, +0.01%) OHLC from earlier verified live-browser reads the same day.",
+   "russell_discrepancy": "Earlier verified read (2026-12-10 morning): table 2,737.33 / +0.77%, page-top summary already 2,734.85 / +0.68%. Latest table read (2026-12-10 12:50-12:51): 2,734.85 / +0.68%, page header agrees. Latest table read adopted as final; both reads recorded in market-observations.json, qa.json comparison_table/material_discrepancies and MUSE_SIM_NOTES.md §15. editorial.json three Russell mentions updated to 2,734.85 / +0.68%. No official-data re-verification.",
+   "sox_correction": "Earlier HK read (2026-12-10 11:20) misaligned rows: 8,933.8 was the Dec 08 close, 9,228.1 the Dec 09 close, 8,893.7 the Dec 09 open. Corrected OHLC from 12:50-12:51 re-read: open 8,893.70 / high 9,232.00 / low 8,869.80 / close 9,228.10, prev close 8,933.80. Close/change unchanged.",
+   "key_levels": {
+    "dow": {
+     "s2": "49,793.67",
+     "s1": "50,264.42",
+     "p": "50,622.07",
+     "r1": "51,092.82",
+     "r2": "51,450.47"
+    },
+    "sp500": {
+     "s2": "7,104.10",
+     "s1": "7,181.08",
+     "p": "7,234.30",
+     "r1": "7,311.28",
+     "r2": "7,364.50"
+    },
+    "nasdaq": {
+     "s2": "23,481.48",
+     "s1": "23,772.43",
+     "p": "23,965.93",
+     "r1": "24,256.88",
+     "r2": "24,450.38"
+    },
+    "sox": {
+     "s2": "8,747.77",
+     "s1": "8,987.93",
+     "p": "9,109.97",
+     "r1": "9,350.13",
+     "r2": "9,472.17"
+    },
+    "russell2000": {
+     "s2": "2,683.18",
+     "s1": "2,709.02",
+     "p": "2,725.53",
+     "r1": "2,751.37",
+     "r2": "2,767.88"
+    }
+   },
+   "key_levels_formula": "P=(H+L+C)/3; S1=2P-H; R1=2P-L; S2=P-(H-L); R2=P+(H-L); computed from full-precision P, rounded half-up to 2 decimals; labelled as calculated from Dec-09 OHLC, not market-provided levels",
+   "envelope": "muse-sim/2026-12-10-key-levels-live.json (schema 1.0, report_date 2026-12-10, trading_date 2026-12-09, captured_at_taipei 2026-12-10T12:51:00+08:00, five rows in canonical order dow/sp500/nasdaq/sox/russell2000, quote_type cash_index, https source URLs). First Builder attempt failed at final validation because the envelope carried numeric levels (Builder does `item[field] not in levels_text`, requiring strings) and the only in-repo envelope example (TAC-2026-12-07 revision-008, never run) also used floats; envelope corrected to formatted display strings (e.g. \"50,622.07\") and readable OHLC strings (numeric OHLC preserved in market-observations.json). Builder NOT modified; no diagnostic placeholders used.",
+   "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); adapter now computes key_levels from verified observations; fixture_sha f80d6c1ff06cc60ac5e7718bd5713239e0b592cd. Diff vs Run 10 input is only Russell 2,737.33/+0.77% -> 2,734.85/+0.68% (all occurrences) plus key_levels added.",
+   "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (377,271 bytes), 17/17 sections, review_ready: true",
+   "link_check": "44/44 item names clickable to Investing.com (re-checked Run 11; bond names are '2年期美債殖利率' etc. without a space, hence matched by exact text); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
+   "verification": "DOM/structure/value/link check with BeautifulSoup: all five key-level rows render with S2/S1/P/R1/R2 and the disclosure shows baseline 2026-12-09, the pivot formula and the OHLC strings with source links; Russell 2,734.85/+0.68% present, 2,737.33 and 0.77% absent from the whole file; SOX corrected OHLC string present, old '開 8,933.80' absent; all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, no 2026-11-25, 10/27 only 1 CSS comment; 待核實 72 (was 78; remaining 7 FedWatch + 4 calendar + 61 earnings, all W50-incomplete related; 0 in market/levels/news/analysis sections)",
+   "stage5_status": "PASS (unchanged; key-levels gap resolved)",
+   "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
+   "no_governance_approval_forged": true,
+   "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 10 output in-branch)"
+  },
+  "rerun_12_w50_2026_12_10": {
+   "date": "2026-12-10",
+   "time_taipei": "13:25",
+   "consent": "User explicitly consented in chat 2026-12-10 13:13 Asia/Taipei to execute the unmodified Builder with the fixed W50, after being told the previous session was blocked by an execution-risk check and the 12:30 consent could not be reused. Consent scope as told to the user: execute the UNMODIFIED Builder (blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325) in a local test repo, using the fixed W50 calendar as input, to produce muse-sim/2026-12-10-review-builder.html, writing only to the MUSE branch, no main changes, no publishing.",
+   "execution_risk_note": "The clone/test-repo content was flagged by a runtime execution-risk check in the delivery of the clone results (as in Run 9). Proceeded only on the user's fresh explicit consent given after the parent explained the risk check and that the 12:30 consent could not be reused. No exception was taken on the agent's own judgement. A prior agent had prepared a draft of the QA/notes changes at workspace/stage3-w50-draft.md; every claim in it was re-verified against main before applying (W50 blob, statuses, values).",
+   "w50_verified": "Re-read from main via GitHub connector before running: blob 0e72c857dc2a2b24321a71a53f3edea5e866d0a8, updated 2026-12-10T13:09:40+08:00, status incomplete (correct, week not over). Economic 6: JP GDP released (-0.2% QoQ, -0.8% annualised), US Q3 productivity released (+4.9%), FOMC released (hike to 4.00%-4.25%), FOMC presser released, BoC released (hike 25bps to 2.75%, prev 2.50%), CPI upcoming 2026-12-10T21:30+08:00 with Dow Jones consensus -0.1% MoM / +3.7% YoY, core +2.9% YoY. Earnings 10: TOL/AZO/SNPS/CASY/LULU released with actuals; AVGO/ADBE/CIEN (Dec 10) and COST/PL (Dec 11) upcoming. Coverage: economic forecast_available 3, released 5, upcoming 1; earnings actual_values_complete 5, consensus_adopted 0. Main index.html SHA verified unchanged 86fba1dadfffa7702c8c90905da4acc9e5de9ecc.",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
+   "template_blob_sha": "ff051c0cd22cf9267420c41e3952fa3178f0e45d",
+   "harness": "Fresh depth-1 clone of main at bc39a57b5fbb2b03b465294bdcf6e39d248b471e (branch main), Python 3.12.3, beautifulsoup4 4.15.0, lxml; --candidate-test-output; output production/runs/candidate-validation/2026-12-10-candidate.html (local only)",
+   "input": "Regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations.json + editorial.json + official report-data-template.json; adapter log: no GAPs, published_at_tw unparseable []. Diff vs Run 11 input: only run_metadata.main_commit_sha 4bf4835 -> bc39a57. review_ready_blockers: []. key-levels envelope muse-sim/2026-12-10-key-levels-live.json unchanged (Run 11).",
+   "result": "exit 0 (run twice, identical sha256 a077f8310d3e600208b8ff13374b153e029bfc600118c703863aedc0a6fa32ef). Output muse-sim/2026-12-10-review-builder.html (378,364 bytes), 17/17 sections, review_ready: true, fixture_sha 777fdaa46c73794e98fc824462bc648c91aaa3cf, calendar main bc39a57 / W50 blob 0e72c857 (READ_ONLY).",
+   "verification": "DOM/structure/value/link check with BeautifulSoup: released calendar values render (Japan GDP -0.8%, BoC 2.75%, CPI consensus -0.1%/+3.7%/core +2.9%, TOL $4.11, AZO $37.51, SNPS $0.84, CASY $5.95, LULU $1.74, revenues 3,634/4,961/2,612/5,879/2,343); all five key-level rows render; Russell 2,734.85/+0.68% present, 2,737.33 absent; all 44 display values and 15 news titles present; no DIAGNOSTIC string; no 2026-11-25; 10/27 only 1 CSS comment. 待核實 33 (was 72): calendar 1 (FOMC presser, non-numeric event), earnings 25 (5 upcoming x 1 release-time + 5 released x 4 comparison-basis/price-reaction), fed 7 (2-slot mother vs 3 outcomes, pending render; current_target_range null per WR 7a). 0 in market/key-levels/news/analysis sections. ｜None 10 -> 5 (only the 5 upcoming earnings cards). Builder output NOT visually regression-tested in a live browser (DOM/structure/value/link only).",
+   "link_check": "44/44 item names clickable to Investing.com (re-checked Run 12; the 6 names the naive matcher first flagged were display-name variants: 新加坡海峽時報指數 STI -> hk.investing.com/indices/singapore-straits-time, 黃金期貨 -> hk gold-historical-data, 白銀期貨 -> hk silver-historical-data, VIX -> hk volatility-s-p-500, MOVE -> www ice-bofaml-move, CNN Fear & Greed ｜恐懼與貪婪指數 -> https://edition.cnn.com/markets/fear-and-greed); all https, no unlinked or mislinked item.",
+   "stage3_status": "PASS (criterion: all events due by report date verified, pending events correctly marked; file status incomplete is correct because the week is not over)",
+   "stage5_status": "PASS (unchanged)",
+   "overall_status": "PASS (Stage 2/3/4/5 all PASS; Stage 6 NOT_APPLICABLE; simulation review-ready, not a formal publication)",
+   "no_governance_approval_forged": true,
+   "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 11 output in-branch)"
+  }
+ },
+ "stage3_fix_2026_12_10": {
+  "date": "2026-12-10",
+  "main_commit": "bc39a57b5fbb2b03b465294bdcf6e39d248b471e",
+  "main_commit_message": "[calendar] Fix W50 2026-12-10: fill consensus/actuals, correct Japan GDP/BoC statuses",
+  "file_changed_on_main": "data/calendar/weeks/2026-W50.json (only file; +1,231/-350 lines)",
+  "w50_blob_sha": "0e72c857dc2a2b24321a71a53f3edea5e866d0a8",
+  "w50_updated_at": "2026-12-10T13:09:40+08:00",
+  "w50_status": "incomplete (correct: week not over; CPI tonight, AVGO/ADBE/CIEN Dec 10, COST/PL Dec 11 pending; W49 also incomplete after week end)",
+  "authorization": "User authorised the main W50 fix in chat 2026-12-10 13:02 Asia/Taipei; scope limited to data/calendar/weeks/2026-W50.json only. Recorded in the W50 audit as a one-off exception to the 'only the 04:35 writer writes the calendar' convention.",
+  "criterion": "All events due by report date 2026-12-10 verified, pending events correctly marked.",
+  "builder_run": "Run 12 (see builder_attempt_2026_12_10.rerun_12_w50_2026_12_10)",
+  "main_index_html_sha_unchanged": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
+  "pending_after_fix": "CPI actuals (2026-12-10 21:30 Taipei) and Dec 10-11 earnings actuals (AVGO/ADBE/CIEN, COST/PL) belong to the 04:35 writer's next update, not this report."
+ },
+ "earnings_fedwatch_fix_2026_12_10": {
+  "date": "2026-12-10",
+  "user_feedback": "2026-12-10 13:40 Asia/Taipei, KKR-card screenshot (2026/11/13) + FedWatch screenshot",
+  "main_commit": "3f5350c8c83ab914e1cb3f0d7f986f072c39bd4b (W50 only; index.html SHA unchanged 86fba1dadfffa7702c8c90905da4acc9e5de9ecc)",
+  "consensus": {
+   "TOL": {
+    "eps": "Zacks US$4.88 vs actual GAAP US$4.11 -> miss",
+    "revenue": "US$3.51B vs US$3.634B -> beat",
+    "reaction": "-5.48% (12/07->12/08)"
+   },
+   "AZO": {
+    "eps": "Zacks US$36.06 vs actual GAAP US$37.51 -> beat",
+    "revenue": "US$4.95B vs US$4.9615B -> inline",
+    "reaction": "-6.74% (12/07->12/08)"
+   },
+   "SNPS": {
+    "eps": "Finviz GAAP US$0.72 vs actual GAAP US$0.84 -> beat (non-GAAP US$4.42 vs Zacks US$4.12 in commentary only)",
+    "revenue": "US$2.56B vs US$2.612B -> beat",
+    "reaction": "+8.94% (12/08->12/09)"
+   },
+   "CASY": {
+    "eps": "Zacks US$5.78 vs actual GAAP US$5.95 -> beat",
+    "revenue": "US$5.58B vs US$5.879075B -> beat",
+    "reaction": "+2.42% (12/08->12/09)"
+   },
+   "LULU": {
+    "eps": "Zacks GAAP US$0.99 vs actual GAAP US$1.74 -> beat (incl. US$0.56/share tariff refunds; adjusted US$1.18 vs US$1.01-1.03)",
+    "revenue": "US$2.31B vs US$2.3434B -> beat",
+    "reaction": "+3.66% (12/08->12/09)"
+   }
+  },
+  "verdicts_engine_dryrun": "projection via calendar_source_guard._earnings_records on updated W50 (Builder not run): TOL miss/beat, AZO beat/inline, SNPS beat/beat, CASY beat/beat, LULU beat/beat; revenue displays US$X.XXXB",
+  "stock_reaction_source": "stockanalysis.com daily history, cross-checked vs Finnhub/MarketBeat; Yahoo Finance history pages blocked by domain policy (finance.yahoo.com), recorded honestly in each price_reaction_source.notes; weekday template has no separate clickable stock-performance link field (Monday template only)",
+  "fedwatch": {
+   "current_target_range": "4.00 - 4.25% (verified vs FOMC official statement Dec 9, 2026, 12-0 vote, effective Dec 10, 2026; https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)",
+   "rendered_cards": "hold 28.5% (4.00-4.25%) / hike 71.5% (4.25-4.50%) from Investing.com Fed Rate Monitor Dec 09, 2026 09:55PM EST; 0% third outcome (4.50-4.75%) kept in observations full_distribution",
+   "post_cutoff_snapshot": "Dec 10, 2026 13:15 Taipei user screenshot 26.1%/73.9% recorded in observations post_cutoff_snapshot; after report cutoff 05:25 Taipei, NOT used"
+  },
+  "builder_run13": "NOT RUN: fresh main depth-1 clone (HEAD 3f5350c) failed execution-risk check; Builder blob SHA verified d0c2ff24bae277ef78782aa2d98cd3622b1fd325 before the block, but the Builder was NOT executed. Builder input regenerated via adapter (main_commit_sha 3f5350c, fedwatch fixed). Requires fresh user go-ahead per project precedent (Run 8 -> user consent 12:30 -> Run 9). Run 12 output (378,364 bytes, overall PASS) remains the current Builder output.",
+  "stage5": "PENDING re-run; stage2/3/4 content ready, overall remains Run 12 PASS until new output is produced and verified"
+ }
 }
