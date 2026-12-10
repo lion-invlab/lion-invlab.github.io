@@ -183,9 +183,26 @@ try {
     }
   }
   if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
+
+  // Select a non-empty economic-calendar tab before testing its accordion.
+  // The default "today" tab can legitimately contain zero events while
+  // published events live in the third, initially hidden panel.
+  const economicGroups = page.locator("#calendar .week-econ-panels > .calendar-status-group");
+  const economicTabIds = ["week-econ-today", "week-econ-upcoming", "week-econ-published"];
+  let economicAccordionSelector = null;
+  for (let i = 0; i < await economicGroups.count(); i++) {
+    const group = economicGroups.nth(i);
+    if (await group.locator("details.econ-event").count() > 0) {
+      await page.locator(`#calendar label[for="${economicTabIds[i]}"]`).click();
+      economicAccordionSelector = `#calendar .week-econ-panels > .calendar-status-group:nth-child(${i + 1}) details.econ-event`;
+      break;
+    }
+  }
+  if (!economicAccordionSelector) throw new Error("no economic accordion available in any current-week tab");
+
   const detailsTests = [
     await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"),
-    await toggleDetails("details.econ-event", ".econ-toggle, .econ-event-toggle"),
+    await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"),
     await toggleDetails("details.sector-collapse")
   ];
 
