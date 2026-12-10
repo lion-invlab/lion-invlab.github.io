@@ -170,11 +170,11 @@ footer strong{color:#5d6878}
 </main>
 <script>
 const DATA={
- long:"../../data/tac-chart2/normalized/long_term_valuation_monthly.csv",
- cape:"../../data/tac-chart2/normalized/shiller_monthly.csv",
- fed25:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2025-11.csv",
- fed26:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2026-05.csv",
- fedNov:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2026-11.csv"
+ long:"../../data/tac-chart2/normalized/long_term_valuation_monthly.csv?v=20261210",
+ cape:"../../data/tac-chart2/normalized/shiller_monthly.csv?v=20261210",
+ fed25:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2025-11.csv?v=20261210",
+ fed26:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2026-05.csv?v=20261210",
+ fedNov:"../../data/tac-chart2/normalized/fed_forward_valuation_vintage_2026-11.csv?v=20261210"
 };
 const COLORS={ey:"#b8202f",real:"#2879a8",spread:"#a17a36",pe:"#16877d",ep:"#6d68a8"};
 const state={mode:"long",view:"yields",range:"max",panMonths:0,windowMonths:null,long:[],capeHistory:[],fed25:[],fed26:[],fedNov:[],fedPePan:0,fedPeWindow:null,fedEpPan:0,fedEpWindow:null};
@@ -262,7 +262,7 @@ document.querySelectorAll(".range-btn").forEach(b=>b.addEventListener("click",()
 document.getElementById("fed-vintage").addEventListener("change",drawForward);
 async function init(){
  try{
-  const [l,cape,f25,f26,fNov]=await Promise.all([fetch(DATA.long),fetch(DATA.cape),fetch(DATA.fed25),fetch(DATA.fed26),fetch(DATA.fedNov)]);
+  const [l,cape,f25,f26,fNov]=await Promise.all([fetch(DATA.long,{cache:"no-store"}),fetch(DATA.cape,{cache:"no-store"}),fetch(DATA.fed25,{cache:"no-store"}),fetch(DATA.fed26,{cache:"no-store"}),fetch(DATA.fedNov,{cache:"no-store"})]);
   if(!l.ok||!cape.ok||!f25.ok||!f26.ok||!fNov.ok)throw new Error("資料檔讀取失敗，請確認 GitHub Pages 路徑。");
   state.long=parseLong(csv(await l.text()));
   state.capeHistory=parseCAPE(csv(await cape.text()));
