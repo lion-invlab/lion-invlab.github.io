@@ -83,4 +83,3 @@
 - 驗證：最新 KPI、287 個月共同歷史、1,751 筆有效 CAPE 歷史、Fed 2026-11 最新數值、舊 vintage 切換、縮放／拖曳、缺值處理、來源註記、無橫向溢出。
 - Console errors：0；page errors：0；failed requests：0。
 - QA 報告與六張桌面／手機截圖已於本次 Box 暫存工作目錄產生；正式 GitHub Actions PR QA 尚待執行。
-[exit status 0]
