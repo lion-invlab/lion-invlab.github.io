@@ -739,14 +739,15 @@
         "status": "upcoming",
         "impact_judgment": "政策利率決策及植田總裁後續說明，將影響日圓套利交易、日債殖利率及全球資金配置。",
         "source": {
-          "name": "OCBC Group Research — Central Bank Interest Rate Decisions",
-          "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/research%20monitor/research%20monitor%20%281dec26%29.pdf",
-          "publisher": "OCBC Group Research",
-          "published_at": "2026-12-01",
-          "observed_at": "2026-12-11T08:18:00+08:00",
-          "notes": "會議於 12/17–18 舉行，決策日列 12/18；公告時刻未固定，故 time_known=false。前值 1.25% 待日本央行官方核實。",
+          "name": "Bank of Japan — Release Schedule / Monetary Policy Meetings",
+          "url": "https://www.boj.or.jp/en/about/calendar/index.htm",
+          "publisher": "Bank of Japan",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "日本央行官方會議日程確認 12/17–18 召開貨幣政策會議；官方 Release Schedule 將 12/18 Statement on Monetary Policy 時間標示為 undecided，因此 event_date 暫以 12/18 日期錨點、time_known=false，不虛構公告時刻。前值 1.25% 仍以 OCBC 日曆列示，待官方利率公告回核。",
           "secondary_refs": [
-            "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+            "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+            "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/research%20monitor/research%20monitor%20%281dec26%29.pdf"
           ]
         },
         "previous_applicable": true,
@@ -951,6 +952,62 @@
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "美國 11 月領先經濟指標",
+        "time_known": true
+      },
+      {
+        "id": "w51-se-riksbank-202612",
+        "event_date": "2026-12-16T16:30:00+08:00",
+        "region": "瑞典",
+        "event_name": "瑞典央行利率決策與貨幣政策報告（12月）",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "瑞典政策利率與央行通膨／景氣評估將影響瑞典克朗及北歐利率定價。",
+        "source": {
+          "name": "Sveriges Riksbank — Press & published calendar",
+          "url": "https://www.riksbank.se/en-gb/press-and-published",
+          "publisher": "Sveriges Riksbank",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "官方日程列示 12/16 09:30 CET 公布政策利率決策及貨幣政策報告，換算台灣時間 16:30；前值與決策內容待公告。",
+          "secondary_refs": []
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "政策利率",
+        "data_reference": "瑞典央行利率決策與貨幣政策報告（12月）",
+        "time_known": true
+      },
+      {
+        "id": "w51-no-norges-bank-202612",
+        "event_date": "2026-12-17T17:00:00+08:00",
+        "region": "挪威",
+        "event_name": "挪威央行利率決策與貨幣政策報告（12月）",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "挪威央行政策利率與利率路徑展望將牽動挪威克朗、北歐債券及能源出口國資產定價。",
+        "source": {
+          "name": "Norges Bank — Policy rate decision and Monetary Policy Report",
+          "url": "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
+          "publisher": "Norges Bank",
+          "published_at": null,
+          "observed_at": "2026-12-11T08:30:00+08:00",
+          "notes": "官方日程確認 12/17 10:00 CET 公布利率決策與貨幣政策報告，換算台灣時間 17:00；記者會 10:30 CET（台灣 17:30）。前值 4.5% 依 11/5 官方決策頁，待本次決策更新。",
+          "secondary_refs": []
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "政策利率",
+        "data_reference": "挪威央行利率決策與貨幣政策報告（12月）",
         "time_known": true
       }
     ],
@@ -1614,7 +1671,7 @@
     ]
   },
   "audit": {
-    "update_note": "第四輪：重新核對 W51 財報候選，移除未獲本輪來源支持的 HEI，補入 Toro（TTC）；ORCL 與 LEN 已取得公司 IR 日期／時段確認。其餘公司日期仍以彙整日曆作候選，EPS／Revenue 共識未依指定來源順位完成前維持空值。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -1628,17 +1685,20 @@
       "https://investingly.io/earnings-calendar",
       "https://investing20.com/most-anticipated-weekly-earnings-calendar/",
       "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
-      "https://investors.lennar.com/tools/viewpdf.aspx?page=%7BE95C67E8-1FBD-450F-A584-A3803287547A%7D"
+      "https://investors.lennar.com/tools/viewpdf.aspx?page=%7BE95C67E8-1FBD-450F-A584-A3803287547A%7D",
+      "https://www.riksbank.se/en-gb/press-and-published",
+      "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
+      "https://www.boj.or.jp/en/about/calendar/index.htm",
+      "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
     ],
     "pending": [
-      "逐項回讀各國央行、統計局與官方經濟日程，確認目前以彙整日曆建立的事件時間",
-      "核實所有未確認的 previous 與發布時段；不以彙整網站取代官方實際數值",
-      "補入未覆蓋的主要國家事件及區域央行決策（含日本央行決策與瑞典央行決策）",
-      "逐家公司以 IR／交易所資料確認財報日期與時段",
-      "EPS 與 Revenue 依 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet Estimates 獨立查找首筆有效共識",
-      "對重要事件補齊官方／可靠來源的 forecast 與 previous；未取得者維持 null",
-      "核對日本短觀、工業生產、BOJ 會議與印尼 BI-Rate 的官方發布時間及前值",
-      "財報日期與盤前／盤後時段除 ORCL、LEN 外仍須逐家公司以 IR 公告確認；不得把第三方 EPS estimate 當成 Yahoo Finance consensus"
+      "逐項回讀各國統計局及官方經濟日程，確認彙整日曆提供的非央行事件時間；未確認者維持 time_known=false 或明確註記",
+      "核實所有未確認的 previous 與發布時段；不得以彙整網站數值冒充官方實際值",
+      "逐家公司以 IR／交易所資料確認財報日期與盤前／盤後時段（目前 ORCL、LEN 已取得公司 IR 確認，其餘仍待確認）",
+      "EPS 與 Revenue 依 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 分別查找首筆有效共識；各指標獨立選源，無有效值維持 null",
+      "對重要經濟事件補齊官方／可靠來源 forecast 與 previous；未取得者維持 null",
+      "核對日本短觀、工業生產與印尼 BI-Rate 的官方發布時間及前值",
+      "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間"
     ]
   }
 }
