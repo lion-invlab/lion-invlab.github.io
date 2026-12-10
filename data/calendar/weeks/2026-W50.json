@@ -5,7 +5,7 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "created_at": "2026-12-05T04:31:49+08:00",
-  "updated_at": "2026-12-10T04:35:54+08:00",
+  "updated_at": "2026-12-10T13:09:40+08:00",
   "source_report_date": "2026-12-10",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -19,19 +19,22 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：日本第三季 GDP（修正值） 為本週重要宏觀事件。",
-        "previous": null,
-        "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "previous": "初值：實質 GDP 季減 0.02%、年化 -0.1%（2026-11-16 第一次速報）",
+        "forecast": "市場共識中位數：季增 0.0%（持平，Reuters 調查）",
+        "actual": "實質 GDP 季減 0.2%、年化 -0.8%（修正值）；名目 GDP 季增 0.3%、年化 +1.0%",
+        "status": "released",
+        "impact_judgment": "修正值較初值大幅下修：實質 GDP 季減 0.2%、年化 -0.8%（初值年化 -0.1%），主因出口季減 0.9%（初值 -0.2%）與庫存下降；設備投資上修至季增 1.8%、民間消費季減 0.2%。日本經濟為一年來首次萎縮。",
         "source": {
-          "name": "Cabinet Office / December release calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank December economic calendar",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "僅依週行事曆確認日期／時段，精確時刻待日本內閣府官方日程再核。",
-          "secondary_refs": []
+          "name": "Cabinet Office — Quarterly Estimates of GDP, Jul–Sep 2026 (second preliminary)",
+          "url": "https://asia.nikkei.com/economy/japan-revises-q3-gdp-down-to-annualized-0.8-contraction",
+          "publisher": "Nikkei Asia（引述內閣府第二次速報）",
+          "published_at": "2026-12-08T09:28:00+09:00",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "內閣府 12/8 08:50 JST 發布第二次速報：實質 GDP 季減 0.2%、年化 -0.8%（初值年化 -0.1%）；名目 GDP 季增 0.3%、年化 +1.0%；市場共識中位數為持平。原始發布機構為日本內閣府。",
+          "secondary_refs": [
+            "https://www.channelnewsasia.com/east-asia/japans-q3-gdp-contraction-widens-weak-exports-inventories-6618826",
+            "https://www.japantimes.co.jp/business/2026/12/08/economy/japan-q3-gdp-revised/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -77,19 +80,22 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：美國 11 月 CPI 與實質薪資 為本週重要宏觀事件。",
-        "previous": null,
-        "forecast": null,
+        "previous": "10月整體 +0.4% MoM；9月 YoY +3.7%；10月 YoY BLS 因政府停擺未公布",
+        "forecast": "Dow Jones 共識：整體 -0.1% MoM／+3.7% YoY；核心 +0.2%~+0.3% MoM（FactSet +0.2%、WSJ 調查 +0.3%，來源差異）／+2.9% YoY",
         "actual": null,
         "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "impact_judgment": "公告前事件；Dow Jones 共識整體 -0.1% MoM／+3.7% YoY、核心 +2.9% YoY，實際值待 12/10 08:30 ET（台灣 21:30）發布後由次日 04:35 寫入者回填。",
         "source": {
-          "name": "BLS CPI Release Schedule",
-          "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-          "publisher": "U.S. Bureau of Labor Statistics",
+          "name": "BLS — Schedule of Selected Releases for December 2026",
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "publisher": "Bureau of Labor Statistics",
           "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "BLS 官方日程：12/10 08:30 ET，換算台灣 21:30。",
-          "secondary_refs": []
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "BLS 公布時程：Consumer Price Index 與 Real Earnings 均為 12/10 08:30 ET；PPI 為 12/15（屬 W51），故本週 BLS 事件僅生產力（12/8）與 CPI（12/10）兩項，檔案無遺漏。",
+          "secondary_refs": [
+            "https://www.morningstar.com/economy/falling-gas-prices-seen-driving-november-cpi-down-core-inflation-remains-elevated",
+            "https://www.barrons.com/articles/november-cpi-inflation-gas-prices-fed-564a0097"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -163,19 +169,22 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：加拿大央行利率決策 為本週重要宏觀事件。",
-        "previous": null,
-        "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "公告前事件；本輪未取得可追溯且符合口徑的市場共識，維持 null，待後續更新。",
+        "previous": "2.50%",
+        "forecast": "市場普遍預期升息 25bps 至 2.75%（WSJ 調查；Reuters：as expected）",
+        "actual": "升息 25bps，隔夜利率目標調升至 2.75%；Bank Rate 3.00%，deposit rate 2.70%",
+        "status": "released",
+        "impact_judgment": "連續第二次升息 25bps，政策利率升至 2.75%，回到中性區間中點；加拿大第三季 GDP 年化 +2.2%，10月 CPI 3.1%；下次決策 2027-01-27。",
         "source": {
-          "name": "Scotiabank December economic calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank calendar; official BoC time pending",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "Scotiabank 12月經濟日曆列 12/9 09:45 ET，換算台灣 12/9 22:45；仍待 BoC 官方頁核實精確時間。",
-          "secondary_refs": []
+          "name": "Bank of Canada — Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+          "publisher": "Bank of Canada",
+          "published_at": "2026-12-09",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "BoC 官方新聞稿：隔夜利率目標 +25bps 至 2.75%，Bank Rate 3.00%，deposit rate 2.70%；前值 2.50%。",
+          "secondary_refs": [
+            "https://www.morningstar.com/news/dow-jones/202612095124/bank-of-canada-raises-policy-rate-to-275-to-curb-inflation-risks",
+            "https://www.moneysense.ca/news/bank-of-canada-interest-rate-dec-2026/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -191,39 +200,37 @@
         "company": "Toll Brothers, Inc.",
         "event_date": "2026-12-08",
         "session": "after_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：大型／重要上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": null,
-        "reporting_period": null,
-        "time_known": false,
-        "time_type": "date_only",
+        "industry": "住宅建築（豪華住宅建商）",
+        "reporting_period": "Q4 FY2026（截至 2026-10-31）",
+        "time_known": true,
+        "time_type": "call_time",
         "eps_basis": null,
         "eps_estimate": null,
-        "eps_actual": null,
+        "eps_actual": 4.11,
         "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": null,
-        "revenue_currency": null,
-        "revenue_unit": null,
-        "eps_comparison_status": "pending",
-        "revenue_comparison_status": "pending",
-        "financial_judgment": "公告前事件；EPS／Revenue 共識尚未按 SIM-1.4 完成可追溯 PIT 欄位驗證，不填值。",
+        "revenue_actual": 3634,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "USD millions",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "已公布：GAAP diluted EPS $4.11；Total revenue USD 3634M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
-          "name": "Company-date listing cross-reference",
-          "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
-          "publisher": "TheStreet Pro / Earnings Whispers / StockTitan",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "日期與時段屬公開財報日曆彙整；本輪未逐一取得公司 IR 原始公告，需後續核實。",
+          "name": "Toll Brothers — Toll Brothers Reports FY 2026 Fourth Quarter Results",
+          "url": "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+          "publisher": "GlobeNewswire（Toll Brothers 官方新聞稿）",
+          "published_at": "2026-12-07",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "官方新聞稿：Q4 FY2026 diluted EPS $4.11（淨利 $381.4M，去年同期 $4.58）；Total revenue $3.63B（home sales $3.55B）；FY2026 diluted EPS $13.40。共識因來源分歧未採用：FactSet $4.86、LSEG $4.90、Zacks $4.88、Seeking Alpha 隱含 $4.84。",
           "secondary_refs": [
-            "https://pro.thestreet.com/earnings/week/2026-12-07",
-            "https://www.earningswhispers.com/calweek/20261207",
-            "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+            "https://www.wsj.com/business/earnings/toll-brothers-q4-fy2026-earnings"
           ]
         },
         "consensus_source": null,
@@ -231,10 +238,15 @@
         "price_reaction_source": null,
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "us_listing_exchange": null,
+        "us_listing_exchange": "NYSE",
         "us_listing_ticker": "TOL",
-        "listing_evidence": null,
-        "eps_actual_basis": null,
+        "listing_evidence": {
+          "name": "Toll Brothers — Q4 FY2026 results (GlobeNewswire)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+          "publisher": "GlobeNewswire",
+          "notes": "新聞稿標註 (NYSE:TOL)，確認 NYSE 上市。"
+        },
+        "eps_actual_basis": "GAAP diluted EPS",
         "eps_estimate_basis": null,
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -244,35 +256,121 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q4 FY2026（截至 2026-10-31）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q4 FY2026（截至 2026-10-31）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/TOL/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/TOL/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Total revenue",
         "revenue_estimate_basis": null,
         "revenue_estimate_period": null,
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": null,
+        "event_time": "電話會議 08:30 ET（台灣 12/8 21:30）",
         "timezone": "Asia/Taipei",
-        "fiscal_year": null,
-        "fiscal_quarter": null,
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "fiscal_year": 2026,
+        "fiscal_quarter": "Q4",
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-07",
+        "revenue_actual_published_at": "2026-12-07",
+        "eps_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "revenue_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "eps_actual_source": {
+          "name": "Toll Brothers — Toll Brothers Reports FY 2026 Fourth Quarter Results",
+          "url": "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+          "publisher": "GlobeNewswire（Toll Brothers 官方新聞稿）",
+          "published_at": "2026-12-07",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "官方新聞稿：Q4 FY2026 diluted EPS $4.11（淨利 $381.4M，去年同期 $4.58）；Total revenue $3.63B（home sales $3.55B）；FY2026 diluted EPS $13.40。共識因來源分歧未採用：FactSet $4.86、LSEG $4.90、Zacks $4.88、Seeking Alpha 隱含 $4.84。",
+          "secondary_refs": [
+            "https://www.wsj.com/business/earnings/toll-brothers-q4-fy2026-earnings"
+          ]
+        },
+        "revenue_actual_source": {
+          "name": "Toll Brothers — Toll Brothers Reports FY 2026 Fourth Quarter Results",
+          "url": "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+          "publisher": "GlobeNewswire（Toll Brothers 官方新聞稿）",
+          "published_at": "2026-12-07",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "官方新聞稿：Q4 FY2026 diluted EPS $4.11（淨利 $381.4M，去年同期 $4.58）；Total revenue $3.63B（home sales $3.55B）；FY2026 diluted EPS $13.40。共識因來源分歧未採用：FactSet $4.86、LSEG $4.90、Zacks $4.88、Seeking Alpha 隱含 $4.84。",
+          "secondary_refs": [
+            "https://www.wsj.com/business/earnings/toll-brothers-q4-fy2026-earnings"
+          ]
+        }
       },
       {
         "id": "w50-azo-20261208",
@@ -280,39 +378,37 @@
         "company": "AutoZone, Inc.",
         "event_date": "2026-12-08",
         "session": "before_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：大型／重要上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": null,
-        "reporting_period": null,
-        "time_known": false,
-        "time_type": "date_only",
+        "industry": "汽車零件零售",
+        "reporting_period": "Q1 FY2027（12 週，截至 2026-11-21）",
+        "time_known": true,
+        "time_type": "call_time",
         "eps_basis": null,
         "eps_estimate": null,
-        "eps_actual": null,
+        "eps_actual": 37.51,
         "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": null,
-        "revenue_currency": null,
-        "revenue_unit": null,
-        "eps_comparison_status": "pending",
-        "revenue_comparison_status": "pending",
-        "financial_judgment": "公告前事件；EPS／Revenue 共識尚未按 SIM-1.4 完成可追溯 PIT 欄位驗證，不填值。",
+        "revenue_actual": 4961.5,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "USD millions",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "已公布：GAAP diluted EPS $37.51；Total revenue USD 4961.5M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
-          "name": "Company-date listing cross-reference",
-          "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
-          "publisher": "TheStreet Pro / Earnings Whispers / StockTitan",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "日期與時段屬公開財報日曆彙整；本輪未逐一取得公司 IR 原始公告，需後續核實。",
+          "name": "AutoZone — SEC Form 8-K Exhibit 99.1, Q1 FY2027 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+          "publisher": "SEC EDGAR（AutoZone 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q1 FY2027 diluted EPS $37.51（GAAP）；Net sales $4,961.5M；Net income $615.8M（去年同期 EPS $31.04）；同店銷售 +4.0%。共識因來源分歧未採用（$35.14–$36.06）。",
           "secondary_refs": [
-            "https://pro.thestreet.com/earnings/week/2026-12-07",
-            "https://www.earningswhispers.com/calweek/20261207",
-            "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+            "https://stockanalysis.com/news/autozone-q1-fy2027-earnings-37-51-eps-revenue-4-96-billion/"
           ]
         },
         "consensus_source": null,
@@ -320,10 +416,15 @@
         "price_reaction_source": null,
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "us_listing_exchange": null,
+        "us_listing_exchange": "NYSE",
         "us_listing_ticker": "AZO",
-        "listing_evidence": null,
-        "eps_actual_basis": null,
+        "listing_evidence": {
+          "name": "AutoZone — 8-K Exhibit 99.1 (SEC EDGAR)",
+          "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+          "publisher": "SEC EDGAR",
+          "notes": "8-K 標註 (NYSE: AZO)，確認 NYSE 上市。"
+        },
+        "eps_actual_basis": "GAAP diluted EPS",
         "eps_estimate_basis": null,
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -333,35 +434,121 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q1 FY2027（12 週，截至 2026-11-21）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q1 FY2027（12 週，截至 2026-11-21）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AZO/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AZO/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Total revenue",
         "revenue_estimate_basis": null,
         "revenue_estimate_period": null,
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": null,
+        "event_time": "電話會議 10:00 ET（台灣 12/8 23:00）",
         "timezone": "Asia/Taipei",
-        "fiscal_year": null,
-        "fiscal_quarter": null,
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "fiscal_year": 2027,
+        "fiscal_quarter": "Q1",
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-08",
+        "revenue_actual_published_at": "2026-12-08",
+        "eps_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "revenue_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "eps_actual_source": {
+          "name": "AutoZone — SEC Form 8-K Exhibit 99.1, Q1 FY2027 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+          "publisher": "SEC EDGAR（AutoZone 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q1 FY2027 diluted EPS $37.51（GAAP）；Net sales $4,961.5M；Net income $615.8M（去年同期 EPS $31.04）；同店銷售 +4.0%。共識因來源分歧未採用（$35.14–$36.06）。",
+          "secondary_refs": [
+            "https://stockanalysis.com/news/autozone-q1-fy2027-earnings-37-51-eps-revenue-4-96-billion/"
+          ]
+        },
+        "revenue_actual_source": {
+          "name": "AutoZone — SEC Form 8-K Exhibit 99.1, Q1 FY2027 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+          "publisher": "SEC EDGAR（AutoZone 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q1 FY2027 diluted EPS $37.51（GAAP）；Net sales $4,961.5M；Net income $615.8M（去年同期 EPS $31.04）；同店銷售 +4.0%。共識因來源分歧未採用（$35.14–$36.06）。",
+          "secondary_refs": [
+            "https://stockanalysis.com/news/autozone-q1-fy2027-earnings-37-51-eps-revenue-4-96-billion/"
+          ]
+        }
       },
       {
         "id": "w50-snps-20261209",
@@ -369,39 +556,37 @@
         "company": "Synopsys, Inc.",
         "event_date": "2026-12-09",
         "session": "after_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：大型／重要上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": null,
-        "reporting_period": null,
-        "time_known": false,
-        "time_type": "date_only",
+        "industry": "EDA／晶片設計軟體",
+        "reporting_period": "Q4 FY2026",
+        "time_known": true,
+        "time_type": "call_time",
         "eps_basis": null,
         "eps_estimate": null,
-        "eps_actual": null,
+        "eps_actual": 0.84,
         "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": null,
-        "revenue_currency": null,
-        "revenue_unit": null,
-        "eps_comparison_status": "pending",
-        "revenue_comparison_status": "pending",
-        "financial_judgment": "公告前事件；EPS／Revenue 共識尚未按 SIM-1.4 完成可追溯 PIT 欄位驗證，不填值。",
+        "revenue_actual": 2612,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "USD millions",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "已公布：GAAP diluted EPS $0.84（non-GAAP EPS $4.42 另註）；Total revenue USD 2,612M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
-          "name": "Company-date listing cross-reference",
-          "url": "https://pro.thestreet.com/earnings/week/2026-12-07",
-          "publisher": "TheStreet Pro / Earnings Whispers / StockTitan",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "日期與時段屬公開財報日曆彙整；本輪未逐一取得公司 IR 原始公告，需後續核實。",
+          "name": "Synopsys — SEC Form 8-K Exhibit 99.1, Q4 and FY2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+          "publisher": "SEC EDGAR（Synopsys 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q4 FY2026 GAAP diluted EPS $0.84，non-GAAP EPS $4.42，Revenue $2,612M；FY2026 Revenue $9.774B、GAAP EPS $4.11、non-GAAP EPS $15.43。依 W49 RBRK 慣例，eps_actual 填 GAAP 值，non-GAAP 另註。",
           "secondary_refs": [
-            "https://pro.thestreet.com/earnings/week/2026-12-07",
-            "https://www.earningswhispers.com/calweek/20261207",
-            "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+            "https://www.seekingalpha.com/article/4922030-synopsys-snps-q4-2026-earnings-call-transcript"
           ]
         },
         "consensus_source": null,
@@ -409,10 +594,15 @@
         "price_reaction_source": null,
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "us_listing_exchange": null,
+        "us_listing_exchange": "Nasdaq",
         "us_listing_ticker": "SNPS",
-        "listing_evidence": null,
-        "eps_actual_basis": null,
+        "listing_evidence": {
+          "name": "Synopsys — 8-K Exhibit 99.1 (SEC EDGAR)",
+          "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+          "publisher": "SEC EDGAR",
+          "notes": "新聞稿標註 (Nasdaq: SNPS)，確認 Nasdaq 上市。"
+        },
+        "eps_actual_basis": "GAAP diluted EPS",
         "eps_estimate_basis": null,
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -422,35 +612,121 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q4 FY2026",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q4 FY2026",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/SNPS/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/SNPS/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Total revenue",
         "revenue_estimate_basis": null,
         "revenue_estimate_period": null,
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": null,
+        "event_time": "電話會議 17:00 ET（台灣 12/9 06:00）",
         "timezone": "Asia/Taipei",
-        "fiscal_year": null,
-        "fiscal_quarter": null,
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "fiscal_year": 2026,
+        "fiscal_quarter": "Q4",
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-08",
+        "revenue_actual_published_at": "2026-12-08",
+        "eps_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "revenue_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "eps_actual_source": {
+          "name": "Synopsys — SEC Form 8-K Exhibit 99.1, Q4 and FY2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+          "publisher": "SEC EDGAR（Synopsys 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q4 FY2026 GAAP diluted EPS $0.84，non-GAAP EPS $4.42，Revenue $2,612M；FY2026 Revenue $9.774B、GAAP EPS $4.11、non-GAAP EPS $15.43。依 W49 RBRK 慣例，eps_actual 填 GAAP 值，non-GAAP 另註。",
+          "secondary_refs": [
+            "https://www.seekingalpha.com/article/4922030-synopsys-snps-q4-2026-earnings-call-transcript"
+          ]
+        },
+        "revenue_actual_source": {
+          "name": "Synopsys — SEC Form 8-K Exhibit 99.1, Q4 and FY2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+          "publisher": "SEC EDGAR（Synopsys 8-K Exhibit 99.1）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1：Q4 FY2026 GAAP diluted EPS $0.84，non-GAAP EPS $4.42，Revenue $2,612M；FY2026 Revenue $9.774B、GAAP EPS $4.11、non-GAAP EPS $15.43。依 W49 RBRK 慣例，eps_actual 填 GAAP 值，non-GAAP 另註。",
+          "secondary_refs": [
+            "https://www.seekingalpha.com/article/4922030-synopsys-snps-q4-2026-earnings-call-transcript"
+          ]
+        }
       },
       {
         "id": "w50-casy-20261209",
@@ -458,39 +734,37 @@
         "company": "Casey's General Stores, Inc.",
         "event_date": "2026-12-09",
         "session": "after_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：大型／重要上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": null,
-        "reporting_period": null,
-        "time_known": false,
-        "time_type": "date_only",
+        "industry": "便利商店／加油站",
+        "reporting_period": "Q2 FY2027（截至 2026-10-31）",
+        "time_known": true,
+        "time_type": "call_time",
         "eps_basis": null,
         "eps_estimate": null,
-        "eps_actual": null,
+        "eps_actual": 5.95,
         "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": null,
-        "revenue_currency": null,
-        "revenue_unit": null,
-        "eps_comparison_status": "pending",
-        "revenue_comparison_status": "pending",
-        "financial_judgment": "公告前事件；EPS／Revenue 共識尚未按 SIM-1.4 完成可追溯 PIT 欄位驗證，不填值。",
+        "revenue_actual": 5879.075,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "USD millions",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "已公布：GAAP diluted EPS $5.95；Total revenue USD 5879.075M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
-          "name": "Company-date listing cross-reference",
-          "url": "https://pro.thestreet.com/earnings/week/2026-12-07",
-          "publisher": "TheStreet Pro / Earnings Whispers / StockTitan",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "日期與時段屬公開財報日曆彙整；本輪未逐一取得公司 IR 原始公告，需後續核實。",
+          "name": "Casey's — 8-K Exhibit 99.1, Q2 FY2027 results (via Business Wire)",
+          "url": "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+          "publisher": "Business Wire（Casey's 官方新聞稿轉載）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1 新聞稿：Q2 FY2027 diluted EPS $5.95（GAAP，+7.6%）；Total revenue $5,879.075M（+30.5%）；Net income $220.6M；EBITDA $435.7M；inside same-store sales +5.7%、fuel same-store gallons +0.7%。本輪未取得 SEC Archives 原文連結，來源為 Business Wire 官方稿轉載；8-K accession 未於本輪查核中取得，已如實註記。共識因來源分歧未採用（$5.73–$5.78）。",
           "secondary_refs": [
-            "https://pro.thestreet.com/earnings/week/2026-12-07",
-            "https://www.earningswhispers.com/calweek/20261207",
-            "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+            "https://uparow.com/t/earnings/xju65e7a/caseys-raises-annual-earnings-outlook-even-as-it-expects-to-sell-fewer-gallons"
           ]
         },
         "consensus_source": null,
@@ -498,10 +772,15 @@
         "price_reaction_source": null,
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "us_listing_exchange": null,
+        "us_listing_exchange": "Nasdaq",
         "us_listing_ticker": "CASY",
-        "listing_evidence": null,
-        "eps_actual_basis": null,
+        "listing_evidence": {
+          "name": "Casey's — Q2 FY2027 results (Business Wire)",
+          "url": "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+          "publisher": "Business Wire",
+          "notes": "新聞稿標註 Casey's shares trade on the Nasdaq，確認 Nasdaq 上市。"
+        },
+        "eps_actual_basis": "GAAP diluted EPS",
         "eps_estimate_basis": null,
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -511,35 +790,121 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q2 FY2027（截至 2026-10-31）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q2 FY2027（截至 2026-10-31）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/CASY/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/CASY/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Total revenue",
         "revenue_estimate_basis": null,
         "revenue_estimate_period": null,
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": null,
+        "event_time": "電話會議 07:30 CST（台灣 12/9 21:30）",
         "timezone": "Asia/Taipei",
-        "fiscal_year": null,
-        "fiscal_quarter": null,
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "fiscal_year": 2027,
+        "fiscal_quarter": "Q2",
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-08",
+        "revenue_actual_published_at": "2026-12-08",
+        "eps_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "revenue_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "eps_actual_source": {
+          "name": "Casey's — 8-K Exhibit 99.1, Q2 FY2027 results (via Business Wire)",
+          "url": "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+          "publisher": "Business Wire（Casey's 官方新聞稿轉載）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1 新聞稿：Q2 FY2027 diluted EPS $5.95（GAAP，+7.6%）；Total revenue $5,879.075M（+30.5%）；Net income $220.6M；EBITDA $435.7M；inside same-store sales +5.7%、fuel same-store gallons +0.7%。本輪未取得 SEC Archives 原文連結，來源為 Business Wire 官方稿轉載；8-K accession 未於本輪查核中取得，已如實註記。共識因來源分歧未採用（$5.73–$5.78）。",
+          "secondary_refs": [
+            "https://uparow.com/t/earnings/xju65e7a/caseys-raises-annual-earnings-outlook-even-as-it-expects-to-sell-fewer-gallons"
+          ]
+        },
+        "revenue_actual_source": {
+          "name": "Casey's — 8-K Exhibit 99.1, Q2 FY2027 results (via Business Wire)",
+          "url": "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+          "publisher": "Business Wire（Casey's 官方新聞稿轉載）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "8-K Exhibit 99.1 新聞稿：Q2 FY2027 diluted EPS $5.95（GAAP，+7.6%）；Total revenue $5,879.075M（+30.5%）；Net income $220.6M；EBITDA $435.7M；inside same-store sales +5.7%、fuel same-store gallons +0.7%。本輪未取得 SEC Archives 原文連結，來源為 Business Wire 官方稿轉載；8-K accession 未於本輪查核中取得，已如實註記。共識因來源分歧未採用（$5.73–$5.78）。",
+          "secondary_refs": [
+            "https://uparow.com/t/earnings/xju65e7a/caseys-raises-annual-earnings-outlook-even-as-it-expects-to-sell-fewer-gallons"
+          ]
+        }
       },
       {
         "id": "w50-lulu-20261209",
@@ -547,39 +912,37 @@
         "company": "lululemon athletica inc.",
         "event_date": "2026-12-09",
         "session": "after_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "TAC 5 星：大型／重要上市公司財報事件。",
         "importance_rating_source": "TAC internal major earnings assessment",
-        "industry": null,
-        "reporting_period": null,
-        "time_known": false,
-        "time_type": "date_only",
+        "industry": "運動服飾",
+        "reporting_period": "Q3 FY2026（截至 2026-11-01）",
+        "time_known": true,
+        "time_type": "call_time",
         "eps_basis": null,
         "eps_estimate": null,
-        "eps_actual": null,
+        "eps_actual": 1.74,
         "revenue_estimate": null,
-        "revenue_actual": null,
-        "eps_currency": null,
-        "revenue_currency": null,
-        "revenue_unit": null,
-        "eps_comparison_status": "pending",
-        "revenue_comparison_status": "pending",
-        "financial_judgment": "公告前事件；EPS／Revenue 共識尚未按 SIM-1.4 完成可追溯 PIT 欄位驗證，不填值。",
+        "revenue_actual": 2343.4,
+        "eps_currency": "USD",
+        "revenue_currency": "USD",
+        "revenue_unit": "USD millions",
+        "eps_comparison_status": null,
+        "revenue_comparison_status": null,
+        "financial_judgment": "已公布：GAAP diluted EPS $1.74；Total revenue USD 2343.4M。公告前市場共識未依 SIM-1.4 階梯取得可採用 PIT 值（四級來源皆 unreadable／unavailable），不判定 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
-          "name": "Company-date listing cross-reference",
-          "url": "https://pro.thestreet.com/earnings/week/2026-12-07",
-          "publisher": "TheStreet Pro / Earnings Whispers / StockTitan",
-          "published_at": null,
-          "observed_at": "2026-12-05T04:31:49+08:00",
-          "notes": "日期與時段屬公開財報日曆彙整；本輪未逐一取得公司 IR 原始公告，需後續核實。",
+          "name": "lululemon — 8-K (accession 0001397187-26-000149), Q3 FY2026 results",
+          "url": "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary",
+          "publisher": "Moby（8-K 財報摘要）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "Q3 FY2026 diluted EPS $1.74（GAAP，含 $0.56 關稅退稅及相關利息；不含退稅之 adjusted EPS $1.18）；Net revenue $2,343.4M（-9% YoY）。8-K accession 0001397187-26-000149 已確認，本輪未取得 SEC Archives Exhibit 99.1 原文連結，來源為 8-K 財報摘要；已如實註記。共識因 GAAP／adjusted 口徑混淆未採用（FactSet $1.01 adjusted、LSEG $1.11、Zacks $0.99）。",
           "secondary_refs": [
-            "https://pro.thestreet.com/earnings/week/2026-12-07",
-            "https://www.earningswhispers.com/calweek/20261207",
-            "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+            "https://stockanalysis.com/news/lulu-q3-fy2026-earnings-footwear-exit/"
           ]
         },
         "consensus_source": null,
@@ -587,10 +950,15 @@
         "price_reaction_source": null,
         "issuer_country": "United States",
         "us_exchange_listed": true,
-        "us_listing_exchange": null,
+        "us_listing_exchange": "Nasdaq",
         "us_listing_ticker": "LULU",
-        "listing_evidence": null,
-        "eps_actual_basis": null,
+        "listing_evidence": {
+          "name": "lululemon — Q3 FY2026 8-K (accession 0001397187-26-000149)",
+          "url": "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary",
+          "publisher": "Moby（8-K 摘要）",
+          "notes": "8-K 確認 Nasdaq Global Select Market 上市；本輪未取得 SEC Archives Exhibit 原文連結。"
+        },
+        "eps_actual_basis": "GAAP diluted EPS",
         "eps_estimate_basis": null,
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
@@ -600,35 +968,121 @@
         "legacy_revenue_consensus_source": null,
         "eps_actual_basis_code": null,
         "eps_estimate_basis_code": null,
-        "eps_actual_currency": null,
+        "eps_actual_currency": "USD",
         "eps_estimate_currency": null,
-        "eps_actual_period": null,
-        "revenue_actual_basis_code": null,
+        "eps_actual_period": "Q3 FY2026（截至 2026-11-01）",
+        "revenue_actual_basis_code": "reported_revenue",
         "revenue_estimate_basis_code": null,
-        "revenue_actual_currency": null,
+        "revenue_actual_currency": "USD",
         "revenue_estimate_currency": null,
-        "revenue_actual_period": null,
-        "revenue_actual_unit": null,
+        "revenue_actual_period": "Q3 FY2026（截至 2026-11-01）",
+        "revenue_actual_unit": "USD millions",
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/LULU/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/LULU/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
-        "revenue_actual_basis": null,
+        "revenue_actual_basis": "Total revenue",
         "revenue_estimate_basis": null,
         "revenue_estimate_period": null,
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
-        "event_time": null,
+        "event_time": "電話會議 16:30 ET（台灣 12/9 05:30）",
         "timezone": "Asia/Taipei",
-        "fiscal_year": null,
-        "fiscal_quarter": null,
-        "release_status": "upcoming",
-        "eps_actual_published_at": null,
-        "revenue_actual_published_at": null,
-        "eps_actual_observed_at": null,
-        "revenue_actual_observed_at": null,
-        "eps_actual_source": null,
-        "revenue_actual_source": null
+        "fiscal_year": 2026,
+        "fiscal_quarter": "Q3",
+        "release_status": "released",
+        "eps_actual_published_at": "2026-12-08",
+        "revenue_actual_published_at": "2026-12-08",
+        "eps_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "revenue_actual_observed_at": "2026-12-10T13:09:40+08:00",
+        "eps_actual_source": {
+          "name": "lululemon — 8-K (accession 0001397187-26-000149), Q3 FY2026 results",
+          "url": "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary",
+          "publisher": "Moby（8-K 財報摘要）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "Q3 FY2026 diluted EPS $1.74（GAAP，含 $0.56 關稅退稅及相關利息；不含退稅之 adjusted EPS $1.18）；Net revenue $2,343.4M（-9% YoY）。8-K accession 0001397187-26-000149 已確認，本輪未取得 SEC Archives Exhibit 99.1 原文連結，來源為 8-K 財報摘要；已如實註記。共識因 GAAP／adjusted 口徑混淆未採用（FactSet $1.01 adjusted、LSEG $1.11、Zacks $0.99）。",
+          "secondary_refs": [
+            "https://stockanalysis.com/news/lulu-q3-fy2026-earnings-footwear-exit/"
+          ]
+        },
+        "revenue_actual_source": {
+          "name": "lululemon — 8-K (accession 0001397187-26-000149), Q3 FY2026 results",
+          "url": "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary",
+          "publisher": "Moby（8-K 財報摘要）",
+          "published_at": "2026-12-08",
+          "observed_at": "2026-12-10T13:09:40+08:00",
+          "notes": "Q3 FY2026 diluted EPS $1.74（GAAP，含 $0.56 關稅退稅及相關利息；不含退稅之 adjusted EPS $1.18）；Net revenue $2,343.4M（-9% YoY）。8-K accession 0001397187-26-000149 已確認，本輪未取得 SEC Archives Exhibit 99.1 原文連結，來源為 8-K 財報摘要；已如實註記。共識因 GAAP／adjusted 口徑混淆未採用（FactSet $1.01 adjusted、LSEG $1.11、Zacks $0.99）。",
+          "secondary_refs": [
+            "https://stockanalysis.com/news/lulu-q3-fy2026-earnings-footwear-exit/"
+          ]
+        }
       },
       {
         "id": "w50-avgo-20261210",
@@ -699,8 +1153,74 @@
         "revenue_actual_period": null,
         "revenue_actual_unit": null,
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AVGO/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AVGO/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
         "revenue_actual_basis": null,
         "revenue_estimate_basis": null,
@@ -788,8 +1308,74 @@
         "revenue_actual_period": null,
         "revenue_actual_unit": null,
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/ADBE/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/ADBE/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
         "revenue_actual_basis": null,
         "revenue_estimate_basis": null,
@@ -877,8 +1463,74 @@
         "revenue_actual_period": null,
         "revenue_actual_unit": null,
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/CIEN/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/CIEN/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
         "revenue_actual_basis": null,
         "revenue_estimate_basis": null,
@@ -966,8 +1618,74 @@
         "revenue_actual_period": null,
         "revenue_actual_unit": null,
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/COST/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/COST/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
         "revenue_actual_basis": null,
         "revenue_estimate_basis": null,
@@ -1055,8 +1773,74 @@
         "revenue_actual_period": null,
         "revenue_actual_unit": null,
         "revenue_estimate_unit": null,
-        "eps_consensus_attempts": [],
-        "revenue_consensus_attempts": [],
+        "eps_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/PL/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
+        "revenue_consensus_attempts": [
+          {
+            "level": 1,
+            "provider": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/PL/analysis/",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "Yahoo Finance 域名本輪經 browser.open 驗證遭 domain policy 封鎖（以 TOL 頁實測），未取得可讀估計列。"
+          },
+          {
+            "level": 2,
+            "provider": "Investing.com",
+            "url": null,
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪未開啟：browser.open 對 investing.com 全域回覆 domain policy 封鎖（本日稍早同工具對 investing.com 各頁皆同），未取得該公司 earnings 頁可讀內容；不宣稱該來源無資料。"
+          },
+          {
+            "level": 3,
+            "provider": "LSEG I/B/E/S",
+            "url": "https://www.lseg.com/en/data-analytics/financial-data/company-data/estimates/",
+            "outcome": "unavailable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪開啟之公開產品頁僅為目錄說明，無公司／財報期間估計資料列或可查詢端點。"
+          },
+          {
+            "level": 4,
+            "provider": "FactSet Estimates",
+            "url": "https://www.factset.com/marketplace/catalog/product/factset-estimates-detail-consensus",
+            "outcome": "unreadable",
+            "observed_at": "2026-12-10T13:09:40+08:00",
+            "reason": "本輪頁面雖回應 200，但無可抽取文字內容，未取得公司／財報期間估計資料。"
+          }
+        ],
         "eps_estimate_period": null,
         "revenue_actual_basis": null,
         "revenue_estimate_basis": null,
@@ -1089,16 +1873,21 @@
         "https://www.bls.gov/schedule/news_release/prod2.htm",
         "https://www.dol.gov/newsroom/economicdata/prod2_12082026.pdf",
         "https://www.federalreserve.gov/newsevents/2026-December.htm",
-        "https://www.federalreserve.gov/newsevents.htm"
+        "https://www.federalreserve.gov/newsevents.htm",
+        "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+        "https://asia.nikkei.com/economy/japan-revises-q3-gdp-down-to-annualized-0.8-contraction",
+        "https://www.channelnewsasia.com/east-asia/japans-q3-gdp-contraction-widens-weak-exports-inventories-6618826",
+        "https://www.morningstar.com/economy/falling-gas-prices-seen-driving-november-cpi-down-core-inflation-remains-elevated",
+        "https://www.barrons.com/articles/november-cpi-inflation-gas-prices-fed-564a0097"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。 2026-12-08 本輪重新查核：BLS 12月官方日程仍列 12/8 08:30 ET 第三季 Productivity and Costs revised、12/10 08:30 ET 11月 CPI 與 Real Earnings；Fed 官方統計發布日曆另列 12/10 Z.1。原有日本 GDP、加拿大 BoC 日期／精確時間未取得本輪新的官方核實，維持待核實。數值型 forecast 仍不得以本輪查詢時間推估，未取得可靠公告前預期者維持 null。 2026-12-09 本輪再查：BLS 官方月曆及 Productivity 專頁確認 Q3 2026 revised 已於 12/8 08:30 ET 發布；DOL/BLS 原始 PDF 已公開，故原事件已非 upcoming，惟本輪未將 PDF 表格數值寫入 actual 欄位（需按現有 event actual 結構逐項解析後再寫），不得維持「尚未公布」敘述。Fed 官方 12 月日曆確認 12/9 14:00 ET FOMC meeting、14:30 ET press conference（台灣 12/10 03:00／03:30）；12/10 12:00 ET Z.1。CPI／Real Earnings 仍按 BLS 12/10 08:30 ET。日本 GDP 與加拿大 BoC 仍待各自官方來源核實。 2026-12-10T04:35:54+08:00 本輪更新：已讀取 BLS 12/8 第三季 Productivity and Costs 修正值原始發布稿，回填非農勞動生產力 +4.9%、單位勞動成本 -2.0%、實質時薪 +1.0%，並將事件改為 released；已讀取 Fed 12/9 FOMC 官方聲明，回填目標利率區間 4.00%–4.25%，事件改為 released。FOMC 記者會依官方日程已過預定時間，改列 released，並明確標示非數值事件 forecast 不適用。日本 GDP、加拿大 BoC 尚未取得本輪官方原始發布值，CPI 尚未到 12/10 08:30 ET（台灣 21:30）發布時點，維持待更新；不以推測填值。",
-      "forecast_available": 0,
-      "forecast_missing_numeric": 5,
+      "notes": "2026-12-05 週六獨立建立 W50，未複製 W49 事件。已查詢 BLS、Federal Reserve 與 Scotiabank 12月經濟日曆。建立 6 筆高重要性事件；美國生產力、CPI、FOMC 決策／記者會日期時間有官方來源；日本 GDP 與加拿大 BoC 時間仍需官方日程核實。所有數值 forecast 保持 null，非數值記者會 forecast_applicable=false／NOT_APPLICABLE。後續排程補足其他國家事件及市場預期。 2026-12-08 本輪重新查核：BLS 12月官方日程仍列 12/8 08:30 ET 第三季 Productivity and Costs revised、12/10 08:30 ET 11月 CPI 與 Real Earnings；Fed 官方統計發布日曆另列 12/10 Z.1。原有日本 GDP、加拿大 BoC 日期／精確時間未取得本輪新的官方核實，維持待核實。數值型 forecast 仍不得以本輪查詢時間推估，未取得可靠公告前預期者維持 null。 2026-12-09 本輪再查：BLS 官方月曆及 Productivity 專頁確認 Q3 2026 revised 已於 12/8 08:30 ET 發布；DOL/BLS 原始 PDF 已公開，故原事件已非 upcoming，惟本輪未將 PDF 表格數值寫入 actual 欄位（需按現有 event actual 結構逐項解析後再寫），不得維持「尚未公布」敘述。Fed 官方 12 月日曆確認 12/9 14:00 ET FOMC meeting、14:30 ET press conference（台灣 12/10 03:00／03:30）；12/10 12:00 ET Z.1。CPI／Real Earnings 仍按 BLS 12/10 08:30 ET。日本 GDP 與加拿大 BoC 仍待各自官方來源核實。 2026-12-10T04:35:54+08:00 本輪更新：已讀取 BLS 12/8 第三季 Productivity and Costs 修正值原始發布稿，回填非農勞動生產力 +4.9%、單位勞動成本 -2.0%、實質時薪 +1.0%，並將事件改為 released；已讀取 Fed 12/9 FOMC 官方聲明，回填目標利率區間 4.00%–4.25%，事件改為 released。FOMC 記者會依官方日程已過預定時間，改列 released，並明確標示非數值事件 forecast 不適用。日本 GDP、加拿大 BoC 尚未取得本輪官方原始發布值，CPI 尚未到 12/10 08:30 ET（台灣 21:30）發布時點，維持待更新；不以推測填值。\n\n2026-12-10 13:09 +08 使用者授權一次性 main 修復（Stage 3 PARTIAL 改善）：日本 Q3 GDP 修正值（內閣府第二次速報）與加拿大央行決策（BoC 官方新聞稿）由 upcoming（過期）改為 released 並填入 previous／forecast／actual；美國 11 月 CPI 補入 Dow Jones 共識 forecast，狀態維持 upcoming（發布時間為今晚 21:30 台北，實際值待次日 04:35 寫入者回填）；FOMC 決策／記者會、美國 Q3 生產力維持 released 不變。BLS 12 月公布時程已核對：本週 BLS 事件僅生產力（12/8）與 CPI（12/10）兩項，PPI 為 12/15（屬 W51），檔案無遺漏事件。檔案 status 維持 incomplete，因本週尚未結束（CPI 今晚、5 家財報待公布、共識未採用）。本次寫入為使用者 2026-12-10 13:02 明確授權之例外，逾越 STAGE_3_CALENDAR.md 唯 04:35 寫入者寫入之慣例，授權依據已記錄於 audit；後續增量更新仍歸 04:35 寫入者。",
+      "forecast_available": 3,
+      "forecast_missing_numeric": 2,
       "forecast_applicable": 5,
       "forecast_not_applicable": 1,
-      "actuals_pending": 3,
-      "released_events": 3,
-      "upcoming_events": 3
+      "actuals_pending": 1,
+      "released_events": 5,
+      "upcoming_events": 1
     },
     "earnings": {
       "status": "incomplete",
@@ -1106,22 +1895,22 @@
         "https://pro.thestreet.com/earnings/week/2026-12-07",
         "https://www.earningswhispers.com/calweek/20261207",
         "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026",
-        "https://theearningsmadness.com/calendar?week=2026-12-07"
+        "https://theearningsmadness.com/calendar?week=2026-12-07",
+        "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+        "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+        "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+        "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+        "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary"
       ],
-      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。 2026-12-08 本輪重新查核公開週財報清單：StockTitan／EarningsMadness 對 TOL、AZO、SNPS、CASY、LULU、AVGO、ADBE、CIEN、COST、PL 的週別與盤前／盤後分布提供交叉參考；惟彙整頁非公司 IR 原始公告，日期／時段仍須逐家公司 IR 核實。頁面顯示的 EPS 數字未視為 Yahoo Finance Average Estimate，也未視為具明確 data_as_of 的 PIT 共識；本輪未完成逐家公司、逐指標四級 First Available Wins，因此不寫入估值、selected source、attempt 或 snapshot，所有 10 家仍列 unresolved。 2026-12-09 本輪再查公開週曆：不同彙整源的覆蓋範圍及 EPS 數字存在差異，StockTitan/TheStreet/Earnings Whispers 僅作候選事件與日期參考，不作 Yahoo Average Estimate 或 PIT 共識證據。TOL、AZO、SNPS、CASY、LULU 等事件日期已到或已過，必須先逐筆核實公司 IR 正式發布及實際值，再判斷 release_status；本輪未完成逐公司 IR 與 Yahoo→Investing.com→LSEG→FactSet 的 EPS／Revenue 獨立階梯，故不改 estimate、actual、selected source、attempts 或 snapshots。 2026-12-10T04:35:54+08:00 本輪只完成週內事件狀態盤點，尚未逐家公司核實 IR 公告及 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 的 EPS／Revenue 獨立來源階梯；因此 10 家財報事件的 actual／estimate／attempt／snapshot 均不改寫，仍列待核實，不宣稱完成共識搜尋。",
+      "notes": "2026-12-05 週六獨立建立 W50，依 TheStreet Pro、Earnings Whispers、StockTitan 財報週曆建立 10 筆候選事件；來源明確指出部分日期為估計、非公司確認，且不同日曆對個別公司時段／日期有差異。尚未逐筆核對公司 IR 原始公告；EPS／Revenue 未完成 Yahoo Finance → Investing.com → LSEG I/B/E/S → FactSet 四級查找，故 estimate、selected source、data_as_of 均不填，所有 attempts 與 snapshots 保持空陣列。不得將第三方彙整數字當成 PIT consensus。 2026-12-08 本輪重新查核公開週財報清單：StockTitan／EarningsMadness 對 TOL、AZO、SNPS、CASY、LULU、AVGO、ADBE、CIEN、COST、PL 的週別與盤前／盤後分布提供交叉參考；惟彙整頁非公司 IR 原始公告，日期／時段仍須逐家公司 IR 核實。頁面顯示的 EPS 數字未視為 Yahoo Finance Average Estimate，也未視為具明確 data_as_of 的 PIT 共識；本輪未完成逐家公司、逐指標四級 First Available Wins，因此不寫入估值、selected source、attempt 或 snapshot，所有 10 家仍列 unresolved。 2026-12-09 本輪再查公開週曆：不同彙整源的覆蓋範圍及 EPS 數字存在差異，StockTitan/TheStreet/Earnings Whispers 僅作候選事件與日期參考，不作 Yahoo Average Estimate 或 PIT 共識證據。TOL、AZO、SNPS、CASY、LULU 等事件日期已到或已過，必須先逐筆核實公司 IR 正式發布及實際值，再判斷 release_status；本輪未完成逐公司 IR 與 Yahoo→Investing.com→LSEG→FactSet 的 EPS／Revenue 獨立階梯，故不改 estimate、actual、selected source、attempts 或 snapshots。 2026-12-10T04:35:54+08:00 本輪只完成週內事件狀態盤點，尚未逐家公司核實 IR 公告及 Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates 的 EPS／Revenue 獨立來源階梯；因此 10 家財報事件的 actual／estimate／attempt／snapshot 均不改寫，仍列待核實，不宣稱完成共識搜尋。\n\n2026-12-10 13:09 +08 使用者授權一次性 main 修復：TOL、AZO、SNPS、CASY、LULU 五家已依 issuer／SEC 官方財報更新為 released，並填入可由官方文件直接核實的 GAAP diluted EPS 與 reported Total revenue actuals：TOL Q4 FY2026 EPS $4.11／Revenue $3,634M；AZO Q1 FY2027 EPS $37.51／Revenue $4,961.5M；SNPS Q4 FY2026 EPS $0.84（GAAP；non-GAAP $4.42 另註）／Revenue $2,612M；CASY Q2 FY2027 EPS $5.95／Revenue $5,879.075M；LULU Q3 FY2026 EPS $1.74（GAAP；adjusted ex-refunds $1.18 另註）／Revenue $2,343.4M。每家公司 EPS／Revenue 各新增 4 級 attempts（本輪各 40 筆）：Yahoo Finance 域名遭 browser.open domain policy 封鎖（以 TOL 頁實測）；Investing.com 本輪未開啟（同工具對 investing.com 全域封鎖，level 2 URL 留空不猜）；LSEG I/B/E/S 公開產品頁無公司級估計資料列；FactSet 頁面無可抽取文字。EPS／Revenue 採用數均 0；各來源共識數字分歧（TOL $4.84–$4.90、AZO $35.14–$36.06、SNPS $3.74–$4.12、CASY $5.73–$5.78、LULU GAAP／adjusted 口徑混淆），依檔案規則不將第三方彙整數字當成 PIT consensus，不判定 Beat／Miss／Inline。CASY、LULU 兩家本輪未取得 SEC Archives Exhibit 99.1 原文連結（CASY 來源為 Business Wire 官方稿轉載，LULU 來源為 8-K 摘要，8-K accession 已確認），已於各事件如實註記。AVGO、ADBE、CIEN、COST、PL 五家仍 upcoming，attempts 同樣記錄四級失敗，pre-release 估計待次日 04:35 寫入者處理。",
       "consensus_adopted_eps": 0,
       "consensus_adopted_revenue": 0,
-      "attempts_completed_eps": 0,
-      "attempts_completed_revenue": 0,
+      "attempts_completed_eps": 40,
+      "attempts_completed_revenue": 40,
       "pre_release_estimates_complete": 0,
-      "actual_values_complete": 0,
+      "actual_values_complete": 5,
       "comparability_complete": 0,
       "unresolved_companies": [
-        "TOL",
-        "AZO",
-        "SNPS",
-        "CASY",
-        "LULU",
         "AVGO",
         "ADBE",
         "CIEN",
@@ -1379,82 +2168,174 @@
         "w50-us-fomc-202612",
         "w50-us-fomc-presser-202612"
       ]
+    },
+    {
+      "ts": "2026-12-10T13:09:40+08:00",
+      "action": "User-authorized one-off W50 fix on main (Stage 3 PARTIAL remediation)",
+      "report_date": "2026-12-10",
+      "reason": "W50 檔案 status incomplete：日本 Q3 GDP 與加拿大央行決策狀態過期為 upcoming、共識與實際值全空；5 家已公布財報（TOL、AZO、SNPS、CASY、LULU）仍標 upcoming 且無 actuals。使用者 2026-12-10 13:02 明確授權修 main 的 W50 行事曆。",
+      "source_refs": [
+        "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+        "https://asia.nikkei.com/economy/japan-revises-q3-gdp-down-to-annualized-0.8-contraction",
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html",
+        "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm",
+        "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+        "https://www.tradingview.com/news/business_wire:37e27c88d31fb:0-casey-s-announces-second-quarter-results/",
+        "https://moby.co/earnings/earnings-lululemon-athletica-inc-q3-2026-earnings-call-summary"
+      ],
+      "wr_attestations": [
+        {
+          "wr_version": 5.2,
+          "sha": "adb7283eab78d0039df69ab632c0b028b51484bc",
+          "note": "STAGE_3_CALENDAR.md：Stage 3 僅唯讀，週檔案唯 04:35 寫入者寫入；本次寫入為使用者 2026-12-10 13:02 明確授權之一次性例外，授權範圍僅限 data/calendar/weeks/2026-W50.json。"
+        },
+        {
+          "wr_version": "SIM-1.4",
+          "sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363",
+          "note": "財報共識 First Available Wins 1→4（Yahoo → Investing.com → LSEG I/B/E/S → FactSet）；本輪四級皆 unreadable／unavailable，採用數 0，不編造 PIT consensus。"
+        }
+      ],
+      "preservation_checks": [
+        {
+          "check": "week_id / week 範圍不變",
+          "result": "pass"
+        },
+        {
+          "check": "未新增／刪除事件，經濟 6 項、財報 10 項不變",
+          "result": "pass"
+        },
+        {
+          "check": "僅修正已核實欄位；無法核實者維持 null",
+          "result": "pass"
+        },
+        {
+          "check": "未更動 main 其他檔案",
+          "result": "pass"
+        }
+      ]
     }
   ],
   "last_update_audit": {
-    "at": "2026-12-10T04:35:54+08:00",
-    "action": "W50 daily calendar refresh; verified released economic events and earnings backlog",
-    "report_date": "2026-12-10",
-    "week": "2026-W50",
-    "before": {
-      "blob_sha": "f29cb9d876b65ce44c303c75b79cf553141e9752",
-      "economic_events": 6,
-      "earnings_events": 10
-    },
-    "after": {
-      "economic_events": 6,
-      "earnings_events": 10,
-      "economic_released": 3,
-      "economic_upcoming": 3,
-      "eps_attempts_added": 0,
-      "revenue_attempts_added": 0,
-      "eps_snapshots_added": 0,
-      "revenue_snapshots_added": 0,
-      "consensus_adopted_eps": 0,
-      "consensus_adopted_revenue": 0
-    },
-    "reason": "Verified and updated the BLS Q3 productivity revision and the Federal Reserve December FOMC decision using primary official releases. The FOMC press conference is marked as elapsed/non-numeric. Japan GDP and Bank of Canada outcomes were not independently verified in this pass; CPI had not yet reached its scheduled release time. No earnings estimate, actual, attempt, or PIT snapshot was fabricated; all ten earnings issuers remain unresolved pending issuer IR and per-metric source ladder work.",
-    "source_refs": [
-      "https://www.bls.gov/news.release/prod2.nr0.htm",
-      "https://www.bls.gov/schedule/news_release/prod2.htm",
-      "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
-      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
-      "https://www.bls.gov/schedule/news_release/cpi.htm"
+    "ts": "2026-12-10T13:09:40+08:00",
+    "source_report_date": "2026-12-10",
+    "status": "incomplete",
+    "economic_events": 6,
+    "earnings_events": 10,
+    "events_updated": [
+      "w50-jp-gdp-q3-2026",
+      "w50-us-cpi-202611",
+      "w50-ca-boc-202612",
+      "TOL",
+      "AZO",
+      "SNPS",
+      "CASY",
+      "LULU"
     ],
-    "wr_attestations": {
-      "read_completed_at": "2026-12-10T04:35:54+08:00",
-      "main_wr": {
-        "path": "TAC_WORK_RULES.md",
-        "version": "5.20",
-        "blob_sha": "adb7283eab78d0039df69ab632c0b028b51484bc"
+    "events_unchanged": [
+      "w50-us-productivity-q3-2026",
+      "w50-us-fomc-202612",
+      "w50-us-fomc-presser-202612",
+      "AVGO",
+      "ADBE",
+      "CIEN",
+      "COST",
+      "PL"
+    ],
+    "audit_trail": [
+      {
+        "event_id": "w50-jp-gdp-q3-2026",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "Cabinet Office second preliminary via Nikkei Asia"
       },
-      "sim_wr": {
-        "path": "simulation-lab/TAC_WORK_RULES_SIM.md",
-        "version": "SIM-1.4",
-        "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+      {
+        "event_id": "w50-jp-gdp-q3-2026",
+        "field": "actual",
+        "old_value": null,
+        "new_value": "實質 GDP 季減 0.2%、年化 -0.8%（修正值）",
+        "source": "Cabinet Office second preliminary via Nikkei Asia"
       },
-      "calendar_schema_reference": {
-        "path": "production/contracts/DATA_SCHEMA.md",
-        "version": "1.3",
-        "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a",
-        "dedicated_calendar_schema_found": false
+      {
+        "event_id": "w50-ca-boc-202612",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "Bank of Canada press release 2026-12-09"
       },
-      "stage3_calendar_wr": {
-        "path": "production/stages/STAGE_3_CALENDAR.md",
-        "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
+      {
+        "event_id": "w50-ca-boc-202612",
+        "field": "actual",
+        "old_value": null,
+        "new_value": "升息 25bps 至 2.75%",
+        "source": "Bank of Canada press release 2026-12-09"
       },
-      "source_policy": {
-        "path": "production/contracts/SOURCE_POLICY.md",
-        "version": "1.2",
-        "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
+      {
+        "event_id": "w50-us-cpi-202611",
+        "field": "forecast",
+        "old_value": null,
+        "new_value": "Dow Jones 共識：整體 -0.1% MoM／+3.7% YoY；核心 +2.9% YoY",
+        "source": "Dow Jones consensus via Morningstar"
       },
-      "source_lists_reviewed": [
-        "W50 coverage.economic.source_refs",
-        "W50 coverage.earnings.source_refs",
-        "event-level source and secondary_refs"
-      ],
-      "rule_resolution": "Main TAC_WORK_RULES.md 5.20 is authoritative for the sole writer and JSON boundary. SIM-1.4 First Available Wins: Yahoo Finance Average Estimate → Investing.com → LSEG I/B/E/S → FactSet Estimates; EPS and Revenue are independent."
-    },
-    "preservation_checks": {
-      "schema_version_unchanged": true,
-      "event_ids_unique": true,
-      "week_dates_correct": true,
-      "legacy_fields_preserved": true,
-      "attempts_not_fabricated": true,
-      "snapshots_not_fabricated": true
-    },
-    "files_modified": [
-      "data/calendar/weeks/2026-W50.json"
-    ]
+      {
+        "event_id": "TOL",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "Toll Brothers Q4 FY2026 results (GlobeNewswire)"
+      },
+      {
+        "event_id": "AZO",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "AutoZone 8-K Exhibit 99.1 (SEC EDGAR)"
+      },
+      {
+        "event_id": "SNPS",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "Synopsys 8-K Exhibit 99.1 (SEC EDGAR)"
+      },
+      {
+        "event_id": "CASY",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "Casey's 8-K Exhibit 99.1 via Business Wire"
+      },
+      {
+        "event_id": "LULU",
+        "field": "status",
+        "old_value": "upcoming",
+        "new_value": "released",
+        "source": "lululemon 8-K (accession 0001397187-26-000149)"
+      }
+    ],
+    "incomplete_items": [
+      {
+        "item": "美國 11 月 CPI 實際值",
+        "reason": "發布時間為 2026-12-10 21:30 台北，尚未發布"
+      },
+      {
+        "item": "AVGO、ADBE、CIEN、COST、PL 財報 actuals",
+        "reason": "尚未公布（12/10–12/11）"
+      },
+      {
+        "item": "全部 10 家財報 EPS／Revenue PIT consensus",
+        "reason": "四級來源本輪皆 unreadable／unavailable；各來源共識數字分歧，依檔案規則不採用第三方彙整數字"
+      },
+      {
+        "item": "CASY、LULU 的 SEC Archives Exhibit 99.1 原文連結",
+        "reason": "本輪未取得，已於各事件如實註記，actuals 來自 Business Wire 官方稿／8-K 摘要"
+      },
+      {
+        "item": "檔案 status",
+        "reason": "本週尚未結束；維持 incomplete 為正確狀態"
+      }
+    ],
+    "notes": "使用者授權一次性 main 修復。經濟事件 5/6 已公布且具 actuals，僅 CPI 待今晚發布；財報 5/10 已公布且具 actuals，5/10 待公布。無法核實者維持 null，未編造任何數值。"
   }
 }
