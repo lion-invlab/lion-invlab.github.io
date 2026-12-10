@@ -8,6 +8,7 @@ on:
       - "cfd-dashboard/**"
       - "history/**"
       - "research/**"
+      - "data/tac-chart2/**"
       - "interactive-charts/**"
       - "preview/main/**"
       - "index.html"
