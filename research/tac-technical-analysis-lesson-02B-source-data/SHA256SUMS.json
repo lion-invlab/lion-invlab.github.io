@@ -1,0 +1,17 @@
+{
+  "AAPL-2018-rising-wedge.csv": "2eb0685b661a898685e4dbbcf387c14dae059e24c4b4c41d8535acaa16d26bd8",
+  "META-2023-breakaway-gap.csv": "87e796b9254c60b46325f1748ad1e052330951dd54e2ff4506f31dbafbd0ba27",
+  "NVDA-2023-bull-flag.csv": "6e2a14b1dd11522dee8efc72e6022f2e072961bfd6dc0eb8e0ea60e78511c083",
+  "SPX-2000-double-top.csv": "a150dace8ef03d5b42b5d0faa8ae67d92b3d507c878412113919548cde1d70c2",
+  "SPX-2002-double-bottom.csv": "d0caa271975d3d5883a1de5446875a49eb5f05a4cbfdf3ba4453d55c496a25f3",
+  "SPX-2009-inverse-head-shoulders.csv": "a7c1e3fbb2d934fd01a6f72ffcf4ba611a71141fc45dcba82059a0c29fc9b898",
+  "SPX-2018-false-breakdown.csv": "d4cf539cbf9e74d65186f4280639d2c8f624f711647c6ad48259af0e476f9db8",
+  "SPY-2019-ascending-triangle.csv": "49905ff251c90f7bedac2d104d79c4a20128ce8eab95c912aa53b6f2bb6783fb",
+  "raw-AAPL-2018-yahoo.csv": "286e7b47937a49a1afee8306811f94bf85ed138442ac629fedc70e527bc31972",
+  "raw-META-2022-2023-yahoo.csv": "70cc64f48d0ffcf33ecaedcf807e18b5d56ad99e679b6de2942fa4480af42236",
+  "raw-NVDA-2023-yahoo.csv": "0ff786e9d42be7b8a4dc5287fa50f29a6d61529241c8208ac33b91588163c700",
+  "raw-NVDA-2024-yahoo.csv": "86ad48dbd6d54f5025f13ac8af2e53a18c6b6d3173579082b8d398c081955b32",
+  "raw-SPX-1999-2010-yahoo.csv": "93a2b69887e16583fcccd9f56b7c99176ccfa93b32ce5a02ab2f9a38db19cc28",
+  "raw-SPX-2018-2020-yahoo.csv": "fc78e19dc305e5d0cac80dda4c6a03c2fa15b24ee4727a369d18e228fe034930",
+  "raw-SPY-1999-2019-yahoo.csv": "9cb5a11dbbc9958928555c32b4163f96461d251a14369247db37de2099c95e90"
+}
