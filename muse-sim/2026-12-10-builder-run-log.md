@@ -230,3 +230,23 @@
   4. 外匯收盤價僅顯示至小數 2 位（見上）。
   5. 五大指數關鍵價位顯示「數值待核實；本次不提供支撐／中樞／壓力數值」：輸入 `key_levels` 為空（模擬未做 live OHLC 擷取），Builder 依 fail-closed 設計不沿用母版舊數值。
 - Stage 5 狀態：**PASS**（Builder 以 honest 輸入執行成功，自身 QA 綠燈：review_ready true；上述缺口已明確記錄，屬下一階段 Stage 4 補齊範圍）。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，不再手動修補，以 Builder 版為準。
+
+## Run 10 — 補齊 Run 9 五項缺口後重跑（2026-12-10 12:46–12:47 台北）
+
+- 依據：使用者 2026-12-10 說「補齊再繼續」；Builder 執行沿用使用者 12:30 台北明確同意的範圍（本地測試倉庫執行未修改 Builder 驗證 honest 輸入、產出 Builder 版審核 HTML；不含修改 Builder、修改 main、發布或寫入 preview/main、history、index.html）。
+- Builder：未修改，執行前以 `git hash-object` 再驗 blob SHA `d0c2ff24bae277ef78782aa2d98cd3622b1fd325`（與 `production/config/builder-approval.json` 登記一致；核准本身僅綁定 Run TAC-2026-12-02 的 Stage 5，本次不主張該 SHA 對 MUSE 模擬有效）。母版 `ff051c…`。Harness 為 main 的 depth-1 clone（HEAD `4bf4835`），Python 3.12.3 + bs4 4.15.0 + lxml，`--candidate-test-output`。
+- 輸入補齊（皆改輸入、不動 Builder 程式、不手動修補產出）：
+  1. `market_comments` 五組：editorial.json 新增 sectors／bonds／fx／energy／metals（皆取自已驗證 12/09 收盤值；能源／金屬文字刻意不寫合約代碼與月份，以免觸發 Builder 商品稽核「合約標籤不得外洩至來源細節以外」）；adapter 改為全數傳遞並逐組驗證。
+  2. 核心 callout：editorial.json 新增 `core_observation_points` 5 則（第一｜資料紀律～第五｜操作原則）。首次嘗試以 5 個 points 執行時 Builder 報錯 `weekday core observation requires 4 follow-up points; found 5`——母版 callout 共 5 個 `<b>` 槽位，第一個為標題槽，僅接受 4 個跟隨要點。已改為第一則作 heading＋lead text、其餘四則作 points 後重跑通過。
+  3. `sector_sources`：adapter 改以已驗證 observations 覆寫，11/11 為 www.investing.com Historical Data 連結、data_date 2026-12-09、VERIFIED（母版範本原為 2026-11-25、PENDING，多為 hk 連結）。
+  4. 外匯精度：adapter 的 `fmt_close` 一律取 2 位小數，而 Builder 原樣渲染 display，故完整精度被吃掉；新增 `fmt_display`，僅在收盤值確實帶有 2 位以上小數時保留完整精度（104.314／33.014／1.0889／1.3053／0.6603／161.03）。附帶修正白銀顯示 46.92 → 已驗證的 46.925（同為 `fmt_close` 造成；display 須等於 history_close 才能通過 Builder 商品稽核）。
+  5. 關鍵價位：未補齊。已驗證讀值僅有道瓊與標普 500 的 12/09 OHLC，Nasdaq／Russell 2000／SOX 的 OHLC 未曾記錄在案；Builder 的 `--key-levels-live` 信封要求五項齊全，缺項會 fail-closed，局部信封不可用，樞紐點數值不得憑空捏造。解鎖方式：以真實瀏覽器重讀 Nasdaq／Russell 2000（另補 SOX HK）Historical Data 的 12/09 OHLC 列，再以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算並標示為「由 12/09 OHLC 計算」。
+- 輸入：以 `builder-adapter.py` 正式重新產生（honest，無 `--diagnostic`），adapter log 唯一剩餘缺口為 key_levels；與 Run 9 輸入逐值比對，差異僅限上述四項修正（market_comments 新增五組、core points 0→4、sector_sources 覆寫、FX／白銀精度），其餘數值、連結、時間戳全部相同。`review_ready_blockers: []`，無 DIAGNOSTIC 字串。
+- 結果：**成功，exit 0**。產出 375,600 bytes。回執：`builder_sha d0c2ff24…`、`master_sha ff051c…`、`fixture_sha 9a2e2b21…`、17 個 section 全數更新、`review_ready: true`、行事曆 main 4bf4835／W50 blob `32b17d71…`（READ_ONLY）。
+- 產出驗證（BeautifulSoup，DOM／結構／數值／連結檢查）：
+  - 5 則「📌 觀察」段落全數覆寫為 12/09 實際值；「10/27」僅剩 1 處 CSS 註解（`/* 2026/10/27：美債表格欄位統一… */`，非可見內容）；Coca-Cola／UPS 10/27 字句已消失；核心 callout 五則要點全數為新文字。
+  - 板塊「原始來源」11/11 為 2026-12-09、www 連結；「2026-11-25」出現 0 次（Run 9 為 11 次）。
+  - 外匯收盤價完整精度在場（104.314／33.014／1.0889／1.3053／0.6603／161.03），白銀 46.925 在場；44 項 display 值、15 則新聞標題全數在場；無 DIAGNOSTIC 字串。
+  - 連結核對：**44/44 品項名稱皆為可點擊連結**（重新核對；17 全球指數、11 板塊、3 美債、6 外匯、4 能源／金屬皆連至 Investing.com 對應報價頁；Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數 https）。
+  - 「待核實」共 78 處，與 Run 9 相同，全在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處；關鍵價位仍顯示「數值待核實」（見上第 5 點）。
+- Stage 5 狀態：**PASS（不變）**。整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。手動版 review.html 已落後，以 Builder 版為準。Builder 版未做真實瀏覽器視覺回歸（僅 DOM／結構／數值／連結檢查）。

@@ -23,9 +23,18 @@ HONESTY RULES (this script's contract):
   in market observations (HK re-read done 2026-12-10, live browser; Stage 4
   item 7 resolved, see MUSE_SIM_NOTES §12). WTI contract code is (OIL) per
   HK page label, not CLF7 (www-page code).
-- --diagnostic fills already-recorded blockers with clearly labelled
-  DIAGNOSTIC-PLACEHOLDER values ONLY to reveal the NEXT Builder error.
-  Diagnostic output must never be committed as a real fixture.
+- Stage 4 gap-fill (2026-12-10, Run 10): market_comments now carries the five
+  group observations (sectors/bonds/fx/energy/metals, editorial strings from
+  verified 2026-12-09 closes); core_observation carries the five
+  core_observation_points from editorial (weekday mother has five native
+  callout slots = heading + 4 follow-up points; empty points left the 10/27
+  mother sample in place, and 5 points fails the Builder's slot count);
+  sector_sources is overwritten from verified observations (data_date
+  2026-12-09, www Historical Data URLs); FX and silver displays keep full
+  verified precision (fmt_precise) instead of fmt_close's 2 decimals.
+  key_levels stays {}: Nasdaq/Russell Dec-09 OHLC was never captured in the
+  verified reads, and the Builder's --key-levels-live envelope requires all
+  five rows; a partial envelope would fail closed, so nothing is fabricated.
 
 Usage:
   python3 adapt_muse.py [--diagnostic] <main_commit_sha> <out.json>
@@ -80,6 +89,27 @@ def fmt_close(v):
     if isinstance(v, str):
         return v
     return f"{v:,.2f}"
+
+
+def fmt_precise(v):
+    """Full verified precision (up to 4 decimals, trailing zeros stripped).
+
+    The Builder renders FX/metals `display` verbatim, so fmt_close's 2-decimal
+    rounding silently dropped verified precision (USD/TWD 33.014 -> 33.01,
+    EUR/USD 1.0889 -> 1.09, silver 46.925 -> 46.92). Use only where the
+    verified close genuinely carries more than 2 decimals."""
+    if isinstance(v, str):
+        return v
+    return f"{v:.4f}".rstrip("0").rstrip(".")
+
+
+def fmt_display(v):
+    """fmt_close, except values with genuine sub-cent precision keep it."""
+    if isinstance(v, str):
+        return v
+    if abs(v * 100 - round(v * 100)) > 1e-9:
+        return fmt_precise(v)
+    return fmt_close(v)
 
 
 def split_label(text):
@@ -206,11 +236,31 @@ def build(diagnostic=False):
     obs_label, obs_text = split_label(ed["observations"])
     d["observation"] = {"heading": obs_label or "盤面觀察重點", "text": obs_text, "points": []}
     out_label, out_text = split_label(ed["outlook"])
-    d["core_observation"] = {"heading": out_label or "接下來怎麼看", "text": out_text, "points": []}
-    log.append("ADAPTER JUDGEMENT: outlook repurposed as core_observation (no new words added)")
+    points = ed.get("core_observation_points", [])
+    if len(points) != 5 or any(not p.get("label") or not p.get("text") for p in points):
+        log.append(f"GAP: core_observation_points has {len(points)} valid entries, expected 5 (label+text each)")
+        points = []
+    # Builder mapping (verified Run 10): the weekday mother callout has FIVE <b>
+    # slots total; the FIRST is the heading slot (replaced by heading + "：") and
+    # its following text is the lead text, so only FOUR follow-up points are
+    # accepted (bold_slots[1:]). Editorial keeps all five blocks; the first
+    # (第一｜資料紀律) becomes heading + lead text, the other four are points.
+    d["core_observation"] = {
+        "heading": points[0]["label"] if points else (out_label or "接下來怎麼看"),
+        "text": points[0]["text"] if points else out_text,
+        "points": [{"label": p["label"], "text": p["text"]} for p in points[1:]]} if points else {
+        "heading": out_label or "接下來怎麼看", "text": out_text, "points": []}
+    log.append("ADAPTER JUDGEMENT: core_observation built from editorial core_observation_points "
+               "(first block = heading + lead text, other four = follow-up points); outlook text is "
+               "superseded by these five blocks (CPI warning retained in points 2 and 5)")
 
-    # ---- market_comments: Stage 4 editorial text (US/Asia/Europe, from verified closes) ----
-    d["market_comments"] = {"global_markets": ed.get("market_comments", {}).get("global_markets", [])}
+    # ---- market_comments: Stage 4 editorial text (US/Asia/Europe + 5 groups) ----
+    mc = ed.get("market_comments", {})
+    d["market_comments"] = {"global_markets": mc.get("global_markets", [])}
+    for group_key in ["sectors", "bonds", "fx", "energy", "metals"]:
+        d["market_comments"][group_key] = mc.get(group_key, "")
+        if not d["market_comments"][group_key]:
+            log.append(f"GAP: market_comments.{group_key} missing in MUSE editorial (left empty, mother sample survives)")
     if len(d["market_comments"]["global_markets"]) != 3:
         log.append(f"GAP: market_comments.global_markets has {len(d['market_comments']['global_markets'])} entries, expected 3 (US/Asia/Europe)")
     if diagnostic:
@@ -258,6 +308,22 @@ def build(diagnostic=False):
     for t in ["XLB", "XLI", "XLK", "XLE", "XLRE", "XLU", "XLF", "XLC", "XLY", "XLP", "XLV"]:
         d["sectors"][t] = fmt_change(items[t]["change_pct"])
 
+    # ---- sector_sources: overwrite the stale mother-template rows (data_date
+    # 2026-11-25, PENDING, mostly hk URLs) with verified 2026-12-09 evidence.
+    # Sector ETFs were read on www.investing.com Historical Data pages. ----
+    d["sector_sources"] = {}
+    for t in ["XLB", "XLI", "XLK", "XLE", "XLRE", "XLU", "XLF", "XLC", "XLY", "XLP", "XLV"]:
+        it = items[t]
+        d["sector_sources"][t] = {
+            "name": "Investing.com｜SPDR Select Sector ETF historical data",
+            "url": it["source_url"], "data_date": "2026-12-09",
+            "quote_type": "ETF_daily_close", "verification_status": "VERIFIED",
+            "source_role": "PRIMARY", "instrument_identity": t,
+            "source_page_fetched": True,
+            "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."}
+    log.append("SECTOR_SOURCES: overwritten from verified observations (data_date 2026-12-09, www Historical Data URLs, VERIFIED); "
+               "mother-template rows were 2026-11-25 PENDING")
+
     # ---- bonds (3) ----
     for key in ["2年期美債殖利率", "10年期美債殖利率", "30年期美債殖利率"]:
         it = items[key]
@@ -283,7 +349,7 @@ def build(diagnostic=False):
     for key in ["美元指數", "美元／新台幣", "歐元／美元", "英鎊／美元", "澳幣／美元", "美元／日圓"]:
         it = items[key]
         qt = "provider_index_reference_series" if key == "美元指數" else "spot_daily_close"
-        d["fx"][key] = {"display": fmt_close(it["close"]),
+        d["fx"][key] = {"display": fmt_display(it["close"]),
                         "change_display": fmt_change(it["change_pct"]),
                         "source": {"name": f"Investing.com｜{key}歷史資料",
                                    "url": it["source_url"], "data_date": "2026-12-09",
@@ -291,10 +357,12 @@ def build(diagnostic=False):
                                    "instrument_identity": FX_IDENTITY[key],
                                    "source_page_fetched": True,
                                    "close_value": it["close"], "daily_change_percent": it["change_pct"],
-                                   "history_close": fmt_close(it["close"]),
+                                   "history_close": fmt_display(it["close"]),
                                    "history_change": fmt_change(it["change_pct"]),
                                    "source_role": "PRIMARY",
                                    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
+    log.append("FX: display keeps full verified precision (104.314 / 33.014 / 1.0889 / 1.3053 / 0.6603 / 161.03); "
+               "Builder renders display verbatim, so fmt_close's 2 decimals were the loss")
     log.append("FX: 美元指數 keeps MUSE DX-futures URL (us-dollar-index); official used DXY spot (usdollar) — 口徑 note retained")
 
     # ---- energy / metals ----
@@ -327,7 +395,7 @@ def build(diagnostic=False):
         if diagnostic and url.startswith("https://www.investing.com/"):
             url = url.replace("https://www.investing.com/", "https://hk.investing.com/", 1)
             log.append(f"DIAGNOSTIC: {key} URL www->hk rewritten WITHOUT re-reading the HK page (values were read on www)")
-        d["metals"][key] = {"display": fmt_close(it["close"]),
+        d["metals"][key] = {"display": fmt_display(it["close"]),
                             "change_display": fmt_change(it["change_pct"]),
                             "instrument_url": url,
                             "display_name": disp_name, "contract_label": contract,
@@ -338,10 +406,12 @@ def build(diagnostic=False):
                                        "instrument_identity": disp_name,
                                        "source_page_fetched": True,
                                        "close_value": it["close"], "daily_change_percent": it["change_pct"],
-                                       "history_close": fmt_close(it["close"]),
+                                       "history_close": fmt_display(it["close"]),
                                        "history_change": fmt_change(it["change_pct"]),
                                        "source_role": "PRIMARY",
                                        "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"}}
+    log.append("METALS: silver display keeps full verified precision 46.925 (was fmt_close 46.92); "
+               "gold stays 3,847.50; display must equal history_close for the Builder commodity audit")
     log.append("CONTRACTS: contract_label built from MUSE-verified code+month (OIL Jan 27 per HK page label, CLF7 was www code / LCOG7 Feb 27 / GCG7 Feb 27 / SIH7 Mar 27)")
 
     # ---- risk ----
@@ -425,7 +495,18 @@ def build(diagnostic=False):
 
     d["calendar"] = {}
     d["earnings"] = {}
+    # key_levels stays {} (gap 5, NOT fixed): the Builder's --key-levels-live
+    # envelope requires all five indices (dow/sp500/nasdaq/sox/russell2000) with
+    # Dec-09 OHLC, and the verified reads captured OHLC only for Dow and S&P 500
+    # (see market-observations.json: Nasdaq/Russell/SOX have close only).
+    # A partial envelope fails closed; pivot levels must not be invented.
+    # Unblocker: one live-browser re-read of the Nasdaq / Russell 2000
+    # Historical Data Dec-09 rows (OHLC), plus SOX HK OHLC, then build the
+    # envelope with the standard pivot formula P=(H+L+C)/3, S1=2P-H, R1=2P-L,
+    # S2=P-(H-L), R2=P+(H-L), labelled as calculated from Dec-09 OHLC.
     d["key_levels"] = {}
+    log.append("KEY_LEVELS: left empty (gap 5 remains) — Nasdaq/Russell Dec-09 OHLC never captured; "
+               "envelope requires all five rows, no partial/fabricated levels")
     # HK re-read done 2026-12-10 (live browser): energy/metals instrument URLs are
     # now hk.investing.com links taken from market observations. review_ready still
     # depends on the Builder actually running (pending_items: builder-not-run).
@@ -434,6 +515,13 @@ def build(diagnostic=False):
         remaining_gaps.append("sentiment")
     if len(d["market_comments"]["global_markets"]) != 3:
         remaining_gaps.append("market_comments")
+    for group_key in ["sectors", "bonds", "fx", "energy", "metals"]:
+        if not d["market_comments"].get(group_key):
+            remaining_gaps.append(f"market_comments.{group_key}")
+    if len(d["core_observation"].get("points", [])) != 4:
+        remaining_gaps.append("core_observation.points (mother callout = heading + 4 follow-up points)")
+    if not d["key_levels"]:
+        remaining_gaps.append("key_levels (Nasdaq/Russell OHLC not captured)")
     for key in d["market_analysis"]:
         if not d["market_analysis"][key]["sources"]:
             remaining_gaps.append(f"market_analysis.{key}.sources")

@@ -200,3 +200,16 @@ MUSE 分支是從 main 建立的，因此以下 Work Rule 原本就已在分支�
 - Builder 版輸出缺口（已記入 qa.json gaps，未手動修補）：(1) 5 則母版樣本「📌 觀察 10/27」段落未被覆寫（產業／美債／匯率／原油／貴金屬），因 MUSE `market_comments` 僅有 global_markets 三則；樣本數字與 12/09 實際值矛盾；(2) 市場分析 view 區一則母版樣本 callout 提及 10/27（Coca-Cola／UPS）；(3) 板塊來源日期 2026-11-25（見上）；(4) 外匯收盤價僅顯示至小數 2 位（完整精度未出現在 HTML 中）；(5) 五大指數關鍵價位顯示「數值待核實」（輸入 `key_levels` 為空，模擬未做 live OHLC 擷取，Builder fail-closed）。「待核實」共 78 處皆在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處。
 - 數值：44 項收盤／漲跌幅皆正確渲染（外匯精度除外）；11 項板塊漲跌幅正確；15 則新聞標題全在；FedWatch 為 pending 呈現＋完整分布 28.5%／71.5%／0%；合約標籤 LCOG7／GCG7／SIH7 在場，WTI 為 (OIL)（CLF7 為 www 頁代碼）。
 - main 未動，`index.html` SHA 仍為 `86fba1…`。下一步只剩 Stage 3（W50 incomplete，須動 main 行事曆資料庫或 04:35 更新排程，需使用者另外決定）。
+
+## 14. 補齊 Run 9 五項缺口並重跑 Builder（Run 10，2026-12-10，僅 MUSE 分支）
+
+- 依據：使用者 2026-12-10 說「補齊再繼續」；Builder 執行沿用 12:30 明確同意的範圍（未修改 Builder、本地測試倉庫、產出 Builder 版審核 HTML；不含修改 Builder、修改 main、發布或寫入 preview/main、history、index.html）。
+- 補齊方式皆為改輸入、不動 Builder 程式、不手動修補產出：
+  1. 市場觀察五組：editorial.json 新增 `market_comments.sectors`／`bonds`／`fx`／`energy`／`metals`（皆取自已驗證 12/09 收盤值）；能源／金屬文字刻意不寫合約代碼與月份，以免觸發 Builder 商品稽核。5 則母版樣本「📌 觀察 10/27」段落全數覆寫，「10/27」僅剩 1 處 CSS 註解。
+  2. 核心 callout：editorial.json 新增 `core_observation_points` 5 則。首次以 5 個 points 執行時 Builder 報錯（母版 callout 共 5 個 `<b>` 槽位，第一個為標題槽，僅接受 4 個跟隨要點）；改為第一則作 heading＋lead text、其餘四則作 points 後通過。Coca-Cola／UPS 10/27 字句已消失。
+  3. 板塊來源：adapter 改以已驗證 observations 覆寫 `sector_sources`，11/11 為 www Historical Data 連結、data_date 2026-12-09、VERIFIED；「2026-11-25」出現 0 次。
+  4. 外匯精度：adapter 的 `fmt_close` 一律取 2 位小數是精度遺失的原因（Builder 原樣渲染 display）；新增 `fmt_display` 保留已驗證精度（104.314／33.014／1.0889／1.3053／0.6603／161.03）。附帶修正白銀 46.92 → 46.925。
+  5. 關鍵價位：未補齊。僅道瓊與標普 500 有已驗證的 12/09 OHLC，Nasdaq／Russell 2000／SOX 的 OHLC 未曾記錄；Builder 信封要求五項齊全，局部信封會 fail-closed，不得憑空捏造。解鎖方式：真實瀏覽器重讀 Nasdaq／Russell 2000（另補 SOX HK）的 12/09 OHLC 列，再以標準樞紐點公式計算並標示為「由 12/09 OHLC 計算」。
+- 結果：Builder 未修改（blob `d0c2ff24…` 執行前再驗），exit 0，產出 `muse-sim/2026-12-10-review-builder.html`（375,600 bytes，覆寫 Run 9 版），17/17 section，`review_ready: true`，fixture_sha `9a2e2b21…`。連結重新核對 **44/44** 皆可點擊（Investing.com；Fear & Greed 連 CNN）。「待核實」78 處與 Run 9 相同，全在行事曆／財報卡與關鍵價位區。
+- Stage 5 維持 **PASS**，整體仍 **PARTIAL**，原因只剩 Stage 3（W50 incomplete）。下一步為 Stage 3，須動 main 行事曆資料庫或 04:35 更新排程，需使用者另外決定；另關鍵價位缺口的解鎖須一次真實瀏覽器重讀（Nasdaq／Russell／SOX 的 12/09 OHLC）。
+- main 未動，`index.html` SHA 仍為 `86fba1…`。

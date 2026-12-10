@@ -611,7 +611,7 @@
  },
  "fx": {
   "美元指數": {
-   "display": "104.31",
+   "display": "104.314",
    "change_display": "-0.08%",
    "source": {
     "name": "Investing.com｜美元指數歷史資料",
@@ -623,14 +623,14 @@
     "source_page_fetched": true,
     "close_value": 104.314,
     "daily_change_percent": -0.08,
-    "history_close": "104.31",
+    "history_close": "104.314",
     "history_change": "-0.08%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
    }
   },
   "美元／新台幣": {
-   "display": "33.01",
+   "display": "33.014",
    "change_display": "+0.12%",
    "source": {
     "name": "Investing.com｜美元／新台幣歷史資料",
@@ -642,14 +642,14 @@
     "source_page_fetched": true,
     "close_value": 33.014,
     "daily_change_percent": 0.12,
-    "history_close": "33.01",
+    "history_close": "33.014",
     "history_change": "+0.12%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
    }
   },
   "歐元／美元": {
-   "display": "1.09",
+   "display": "1.0889",
    "change_display": "+0.23%",
    "source": {
     "name": "Investing.com｜歐元／美元歷史資料",
@@ -661,14 +661,14 @@
     "source_page_fetched": true,
     "close_value": 1.0889,
     "daily_change_percent": 0.23,
-    "history_close": "1.09",
+    "history_close": "1.0889",
     "history_change": "+0.23%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
    }
   },
   "英鎊／美元": {
-   "display": "1.31",
+   "display": "1.3053",
    "change_display": "+0.28%",
    "source": {
     "name": "Investing.com｜英鎊／美元歷史資料",
@@ -680,14 +680,14 @@
     "source_page_fetched": true,
     "close_value": 1.3053,
     "daily_change_percent": 0.28,
-    "history_close": "1.31",
+    "history_close": "1.3053",
     "history_change": "+0.28%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
    }
   },
   "澳幣／美元": {
-   "display": "0.66",
+   "display": "0.6603",
    "change_display": "+0.36%",
    "source": {
     "name": "Investing.com｜澳幣／美元歷史資料",
@@ -699,7 +699,7 @@
     "source_page_fetched": true,
     "close_value": 0.6603,
     "daily_change_percent": 0.36,
-    "history_close": "0.66",
+    "history_close": "0.6603",
     "history_change": "+0.36%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
@@ -795,7 +795,7 @@
    }
   },
   "白銀期貨 SI": {
-   "display": "46.92",
+   "display": "46.925",
    "change_display": "+3.47%",
    "instrument_url": "https://hk.investing.com/commodities/silver-historical-data",
    "display_name": "白銀期貨",
@@ -810,7 +810,7 @@
     "source_page_fetched": true,
     "close_value": 46.925,
     "daily_change_percent": 3.47,
-    "history_close": "46.92",
+    "history_close": "46.925",
     "history_change": "+3.47%",
     "source_role": "PRIMARY",
     "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE"
@@ -919,7 +919,12 @@
    "美股漲跌互見：道瓊 50,735.17（-0.01%）、標普 7,258.07（+0.01%）、那斯達克 24,063.38（+0.16%），盤中一度跌近 1% 後收復，顯示升息本身已大致定價，市場交易的是 2027 年利率路徑。半導體獨強，費城半導體 9,228.1（+3.29%）、羅素 2000 2,737.33（+0.77%），小型股與晶片股領漲。",
    "亞股多數收跌：日經 60,331.50（+0.53%）逆勢收高，韓國 KOSPI 5,260.88（-1.27%）、台灣加權 38,633.29（-0.88%）、新加坡 STI 4,906.18（-0.69%）、澳洲 ASX 200 9,084.40（-0.56%）、上海綜合 3,635.07（-0.12%）、深證成指 10,667.45（-0.94%）、香港恆生 22,443.29（-0.49%）。日本 Q3 GDP 修正轉負未擋日經收高，亞股整體仍受 Fed 鷹派路徑與出口疑慮壓抑。",
    "歐股收高：英國 FTSE 100 10,978.17（+0.24%）、德國 DAX 25,975.26（+0.84%）、法國 CAC 40 8,375.78（+0.79%）、STOXX Europe 600 656.02（+0.43%），於 Fed 決議前收盤，尚未反映點陣圖轉鷹的影響。"
-  ]
+  ],
+  "sectors": "產業 ETF 分化但偏多：原材料 XLB +1.27% 居首，工業 XLI +1.09%、科技 XLK +0.83% 居前，能源 XLE +0.26%、房地產 XLRE +0.29%、公用事業 XLU 持平；金融 XLF -0.30%、通訊服務 XLC -0.38%、非必需消費 XLY -0.41%、必需消費 XLP -0.64%、醫療 XLV -0.70% 最弱。資金集中在景氣與資本投資題材，防禦與利率敏感板塊未同步轉強，輪動仍集中。",
+  "bonds": "美債殖利率全線回落：2 年期 4.780%（-0.91%）、10 年期 4.937%（-1.34%）、30 年期 5.312%（-1.02%）。市場在 FOMC 升息後交易 2027 年利率路徑，殖利率回落緩和了股票折現率壓力；今晚美國 11 月 CPI 將直接檢驗殖利率回落能否延續。",
+  "fx": "美元小幅走弱：美元指數 104.314（-0.08%）；歐元／美元 1.0889（+0.23%）、英鎊／美元 1.3053（+0.28%）、澳幣／美元 0.6603（+0.36%）走高，美元／日圓 161.03（+0.17%）、美元／新台幣 33.014（+0.12%）。美元指數頁為 DX 期貨而非現貨指數，口徑見來源註記。",
+  "energy": "原油漲跌互見：WTI 82.30 美元（+0.01%）、Brent 89.70 美元（-1.16%）。EIA 公布截至 12/4 當週美國商業原油庫存增 240 萬桶至 4.246 億桶，汽油、餾分油同步大增，短線供需訊號偏寬鬆；荷姆茲海峽航運遇襲消息則為油價提供底部支撐，地緣風險仍是油價的雙向變數。",
+  "metals": "貴金屬大漲：黃金 3,847.50 美元（+1.33%）、白銀 46.925 美元（+3.47%）。金銀大漲與殖利率回落並存，反映避險需求與政策不確定性同時存在；若 CPI 重新推升實質利率，金銀漲勢可能面臨反向壓力。"
  },
  "last_week_calendar": {},
  "last_week_earnings": {},
@@ -942,309 +947,150 @@
  ],
  "warning_note": "MUSE 模擬 Builder 測試輸入，未經正式 Builder 產出，非正式審核版。",
  "sector_sources": {
-  "XLE": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
-   "data_date": "2026-11-25",
+  "XLB": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLE",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
-  },
-  "XLF": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
-   "data_date": "2026-11-25",
-   "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
-   "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLF",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
-  },
-  "XLK": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
-   "data_date": "2026-11-25",
-   "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
-   "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLK",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": false
-    }
-   },
-   "source_page_fetched": false
+   "instrument_identity": "XLB",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
   "XLI": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
-   "data_date": "2026-11-25",
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
    "instrument_identity": "XLI",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
-  "XLC": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
-   "data_date": "2026-11-25",
+  "XLK": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-select-sector---technology-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLC",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
+   "instrument_identity": "XLK",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
-  "XLB": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
-   "data_date": "2026-11-25",
+  "XLE": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLB",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
-  },
-  "XLU": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
-   "data_date": "2026-11-25",
-   "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
-   "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
-   "instrument_identity": "XLU",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
+   "instrument_identity": "XLE",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
   "XLRE": {
-   "name": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
    "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
-   "data_date": "2026-11-25",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
    "instrument_identity": "XLRE",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
+  },
+  "XLU": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+   "data_date": "2026-12-09",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLU",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
+  },
+  "XLF": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+   "data_date": "2026-12-09",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLF",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
+  },
+  "XLC": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/communication-services-select-spdr-historical-data",
+   "data_date": "2026-12-09",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLC",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
   "XLY": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
-   "data_date": "2026-11-25",
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
    "instrument_identity": "XLY",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": false
-    }
-   },
-   "source_page_fetched": false
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
   "XLP": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
-   "data_date": "2026-11-25",
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr---consumer-staples-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
    "instrument_identity": "XLP",
-   "_stage2_format": {
-    "close": {
-     "decimals": 1,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": true
-    }
-   },
-   "source_page_fetched": false
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   },
   "XLV": {
-   "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
-   "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
-   "data_date": "2026-11-25",
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr---health-care-historical-data",
+   "data_date": "2026-12-09",
    "quote_type": "ETF_daily_close",
-   "verification_status": "PENDING",
+   "verification_status": "VERIFIED",
    "source_role": "PRIMARY",
-   "note": "Stage 2 must populate this row from current-run evidence; no previous numeric value or screenshot record is carried forward.",
    "instrument_identity": "XLV",
-   "_stage2_format": {
-    "close": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "",
-     "plus": false
-    },
-    "change": {
-     "decimals": 2,
-     "commas": false,
-     "prefix": "",
-     "suffix": "%",
-     "plus": false
-    }
-   },
-   "source_page_fetched": false
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-09 close from the linked Historical Data page (live browser)."
   }
  },
  "key_levels": {},
  "core_observation": {
-  "heading": "接下來怎麼看",
-  "text": "今晚美國 11 月 CPI 是下一個關鍵驗證。若核心通膨偏黏、短端殖利率反彈且升息機率續升，應防範高估值與高槓桿部位再承壓；若通膨降溫、殖利率維持回落，且漲勢由半導體擴散至更多產業，才較有條件確認輪動轉為較健康的市場反彈。",
-  "points": []
+  "heading": "第一｜資料紀律",
+  "text": "美股主要指數收盤漲跌互見，道瓊 -0.01%、標普 +0.01%、那斯達克 +0.16%，盤中一度跌近 1% 後收復；半導體 +3.29% 與羅素 2000 +0.77% 領漲，市場交易的是 2027 年利率路徑而非本次升息本身。跨資產報價須保留來源與時間差，避免將不同時點的參考價當作完全同步收盤。",
+  "points": [
+   {
+    "label": "第二｜經濟事件",
+    "text": "加拿大央行連續第二次升息 1 碼至 2.75%，回到中性水準；日本第三季 GDP 修正值季減 0.2%、年化 -0.8%，較初值轉弱，主因出口拖累。今晚美國 11 月 CPI（台灣時間 21:30）是下一個關鍵驗證，實際公布後再與共識比較。"
+   },
+   {
+    "label": "第三｜財報品質",
+    "text": "本週財報關注盤後公布的 AVGO 與 ADBE、盤前公布的 CIEN，皆為 5 星、共識未取得；已公布的 Synopsys Q4 優於預期並上調 FY27 財測，Lululemon 獲利優於預期但下修全年財測。財報判讀須以官方公告的實際 EPS、營收與指引為準，而非只看單季 headline。"
+   },
+   {
+    "label": "第四｜政策風險",
+    "text": "FOMC 12 月會議升息 1 碼至 4.00%–4.25%，12-0 全票通過；點陣圖轉鷹，2027 年底利率中位數升至 4.6%，暗示至少再升息兩次。FedWatch 顯示 2027 年 1 月會議再升息一碼至 4.25%–4.50% 的機率為 71.5%。Warsh 稱通膨「太高」，不排除進一步行動，須留意後續官員談話是否改變市場對利率路徑的定價。"
+   },
+   {
+    "label": "第五｜操作原則",
+    "text": "避免追逐半導體單日強勢追價；在 CPI 公布前控制整體曝險與槓桿，優先降低高估值、對利率敏感且無現金流支撐的部位。CPI 降溫且殖利率維持回落、漲勢擴散至更多產業與中小型股時，再確認輪動健康；核心 CPI 偏黏、短端殖利率反彈、升息機率續升時重新防禦。"
+   }
+  ]
  },
  "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
  "market_sentiment": "市場情緒仍偏謹慎：CNN Fear & Greed 僅 29（Fear），VIX 20.73 雖較前日回落 5.04%，仍處 20 上方，顯示波動回落不等於情緒修復。美股在 Fed 鷹派點陣圖公布後盤中一度跌近 1%，收盤僅漲跌互見，資金集中於半導體與材料等少數題材；金銀大漲與殖利率回落並存，反映避險需求與政策不確定性同時存在。今晚美國 11 月 CPI 是下一個關鍵驗證：若核心通膨降溫且殖利率維持回落，情緒才有條件修復；若偏黏，升息預期續升將再度壓抑風險偏好。",

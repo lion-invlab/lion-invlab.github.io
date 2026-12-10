@@ -8,7 +8,7 @@
   "stage2_market": "PASS (44/44 VERIFIED-equivalent live-browser direct reads: 43 Investing.com Historical Data table rows Dec 09, 2026 + CNN official Fear & Greed 29; Dow 50,735.17 / -0.01%, S&P 500 7,258.07 / +0.01%, Nikkei 60,331.50 / +0.53% final per Investing.com. Market-data conflicts vs official are RESOLVED on 2026-12-10 per WR in favour of Investing.com; official values kept as reference only, no further official-data verification.) 2026-12-10 HK re-read (live browser, 12:19-12:20 Taipei): WTI/Brent/Gold/Silver re-read on hk.investing.com Historical Data pages (Dec 09, 2026 row) — WTI 82.30 / +0.01%, Brent 89.70 / -1.16%, Gold 3,847.50 / +1.33%, Silver 46.925 / +3.47%, all identical to www reads; only source URLs/OHLC evidence changed. WTI contract is (OIL) per HK page label; CLF7 was the www-page code.",
   "stage3_calendar": "PARTIAL (讀 main W50.json；檔案 status incomplete，共識全 null；日本 GDP 與 BoC 狀態已過時，本模擬以新聞獨立查證補正)",
   "stage4_news_analysis": "PASS (Stage 4 fixes 2026-12-10: political_scan checked_at 2026-12-10T12:09+08:00 + 6 findings, one per domain, all with HTTPS source, published_at, checked_at and transmission; market_analysis 3 verified sources per layer; strategy carries 基準情境/風險情境/嚴重情境 (scenario coverage 3/3); sentiment filled (Fear & Greed 29, VIX 20.73); market_comments.global_markets US/Asia/Europe all present; all 15 news items have verified published_at_tw — focus[2] XTB 2026-12-09T19:34:23+00:00 (JSON-LD datePublished), focus[5] Chase replaced by Seeking Alpha 2026-12-09T19:02:46Z, headlines[1] Xinhua replaced by CNA 2026-12-10T04:32:44+08:00, headlines[7] Invezz replaced by Kitco 2026-12-09T14:11:23-05:00, headlines[10] CNA replaced by Euronext/Reuters wire 2026-12-09T20:29:28Z; headlines[5] Baystreet URL http->https verified (https page returns full article); unmodified Builder validated political_scan/market_analysis/sentiment/news in its 2026-12-10 re-run. Residual notes: Megaspeed source is aljazeera-news.com (not aljazeera.com), kept with CROSS_CHECKED status and CNN/Barron's/WSJ cross-check; manual review.html is now stale vs fixed editorial.json (news items + sentiment/comments not yet reflected — Builder output still pending). Nvidia 10-Q delay remains correctly excluded (after 05:25 cutoff).)",
-  "stage5_builder": "PASS (Run 9, 2026-12-10 04:37-04:38 UTC / 12:37-12:38 Taipei, user explicitly consented 12:30 Taipei to execute the unmodified Builder. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated properly with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations + editorial + official report-data-template.json; regenerated input is byte-identical to the hand-applied branch input except run_metadata.main_commit_sha, which is now the real main HEAD 4bf483578fcd98906ad4b21739fe6c3196eccff9 (previous runs used synthetic local commit 6f90aa2; the test repo content IS main at 4bf4835, W50 blob 32b17d71... verified). Harness: depth-1 clone of main (branch main, remote https://github.com/lion-invlab/lion-invlab.github.io.git), Python 3.12.3 + bs4 4.15.0 + lxml, --candidate-test-output, --expected-master-sha ff051c0cd22cf9267420c41e3952fa3178f0e45d. Result: exit 0, output muse-sim/2026-12-10-review-builder.html 375,601 bytes, 17/17 sections updated, review_ready: true, fixture_sha abf2e18e1d8265800f057dcd43f86dc0408c23d8, calendar main 4bf4835 / W50 blob 32b17d71..., no DIAGNOSTIC strings in output. All 44 closes/change% render correctly except FX closes shown rounded to 2 decimals (33.01/1.09/1.31/0.66; full precision 33.014/1.0889/1.3053/0.6603 absent from HTML — mother-template formatting). 44/44 item names are clickable links (see builder_run_9.link_check): 17 global indices + VIX/MOVE/sector names link to hk/www Investing.com instrument pages, Historical Data URLs appear as 歷史數據/查看原始資料/原始來源 links; bonds/FX/energy/metals names link to their Historical Data URLs; Fear & Greed links to CNN. Recorded output gaps (not Builder execution failures; see gaps): 5 stale 10/27 observation paragraphs + 1 stale callout left from the mother-template sample, sector 原始來源 dates 2026-11-25 from stale template sector_sources, key levels 待核實 (no live OHLC capture in simulation). Overall stays PARTIAL because Stage 3 (W50 incomplete) remains PARTIAL.)",
+  "stage5_builder": "PASS (Run 10, 2026-12-10 04:47 UTC / 12:47 Taipei; user said 2026-12-10 \"補齊再繼續\" and had consented 12:30 Taipei to execute the unmodified Builder. Builder blob d0c2ff24bae277ef78782aa2d98cd3622b1fd325 re-verified with git hash-object before running; Builder NOT modified. Input regenerated properly with muse-sim/builder-adapter.py (honest, no --diagnostic) from MUSE market-observations + editorial + official report-data-template.json. Exit 0, output muse-sim/2026-12-10-review-builder.html (375,600 bytes), 17/17 sections, review_ready: true, fixture_sha 9a2e2b21. Run 9 gaps 1-4 fixed by input (see gaps); gap 5 (key_levels) remains: Nasdaq/Russell Dec-09 OHLC never captured. Overall still PARTIAL, only Stage 3 (W50 incomplete) remains.)",
   "stage6_delivery": "NOT_APPLICABLE (模擬不交付 preview/main、不發布、不部署)"
  },
  "comparison_table": [
@@ -497,11 +497,11 @@
   "Stage 5 Builder：MUSE 分支 checkout 受 Gate 0 阻擋（分支須為 main）；本次未修改門禁，未在分支內放寬",
   "已解決（2026-12-10 HK 重讀，真實瀏覽器 12:19–12:20 台北）：能源／金屬（WTI、Brent、黃金、白銀）已在 hk.investing.com Historical Data 頁重讀 12/09 列，4/4 VERIFIED，數值與 www 讀值完全相同，僅來源 URL／OHLC 證據改變；WTI 合約為 (OIL)（HK 頁標籤），CLF7 為 www 頁代碼。builder-input.json 已更新為 HK 連結。",
   "已解決（2026-12-10 Run 9，使用者 12:30 明確同意執行未修改 Builder）：Builder 重跑已執行，exit 0，產出 muse-sim/2026-12-10-review-builder.html（375,601 bytes，17/17 sections，review_ready: true）。輸入以 builder-adapter.py 重新產生（honest，無 diagnostic），與手動套用版僅差 run_metadata.main_commit_sha（改為真實 main HEAD 4bf4835，取代先前合成提交 6f90aa2）。見 builder_attempt_2026_12_10.rerun_9_2026_12_10 與 run log Run 9。",
-  "Builder 版輸出缺口（Run 9，2026-12-10；不阻擋 Builder 執行，但須 Stage 4 補齊才能視為可發布審核版）：5 則母版樣本「📌 觀察 10/27」段落未被覆寫（產業／美債／匯率／原油／貴金屬），因 MUSE market_comments 僅有 global_markets 美／亞／歐三則；樣本數字與 12/09 實際值矛盾（產業 XLK +1.70% vs 實際 +0.83%、DXY +0.22% vs -0.08%、WTI -1.67% vs +0.01%、黃金 +0.90% vs +1.33%）。另市場分析 view 區有一則母版樣本 callout 提及 10/27（Coca-Cola／UPS 財報核對）。",
-  "Builder 版輸出缺口（Run 9）：板塊「原始來源」連結與日期來自母版範本既有的 sector_sources（data_date 2026-11-25、PENDING，10/11 為 hk 連結），非 MUSE 驗證的 www Historical Data 來源；adapter 未以 observations 覆寫 sector_sources，渲染出的板塊來源日期為 2026-11-25。板塊代號本身連結至 hk.investing.com ETF 商品頁，44/44 名稱皆可點擊（見 link_check）。",
-  "Builder 版輸出缺口（Run 9）：外匯收盤價在頁面僅顯示至小數 2 位（33.01／1.09／1.31／0.66），完整精度 33.014／1.0889／1.3053／0.6603 未出現在 HTML 中（母版格式）；漲跌幅正確。",
-  "Builder 版輸出缺口（Run 9）：五大指數關鍵價位顯示「數值待核實；本次不提供支撐／中樞／壓力數值」，因輸入 key_levels 為空（模擬未做 live OHLC 擷取）；Builder 依 fail-closed 設計不沿用母版舊數值。行事曆／財報卡的「待核實」共 78 處皆屬 W50 incomplete 與關鍵價位，未出現在 44 項行情區。",
-  "連結核對（Run 9，2026-12-10，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數名稱連至 hk.investing.com 商品頁（另有「歷史數據」連結至已驗證的 www Historical Data 頁）、11 項板塊代號與中文名連至 hk ETF 商品頁、美債／外匯／能源／金屬名稱連至 Historical Data 頁、VIX／MOVE 名稱連至商品頁另附「查看原始資料」、Fear & Greed 連至 CNN 官方頁。無未連結或連錯品項的情況。"
+  "已解決（2026-12-10 Run 10 補齊）：5 則母版樣本「📌 觀察 10/27」段落已全數覆寫——editorial.json 新增 market_comments.sectors／bonds／fx／energy／metals（皆取自已驗證 12/09 收盤值），Builder 版「10/27」僅剩 1 處 CSS 註解（非可見內容）；另市場分析 view 區母版樣本 callout 已覆寫，core_observation_points 5 則（第一｜資料紀律～第五｜操作原則）全數渲染，Coca-Cola／UPS 10/27 字句已消失。首次嘗試以 5 個 points 執行時 Builder 報錯（母版 callout 共 5 個 <b> 槽位，第一個為標題槽，僅接受 4 個跟隨要點），已改為 heading＋lead text＋4 points 後重跑通過。",
+  "已解決（2026-12-10 Run 10 補齊）：板塊「原始來源」已由 adapter 以已驗證 observations 覆寫——11/11 皆為 www.investing.com Historical Data 連結、data_date 2026-12-09、VERIFIED；Builder 版「2026-11-25」出現 0 次。",
+  "已解決（2026-12-10 Run 10 補齊）：外匯收盤價已顯示完整精度——美元指數 104.314、美元／新台幣 33.014、歐元／美元 1.0889、英鎊／美元 1.3053、澳幣／美元 0.6603、美元／日圓 161.03。原因為 adapter 的 fmt_close 一律取 2 位小數，而 Builder 原樣渲染 display；已改用 fmt_display 保留已驗證精度，未修改 Builder 程式。附帶修正：白銀顯示由 46.92 改回已驗證的 46.925（同為 fmt_close 造成，display 須等於 history_close 以通過 Builder 商品稽核）。",
+  "未解決（Run 10 仍餘，原因已確認）：五大指數關鍵價位仍顯示「數值待核實」——輸入 key_levels 仍為空。已驗證的讀值僅有道瓊與標普 500 的 12/09 OHLC，Nasdaq／Russell 2000／SOX 的 OHLC 未曾記錄在案；Builder 的 --key-levels-live 信封要求五項齊全，缺項會 fail-closed，局部信封不可用，樞紐點數值不得憑空捏造。解鎖方式：以真實瀏覽器重讀 Nasdaq／Russell 2000（另補 SOX HK）Historical Data 的 12/09 OHLC 列，再以標準樞紐點公式 P=(H+L+C)/3、S1=2P-H、R1=2P-L、S2=P-(H-L)、R2=P+(H-L) 計算並標示為「由 12/09 OHLC 計算」。「待核實」共 78 處，與 Run 9 相同，全在行事曆／財報卡與關鍵價位區，44 項行情區為 0 處。",
+  "連結核對（Run 10，2026-12-10 重新核對，使用者要求）：44/44 品項名稱皆為可點擊連結——17 項全球指數、11 項板塊、3 項美債、6 項外匯、4 項能源／金屬名稱皆連至 Investing.com 對應報價頁，Fear & Greed 連至 https://edition.cnn.com/markets/fear-and-greed；全數為 https，無未連結或連錯品項。"
  ],
  "wr_update": {
   "updated_at_taipei": "2026-12-10",
@@ -560,8 +560,8 @@
    "Energy/metals instrument URLs must be Investing.com HK pages (MUSE values were read on www pages; URL rewrite without re-reading HK pages would misrepresent the source) — Stage 2 re-read of HK pages",
    "Gate 0: MUSE-branch checkout rejected (branch must be main) — branch isolation by design"
   ],
-  "stage5_status": "PARTIAL (unchanged)",
-  "overall_status": "PARTIAL (unchanged)",
+  "stage5_status": "PASS (Run 10, gap-fill re-run; see rerun_10_gapfill_2026_12_10)",
+  "overall_status": "PARTIAL (only Stage 3 W50 incomplete remains)",
   "no_governance_approval_forged": true,
   "builder_output_committed": false,
   "rerun_stage4_2026_12_10": {
@@ -688,6 +688,26 @@
     "Key levels for the 5 indices render '數值待核實；本次不提供支撐／中樞／壓力數值' because the input key_levels is empty (no live OHLC capture in this simulation; Builder fails closed by design instead of reusing template sample numbers)."
    ],
    "stage5": "PASS (Builder executed on honest input, own QA green: review_ready true). Output gaps above are recorded; they are Stage 4 input/template gaps, not Builder execution failures. Overall stays PARTIAL because Stage 3 (W50 incomplete) remains PARTIAL."
+  },
+  "rerun_10_gapfill_2026_12_10": {
+   "date": "2026-12-10",
+   "user_instruction": "補齊再繼續 (2026-12-10); Builder execution under the user's 12:30 consent to run the unmodified Builder",
+   "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325 (re-verified with git hash-object before running; Builder NOT modified)",
+   "input": "regenerated with muse-sim/builder-adapter.py (honest, no --diagnostic); fixture_sha 9a2e2b213f3e63db81fb03c163d7c0e433563433",
+   "gaps_fixed": {
+    "gap1_market_comments": "editorial.json added market_comments.sectors/bonds/fx/energy/metals from verified 12/09 closes; all 5 mother-sample 10/27 paragraphs overwritten (10/27 now only 1 CSS comment)",
+    "gap2_core_callout": "editorial.json added core_observation_points (5 blocks); adapter maps first block to heading+lead text and other four to points (Builder callout has 5 <b> slots = heading + 4 follow-up points; a first attempt with 5 points failed with 'requires 4 follow-up points; found 5')",
+    "gap3_sector_sources": "adapter overwrites sector_sources from verified observations: 11/11 www Historical Data URLs, data_date 2026-12-09, VERIFIED; 2026-11-25 now 0 occurrences",
+    "gap4_fx_precision": "adapter fmt_display keeps full verified precision (104.314/33.014/1.0889/1.3053/0.6603/161.03); silver display fixed 46.92 -> 46.925 (same fmt_close cause); Builder NOT modified",
+    "gap5_key_levels": "REMAINS: key_levels still empty; Nasdaq/Russell Dec-09 OHLC never captured, envelope requires all five rows, no partial/fabricated levels; unblocker is a live-browser re-read of Nasdaq/Russell (+SOX HK) Dec-09 OHLC rows"
+   },
+   "result": "exit 0, output muse-sim/2026-12-10-review-builder.html (375,600 bytes), 17/17 sections, review_ready: true",
+   "link_check": "44/44 item names clickable to Investing.com (re-checked Run 10); Fear & Greed to CNN https://edition.cnn.com/markets/fear-and-greed; all https",
+   "verification": "DOM/structure/value/link check with BeautifulSoup: all 44 display values present, all 15 news titles present, no DIAGNOSTIC string, 待核實 78 (same as Run 9, all calendar/earnings/key-levels), no 2026-11-25, no visible 10/27",
+   "stage5_status": "PASS (unchanged)",
+   "overall_status": "PARTIAL (unchanged; only Stage 3 W50 incomplete remains)",
+   "no_governance_approval_forged": true,
+   "builder_output_committed": "muse-sim/2026-12-10-review-builder.html (overwrites Run 9 output in-branch)"
   }
  }
 }
