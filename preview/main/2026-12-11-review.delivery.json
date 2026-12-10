@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-11",
+  "run_id": "TAC-2026-12-11-48654773506",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-11-48654773506/review.html",
+    "workflow_run_id": "48654773506",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-11-review.html",
+    "qa": "preview/main/2026-12-11-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-11-review.delivery.json"
+  },
+  "html": {
+    "sha256": "bb23947069f8e9809ff191e157f84622a5e06e42f6af5266dad44985b5140f63",
+    "git_blob_sha": "74ccf46c47146d7e015d404b0962ac772d397f4e"
+  },
+  "qa": {
+    "sha256": "1617830236b5fe33b6cc0ba87a98b4926b2f43933112fd7e6e001d3ecb06c77f",
+    "source_qa_sha256": "feddb7803a258de2dd39b9afa1347e3810cd44be9055d5c3c14015ba4159c22f"
+  },
+  "builder_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-11-48654773506",
+      "baseline_commit_sha": "4b5421ac25b8558a42df0699857f441e16b4cca6",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/runner/interaction_smoke.mjs"
+      ],
+      "mismatches": {
+        "production/runner/interaction_smoke.mjs": {
+          "from": "9f3aa46eb806914c8c639c6033a5370b4a874eae",
+          "to": "2910e54d5800722b34e6694b63bdca0a73302f44"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "8ae0a5362ad7ed507de876aeb8502c1a4d9be968",
+          "to": "8d2df2f25f4dda96cec8984e372a7c56302d336b"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-11",
+        "evidence": "The owner explicitly authorized this exact Run's STAGE_5_ONLY governance compatibility entry in the current conversation on 2026-12-11. Authorization is limited to the exact baseline-to-successor blob transition for production/runner/interaction_smoke.mjs. Preserve the immutable Stage 1 main SHA and Run Context, Stage 1–4 receipts and evidence, all Stage 5 QA requirements, and all Stage 6 code. This approval does not authorize any other file path, QA waiver, Stage 1–4 rerun, schedule change, mother-template change, Simulation modification, or formal homepage publication. The owner explicitly authorized in the current conversation the narrowly scoped .github/workflows/tac-production.yml repair for this exact Run after review of the failed continuation logs. The workflow change selects ubuntu-24.04 only when mode is continue and run_id is TAC-2026-12-11-48654773506; all other runs retain ubuntu-latest. The change preserves Chromium installation and all Stage 5/6 QA gates and does not modify Stage 1 provenance, Stage 1-4 artifacts, schedule, market data, templates, Simulation, or formal homepage publication. Registry normalization combines these two independently owner-approved exact-run Stage 5-only changes into one unique entry because the compatibility evaluator requires exactly one entry per Run. No new file path or SHA transition is authorized."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "4b5421ac25b8558a42df0699857f441e16b4cca6"
+  },
+  "stage5_receipt_sha256": "dc2f2288787235afb4fc73425968128e75262b5d573f781969afd6b3230d24a5",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
