@@ -158,7 +158,7 @@
   ],
   "page": {
     "path": "research/tac-chart2/chart2-preview.html",
-    "git_blob_sha": "5c0f97fe1d49d46758ed3ad0556ae5e9a27eb47a",
+    "git_blob_sha": "455cb5e23bbe06c6c676ba2a382dbdedd9b30a14",
     "features": [
       "long-term yields comparison",
       "equity-real-yield spread view",
@@ -250,15 +250,16 @@
     "failed_requests": 0,
     "script": ".github/scripts/test_chart2_preview_browser.py",
     "note": "Versioned query strings and cache:no-store were added to all Chart 2 CSV fetches to prevent stale browser/CDN cache. Previous data/page QA passed; this cache-busting revision is pending a fresh browser QA run.",
-    "page_blob_sha": "5c0f97fe1d49d46758ed3ad0556ae5e9a27eb47a",
+    "page_blob_sha": "455cb5e23bbe06c6c676ba2a382dbdedd9b30a14",
     "spec_blob_sha": "27be5f4325839ebf3a1957d5a07976c274d5b5a9",
     "qa_doc_blob_sha": "30874d25509995e06e60097058082ce3cb45a89f",
     "script_blob_sha": "90d38c06bf1669f2ebe2011eb2dccf0eb9fb94e5",
-    "github_actions_status": "pending cache-busting PR QA",
+    "github_actions_status": "rerun pending after explicit SVG data-attribute fix",
     "github_actions_pr": 432,
     "github_actions_run_id": null,
     "github_actions_run_url": null,
     "pages_url_validation": "pending cache-busting deployment and live URL check",
-    "previous_pass_run_id": 48532365348
+    "previous_pass_run_id": 48532365348,
+    "latest_ci_issue": "Previous GitHub Actions run found SVG data-* attributes unavailable to the browser QA selector despite local Playwright passing; renderSvg now writes them with setAttribute explicitly."
   }
 }
