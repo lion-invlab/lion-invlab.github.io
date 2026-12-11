@@ -1359,3 +1359,17 @@ WR v4.0 明確要求：擷取器、Renderer、Orchestrator 必須經實際整合
   7. 印尼 BI-Rate：Bank Indonesia 官方只確認 12/15–16 RDG，決策於第二天作出，未提供精確公布時間；Reuters 報導總裁對 2026 年底利率假設為 6.00%，但這是央行年度假設，不是 12 月會議的明確市場共識，forecast 應維持 null。來源：https://www.bi.go.id/en/publikasi/kalender/default.aspx 及 https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/
 - 尚未解決：日本央行 12/18 Statement on Monetary Policy 官方仍標示 undecided；印尼決策精確公告時間官方未列；加拿大 CPI forecast 尚未到鎖定時間；英國 CPI forecast 未取得可信共識；日本工業生產 final 的最終修訂值尚待 12/14 實際公布。未公布 actual 不得預填。
 - 本輪沒有寫入週 JSON；以上研究只供唯一 04:35 calendar updater 下一輪讀取／套用。
+
+## 2026-12-11｜W51 行事曆唯一排程執行結果（本輪完成）
+- 使用者要求續作後，啟動既有「TAC 行事曆資料庫更新」automation 的立即執行；依其 inline prompt 重新讀取規則與來源：TAC_WORK_RULES.md v5.20（SHA `5a36c79235f1bb24296b12a1ebb208e94fa4c82b`）、DATA_SCHEMA v1.3（SHA `cd3f9497156c68dbb3e08cf60b1314ada9fbb11a`）、STAGE_3_CALENDAR v1.2（SHA `4026c19083b4b4e21f43cdf3d70c98910de7785c`）、SIM-1.4（SHA `d60965f0a61159dd8a94c31d7a7f2b6d083e6363`）。
+- 依唯一 writer 規則，本輪更新 W51 JSON，保留 35 筆經濟事件及 13 筆財報事件：
+  - 日本 10 月工業生產確報：官方 e-Stat 確認 12/14 13:30 JST；前值 9 月確報 +2.0%，第三方日曆對 10 月確報列 -1.6% 預期；METI 10 月速報 -1.6% 已清楚標示為 preliminary，不冒充 final actual。
+  - 英國 11 月 CPI：ONS 官方前值修正為 headline +3.6% y/y、+0.5% m/m，core +2.8% y/y；官方 12/16 07:00 GMT。
+  - 美國 11 月零售銷售：Census 官方前值為 10 月 headline +0.2%、ex-auto +0.6%，9 月修正 headline +0.8%、ex-auto +1.1%；官方 12/16 08:30 ET。
+  - 密西根大學 12 月終值：官方確認 12/18 10:00 ET；12 月初值 55.7、11 月終值 51.5；Investing.com 對終值 forecast 55.7，標示為第三方共識。
+  - 歐元區 ZEW：補入第三方 forecast 22.5、previous 26.5，保留歐元區指標口徑與第三方來源標示。
+  - 加拿大 CPI：官方日期／時間與前值已核實，但市場共識尚未鎖定，forecast 保留 null。
+  - 印尼 BI-Rate：官方確認 12/15–16 RDG、第二天決策；公告時間未列，time_known=false。Reuters 引述 6.00% 為年底利率假設，不誤作本次會議 forecast。
+- 寫入後回讀：commit `e34c60ead38d9451724204f1be0a41b5f7ad4631`；blob SHA `652a0155c4b770006d4d431cf63ea46e1cf75105`；updated_at `2026-12-11T12:15:00+08:00`；status=incomplete。
+- 必要驗收：JSON 可解析；經濟事件 35、財報事件 13；economic IDs 無重複、earnings tickers 無重複；所有經濟事件均有 source URL／publisher；13 家財報 EPS／Revenue 共識及來源完整；五星／四星事件 previous 無缺值。僅印尼 BI 與日本央行公告時間維持 unknown，且有官方來源說明；未把不確定值偽裝成已核實。
+- 下一步：加拿大 CPI 共識預定 12/11 16:00 ET（台灣 12/12 05:00）才鎖定；12/12 04:35 updater 可能仍早於鎖定時刻，應在取得可用資料後更新。日本 10 月工業生產 final actual 待 12/14 發布；日本央行 12/18 公告時間官方仍 undecided；印尼 BI 公告時間未列。財報 actual 待公司公布後補入。
