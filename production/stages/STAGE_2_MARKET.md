@@ -1,5 +1,5 @@
 # Stage 2｜44 項行情及獨立 FedWatch
-版本：Main E2E v1.7（2026-12-03｜Box 直接瀏覽器證據契約）
+版本：Main E2E v1.8（2026-12-12｜ChatGPT Web Reader 直接頁面證據；不依賴 Box）
 
 ## 開工前讀取本階段 WR
 - 開始本階段工作前，完整讀取本文件（UTF-8）；確認內容可讀即可。
@@ -77,10 +77,10 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 - Stage 2 完成後由 GitHub capture job 自動接續 Stage 3；worker 只讀取狀態等待 Stage 3 PASS，不得自行執行 Stage 3、改寫行事曆 DB 或建立第二套 receipt。
 
 
-## Box 瀏覽器直接讀取證據（Main Stage 2 v1.7）
-- Box 是直接瀏覽器讀取執行環境，不是搜尋索引。使用 Box browser_fetch／browser_snapshot 取得頁面內容時，Observation 必須使用 `read_method=BOX_BROWSER_DIRECT_HISTORICAL_PAGE`，不得偽造 `web_reader_ref` 或 ChatGPT Web Reader 行號。
-- 每筆 Box Observation 必須附 `browser_evidence`：provider 固定 `BOX_BY_SIMULAR`；capture_method 為實際使用的 BROWSER_FETCH 或 BROWSER_SNAPSHOT；完整 page_url、page_title、captured_at_utc；完整可見 page_text；page_text_sha256（UTF-8 bytes 的 SHA-256）；以及逐字可在 page_text 找到的 row_text。`session_id` 可作診斷資訊保留，但不是驗收必填欄位。row_text 必須是目標日期列，不得以盤中即時報價替代。
-- Validator 必須重新計算 page_text_sha256，核對 page_url／page_title 與 Observation 一致，確認 row_text 原文存在於 page_text、日期等於 target_date、時間戳具時區且不晚於 bundle capture 時間。缺少任何證據即不得 VERIFIED。
-- Box 證據是瀏覽器擷取證據，不等同 Web Reader citation；兩者分開標示、分開驗證。不得把 Box 的頁面文字或 SHA 填入 web_reader_ref／web_line_start／web_line_end。
-- MOVE TradingView 備援中的 Investing.com `primary_attempt` 若使用 Box 證據，必須重用相同驗證器核對 page_text SHA-256、URL／標題、row_text 逐字存在及擷取時間；僅因 TOOL_READ_FAILURE／SOURCE_NO_DATA 而豁免目標日期報價列，不得豁免證據完整性。
-- 此契約一般接受頁面內可直接回查的歷史列。MOVE 另依 7a：TradingView 非盤中時段最新報價可用 `LATEST_NON_SESSION_QUOTE_AS_CLOSE` 例外認定；Box `row_text` 可記錄頁面實際顯示的最新報價列，不要求包含日期，但必須逐字存在於 `page_text`，且保留頁面 SHA 與擷取時間。
+## 直接網頁讀取證據（Main Stage 2 v1.8；不使用 Box）
+- Stage 2 唯一網頁讀取方式為 ChatGPT Web Reader 直接開啟 WR 指定的來源 URL，讀取當次頁面內容及實際歷史表格；不得使用 Box by Simular、Box 雲端電腦、Box browser 工具或任何需要 Box credits 的環境。
+- 正式歷史列 Observation 必須使用 `read_method=CHATGPT_WEB_OPEN_HISTORICAL_PAGE`，並記錄當次 Web Reader 的 `web_reader_ref`、`web_line_start`、`web_line_end`、`page_title`、`source_url`、`observed_row_text`、`observed_date`、`started_at_utc`、`finished_at_utc`。reader ref 與行號必須來自本輪實際開啟的頁面，不得沿用其他回合、舊 Run 或搜尋摘要的 ref。
+- 只有當次頁面內容可讀、商品身分與欄位口徑符合 Fixture、實際歷史表格中存在目標交易日列，且列值可在指定 reader 行範圍逐字回查時，才可標記 VERIFIED。即時報價區、搜尋結果摘要、FAQ 推算、過期快取或未顯示目標日期的資料均不得替代歷史列。
+- 若 Web Reader 回傳內容標示為舊快取、抓取日期不在本次查核窗口、頁面表格沒有目標日期列，或無法取得足以回查的行號，必須標示 TOOL_READ_FAILURE 或 SOURCE_NO_DATA，依重讀上限處理；不得把頁面即時值、過期值或搜尋摘要標記 VERIFIED。工具能力無法提供足夠新鮮證據時，明確保留未核實狀態並繼續其餘可獨立完成的列。
+- 不得以 Box 證據物件、Box SHA、Box session 或 Box reader ref 填入 Observation；不得為取得網頁資料要求使用者儲值、登入或啟用 Box。
+- MOVE TradingView 備援中的 Investing.com `primary_attempt` 必須使用同一 ChatGPT Web Reader 直接頁面證據，記錄實際 `web_reader_ref` 與行號；僅因 TOOL_READ_FAILURE／SOURCE_NO_DATA 而豁免目標日期報價列，不得豁免主來源失敗證據。MOVE TradingView 備援仍須依 7a 記錄備援頁面來源及本輪實際可回查證據。
