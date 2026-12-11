@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T08:45:00+08:00",
+  "updated_at": "2026-12-11T09:00:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -43,7 +43,7 @@
       },
       {
         "id": "w51-jp-industrial-production-202610",
-        "event_date": "2026-12-14T00:00:00+08:00",
+        "event_date": "2026-12-14T12:30:00+08:00",
         "region": "日本",
         "event_name": "日本 10 月工業生產（終值）",
         "importance_stars": 3,
@@ -55,19 +55,21 @@
         "status": "upcoming",
         "impact_judgment": "與短觀調查合併觀察企業信心是否反映在實際產出。",
         "source": {
-          "name": "Westpac December 2026 Economic Calendar（日期待官方確認）",
-          "url": "https://library.westpaciq.com.au/content/dam/public/westpaciq/secure/economics/documents/aus/2026/11/Economic_Calendar_December_2026_WBC.pdf",
-          "publisher": "Westpac Economics",
+          "name": "CK Economics Japan Release Calendar（指向 METI 官方發布）",
+          "url": "https://www.ckeconomics.com/japan/calendar",
+          "publisher": "CK Economics；發布機關：日本經濟產業省（METI）",
           "published_at": null,
-          "observed_at": "2026-12-11T08:45:00+08:00",
-          "notes": "目前僅有 Westpac 日曆列示 12/14；尚未取得日本經產省官方發布日程確認此項終值日期與時間，故保留日期候選、time_known=false，不採用日曆推定時刻。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "日曆列示 METI 10 月工業生產終值於 12/14 13:30 JST，換算台灣時間 12:30；目前尚未取得 METI 官方頁面可直接核對的發布時刻，故來源層級為可靠日曆、非官方原始公告。",
+          "secondary_refs": [
+            "https://www.meti.go.jp/english/statistics/tyo/iip/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "Japan Industrial Production October 2026 final",
-        "time_known": false
+        "time_known": true
       },
       {
         "id": "w51-ca-cpi-202611",
@@ -101,7 +103,7 @@
         "id": "w51-ca-manufacturing-shipments-202610",
         "event_date": "2026-12-14T00:00:00+08:00",
         "region": "加拿大",
-        "event_name": "加拿大 10 月製造業出貨",
+        "event_name": "加拿大 10 月製造業調查（出貨／庫存／訂單）",
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
@@ -115,8 +117,8 @@
           "url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
           "publisher": "Statistics Canada",
           "published_at": null,
-          "observed_at": "2026-12-11T08:45:00+08:00",
-          "notes": "Statistics Canada 官方發布日程確認 12/14 公布 2026 年 11 月 CPI 與 10 月 Monthly Survey of Manufacturing；該官方日程摘錄未列出精確發布時刻，故保留日期、time_known=false。",
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "官方發布日程確認 12/14 公布 10 月 Monthly Survey of Manufacturing；此為製造業月度調查，並非僅有製造業出貨單一欄位。官方日程摘錄未列精確發布時刻，time_known=false。",
           "secondary_refs": []
         },
         "previous_applicable": true,
@@ -127,31 +129,33 @@
       },
       {
         "id": "w51-eu-industrial-production-202610",
-        "event_date": "2026-12-15T00:00:00+08:00",
+        "event_date": "2026-12-15T18:00:00+08:00",
         "region": "歐元區",
         "event_name": "歐元區 10 月工業生產",
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "9月 +0.2% m/m（彙整日曆前值，待核對）",
+        "previous": "9月工業生產 +0.2% m/m（前值仍待 Eurostat 10 月發布資料回核）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "觀察歐洲製造業是否延續低迷或出現改善。",
         "source": {
-          "name": "Scotiabank December 2026 Economic Calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank Economics",
+          "name": "Eurostat December 2026 Release Calendar",
+          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
+          "publisher": "Eurostat",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/15；時間待 Eurostat 官方日程核實。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "Eurostat 官方日曆確認 10 月工業生產於 12/15 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
+          "secondary_refs": [
+            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "% m/m；% y/y",
         "data_reference": "歐元區 10 月工業生產",
-        "time_known": false
+        "time_known": true
       },
       {
         "id": "w51-eu-zew-202612",
@@ -189,19 +193,23 @@
         "importance_stars": "5",
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "工業生產 5.3%；零售銷售 1.0%；固定資產投資 -8.1%（日曆列示前值，待官方核對）",
+        "previous": "工業增加值 +4.8% y/y；社會消費品零售總額 +0.4% y/y；固定資產投資（年初至今）-8.1% y/y（2026 年 10 月官方實際值）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "同時檢視工業生產、消費與投資，判斷內需修復是否擴散。",
         "source": {
-          "name": "Westpac December 2026 Economic Calendar",
-          "url": "https://library.westpaciq.com.au/content/dam/public/westpaciq/secure/economics/documents/aus/2026/11/Economic_Calendar_December_2026_WBC.pdf",
-          "publisher": "Westpac Economics",
+          "name": "中國國家統計局 2026 年主要統計信息發布日程及 10 月官方統計",
+          "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+          "publisher": "中國國家統計局",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/15 13:00 北京時間；官方統計局發布時間與前值待回讀。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "國家統計局官方日程確認 12/15 10:00 北京時間發布 11 月國民經濟運行情況；台灣同為 10:00。前值依官方 10 月報告更正：工業增加值 4.8%（非年初至今 5.3%）、零售 0.4%（非年初至今 1.0%）、固定資產投資年初至今 -8.1%。",
+          "secondary_refs": [
+            "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965883.html",
+            "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965878.html",
+            "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965880.html"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -239,7 +247,7 @@
       },
       {
         "id": "w51-jp-machinery-orders-202610",
-        "event_date": "2026-12-15T17:50:00+08:00",
+        "event_date": "2026-12-16T07:50:00+08:00",
         "region": "日本",
         "event_name": "日本 10 月機械訂單",
         "importance_stars": 3,
@@ -251,13 +259,15 @@
         "status": "upcoming",
         "impact_judgment": "企業資本支出先行指標，可觀察日本企業投資意願。",
         "source": {
-          "name": "Scotiabank December 2026 Economic Calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank Economics",
+          "name": "日本政府 e-Stat 統計發布日程：機械受注統計調査",
+          "url": "https://www.e-stat.go.jp/release-calendar/statistics/00100401",
+          "publisher": "日本政府 e-Stat／內閣府",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/15 18:50 JST，換算台灣時間 17:50；數值共識待內閣府核實。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "官方 e-Stat 發布日程確認 10 月實績於 2026/12/16 08:50 JST 公布，換算台灣時間 07:50；原先日曆所列 12/15 18:50 JST 有誤，已修正日期與時間。",
+          "secondary_refs": [
+            "https://www.esri.cao.go.jp/en/news/index.html"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -323,7 +333,7 @@
       },
       {
         "id": "w51-eu-trade-202610",
-        "event_date": "2026-12-16T00:00:00+08:00",
+        "event_date": "2026-12-16T18:00:00+08:00",
         "region": "歐元區",
         "event_name": "歐元區 10 月貿易收支",
         "importance_stars": 2,
@@ -335,19 +345,21 @@
         "status": "upcoming",
         "impact_judgment": "觀察外需與能源進口成本對歐元區貿易順差的影響。",
         "source": {
-          "name": "Scotiabank December 2026 Economic Calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank Economics",
+          "name": "Eurostat December 2026 Release Calendar",
+          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
+          "publisher": "Eurostat",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/16；發布時間待 Eurostat 官方核實。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "Eurostat 官方日曆確認 10 月國際商品貿易於 12/16 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
+          "secondary_refs": [
+            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "EUR",
         "data_reference": "歐元區 10 月貿易收支",
-        "time_known": false
+        "time_known": true
       },
       {
         "id": "w51-uk-cpi-202611",
