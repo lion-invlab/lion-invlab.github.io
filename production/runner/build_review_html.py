@@ -1727,6 +1727,21 @@ def populate_earnings_health_dashboard_preserving_dom(health, earnings_health, m
     return {"cards": len(cards), "card_keys": sorted(seen), "source_date": earnings_health["as_of_date"]}
 
 
+def hide_earnings_health_panel(soup, health):
+    """Hide (never remove) the earnings-health panel when no snapshot is supplied.
+
+    Owner decision 2026-12-11: once earnings season is over the panel is
+    hidden but the mother-owned DOM slot is reserved, so it returns next
+    earnings season as soon as data is supplied again. Nav anchors to the
+    panel are hidden with it. Stale FactSet data must never be fed in just
+    to satisfy the freshness gate.
+    """
+    for node in [health, *soup.select('a[href="#sp500-earnings-health"]')]:
+        node["hidden"] = ""
+        style = str(node.get("style") or "").strip().rstrip(";")
+        node["style"] = (style + ";" if style else "") + "display:none"
+        node["data-earnings-health-state"] = "hidden-no-data"
+
 
 ANALYSIS_LAYER_KEYS = (
     ("political", "一、政治與地緣政治局勢"),
@@ -3244,8 +3259,12 @@ def main():
     if news_window:
         set_text(news_window, f"新聞時間窗｜{news_window_label}（台灣時間）。每則新聞均核對原始發布時間、來源時區、台灣換算時間、最後更新狀態及原文連結；未符合時間窗的資料不納入。")
     health = soup.select_one("#sp500-earnings-health")
-    if health:
-        populate_earnings_health_dashboard_preserving_dom(health, data.get("earnings_health") or {}, monday, data.get("earnings") or {})
+    earnings_health_data = data.get("earnings_health") or {}
+    earnings_health_hidden = not earnings_health_data
+    if health and not earnings_health_hidden:
+        populate_earnings_health_dashboard_preserving_dom(health, earnings_health_data, monday, data.get("earnings") or {})
+    elif health:
+        hide_earnings_health_panel(soup, health)
     fed = soup.select_one("#fed")
     if fed:
         meeting = fed.select_one(".fc-fomc-meeting b")
@@ -3531,32 +3550,45 @@ def main():
     # Populate the fixed, mother-template-owned Fed weekly agenda slots.
     populate_fed_weekly_agenda(soup, data)
     # Final FactSet freshness gate: prevent a stale hard-coded earnings panel from passing QA.
+    # When no snapshot is supplied the panel is hidden with its slot reserved
+    # (owner decision 2026-12-11); then the gate only proves the slot exists
+    # exactly once and is not visible with stale template content.
     final_health = unique(soup, "#sp500-earnings-health", "S&P 500 earnings health")
-    health_text = final_health.get_text(" ", strip=True)
-    expected_health = data.get("earnings_health", {})
-    required_health_values = (
-        "as_of_date", "reported_pct", "eps_beat_pct", "revenue_beat_pct",
-        "blended_eps_yoy", "blended_revenue_yoy", "eps_surprise", "forward_pe",
-        "mag7_eps_growth", "other_493_eps_growth",
-    )
-    missing_health_values = [
-        key for key in required_health_values
-        if not str(expected_health.get(key, "")).strip()
-    ]
-    if missing_health_values:
-        raise ValueError("FactSet fixture missing required rendered values: " + ", ".join(missing_health_values))
-    mismatched_health_values = [
-        key for key in required_health_values
-        if str(expected_health[key]) not in health_text
-    ]
-    if mismatched_health_values:
-        raise ValueError(
-            "S&P 500 earnings-health panel does not match the dated fixture values: "
-            + ", ".join(mismatched_health_values)
+    if earnings_health_hidden:
+        if final_health.get("data-earnings-health-state") != "hidden-no-data" or "hidden" not in final_health.attrs:
+            raise ValueError("earnings-health panel must be hidden when no snapshot is supplied")
+        visible_health_anchors = [
+            anchor for anchor in soup.select('a[href="#sp500-earnings-health"]')
+            if anchor.get("data-earnings-health-state") != "hidden-no-data"
+        ]
+        if visible_health_anchors:
+            raise ValueError("earnings-health nav anchor must be hidden with the panel")
+    else:
+        health_text = final_health.get_text(" ", strip=True)
+        expected_health = data.get("earnings_health", {})
+        required_health_values = (
+            "as_of_date", "reported_pct", "eps_beat_pct", "revenue_beat_pct",
+            "blended_eps_yoy", "blended_revenue_yoy", "eps_surprise", "forward_pe",
+            "mag7_eps_growth", "other_493_eps_growth",
         )
-    factset_source = final_health.select_one("details a")
-    if not factset_source or factset_source.get("href") != expected_health.get("source_url"):
-        raise ValueError("FactSet source link is missing or does not match the dated fixture URL")
+        missing_health_values = [
+            key for key in required_health_values
+            if not str(expected_health.get(key, "")).strip()
+        ]
+        if missing_health_values:
+            raise ValueError("FactSet fixture missing required rendered values: " + ", ".join(missing_health_values))
+        mismatched_health_values = [
+            key for key in required_health_values
+            if str(expected_health[key]) not in health_text
+        ]
+        if mismatched_health_values:
+            raise ValueError(
+                "S&P 500 earnings-health panel does not match the dated fixture values: "
+                + ", ".join(mismatched_health_values)
+            )
+        factset_source = final_health.select_one("details a")
+        if not factset_source or factset_source.get("href") != expected_health.get("source_url"):
+            raise ValueError("FactSet source link is missing or does not match the dated fixture URL")
     # Commodity month/code belongs in collapsed source details, never in the visible meta or observation copy.
     for panel_id, records in (("tac-assets-panel-3", data.get("energy", {})), ("tac-assets-panel-4", data.get("metals", {}))):
         panel = unique(soup, f"#{panel_id}", panel_id)

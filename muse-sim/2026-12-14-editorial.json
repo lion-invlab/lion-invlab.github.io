@@ -1,0 +1,165 @@
+{
+ "report_date": "2026-12-14",
+ "trading_date": "2026-12-11",
+ "run_id": "MUSE-SIM-2026-12-14",
+ "summary_title": "油價重挫救了晶片，升息機率卻衝上八成",
+ "summary_points": [
+  {
+   "title": "反彈靠油價",
+   "label": "反彈靠油價",
+   "text": "週五晶片反彈靠油價重挫、不是 AI 融資問題解決：眾院限制伊朗戰事、以色列換政府，Brent 跌破 85 美元；但 neocloud 續跌、Nvidia 幾乎沒漲。先不追晶片，SOX 站穩樞紐 9,069.80 且 neocloud 止跌，再分批進場。"
+  },
+  {
+   "title": "Fed 更鷹",
+   "label": "Fed 更鷹",
+   "text": "Waller 明說 2027 年再升 2–3 碼，1 月升息機率衝上 83.5%、2 年期殖利率 4.763%。升息機率沒回 70% 以下、2 年期沒跌破 4.70%，就不加碼高估值股。"
+  },
+  {
+   "title": "亞股先跌",
+   "label": "亞股先跌",
+   "text": "亞股週五先跌一輪，台股、韓股單日都逾 5%。週一先看日本短觀與亞股是否止跌；標普守住 7,021.02、那斯達克守住 23,338.23，反彈才算成立，跌破就降曝險。"
+  }
+ ],
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-11T22:00:00+08:00",
+   "source": "鉅亨網",
+   "title": "美股早盤：半導體走強、油價重挫逾 6%，聖誕行情難盼",
+   "summary": "週五美股開盤平盤拉鋸，費半漲逾 1.4%、博通漲逾 4%，油價重挫逾 6%（Brent 跌破 85 美元、8 月以來首見）；Fed 本週升息並預計 2027 年再升兩碼，加上 Nscale 融資未到位暫停資料中心工程，壓抑年底行情期待。亞股週五跟跌，台股 -5.31%、KOSPI -5.36%、日經 -3.76%。",
+   "url": "https://news.cnyes.com/news/id/6691066"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-11T16:00:00-05:00（2026-12-12 05:00 台灣）",
+   "source": "First Feed News／Reuters",
+   "title": "美股收盤：晶片與航空大漲、油價重挫，道瓊小跌",
+   "summary": "週五那斯達克 +1.09% 至 23,587.96、標普 +0.28% 至 7,066.17（新聞口徑）、道瓊 -0.31% 至 48,993.88。晶片與航空領漲，能源股隨油價下跌最弱；反彈只收復週四跌幅的一小部分。",
+   "url": "https://firstfeednews.com/2026/12/11/market-closing-bell-dec-11-2026/"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-11T12:55:47+00:00（2026-12-11 20:55 台灣）",
+   "source": "TradingView／Stocktwits",
+   "title": "油價跌至四個月低點：眾院伊朗決議、Netanyahu 下台、IEA 示警需求",
+   "summary": "眾院 213–208 通過限制對伊朗軍事行動決議，Eisenkot 取代 Netanyahu 組少數政府，地緣風險溢價消退；IEA 預估 2026 年全球石油需求年減 270 萬桶/日、2027 年供給預估下修至 1.069 億桶/日。Brent 跌逾 5% 至 85 美元下方。",
+   "url": "https://www.tradingview.com/news/stocktwits:2f8aa09ff094b:0-oil-falls-after-us-house-vote-indicates-potential-iran-war-de-escalation-iea-sees-demand-declining-in-q4/"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-11T14:10:00-05:00（2026-12-12 03:10 台灣）",
+   "source": "Reuters",
+   "title": "Waller：點陣圖已夠鷹，2027 年再升 2–3 碼",
+   "summary": "Fed 理事 Waller 週五表示，支持 12 月只升 1 碼是因為點陣圖已釋出夠鷹訊號：18 位官員中 9 位預期 2027 年再升兩次、8 位三次；「先升幾次，再看通膨往哪走」。他也證實收到敦促降息的電郵，「讀了就刪」。",
+   "url": "https://wtbx.com/2026/12/11/feds-waller-says-he-supported-quarter-point-hike-with-projections-sending-the-right-hawkish-signal/"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-11T13:49:00+08:00",
+   "source": "中央社 CNA",
+   "title": "台股重摔 2,065 點寫史上第 6 大跌點，台積電跌 100 元",
+   "summary": "台股週五開低走低，終場跌 2,065.73 點至 36,814.39（-5.31%），失守 37,000 點，成交值 5,761.73 億元；台積電跌 100 元收 2,010 元，聯發科 -8.17%、台達電 -8.61%。金管會稱台股跌幅介於亞洲主要股市之間（韓 -5.36%、日 -3.78%、新加坡 -2.33%）。",
+   "url": "https://www.cna.com.tw/news/afe/202612110118.aspx"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-11T14:50:00+08:00",
+   "source": "鉅亨網",
+   "title": "好市多財報報喜，關稅退款回饋降價",
+   "summary": "Costco 上季營收 757.7 億美元、EPS 5.66 美元優於預期，關稅退款約 4.89 億美元挹注 EPS 0.26 美元，將用於調降售價；全球會員續約率回升至 90%，週四盤後小漲 0.4%。",
+   "url": "https://news.cnyes.com/news/id/6689872"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-11T11:53:00-05:00（2026-12-12 00:53 台灣）",
+   "source": "Reuters／SRN News",
+   "title": "油價崩跌帶動華爾街反彈，博通、美光漲逾 6%",
+   "summary": "週五盤中博通與美光漲逾 6%、AMD +2.8%、半導體指數 +3.5%，Nvidia 僅 +0.3%；Meta +5%、Alphabet -1.7%。西南與聯合航空漲逾 10%、達美 +8%，艾克森美孚與雪佛龍跌逾 5%。",
+   "url": "https://srnnews.com/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-11T08:14:00-05:00（2026-12-11 21:14 台灣）",
+   "source": "Reuters",
+   "title": "美股期貨平盤，晶片反彈、升息疑慮未消",
+   "summary": "週五盤前美光 +2.9%、博通 +1.4%、Nvidia +0.3%，neocloud 反彈 1–2%；Dell -6%、Alphabet -1.7%。GameStop 因增股計畫跌逾 13%、RH 財報不如預期跌 6.9%，Airbnb 與 Roblox 因摩根大通升評上漲。",
+   "url": "https://wtbx.com/2026/12/11/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-11T18:43:00+08:00",
+   "source": "中央社 CNA",
+   "title": "金管會：台股跌 5.31% 居亞洲主要股市之間",
+   "summary": "金管會指出穩定措施期間借券賣出占比降至 0.68%、融券賣出占比 0.26%，將持續關心國際情勢；11 月 23 日起全面禁止平盤以下放空、融券保證金成數提高至 150%。",
+   "url": "https://www.cna.com.tw/news/aie/202612110237.aspx"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-11T14:33:00+01:00（2026-12-11 21:33 台灣）",
+   "source": "Bloomberg／SWI",
+   "title": "科技股賣壓緩和、油價重挫，歐股續跌",
+   "summary": "週五歐洲 STOXX 600 盤中 -1.1%，MSCI 亞太 -3%、新興市場 -2.6%；Brent 跌 5.1% 至 85.58 美元，現貨金 +1.2% 至 3,728.69 美元。分析師稱反彈「比較像賣壓疲乏加技術性反彈，油價下跌也有幫助」。",
+   "url": "https://www.swissinfo.ch/eng/tech-stocks-stage-modest-rebound-as-oil-sinks:-markets-wrap/92524393"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-11T12:00:00-05:00（2026-12-12 01:00 台灣）",
+   "source": "USA Today／Democrat and Chronicle",
+   "title": "參院推進撥款法案，政府關門威脅緩和",
+   "summary": "參院週五以 85–14 推進眾院版短期撥款法案（多數機關延至 3 月 19 日），午夜截止前仍待最終表決與總統簽署；若未過，週六起局部停擺。",
+   "url": "https://www.democratandchronicle.com/story/news/2026/12/11/government-shutdown-update-senate-vote-deadline/93192693007/"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-11T07:41:22+00:00（2026-12-11 15:41 台灣）",
+   "source": "FXStreet／Zacks",
+   "title": "Costco 財報細項：調整後 EPS 4.93 美元、營收優於預期",
+   "summary": "Costco 調整後 EPS 4.93 美元 vs 共識 4.92 美元，營收 757.67 億美元 vs 共識 749.21 億美元；同店銷售（調整後）+7.7%，毛利率 11.2%、年減 9 個基點，營業利益 +18.6%。",
+   "url": "https://www.fxstreet.com/news/heres-what-key-metrics-tell-us-about-costco-cost-q1-earnings-202612110741"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-11T13:14:38+00:00（2026-12-11 21:14 台灣）",
+   "source": "Parameter／Barron's",
+   "title": "博通漲約 7%、現金流成與 Nvidia 分野",
+   "summary": "博通週五漲約 6.6% 至 344 美元、全週漲逾 8%，Nvidia 僅漲 0.7% 至 126.44 美元；市場把「有現金流的 AI」與「靠融資的 AI」分開定價。",
+   "url": "https://parameter.io/broadcom-avgo-stock-climbs-7-as-cash-flow-sets-it-apart-from-nvidia/"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-11T06:49:00-05:00（2026-12-11 19:49 台灣）",
+   "source": "Reuters／Kitco",
+   "title": "美股期貨由黑翻紅，AI 板塊收復部分失地",
+   "summary": "週五早盤道瓊期貨 +0.17%、標普期貨 +0.27%、那指 100 期貨 +0.49%；美光盤前 +3.5%、博通 +1.6%、Nvidia +1.3%，neocloud 漲 2.5–3.2%，但投資人對融資與升息仍謹慎。",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-11/wall-street-futures-edge-higher-ai-sector-recovers-ground"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-12T00:55:00+08:00",
+   "source": "Gulf News",
+   "title": "以色列新政府成形，油價跌約 5%",
+   "summary": "Eisenkot 接替 Netanyahu 出任以色列總理，警告對手不要期待寬容；油價週五跌約 5%，Brent 跌破 85 美元、8 月以來低點，IEA 下修 2027 年供給預估。",
+   "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-air-defences-down-houthi-drones-targeting-riyadh-rubio-pledges-unwavering-us-support-as-eisenkots-new-israeli-government-takes-shape-1.500779570"
+  }
+ ],
+ "market_analysis": {
+  "political": "事件：▪️眾院限制伊朗戰事｜眾院 213–208 通過決議，要求未經國會授權停止對伊朗軍事行動；決議不具法律拘束力，但顯示國會對戰事支持鬆動。 ▪️以色列換政府｜Eisenkot 以 58–50 組少數政府接替 Netanyahu，表態不會寬容對手，換政府不等於停火。 ▪️政府撥款｜參院 85–14 推進短期撥款至 3 月 19 日，午夜前待最終表決。推論：▪️油價溢價先退、風險未退｜市場先把戰爭溢價拿掉，油價因此重挫；但決議無拘束力、伊朗戰事未停，溢價隨時可能回來。應對：▪️能源與航空不追價｜Brent 跌破 85 美元後不追空能源、不追漲航空；Brent 重回 89.49 美元（週五高點）上方，就把油價跌勢視為結束、降航空曝險。",
+  "policy_industry": "事件：▪️Nscale 暫停施工｜Nscale 因融資未到位暫停西維吉尼亞資料中心，Anthropic 約 446 億美元合約在手仍停工；德州電網延後 18 項專案。 ▪️Nvidia 調查｜Nvidia 10-Q 揭露出口管制調查，黃仁勳眾院閉門簡報未答部分問題。 ▪️博通財報｜博通 AI 營收 223 億美元（+245%）、2027 會計年度 AI 指引上修至 1,250 億美元，週五股價大漲。推論：▪️市場分開定價｜有現金流的 AI（博通）與靠融資的 AI（neocloud、Dell）被分開定價，需求沒消失，卡住的是出錢的人。應對：▪️只留有現金流者｜neocloud 與高槓桿 AI 部位先降；Nscale 融資有著落、CoreWeave 等止跌前，不接落下的刀。",
+  "macro": "事件：▪️Waller 談話｜Waller 明說點陣圖預示 2027 年再升 2–3 碼，「先升幾次再看通膨」。 ▪️FedWatch｜1 月升息機率升至 83.5%（維持 16.5%），現行區間 4.00%–4.25%。 ▪️上週 CPI｜11 月 CPI 整體 -0.1% MoM／+3.7% YoY、核心 +0.2%／+2.9%，符合共識但核心仍黏。推論：▪️油價跌幫不了 Fed｜油價跌壓低整體通膨，但 Fed 看的是核心與居住，升息路徑沒被油價改變。應對：▪️判讀線寫死｜升息機率回 70% 以下且 2 年期跌破 4.70%，才加碼；機率升破 90% 或 2 年期站上 4.85%，再降曝險。",
+  "markets": "事件：▪️美股分化｜那斯達克與標普小漲、道瓊與羅素小跌，科技與通訊領漲，能源與公用事業最弱。 ▪️亞股先跌｜台股、韓股週五單日逾 5%，日經 -3.76%，歐股續跌。 ▪️波動與情緒｜VIX 回落至 23.25，恐懼貪婪指數仍 24（Extreme Fear）。推論：▪️反彈還沒擴散｜漲勢集中在晶片與航空，金融與中小型股沒跟上，是賣壓疲乏的技術反彈，不是全面翻多。應對：▪️守樞紐才算數｜標普守 7,021.02、那斯達克守 23,338.23、SOX 守 9,069.80，反彈成立；任一跌破，就把週五漲幅視為逃命波、降曝險。",
+  "strategy": "事件：▪️本週定調｜Fed 升息、CPI 達標、AI 融資疑慮、油價重挫，四件事同週發生，市場定價的是「誰出錢」與「利率多高」。推論：▪️基準情境｜油價低檔、晶片止跌、升息機率高檔震盪，盤勢區間整理。 ▪️風險情境｜伊朗戰事再升溫或 Nscale 融資破局，油價與波動同步衝高。應對：▪️先做什麼｜現金先留、部位先降槓桿，週一短觀公布後再決定亞股加減碼。 ▪️分批加碼條件｜SOX 站穩 9,069.80、neocloud 止跌、升息機率回 70% 以下，三者齊備才分批加碼晶片。 ▪️重新防禦條件｜標普跌破 7,021.02 或 Brent 重回 89.49 美元上方，立刻降曝險。 ▪️失效條件｜Fed 官員改口支持暫停升息且機率跌破 50%，本週防禦框架失效、重新評估。"
+ },
+ "market_analysis_takeaways": [
+  "政治：油價溢價先退，戰事風險未退。",
+  "政策產業：市場把有現金流的 AI 與靠融資的 AI 分開定價。",
+  "宏觀：油價跌幫不了 Fed，升息機率衝上 83.5%。",
+  "市場：反彈集中在晶片與航空，還沒擴散到金融與中小型股。",
+  "策略：守住樞紐才加碼，跌破就降曝險。"
+ ],
+ "sentiment": "CNN 恐懼貪婪指數 24（Extreme Fear，與前一日相同）、VIX 23.25（-11.36%）。波動回落但情緒沒修復：反彈靠油價、不是靠信心。修復條件：升息機率回 70% 以下、SOX 站穩 9,069.80、漲勢擴散至金融與中小型股。",
+ "calendar_note": "本週（W51）重點：週一 07:50 日本短觀、21:30 加拿大 CPI；週二中國活動數據、美國 PPI；週三美國零售銷售與工業生產、英國 CPI；週四英國與歐洲央行利率決策。行事曆檔 status incomplete，事件以 main data/calendar/weeks/2026-W51.json 為準。",
+ "observations": "44 項行情以 Investing.com Historical Data Dec 11 列直讀為準（MOVE 用 TradingView 備援、恐懼貪婪用 CNN）；美股五項待建置前重讀確認表格修訂。",
+ "outlook": "週一先看短觀與亞股止跌與否，再看油價是否守住低檔；三個判讀線：SOX 9,069.80、標普 7,021.02、升息機率 70%。"
+}

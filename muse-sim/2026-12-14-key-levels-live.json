@@ -1,0 +1,81 @@
+{
+ "baseline_date": "2026-12-11",
+ "formula": "P=(H+L+C)/3; S1=2P-H; R1=2P-L; S2=P-(H-L); R2=P+(H-L)",
+ "items": [
+  {
+   "name": "道瓊工業指數",
+   "ohlc": [
+    48968.95,
+    49500.27,
+    48968.95,
+    49038.51
+   ],
+   "p": 49169.24,
+   "s1": 48838.22,
+   "r1": 49369.54,
+   "s2": 48637.92,
+   "r2": 49700.56,
+   "url": "https://www.investing.com/indices/us-30-historical-data"
+  },
+  {
+   "name": "標普500指數",
+   "ohlc": [
+    7045.3,
+    7124.7,
+    7028.61,
+    7065.27
+   ],
+   "p": 7072.86,
+   "s1": 7021.02,
+   "r1": 7117.11,
+   "s2": 6976.77,
+   "r2": 7168.95,
+   "url": "https://www.investing.com/indices/us-spx-500-historical-data"
+  },
+  {
+   "name": "那斯達克綜合指數",
+   "ohlc": [
+    23358.51,
+    23717.36,
+    23278.07,
+    23587.96
+   ],
+   "p": 23527.8,
+   "s1": 23338.23,
+   "r1": 23777.52,
+   "s2": 23088.51,
+   "r2": 23967.09,
+   "url": "https://www.investing.com/indices/nasdaq-composite-historical-data"
+  },
+  {
+   "name": "羅素2000指數",
+   "ohlc": [
+    2652.51,
+    2674.72,
+    2634.68,
+    2644.4
+   ],
+   "p": 2651.27,
+   "s1": 2627.81,
+   "r1": 2667.85,
+   "s2": 2611.23,
+   "r2": 2691.31,
+   "url": "https://www.investing.com/indices/smallcap-2000-historical-data"
+  },
+  {
+   "name": "費城半導體指數",
+   "ohlc": [
+    8882.0,
+    9217.7,
+    8823.9,
+    9167.8
+   ],
+   "p": 9069.8,
+   "s1": 8921.9,
+   "r1": 9315.7,
+   "s2": 8676.0,
+   "r2": 9463.6,
+   "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+  }
+ ]
+}
