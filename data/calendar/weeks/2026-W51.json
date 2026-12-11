@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T09:45:00+08:00",
+  "updated_at": "2026-12-11T09:55:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -806,19 +806,21 @@
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": null,
+        "previous": "就業人數月減 43,500 人；失業率 4.9%；參與率 66.6%（2026 年 10 月官方實際值）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "就業與失業率將影響澳洲央行對勞動市場及薪資壓力的評估。",
         "source": {
-          "name": "Macronotebook Economic Calendar",
-          "url": "https://macronotebook.com/calendar/",
-          "publisher": "Macronotebook（彙整 ABS 發布日程）",
+          "name": "Australian Bureau of Statistics — Labour Force, Australia, October 2026 / Future Releases",
+          "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/oct-2026",
+          "publisher": "Australian Bureau of Statistics",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/17 00:30 UTC，換算台灣時間 08:30；需再以 ABS 官方日程核對。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T09:55:00+08:00",
+          "notes": "ABS 官方確認 11 月勞動力報告於 12/17 11:30 AEDT 發布，換算台灣時間 12/18 08:30；前值依 10 月官方報告：就業人數月減 43,500、失業率 4.9%、參與率 66.6%。",
+          "secondary_refs": [
+            "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -2484,7 +2486,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2550,17 +2552,19 @@
       "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-november-2026",
-      "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/"
+      "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/",
+      "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/oct-2026",
+      "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia"
     ],
     "pending": [
       "加拿大 11 月 CPI 與 10 月製造業調查：官方已確認 12/14 日期與前值，但官方發布日程摘錄未列精確時刻；補查市場共識，無可靠資料則保留 null。",
       "ZEW 12 月景氣預期：核實官方發布日期／時間、調查區域與前值；不得把歐元區與德國指數混為一談。",
       "日本 10 月工業生產終值：12/14 13:30 JST 目前由可靠日曆確認，仍待 METI 官方發布頁交叉回讀；前值／修訂數值未核實，維持 null。",
       "重要經濟事件的 forecast 與 previous 逐項補查官方統計發布；官方未提供共識時保留 null，不以彙整網站數字冒充官方值。",
-      "美國 PPI、零售銷售、新屋開工、密西根消費者信心、英國 CPI、日本 CPI、澳洲就業等，補齊官方前值與發布頁核對；已確認日期時間不重複重抓。",
       "日本央行 12/18 政策決策公告時間官方仍標示 undecided；未公布前維持 time_known=false。",
       "13 家財報事件日期與時段已取得來源依據；後續只追蹤公告改期，事件公布後補入實際 EPS／Revenue 與市場反應。",
-      "瑞典與挪威央行、英格蘭銀行及 ECB 前值已依官方資料補齊；政策決策當日公告後再更新 actual 與市場反應。"
+      "瑞典與挪威央行、英格蘭銀行及 ECB 前值已依官方資料補齊；政策決策當日公告後再更新 actual 與市場反應。",
+      "澳洲 11 月就業報告已依 ABS 官方日程與 10 月官方實際值補齊；發布後更新 actual 與市場反應。"
     ]
   }
 }
