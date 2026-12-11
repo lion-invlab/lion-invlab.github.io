@@ -1340,3 +1340,22 @@ WR v4.0 明確要求：擷取器、Renderer、Orchestrator 必須經實際整合
 - Stage 4–6 continuation automation `Automation_f4da15cd95c881918c7412cdd6f35bb2` 已恢復啟用，原台灣工作日 05:15 喚醒時間不變；prompt 新增 recover Run 接手規則，BLOCKED 不再自動停用任務。
 - deterministic CI Run `45912016851`（push、HEAD `ad7152c3d2663f5b70241ff37acca00a18c0c908`）截至本紀錄仍為 pending，未宣稱通過。未觸發真實 Capture，未更新正式首頁，未修改 Simulation 或每日 cron。
 - 手動補做 11/27 的入口：GitHub Actions `tac-production.yml` → Run workflow → mode 選 `recover` → report_date 填 `2026-11-27`。Capture 成功後，對同一日期執行 Stage 4–6 continuation 的 run_now；不重新跑 Stage 1–3。
+
+
+## 2026-12-11｜W51 行事曆續查（研究交接，待唯一排程寫入）
+- 續查前先回讀 main 根目錄 `TAC_WORK_RULES.md` v5.20、`production/MASTER_WR.md` v1.12、`production/contracts/DATA_SCHEMA.md` v1.3 及 W51 JSON。依現行 WR，台灣週二至週六 04:35 行事曆排程是週 JSON 唯一 writer；本輪只做來源研究與工作紀錄，不直接修改 `data/calendar/weeks/2026-W51.json`，避免產生第二個寫入者。
+- W51 目前正式檔案仍為 `data/calendar/weeks/2026-W51.json`，blob SHA `9b0dc9c193933f6b26ef94abb1730dc52fe971d4`，updated_at `2026-12-11T11:00:00+08:00`，wr_version `5.20`，status `incomplete`；35 筆經濟事件、13 筆財報。前次已驗證：經濟事件 ID 無重複、財報 ticker 無重複、13/13 EPS 與 Revenue 共識完整、所有事件來源網址與 publisher 欄位存在；只有印尼 BI 與日本央行公告時間仍 unknown。
+- 新增來源查核成果（由唯一 04:35 updater 下輪套用）：
+  1. 日本 10 月工業生產終值：e-Stat 官方發布日程確認 12/14 13:30 JST（台灣 12:30）；METI 官方 10 月速報為月減 1.6%，原始統計表已讀到產出指數 102.2、月變動 -1.6%。Investing.com／Trading Economics 日曆列 12/14 final forecast -1.6%、previous 2.0%；可將 final 的市場預期與前期數據分欄記錄，但需明確標示 preliminary/final，不要把速報 -1.6% 當作 final actual。來源：
+     - https://www.e-stat.go.jp/release-calendar/detail/00550300/202612141330
+     - https://www.meti.go.jp/statistics/tyo/iip/index.html
+     - https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040538973
+     - https://www.investing.com/economic-calendar/produksi-industri-jepang-159
+  2. 英國 11 月 CPI：ONS 官方頁確認 12/16 07:00 GMT（台灣 15:00）；10 月 headline CPI +3.6% y/y、core CPI +2.8% y/y，現行 JSON 的前值可由 OCBC 改採 ONS 官方來源。來源：https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest 及 https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026
+  3. 美國 11 月零售銷售：Census 官方 11/17 報告確認 10 月 headline +0.2% m/m、ex-auto +0.6%；9 月 headline revised +0.8%、ex-auto +1.1%。11 月報告 12/16 08:30 ET（台灣 21:30）。現行 JSON 的 10 月前值可改用官方報告，不需要沿用待核實字樣。來源：https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117#page=1 及 https://www.census.gov/retail/release_schedule.html
+  4. 密西根大學 12 月終值：官方 Surveys of Consumers 頁確認 12/18 10:00 ET（台灣 23:00）發布 final；12 月 preliminary 55.7、11 月 final 51.5。Investing.com 已列 12/18 forecast 55.7，作為第三方共識可記錄來源與口徑，不可稱為官方預估。來源：https://www.sca.isr.umich.edu/ 及 https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320
+  5. 歐元區 ZEW：可用 FXEmpire／Myfxbook 日曆列示 12/15 forecast 22.5、previous 26.5；前值與事件區域已限定為歐元區。保留第三方來源身分，不稱為 ZEW 官方共識。來源：https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index 及 https://www.myfxbook.com/forex-economic-calendar/euro-area/zew-economic-sentiment-index
+  6. 加拿大 11 月 CPI：Statistics Canada 官方發布 12/14 08:30 ET（台灣 21:30）；截至本次查核，11 月市場共識尚未發布。True Inflation 的 forecast lock 預定 12/11 16:00 ET（台灣 12/12 05:00），因此 12/12 04:35 updater 執行時可能仍未到鎖定時間；未取得可採用的共識前保持 null，不採用 10 月 3.2% consensus 充當 11 月 forecast。來源：https://trueinflation.ca/ 及 https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm
+  7. 印尼 BI-Rate：Bank Indonesia 官方只確認 12/15–16 RDG，決策於第二天作出，未提供精確公布時間；Reuters 報導總裁對 2026 年底利率假設為 6.00%，但這是央行年度假設，不是 12 月會議的明確市場共識，forecast 應維持 null。來源：https://www.bi.go.id/en/publikasi/kalender/default.aspx 及 https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/
+- 尚未解決：日本央行 12/18 Statement on Monetary Policy 官方仍標示 undecided；印尼決策精確公告時間官方未列；加拿大 CPI forecast 尚未到鎖定時間；英國 CPI forecast 未取得可信共識；日本工業生產 final 的最終修訂值尚待 12/14 實際公布。未公布 actual 不得預填。
+- 本輪沒有寫入週 JSON；以上研究只供唯一 04:35 calendar updater 下一輪讀取／套用。
