@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T12:15:00+08:00",
+  "updated_at": "2026-12-12T04:37:38+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -82,20 +82,20 @@
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "通膨與央行政策觀察的重要指標。",
         "previous": "整體 CPI +3.1% y/y；+0.2% m/m（2026 年 10 月官方實際值）",
-        "forecast": null,
+        "forecast": "整體 CPI：+2.6% y/y、-0.4% m/m（TD Economics 2026-12-11 預測）",
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "加拿大通膨更新，將影響市場對加拿大央行後續政策路徑的評估。",
         "source": {
-          "name": "Statistics Canada — Consumer Price Index, October 2026 / Release Schedule",
-          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
-          "publisher": "Statistics Canada",
-          "published_at": null,
-          "observed_at": "2026-12-11T12:15:00+08:00",
-          "notes": "10 月官方前值 headline CPI +3.1% y/y、+0.2% m/m；11 月 CPI 官方發布日 12/14 08:30 ET（台灣 21:30）。本輪市場共識尚未取得；True Inflation 將於 12/11 16:00 ET（台灣 12/12 05:00）鎖定其 forecast，尚未鎖定前不得填值，維持 null。",
+          "name": "Statistics Canada October CPI / TD Economics Week Ahead",
+          "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm",
+          "publisher": "TD Economics（市場預測）；Statistics Canada（前值／發布日）",
+          "published_at": "2026-12-11",
+          "observed_at": "2026-12-12T04:37:38+08:00",
+          "notes": "TD Economics 12/11 更新預測加拿大 11 月 headline CPI 年增 2.6%、月減 0.4%；Statistics Canada 官方 10 月前值 +3.1% y/y、+0.2% m/m，發布時間 12/14 08:30 ET（台灣 21:30）。",
           "secondary_refs": [
-            "https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm",
-            "https://trueinflation.ca/"
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
+            "https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm"
           ]
         },
         "previous_applicable": true,
@@ -2505,7 +2505,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。；第十五輪（本次唯一排程執行）：依 04:35 行事曆資料庫唯一 writer 規則，將本輪已核實來源回填 W51：METI 10 月工業生產速報／確報預期與官方時間、ONS 英國 CPI 官方前值、Census 美國零售銷售官方前值、密西根大學 12 月初值與終值預估、歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定，印尼 BI forecast 與決策時間均不推測。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。；第十五輪（本次唯一排程執行）：依 04:35 行事曆資料庫唯一 writer 規則，將本輪已核實來源回填 W51：METI 10 月工業生產速報／確報預期與官方時間、ONS 英國 CPI 官方前值、Census 美國零售銷售官方前值、密西根大學 12 月初值與終值預估、歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定，印尼 BI forecast 與決策時間均不推測。；第十六輪（2026-12-12）：週六獨立更新 W51，採 TD Economics 12/11 加拿大 11 月 CPI 預測 headline +2.6% y/y、-0.4% m/m；保留 Statistics Canada 官方前值及 12/14 21:30 台灣時間。其他尚未取得可靠預測的事件維持 null。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2602,16 +2602,46 @@
       "https://trueinflation.ca/",
       "https://www.bi.go.id/en/publikasi/kalender/default.aspx",
       "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
-      "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/"
+      "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/",
+      "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm",
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm"
     ],
     "pending": [
-      "加拿大 11 月 CPI 市場共識尚未鎖定；True Inflation 預定 12/11 16:00 ET（台灣 12/12 05:00）鎖定 forecast，下一輪取得後更新；目前維持 null。",
       "印尼 BI-Rate：官方確認 12/15–16 RDG，第二天決策；公告精確時間未列，維持 time_known=false。6.00% 年底利率為央行年度假設，不作會議 forecast。",
       "日本央行 12/18 Statement on Monetary Policy 官方仍標示 undecided；未公布前維持 time_known=false。",
       "日本 10 月工業生產確報預定 12/14 13:30 JST；速報月減 1.6%，確報 forecast -1.6%、previous 2.0% 已記錄；確報 actual 待發布後回填。",
       "英國 11 月 CPI、歐元區 ZEW、美國 11 月零售銷售的官方日期／前值或可得第三方共識已更新；未取得可信市場預估者維持 null。",
       "其餘重要經濟事件 forecast／previous 僅在取得可辨識來源時更新；未公布或無可靠來源者維持 null，不以彙整網站猜值。",
-      "13 家財報事件日期與時段已有來源；事件公布後補入實際 EPS／Revenue 與市場反應。"
-    ]
+      "13 家財報事件日期與時段已有來源；事件公布後補入實際 EPS／Revenue 與市場反應。",
+      "加拿大 11 月 CPI：已取得 TD Economics 12/11 headline forecast +2.6% y/y、-0.4% m/m；core median／trimmed mean 預測仍未取得，維持未填。"
+    ],
+    "wr_attestations": {
+      "read_completed_at": "2026-12-12T04:37:38+08:00",
+      "main_wr": {
+        "path": "TAC_WORK_RULES.md",
+        "version": "5.20",
+        "blob_sha": "5a36c79235f1bb24296b12a1ebb208e94fa4c82b"
+      },
+      "sim_wr": {
+        "path": "simulation-lab/TAC_WORK_RULES_SIM.md",
+        "version": "SIM-1.4",
+        "blob_sha": "d60965f0a61159dd8a94c31d7a7f2b6d083e6363"
+      },
+      "calendar_schema_reference": {
+        "path": "production/contracts/DATA_SCHEMA.md",
+        "version": "1.3",
+        "blob_sha": "cd3f9497156c68dbb3e08cf60b1314ada9fbb11a"
+      },
+      "stage3_calendar_wr": {
+        "path": "production/stages/STAGE_3_CALENDAR.md",
+        "version": "Main E2E v1.2",
+        "blob_sha": "4026c19083b4b4e21f43cdf3d70c98910de7785c"
+      },
+      "source_policy": {
+        "path": "production/contracts/SOURCE_POLICY.md",
+        "version": "1.2",
+        "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
+      }
+    }
   }
 }
