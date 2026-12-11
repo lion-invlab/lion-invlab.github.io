@@ -956,7 +956,46 @@
   "text": "可驗證訊號：SOX 守 9,069.80、標普守 7,021.02、那斯達克守 23,338.23；Brent 守在 85 美元下方或站回 89.49 美元；升息機率是否回落至 70% 以下；亞股週一開盤是否止跌。確認條件：日本短觀公布後亞股止跌、neocloud 止跌。失效條件：標普跌破 7,021.02 或 Brent 站回 89.49 美元上方、升息機率升破 90%。",
   "points": []
  },
- "calendar": {},
+ "calendar": {
+  "week_id": "2026-W51",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "events": [
+   {
+    "id": "w51-fed-bowman-20261215-fsb",
+    "date": "2026-12-15T20:00:00+08:00",
+    "name": "Fed 監管副主席 Bowman 開幕致詞（預錄影片）",
+    "impact": "金融穩定委員會（FSB）現代化虛擬外展活動。升息後首週公開發言，留意監管與金融穩定立場。",
+    "status": "upcoming",
+    "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   },
+   {
+    "id": "w51-fed-bowman-20261215-senate",
+    "date": "2026-12-15T23:00:00+08:00",
+    "name": "Fed 監管副主席 Bowman 參議院銀行委員會聽證作證",
+    "impact": "審慎監管機構監督聽證。聚焦銀行監管與規範，貨幣政策訊號通常有限。",
+    "status": "upcoming",
+    "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   },
+   {
+    "id": "w51-fed-williams-20261216-keynote",
+    "date": "2026-12-16T02:15:00+08:00",
+    "name": "紐約聯準會總裁 Williams 主題演講",
+    "impact": "College of Central Bankers 研討會（紐約）。FOMC 常任投票委員，留意升息後對通膨與利率路徑的表態。",
+    "status": "upcoming",
+    "source_url": "https://www.newyorkfed.org/newsevents"
+   },
+   {
+    "id": "w51-fed-bowman-20261216-speech",
+    "date": "2026-12-16T22:00:00+08:00",
+    "name": "Fed 監管副主席 Bowman 演講：貨幣政策與監管",
+    "impact": "本週第三場公開露面。主題涵蓋貨幣政策，留意對明年利率路徑的訊號。",
+    "status": "upcoming",
+    "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   }
+  ],
+  "_note": "Fed weekly agenda events added 2026-12-12 by direct edit (user approved). Builder projects calendar from main W51 authority file at build time and overwrites this block; W51 authority file currently lacks Fed speaker events, so a re-run would render the agenda empty again unless W51 is updated."
+ },
  "earnings": {},
  "summary_title": "油價重挫救了晶片，升息機率卻衝上八成",
  "market_comments": {
