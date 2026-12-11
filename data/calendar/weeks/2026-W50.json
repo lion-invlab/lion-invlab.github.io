@@ -1997,7 +1997,7 @@
         "revenue_unit": "B",
         "eps_comparison_status": "pending",
         "revenue_comparison_status": "pending",
-        "financial_judgment": "已公布 Q3 FY2027：Adjusted EPS US$0.01（GAAP diluted EPS -US$0.05）；Revenue US$107.07M。公告後取得的市場報導列示 adjusted EPS 共識 -US$0.03、Revenue 共識 US$104.29M。因來源擷取時間晚於公告，PIT 未核實；不可視為公告前快照。",
+        "financial_judgment": "已公布 Q3 FY2027：Adjusted EPS US$0.01（GAAP diluted EPS -US$0.05）；Revenue US$107.07M。Yahoo Finance 在公告前擷取的觀察共識為 EPS -US$0.03、Revenue US$104.29M；擷取時間早於公告，但來源未提供 data_as_of，故 PIT 歷史截點仍未核實。EPS estimate basis 未獨立確認，暫不產生 Beat／Miss／Inline。",
         "stock_price_reaction": null,
         "stock_price_reaction_window": null,
         "source": {
@@ -2009,20 +2009,20 @@
           "notes": "SEC 8-K Exhibit 99.1 確認 2026-12-10 發布 Q3 FY2027 財報，期間截至 2026-10-31。"
         },
         "consensus_source": {
-          "name": "Investing.com — Planet Labs Q3 FY2027 earnings",
-          "url": "https://www.investing.com/news/earnings/planet-labs-stock-plummets-despite-q3-beat-as-guidance-disappoints-5080380",
-          "publisher": "Investing.com (Reuters image credit)",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-12T04:37:38+08:00",
-          "notes": "Q3 FY2027 adjusted EPS consensus -US$0.03；公司 adjusted EPS US$0.01。頁面於公告後取得，時間截點非公告前 PIT 證據。"
+          "name": "Yahoo Finance — PL Analyst Estimates",
+          "url": "https://finance.yahoo.com/quote/PL/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T04:31:06+08:00",
+          "notes": "Current Qtr. (Oct 2026) EPS Average Estimate -US$0.03（6 analysts）；擷取時間早於公司公告，但來源未提供 data_as_of，PIT 歷史截點未核實。"
         },
         "revenue_consensus_source": {
-          "name": "Investing.com — Planet Labs Q3 FY2027 earnings",
-          "url": "https://www.investing.com/news/earnings/planet-labs-stock-plummets-despite-q3-beat-as-guidance-disappoints-5080380",
-          "publisher": "Investing.com (Reuters image credit)",
-          "published_at": "2026-12-10",
-          "observed_at": "2026-12-12T04:37:38+08:00",
-          "notes": "Q3 FY2027 Revenue consensus US$104.29M，換算 US$0.10429B；頁面於公告後取得，時間截點非公告前 PIT 證據。"
+          "name": "Yahoo Finance — PL Analyst Estimates",
+          "url": "https://finance.yahoo.com/quote/PL/analysis/",
+          "publisher": "Yahoo Finance",
+          "published_at": null,
+          "observed_at": "2026-12-11T04:31:06+08:00",
+          "notes": "Current Qtr. (Oct 2026) Revenue Average Estimate US$104.29M（10 analysts）；擷取時間早於公司公告，但來源未提供 data_as_of，PIT 歷史截點未核實。"
         },
         "price_reaction_source": null,
         "issuer_country": "United States",
@@ -2031,7 +2031,7 @@
         "us_listing_ticker": "PL",
         "listing_evidence": null,
         "eps_actual_basis": "Adjusted EPS (company-reported non-GAAP)",
-        "eps_estimate_basis": "Adjusted EPS consensus",
+        "eps_estimate_basis": "Yahoo Finance Average Estimate (EPS basis not independently confirmed)",
         "legacy_eps_comparison_status": null,
         "legacy_revenue_comparison_status": null,
         "legacy_eps_estimate": null,
@@ -2654,6 +2654,20 @@
         "event_ids_unique": true,
         "week_dates_correct": true,
         "legacy_fields_preserved": true
+      }
+    },
+    {
+      "at": "2026-12-12T04:37:38+08:00",
+      "action": "Correct PL fiscal quarter and preserve first available Yahoo consensus source",
+      "reason": "PL Q3 FY2027 fiscal quarter confirmed by SEC 8-K; restore previously captured Yahoo Finance EPS/Revenue estimates as first available source, avoiding replacement by lower-ranked post-release source.",
+      "source_refs": [
+        "https://finance.yahoo.com/quote/PL/analysis/",
+        "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493171/pl-ex99_1.htm"
+      ],
+      "preservation_checks": {
+        "schema_version_unchanged": true,
+        "event_ids_unique": true,
+        "week_dates_correct": true
       }
     }
   ],
