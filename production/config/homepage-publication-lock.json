@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-10",
+  "report_date": "2026-12-11",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-10-48405889064",
-  "preview_path": "preview/main/2026-12-10-review.html",
-  "preview_git_blob_sha": "307ac47b4f7efc47a17363addbd17f6cf12c6270",
+  "run_id": "TAC-2026-12-11-48654773506",
+  "preview_path": "preview/main/2026-12-11-review-muse.html",
+  "preview_git_blob_sha": "540137b0192dda24b2a12e6063f9befdb568eb52",
   "index_path": "index.html",
-  "index_git_blob_sha": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
-  "commit_marker": "[publish-tac-report:2026-12-10]",
+  "index_git_blob_sha": "918547d75605d8ab50c9e3a1520c91aac63ef5b0",
+  "commit_marker": "[publish-tac-report:2026-12-11]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-10",
-    "evidence": "User explicitly instructed: 「可以成為正式版」, authorizing publication of the exact 2026-12-10 Main preview edition after the FOMC contrast and summary revision."
+    "approved_at": "2026-12-11",
+    "evidence": "User explicitly instructed at 2026-12-11 08:26 Asia/Taipei: 「這版可以成為正式版了 請幫我上傳至首頁」, authorizing publication of the 12/11 MUSE review version (direct edit #7: summary 396 chars, five-sentence speed-read, five collapsible layers all collapsed by default, 35 event cards, 15 tags)."
   },
   "prior_homepage": {
-    "report_date": "2026-12-09",
-    "git_blob_sha": "14a70db4813e07077686b3b515199b4d3f1e690b",
-    "archived_path": "history/index_2026-12-09.html",
+    "report_date": "2026-12-10",
+    "git_blob_sha": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
+    "archived_path": "history/index_2026-12-10.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-10-review.html using the established homepage publication transformation: the header status label alone is changed from 審核版 to 正式版 through an HTML DOM parser. The semantic DOM was compared against the source preview with only this status-label change; 177 IDs are unique. The prior 2026-12-09 homepage is already archived and matches its prior homepage blob. Stage 5 and Stage 2 remain PARTIAL; this owner-authorized publication does not promote any QA or data status to PASS. Preserve all unverified-data and source limitations, including the missing Stage 2 2026-12-09 MOVE observation and incomplete market-snapshot audit. The user-provided MOVE 88.7464 screenshot is dated 2026-12-10 and must not be represented as the 2026-12-09 close. Visual regression after the latest preview revision was not run; browser verification is required after Pages deployment."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-11-review-muse.html (MUSE review version, direct edit #7, blob 540137b0) using the established homepage publication transformation: the header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-10 homepage is already archived at history/index_2026-12-10.html and matches its prior homepage blob. The formal 12/11 pipeline run TAC-2026-12-11-48654773506 reached Stage 2 PARTIAL and Stage 5 not started; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in the 12/10 formal version (template-baked; owner has been told and a fix was offered)."
 }
