@@ -4223,6 +4223,18 @@ details.muse-layer summary .muse-take{font-size:13px;color:#555}
 .muse-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:1px}
 .muse-tag.bad{background:#fdecea;color:#b3122e}
 .muse-tag.watch{background:#fff4d6;color:#8a6d00}
+
+/* MUSE fix 2026-12-12: Fed weekly agenda date rail (94px) was narrower than
+   the 「預定｜M/D 週 HH:MM」 label, so the nowrap date overlapped the event
+   title. Widen the rail; stack date above title on narrow screens. */
+#fed .fc-fomc-weekly-event,
+html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:176px minmax(0,1fr)!important}
+@media(max-width:640px){
+  #fed .fc-fomc-weekly-event,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:minmax(0,1fr)!important;row-gap:3px!important}
+  #fed .fc-fomc-weekly-event-date,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event-date{white-space:normal!important}
+}
 </style>
 <script id="tac-toolbar-modal-reminder-safe-v15-js">
 (function(){
