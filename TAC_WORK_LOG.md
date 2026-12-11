@@ -605,3 +605,10 @@
   - Bank Indonesia 只確認 12/15–16 RDG、第二天決策，未提供公告時間；Reuters 報導 6.00% 是央行年底利率假設，不等同會議共識，forecast 維持 null。來源：https://www.bi.go.id/en/publikasi/kalender/default.aspx；https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/
 - 日本央行 12/18 公告時間官方仍 undecided；BI 決策公告時間未列；加拿大 CPI 共識待鎖定；日本工業生產 final actual 待 12/14 公布。未公布值不得預填。詳細工作狀態與完整來源已同步寫入 Session State。
 - 本輪未修改週 JSON、首頁、母版或 Simulation。
+
+## 2026-12-11｜W51 行事曆唯一排程執行及回讀驗收
+- 使用者要求續作後，透過既有 TAC 行事曆資料庫更新 automation 的立即執行，由唯一 writer 寫入 W51；開工重新讀取 TAC_WORK_RULES.md v5.20、DATA_SCHEMA v1.3、STAGE_3_CALENDAR v1.2、SIM-1.4。
+- 寫入 7 類事件修正：日本工業生產確報日期／前值／第三方預期；ONS 英國 CPI 官方前值；Census 美國零售銷售官方前值；密西根大學 final 日期、初值與第三方預期；歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定故保留 null；印尼 BI 官方只列會議日期，公告時間 unknown，未虛構 forecast。
+- W51 JSON 寫入後回讀 SHA：`652a0155c4b770006d4d431cf63ea46e1cf75105`；commit `e34c60ead38d9451724204f1be0a41b5f7ad4631`；status=incomplete；35 economic + 13 earnings。
+- 必要驗收全部通過：JSON 可解析、事件／ticker 無重複、所有經濟事件來源欄位完整、13 家財報 EPS／Revenue 共識與來源完整、重要事件 previous 完整。僅 BI 與 BOJ 精確公告時間維持 unknown，保留官方註記。coverage incomplete 不阻擋可用資料更新。
+- 下輪注意：加拿大 CPI 共識預定 12/12 05:00 台灣時間才鎖定；日本工業生產 final actual 於 12/14 公布後更新；日本央行時間官方 undecided、印尼 BI 公告時間未列；13 家財報公布後補 actual。
