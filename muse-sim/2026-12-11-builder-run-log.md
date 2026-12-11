@@ -45,3 +45,18 @@
 - 驗證：HTML 標籤平衡、無巢狀 `<p>`；editorial.json 同步改動（僅 summary_points 一鍵）。
 - 檔案：muse-sim/2026-12-11-review-builder.html（389,743 bytes，編輯前 390,116）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit4.html、/tmp/2026-12-11-editorial.edit4.json。
 - 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
+
+## 直接編輯 #6 — 2026-12-11 08:00 台北（使用者指示）
+
+- 指示：市場深度解析過長、容易產生閱讀障礙；使用者核准試看版式（「很棒 就這樣改」）。
+- 編輯方式：直接編輯審核版 HTML（edit_1211_direct6.py），未執行 Builder；builder-input.json 未動。
+- 改動內容（僅深度解析區，文字一字未改）：
+  - 深度解析頂部新增「⏱ 五句速讀」：每點一句結論（政治／政策／宏觀／市場／策略）。
+  - 五層改為可折疊 <details class="market-analysis-layer muse-layer">：第一層預設展開，其餘四層收起；summary 顯示層標題＋一句結論。
+  - 35 個事件卡片（.muse-event），群組標籤改為 <h4>（事件／推論／應對／先做什麼／分批加碼條件／重新防禦條件／失效條件／情境）。
+  - 方向標籤僅貼在「事件」項目：9 個利空、6 個觀望；推論／應對不貼標籤。
+  - 新增限定範圍 CSS（.muse-speed／details.muse-layer／.muse-event／.muse-tag）；既有 .event 類別未動（屬另一區段）。
+  - 總結仍為 396 字元、標題不變、44 項 Investing.com 連結完整。
+- 驗證：HTML 標籤平衡；editorial.json 同步改動（僅新增 market_analysis_takeaways 5 項與 market_analysis_layout 註記）。
+- 檔案：muse-sim/2026-12-11-review-builder.html（394,558 bytes，編輯前 389,743）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit5.html、/tmp/2026-12-11-editorial.edit5.json。
+- 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。

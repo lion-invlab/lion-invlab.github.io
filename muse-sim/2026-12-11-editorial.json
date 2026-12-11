@@ -384,5 +384,33 @@
     "利率與風險｜FedWatch 1 月升息機率升至 76.3%，2 年期 4.769%、10 年期 4.921% 回落。去風險，不是輪動。標普 7,117.19、那斯達克 23,611.18、SOX 9,030.07 當判讀線，收復前不加碼；金銀先不追價，10 年期重回 4.937% 上方再檢視。"
   ],
   "summary_title": "CPI 符合預期，美股卻跌 3%：AI 融資疑慮接手",
-  "trading_date": "2026-12-10"
+  "trading_date": "2026-12-10",
+  "market_analysis_takeaways": [
+    {
+      "layer": "political",
+      "label": "政治",
+      "takeaway": "出口管制進入刑事調查，AI 供應鏈的合規成本已是估值因子。"
+    },
+    {
+      "layer": "policy_industry",
+      "label": "政策",
+      "takeaway": "AI 的資金鏈比需求端先出問題，單季數字再硬、股價也不買帳。"
+    },
+    {
+      "layer": "macro",
+      "label": "宏觀",
+      "takeaway": "通膨降溫來自能源不是核心，CPI 達標沒改變升息路徑。"
+    },
+    {
+      "layer": "markets",
+      "label": "市場",
+      "takeaway": "股債同跌、美元與波動同漲，是去風險不是輪動。"
+    },
+    {
+      "layer": "strategy",
+      "label": "策略",
+      "takeaway": "先控曝險不追價，等三個條件同時成立再加碼。"
+    }
+  ],
+  "market_analysis_layout": "speed-read + collapsible event cards (direct edit #6, 2026-12-11)"
 }
