@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T11:00:00+08:00",
+  "updated_at": "2026-12-11T12:15:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -49,20 +49,22 @@
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "製造業產出及景氣動能指標。",
-        "previous": null,
-        "forecast": null,
+        "previous": "9月工業生產 +2.0% m/m（2026 年 9 月確報）",
+        "forecast": "-1.6% m/m（第三方經濟日曆列示之 10 月確報預期；非 METI 官方預測）",
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "與短觀調查合併觀察企業信心是否反映在實際產出。",
         "source": {
-          "name": "日本政府 e-Stat — 鉱工業生產・出荷・在庫指數 2026 年 10 月確報",
+          "name": "METI October 2026 Industrial Production Preliminary Report；e-Stat Final Release Schedule",
           "url": "https://www.e-stat.go.jp/release-calendar/detail/00550300/202612141330",
-          "publisher": "日本政府 e-Stat／經濟產業省（METI）",
+          "publisher": "日本經濟產業省（METI）／日本政府 e-Stat",
           "published_at": null,
-          "observed_at": "2026-12-11T10:30:00+08:00",
-          "notes": "e-Stat 官方發布預定詳情確認 2026/12/14 13:30 JST 公布 10 月鉱工業生產・出荷・在庫指數確報，換算台灣時間 12:30；時間及日期已由官方來源核實。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "e-Stat 官方日程確認 10 月工業生產確報於 12/14 13:30 JST（台灣 12:30）發布。METI 10 月速報已公布月減 1.6%，指數 102.2；第三方經濟日曆對確報列示 forecast -1.6%、previous 2.0%（9 月確報）。速報值不是本次確報 actual，正式數值待確報公布。",
           "secondary_refs": [
-            "https://www.e-stat.go.jp/release-calendar"
+            "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040538973",
+            "https://www.meti.go.jp/statistics/tyo/iip/index.html",
+            "https://www.investing.com/economic-calendar/produksi-industri-jepang-159"
           ]
         },
         "previous_applicable": true,
@@ -85,14 +87,15 @@
         "status": "upcoming",
         "impact_judgment": "加拿大通膨更新，將影響市場對加拿大央行後續政策路徑的評估。",
         "source": {
-          "name": "Statistics Canada — Consumer Price Index, October 2026",
+          "name": "Statistics Canada — Consumer Price Index, October 2026 / Release Schedule",
           "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
           "publisher": "Statistics Canada",
           "published_at": null,
-          "observed_at": "2026-12-11T10:15:00+08:00",
-          "notes": "Statistics Canada 官方 10 月 CPI 報告確認整體 CPI 年增 3.1%、月增 0.2%；官方發布日程確認 11 月 CPI 將於 12/14 公布，未提供精確時刻，time_known=false。 Statistics Canada 官方說明 The Daily 每個工作日於 08:30 Eastern Time 發布，換算台灣時間 21:30。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "10 月官方前值 headline CPI +3.1% y/y、+0.2% m/m；11 月 CPI 官方發布日 12/14 08:30 ET（台灣 21:30）。本輪市場共識尚未取得；True Inflation 將於 12/11 16:00 ET（台灣 12/12 05:00）鎖定其 forecast，尚未鎖定前不得填值，維持 null。",
           "secondary_refs": [
-            "https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm"
+            "https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm",
+            "https://trueinflation.ca/"
           ]
         },
         "previous_applicable": true,
@@ -170,19 +173,20 @@
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
         "previous": "26.5（2026 年 11 月歐元區 ZEW 實際值）",
-        "forecast": null,
+        "forecast": "22.5（第三方經濟日曆共識）",
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "觀察投資人對歐洲景氣的預期是否改善。",
         "source": {
-          "name": "ZEW — 2026 Release Dates for ZEW Indicator of Economic Sentiment；Investing.com Eurozone ZEW History",
+          "name": "ZEW — 2026 Release Dates for ZEW Indicator of Economic Sentiment",
           "url": "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
           "publisher": "ZEW Leibniz Centre for European Economic Research",
           "published_at": null,
-          "observed_at": "2026-12-11T10:05:00+08:00",
-          "notes": "ZEW 官方公告確認 12/15 11:05 Frankfurt Time 發布，換算台灣時間 18:05。事件明確限定為歐元區指標；前值 26.5 由 Investing.com 歐元區 ZEW 歷史列示（2026/11/17）。不與德國 ZEW 35.6 混用。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "ZEW 官方確認發布日程；歐元區 12 月指數 forecast 22.5、previous 26.5 由 FXEmpire／Myfxbook 第三方經濟日曆列示。數值來源保留第三方身分，非 ZEW 官方共識。",
           "secondary_refs": [
-            "https://www.investing.com/economic-calendar/zew-310"
+            "https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index",
+            "https://www.myfxbook.com/forex-economic-calendar/euro-area/zew-economic-sentiment-index"
           ]
         },
         "previous_applicable": true,
@@ -377,19 +381,22 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "整體 CPI +3.6% y/y；核心 CPI +2.8% y/y（OCBC 日曆前值）",
+        "previous": "整體 CPI +3.6% y/y、+0.5% m/m；核心 CPI +2.8% y/y（2026 年 10 月官方實際值）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "英國通膨將直接影響英格蘭銀行政策決策及英鎊利率定價。",
         "source": {
-          "name": "UK Office for National Statistics — Release Calendar",
-          "url": "https://www.ons.gov.uk/releasecalendar?limit=50&release-type=type-upcoming",
+          "name": "ONS — Consumer price inflation, UK: October 2026 / November 2026 Release",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
           "publisher": "Office for National Statistics",
           "published_at": null,
-          "observed_at": "2026-12-11T08:45:00+08:00",
-          "notes": "ONS 官方發布日程確認 12/16 07:00 GMT 發布 November 2026 Consumer Price Inflation；換算台灣時間 15:00。前值仍以原來源數值列示，待進一步回核官方已發布數據。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "ONS 官方 10 月 CPI 報告確認 headline CPI 年增 3.6%、月增 0.5%，core CPI 年增 2.8%；ONS 官方發布頁確認 11 月報告 12/16 07:00 GMT（台灣 15:00）。11 月市場 forecast 尚未取得可採用來源，保留 null。",
+          "secondary_refs": [
+            "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
+            "https://www.ons.gov.uk/releasecalendar?keywords=consumer+price+inflation&release-type=type-upcoming"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -411,14 +418,15 @@
         "status": "upcoming",
         "impact_judgment": "觀察印尼央行對通膨、匯率及資本流動的政策取捨。",
         "source": {
-          "name": "Bank Indonesia — 2026 Monthly Board of Governors Meeting Schedule；BI-Rate Indicator",
-          "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx",
+          "name": "Bank Indonesia — 2026 Board of Governors Meeting Calendar",
+          "url": "https://www.bi.go.id/en/publikasi/kalender/default.aspx",
           "publisher": "Bank Indonesia",
           "published_at": "2026-12-01",
-          "observed_at": "2026-12-11T08:45:00+08:00",
-          "notes": "Bank Indonesia 官方年度日程確認 12 月 RDG 為 12/15–16；官方 BI-Rate 指標確認前值 6.00%（2026/11/18）。官方來源未列決策公告精確時刻，故以 12/16 日期錨點並設 time_known=false。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "官方日曆確認 12/15–16 RDG，第二天決定政策；官方未列公告精確時刻，time_known=false。前值 6.00% 依 11/18 官方決策。Reuters 引述 BI 總裁對 2026 年底 6.00% 的預算假設，但該年度假設不是本次會議市場共識，forecast 保留 null。",
           "secondary_refs": [
-            "https://www.bi.go.id/en/statistik/indikator/bi-rate.aspx"
+            "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+            "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/"
           ]
         },
         "previous_applicable": true,
@@ -435,20 +443,20 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "衡量美國消費需求的核心月度指標。",
-        "previous": "10月 +0.2% m/m；汽車除外 +0.6%（待 Census 官方表格核實）",
+        "previous": "10月零售銷售 +0.2% m/m；扣除汽車 +0.6%；9月 headline 修正為 +0.8%、扣除汽車 +1.1%（Census 官方值）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "零售銷售將檢驗消費韌性；需同時觀察控制組及汽車除外數據，避免單月波動造成誤判。",
         "source": {
-          "name": "U.S. Census Bureau — Monthly Retail Trade",
-          "url": "https://www.census.gov/retail/index.html",
+          "name": "U.S. Census Bureau — Advance Monthly Sales for Retail and Food Services, October 2026",
+          "url": "https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117",
           "publisher": "U.S. Census Bureau",
           "published_at": null,
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "New York Fed 及多份 12 月經濟日曆列示 12/16 08:30 ET；官方發布日程與前值待回讀。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "Census 官方 11/17 報告確認 10 月零售銷售月增 0.2%、扣除汽車月增 0.6%；9 月修正為 0.8% 與 1.1%。官方排程確認 11 月報告於 12/16 08:30 ET（台灣 21:30）。截至本輪未取得可靠 11 月共識 forecast，保留 null。",
           "secondary_refs": [
-            "https://www.newyorkfed.org/research/calendars/i-dec26.html"
+            "https://www.census.gov/retail/release_schedule.html"
           ]
         },
         "previous_applicable": true,
@@ -931,20 +939,20 @@
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "消費者信心與通膨預期調查。",
-        "previous": "12月初值 55.7（待密西根大學官方核實）",
-        "forecast": null,
+        "previous": "12 月初值 55.7（同月初值，作為終值比較基準）；11 月終值 51.5",
+        "forecast": "55.7（Investing.com 對 12 月終值之預估；第三方共識）",
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "除信心指數外，需留意一年及長期通膨預期，評估消費意願與通膨心理。",
         "source": {
-          "name": "University of Michigan — Surveys of Consumers",
-          "url": "https://data.sca.isr.umich.edu/",
+          "name": "University of Michigan Surveys of Consumers — December 2026 Preliminary Results and Final Release Schedule",
+          "url": "https://www.sca.isr.umich.edu/",
           "publisher": "University of Michigan",
           "published_at": null,
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "New York Fed 日曆列示 12/18 10:00 ET；本輪暫列終值時段。",
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "密西根大學官方頁確認 12 月初值 55.7、11 月終值 51.5，並確認 12/18 10:00 ET（台灣 23:00）發布 12 月終值。Investing.com 對 12/18 終值列 forecast 55.7；此為第三方市場預估，不是密西根大學官方預測。",
           "secondary_refs": [
-            "https://www.newyorkfed.org/research/calendars/i-dec26.html"
+            "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
           ]
         },
         "previous_applicable": true,
@@ -2497,7 +2505,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。；第十五輪（本次唯一排程執行）：依 04:35 行事曆資料庫唯一 writer 規則，將本輪已核實來源回填 W51：METI 10 月工業生產速報／確報預期與官方時間、ONS 英國 CPI 官方前值、Census 美國零售銷售官方前值、密西根大學 12 月初值與終值預估、歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定，印尼 BI forecast 與決策時間均不推測。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2579,17 +2587,31 @@
       "https://www.bls.gov/news.release/ppi.htm",
       "https://www.bls.gov/schedule/news_release/ppi.htm?year=2026",
       "https://www.census.gov/construction/nrc/current/index.html",
-      "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+      "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
+      "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040538973",
+      "https://www.meti.go.jp/statistics/tyo/iip/index.html",
+      "https://www.investing.com/economic-calendar/produksi-industri-jepang-159",
+      "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
+      "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
+      "https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117",
+      "https://www.census.gov/retail/release_schedule.html",
+      "https://www.sca.isr.umich.edu/",
+      "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320",
+      "https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index",
+      "https://www.myfxbook.com/forex-economic-calendar/euro-area/zew-economic-sentiment-index",
+      "https://trueinflation.ca/",
+      "https://www.bi.go.id/en/publikasi/kalender/default.aspx",
+      "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+      "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/"
     ],
     "pending": [
-      "加拿大 11 月 CPI 與 10 月製造業調查日期、08:30 ET 發布時間及前值已核實；市場共識 forecast 尚未取得可採用來源，維持 null。",
-      "ZEW 歐元區 12 月指數日期、時間與前值已核實；市場共識 forecast 尚未取得可採用來源，維持 null。",
-      "日本 10 月工業生產終值日期與時間已由 e-Stat 官方日程確認；前值／修訂數值仍待 METI 統計報告回讀。",
-      "重要經濟事件的 forecast 與 previous 逐項補查官方統計發布；官方未提供共識時保留 null，不以彙整網站數字冒充官方值。",
-      "日本央行 12/18 政策決策公告時間官方仍標示 undecided；未公布前維持 time_known=false。",
-      "13 家財報事件日期與時段已取得來源依據；後續只追蹤公告改期，事件公布後補入實際 EPS／Revenue 與市場反應。",
-      "瑞典與挪威央行、英格蘭銀行及 ECB 前值已依官方資料補齊；政策決策當日公告後再更新 actual 與市場反應。",
-      "澳洲 11 月就業報告已依 ABS 官方日程與 10 月官方實際值補齊；發布後更新 actual 與市場反應。"
+      "加拿大 11 月 CPI 市場共識尚未鎖定；True Inflation 預定 12/11 16:00 ET（台灣 12/12 05:00）鎖定 forecast，下一輪取得後更新；目前維持 null。",
+      "印尼 BI-Rate：官方確認 12/15–16 RDG，第二天決策；公告精確時間未列，維持 time_known=false。6.00% 年底利率為央行年度假設，不作會議 forecast。",
+      "日本央行 12/18 Statement on Monetary Policy 官方仍標示 undecided；未公布前維持 time_known=false。",
+      "日本 10 月工業生產確報預定 12/14 13:30 JST；速報月減 1.6%，確報 forecast -1.6%、previous 2.0% 已記錄；確報 actual 待發布後回填。",
+      "英國 11 月 CPI、歐元區 ZEW、美國 11 月零售銷售的官方日期／前值或可得第三方共識已更新；未取得可信市場預估者維持 null。",
+      "其餘重要經濟事件 forecast／previous 僅在取得可辨識來源時更新；未公布或無可靠來源者維持 null，不以彙整網站猜值。",
+      "13 家財報事件日期與時段已有來源；事件公布後補入實際 EPS／Revenue 與市場反應。"
     ]
   }
 }
