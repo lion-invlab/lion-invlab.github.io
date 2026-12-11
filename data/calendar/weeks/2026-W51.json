@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T08:30:00+08:00",
+  "updated_at": "2026-12-11T08:45:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -13,25 +13,27 @@
     "economic": [
       {
         "id": "w51-jp-tankan-2026q4",
-        "event_date": "2026-12-14T10:50:00+08:00",
+        "event_date": "2026-12-14T07:50:00+08:00",
         "region": "日本",
         "event_name": "日本央行短觀調查：大型製造業景氣判斷（第四季）",
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "日本企業景氣與資本支出重要調查。",
-        "previous": "24（前值，Westpac 日曆列示）",
+        "previous": "24（日本央行 2026 年 9 月調查：大型製造業 DI）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "大型製造業景氣判斷及企業投資計畫，可觀察日本企業信心與薪資／資本支出趨勢。",
         "source": {
-          "name": "Westpac December 2026 Economic Calendar",
-          "url": "https://library.westpaciq.com.au/content/dam/public/westpaciq/secure/economics/documents/aus/2026/11/Economic_Calendar_December_2026_WBC.pdf",
-          "publisher": "Westpac Economics",
+          "name": "日本銀行 Release Schedule；Tankan Outline (September 2026)",
+          "url": "https://www.boj.or.jp/en/about/calendar/index.htm",
+          "publisher": "Bank of Japan",
           "published_at": null,
-          "observed_at": "2026-12-11T08:18:00+08:00",
-          "notes": "列示 12/14 10:50 日本時間；前值 24，待日本央行官方短觀資料核實。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "日本銀行官方 Release Schedule 確認 12/14 08:50 JST 發布 Tankan Summary／Outline；換算台灣時間 07:50。前值 24 由日本央行 2026 年 9 月 Tankan Outline 核實。",
+          "secondary_refs": [
+            "https://www.boj.or.jp/en/statistics/tk/yoshi/tk2609.htm"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -41,7 +43,7 @@
       },
       {
         "id": "w51-jp-industrial-production-202610",
-        "event_date": "2026-12-14T15:30:00+08:00",
+        "event_date": "2026-12-14T00:00:00+08:00",
         "region": "日本",
         "event_name": "日本 10 月工業生產（終值）",
         "importance_stars": 3,
@@ -53,23 +55,23 @@
         "status": "upcoming",
         "impact_judgment": "與短觀調查合併觀察企業信心是否反映在實際產出。",
         "source": {
-          "name": "Westpac December 2026 Economic Calendar",
+          "name": "Westpac December 2026 Economic Calendar（日期待官方確認）",
           "url": "https://library.westpaciq.com.au/content/dam/public/westpaciq/secure/economics/documents/aus/2026/11/Economic_Calendar_December_2026_WBC.pdf",
           "publisher": "Westpac Economics",
           "published_at": null,
-          "observed_at": "2026-12-11T08:18:00+08:00",
-          "notes": "列示 12/14 15:30 日本時間；終值及修正幅度待經產省核實。",
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "目前僅有 Westpac 日曆列示 12/14；尚未取得日本經產省官方發布日程確認此項終值日期與時間，故保留日期候選、time_known=false，不採用日曆推定時刻。",
           "secondary_refs": []
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "Japan Industrial Production October 2026 final",
-        "time_known": true
+        "time_known": false
       },
       {
         "id": "w51-ca-cpi-202611",
-        "event_date": "2026-12-14T21:30:00+08:00",
+        "event_date": "2026-12-14T00:00:00+08:00",
         "region": "加拿大",
         "event_name": "加拿大 11 月 CPI",
         "importance_stars": 5,
@@ -81,12 +83,12 @@
         "status": "upcoming",
         "impact_judgment": "加拿大通膨更新，將影響市場對加拿大央行後續政策路徑的評估。",
         "source": {
-          "name": "Scotiabank — Calendar of Economic Release Dates, December 2026",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank",
+          "name": "Statistics Canada — Release Schedule, December 14, 2026",
+          "url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+          "publisher": "Statistics Canada",
           "published_at": null,
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "列示加拿大 11 月 CPI 預定於 12/14 發布；精確時刻與數值共識待官方來源核實。",
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "Statistics Canada 官方發布日程確認 12/14 公布 2026 年 11 月 CPI 與 10 月 Monthly Survey of Manufacturing；該官方日程摘錄未列出精確發布時刻，故保留日期、time_known=false。",
           "secondary_refs": []
         },
         "previous_applicable": true,
@@ -97,7 +99,7 @@
       },
       {
         "id": "w51-ca-manufacturing-shipments-202610",
-        "event_date": "2026-12-14T21:30:00+08:00",
+        "event_date": "2026-12-14T00:00:00+08:00",
         "region": "加拿大",
         "event_name": "加拿大 10 月製造業出貨",
         "importance_stars": 3,
@@ -109,19 +111,19 @@
         "status": "upcoming",
         "impact_judgment": "觀察製造業需求與庫存變化，作為加拿大景氣補充指標。",
         "source": {
-          "name": "Scotiabank December 2026 Economic Calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank Economics",
+          "name": "Statistics Canada — Release Schedule, December 14, 2026",
+          "url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+          "publisher": "Statistics Canada",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/14 08:30 ET；前值與共識待 Statistics Canada 核實。",
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "Statistics Canada 官方發布日程確認 12/14 公布 2026 年 11 月 CPI 與 10 月 Monthly Survey of Manufacturing；該官方日程摘錄未列出精確發布時刻，故保留日期、time_known=false。",
           "secondary_refs": []
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "加拿大 10 月製造業出貨",
-        "time_known": true
+        "time_known": false
       },
       {
         "id": "w51-eu-industrial-production-202610",
@@ -221,12 +223,12 @@
         "status": "upcoming",
         "impact_judgment": "薪資增速是英國服務通膨與英格蘭銀行政策判斷的關鍵。",
         "source": {
-          "name": "Scotiabank December 2026 Economic Calendar",
-          "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
-          "publisher": "Scotiabank Economics",
+          "name": "UK Office for National Statistics — Release Calendar",
+          "url": "https://www.ons.gov.uk/releasecalendar?limit=50&release-type=type-upcoming",
+          "publisher": "Office for National Statistics",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "日曆列示 12/15 02:00；時間依英國發布時段轉換台灣時間，精確口徑待 ONS 核實。",
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "ONS 官方發布日程確認 12/15 07:00 GMT 發布 Labour market statistics；換算台灣時間 15:00。",
           "secondary_refs": []
         },
         "previous_applicable": true,
@@ -299,21 +301,19 @@
         "importance_stars": 5,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "通膨傳導與企業成本的重要指標。",
-        "previous": "10月 PPI 月增 0.3%；核心 PPI 月增 0.3%（待 BLS 發布日程回讀確認）",
+        "previous": "10月 PPI 月增 0.3%；核心 PPI 月增 0.3%（待核對官方實際值）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "觀察批發端價格壓力是否向消費端傳導；核心服務價格與商品成本結構是解讀重點。",
         "source": {
-          "name": "U.S. Bureau of Labor Statistics — Release Calendar / December 2026",
+          "name": "U.S. Bureau of Labor Statistics — PPI Release Schedule",
           "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-          "publisher": "BLS",
+          "publisher": "U.S. Bureau of Labor Statistics",
           "published_at": null,
-          "observed_at": "2026-12-11T07:50:00+08:00",
-          "notes": "第三方及經濟日曆均列示 12/15 08:30 ET；官方發布日程需再次回讀，故日期暫列、forecast 留空。",
-          "secondary_refs": [
-            "https://www.newyorkfed.org/research/calendars/i-dec26.html"
-          ]
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "BLS 官方發布日程明確列示 2026 年 11 月 PPI 於 12/15 08:30 ET 發布，換算台灣時間 21:30；前值數值仍待回讀官方 10 月報告確認。",
+          "secondary_refs": []
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -363,12 +363,12 @@
         "status": "upcoming",
         "impact_judgment": "英國通膨將直接影響英格蘭銀行政策決策及英鎊利率定價。",
         "source": {
-          "name": "OCBC Group Research — Macroeconomic Calendar, 1 December 2026",
-          "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/research%20monitor/research%20monitor%20%281dec26%29.pdf",
-          "publisher": "OCBC Group Research",
+          "name": "UK Office for National Statistics — Release Calendar",
+          "url": "https://www.ons.gov.uk/releasecalendar?limit=50&release-type=type-upcoming",
+          "publisher": "Office for National Statistics",
           "published_at": null,
-          "observed_at": "2026-12-11T08:05:00+08:00",
-          "notes": "列示 12/16 15:00 台灣時間；前值整體 CPI 年增 3.6%、核心年增 2.8%（OCBC 日曆列示，仍待 ONS 官方回讀）。",
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "ONS 官方發布日程確認 12/16 07:00 GMT 發布 November 2026 Consumer Price Inflation；換算台灣時間 15:00。前值仍以原來源數值列示，待進一步回核官方已發布數據。",
           "secondary_refs": []
         },
         "previous_applicable": true,
@@ -379,31 +379,33 @@
       },
       {
         "id": "w51-id-bi-rate-202612",
-        "event_date": "2026-12-16T15:20:00+08:00",
+        "event_date": "2026-12-16T00:00:00+08:00",
         "region": "印尼",
         "event_name": "印尼央行 BI-Rate 利率決策",
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "東南亞主要央行政策決策。",
-        "previous": "6.00%",
+        "previous": "6.00%（Bank Indonesia 2026/11/18 決策）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "觀察印尼央行對通膨、匯率及資本流動的政策取捨。",
         "source": {
-          "name": "OCBC Group Research — Central Bank Interest Rate Decisions",
-          "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/research%20monitor/research%20monitor%20%281dec26%29.pdf",
-          "publisher": "OCBC Group Research",
+          "name": "Bank Indonesia — 2026 Monthly Board of Governors Meeting Schedule；BI-Rate Indicator",
+          "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx",
+          "publisher": "Bank Indonesia",
           "published_at": "2026-12-01",
-          "observed_at": "2026-12-11T08:18:00+08:00",
-          "notes": "列示 12/16 15:20 台灣時間；前值 6.00%，官方日程與政策利率待 Bank Indonesia 核實。",
-          "secondary_refs": []
+          "observed_at": "2026-12-11T08:45:00+08:00",
+          "notes": "Bank Indonesia 官方年度日程確認 12 月 RDG 為 12/15–16；官方 BI-Rate 指標確認前值 6.00%（2026/11/18）。官方來源未列決策公告精確時刻，故以 12/16 日期錨點並設 time_known=false。",
+          "secondary_refs": [
+            "https://www.bi.go.id/en/statistik/indikator/bi-rate.aspx"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "政策利率",
         "data_reference": "Bank Indonesia BI-Rate December 2026",
-        "time_known": true
+        "time_known": false
       },
       {
         "id": "w51-us-retail-sales-202611",
