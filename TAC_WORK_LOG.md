@@ -591,3 +591,17 @@
 - Stage 4–6 continuation automation `Automation_f4da15cd95c881918c7412cdd6f35bb2` 已恢復啟用，原台灣工作日 05:15 喚醒時間不變；prompt 新增 recover Run 接手規則，BLOCKED 不再自動停用任務。
 - deterministic CI Run `45912016851`（push、HEAD `ad7152c3d2663f5b70241ff37acca00a18c0c908`）截至本紀錄仍為 pending，未宣稱通過。未觸發真實 Capture，未更新正式首頁，未修改 Simulation 或每日 cron。
 - 手動補做 11/27 的入口：GitHub Actions `tac-production.yml` → Run workflow → mode 選 `recover` → report_date 填 `2026-11-27`。Capture 成功後，對同一日期執行 Stage 4–6 continuation 的 run_now；不重新跑 Stage 1–3。
+
+
+## 2026-12-11｜W51 行事曆續查與來源交接
+- 依 main `TAC_WORK_RULES.md` v5.20／`production/MASTER_WR.md` v1.12，週 JSON 唯一 writer 是台灣週二至週六 04:35 calendar updater。本輪不直接寫入 W51 JSON；只更新 Session State 與 Work Log，避免第二 writer。
+- W51 目前回讀 blob SHA `9b0dc9c193933f6b26ef94abb1730dc52fe971d4`、status=incomplete、35 經濟事件、13 財報；ID/ticker 無重複，13/13 EPS 與 Revenue 共識完整。待更新研究如下：
+  - METI 10 月工業生產速報：月減 1.6%，指數 102.2；e-Stat 確認 12/14 13:30 JST final release。Investing.com 列 final forecast -1.6%、previous 2.0%。來源：https://www.e-stat.go.jp/release-calendar/detail/00550300/202612141330；https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040538973；https://www.investing.com/economic-calendar/produksi-industri-jepang-159
+  - ONS 確認英國 11 月 CPI 12/16 07:00 GMT；10 月 headline 3.6%、core 2.8%。來源：https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest；https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026
+  - Census 確認美國 10 月零售銷售 headline +0.2%、ex-auto +0.6%，9 月 headline revised +0.8%、ex-auto +1.1%；11 月報告 12/16 08:30 ET。來源：https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117#page=1；https://www.census.gov/retail/release_schedule.html
+  - University of Michigan 確認 12 月 final 於 12/18 10:00 ET 發布；12 月 preliminary 55.7、11 月 final 51.5。Investing.com 列 final forecast 55.7。來源：https://www.sca.isr.umich.edu/；https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320
+  - Eurozone ZEW 第三方日曆列 12/15 forecast 22.5、previous 26.5；來源：https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index
+  - Canada CPI 官方 12/14 08:30 ET；forecast lock 預定 12/11 16:00 ET（台灣 12/12 05:00），故 12/12 04:35 updater 可能尚無新共識，未取得前維持 null。來源：https://trueinflation.ca/；https://www150.statcan.gc.ca/n1/dai-quo/info3-eng.htm
+  - Bank Indonesia 只確認 12/15–16 RDG、第二天決策，未提供公告時間；Reuters 報導 6.00% 是央行年底利率假設，不等同會議共識，forecast 維持 null。來源：https://www.bi.go.id/en/publikasi/kalender/default.aspx；https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/
+- 日本央行 12/18 公告時間官方仍 undecided；BI 決策公告時間未列；加拿大 CPI 共識待鎖定；日本工業生產 final actual 待 12/14 公布。未公布值不得預填。詳細工作狀態與完整來源已同步寫入 Session State。
+- 本輪未修改週 JSON、首頁、母版或 Simulation。
