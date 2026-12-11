@@ -196,6 +196,23 @@ def populate_fedwatch_two_slots(fed, data):
     return None
 
 
+# Layout fix (2026-12-12, user screenshot): the mother template's 94px date
+# rail is narrower than the 「預定｜M/D 週 HH:MM」 label, so the nowrap date
+# overlapped the event title (visible once the agenda finally had events).
+# Widen the rail; stack date above title on narrow screens. Scoped to the
+# Fed weekly agenda only; appended to the last <style> element.
+MUSE_FED_AGENDA_LAYOUT_CSS = """
+#fed .fc-fomc-weekly-event,
+html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:176px minmax(0,1fr)!important}
+@media(max-width:640px){
+  #fed .fc-fomc-weekly-event,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:minmax(0,1fr)!important;row-gap:3px!important}
+  #fed .fc-fomc-weekly-event-date,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event-date{white-space:normal!important}
+}
+"""
+
+
 def populate_fed_weekly_agenda(soup, data):
     """Fill only the pre-existing Fed agenda slots; never rebuild its outer DOM."""
     box = soup.select_one("#fed .fc-fomc-weekly-events")
@@ -235,8 +252,9 @@ def populate_fed_weekly_agenda(soup, data):
         date_label = f"{status_label}｜{event_date.month}/{event_date.day} {['一','二','三','四','五','六','日'][event_date.weekday()]} {event_date:%H:%M}"
         row = copy.deepcopy(prototype)
         row.attrs = {key: list(value) if isinstance(value, list) else value for key, value in prototype.attrs.items()}
-        # Preserve all prototype-owned layout styles. The mother's 94px date rail
-        # and content column, including its responsive rules, are authoritative.
+        # Preserve all prototype-owned layout styles. The mother's 94px date
+        # rail is too narrow for the date label; MUSE_FED_AGENDA_LAYOUT_CSS
+        # (appended below) widens it and stacks items on narrow screens.
         row["class"] = [name for name in row.get("class", []) if name != "fc-fomc-weekly-event-template"]
         row["class"].append("fc-fomc-weekly-event")
         row.attrs.pop("hidden", None)
@@ -267,6 +285,13 @@ def populate_fed_weekly_agenda(soup, data):
     missing = [name for name in rendered_names if name and name not in rendered_text]
     if missing:
         raise ValueError("Fed weekly agenda omitted verified events: " + "; ".join(missing))
+    # Inject the agenda layout fix (see MUSE_FED_AGENDA_LAYOUT_CSS). Always
+    # applied so populated and empty agendas render identically styled.
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("Fed weekly agenda layout fix needs a <style> element to append to")
+    if "MUSE_FED_AGENDA_LAYOUT_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_FED_AGENDA_LAYOUT_CSS */" + MUSE_FED_AGENDA_LAYOUT_CSS)
     return len(records)
 
 
