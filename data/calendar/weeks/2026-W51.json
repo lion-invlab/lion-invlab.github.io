@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-11T09:00:00+08:00",
+  "updated_at": "2026-12-11T09:10:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -2484,7 +2484,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2528,15 +2528,30 @@
       "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/",
       "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call",
       "https://www.carnivalcorporation.com/investors",
-      "https://investor.darden.com/news-releases/news-release-details/darden-restaurants-release-fiscal-2027-second-quarter-results"
+      "https://investor.darden.com/news-releases/news-release-details/darden-restaurants-release-fiscal-2027-second-quarter-results",
+      "https://www.boj.or.jp/en/statistics/tk/yoshi/tk2609.htm",
+      "https://www.e-stat.go.jp/release-calendar/statistics/00100401",
+      "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+      "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965883.html",
+      "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965878.html",
+      "https://www.stats.gov.cn/english/PressRelease/202611/t20261117_1965880.html",
+      "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
+      "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar",
+      "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+      "https://www.ons.gov.uk/releasecalendar?limit=50&release-type=type-upcoming",
+      "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "https://www.federalreserve.gov/releases/g17/current/default.htm"
     ],
     "pending": [
-      "逐項回讀各國統計局及官方經濟日程，確認彙整日曆提供的非央行事件時間；未確認者維持 time_known=false 或明確註記",
-      "核實所有未確認的 previous 與發布時段；不得以彙整網站數值冒充官方實際值",
-      "對重要經濟事件補齊官方／可靠來源 forecast 與 previous；未取得者維持 null",
-      "核對日本短觀、工業生產與印尼 BI-Rate 的官方發布時間及前值",
-      "追蹤日本央行 12/18 決策公告時間；官方目前標示 undecided，未公布前不填入推測時間",
-      "財報日期與時段已取得 13 家公司公告／投資人行事曆依據；仍須在下一輪檢查公告更新或改期，並在事件發生後補入實際 EPS／Revenue 與市場反應"
+      "加拿大 11 月 CPI 與 10 月 Monthly Survey of Manufacturing：官方已確認 12/14 日期，但官方發布日程摘錄未列精確時刻；補查前值與市場共識，無可靠資料則保留 null。",
+      "ZEW 12 月景氣預期：核實官方發布日期／時間、調查區域與前值；不得把歐元區與德國指數混為一談。",
+      "印尼 BI-Rate：官方已確認 12/15–16 RDG 會議及 6.00% 前值；決策公告精確時刻未列，維持 time_known=false，持續追蹤官方公告。",
+      "日本 10 月工業生產終值：12/14 13:30 JST 目前由可靠日曆確認，仍待 METI 官方發布頁交叉回讀；前值／修訂數值未核實，維持 null。",
+      "重要經濟事件的 forecast 與 previous 逐項補查官方統計發布；官方未提供共識時保留 null，不以彙整網站數字冒充官方值。",
+      "美國 PPI、零售銷售、初領失業金、新屋開工、密西根消費者信心等，補齊官方前值與發布頁核對；已確認日期時間不重複重抓。",
+      "日本央行 12/18 政策決策公告時間官方仍標示 undecided；未公布前維持 time_known=false。",
+      "13 家財報事件日期與時段已取得來源依據；後續只追蹤公告改期，事件公布後補入實際 EPS／Revenue 與市場反應。"
     ]
   }
 }
