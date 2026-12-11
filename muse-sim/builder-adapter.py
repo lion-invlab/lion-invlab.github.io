@@ -220,6 +220,23 @@ def build(diagnostic=False):
         d["market_analysis"][key] = {"paragraphs": [text], "sources": layer_sources.get(key, [])}
         if not layer_sources.get(key):
             log.append(f"GAP: market_analysis.{key}.sources missing in MUSE editorial (left empty)")
+    # ---- market_analysis_structured / takeaways: optional new-layout input ----
+    # Structured deep-analysis layout (speed-read + collapsible event cards).
+    # Written by whoever produces editorial.json (MUSE flow): per layer, ordered
+    # groups {group, items: [{sub (heading WITHOUT the ▪️ bullet, or null for a
+    # plain paragraph), text, tag ("利空"|"觀望"|null)}]}. Tags are only accepted
+    # on 事件 items; the Builder validates the shape and fails loudly otherwise.
+    # market_analysis_takeaways: [{layer, takeaway, label}] — the five-sentence
+    # speed-read strip renders only when all five layers have one. Absent keys
+    # mean the Builder renders plain paragraphs exactly as before (fallback).
+    structured = ed.get("market_analysis_structured")
+    if isinstance(structured, dict) and structured:
+        d["market_analysis_structured"] = structured
+        log.append("market_analysis_structured passed through (new layout)")
+    takeaways = ed.get("market_analysis_takeaways")
+    if isinstance(takeaways, list) and takeaways:
+        d["market_analysis_takeaways"] = takeaways
+        log.append("market_analysis_takeaways passed through (new layout)")
     if diagnostic:
         for key in d["market_analysis"]:
             if not d["market_analysis"][key]["sources"]:
