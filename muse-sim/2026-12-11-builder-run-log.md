@@ -60,3 +60,12 @@
 - 驗證：HTML 標籤平衡；editorial.json 同步改動（僅新增 market_analysis_takeaways 5 項與 market_analysis_layout 註記）。
 - 檔案：muse-sim/2026-12-11-review-builder.html（394,558 bytes，編輯前 389,743）、muse-sim/2026-12-11-editorial.json；原檔備份於 /tmp/2026-12-11-review-builder.edit5.html、/tmp/2026-12-11-editorial.edit5.json。
 - 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
+
+## 直接編輯 #7 — 2026-12-11 08:10 台北（使用者指示）
+
+- 指示：深度解析五層預設應全部收折（包含第一層）。
+- 編輯方式：直接編輯審核版 HTML，未執行 Builder；builder-input.json 與 editorial.json 未動（開闔狀態不記錄於 editorial）。
+- 改動內容（僅一處）：移除第一層（政治）<details> 的 `open` 屬性；五層現皆預設收起，僅顯示標題＋一句結論。
+- 驗證：市場深度解析區內具 `open` 屬性的 <details> 為 0 處；五句速讀、35 張事件卡、15 個方向標籤、總結 396 字元皆未動。
+- 檔案：muse-sim/2026-12-11-review-builder.html（394,553 bytes，編輯前 394,558）；原檔備份於 /tmp/2026-12-11-review-builder.edit6.html。
+- 交付：MUSE 分支本提交；main 僅 preview/main/2026-12-11-review-muse.html（與本檔逐位元組一致），非正式發布。
