@@ -15,6 +15,7 @@ def forbid(fragment: str) -> None:
 # The three mother-owned status groups and their headings must survive the render.
 require('econ_groups=panels.select(":scope > .calendar-status-group")')
 require('if len(econ_groups)!=3:')
+require('Musalem|Waller|Bowman|Goolsbee')
 require('earnings_groups=ep.select(":scope > .calendar-status-group")')
 require('if len(earnings_groups)!=3:')
 
