@@ -5,9 +5,9 @@
   "timezone": "Asia/Taipei",
   "run_id": "TAC-2026-12-14-48876315935",
   "preview_path": "preview/main/2026-12-14-review-muse.html",
-  "preview_git_blob_sha": "9a71bdd6f364daa03d911ed3981311117458ae7e",
+  "preview_git_blob_sha": "4153a3b18047c0eca5480dbdfeccd05a91619203",
   "index_path": "index.html",
-  "index_git_blob_sha": "de5cf3df69ec174b23d6be979ae5abb7ea1ba0ba",
+  "index_git_blob_sha": "1d8acd7516772cea912ad16545a3aa7ea39631f0",
   "commit_marker": "[publish-tac-report:2026-12-14]",
   "approval": {
     "approved_by_owner": true,
@@ -20,5 +20,5 @@
     "archived_path": "history/index_2026-12-11.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-14-review-muse.html (MUSE review version, blob 9a71bdd6) using the established homepage publication transformation: the Monday header status label alone is changed from 週一審核版 to 週一正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-11 homepage is already archived at history/index_2026-12-11.html and matches its prior homepage blob. The formal 12/14 pipeline run TAC-2026-12-14-48876315935 produced Stage 1 only and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in prior formal versions (template-baked; owner is aware)."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-14-review-muse.html (MUSE review version, blob 9a71bdd6) using the established homepage publication transformation: the Monday header status label alone is changed from 週一審核版 to 週一正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-11 homepage is already archived at history/index_2026-12-11.html and matches its prior homepage blob. The formal 12/14 pipeline run TAC-2026-12-14-48876315935 produced Stage 1 only and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in prior formal versions (template-baked; owner is aware). Correction 2026-12-12 (user approved option A at 16:13 Asia/Taipei, 「A：補進首頁，行程區含媒體訪談」): a fifth Fed agenda event was added by direct edit to index.html, history/index_2026-12-14.html and the preview — St. Louis Fed President Musalem CNBC interview, 2026-12-14 21:30 Taipei, listed first; nothing else changed. Fed agenda scope henceforth includes media interviews."
 }
