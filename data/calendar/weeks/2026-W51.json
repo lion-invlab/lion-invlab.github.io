@@ -5,7 +5,7 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "created_at": "2026-12-11T07:50:00+08:00",
-  "updated_at": "2026-12-12T04:37:38+08:00",
+  "updated_at": "2026-12-12T17:20:00+08:00",
   "source_report_date": "2026-12-11",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -135,64 +135,29 @@
         "time_known": true
       },
       {
-        "id": "w51-eu-industrial-production-202610",
-        "event_date": "2026-12-15T18:00:00+08:00",
-        "region": "歐元區",
-        "event_name": "歐元區 10 月工業生產",
-        "importance_stars": 3,
+        "id": "w51-fed-musalem-cnbc-20261214",
+        "event_date": "2026-12-14T21:30:00+08:00",
+        "region": "美國",
+        "event_name": "聖路易聯準銀行總裁 Musalem 接受 CNBC 訪談（美國經濟與貨幣政策）",
+        "importance_stars": 4,
         "importance_basis": "major_event_assessment",
-        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "9月工業生產 +0.2% m/m（前值仍待 Eurostat 10 月發布資料回核）",
+        "importance_basis_source": "聯準會 FOMC 參與者公開媒體訪談，涉及美國經濟與貨幣政策觀點。",
+        "previous": null,
         "forecast": null,
         "actual": null,
         "status": "upcoming",
-        "impact_judgment": "觀察歐洲製造業是否延續低迷或出現改善。",
+        "impact_judgment": "Musalem 對美國經濟與貨幣政策的公開表述，可觀察其對通膨、就業與利率路徑的政策訊號。",
         "source": {
-          "name": "Eurostat December 2026 Release Calendar",
-          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
-          "publisher": "Eurostat",
+          "name": "Federal Reserve Bank of St. Louis — President Musalem remarks, speeches and interviews calendar",
+          "url": "https://www.stlouisfed.org/from-the-president/remarks",
+          "publisher": "Federal Reserve Bank of St. Louis",
           "published_at": null,
-          "observed_at": "2026-12-11T09:00:00+08:00",
-          "notes": "Eurostat 官方日曆確認 10 月工業生產於 12/15 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
-          "secondary_refs": [
-            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
-          ]
+          "observed_at": "2026-12-12T17:20:00+08:00",
+          "notes": "依使用者提供的 12/14 CNBC 訪談安排；聖路易聯準銀行官方總裁演講／訪談公告頁作為公告連結。美東時間 08:30 換算台北時間 21:30。",
+          "secondary_refs": []
         },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "% m/m；% y/y",
-        "data_reference": "歐元區 10 月工業生產",
-        "time_known": true
-      },
-      {
-        "id": "w51-eu-zew-202612",
-        "event_date": "2026-12-15T18:05:00+08:00",
-        "region": "歐元區",
-        "event_name": "歐元區 ZEW 經濟景氣預期指數（12月）",
-        "importance_stars": 3,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "26.5（2026 年 11 月歐元區 ZEW 實際值）",
-        "forecast": "22.5（第三方經濟日曆共識）",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "觀察投資人對歐洲景氣的預期是否改善。",
-        "source": {
-          "name": "ZEW — 2026 Release Dates for ZEW Indicator of Economic Sentiment",
-          "url": "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
-          "publisher": "ZEW Leibniz Centre for European Economic Research",
-          "published_at": null,
-          "observed_at": "2026-12-11T12:15:00+08:00",
-          "notes": "ZEW 官方確認發布日程；歐元區 12 月指數 forecast 22.5、previous 26.5 由 FXEmpire／Myfxbook 第三方經濟日曆列示。數值來源保留第三方身分，非 ZEW 官方共識。",
-          "secondary_refs": [
-            "https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index",
-            "https://www.myfxbook.com/forex-economic-calendar/euro-area/zew-economic-sentiment-index"
-          ]
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "指數",
-        "data_reference": "ZEW 經濟景氣預期指數（12月）",
+        "previous_applicable": false,
+        "forecast_applicable": false,
         "time_known": true
       },
       {
@@ -256,33 +221,90 @@
         "time_known": true
       },
       {
-        "id": "w51-jp-machinery-orders-202610",
-        "event_date": "2026-12-16T07:50:00+08:00",
-        "region": "日本",
-        "event_name": "日本 10 月機械訂單",
+        "id": "w51-eu-industrial-production-202610",
+        "event_date": "2026-12-15T18:00:00+08:00",
+        "region": "歐元區",
+        "event_name": "歐元區 10 月工業生產",
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": null,
+        "previous": "9月工業生產 +0.2% m/m（前值仍待 Eurostat 10 月發布資料回核）",
         "forecast": null,
         "actual": null,
         "status": "upcoming",
-        "impact_judgment": "企業資本支出先行指標，可觀察日本企業投資意願。",
+        "impact_judgment": "觀察歐洲製造業是否延續低迷或出現改善。",
         "source": {
-          "name": "日本政府 e-Stat 統計發布日程：機械受注統計調査",
-          "url": "https://www.e-stat.go.jp/release-calendar/statistics/00100401",
-          "publisher": "日本政府 e-Stat／內閣府",
+          "name": "Eurostat December 2026 Release Calendar",
+          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
+          "publisher": "Eurostat",
           "published_at": null,
           "observed_at": "2026-12-11T09:00:00+08:00",
-          "notes": "官方 e-Stat 發布日程確認 10 月實績於 2026/12/16 08:50 JST 公布，換算台灣時間 07:50；原先日曆所列 12/15 18:50 JST 有誤，已修正日期與時間。",
+          "notes": "Eurostat 官方日曆確認 10 月工業生產於 12/15 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
           "secondary_refs": [
-            "https://www.esri.cao.go.jp/en/news/index.html"
+            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
           ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "data_unit": "% m/m；% y/y",
-        "data_reference": "日本 10 月機械訂單",
+        "data_reference": "歐元區 10 月工業生產",
+        "time_known": true
+      },
+      {
+        "id": "w51-eu-zew-202612",
+        "event_date": "2026-12-15T18:05:00+08:00",
+        "region": "歐元區",
+        "event_name": "歐元區 ZEW 經濟景氣預期指數（12月）",
+        "importance_stars": 3,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
+        "previous": "26.5（2026 年 11 月歐元區 ZEW 實際值）",
+        "forecast": "22.5（第三方經濟日曆共識）",
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "觀察投資人對歐洲景氣的預期是否改善。",
+        "source": {
+          "name": "ZEW — 2026 Release Dates for ZEW Indicator of Economic Sentiment",
+          "url": "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
+          "publisher": "ZEW Leibniz Centre for European Economic Research",
+          "published_at": null,
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "ZEW 官方確認發布日程；歐元區 12 月指數 forecast 22.5、previous 26.5 由 FXEmpire／Myfxbook 第三方經濟日曆列示。數值來源保留第三方身分，非 ZEW 官方共識。",
+          "secondary_refs": [
+            "https://www.fxempire.com/tools/economic-calendar/euro-area/zew-economic-sentiment-index",
+            "https://www.myfxbook.com/forex-economic-calendar/euro-area/zew-economic-sentiment-index"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "指數",
+        "data_reference": "ZEW 經濟景氣預期指數（12月）",
+        "time_known": true
+      },
+      {
+        "id": "w51-fed-bowman-fsb-opening-20261215",
+        "event_date": "2026-12-15T20:00:00+08:00",
+        "region": "美國",
+        "event_name": "聯準會副主席 Bowman 預錄開幕致詞（金融穩定委員會 Modernisation Virtual Outreach）",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "聯準會理事會副主席公開政策活動。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "預錄開幕致詞可反映聯準會對金融穩定與監理現代化議題的政策優先順序。",
+        "source": {
+          "name": "Federal Reserve Board — December 2026 Calendar",
+          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "published_at": null,
+          "observed_at": "2026-12-12T17:20:00+08:00",
+          "notes": "官方日程列示 12/15 07:00 a.m. ET 預錄開幕致詞；換算台北時間 20:00。",
+          "secondary_refs": []
+        },
+        "previous_applicable": false,
+        "forecast_applicable": false,
         "time_known": true
       },
       {
@@ -344,64 +366,29 @@
         "time_known": true
       },
       {
-        "id": "w51-eu-trade-202610",
-        "event_date": "2026-12-16T18:00:00+08:00",
-        "region": "歐元區",
-        "event_name": "歐元區 10 月貿易收支",
-        "importance_stars": 2,
+        "id": "w51-fed-bowman-senate-testimony-20261215",
+        "event_date": "2026-12-15T23:00:00+08:00",
+        "region": "美國",
+        "event_name": "聯準會副主席 Bowman 參議院銀行委員會聽證作證（監理機關監督）",
+        "importance_stars": 5,
         "importance_basis": "major_event_assessment",
-        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
+        "importance_basis_source": "美國國會正式聽證，聯準會副主席就金融監理接受質詢。",
         "previous": null,
         "forecast": null,
         "actual": null,
         "status": "upcoming",
-        "impact_judgment": "觀察外需與能源進口成本對歐元區貿易順差的影響。",
+        "impact_judgment": "聽證內容可揭示聯準會對銀行監理、資本規範及監理政策調整的立場。",
         "source": {
-          "name": "Eurostat December 2026 Release Calendar",
-          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
-          "publisher": "Eurostat",
+          "name": "Federal Reserve Board — December 2026 Calendar",
+          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+          "publisher": "Board of Governors of the Federal Reserve System",
           "published_at": null,
-          "observed_at": "2026-12-11T09:00:00+08:00",
-          "notes": "Eurostat 官方日曆確認 10 月國際商品貿易於 12/16 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
-          "secondary_refs": [
-            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
-          ]
+          "observed_at": "2026-12-12T17:20:00+08:00",
+          "notes": "官方日程列示 12/15 10:00 a.m. ET 於美國參議院銀行、住房與城市事務委員會作證；換算台北時間 23:00。",
+          "secondary_refs": []
         },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "EUR",
-        "data_reference": "歐元區 10 月貿易收支",
-        "time_known": true
-      },
-      {
-        "id": "w51-uk-cpi-202611",
-        "event_date": "2026-12-16T15:00:00+08:00",
-        "region": "英國",
-        "event_name": "英國 11 月 CPI 與核心 CPI",
-        "importance_stars": 5,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
-        "previous": "整體 CPI +3.6% y/y、+0.5% m/m；核心 CPI +2.8% y/y（2026 年 10 月官方實際值）",
-        "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "英國通膨將直接影響英格蘭銀行政策決策及英鎊利率定價。",
-        "source": {
-          "name": "ONS — Consumer price inflation, UK: October 2026 / November 2026 Release",
-          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
-          "publisher": "Office for National Statistics",
-          "published_at": null,
-          "observed_at": "2026-12-11T12:15:00+08:00",
-          "notes": "ONS 官方 10 月 CPI 報告確認 headline CPI 年增 3.6%、月增 0.5%，core CPI 年增 2.8%；ONS 官方發布頁確認 11 月報告 12/16 07:00 GMT（台灣 15:00）。11 月市場 forecast 尚未取得可採用來源，保留 null。",
-          "secondary_refs": [
-            "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
-            "https://www.ons.gov.uk/releasecalendar?keywords=consumer+price+inflation&release-type=type-upcoming"
-          ]
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "% m/m；% y/y",
-        "data_reference": "英國 11 月 CPI 與核心 CPI",
+        "previous_applicable": false,
+        "forecast_applicable": false,
         "time_known": true
       },
       {
@@ -436,6 +423,151 @@
         "time_known": false
       },
       {
+        "id": "w51-fed-williams-gic-keynote-20261216",
+        "event_date": "2026-12-16T02:15:00+08:00",
+        "region": "美國",
+        "event_name": "紐約聯準銀行總裁 Williams 主題演講（GIC College of Central Bankers Symposium）",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "聯準會 FOMC 副主席公開政策演講。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "Williams 對經濟前景與貨幣政策的公開發言，具有觀察 FOMC 核心決策者政策取向的參考價值。",
+        "source": {
+          "name": "Federal Reserve Bank of New York — Public Engagement Weekly Schedule",
+          "url": "https://www.newyorkfed.org/press",
+          "publisher": "Federal Reserve Bank of New York",
+          "published_at": null,
+          "observed_at": "2026-12-12T17:20:00+08:00",
+          "notes": "紐約聯準銀行官方公開行程列示 12/15 1:15 p.m. ET，活動為 GIC College of Central Bankers Symposium 主題演講；換算台北時間 12/16 02:15。",
+          "secondary_refs": []
+        },
+        "previous_applicable": false,
+        "forecast_applicable": false,
+        "time_known": true
+      },
+      {
+        "id": "w51-jp-machinery-orders-202610",
+        "event_date": "2026-12-16T07:50:00+08:00",
+        "region": "日本",
+        "event_name": "日本 10 月機械訂單",
+        "importance_stars": 3,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "企業資本支出先行指標，可觀察日本企業投資意願。",
+        "source": {
+          "name": "日本政府 e-Stat 統計發布日程：機械受注統計調査",
+          "url": "https://www.e-stat.go.jp/release-calendar/statistics/00100401",
+          "publisher": "日本政府 e-Stat／內閣府",
+          "published_at": null,
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "官方 e-Stat 發布日程確認 10 月實績於 2026/12/16 08:50 JST 公布，換算台灣時間 07:50；原先日曆所列 12/15 18:50 JST 有誤，已修正日期與時間。",
+          "secondary_refs": [
+            "https://www.esri.cao.go.jp/en/news/index.html"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "% m/m；% y/y",
+        "data_reference": "日本 10 月機械訂單",
+        "time_known": true
+      },
+      {
+        "id": "w51-uk-cpi-202611",
+        "event_date": "2026-12-16T15:00:00+08:00",
+        "region": "英國",
+        "event_name": "英國 11 月 CPI 與核心 CPI",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
+        "previous": "整體 CPI +3.6% y/y、+0.5% m/m；核心 CPI +2.8% y/y（2026 年 10 月官方實際值）",
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "英國通膨將直接影響英格蘭銀行政策決策及英鎊利率定價。",
+        "source": {
+          "name": "ONS — Consumer price inflation, UK: October 2026 / November 2026 Release",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
+          "publisher": "Office for National Statistics",
+          "published_at": null,
+          "observed_at": "2026-12-11T12:15:00+08:00",
+          "notes": "ONS 官方 10 月 CPI 報告確認 headline CPI 年增 3.6%、月增 0.5%，core CPI 年增 2.8%；ONS 官方發布頁確認 11 月報告 12/16 07:00 GMT（台灣 15:00）。11 月市場 forecast 尚未取得可採用來源，保留 null。",
+          "secondary_refs": [
+            "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
+            "https://www.ons.gov.uk/releasecalendar?keywords=consumer+price+inflation&release-type=type-upcoming"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "% m/m；% y/y",
+        "data_reference": "英國 11 月 CPI 與核心 CPI",
+        "time_known": true
+      },
+      {
+        "id": "w51-se-riksbank-202612",
+        "event_date": "2026-12-16T16:30:00+08:00",
+        "region": "瑞典",
+        "event_name": "瑞典央行利率決策與貨幣政策報告（12月）",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
+        "previous": "政策利率 2.00%（2026/11/11 起適用）",
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "瑞典政策利率與央行通膨／景氣評估將影響瑞典克朗及北歐利率定價。",
+        "source": {
+          "name": "Sveriges Riksbank — Monetary Policy Decision, November 2026",
+          "url": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-november-2026",
+          "publisher": "Sveriges Riksbank",
+          "published_at": null,
+          "observed_at": "2026-12-11T09:45:00+08:00",
+          "notes": "瑞典央行 11 月官方決策將政策利率調升至 2.00%，自 11/11 起生效；官方頁面確認下次會議於 12/15、決策於 12/16 公布。",
+          "secondary_refs": []
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "政策利率",
+        "data_reference": "瑞典央行利率決策與貨幣政策報告（12月）",
+        "time_known": true
+      },
+      {
+        "id": "w51-eu-trade-202610",
+        "event_date": "2026-12-16T18:00:00+08:00",
+        "region": "歐元區",
+        "event_name": "歐元區 10 月貿易收支",
+        "importance_stars": 2,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "依事件對主要經濟／政策定價的影響評估。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "觀察外需與能源進口成本對歐元區貿易順差的影響。",
+        "source": {
+          "name": "Eurostat December 2026 Release Calendar",
+          "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek",
+          "publisher": "Eurostat",
+          "published_at": null,
+          "observed_at": "2026-12-11T09:00:00+08:00",
+          "notes": "Eurostat 官方日曆確認 10 月國際商品貿易於 12/16 發布；Eurostat 月度 Euro-indicators 新聞稿發布時間 11:00 CET，換算台灣時間 18:00。",
+          "secondary_refs": [
+            "https://ec.europa.eu/eurostat/documents/6842948/10520689/Release%2BCalendar"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "EUR",
+        "data_reference": "歐元區 10 月貿易收支",
+        "time_known": true
+      },
+      {
         "id": "w51-us-retail-sales-202611",
         "event_date": "2026-12-16T21:30:00+08:00",
         "region": "美國",
@@ -463,6 +595,32 @@
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "Advance Monthly Sales for Retail and Food Services November 2026",
+        "time_known": true
+      },
+      {
+        "id": "w51-fed-bowman-yale-ceo-summit-20261216",
+        "event_date": "2026-12-16T22:00:00+08:00",
+        "region": "美國",
+        "event_name": "聯準會副主席 Bowman 演講：貨幣政策與監理（Yale CEO Summit）",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "聯準會理事會副主席公開貨幣政策與金融監理演講。",
+        "previous": null,
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "演講將同時觸及貨幣政策與監理議題，可觀察聯準會對利率環境及銀行監理的政策訊號。",
+        "source": {
+          "name": "Federal Reserve Board — December 2026 Calendar",
+          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "published_at": null,
+          "observed_at": "2026-12-12T17:20:00+08:00",
+          "notes": "官方日程列示 12/16 09:00 a.m. ET 演講；換算台北時間 22:00。",
+          "secondary_refs": []
+        },
+        "previous_applicable": false,
+        "forecast_applicable": false,
         "time_known": true
       },
       {
@@ -521,6 +679,34 @@
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "美國 10 月企業庫存",
+        "time_known": true
+      },
+      {
+        "id": "w51-no-norges-bank-202612",
+        "event_date": "2026-12-17T17:00:00+08:00",
+        "region": "挪威",
+        "event_name": "挪威央行利率決策與貨幣政策報告（12月）",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
+        "previous": "政策利率 4.50%（2026/11/4 決策維持）",
+        "forecast": null,
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "挪威央行政策利率與利率路徑展望將牽動挪威克朗、北歐債券及能源出口國資產定價。",
+        "source": {
+          "name": "Norges Bank — Rate Decision, November 2026",
+          "url": "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/",
+          "publisher": "Norges Bank",
+          "published_at": null,
+          "observed_at": "2026-12-11T09:45:00+08:00",
+          "notes": "挪威央行 11/4 官方決策維持政策利率 4.50%；12 月會議前值採此最新決策。",
+          "secondary_refs": []
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "data_unit": "政策利率",
+        "data_reference": "挪威央行利率決策與貨幣政策報告（12月）",
         "time_known": true
       },
       {
@@ -987,62 +1173,6 @@
         "forecast_applicable": true,
         "data_unit": "% m/m",
         "data_reference": "美國 11 月領先經濟指標",
-        "time_known": true
-      },
-      {
-        "id": "w51-se-riksbank-202612",
-        "event_date": "2026-12-16T16:30:00+08:00",
-        "region": "瑞典",
-        "event_name": "瑞典央行利率決策與貨幣政策報告（12月）",
-        "importance_stars": 5,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
-        "previous": "政策利率 2.00%（2026/11/11 起適用）",
-        "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "瑞典政策利率與央行通膨／景氣評估將影響瑞典克朗及北歐利率定價。",
-        "source": {
-          "name": "Sveriges Riksbank — Monetary Policy Decision, November 2026",
-          "url": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-november-2026",
-          "publisher": "Sveriges Riksbank",
-          "published_at": null,
-          "observed_at": "2026-12-11T09:45:00+08:00",
-          "notes": "瑞典央行 11 月官方決策將政策利率調升至 2.00%，自 11/11 起生效；官方頁面確認下次會議於 12/15、決策於 12/16 公布。",
-          "secondary_refs": []
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "政策利率",
-        "data_reference": "瑞典央行利率決策與貨幣政策報告（12月）",
-        "time_known": true
-      },
-      {
-        "id": "w51-no-norges-bank-202612",
-        "event_date": "2026-12-17T17:00:00+08:00",
-        "region": "挪威",
-        "event_name": "挪威央行利率決策與貨幣政策報告（12月）",
-        "importance_stars": 5,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "主要央行政策決策，直接影響當地利率、匯率與全球資金定價。",
-        "previous": "政策利率 4.50%（2026/11/4 決策維持）",
-        "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "挪威央行政策利率與利率路徑展望將牽動挪威克朗、北歐債券及能源出口國資產定價。",
-        "source": {
-          "name": "Norges Bank — Rate Decision, November 2026",
-          "url": "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/",
-          "publisher": "Norges Bank",
-          "published_at": null,
-          "observed_at": "2026-12-11T09:45:00+08:00",
-          "notes": "挪威央行 11/4 官方決策維持政策利率 4.50%；12 月會議前值採此最新決策。",
-          "secondary_refs": []
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "data_unit": "政策利率",
-        "data_reference": "挪威央行利率決策與貨幣政策報告（12月）",
         "time_known": true
       }
     ],
@@ -2505,7 +2635,7 @@
     ]
   },
   "audit": {
-    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。；第十五輪（本次唯一排程執行）：依 04:35 行事曆資料庫唯一 writer 規則，將本輪已核實來源回填 W51：METI 10 月工業生產速報／確報預期與官方時間、ONS 英國 CPI 官方前值、Census 美國零售銷售官方前值、密西根大學 12 月初值與終值預估、歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定，印尼 BI forecast 與決策時間均不推測。；第十六輪（2026-12-12）：週六獨立更新 W51，採 TD Economics 12/11 加拿大 11 月 CPI 預測 headline +2.6% y/y、-0.4% m/m；保留 Statistics Canada 官方前值及 12/14 21:30 台灣時間。其他尚未取得可靠預測的事件維持 null。",
+    "update_note": "第五輪：依央行官方日程新增瑞典央行 12/16 利率決策與貨幣政策報告、挪威央行 12/17 利率決策與貨幣政策報告；日本央行 12/17–18 會議及 12/18 決策時間以官方日程為準，公告時刻未定故維持 time_known=false。財報共識與其他未核實事件持續保留待核，不以缺值阻擋可用日曆更新。；另完成 ORCL 與 FDS 的 Yahoo Finance Average Estimate 第一順位查找，EPS／Revenue 分別記錄來源與期間；FDS 財報期更正為 Q1 FY2027。；另完成 NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL 的 Yahoo Finance Average Estimate 第一順位查找，EPS 與 Revenue 分別記錄分析師數、期間、原始單位及來源；EPS 口徑切換狀態未顯示者不作推定。；DRI 的 Yahoo Finance Analysis 第一順位不可讀，EPS 與 Revenue 分別轉至 WR 第二順位 Investing.com，採用 Q2 FY2027（11/2026）Forecast：EPS US$2.26、Revenue US$3.27B。；完成 11 家財報候選（NDSN、JBL、LEN、TTC、ACN、CTAS、GIS、MU、NKE、CCL、DRI）公司 IR 日期／時段回核；將財報發布時間與電話會議時間分開記錄，避免混淆。；第六輪：回讀日本銀行官方日程，將 Tankan 修正為 12/14 07:50 台灣時間並以日本央行 9 月調查核實前值；日本機械訂單依 e-Stat 官方日程更正為 12/16 07:50；中國 11 月經濟活動前值改採國家統計局 10 月實際值，修正工業與零售數據期間口徑；Eurostat 官方日曆確認 10 月工業生產與國際貿易發布日，並依 11:00 CET 發布時間換算台灣時間；加拿大 CPI／製造業調查改採 Statistics Canada 官方發布日程，未提供時刻者維持未知。；第七輪：補入加拿大 10 月 CPI 與 9 月製造業調查官方前值，補入英國最新勞動市場官方前值，更新美國初領失業金與工業生產前值，並保留尚未取得官方共識的 forecast 為 null。；來源連結修正：ONS 勞動市場報告改為正確官方頁面路徑。；第八輪：補齊英格蘭銀行、歐洲央行、瑞典央行及挪威央行 12 月決策前的最新官方政策利率前值。；第九輪：依澳洲統計局官方 10 月勞動力報告與未來發布日程，補齊 11 月就業報告時間及最新前值。；第十輪：依 ZEW 官方公告核實 12/15 11:05 Frankfurt 發布時間，並將事件口徑明確限定為歐元區 ZEW，避免與德國指數混淆。；第十一輪：依 Statistics Canada 官方 The Daily 發布時間規則，確認加拿大 CPI 與製造業月報均於 08:30 ET 發布，換算台灣時間 21:30。；第十二輪：日本工業生產終值發布時刻改以 e-Stat 官方日程核實；日本 11 月全國 CPI 前值及 12/18 07:30 台灣發布時間改採日本統計局官方資料。；第十三輪：日本央行政策利率前值改採 10/30 官方決策，並依 Reuters 12/9 對 70 位經濟學家的調查補入 12 月市場共識升息預期；公告時間仍以央行官方 undecided 為準。；第十四輪：美國 11 月 PPI 前值改採 BLS 10 月官方報告，核心口徑修正為扣除食品、能源及貿易服務 +0.5%；新屋開工與建築許可前值改採 Census／HUD 官方報告，建築許可更正為 1.295M。；第十五輪（本次唯一排程執行）：依 04:35 行事曆資料庫唯一 writer 規則，將本輪已核實來源回填 W51：METI 10 月工業生產速報／確報預期與官方時間、ONS 英國 CPI 官方前值、Census 美國零售銷售官方前值、密西根大學 12 月初值與終值預估、歐元區 ZEW 第三方共識；加拿大 CPI 共識尚未鎖定，印尼 BI forecast 與決策時間均不推測。；第十六輪（2026-12-12）：週六獨立更新 W51，採 TD Economics 12/11 加拿大 11 月 CPI 預測 headline +2.6% y/y、-0.4% m/m；保留 Statistics Canada 官方前值及 12/14 21:30 台灣時間。其他尚未取得可靠預測的事件維持 null。；第十七輪（2026-12-12）：依 Federal Reserve Board 與紐約聯準銀行官方公開日程、聖路易聯準銀行總裁官方演講／訪談公告頁，新增 2026-W51 五場聯準會官員公開行程（Musalem CNBC 訪談、Bowman 預錄開幕致詞、參議院聽證作證、Williams 主題演講、Bowman 貨幣政策與監理演講）；時間均換算 Asia/Taipei，沿用既有 economic event schema，僅新增不存在的 event_id，保留原事件。",
     "sources_used": [
       "https://www.newyorkfed.org/research/calendars/i-dec26.html",
       "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html",
@@ -2604,7 +2734,9 @@
       "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
       "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/",
       "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm",
-      "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm"
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
+      "https://www.stlouisfed.org/from-the-president/remarks",
+      "https://www.newyorkfed.org/press"
     ],
     "pending": [
       "印尼 BI-Rate：官方確認 12/15–16 RDG，第二天決策；公告精確時間未列，維持 time_known=false。6.00% 年底利率為央行年度假設，不作會議 forecast。",
