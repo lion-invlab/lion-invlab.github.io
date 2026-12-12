@@ -2,7 +2,7 @@
  "report_date": "2026-12-14",
  "timezone": "Asia/Taipei",
  "trading_date": "2026-12-11",
- "summary": "油價重挫救了晶片，升息機率卻衝上八成。反彈靠油價：週五晶片反彈靠油價重挫、不是 AI 融資問題解決：眾院限制伊朗戰事、以色列換政府，Brent 跌破 85 美元；但 neocloud 續跌、Nvidia 幾乎沒漲。先不追晶片，SOX 站穩樞紐 9,069.80 且 neocloud 止跌，再分批進場。Fed 更鷹：Waller 明說 2027 年再升 2–3 碼，1 月升息機率衝上 83.5%、2 年期殖利率 4.763%。升息機率沒回 70% 以下、2 年期沒跌破 4.70%，就不加碼高估值股。亞股先跌：亞股週五先跌一輪，台股、韓股單日都逾 5%。週一先看日本短觀與亞股是否止跌；標普守住 7,021.02、那斯達克守住 23,338.23，反彈才算成立，跌破就降曝險。",
+ "summary": "弱勢反彈不是翻多，兩道壓力都還沒解除。反彈靠油價：眾院限制伊朗戰事、以色列換政府，Brent 跌破 85 美元，晶片跟著反彈；但這是急跌後的技術性修復，機構只是週末前降對沖，不是重建多頭。neocloud 續跌、Nvidia 幾乎沒漲，AI 融資疑慮沒解除前，先不追晶片。Fed 與流動性：Waller 明說 2027 年再升 2–3 碼，1 月升息機率 83.5%；年末盤口薄、VIX 仍在高位，波動容易被放大。升息機率沒回 70% 以下，就不加碼高估值股，部位快進快出。週一先看亞股：台股、韓股週五都跌逾 5%，週一先看日本短觀與亞股是否止跌；標普守住 7,021.02、那斯達克守住 23,338.23，反彈才算成立，跌破就降曝險，中長期倉位等升息近尾聲再說。",
  "sentiment": "CNN 恐懼貪婪指數 24（Extreme Fear，與前一日相同）、VIX 23.25（-11.36%）。波動回落但情緒沒修復：反彈靠油價、不是靠信心。修復條件：升息機率回 70% 以下、SOX 站穩 9,069.80、漲勢擴散至金融與中小型股。",
  "focus_news": [
   {
@@ -1005,7 +1005,7 @@
   "_note": "Fed weekly agenda events added 2026-12-12 by direct edit (user approved). Builder projects calendar from main W51 authority file at build time and overwrites this block; W51 authority file currently lacks Fed speaker events, so a re-run would render the agenda empty again unless W51 is updated. Fifth event (Musalem CNBC interview 12/14 21:30 Taipei) added 2026-12-12 by direct edit (user approved option A; Fed agenda scope includes media interviews)."
  },
  "earnings": {},
- "summary_title": "油價重挫救了晶片，升息機率卻衝上八成",
+ "summary_title": "弱勢反彈不是翻多，兩道壓力都還沒解除",
  "market_comments": {
   "global_markets": [
    "美股週五分化收盤：晶片與航空領漲，能源與公用事業最弱，道瓊與羅素仍收跌。反彈的推手是油價重挫壓低通膨疑慮、博通財報證明 AI 需求還在；但 Nvidia 幾乎沒漲、neocloud 續跌，AI 融資疑慮沒有解除。判讀線是 SOX 樞紐 9,069.80 與標普 S1 7,021.02：守住，反彈成立；跌破，週五漲幅就是逃命波。",
@@ -1052,17 +1052,17 @@
   {
    "title": "反彈靠油價",
    "label": "反彈靠油價",
-   "text": "週五晶片反彈靠油價重挫、不是 AI 融資問題解決：眾院限制伊朗戰事、以色列換政府，Brent 跌破 85 美元；但 neocloud 續跌、Nvidia 幾乎沒漲。先不追晶片，SOX 站穩樞紐 9,069.80 且 neocloud 止跌，再分批進場。"
+   "text": "眾院限制伊朗戰事、以色列換政府，Brent 跌破 85 美元，晶片跟著反彈；但這是急跌後的技術性修復，機構只是週末前降對沖，不是重建多頭。neocloud 續跌、Nvidia 幾乎沒漲，AI 融資疑慮沒解除前，先不追晶片。"
   },
   {
-   "title": "Fed 更鷹",
-   "label": "Fed 更鷹",
-   "text": "Waller 明說 2027 年再升 2–3 碼，1 月升息機率衝上 83.5%、2 年期殖利率 4.763%。升息機率沒回 70% 以下、2 年期沒跌破 4.70%，就不加碼高估值股。"
+   "title": "Fed 與流動性",
+   "label": "Fed 與流動性",
+   "text": "Waller 明說 2027 年再升 2–3 碼，1 月升息機率 83.5%；年末盤口薄、VIX 仍在高位，波動容易被放大。升息機率沒回 70% 以下，就不加碼高估值股，部位快進快出。"
   },
   {
-   "title": "亞股先跌",
-   "label": "亞股先跌",
-   "text": "亞股週五先跌一輪，台股、韓股單日都逾 5%。週一先看日本短觀與亞股是否止跌；標普守住 7,021.02、那斯達克守住 23,338.23，反彈才算成立，跌破就降曝險。"
+   "title": "週一先看亞股",
+   "label": "週一先看亞股",
+   "text": "台股、韓股週五都跌逾 5%，週一先看日本短觀與亞股是否止跌；標普守住 7,021.02、那斯達克守住 23,338.23，反彈才算成立，跌破就降曝險，中長期倉位等升息近尾聲再說。"
   }
  ],
  "warning_note": "MUSE 自製審核版，非正式首頁；正式發布須使用者明確核准。",
