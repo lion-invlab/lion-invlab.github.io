@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-11",
+  "report_date": "2026-12-14",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-11-48654773506",
-  "preview_path": "preview/main/2026-12-11-review-muse.html",
-  "preview_git_blob_sha": "540137b0192dda24b2a12e6063f9befdb568eb52",
+  "run_id": "TAC-2026-12-14-48876315935",
+  "preview_path": "preview/main/2026-12-14-review-muse.html",
+  "preview_git_blob_sha": "9a71bdd6f364daa03d911ed3981311117458ae7e",
   "index_path": "index.html",
-  "index_git_blob_sha": "918547d75605d8ab50c9e3a1520c91aac63ef5b0",
-  "commit_marker": "[publish-tac-report:2026-12-11]",
+  "index_git_blob_sha": "de5cf3df69ec174b23d6be979ae5abb7ea1ba0ba",
+  "commit_marker": "[publish-tac-report:2026-12-14]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-11",
-    "evidence": "User explicitly instructed at 2026-12-11 08:26 Asia/Taipei: 「這版可以成為正式版了 請幫我上傳至首頁」, authorizing publication of the 12/11 MUSE review version (direct edit #7: summary 396 chars, five-sentence speed-read, five collapsible layers all collapsed by default, 35 event cards, 15 tags)."
+    "approved_at": "2026-12-12",
+    "evidence": "User explicitly instructed at 2026-12-12 08:01 Asia/Taipei: 「可以成為正式版了」, authorizing publication of the current 12/14 MUSE review version (preview blob 9a71bdd6, including the Fed weekly agenda and its overlap CSS fix)."
   },
   "prior_homepage": {
-    "report_date": "2026-12-10",
-    "git_blob_sha": "86fba1dadfffa7702c8c90905da4acc9e5de9ecc",
-    "archived_path": "history/index_2026-12-10.html",
+    "report_date": "2026-12-11",
+    "git_blob_sha": "918547d75605d8ab50c9e3a1520c91aac63ef5b0",
+    "archived_path": "history/index_2026-12-11.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-11-review-muse.html (MUSE review version, direct edit #7, blob 540137b0) using the established homepage publication transformation: the header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-10 homepage is already archived at history/index_2026-12-10.html and matches its prior homepage blob. The formal 12/11 pipeline run TAC-2026-12-11-48654773506 reached Stage 2 PARTIAL and Stage 5 not started; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in the 12/10 formal version (template-baked; owner has been told and a fix was offered)."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-14-review-muse.html (MUSE review version, blob 9a71bdd6) using the established homepage publication transformation: the Monday header status label alone is changed from 週一審核版 to 週一正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-11 homepage is already archived at history/index_2026-12-11.html and matches its prior homepage blob. The formal 12/14 pipeline run TAC-2026-12-14-48876315935 produced Stage 1 only and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in prior formal versions (template-baked; owner is aware)."
 }
