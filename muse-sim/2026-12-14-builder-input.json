@@ -962,6 +962,14 @@
   "week_end": "2026-12-20",
   "events": [
    {
+    "id": "w51-fed-musalem-20261214-cnbc",
+    "date": "2026-12-14T21:30:00+08:00",
+    "name": "聖路易聯準會總裁 Musalem CNBC 訪談",
+    "impact": "談美國經濟與貨幣政策。本週首場公開發言，留意升息後對通膨與利率路徑的表態。",
+    "status": "upcoming",
+    "source_url": "https://bsky.app/profile/stlouisfed.bsky.social/post/3n4fv5ih4po2c"
+   },
+   {
     "id": "w51-fed-bowman-20261215-fsb",
     "date": "2026-12-15T20:00:00+08:00",
     "name": "Fed 監管副主席 Bowman 開幕致詞（預錄影片）",
@@ -994,7 +1002,7 @@
     "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
    }
   ],
-  "_note": "Fed weekly agenda events added 2026-12-12 by direct edit (user approved). Builder projects calendar from main W51 authority file at build time and overwrites this block; W51 authority file currently lacks Fed speaker events, so a re-run would render the agenda empty again unless W51 is updated."
+  "_note": "Fed weekly agenda events added 2026-12-12 by direct edit (user approved). Builder projects calendar from main W51 authority file at build time and overwrites this block; W51 authority file currently lacks Fed speaker events, so a re-run would render the agenda empty again unless W51 is updated. Fifth event (Musalem CNBC interview 12/14 21:30 Taipei) added 2026-12-12 by direct edit (user approved option A; Fed agenda scope includes media interviews)."
  },
  "earnings": {},
  "summary_title": "油價重挫救了晶片，升息機率卻衝上八成",
