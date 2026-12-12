@@ -213,7 +213,7 @@ def populate_fed_weekly_agenda(soup, data):
     week_start = str(data.get("calendar", {}).get("week_start", ""))[:10]
     week_end = str(data.get("calendar", {}).get("week_end", ""))[:10]
     speaker_pattern = re.compile(
-        r"Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams",
+        r"Fed|Federal Reserve|Musalem|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams",
         re.I,
     )
     records = [
