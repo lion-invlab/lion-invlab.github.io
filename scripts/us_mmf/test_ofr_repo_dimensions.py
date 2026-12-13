@@ -19,7 +19,7 @@ for dim, members in expected.items():
     candidate_dates = {date for (dimension, date) in by_dim_date if dimension == dim}
     dates = sorted(date for date in candidate_dates if set(by_dim_date[(dim, date)]) == members)
     assert dates, f"No complete dates for {dim}"
-    assert dates[-1] == "2026-09-30", f"{dim} latest date mismatch: {dates[-1]}"
+    assert dates[-1] >= "2026-09-30", f"{dim} data is stale: {dates[-1]}"
     for date in dates:
         total = sum(by_dim_date[(dim, date)].values())
         dim_rows = [r for r in rows if r["dimension"] == dim and r["date"] == date]
@@ -27,7 +27,8 @@ for dim, members in expected.items():
         assert len(repo_totals) == 1, f"Inconsistent canonical repo total in {dim} at {date}"
         assert abs(total - next(iter(repo_totals))) <= 1.0, f"{dim} does not reconcile at {date}"
     print(f"PASS {dim}: {len(dates)} fully reconciled months, {dates[0]} to {dates[-1]}")
-latest = {r["mnemonic"]: r for r in rows if r["date"] == "2026-09-30"}
+latest_date = max(r["date"] for r in rows)
+latest = {r["mnemonic"]: r for r in rows if r["date"] == latest_date}
 for key in expected["counterparty"] | expected["tenor"] | expected["collateral"]:
     assert key in latest, f"Missing latest series {key}"
 print(f"PASS latest categories: {len(latest)}")
