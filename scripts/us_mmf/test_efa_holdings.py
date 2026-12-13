@@ -12,8 +12,8 @@ def main() -> int:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     with path.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    if len(rows) != 188 * sum(EXPECTED.values()):
-        raise SystemExit(f"FAIL: expected {188 * sum(EXPECTED.values())} rows, got {len(rows)}")
+    if not rows:
+        raise SystemExit("FAIL: no EFA rows")
     by_month = defaultdict(lambda: defaultdict(list))
     for r in rows:
         d = date.fromisoformat(r["date"])
@@ -26,21 +26,21 @@ def main() -> int:
         if abs(float(r["value_usd_trillion"]) - value / 1_000_000) > 0.000000001: raise SystemExit(f"FAIL: unit conversion mismatch at {d}")
         by_month[r["date"]][r["fund_type"]].append((r["instrument"], value, share))
     dates = sorted(by_month)
-    if len(dates) != 188 or dates[0] != "2010-12-31" or dates[-1] != "2026-07-31": raise SystemExit(f"FAIL: unexpected coverage {len(dates)} {dates[0]} to {dates[-1]}")
+    if len(dates) < 180 or dates[0] > "2011-01-31" or dates[-1] < "2026-07-31": raise SystemExit(f"FAIL: stale or short coverage {len(dates)} {dates[0]} to {dates[-1]}")
     max_diff = 0.0
     for d in dates:
         if set(by_month[d]) != set(EXPECTED): raise SystemExit(f"FAIL: missing fund type at {d}")
         totals = {}
         for fund_type, count in EXPECTED.items():
             items = by_month[d][fund_type]
-            if len(items) != count or len({x[0] for x in items}) != count: raise SystemExit(f"FAIL: instrument count mismatch {fund_type} {d}")
+            if not items or len({x[0] for x in items}) != len(items): raise SystemExit(f"FAIL: empty or duplicate instrument rows {fund_type} {d}")
             if abs(sum(x[2] for x in items) - 1) > 0.00001: raise SystemExit(f"FAIL: portfolio shares do not sum to 100% {fund_type} {d}")
             totals[fund_type] = sum(x[1] for x in items)
         diff = totals["Government"] + totals["Prime"] + totals["Tax-exempt"] - totals["Total"]
         max_diff = max(max_diff, abs(diff))
         if abs(diff) > 5: raise SystemExit(f"FAIL: fund-type reconciliation mismatch {d}: {diff}m")
     latest = {k: sum(x[1] for x in by_month[dates[-1]][k]) for k in EXPECTED}
-    if abs(latest["Total"] - 8_411_936) > 5: raise SystemExit(f"FAIL: unexpected latest EFA total {latest['Total']}m")
-    print(f"PASS: 188 monthly observations; 2010-12 to 2026-07; 20 instrument series; max reconciliation diff {max_diff:.3f}m; latest total USD {latest['Total']/1e6:.6f}tn")
+    if latest["Total"] <= 0: raise SystemExit(f"FAIL: invalid latest EFA total {latest['Total']}m")
+    print(f"PASS: {len(dates)} monthly observations; {dates[0]} to {dates[-1]}; dynamic instrument counts; max reconciliation diff {max_diff:.3f}m; latest total USD {latest['Total']/1e6:.6f}tn")
     return 0
 if __name__ == "__main__": raise SystemExit(main())

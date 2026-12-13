@@ -1,4 +1,5 @@
 name: U.S. MMF Public Data QA
+# ICI weekly source uses the official XLS export; xlrd is installed before parsing.
 
 on:
   push:
@@ -6,8 +7,11 @@ on:
       - research/us-mmf-chart-20261116
     paths:
       - "scripts/us_mmf/**"
-      - "data/us-mmf/**"
       - ".github/workflows/us-mmf-public-data-qa.yml"
+    # Generated data files are intentionally excluded to prevent a self-trigger loop.
+  schedule:
+    # Friday 08:30 Asia/Taipei; ICI weekly data is normally posted Thursday U.S. afternoon.
+    - cron: '30 0 * * 5'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +19,7 @@ permissions:
 
 concurrency:
   group: us-mmf-public-data-qa
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   download-and-validate:
@@ -31,11 +35,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install ICI XLS reader
+        run: python -m pip install xlrd==2.0.1
+
       - name: Compile data scripts
-        run: python -m py_compile scripts/us_mmf/update_public_data.py scripts/us_mmf/test_fed_aum_data.py scripts/us_mmf/test_fund_type_breakdown.py scripts/us_mmf/test_mmf_transactions.py scripts/us_mmf/test_efa_holdings.py scripts/us_mmf/test_ofr_portfolio.py scripts/us_mmf/normalize_ofr_repo_dimensions.py scripts/us_mmf/test_ofr_repo_dimensions.py
+        run: python -m py_compile scripts/us_mmf/update_public_data.py scripts/us_mmf/test_fed_aum_data.py scripts/us_mmf/test_fund_type_breakdown.py scripts/us_mmf/test_mmf_transactions.py scripts/us_mmf/test_efa_holdings.py scripts/us_mmf/test_ofr_portfolio.py scripts/us_mmf/normalize_ofr_repo_dimensions.py scripts/us_mmf/test_ofr_repo_dimensions.py scripts/us_mmf/test_ici_weekly_mmf.py
 
       - name: Download free public source snapshots
         run: python scripts/us_mmf/update_public_data.py
+
+      - name: Validate ICI latest weekly MMF asset snapshot
+        run: python scripts/us_mmf/test_ici_weekly_mmf.py data/us-mmf/ici_weekly_mmf_latest.csv
 
       - name: Validate Fed Z.1 quarterly AUM snapshot
         run: python scripts/us_mmf/test_fed_aum_data.py data/us-mmf/fed_mmmffaq027s_latest.csv
@@ -62,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/us-mmf/fed_mmmffaq027s_latest.csv data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv data/us-mmf/fed_mmf_transactions_latest.csv data/us-mmf/fed_mmf_holdings_by_type_latest.csv data/us-mmf/fed_mmf_ofr_portfolio_latest.csv data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv data/us-mmf/latest_manifest.json
+          git add data/us-mmf/fed_mmmffaq027s_latest.csv data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv data/us-mmf/fed_mmf_transactions_latest.csv data/us-mmf/fed_mmf_holdings_by_type_latest.csv data/us-mmf/fed_mmf_ofr_portfolio_latest.csv data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv data/us-mmf/ici_weekly_mmf_latest.csv data/us-mmf/latest_manifest.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh U.S. MMF public data snapshots"
             git pull --rebase origin research/us-mmf-chart-20261116
@@ -82,5 +92,6 @@ jobs:
             data/us-mmf/fed_mmf_holdings_by_type_latest.csv
             data/us-mmf/fed_mmf_ofr_portfolio_latest.csv
             data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv
+            data/us-mmf/ici_weekly_mmf_latest.csv
           if-no-files-found: error
           retention-days: 90

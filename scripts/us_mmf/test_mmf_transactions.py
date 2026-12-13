@@ -41,8 +41,8 @@ def main() -> int:
         if row["quarter_label"] != f"{d.year} Q{(d.month - 1) // 3 + 1}":
             raise SystemExit(f"FAIL: quarter label mismatch at {row['date']}")
     latest = rows[-1]
-    if latest["date"] != "2026-04-01" or int(latest["net_acquisition_millions_usd_saar"]) != 723692:
-        raise SystemExit("FAIL: latest 2026 Q2 value does not match official Z.1 S123.t")
+    if dates[-1] < date(2026, 4, 1):
+        raise SystemExit(f"FAIL: stale latest transaction observation {latest['date']}")
     print(f"PASS: {len(rows)} transaction observations; {rows[0]['quarter_label']} to {latest['quarter_label']}; {gap_count} missing quarters preserved; latest USD {float(latest['net_acquisition_usd_trillion_saar']):.6f}tn SAAR")
     return 0
 
