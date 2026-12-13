@@ -42,7 +42,8 @@ def validate(page, label):
     latest_ici = ici_rows[-1]
     efa_months = len({row["date"] for row in holding_rows if row["fund_type"] == "Total"})
     expected_ici_total = fmt_trillion(float(latest_ici["total_usd_billion"]) / 1000)
-    expected_ici_change = f"{float(latest_ici['total_change_usd_billion']):+,.2f}B"
+    ici_change_value = float(latest_ici["total_change_usd_billion"])
+    expected_ici_change = ("+" if ici_change_value >= 0 else "-") + "$" + f"{abs(ici_change_value):,.2f}B"
     # Desktop: wheel/drag; mobile: verify real two-finger pinch via CDP.
     page.goto("http://127.0.0.1:8766/research/us-mmf-chart/chart-preview.html", wait_until="networkidle", timeout=90000)
     page.wait_for_function("document.querySelector('#load-status')?.textContent.includes('資料載入完成')", timeout=90000)
