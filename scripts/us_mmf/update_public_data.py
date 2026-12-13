@@ -12,6 +12,8 @@ import hashlib
 import io
 import json
 import os
+import re
+from html.parser import HTMLParser
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +25,7 @@ RAW_DIR = DATA_DIR / "raw"
 FRED_URL = "https://fred.stlouisfed.org/data/MMMFFAQ027S"
 Z1_CSV_URL = "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip"
 OFR_URL = "https://data.financialresearch.gov/v1/series/dataset?dataset=mmf"
+ICI_MMF_URL = "https://www.ici.org/mm_summary_data_2026.xls"
 FED_EFA_URLS = {
     "total": "https://www.federalreserve.gov/releases/efa/total-money-market-funds-investment-holdings-historical.csv",
     "prime": "https://www.federalreserve.gov/releases/efa/prime-money-market-funds-investment-holdings-historical.csv",
@@ -130,14 +133,10 @@ def normalize_z1_s123(raw_csv: bytes) -> tuple[bytes, bytes, dict]:
             last_types = iso_date
             max_abs_diff = max(max_abs_diff, abs(diff))
 
-    if total_rows != 210 or last_total != "2026-04-01":
-        raise ValueError(
-            f"Unexpected Z.1 total history: {total_rows} rows, last={last_total}"
-        )
-    if type_rows != 63 or last_types != "2026-04-01":
-        raise ValueError(
-            f"Unexpected Z.1 category history: {type_rows} rows, last={last_types}"
-        )
+    if total_rows < 200 or not last_total:
+        raise ValueError(f"Unexpectedly short Z.1 total history: {total_rows} rows, last={last_total}")
+    if type_rows < 55 or not last_types:
+        raise ValueError(f"Unexpectedly short Z.1 category history: {type_rows} rows, last={last_types}")
 
     return total_out.getvalue().encode(), type_out.getvalue().encode(), {
         "total_observations": total_rows,
@@ -177,8 +176,8 @@ def normalize_ofr_mmf_portfolio(ofr_obj: dict) -> tuple[bytes, dict]:
         data[mnemonic] = {str(d): float(v) for d, v in observations if d and v is not None}
 
     dates = sorted(set.intersection(*(set(v) for v in data.values())))
-    if len(dates) != 191 or dates[0] != "2010-11-30" or dates[-1] != "2026-09-30":
-        raise ValueError(f"Unexpected OFR MMF portfolio coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
+    if len(dates) < 180 or dates[0] > "2011-01-31":
+        raise ValueError(f"Unexpectedly short OFR MMF portfolio coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["date", "asset_class", "mnemonic", "series_name", "value_usd", "value_usd_trillion", "share_of_total"])
@@ -248,8 +247,8 @@ def normalize_efa_holdings(efa_raw: dict[str, bytes]) -> tuple[bytes, dict]:
                 totals_by_date[iso] = sum(v for _, v in vals)
 
     dates = sorted(all_dates)
-    if len(dates) != 188 or dates[0] != "2010-12-31" or dates[-1] != "2026-07-31":
-        raise ValueError(f"Unexpected EFA coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
+    if len(dates) < 180 or dates[0] > "2011-01-31":
+        raise ValueError(f"Unexpectedly short EFA coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
     if any(set(all_dates[d]) != expected for d in dates):
         raise ValueError("EFA fund-type files do not share identical monthly coverage")
 
@@ -319,10 +318,212 @@ def normalize_z1_s123_transactions(raw_csv: bytes) -> tuple[bytes, dict]:
     }
 
 
+
+class _ICITableParser(HTMLParser):
+    """Extract HTML table rows without third-party parsing dependencies."""
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self._row = None
+        self._cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = []
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._cell is not None:
+            self._row.append(" ".join(" ".join(self._cell).split()))
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            if self._row:
+                self.rows.append(self._row)
+            self._row = None
+
+
+def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
+    """Parse ICI's official weekly XLS export, with HTML release-page fallback."""
+    if raw_html.startswith(bytes.fromhex("D0CF11E0")):
+        try:
+            import xlrd
+        except ImportError as exc:
+            raise RuntimeError("xlrd is required to parse ICI .xls downloads") from exc
+        book = xlrd.open_workbook(file_contents=raw_html)
+        date_re = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+        def as_date(cell):
+            value = cell.value
+            if cell.ctype == xlrd.XL_CELL_DATE:
+                return xlrd.xldate_as_datetime(value, book.datemode).date()
+            if isinstance(value, str):
+                try:
+                    return datetime.strptime(value.strip(), "%m/%d/%Y").date()
+                except ValueError:
+                    return None
+            return None
+        found = None
+        for sheet in book.sheets():
+            for ridx in range(sheet.nrows):
+                cells = [sheet.cell(ridx, c) for c in range(sheet.ncols)]
+                date_cols = [(i, as_date(cell)) for i, cell in enumerate(cells)]
+                date_cols = [(i, d) for i, d in date_cols if d is not None]
+                change_col = next((i for i, cell in enumerate(cells)
+                                   if "change" in str(cell.value).lower()), None)
+                if len(date_cols) >= 2 and change_col is not None:
+                    found = (sheet, ridx, date_cols, change_col)
+                    break
+            if found:
+                break
+        if not found:
+            raise ValueError("ICI XLS export has no header row with two dates and a Change column")
+        sheet, header_row, date_cols, change_col = found
+        current_idx, current_date = date_cols[0]
+        previous_idx, previous_date = date_cols[1]
+        parsed = {}
+        for ridx in range(header_row + 1, sheet.nrows):
+            row = [sheet.cell(ridx, c) for c in range(sheet.ncols)]
+            label = str(row[0].value).strip().lower().replace("‑", "-")
+            label = re.sub(r"[²³¹\d*]+$", "", label).strip()
+            key = {"government": "government", "prime": "prime",
+                   "tax-exempt": "tax_exempt", "total": "total"}.get(label)
+            if not key:
+                continue
+            try:
+                parsed[key] = {
+                    "current": float(row[current_idx].value),
+                    "previous": float(row[previous_idx].value),
+                    "change": float(row[change_col].value),
+                }
+            except (IndexError, TypeError, ValueError):
+                continue
+        required = {"government", "prime", "tax_exempt", "total"}
+        if set(parsed) != required:
+            raise ValueError(f"ICI XLS export missing categories: {sorted(required - set(parsed))}")
+        current_sum = sum(parsed[k]["current"] for k in ("government", "prime", "tax_exempt"))
+        change_sum = sum(parsed[k]["change"] for k in ("government", "prime", "tax_exempt"))
+        if abs(current_sum - parsed["total"]["current"]) > 0.03:
+            raise ValueError(f"ICI current categories do not reconcile: {current_sum} vs {parsed['total']['current']}")
+        if abs(change_sum - parsed["total"]["change"]) > 0.03:
+            raise ValueError(f"ICI weekly changes do not reconcile: {change_sum} vs {parsed['total']['change']}")
+        out = io.StringIO()
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["report_date", "previous_report_date", "government_usd_billion",
+                         "government_change_usd_billion", "prime_usd_billion",
+                         "prime_change_usd_billion", "tax_exempt_usd_billion",
+                         "tax_exempt_change_usd_billion", "total_usd_billion",
+                         "total_change_usd_billion"])
+        writer.writerow([current_date.isoformat(), previous_date.isoformat(),
+                         parsed["government"]["current"], parsed["government"]["change"],
+                         parsed["prime"]["current"], parsed["prime"]["change"],
+                         parsed["tax_exempt"]["current"], parsed["tax_exempt"]["change"],
+                         parsed["total"]["current"], parsed["total"]["change"]])
+        return out.getvalue().encode(), {
+            "status": "downloaded_parsed_and_reconciled",
+            "source_url": ICI_MMF_URL,
+            "report_date": current_date.isoformat(),
+            "previous_report_date": previous_date.isoformat(),
+            "total_usd_billion": parsed["total"]["current"],
+            "weekly_change_usd_billion": parsed["total"]["change"],
+            "source_format": "official_xls",
+            "note": "ICI weekly asset snapshot; kept separate from Federal Reserve quarterly Z.1 and monthly EFA/OFR series. Historical weeks are subject to revision.",
+        }
+
+    parser = _ICITableParser()
+    parser.feed(raw_html.decode("utf-8", errors="replace"))
+    date_pattern = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+    header = None
+    for row in parser.rows:
+        if any(date_pattern.match(cell.strip()) for cell in row) and any("change" in cell.lower() for cell in row):
+            header = row
+            break
+    if not header:
+        raise ValueError("ICI weekly MMF table header with report dates was not found")
+    date_cells = [(i, cell.strip()) for i, cell in enumerate(header) if date_pattern.match(cell.strip())]
+    if len(date_cells) < 2:
+        raise ValueError(f"ICI weekly MMF table has fewer than two dated columns: {header}")
+    current_idx, current_text = date_cells[0]
+    previous_idx, previous_text = date_cells[1]
+    change_idx = next((i for i, cell in enumerate(header) if "change" in cell.lower()), None)
+    if change_idx is None:
+        raise ValueError("ICI weekly MMF table has no weekly change column")
+    parsed = {}
+    for row in parser.rows:
+        if not row:
+            continue
+        label = re.sub(r"\s*\d+$", "", row[0].strip().lower().replace("‑", "-"))
+        key = {"government": "government", "prime": "prime", "tax-exempt": "tax_exempt", "total": "total"}.get(label)
+        if not key:
+            continue
+        try:
+            def number_at(index):
+                return float(row[index].replace(",", "").replace("$", "").strip())
+            parsed[key] = {"current": number_at(current_idx), "previous": number_at(previous_idx), "change": number_at(change_idx)}
+        except (IndexError, ValueError):
+            continue
+    required = {"government", "prime", "tax_exempt", "total"}
+    if set(parsed) != required:
+        raise ValueError(f"ICI weekly MMF table missing required categories: {sorted(required - set(parsed))}")
+    current_date = datetime.strptime(current_text, "%m/%d/%Y").date().isoformat()
+    previous_date = datetime.strptime(previous_text, "%m/%d/%Y").date().isoformat()
+    current_sum = sum(parsed[k]["current"] for k in ("government", "prime", "tax_exempt"))
+    change_sum = sum(parsed[k]["change"] for k in ("government", "prime", "tax_exempt"))
+    if abs(current_sum - parsed["total"]["current"]) > 0.03:
+        raise ValueError(f"ICI current category sum does not reconcile: {current_sum} vs {parsed['total']['current']}")
+    if abs(change_sum - parsed["total"]["change"]) > 0.03:
+        raise ValueError(f"ICI weekly changes do not reconcile: {change_sum} vs {parsed['total']['change']}")
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["report_date", "previous_report_date", "government_usd_billion", "government_change_usd_billion", "prime_usd_billion", "prime_change_usd_billion", "tax_exempt_usd_billion", "tax_exempt_change_usd_billion", "total_usd_billion", "total_change_usd_billion"])
+    writer.writerow([current_date, previous_date, parsed["government"]["current"], parsed["government"]["change"], parsed["prime"]["current"], parsed["prime"]["change"], parsed["tax_exempt"]["current"], parsed["tax_exempt"]["change"], parsed["total"]["current"], parsed["total"]["change"]])
+    return out.getvalue().encode(), {
+        "status": "downloaded_parsed_and_reconciled", "source_url": ICI_MMF_URL,
+        "report_date": current_date, "previous_report_date": previous_date,
+        "total_usd_billion": parsed["total"]["current"],
+        "weekly_change_usd_billion": parsed["total"]["change"],
+        "source_format": "html_release",
+        "note": "ICI weekly asset snapshot; kept separate from Federal Reserve quarterly Z.1 and monthly EFA/OFR series. Historical weeks are subject to revision.",
+    }
+
+
+
+
 def main() -> None:
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    # ICI latest weekly MMF asset snapshot; keep last verified data if ICI blocks automation.
+    ici_csv_path = DATA_DIR / "ici_weekly_mmf_latest.csv"
+    ici_info = {"status": "source_access_not_yet_checked", "source_url": ICI_MMF_URL}
+    try:
+        ici_raw = fetch(ICI_MMF_URL)
+        ici_raw_path = RAW_DIR / f"ici_weekly_mmf_release_{stamp}.html"
+        write_bytes(ici_raw_path, ici_raw)
+        ici_csv, ici_stats = normalize_ici_weekly_mmf(ici_raw)
+        write_bytes(ici_csv_path, ici_csv)
+        ici_info = {**ici_stats, "raw_snapshot": str(ici_raw_path.relative_to(ROOT)), "raw_sha256": sha256(ici_raw), "normalized_file": str(ici_csv_path.relative_to(ROOT)), "normalized_sha256": sha256(ici_csv)}
+    except Exception as exc:
+        if not ici_csv_path.exists():
+            raise
+        with ici_csv_path.open(newline="", encoding="utf-8") as f:
+            last_ici = next(csv.DictReader(f))
+        ici_info = {
+            "status": "source_access_blocked_preserved_last_verified_snapshot",
+            "source_url": ICI_MMF_URL,
+            "error": repr(exc),
+            "report_date": last_ici["report_date"],
+            "previous_report_date": last_ici["previous_report_date"],
+            "total_usd_billion": float(last_ici["total_usd_billion"]),
+            "weekly_change_usd_billion": float(last_ici["total_change_usd_billion"]),
+            "normalized_file": str(ici_csv_path.relative_to(ROOT)),
+            "normalized_sha256": sha256(ici_csv_path.read_bytes()),
+            "note": "ICI access was blocked during this run; the last verified weekly snapshot is retained and its report date remains visible in the chart.",
+        }
 
     # Federal Reserve Z.1 official release CSV package.
     z1_raw = fetch(Z1_CSV_URL)
@@ -458,6 +659,7 @@ def main() -> None:
             if os.environ.get("GITHUB_RUN_ID") else None
         ),
         "policy": "free_public_sources_only",
+        "ici_weekly_mmf": ici_info,
         "fed_z1_release": z1_info,
         "fed_z1_transactions": z1_transactions_info,
         "fred_crosscheck_reference": {

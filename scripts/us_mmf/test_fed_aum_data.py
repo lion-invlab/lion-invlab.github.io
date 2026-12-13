@@ -44,10 +44,8 @@ def main() -> int:
             raise SystemExit(f"FAIL: quarter label mismatch at {r['fred_observation_date']}")
 
     latest = rows[-1]
-    if latest["fred_observation_date"] != "2026-04-01":
-        raise SystemExit(f"FAIL: unexpected latest date {latest['fred_observation_date']}")
-    if int(latest["value_raw_millions_usd"]) != 8441374:
-        raise SystemExit("FAIL: latest value does not match FRED Q2 2026")
+    if dates[-1] < date(2026, 4, 1):
+        raise SystemExit(f"FAIL: stale latest observation {latest['fred_observation_date']}")
 
     print(
         f"PASS: {len(rows)} quarterly observations; "

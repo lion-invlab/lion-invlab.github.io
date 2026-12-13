@@ -220,3 +220,9 @@ Status: source validation and data architecture. No production chart, no homepag
 - Data source file: `data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv`; generated from the archived OFR gzip JSON by `scripts/us_mmf/normalize_ofr_repo_dimensions.py` and checked by `scripts/us_mmf/test_ofr_repo_dimensions.py`.
 - Browser QA now checks all three dimension switches, series counts, zoom support, and viewport fit for the Repo panel on desktop and mobile.
 - Critical interpretation: each dimension is a separate view of the same Repo positions. Never add counterparty, collateral, and tenor categories together.
+
+
+## ICI weekly asset snapshot
+- Source: https://www.ici.org/research/stats/mmf
+- Latest weekly Government / Prime / Tax-exempt / Total asset values are parsed into `data/us-mmf/ici_weekly_mmf_latest.csv`.
+- This is a latest-week context card only. It is not spliced into quarterly Z.1 AUM or monthly EFA/OFR histories; ICI notes prior weeks can be revised.
