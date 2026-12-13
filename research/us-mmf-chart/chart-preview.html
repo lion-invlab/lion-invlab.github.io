@@ -41,6 +41,18 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
 <div class="kpi"><div class="label">Prime 優質型</div><div class="value" id="kpi-prime">—</div><div class="sub" id="kpi-prime-share">占總資產 —</div></div>
 <div class="kpi"><div class="label">Tax-exempt 免稅型</div><div class="value" id="kpi-tax">—</div><div class="sub" id="kpi-tax-share">占總資產 —</div></div>
 </section>
+<section class="card">
+<div class="card-head"><div><h2>最新每週貨幣基金規模｜ICI</h2><div class="desc">ICI 每週資產快照，獨立呈現最新一週總規模與基金類型變化；不與聯準會季頻／月頻歷史序列拼接。</div></div></div>
+<div class="kpis" id="ici-weekly-kpis">
+<div class="kpi"><div class="label">總資產</div><div class="value" id="ici-total">—</div><div class="sub" id="ici-total-date">最新週資料</div></div>
+<div class="kpi"><div class="label">單週變化</div><div class="value" id="ici-change">—</div><div class="sub">資產規模變動</div></div>
+<div class="kpi"><div class="label">Government 政府型</div><div class="value" id="ici-gov">—</div><div class="sub" id="ici-gov-change">—</div></div>
+<div class="kpi"><div class="label">Prime 優質型</div><div class="value" id="ici-prime">—</div><div class="sub" id="ici-prime-change">—</div></div>
+<div class="kpi"><div class="label">Tax-exempt 免稅型</div><div class="value" id="ici-tax">—</div><div class="sub" id="ici-tax-change">—</div></div>
+</div>
+<div class="chart-note">來源：Investment Company Institute（ICI）每週 MMF Assets。單位為十億美元；歷史週資料可能因申報調整、重新分類及基金樣本變化而修訂。</div>
+<div class="card-teaching"><div class="teaching-heading"><span>圖表判讀教室</span><span class="teaching-subtitle">零金融背景入門</span></div><details class="guide-item"><summary>每週貨幣基金快照應該怎麼看？</summary><div class="guide-body"><p><b>這張卡在看什麼？</b> ICI 每週公布的美國貨幣市場基金資產規模，能較快觀察短期資金池的增減。</p><p><b>單週變化代表什麼？</b> 資產規模變化主要由資金流動驅動，可作為新增現金流的近似觀察，但不是逐筆申購贖回的完整明細。</p><p><b>為何獨立呈現？</b> ICI 是週頻、聯準會 Z.1 是季頻、EFA／OFR 是月頻；統計範圍與修訂方式不同，不應直接接成同一條歷史曲線。</p></div></details></div>
+</section>
 <section class="card"><div class="card-head"><div><h2>美國 MMF 總資產規模｜1974–至今</h2><div class="desc">以聯準會 Z.1 Financial Accounts 的 Total Financial Assets 為主序列，單位為美元兆。可拖曳平移、滾輪縮放；手機可用雙指縮放。</div></div>
 <div class="controls" id="total-controls"><button data-years="all" class="active">全期間</button><button data-years="20">近 20 年</button><button data-years="10">近 10 年</button><button data-years="5">近 5 年</button></div></div>
 <div class="chart-wrap" id="total-wrap"><div class="tooltip" id="total-tip"></div><svg id="total-chart" class="chart-svg" viewBox="0 0 1100 390" role="img" aria-label="美國貨幣市場基金總資產長期走勢"></svg></div>
@@ -106,19 +118,20 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
 
 <div class="notice"><b>新手讀圖順序：</b>先看總資產（資金池大小）→再看基金類型（資金池由誰組成）→看淨取得額（金融帳戶交易變化）→看投資組合與 Repo（資金實際配置在哪些工具、對手方與期限）。單一圖表都不能獨立回答「資金是否正在撤離股市」。</div>
 <div class="status" id="load-status">正在載入聯準會官方資料…</div>
-<footer class="footer">資料來源：<a href="https://www.federalreserve.gov/releases/z1/current/html/S123_s.htm" target="_blank" rel="noopener">Federal Reserve Z.1｜S123.s Money Market Funds</a> · <a href="https://fred.stlouisfed.org/data/MMMFFAQ027S" target="_blank" rel="noopener">FRED｜MMMFFAQ027S</a><br>基礎資料保留百萬美元原始值，圖表轉換為美元兆；統計日期以季度標籤呈現。原始來源快照、SHA-256 與 QA 紀錄保存在獨立研究分支。</footer>
+<footer class="footer">資料來源：<a href="https://www.federalreserve.gov/releases/z1/current/html/S123_s.htm" target="_blank" rel="noopener">Federal Reserve Z.1｜S123.s Money Market Funds</a> · <a href="https://fred.stlouisfed.org/data/MMMFFAQ027S" target="_blank" rel="noopener">FRED｜MMMFFAQ027S</a> · <a href="https://www.ici.org/research/stats/mmf" target="_blank" rel="noopener">ICI｜Weekly Money Market Fund Assets</a><br>基礎資料保留百萬美元原始值，圖表轉換為美元兆；統計日期以季度標籤呈現。原始來源快照、SHA-256 與 QA 紀錄保存在獨立研究分支。</footer>
 </main>
 <script>
 (async function(){
  const $=id=>document.getElementById(id),fmtT=v=>"$"+d3.format(",.2f")(v)+"T",parseDate=d3.timeParse("%Y-%m-%d");
  try{
-  const [totalRaw,typeRaw,flowRaw,holdingsRaw,repoRaw,manifest]=await Promise.all([
+  const [totalRaw,typeRaw,flowRaw,holdingsRaw,repoRaw,manifest,iciRaw]=await Promise.all([
    d3.csv("../../data/us-mmf/fed_mmmffaq027s_latest.csv"),
    d3.csv("../../data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv"),
    d3.csv("../../data/us-mmf/fed_mmf_transactions_latest.csv"),
    d3.csv("../../data/us-mmf/fed_mmf_holdings_by_type_latest.csv"),
    d3.csv("../../data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv"),
-   d3.json("../../data/us-mmf/latest_manifest.json")
+   d3.json("../../data/us-mmf/latest_manifest.json"),
+   d3.csv("../../data/us-mmf/ici_weekly_mmf_latest.csv")
   ]);
   const total=totalRaw.map(d=>({date:parseDate(d.fred_observation_date),value:+d.value_usd_trillion,quarter:d.quarter_label})).filter(d=>d.date&&Number.isFinite(d.value));
   const types=typeRaw.map(d=>({date:parseDate(d.date),quarter:d.quarter_label,total:+d.total_aum_millions_usd/1e6,government:+d.government_millions_usd/1e6,prime:+d.prime_millions_usd/1e6,tax:+d.tax_exempt_millions_usd/1e6})).filter(d=>d.date&&Number.isFinite(d.total));
@@ -134,6 +147,18 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
   $("kpi-total").textContent=fmtT(latest.total);$("kpi-quarter").textContent=latest.quarter+"｜最新統計季度";
   $("kpi-gov").textContent=fmtT(latest.government);$("kpi-prime").textContent=fmtT(latest.prime);$("kpi-tax").textContent=fmtT(latest.tax);
   $("kpi-gov-share").textContent="占總資產 "+d3.format(".1%")(latest.government/latest.total);
+  const ici=iciRaw[0],iciFmt=v=>"$"+d3.format(",.2f")(v/1000)+"T",iciB=v=>(v>=0?"+":"")+"$"+d3.format(",.2f")(v)+"B";
+  if(ici){
+   $("ici-total").textContent=iciFmt(+ici.total_usd_billion);
+   $("ici-total-date").textContent=ici.report_date+"｜較前週 "+ici.previous_report_date;
+   $("ici-change").textContent=iciB(+ici.total_change_usd_billion);
+   $("ici-gov").textContent=iciFmt(+ici.government_usd_billion);
+   $("ici-gov-change").textContent="單週 "+iciB(+ici.government_change_usd_billion);
+   $("ici-prime").textContent=iciFmt(+ici.prime_usd_billion);
+   $("ici-prime-change").textContent="單週 "+iciB(+ici.prime_change_usd_billion);
+   $("ici-tax").textContent=iciFmt(+ici.tax_exempt_usd_billion);
+   $("ici-tax-change").textContent="單週 "+iciB(+ici.tax_exempt_change_usd_billion);
+  }
   $("kpi-prime-share").textContent="占總資產 "+d3.format(".1%")(latest.prime/latest.total);
   $("kpi-tax-share").textContent="占總資產 "+d3.format(".1%")(latest.tax/latest.total);
   $("update-pill").textContent="資料擷取："+((manifest.retrieved_at_utc||"").slice(0,10).replaceAll("-","/")||"日期未提供");
