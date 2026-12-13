@@ -410,14 +410,33 @@ def main() -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ICI latest weekly MMF asset snapshot; kept separate from quarterly/monthly series.
-    ici_raw = fetch(ICI_MMF_URL)
-    ici_raw_path = RAW_DIR / f"ici_weekly_mmf_release_{stamp}.html"
-    write_bytes(ici_raw_path, ici_raw)
-    ici_csv, ici_stats = normalize_ici_weekly_mmf(ici_raw)
+    # ICI latest weekly MMF asset snapshot; keep last verified data if ICI blocks automation.
     ici_csv_path = DATA_DIR / "ici_weekly_mmf_latest.csv"
-    write_bytes(ici_csv_path, ici_csv)
-    ici_info = {**ici_stats, "raw_snapshot": str(ici_raw_path.relative_to(ROOT)), "raw_sha256": sha256(ici_raw), "normalized_file": str(ici_csv_path.relative_to(ROOT)), "normalized_sha256": sha256(ici_csv)}
+    ici_info = {"status": "source_access_not_yet_checked", "source_url": ICI_MMF_URL}
+    try:
+        ici_raw = fetch(ICI_MMF_URL)
+        ici_raw_path = RAW_DIR / f"ici_weekly_mmf_release_{stamp}.html"
+        write_bytes(ici_raw_path, ici_raw)
+        ici_csv, ici_stats = normalize_ici_weekly_mmf(ici_raw)
+        write_bytes(ici_csv_path, ici_csv)
+        ici_info = {**ici_stats, "raw_snapshot": str(ici_raw_path.relative_to(ROOT)), "raw_sha256": sha256(ici_raw), "normalized_file": str(ici_csv_path.relative_to(ROOT)), "normalized_sha256": sha256(ici_csv)}
+    except Exception as exc:
+        if not ici_csv_path.exists():
+            raise
+        with ici_csv_path.open(newline="", encoding="utf-8") as f:
+            last_ici = next(csv.DictReader(f))
+        ici_info = {
+            "status": "source_access_blocked_preserved_last_verified_snapshot",
+            "source_url": ICI_MMF_URL,
+            "error": repr(exc),
+            "report_date": last_ici["report_date"],
+            "previous_report_date": last_ici["previous_report_date"],
+            "total_usd_billion": float(last_ici["total_usd_billion"]),
+            "weekly_change_usd_billion": float(last_ici["total_change_usd_billion"]),
+            "normalized_file": str(ici_csv_path.relative_to(ROOT)),
+            "normalized_sha256": sha256(ici_csv_path.read_bytes()),
+            "note": "ICI access was blocked during this run; the last verified weekly snapshot is retained and its report date remains visible in the chart.",
+        }
 
     # Federal Reserve Z.1 official release CSV package.
     z1_raw = fetch(Z1_CSV_URL)
