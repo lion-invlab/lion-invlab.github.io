@@ -1,4 +1,5 @@
 name: U.S. MMF Public Data QA
+# ICI weekly source uses the official XLS export; xlrd is installed before parsing.
 
 on:
   push:
