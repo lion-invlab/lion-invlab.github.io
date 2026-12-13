@@ -130,14 +130,10 @@ def normalize_z1_s123(raw_csv: bytes) -> tuple[bytes, bytes, dict]:
             last_types = iso_date
             max_abs_diff = max(max_abs_diff, abs(diff))
 
-    if total_rows != 210 or last_total != "2026-04-01":
-        raise ValueError(
-            f"Unexpected Z.1 total history: {total_rows} rows, last={last_total}"
-        )
-    if type_rows != 63 or last_types != "2026-04-01":
-        raise ValueError(
-            f"Unexpected Z.1 category history: {type_rows} rows, last={last_types}"
-        )
+    if total_rows < 200 or not last_total:
+        raise ValueError(f"Unexpectedly short Z.1 total history: {total_rows} rows, last={last_total}")
+    if type_rows < 55 or not last_types:
+        raise ValueError(f"Unexpectedly short Z.1 category history: {type_rows} rows, last={last_types}")
 
     return total_out.getvalue().encode(), type_out.getvalue().encode(), {
         "total_observations": total_rows,
@@ -177,8 +173,8 @@ def normalize_ofr_mmf_portfolio(ofr_obj: dict) -> tuple[bytes, dict]:
         data[mnemonic] = {str(d): float(v) for d, v in observations if d and v is not None}
 
     dates = sorted(set.intersection(*(set(v) for v in data.values())))
-    if len(dates) != 191 or dates[0] != "2010-11-30" or dates[-1] != "2026-09-30":
-        raise ValueError(f"Unexpected OFR MMF portfolio coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
+    if len(dates) < 180 or dates[0] > "2011-01-31":
+        raise ValueError(f"Unexpectedly short OFR MMF portfolio coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["date", "asset_class", "mnemonic", "series_name", "value_usd", "value_usd_trillion", "share_of_total"])
@@ -248,8 +244,8 @@ def normalize_efa_holdings(efa_raw: dict[str, bytes]) -> tuple[bytes, dict]:
                 totals_by_date[iso] = sum(v for _, v in vals)
 
     dates = sorted(all_dates)
-    if len(dates) != 188 or dates[0] != "2010-12-31" or dates[-1] != "2026-07-31":
-        raise ValueError(f"Unexpected EFA coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
+    if len(dates) < 180 or dates[0] > "2011-01-31":
+        raise ValueError(f"Unexpectedly short EFA coverage: {len(dates)} months, {dates[:1]} to {dates[-1:]}")
     if any(set(all_dates[d]) != expected for d in dates):
         raise ValueError("EFA fund-type files do not share identical monthly coverage")
 
