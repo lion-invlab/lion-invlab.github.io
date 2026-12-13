@@ -12,7 +12,7 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
 .hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #c7a66a50;border-radius:50%;right:-72px;top:-156px;box-shadow:0 0 0 24px #c7a66a0c,0 0 0 52px #c7a66a08;pointer-events:none}
 .eyebrow{font-size:10px;letter-spacing:2px;color:#d8bd83;font-weight:900}h1{font-size:clamp(25px,3.4vw,34px);line-height:1.25;margin:10px 0 8px;font-weight:950}
 .hero p{max-width:790px;margin:0;color:#c8d1de;font-size:13px;line-height:1.8}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.pill{font-size:10px;color:#e5eaf0;border:1px solid #ffffff2b;background:#ffffff0d;border-radius:99px;padding:5px 10px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;min-width:0;box-shadow:0 4px 18px #17243a08}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}#ici-weekly-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;min-width:0;box-shadow:0 4px 18px #17243a08}
 .kpi .label{font-size:11px;color:var(--muted);font-weight:750}.kpi .value{font-size:clamp(20px,2.4vw,27px);font-weight:950;letter-spacing:-.5px;margin:6px 0 2px;font-variant-numeric:tabular-nums}.kpi .sub{font-size:10px;color:#8a95a4}
 .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 18px 15px;margin-top:15px;box-shadow:0 6px 22px #15203308;min-width:0}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h2{font-size:18px;margin:0 0 5px;font-weight:950}.desc{font-size:12px;line-height:1.7;color:#6d7888;max-width:760px}
@@ -24,7 +24,7 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
 .legend{display:flex;gap:15px;flex-wrap:wrap;margin:8px 2px 0;font-size:11px;color:#5d6878}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
 .chart-note{font-size:10px;color:#8993a1;margin-top:10px;line-height:1.7}.area-holding{opacity:.9;stroke:#fff;stroke-width:.35}.line-flow{fill:none;stroke:#1c7184;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.zero-line{stroke:#9aa5b4;stroke-width:1.4;stroke-dasharray:5 4}.notice{margin-top:14px;padding:13px 15px;border-left:3px solid var(--gold);background:#faf8f3;border-radius:0 9px 9px 0;font-size:11px;line-height:1.8;color:#5d6673}
 .footer{margin-top:20px;padding:14px 2px;border-top:1px solid #dfe4eb;color:#8791a0;font-size:10px;line-height:1.8}.footer a{color:#69788d;text-decoration:none}.footer a:hover{text-decoration:underline}.status{font-size:11px;color:#7b8797;margin-top:10px}
-@media(max-width:800px){main{padding:17px 13px 45px}.hero{padding:22px 20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px}.card{padding:15px 11px 12px}.chart-svg{min-height:230px}.chart-svg text{font-size:18px}.chart-svg .axis text{font-size:16px}.controls button{padding:7px 8px}.topline{font-size:10px}}@media(max-width:390px){.kpi .value{font-size:20px}.card-head{gap:9px}}
+@media(max-width:800px){main{padding:17px 13px 45px}.hero{padding:22px 20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ici-weekly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}.card{padding:15px 11px 12px}.chart-svg{min-height:230px}.chart-svg text{font-size:18px}.chart-svg .axis text{font-size:16px}.controls button{padding:7px 8px}.topline{font-size:10px}}@media(max-width:390px){.kpi .value{font-size:20px}.card-head{gap:9px}}
 
 .card-teaching{margin-top:17px;padding-top:12px;border-top:1px solid var(--line)}.teaching-heading{display:flex;align-items:center;gap:9px;margin:0 2px 5px;font-size:13px;font-weight:900;color:#26364b}.teaching-heading:before{content:"▎";color:var(--gold);font-size:19px}.teaching-subtitle{font-size:11px;font-weight:600;color:#8a94a3}.card-teaching .guide-item:first-of-type{border-top:1px solid #e6eaf0}.tutorial-card{border-color:#d9dfe8}.tutorial-card .card-head{margin-bottom:10px}.guide-item{border-top:1px solid #e6eaf0;padding:0 2px}.guide-item:last-of-type{border-bottom:1px solid #e6eaf0}.guide-item summary{cursor:pointer;list-style:none;padding:14px 28px 14px 2px;position:relative;font-size:13px;font-weight:850;color:#26364b}.guide-item summary::-webkit-details-marker{display:none}.guide-item summary:after{content:"＋";position:absolute;right:5px;top:12px;color:#9a7b43;font-size:17px}.guide-item[open] summary:after{content:"－"}.guide-body{padding:0 8px 14px 2px;font-size:12px;line-height:1.9;color:#536174}.guide-body p{margin:7px 0}.guide-body b{color:#26364b}.guide-example{background:#f7f8fa;border-left:3px solid var(--gold);padding:9px 11px;border-radius:0 7px 7px 0}.tutorial-card .notice{margin-top:14px}
 
@@ -50,7 +50,7 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
 <div class="kpi"><div class="label">Prime 優質型</div><div class="value" id="ici-prime">—</div><div class="sub" id="ici-prime-change">—</div></div>
 <div class="kpi"><div class="label">Tax-exempt 免稅型</div><div class="value" id="ici-tax">—</div><div class="sub" id="ici-tax-change">—</div></div>
 </div>
-<div class="chart-note">來源：Investment Company Institute（ICI）每週 MMF Assets。單位為十億美元；歷史週資料可能因申報調整、重新分類及基金樣本變化而修訂。</div>
+<div class="chart-note" id="ici-weekly-note">來源：Investment Company Institute（ICI）每週 MMF Assets。單位為十億美元；歷史週資料可能因申報調整、重新分類及基金樣本變化而修訂。</div>
 <div class="card-teaching"><div class="teaching-heading"><span>圖表判讀教室</span><span class="teaching-subtitle">零金融背景入門</span></div><details class="guide-item"><summary>每週貨幣基金快照應該怎麼看？</summary><div class="guide-body"><p><b>這張卡在看什麼？</b> ICI 每週公布的美國貨幣市場基金資產規模，能較快觀察短期資金池的增減。</p><p><b>單週變化代表什麼？</b> 資產規模變化主要由資金流動驅動，可作為新增現金流的近似觀察，但不是逐筆申購贖回的完整明細。</p><p><b>為何獨立呈現？</b> ICI 是週頻、聯準會 Z.1 是季頻、EFA／OFR 是月頻；統計範圍與修訂方式不同，不應直接接成同一條歷史曲線。</p></div></details></div>
 </section>
 <section class="card"><div class="card-head"><div><h2>美國 MMF 總資產規模｜1974–至今</h2><div class="desc">以聯準會 Z.1 Financial Accounts 的 Total Financial Assets 為主序列，單位為美元兆。可拖曳平移、滾輪縮放；手機可用雙指縮放。</div></div>
@@ -158,6 +158,15 @@ main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}.topline{display:flex
    $("ici-prime-change").textContent="單週 "+iciB(+ici.prime_change_usd_billion);
    $("ici-tax").textContent=iciFmt(+ici.tax_exempt_usd_billion);
    $("ici-tax-change").textContent="單週 "+iciB(+ici.tax_exempt_change_usd_billion);
+   const totalUp=+ici.total_change_usd_billion>=0;
+   $("ici-change").style.color=totalUp?"var(--red)":"#1c8a58";
+   for(const [id,key] of [["ici-gov-change","government_change_usd_billion"],["ici-prime-change","prime_change_usd_billion"],["ici-tax-change","tax_exempt_change_usd_billion"]]){
+    $(id).style.color=+ici[key]>=0?"var(--red)":"#1c8a58";
+   }
+   const iciStatus=manifest.ici_weekly_mmf?.status;
+   if(iciStatus==="source_access_blocked_preserved_last_verified_snapshot"){
+    $("ici-weekly-note").textContent="來源：ICI 官方每週 MMF Assets。最近核實資料週："+ici.report_date+"。本次自動擷取遭 ICI HTTP 403 阻擋，暫保留最後已核實數值；週資料可能修訂。";
+   }
   }
   $("kpi-prime-share").textContent="占總資產 "+d3.format(".1%")(latest.prime/latest.total);
   $("kpi-tax-share").textContent="占總資產 "+d3.format(".1%")(latest.tax/latest.total);
