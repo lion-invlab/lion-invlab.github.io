@@ -60,6 +60,8 @@ def validate(page, label):
     check(label + "_ici_week_date", latest_ici["report_date"] in page.locator("#ici-total-date").inner_text())
     check(label + "_ici_total_kpi", page.locator("#ici-total").inner_text() == expected_ici_total)
     check(label + "_ici_weekly_change_kpi", page.locator("#ici-change").inner_text() == expected_ici_change)
+    check(label + "_ici_status_disclosed", latest_ici["report_date"] in page.locator("#ici-weekly-note").inner_text())
+    check(label + "_ici_access_limitation_disclosed", "HTTP 403" in page.locator("#ici-weekly-note").inner_text() if "source_access_blocked" in json.loads(Path("data/us-mmf/latest_manifest.json").read_text(encoding="utf-8"))["ici_weekly_mmf"]["status"] else "來源下載" in page.locator("#ici-weekly-note").inner_text())
     check(label + "_ici_government_kpi", page.locator("#ici-gov").inner_text() == fmt_trillion(float(latest_ici["government_usd_billion"]) / 1000))
     check(label + "_ici_prime_kpi", page.locator("#ici-prime").inner_text() == fmt_trillion(float(latest_ici["prime_usd_billion"]) / 1000))
     check(label + "_ici_tax_exempt_kpi", page.locator("#ici-tax").inner_text() == fmt_trillion(float(latest_ici["tax_exempt_usd_billion"]) / 1000))
