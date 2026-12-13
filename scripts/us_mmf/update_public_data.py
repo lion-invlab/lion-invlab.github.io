@@ -25,7 +25,7 @@ RAW_DIR = DATA_DIR / "raw"
 FRED_URL = "https://fred.stlouisfed.org/data/MMMFFAQ027S"
 Z1_CSV_URL = "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip"
 OFR_URL = "https://data.financialresearch.gov/v1/series/dataset?dataset=mmf"
-ICI_MMF_URL = "https://www.ici.org/research/stats/mmf"
+ICI_MMF_URL = "https://www.ici.org/mm_summary_data_2026.xls"
 FED_EFA_URLS = {
     "total": "https://www.federalreserve.gov/releases/efa/total-money-market-funds-investment-holdings-historical.csv",
     "prime": "https://www.federalreserve.gov/releases/efa/prime-money-market-funds-investment-holdings-historical.csv",
@@ -348,7 +348,91 @@ class _ICITableParser(HTMLParser):
 
 
 def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
-    """Parse ICI's latest public weekly MMF asset release as a separate snapshot."""
+    """Parse ICI's official weekly XLS export, with HTML release-page fallback."""
+    if raw_html.startswith(bytes.fromhex("D0CF11E0")):
+        try:
+            import xlrd
+        except ImportError as exc:
+            raise RuntimeError("xlrd is required to parse ICI .xls downloads") from exc
+        book = xlrd.open_workbook(file_contents=raw_html)
+        date_re = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+        def as_date(cell):
+            value = cell.value
+            if cell.ctype == xlrd.XL_CELL_DATE:
+                return xlrd.xldate_as_datetime(value, book.datemode).date()
+            if isinstance(value, str):
+                try:
+                    return datetime.strptime(value.strip(), "%m/%d/%Y").date()
+                except ValueError:
+                    return None
+            return None
+        found = None
+        for sheet in book.sheets():
+            for ridx in range(sheet.nrows):
+                cells = [sheet.cell(ridx, c) for c in range(sheet.ncols)]
+                date_cols = [(i, as_date(cell)) for i, cell in enumerate(cells)]
+                date_cols = [(i, d) for i, d in date_cols if d is not None]
+                change_col = next((i for i, cell in enumerate(cells)
+                                   if "change" in str(cell.value).lower()), None)
+                if len(date_cols) >= 2 and change_col is not None:
+                    found = (sheet, ridx, date_cols, change_col)
+                    break
+            if found:
+                break
+        if not found:
+            raise ValueError("ICI XLS export has no header row with two dates and a Change column")
+        sheet, header_row, date_cols, change_col = found
+        current_idx, current_date = date_cols[0]
+        previous_idx, previous_date = date_cols[1]
+        parsed = {}
+        for ridx in range(header_row + 1, sheet.nrows):
+            row = [sheet.cell(ridx, c) for c in range(sheet.ncols)]
+            label = str(row[0].value).strip().lower().replace("‑", "-")
+            label = re.sub(r"[²³¹\d*]+$", "", label).strip()
+            key = {"government": "government", "prime": "prime",
+                   "tax-exempt": "tax_exempt", "total": "total"}.get(label)
+            if not key:
+                continue
+            try:
+                parsed[key] = {
+                    "current": float(row[current_idx].value),
+                    "previous": float(row[previous_idx].value),
+                    "change": float(row[change_col].value),
+                }
+            except (IndexError, TypeError, ValueError):
+                continue
+        required = {"government", "prime", "tax_exempt", "total"}
+        if set(parsed) != required:
+            raise ValueError(f"ICI XLS export missing categories: {sorted(required - set(parsed))}")
+        current_sum = sum(parsed[k]["current"] for k in ("government", "prime", "tax_exempt"))
+        change_sum = sum(parsed[k]["change"] for k in ("government", "prime", "tax_exempt"))
+        if abs(current_sum - parsed["total"]["current"]) > 0.03:
+            raise ValueError(f"ICI current categories do not reconcile: {current_sum} vs {parsed['total']['current']}")
+        if abs(change_sum - parsed["total"]["change"]) > 0.03:
+            raise ValueError(f"ICI weekly changes do not reconcile: {change_sum} vs {parsed['total']['change']}")
+        out = io.StringIO()
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["report_date", "previous_report_date", "government_usd_billion",
+                         "government_change_usd_billion", "prime_usd_billion",
+                         "prime_change_usd_billion", "tax_exempt_usd_billion",
+                         "tax_exempt_change_usd_billion", "total_usd_billion",
+                         "total_change_usd_billion"])
+        writer.writerow([current_date.isoformat(), previous_date.isoformat(),
+                         parsed["government"]["current"], parsed["government"]["change"],
+                         parsed["prime"]["current"], parsed["prime"]["change"],
+                         parsed["tax_exempt"]["current"], parsed["tax_exempt"]["change"],
+                         parsed["total"]["current"], parsed["total"]["change"]])
+        return out.getvalue().encode(), {
+            "status": "downloaded_parsed_and_reconciled",
+            "source_url": ICI_MMF_URL,
+            "report_date": current_date.isoformat(),
+            "previous_report_date": previous_date.isoformat(),
+            "total_usd_billion": parsed["total"]["current"],
+            "weekly_change_usd_billion": parsed["total"]["change"],
+            "source_format": "official_xls",
+            "note": "ICI weekly asset snapshot; kept separate from Federal Reserve quarterly Z.1 and monthly EFA/OFR series. Historical weeks are subject to revision.",
+        }
+
     parser = _ICITableParser()
     parser.feed(raw_html.decode("utf-8", errors="replace"))
     date_pattern = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
@@ -401,8 +485,11 @@ def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
         "report_date": current_date, "previous_report_date": previous_date,
         "total_usd_billion": parsed["total"]["current"],
         "weekly_change_usd_billion": parsed["total"]["change"],
+        "source_format": "html_release",
         "note": "ICI weekly asset snapshot; kept separate from Federal Reserve quarterly Z.1 and monthly EFA/OFR series. Historical weeks are subject to revision.",
     }
+
+
 
 
 def main() -> None:

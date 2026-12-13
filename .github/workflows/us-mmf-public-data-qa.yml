@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install ICI XLS reader
+        run: python -m pip install xlrd==2.0.1
+
       - name: Compile data scripts
         run: python -m py_compile scripts/us_mmf/update_public_data.py scripts/us_mmf/test_fed_aum_data.py scripts/us_mmf/test_fund_type_breakdown.py scripts/us_mmf/test_mmf_transactions.py scripts/us_mmf/test_efa_holdings.py scripts/us_mmf/test_ofr_portfolio.py scripts/us_mmf/normalize_ofr_repo_dimensions.py scripts/us_mmf/test_ofr_repo_dimensions.py scripts/us_mmf/test_ici_weekly_mmf.py
 
