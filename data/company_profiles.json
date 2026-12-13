@@ -424,7 +424,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:06.536201+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AMD": {
       "ticker": "AMD",
@@ -495,7 +498,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:07.847523+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AES": {
       "ticker": "AES",
@@ -850,7 +856,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:13.429506+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AKAM": {
       "ticker": "AKAM",
@@ -1418,7 +1427,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:24.523584+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "GOOG": {
       "ticker": "GOOG",
@@ -1489,7 +1501,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:26.473001+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MO": {
       "ticker": "MO",
@@ -1631,7 +1646,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:29.302279+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AMCR": {
       "ticker": "AMCR",
@@ -1844,7 +1862,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:33.250028+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AXP": {
       "ticker": "AXP",
@@ -2341,7 +2362,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:42.879485+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "APH": {
       "ticker": "APH",
@@ -2483,7 +2507,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:45.525925+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AON": {
       "ticker": "AON",
@@ -2767,7 +2794,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:51.196190+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AMAT": {
       "ticker": "AMAT",
@@ -2838,7 +2868,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:52.533758+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "APP": {
       "ticker": "APP",
@@ -2909,7 +2942,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:17:53.944903+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "APTV": {
       "ticker": "APTV",
@@ -3619,7 +3655,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:07.420224+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "ADP": {
       "ticker": "ADP",
@@ -3690,7 +3729,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:08.819416+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "AZO": {
       "ticker": "AZO",
@@ -3903,7 +3945,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:12.979573+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "BKR": {
       "ticker": "BKR",
@@ -3974,7 +4019,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:14.360463+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "BALL": {
       "ticker": "BALL",
@@ -5039,7 +5087,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:33.275116+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "BSX": {
       "ticker": "BSX",
@@ -5252,7 +5303,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:37.631480+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "BR": {
       "ticker": "BR",
@@ -5749,7 +5803,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:18:47.458104+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "CPT": {
       "ticker": "CPT",
@@ -7595,7 +7652,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:23.996506+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "CSCO": {
       "ticker": "CSCO",
@@ -7666,7 +7726,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:25.324052+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "C": {
       "ticker": "C",
@@ -8447,7 +8510,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:40.219856+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "FIX": {
       "ticker": "FIX",
@@ -8802,7 +8868,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:46.945827+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "COO": {
       "ticker": "COO",
@@ -8944,7 +9013,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:49.841596+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "GLW": {
       "ticker": "GLW",
@@ -9299,7 +9371,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:55.244926+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "CRH": {
       "ticker": "CRH",
@@ -9441,7 +9516,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:19:57.885144+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "CCI": {
       "ticker": "CCI",
@@ -9583,7 +9661,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:20:00.537341+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "CMI": {
       "ticker": "CMI",
@@ -9938,7 +10019,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:20:07.484705+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "DVA": {
       "ticker": "DVA",
@@ -10435,7 +10519,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:20:17.317609+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "FANG": {
       "ticker": "FANG",
@@ -10506,7 +10593,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:20:18.614757+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "DLR": {
       "ticker": "DLR",
@@ -10932,7 +11022,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:20:26.772134+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "DOV": {
       "ticker": "DOV",
@@ -12920,7 +13013,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:21:05.560406+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "EXE": {
       "ticker": "EXE",
@@ -13559,7 +13655,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:21:18.098026+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "FRT": {
       "ticker": "FRT",
@@ -14411,7 +14510,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:21:34.620457+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "FTV": {
       "ticker": "FTV",
@@ -15050,7 +15152,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:21:47.342046+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "GEV": {
       "ticker": "GEV",
@@ -15618,7 +15723,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:21:58.630855+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "GPN": {
       "ticker": "GPN",
@@ -16683,7 +16791,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:19.271555+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "HON": {
       "ticker": "HON",
@@ -16754,7 +16865,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:20.745393+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "HRL": {
       "ticker": "HRL",
@@ -17535,7 +17649,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:36.179426+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "ITW": {
       "ticker": "ITW",
@@ -17961,7 +18078,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:44.530810+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "IBKR": {
       "ticker": "IBKR",
@@ -18316,7 +18436,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:51.316146+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "ISRG": {
       "ticker": "ISRG",
@@ -18387,7 +18510,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:22:52.645858+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "IVZ": {
       "ticker": "IVZ",
@@ -19310,7 +19436,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:09.295217+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "KEY": {
       "ticker": "KEY",
@@ -19807,7 +19936,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:18.881624+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "KHC": {
       "ticker": "KHC",
@@ -20162,7 +20294,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:25.699095+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "LVS": {
       "ticker": "LVS",
@@ -20588,7 +20723,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:33.890128+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "LYV": {
       "ticker": "LYV",
@@ -21014,7 +21152,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:42.107047+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "LYB": {
       "ticker": "LYB",
@@ -21298,7 +21439,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:47.380811+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MRSH": {
       "ticker": "MRSH",
@@ -21511,7 +21655,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:23:51.283622+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MAS": {
       "ticker": "MAS",
@@ -22079,7 +22226,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:02.331173+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MET": {
       "ticker": "MET",
@@ -22363,7 +22513,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:07.877783+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MU": {
       "ticker": "MU",
@@ -22434,7 +22587,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:09.189971+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MSFT": {
       "ticker": "MSFT",
@@ -22505,7 +22661,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:10.635370+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MAA": {
       "ticker": "MAA",
@@ -22647,7 +22806,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:13.374441+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MDLZ": {
       "ticker": "MDLZ",
@@ -22718,7 +22880,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:14.783485+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MPWR": {
       "ticker": "MPWR",
@@ -22789,7 +22954,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:15.997294+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MNST": {
       "ticker": "MNST",
@@ -22860,7 +23028,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:17.356229+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "MCO": {
       "ticker": "MCO",
@@ -23428,7 +23599,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:28.001793+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "NEM": {
       "ticker": "NEM",
@@ -24422,7 +24596,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:47.123519+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "NVR": {
       "ticker": "NVR",
@@ -24564,7 +24741,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:49.790088+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "ORLY": {
       "ticker": "ORLY",
@@ -24635,7 +24815,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:51.117429+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "OXY": {
       "ticker": "OXY",
@@ -24777,7 +24960,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:24:55.416476+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "OMC": {
       "ticker": "OMC",
@@ -25203,7 +25389,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:03.602938+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PKG": {
       "ticker": "PKG",
@@ -25345,7 +25534,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:06.247215+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PANW": {
       "ticker": "PANW",
@@ -25416,7 +25608,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:07.815568+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PSKY": {
       "ticker": "PSKY",
@@ -25629,7 +25824,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:12.754839+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PYPL": {
       "ticker": "PYPL",
@@ -25700,7 +25898,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:14.164969+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PNR": {
       "ticker": "PNR",
@@ -25842,7 +26043,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:16.736814+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "PFE": {
       "ticker": "PFE",
@@ -27191,7 +27395,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:42.773812+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "DGX": {
       "ticker": "DGX",
@@ -27830,7 +28037,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:25:53.468181+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "RF": {
       "ticker": "RF",
@@ -28398,7 +28608,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:05.636432+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "ROST": {
       "ticker": "ROST",
@@ -28469,7 +28682,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:06.838553+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "RCL": {
       "ticker": "RCL",
@@ -28753,7 +28969,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:13.832717+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "SBAC": {
       "ticker": "SBAC",
@@ -28966,7 +29185,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:18.120506+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "SRE": {
       "ticker": "SRE",
@@ -29889,7 +30111,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:38.832662+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "STT": {
       "ticker": "STT",
@@ -30386,7 +30611,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:48.415103+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "SYY": {
       "ticker": "SYY",
@@ -30528,7 +30756,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:50.917507+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "TROW": {
       "ticker": "TROW",
@@ -30670,7 +30901,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:26:53.742787+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "TPR": {
       "ticker": "TPR",
@@ -31096,7 +31330,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:27:02.065954+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "TSLA": {
       "ticker": "TSLA",
@@ -31167,7 +31404,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:27:03.455726+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "TXN": {
       "ticker": "TXN",
@@ -31238,7 +31478,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:27:04.873285+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "TPL": {
       "ticker": "TPL",
@@ -33439,7 +33682,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:27:49.155478+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "VRT": {
       "ticker": "VRT",
@@ -34220,7 +34466,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:28:05.337302+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "DIS": {
       "ticker": "DIS",
@@ -34862,7 +35111,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:28:16.027909+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "WY": {
       "ticker": "WY",
@@ -35217,7 +35469,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:28:23.065861+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "WYNN": {
       "ticker": "WYNN",
@@ -35359,7 +35614,10 @@
         "profile_and_market": "Yahoo Finance via yfinance",
         "financial_statements": "Yahoo Finance via yfinance",
         "fetched_at_utc": "2026-12-13T09:28:25.792583+00:00"
-      }
+      },
+      "indexes": [
+        "Nasdaq-100"
+      ]
     },
     "XYL": {
       "ticker": "XYL",
@@ -37419,19 +37677,18 @@
     }
   },
   "meta": {
-    "title": "S&P 500 Company Profiles",
-    "updated_at_utc": "2026-12-13T09:28:33.450811+00:00",
+    "title": "S&P 500 + Nasdaq-100 Company Profiles",
+    "updated_at_utc": "2026-12-13T09:30:54.976753+00:00",
     "data_type": "actual",
     "demo_data": false,
     "profile_source": "Yahoo Finance via yfinance",
-    "constituent_source": "GitHub historical_sp500_constituents",
-    "competitive_advantages_note": "競爭優勢不由模型推測；待以10-K／公司IR資料補充並標註來源。"
+    "constituent_source": "S&P 500 existing cache + Nasdaq-100"
   },
   "data_quality": {
-    "constituent_count": 503,
-    "successful_this_run": 503,
+    "nasdaq100_universe": 103,
+    "already_existing": 103,
+    "newly_added_this_run": 0,
     "failed_this_run": 0,
-    "records_in_cache": 526,
-    "coverage": 1.0457256461232605
+    "nasdaq100_profile_coverage": 1.0
   }
 }
