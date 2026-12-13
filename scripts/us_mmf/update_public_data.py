@@ -351,7 +351,7 @@ def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
     """Parse ICI's latest public weekly MMF asset release as a separate snapshot."""
     parser = _ICITableParser()
     parser.feed(raw_html.decode("utf-8", errors="replace"))
-    date_pattern = re.compile(r"^\\d{1,2}/\\d{1,2}/\\d{4}$")
+    date_pattern = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
     header = None
     for row in parser.rows:
         if any(date_pattern.match(cell.strip()) for cell in row) and any("change" in cell.lower() for cell in row):
@@ -371,7 +371,7 @@ def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
     for row in parser.rows:
         if not row:
             continue
-        label = row[0].strip().lower().replace("‑", "-")
+        label = re.sub(r"\s*\d+$", "", row[0].strip().lower().replace("‑", "-"))
         key = {"government": "government", "prime": "prime", "tax-exempt": "tax_exempt", "total": "total"}.get(label)
         if not key:
             continue
@@ -393,7 +393,7 @@ def normalize_ici_weekly_mmf(raw_html: bytes) -> tuple[bytes, dict]:
     if abs(change_sum - parsed["total"]["change"]) > 0.03:
         raise ValueError(f"ICI weekly changes do not reconcile: {change_sum} vs {parsed['total']['change']}")
     out = io.StringIO()
-    writer = csv.writer(out, lineterminator="\\n")
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["report_date", "previous_report_date", "government_usd_billion", "government_change_usd_billion", "prime_usd_billion", "prime_change_usd_billion", "tax_exempt_usd_billion", "tax_exempt_change_usd_billion", "total_usd_billion", "total_change_usd_billion"])
     writer.writerow([current_date, previous_date, parsed["government"]["current"], parsed["government"]["change"], parsed["prime"]["current"], parsed["prime"]["change"], parsed["tax_exempt"]["current"], parsed["tax_exempt"]["change"], parsed["total"]["current"], parsed["total"]["change"]])
     return out.getvalue().encode(), {
