@@ -8,6 +8,9 @@ on:
       - "scripts/us_mmf/**"
       - "data/us-mmf/**"
       - ".github/workflows/us-mmf-public-data-qa.yml"
+  schedule:
+    # Friday 08:30 Asia/Taipei; ICI weekly data is normally posted Thursday U.S. afternoon.
+    - cron: '30 0 * * 5'
   workflow_dispatch:
 
 permissions:
