@@ -1,7 +1,7 @@
 {
-  "retrieved_at_utc": "2026-12-13T23:38:35+00:00",
-  "github_actions_run_id": "49179934704",
-  "github_actions_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/49179934704",
+  "retrieved_at_utc": "2026-12-13T23:43:48+00:00",
+  "github_actions_run_id": "49180440468",
+  "github_actions_run_url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/49180440468",
   "policy": "free_public_sources_only",
   "ici_weekly_mmf": {
     "status": "source_access_blocked_preserved_last_verified_snapshot",
@@ -20,9 +20,9 @@
     "source_url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
     "table": "S123.s",
     "table_member": "csv/S123_s.csv",
-    "raw_zip_snapshot": "data/us-mmf/raw/fed_z1_csv_package_20261213T233835Z.zip",
+    "raw_zip_snapshot": "data/us-mmf/raw/fed_z1_csv_package_20261213T234348Z.zip",
     "raw_zip_sha256": "4e203bd1e3140a190fd4f27ce583b5167fc2e051a021e963c9c6ad34df5f1878",
-    "raw_table_snapshot": "data/us-mmf/raw/fed_z1_S123_s_20261213T233835Z.csv",
+    "raw_table_snapshot": "data/us-mmf/raw/fed_z1_S123_s_20261213T234348Z.csv",
     "raw_table_sha256": "93746c6ae0537de9101f6b6688ce7db6b67e63680f31d388fb1cceadce09cd69",
     "normalized_total_file": "data/us-mmf/fed_mmmffaq027s_latest.csv",
     "normalized_total_sha256": "8f48be83a3196c4f92118dce7c30dc22a2c9c501531a2adb9394a4759cc19203",
@@ -42,7 +42,7 @@
     "source_url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
     "table": "S123.t",
     "table_member": "csv/S123_t.csv",
-    "raw_table_snapshot": "data/us-mmf/raw/fed_z1_S123_t_20261213T233835Z.csv",
+    "raw_table_snapshot": "data/us-mmf/raw/fed_z1_S123_t_20261213T234348Z.csv",
     "raw_table_sha256": "025758e434584b534903702f08358b346d9e061ef30bef1c2eab3376beeb16ca",
     "normalized_file": "data/us-mmf/fed_mmf_transactions_latest.csv",
     "normalized_sha256": "bab354f86ed563970872f98ecdee99ade0d1092ca66e049e96ef05a116c90b71",
@@ -66,28 +66,28 @@
       "total": {
         "status": "downloaded",
         "source_url": "https://www.federalreserve.gov/releases/efa/total-money-market-funds-investment-holdings-historical.csv",
-        "raw_snapshot": "data/us-mmf/raw/fed_efa_total_20261213T233835Z.csv",
+        "raw_snapshot": "data/us-mmf/raw/fed_efa_total_20261213T234348Z.csv",
         "raw_sha256": "f84072d54f30ccbe6e557c34c250ae5956d2d8533b0767a5b42f57a4b792acc9",
         "size_bytes": 10906
       },
       "prime": {
         "status": "downloaded",
         "source_url": "https://www.federalreserve.gov/releases/efa/prime-money-market-funds-investment-holdings-historical.csv",
-        "raw_snapshot": "data/us-mmf/raw/fed_efa_prime_20261213T233835Z.csv",
+        "raw_snapshot": "data/us-mmf/raw/fed_efa_prime_20261213T234348Z.csv",
         "raw_sha256": "c052e1e6608d0b8115eb7c3363d5f025a99492f4642c38e1493ce66ebbbe477b",
         "size_bytes": 10596
       },
       "government": {
         "status": "downloaded",
         "source_url": "https://www.federalreserve.gov/releases/efa/government-money-market-funds-investment-holdings-historical.csv",
-        "raw_snapshot": "data/us-mmf/raw/fed_efa_government_20261213T233835Z.csv",
+        "raw_snapshot": "data/us-mmf/raw/fed_efa_government_20261213T234348Z.csv",
         "raw_sha256": "8c469018f67d52bb9d360763e6cda977b8c647f6a8e6824e9c9ca96b6b8b64f3",
         "size_bytes": 9422
       },
       "tax_exempt": {
         "status": "downloaded",
         "source_url": "https://www.federalreserve.gov/releases/efa/exempt-money-market-funds-investment-holdings-historical.csv",
-        "raw_snapshot": "data/us-mmf/raw/fed_efa_tax_exempt_20261213T233835Z.csv",
+        "raw_snapshot": "data/us-mmf/raw/fed_efa_tax_exempt_20261213T234348Z.csv",
         "raw_sha256": "3d03a0f47cc30c89e0b215c3098a8e3f51350b23f5a40a90a270eda70139473d",
         "size_bytes": 6387
       }
@@ -115,8 +115,8 @@
     "dataset_key": "mmf",
     "source_url": "https://data.financialresearch.gov/v1/series/dataset?dataset=mmf",
     "status": "downloaded",
-    "raw_snapshot": "data/us-mmf/raw/ofr_mmf_dataset_20261213T233835Z.json.gz",
-    "raw_sha256": "cc419e8bba93bde86c171367724e66ba624ed197348e3f4b8d9a91ea1e92f09b",
+    "raw_snapshot": "data/us-mmf/raw/ofr_mmf_dataset_20261213T234348Z.json.gz",
+    "raw_sha256": "cb89474d27b8027105fdeb15e8a97b95765a62e6cb6307662fc2d1fb818247fd",
     "decompressed_sha256": "beb02afbce66f49a48896cede7c9accf2c790dca20308df3d6eb57cbf1c26399",
     "top_level_keys": [
       "long_name",
@@ -140,7 +140,7 @@
       "status": "downloaded_normalized_and_reconciled",
       "normalized_file": "data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv",
       "normalized_sha256": "4a7dae04fecc6824f454133a8fed84dbc6535f3d57543748ce7579ab440c7b02",
-      "raw_source_snapshot": "data/us-mmf/raw/ofr_mmf_dataset_20261213T233835Z.json.gz",
+      "raw_source_snapshot": "data/us-mmf/raw/ofr_mmf_dataset_20261213T234348Z.json.gz",
       "rows": 1944,
       "repo_total_observations": 192,
       "dimensions": {
