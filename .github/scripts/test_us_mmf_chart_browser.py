@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import json, os, threading
+import csv, json, os, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -23,20 +23,46 @@ def check(name, ok, detail=None):
     if not ok:
         raise AssertionError(f"{name}: {detail}")
 
+
+def read_rows(relative_path):
+    with (ROOT / relative_path).open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+def fmt_trillion(value):
+    return f"${float(value):,.2f}T"
+
 def validate(page, label):
+    total_rows = read_rows("data/us-mmf/fed_mmmffaq027s_latest.csv")
+    type_rows = read_rows("data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv")
+    flow_rows = read_rows("data/us-mmf/fed_mmf_transactions_latest.csv")
+    holding_rows = read_rows("data/us-mmf/fed_mmf_holdings_by_type_latest.csv")
+    ici_rows = read_rows("data/us-mmf/ici_weekly_mmf_latest.csv")
+    latest_total = total_rows[-1]
+    latest_type = type_rows[-1]
+    latest_ici = ici_rows[-1]
+    efa_months = len({row["date"] for row in holding_rows if row["fund_type"] == "Total"})
+    expected_ici_total = fmt_trillion(float(latest_ici["total_usd_billion"]) / 1000)
+    ici_change_value = float(latest_ici["total_change_usd_billion"])
+    expected_ici_change = ("+" if ici_change_value >= 0 else "-") + "$" + f"{abs(ici_change_value):,.2f}B"
     # Desktop: wheel/drag; mobile: verify real two-finger pinch via CDP.
     page.goto("http://127.0.0.1:8766/research/us-mmf-chart/chart-preview.html", wait_until="networkidle", timeout=90000)
     page.wait_for_function("document.querySelector('#load-status')?.textContent.includes('資料載入完成')", timeout=90000)
     check(label + "_data_loaded", "資料載入完成" in page.locator("#load-status").inner_text(), page.locator("#load-status").inner_text())
-    check(label + "_total_210_quarters", page.locator("#load-status").inner_text().find("總規模 210 季") >= 0)
-    check(label + "_category_63_quarters", page.locator("#load-status").inner_text().find("基金類型 63 季") >= 0)
-    check(label + "_transaction_304_observations", page.locator("#load-status").inner_text().find("交易資料 304 筆") >= 0)
-    check(label + "_efa_188_months", page.locator("#load-status").inner_text().find("EFA 持倉 188 月") >= 0)
-    check(label + "_latest_total_kpi", page.locator("#kpi-total").inner_text() == "$8.44T")
-    check(label + "_latest_quarter", "2026 Q2" in page.locator("#kpi-quarter").inner_text())
-    check(label + "_government_kpi", page.locator("#kpi-gov").inner_text() == "$6.89T")
-    check(label + "_prime_kpi", page.locator("#kpi-prime").inner_text() == "$1.39T")
-    check(label + "_tax_exempt_kpi", page.locator("#kpi-tax").inner_text() == "$0.15T")
+    check(label + "_total_quarter_count", f"總規模 {len(total_rows)} 季" in page.locator("#load-status").inner_text())
+    check(label + "_category_quarter_count", f"基金類型 {len(type_rows)} 季" in page.locator("#load-status").inner_text())
+    check(label + "_transaction_observation_count", f"交易資料 {len(flow_rows)} 筆" in page.locator("#load-status").inner_text())
+    check(label + "_efa_month_count", f"EFA 持倉 {efa_months} 月" in page.locator("#load-status").inner_text())
+    check(label + "_latest_total_kpi", page.locator("#kpi-total").inner_text() == fmt_trillion(float(latest_type["total_aum_millions_usd"]) / 1_000_000))
+    check(label + "_latest_quarter", latest_type["quarter_label"] in page.locator("#kpi-quarter").inner_text())
+    check(label + "_government_kpi", page.locator("#kpi-gov").inner_text() == fmt_trillion(float(latest_type["government_millions_usd"]) / 1_000_000))
+    check(label + "_prime_kpi", page.locator("#kpi-prime").inner_text() == fmt_trillion(float(latest_type["prime_millions_usd"]) / 1_000_000))
+    check(label + "_tax_exempt_kpi", page.locator("#kpi-tax").inner_text() == fmt_trillion(float(latest_type["tax_exempt_millions_usd"]) / 1_000_000))
+    check(label + "_ici_week_date", latest_ici["report_date"] in page.locator("#ici-total-date").inner_text())
+    check(label + "_ici_total_kpi", page.locator("#ici-total").inner_text() == expected_ici_total)
+    check(label + "_ici_weekly_change_kpi", page.locator("#ici-change").inner_text() == expected_ici_change)
+    check(label + "_ici_government_kpi", page.locator("#ici-gov").inner_text() == fmt_trillion(float(latest_ici["government_usd_billion"]) / 1000))
+    check(label + "_ici_prime_kpi", page.locator("#ici-prime").inner_text() == fmt_trillion(float(latest_ici["prime_usd_billion"]) / 1000))
+    check(label + "_ici_tax_exempt_kpi", page.locator("#ici-tax").inner_text() == fmt_trillion(float(latest_ici["tax_exempt_usd_billion"]) / 1000))
     check(label + "_total_line_rendered", page.locator("#total-chart path.line-total").count() == 1)
     check(label + "_fund_type_areas_rendered", page.locator("#type-chart path.area").count() == 3)
     check(label + "_transaction_line_rendered", page.locator("#flow-chart path.line-flow").count() == 1)
@@ -205,6 +231,19 @@ with sync_playwright() as p:
     desktop.on("pageerror", lambda err: report["page_errors"].append(str(err)))
     desktop.on("requestfailed", lambda req: report["failed_requests"].append({"url": req.url, "error": req.failure}))
     validate(desktop, "desktop")
+
+    # The offline standalone file must carry the same latest data and ICI weekly panel.
+    desktop.goto("http://127.0.0.1:8766/research/us-mmf-chart/chart-preview-standalone.html", wait_until="networkidle", timeout=90000)
+    desktop.wait_for_function("document.querySelector('#ici-total')?.textContent !== '—'", timeout=90000)
+    standalone_ici = read_rows("data/us-mmf/ici_weekly_mmf_latest.csv")[-1]
+    standalone_type = read_rows("data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv")[-1]
+    standalone_change = float(standalone_ici["total_change_usd_billion"])
+    standalone_expected_change = ("+" if standalone_change >= 0 else "-") + "$" + f"{abs(standalone_change):,.2f}B"
+    check("standalone_latest_quarter", standalone_type["quarter_label"] in desktop.locator("#kpi-quarter").inner_text())
+    check("standalone_ici_report_date", standalone_ici["report_date"] in desktop.locator("#ici-total-date").inner_text())
+    check("standalone_ici_total", desktop.locator("#ici-total").inner_text() == fmt_trillion(float(standalone_ici["total_usd_billion"]) / 1000))
+    check("standalone_ici_weekly_change", desktop.locator("#ici-change").inner_text() == standalone_expected_change)
+    check("standalone_total_chart_rendered", desktop.locator("#total-chart path.line-total").count() == 1)
 
     mobile_context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
     mobile = mobile_context.new_page()
