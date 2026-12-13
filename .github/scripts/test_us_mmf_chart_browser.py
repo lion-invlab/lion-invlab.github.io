@@ -232,6 +232,19 @@ with sync_playwright() as p:
     desktop.on("requestfailed", lambda req: report["failed_requests"].append({"url": req.url, "error": req.failure}))
     validate(desktop, "desktop")
 
+    # The offline standalone file must carry the same latest data and ICI weekly panel.
+    desktop.goto("http://127.0.0.1:8766/research/us-mmf-chart/chart-preview-standalone.html", wait_until="networkidle", timeout=90000)
+    desktop.wait_for_function("document.querySelector('#ici-total')?.textContent !== '—'", timeout=90000)
+    standalone_ici = read_rows("data/us-mmf/ici_weekly_mmf_latest.csv")[-1]
+    standalone_type = read_rows("data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv")[-1]
+    standalone_change = float(standalone_ici["total_change_usd_billion"])
+    standalone_expected_change = ("+" if standalone_change >= 0 else "-") + "$" + f"{abs(standalone_change):,.2f}B"
+    check("standalone_latest_quarter", standalone_type["quarter_label"] in desktop.locator("#kpi-quarter").inner_text())
+    check("standalone_ici_report_date", standalone_ici["report_date"] in desktop.locator("#ici-total-date").inner_text())
+    check("standalone_ici_total", desktop.locator("#ici-total").inner_text() == fmt_trillion(float(standalone_ici["total_usd_billion"]) / 1000))
+    check("standalone_ici_weekly_change", desktop.locator("#ici-change").inner_text() == standalone_expected_change)
+    check("standalone_total_chart_rendered", desktop.locator("#total-chart path.line-total").count() == 1)
+
     mobile_context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
     mobile = mobile_context.new_page()
     mobile.on("console", lambda msg: report["console_errors"].append(msg.text) if msg.type == "error" else None)
