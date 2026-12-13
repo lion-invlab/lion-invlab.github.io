@@ -27,8 +27,8 @@ for dim, members in expected.items():
         assert len(repo_totals) == 1, f"Inconsistent canonical repo total in {dim} at {date}"
         assert abs(total - next(iter(repo_totals))) <= 1.0, f"{dim} does not reconcile at {date}"
     print(f"PASS {dim}: {len(dates)} fully reconciled months, {dates[0]} to {dates[-1]}")
-latest_date = max(r["date"] for r in rows)
-latest = {r["mnemonic"]: r for r in rows if r["date"] == latest_date}
-for key in expected["counterparty"] | expected["tenor"] | expected["collateral"]:
-    assert key in latest, f"Missing latest series {key}"
-print(f"PASS latest categories: {len(latest)}")
+for dim, members in expected.items():
+    dim_latest = max(date for (dimension, date) in by_dim_date if dimension == dim)
+    for key in members:
+        assert key in by_dim_date[(dim, dim_latest)], f"Missing latest {dim} series {key} at {dim_latest}"
+    print(f"PASS latest {dim} categories: {len(members)} at {dim_latest}")
