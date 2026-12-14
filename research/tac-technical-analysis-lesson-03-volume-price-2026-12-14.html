@@ -7,7 +7,7 @@
 
 
 
-.case-stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px;font-size:13px;color:#485466}.case-stats b{color:var(--n);font-size:15px}.case-facts{font-size:14px}.case-facts li{margin:4px 0}.verdict{border-left:4px solid var(--r);background:#fdf3f4;padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}.quiz .chartbox{margin:10px 0}details{border:1px solid #d8dee8;border-radius:10px;padding:10px 14px;margin:10px 0;background:#f8fafc}details summary{cursor:pointer;font-weight:700;color:var(--n)}</style></head><body>
+.case-stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px;font-size:13px;color:#485466}.case-stats b{color:var(--n);font-size:15px}.case-facts{font-size:14px}.case-facts li{margin:4px 0}.verdict{border-left:4px solid var(--r);background:#fdf3f4;padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}.quiz .chartbox{margin:10px 0}.quiz button.wrong{border-color:#c0392b;background:#fdf0ef;color:#8c2b21;opacity:.55;text-decoration:line-through}.quiz button.correct{border-color:#247044;background:#e9f5ee;color:#1c5a37;font-weight:700;opacity:1}.quiz-reset{border:1px solid #b9c4d4;background:#fff;color:var(--n);padding:8px 16px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;margin:2px 0 6px}.quiz-reset:hover{background:#eef2f8}details{border:1px solid #d8dee8;border-radius:10px;padding:10px 14px;margin:10px 0;background:#f8fafc}details summary{cursor:pointer;font-weight:700;color:var(--n)}</style></head><body>
 <div class="top"></div><div class="wrap">
 <div class="mast"><div class="brand">TAC 投資研究<small>TECHNICAL ANALYSIS FIELD GUIDE</small></div><a class="back" href="../index.html">← 回首頁</a></div>
 <section class="hero"><div class="lesson">技術分析實戰四堂課｜第三堂 · Muse 重編</div><div class="kicker">VOLUME &amp; PRICE ACTION</div>
@@ -230,44 +230,45 @@
 </section>
 
 <section class="section"><div class="tag">KNOWLEDGE CHECK · 5 QUESTIONS</div><h2>課後測驗｜看圖判讀</h2>
-<p class="lead">前三題對照各章案例圖作答；第 1、2 題先遮住後續走勢，作答後揭曉真實 K 線。</p>
+<p class="lead">前三題對照各章案例圖作答；第 1、2 題先遮住後續走勢，答對後揭曉真實 K 線。答錯可以重新選擇；得分以第一次作答為準。</p>
 <p id="quizScore"><b>目前得分：0／0（共 5 題）</b></p>
+<button id="quizReset" class="quiz-reset" onclick="resetQuiz()">重新作答</button>
 
 <div class="quiz" data-reveal="quizPltr"><h3>第 1 題｜看圖判斷：PLTR 突破日（後續走勢已遮住）</h3>
 <p>下圖只畫到 2024-11-04。隔天 PLTR 財報跳空收 $51.13，站上前高 $45.14，RVOL 4.51，收盤位置 91%。最合理的應對是？</p>
-<div class="chartbox"><div class="chart-scroll" id="quizPltrChart"></div><div class="chart-caption">PLTR 2024-08 – 2024-11-04（作答後揭曉後續 K 線）</div></div>
-<button onclick="check(this,true)">A. 突破三件全中，可分批跟進，停損放在缺口下緣下方</button>
-<button onclick="check(this,false)">B. 漲太多，立刻反手放空</button>
-<button onclick="check(this,false)">C. RVOL 太高代表出貨，完全不能碰</button>
+<div class="chartbox"><div class="chart-scroll" id="quizPltrChart"></div><div class="chart-caption">PLTR 2024-08 – 2024-11-04（答對後揭曉後續 K 線）</div></div>
+<button class="opt" onclick="check(this,true)">A. 突破三件全中，可分批跟進，停損放在缺口下緣下方</button>
+<button class="opt" onclick="check(this,false)">B. 漲太多，立刻反手放空</button>
+<button class="opt" onclick="check(this,false)">C. RVOL 太高代表出貨，完全不能碰</button>
 <div class="feedback"></div><div class="answer">解析：位置是整理區突破、量放大 4.5 倍、收在當日高檔，三件全中。揭曉的後續 K 線顯示 5 日 +17.1%、20 日 +36.6%，未跌回突破區。跳空追價的代價是停損距離大，所以分批、縮小部位，而不是全倉追或反手空。</div></div>
 
 <div class="quiz" data-reveal="quizSmci"><h3>第 2 題｜看圖判斷：SMCI 爆量日（後續走勢已遮住）</h3>
 <p>下圖只畫到 2024-02-15。隔天 SMCI 盤中衝上 $1,077.87，收盤殺到 $803.32（-20.0%），RVOL 2.36，收盤位置 1%。已有部位者最合理的應對是？</p>
-<div class="chartbox"><div class="chart-scroll" id="quizSmciChart"></div><div class="chart-caption">SMCI 2023-11 – 2024-02-15（作答後揭曉後續 K 線）</div></div>
-<button onclick="check(this,false)">A. 爆量就是底部，立刻加碼攤平</button>
-<button onclick="check(this,true)">B. 急漲末段爆量收最低，先減碼、停止追價，等量縮止穩</button>
-<button onclick="check(this,false)">C. 反手全倉放空，竭盡後必然一路下跌</button>
+<div class="chartbox"><div class="chart-scroll" id="quizSmciChart"></div><div class="chart-caption">SMCI 2023-11 – 2024-02-15（答對後揭曉後續 K 線）</div></div>
+<button class="opt" onclick="check(this,false)">A. 爆量就是底部，立刻加碼攤平</button>
+<button class="opt" onclick="check(this,true)">B. 急漲末段爆量收最低，先減碼、停止追價，等量縮止穩</button>
+<button class="opt" onclick="check(this,false)">C. 反手全倉放空，竭盡後必然一路下跌</button>
 <div class="feedback"></div><div class="answer">解析：這是買盤竭盡——追價者當天全套牢。揭曉後可見後續波動極端、20 日後甚至 +24.6%，所以正確動作是減碼降風險，不是攤平也不是全倉放空。</div></div>
 
 <div class="quiz"><h3>第 3 題｜03 章案例 2：MSFT 突破日 RVOL 只有 0.85</h3>
 <p>2023-05-17 MSFT 收盤站上前高，但量沒跟上。當天最合理的判斷是？</p>
-<button onclick="check(this,false)">A. 低量突破必然失敗，立刻看空</button>
-<button onclick="check(this,true)">B. 不追也不否定，等放量確認日或回測守住再進場</button>
-<button onclick="check(this,false)">C. 量不重要，收盤站上就全倉追價</button>
+<button class="opt" onclick="check(this,false)">A. 低量突破必然失敗，立刻看空</button>
+<button class="opt" onclick="check(this,true)">B. 不追也不否定，等放量確認日或回測守住再進場</button>
+<button class="opt" onclick="check(this,false)">C. 量不重要，收盤站上就全倉追價</button>
 <div class="feedback"></div><div class="answer">解析：六個交易日後 2023-05-25 出現 RVOL 1.64 的確認日，突破後 20 日 +10.9%。低量突破的應對是等確認，不是判定失敗。</div></div>
 
 <div class="quiz"><h3>第 4 題｜04 章案例 5：QQQ 假期週再測高點 RVOL 只有 0.53</h3>
 <p>2021-12-28 QQQ 再測高點量能很低。這能不能當作量價背離的行動證據？</p>
-<button onclick="check(this,false)">A. 能，量縮創高就是背離，立刻全面看空</button>
-<button onclick="check(this,true)">B. 不能，那是聖誕假期週的機械性清淡；行動證據是派發日累積與放量跌破</button>
-<button onclick="check(this,false)">C. 能，而且假期量越低背離越強</button>
+<button class="opt" onclick="check(this,false)">A. 能，量縮創高就是背離，立刻全面看空</button>
+<button class="opt" onclick="check(this,true)">B. 不能，那是聖誕假期週的機械性清淡；行動證據是派發日累積與放量跌破</button>
+<button class="opt" onclick="check(this,false)">C. 能，而且假期量越低背離越強</button>
 <div class="feedback"></div><div class="answer">解析：假期週量天生只有常態一半左右。真正的證據鏈是 25 日內 7 個派發日，加上 2022-01-05 RVOL 1.52 的放量跌破確認。</div></div>
 
 <div class="quiz"><h3>第 5 題｜06 章案例 8：TSLA 指數納入日 RVOL 4.40、收在最高</h3>
 <p>只看量價是完美放量突破。為什麼不能拿它確認突破？</p>
-<button onclick="check(this,true)">A. 那是被動基金的機械買盤，量不含方向資訊，要等下一個正常交易日</button>
-<button onclick="check(this,false)">B. 因為 RVOL 超過 3 一律是出貨</button>
-<button onclick="check(this,false)">C. 因為收盤位置 100% 代表買盤用完</button>
+<button class="opt" onclick="check(this,true)">A. 那是被動基金的機械買盤，量不含方向資訊，要等下一個正常交易日</button>
+<button class="opt" onclick="check(this,false)">B. 因為 RVOL 超過 3 一律是出貨</button>
+<button class="opt" onclick="check(this,false)">C. 因為收盤位置 100% 代表買盤用完</button>
 <div class="feedback"></div><div class="answer">解析：隔天 -6.5%、5 日 -4.5%，機械買盤消失後回落；但 20 日後 +22.4%，所以事件量也不是賣訊——它只是不含資訊。RVOL 超過 3 先查行事曆。</div></div>
 </section>
 
@@ -313,11 +314,31 @@ let start=null,sz=1;sc.addEventListener('touchstart',e=>{if(e.touches.length===2
 sc.addEventListener('touchmove',e=>{if(e.touches.length===2&&start){e.preventDefault();let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),rect=sc.getBoundingClientRect();set(sz*d/start,(e.touches[0].clientX+e.touches[1].clientX)/2-rect.left)}},{passive:false});
 sc.addEventListener('touchend',e=>{if(e.touches.length<2)start=null},{passive:true})}}
 let quizScore=0,quizAnswered=0;
-function check(btn,ok){let q=btn.parentElement;q.querySelectorAll('button').forEach(b=>b.disabled=true);quizAnswered++;if(ok)quizScore++;
-q.querySelector('.feedback').textContent=ok?'✓ 答對了！':'這題答錯了，請閱讀解析。';
-q.querySelector('.feedback').style.color=ok?'#247044':'#a33';q.querySelector('.answer').style.display='block';
+function updateScore(){const score=document.getElementById('quizScore');if(!score)return;
+score.textContent=`目前得分：${quizScore}／${quizAnswered}（共 5 題）`;
+if(quizAnswered===5)score.textContent+=`｜完成測驗：${Math.round(quizScore/5*100)} 分`;}
+function check(btn,ok){let q=btn.parentElement;if(q.dataset.done)return;
+let first=!q.dataset.tries;q.dataset.tries=(+q.dataset.tries||0)+1;
+let fb=q.querySelector('.feedback');
+if(!ok){btn.disabled=true;btn.classList.add('wrong');
+if(!btn.dataset.marked){btn.textContent='✗ '+btn.textContent;btn.dataset.marked='1'}
+fb.textContent='✗ 答錯了，再想想，可以重新選擇。';fb.style.color='#a33';return;}
+q.dataset.done='1';q.querySelectorAll('button.opt').forEach(b=>b.disabled=true);
+btn.classList.add('correct');
+if(!btn.dataset.marked){btn.textContent='✓ '+btn.textContent;btn.dataset.marked='1'}
+quizAnswered++;if(first)quizScore++;
+fb.textContent=first?'✓ 答對了！':'✓ 答對了！（重選答對，本題不計分）';fb.style.color='#247044';
+q.querySelector('.answer').style.display='block';
 if(q.dataset.reveal&&window.REVEALS&&REVEALS[q.dataset.reveal])REVEALS[q.dataset.reveal]();
-const score=document.getElementById('quizScore');if(score){score.textContent=`目前得分：${quizScore}／${quizAnswered}（共 5 題）`;if(quizAnswered===5)score.textContent+=`｜完成測驗：${Math.round(quizScore/5*100)} 分`;}}
+updateScore();}
+function resetQuiz(){quizScore=0;quizAnswered=0;
+document.querySelectorAll('.quiz').forEach(q=>{delete q.dataset.done;delete q.dataset.tries;
+q.querySelectorAll('button.opt').forEach(b=>{b.disabled=false;b.classList.remove('wrong','correct');
+if(b.dataset.marked){b.textContent=b.textContent.replace(/^[✓✗] /,'');delete b.dataset.marked}});
+let fb=q.querySelector('.feedback');fb.textContent='';fb.style.color='';
+q.querySelector('.answer').style.display='none';});
+if(window.RESETS)Object.values(RESETS).forEach(f=>f());
+updateScore();}
 </script><script>
 draw('pltrChart','PLTR',{marks:[{date:'2024-11-05',where:'close',label:'跳空突破 RVOL 4.51',dy:-30}],hlines:[{price:45.14,label:'前高 45.14'}]});
 draw('msftChart','MSFT',{marks:[{date:'2023-05-17',where:'close',label:'低量突破 RVOL 0.85',dy:-30},{date:'2023-05-25',where:'close',label:'放量確認 RVOL 1.64',dy:-55,dx:40}],hlines:[{price:313.71,label:'前高 313.71'}]});
@@ -332,5 +353,9 @@ draw('quizSmciChart','SMCI',{upto:'2024-02-15'});
 window.REVEALS={
 quizPltr:function(){draw('quizPltrChart','PLTR',{marks:[{date:'2024-11-05',where:'close',label:'跳空突破日',dy:-30}],hlines:[{price:45.14,label:'前高 45.14'}]})},
 quizSmci:function(){draw('quizSmciChart','SMCI',{marks:[{date:'2024-02-16',where:'high',label:'竭盡日',dy:-28}]})}
+};
+window.RESETS={
+quizPltr:function(){draw('quizPltrChart','PLTR',{upto:'2024-11-04',hlines:[{price:45.14,label:'前高 45.14'}]})},
+quizSmci:function(){draw('quizSmciChart','SMCI',{upto:'2024-02-15'})}
 };
 </script></body></html>
