@@ -84,7 +84,7 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
 <header>
  <div class="eyebrow">TAC INVESTMENT DECISION CHARTS · CHART 03</div>
  <h1>市場恐慌與金融壓力</h1>
- <div class="sub">以市場隱含波動率、金融條件與金融壓力指標，觀察風險偏好變化及金融環境收緊程度。</div>
+ <div class="sub"><b>重點：市場只是緊張，還是金融體系真的在承受壓力？</b>四條壓力線（近十年百分位）對照 S&amp;P 500，幫你分辨短期恐慌和系統性壓力。先看上方「每日市場風險判讀」的結論，再用下圖驗證。</div>
  
 </header>
 
@@ -122,7 +122,7 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
 <section class="card" id="combined-stress-card" hidden>
  <div class="card-head">
   <div><h2>市場恐慌 × 金融壓力 × S&P 500｜五合一互動走勢</h2>
-  <div class="desc">五條走勢共用同一時間軸。四項壓力指標以截至當週的最近 520 筆週頻觀測百分位（0–100）呈現；S&P 500 使用右側點數軸。原始指標數值及計算不變。</div></div>
+  <div class="desc"><b>重點：四條壓力線有沒有一起衝高，股市有沒有跟著轉弱。</b>壓力指標用近十年百分位（0–100，越高越緊張，左軸）；S&amp;P 500 用點數（右軸）。只有一條衝高多半是短期緊張，四條同步衝高才是系統性壓力。</div></div>
   <div class="latest" id="combined-asof"></div>
  </div>
  <div class="legend" id="combined-legend"></div>
@@ -151,25 +151,26 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
 <section class="guide" id="beginner-reading-guide" aria-labelledby="beginner-guide-title">
  <div class="eyebrow" style="color:#9a7737">INVESTMENT READING GUIDE</div>
  <h2 id="beginner-guide-title">零金融背景也看得懂｜市場恐慌與金融壓力，這張圖怎麼讀？</h2>
- <p class="desc">先不用記英文縮寫。你可以把這張圖想成「市場壓力儀表板」：它不是預測明天股市漲跌，而是幫你觀察投資人是不是開始緊張、金融環境有沒有變得難借錢，以及股市價格是否也跟著轉弱。</p>
+ <p class="desc"><b>這張圖回答一個問題：市場只是緊張，還是金融體系真的在承受壓力？</b>它不預測明天漲跌，而是交叉確認三件事——投資人緊不緊張（VIX）、借錢難不難（金融狀況與信用子指數）、整體壓力高不高（金融壓力指數），最後對照股市價格（S&amp;P 500）有沒有真的轉弱。</p>
+ <p class="desc"><b>三步驟讀法：</b>① 先看 VIX 有沒有突然衝高；② 再看金融狀況與金融壓力指數有沒有跟著一起升高；③ 最後看 S&amp;P 500 是否跌破 13 週均線、離近期高點越來越遠。只有①動，多半是短期緊張；①②③一起動，才值得提高警覺。</p>
+ <p class="desc"><b>判讀尺（本頁規則）：</b>百分位 50 是近十年中位，80 以上是十年高壓區。金融狀況與金融壓力指數同時站上 80＝壓力同步升高，啟動防禦；兩者站上 70 且還在上升＝金融環境轉緊，降低追價；VIX 站上 75 且四週內跳升 10 個百分點以上、但其他指標沒跟上＝訊號分歧，先觀察；三項都在 60 以下＝相對平穩。</p>
  <div class="guide-grid">
-  <div class="guide-item"><strong>01｜VIX：市場是不是突然變得很緊張？</strong><p>想像大家擔心接下來一個月股市會大幅上下震盪，願意花更多錢買保護自己的工具。VIX 就是從標普 500 選擇權價格推算出來的「市場預期波動程度」。數字升高，通常表示市場預期未來波動變大、避險需求增加；不等於股市一定會下跌，也不是直接告訴你會跌幾%。</p></div>
-  <div class="guide-item"><strong>02｜金融狀況指數：企業和民眾借錢、融資順不順？</strong><p>把它想成金融市場的「通行難易度」。銀行貸款、信用市場、利差等金融條件愈緊，企業和家庭取得資金通常愈不容易。這項指數高於自己的歷史常態，代表金融環境相對緊；低於常態，代表相對寬鬆。它不是某一家銀行的貸款利率，也不是股市漲跌指標。</p></div>
-  <div class="guide-item"><strong>03｜信用子指數：借錢這件事，信用市場有沒有特別吃緊？</strong><p>它把焦點放在信用相關條件，例如企業與家庭借款成本、信用利差等。數字升高，代表信用環境相對過去更緊。要特別注意：它是上一項金融狀況指數的一部分，不是完全獨立的第二個證人；不能因為兩條線一起升高，就當成兩份毫無關聯的證據。</p></div>
-  <div class="guide-item"><strong>04｜金融壓力指數：整個金融市場的壓力有沒有升高？</strong><p>可以把它想成金融市場的「壓力總表」，觀察利率、信用市場、股市波動等多種資訊所反映的金融壓力。數字升高，代表金融壓力相對增加；數字降低，代表壓力相對緩和。它不是經濟衰退機率，也不能單獨證明金融危機即將發生。</p></div>
-  <div class="guide-item"><strong>05｜百分位：現在的壓力，在最近十年算高還是低？</strong><p>百分位不是原始指標的分數，而是把每項指標和它自己最近 520 筆有效週資料相比。520 週大約是十年。假設 VIX 顯示 80 百分位，意思是這次的數值高於（或等於）最近這段歷史中約 80% 的觀測。它不是「有 80% 機率會崩盤」。資料未累積滿 520 筆時，圖上會留白，不會用猜測補上。</p></div>
-  <div class="guide-item"><strong>06｜S&amp;P 500：市場價格有沒有真的轉弱？</strong><p>前四項指標告訴你金融壓力如何，這條線則讓你對照美國大型企業股市的實際收盤走勢。它使用真實日收盤點數，放在右側座標軸；四項壓力指標則使用左側百分位。兩邊單位不同，不能拿線條高度直接比較。這裡的價格指數不含股息，也不是即時報價。</p></div>
+  <div class="guide-item"><strong>01｜VIX：市場是不是突然變得很緊張？</strong><p>從 S&amp;P 500 選擇權價格推算的「市場預期波動」：大家越願意花錢買保護，VIX 越高。<b>留意：</b>幾週內快速衝高＝避險需求急增；但它不預測跌幅，也可能只是短期事件緊張。</p></div>
+  <div class="guide-item"><strong>02｜金融狀況指數：企業和民眾借錢、融資順不順？</strong><p>金融市場的「通行難易度」：銀行貸款、信用市場、利差等條件越緊，企業和家庭越難取得資金。<b>留意：</b>百分位站上 70 並持續上升，代表融資環境真的在收緊，不只是股市情緒。</p></div>
+  <div class="guide-item"><strong>03｜信用子指數：借錢這件事，信用市場有沒有特別吃緊？</strong><p>專看信用條件：借款成本、信用利差等。<b>留意：</b>它升高代表信用市場特別吃緊；但它是金融狀況指數的一部分，兩條一起升不算兩份獨立證據。</p></div>
+  <div class="guide-item"><strong>04｜金融壓力指數：整個金融市場的壓力有沒有升高？</strong><p>金融市場的「壓力總表」，綜合利率、信用、股市波動等資訊。<b>留意：</b>它跟金融狀況指數同時站上 80，是本頁「啟動防禦」的條件；單獨升高還不代表危機。</p></div>
+  <div class="guide-item"><strong>05｜百分位：現在的壓力，在最近十年算高還是低？</strong><p>把每項指標跟它自己最近 520 週（約十年）相比：80 百分位＝比過去十年約 80% 的時間都緊張。50 是中位、80 以上是高壓區。它不是「80% 機率崩盤」；資料未滿 520 週的期間圖上留白，不用猜測補。</p></div>
+  <div class="guide-item"><strong>06｜S&amp;P 500：市場價格有沒有真的轉弱？</strong><p>對照組：壓力升高時，股市價格有沒有真的轉弱。<b>留意：</b>跌破 13 週均線、離近期高點越來越遠，代表價格趨勢跟壓力訊號一致。右軸是點數、左軸是百分位，高度不能直接比；不含股息，非即時報價。</p></div>
  </div>
- <div class="guide-item" style="margin-top:10px"><strong>07｜五條線放在一起，要怎麼看？</strong><p>先看 VIX 是否突然升高，再看金融狀況指數與金融壓力指數有沒有一起升高，最後對照 S&amp;P 500 是否跌破 13 週均線、距離近期高點是否擴大。若只有 VIX 升高，可能只是市場短期緊張；若整體金融壓力也同步升高，且股市趨勢轉弱，就值得提高警覺。這是交叉確認，不是單一訊號的買賣指令。</p></div>
- <div class="guide-item" style="margin-top:10px"><strong>08｜歷史事件和跌幅標記，分別代表什麼？</strong><p>灰色區帶表示某個重大事件發生或影響的日期範圍；跌幅標籤則是標普 500 從一段行情高點到後續低點的最大跌幅。兩者是不同資料：事件和跌幅時間重疊，不代表事件必然造成全部跌幅。你可以勾選或取消事件與回檔，觀察不同時期的市場反應。</p></div>
- <div class="guide-caution"><strong>請記住：</strong>百分位只表示相對於該指標自身近期歷史的位置，不代表四項指標原始幅度相同；信用子指數與金融狀況指數有重疊，不能重複當成獨立證據；VIX 的長期資料需留意 2003 年前後的方法變化。圖上的風險門檻與策略是本頁公開的觀察規則，不是官方評級，也不是保證有效的預測模型。請把它當成風險檢查表，而不是自動替你下單的答案。</div>
+ <div class="guide-item" style="margin-top:10px"><strong>07｜三種情境對照</strong><p><b>只有 VIX 衝高、其他沒跟上</b>：多半是短期事件緊張，先觀察不急著動作。<b>金融狀況與金融壓力同步站上 70–80、S&amp;P 500 趨勢轉弱</b>：壓力從情緒擴散到融資環境，提高警覺、降低追價。<b>四條一起衝上高壓區</b>：系統性壓力，依上方判讀啟動防禦。這是交叉確認，不是單一訊號的買賣指令。</p></div>
+ <div class="guide-item" style="margin-top:10px"><strong>08｜歷史事件和跌幅標記</strong><p>灰色區帶是重大事件的影響期間；跌幅標籤是 S&amp;P 500 從波段高點到低點的最大跌幅。兩者時間重疊不代表事件造成全部跌幅——它們是讓你對照「當時壓力線怎麼反應」的背景，不是因果證明。可勾選開關分別顯示。</p></div>
+ <div class="guide-caution"><strong>請記住：</strong>百分位只表示跟自己過去十年比的位置，四條線同高不代表原始幅度相同；信用子指數是金融狀況指數的一部分，不要重複計算。門檻與策略是本頁公開的觀察規則，不是官方評級——把它當風險檢查表，不是自動下單的答案。</div>
 </section>
 <div class="notegrid">
  <div class="note"><strong>VIX 方法學提醒</strong>2003 年前後存在方法學變化，長期比較需留意結構性斷點。</div>
- <div class="note"><strong>避免重複計算</strong>NFCI Credit（金融狀況信用子指數）是 NFCI 的信用子指標，不應當成與 NFCI 完全獨立的風險來源。</div>
  <div class="note"><strong>資料處理原則</strong>保留原始缺值與各系列原生日期，不做插值、補值、前值填補或頻率重採樣。</div>
 </div>
-<details class="method-details" id="percentile-reading"><summary>百分位讀法與投資判讀限制 <span>點此展開</span></summary><div class="method-details-content"><div class="desc">四項壓力指標以各自近 520 週有效觀測計算百分位，50 約為自身歷史中位數，80 代表高於約 80% 的歷史觀測。不同指標的百分位只比較各自歷史相對位置，不代表原始幅度相同；NFCI Credit 為 NFCI 子指標，不作獨立壓力確認。買賣建議依本頁列明的風險門檻與 S&amp;P 500 趨勢共同判斷，不因單一指標直接全數清倉。</div></div></details>
+<details class="method-details" id="percentile-reading"><summary>百分位讀法與投資判讀限制 <span>點此展開</span></summary><div class="method-details-content"><div class="desc">百分位以各指標近 520 週有效觀測計算，只用當週以前的資料，不使用未來資料；樣本不足期間留白。判讀門檻見上方「判讀尺」；買賣建議依門檻與 S&amp;P 500 趨勢共同判斷，不因單一指標直接全數清倉。</div></div></details>
 <footer id="data-provenance"><strong>資料來源與資料說明</strong><br>金融壓力序列：VIXCLS 來源為 Chicago Board Options Exchange（經 FRED / ALFRED）；NFCI 與 NFCICREDIT 來源為 Federal Reserve Bank of Chicago（經 FRED / ALFRED）；STLFSI4 來源為 Federal Reserve Bank of St. Louis（經 FRED / ALFRED）。各系列保留原生頻率、日期與缺值，不插值、不前值填補。NFCICREDIT 為 NFCI 子指標，不視為獨立第二訊號。各系列資料來源與版本資訊依原始資料頁標示。<br>S&amp;P 500 日收盤價共 24,839 筆，1927-12-30 至 2026-11-18。1927-12-30 至 1993-12-30 使用固定版本 FJA 歷史檔；該專案 README 指出原始資料來自 Yahoo Finance。1993-12-31 至 2026-11-10 使用先前驗證的近期 compact snapshot；2026-11-11 至 2026-11-18 追加六筆 Yahoo Finance ^GSPC 歷史資料頁的每日 Close，來源、查核時間與 SHA-256 保存在 Manifest 的增量帳來源紀錄。1993-12-31 邊界重疊差異為 0；不插值、不前值填補。FJA 專案與其上游資料分別標示來源。<a href="https://github.com/fja05680/dow-sp500-100-years" target="_blank" rel="noopener">FJA 歷史資料與來源說明</a>。價格指數不含股息，非即時報價。<br>本頁使用 FRED® / ALFRED 資料，但不代表 Federal Reserve Bank of St. Louis 背書或認證。完整資料版本、雜湊、Vintage 覆蓋與來源資訊見 <a href="../../data/tac-chart3/manifest.json">Chart 3 data manifest</a>。判讀參考：<a href="https://www.stlouisfed.org/publications/page-one-economics/2020/09/15/measuring-financial-and-economic-risk-with-fred" target="_blank" rel="noopener">St. Louis Fed：VIX 與金融風險</a>、<a href="https://www.chicagofed.org/publications/chicago-fed-letter/2017/386" target="_blank" rel="noopener">Chicago Fed：NFCI 解讀</a>、<a href="https://www.stlouisfed.org/on-the-economy/2014/june/what-is-the-st-louis-fed-financial-stress-index" target="_blank" rel="noopener">St. Louis Fed：STLFSI 解讀</a>。Release date 未由 observations endpoint 提供時維持空白，不以觀測日期代替發布日期。</footer>
 </main>
 <script>
