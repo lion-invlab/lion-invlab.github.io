@@ -29,8 +29,8 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
 <header>
  <div class="eyebrow">TAC INVESTMENT RISK MONITOR</div>
  <h1>美股市場空頭部位與價格背離監控</h1>
- <div class="sub">以 SPY 空頭未平倉比例搭配每股 NAV 走勢，觀察空頭部位變化是否與價格方向一致，辨識市場避險需求、部位回補與潛在價格背離。</div>
- <div class="meta"><span class="pill">空單資料：ChartMill</span><span class="pill">分母：State Street 同日 Shares Outstanding</span><span class="pill">NAV：月度取樣</span></div>
+ <div class="sub"><b>重點：空頭是在加碼看空，還是在回補？</b>把 SPY 空頭部位比例（紅線）和價格（藍線）放在一起看：兩者同向是趨勢確認，背離時要留意軋空或避險需求變化。空頭比例包含避險與套利部位，不是純粹的看空情緒。</div>
+ <div class="meta"><span class="pill">判讀尺：近九年中位約 15%</span><span class="pill">10% 以下＝歷史低檔</span><span class="pill">17% 以上＝偏高</span><span class="pill">20% 以上＝極端</span></div>
 </header>
 <section class="kpis">
  <div class="kpi"><div class="kpi-label">最新空頭未平倉比例</div><div class="kpi-value" id="latestRatio">—</div><div class="kpi-foot" id="latestRatioDate">—</div></div>
@@ -38,7 +38,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <div class="kpi"><div class="kpi-label">有效空單比例觀測</div><div class="kpi-value" id="validCount">—</div><div class="kpi-foot">共 210 筆歷史觀測；1 筆缺少同日分母</div></div>
 </section>
 <section class="card">
- <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc">左軸：空頭未平倉比例（%）｜右軸：SPY 每股淨值 NAV（美元）｜共用日期軸</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
+ <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc"><b>重點：紅線方向跟藍線一不一致。</b>紅線是空頭比例（左軸），藍線是 SPY 價格（右軸）；最新比例約 9.4%（2026/11 結算），落在近九年約第 6 百分位，屬歷史低檔——空頭部位目前偏輕。</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
  <div class="controls" aria-label="時間範圍">
   <button data-range="1">近 1 年</button><button data-range="3">近 3 年</button><button data-range="5">近 5 年</button><button data-range="all" class="active">完整期間</button>
  </div>
@@ -47,7 +47,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
 </section>
 <section class="card" style="margin-top:15px">
  <h2>判讀方式｜空頭部位 × SPY 價格</h2>
- <div class="desc" style="margin:6px 0 13px">先看空頭比例的方向與變化速度，再對照 SPY NAV 的方向；重點在兩者是否同步或背離，不以單一比例值直接預測漲跌。</div>
+ <div class="desc" style="margin:6px 0 13px"><b>三步驟：</b>① 先看空頭比例落在歷史哪個位置（10% 以下低檔、15% 左右中位、17% 以上偏高）；② 再看最近幾筆是連續上升、連續下降還是單期跳動；③ 對照價格方向，判斷同步還是背離。比例高低本身不預測漲跌，方向和背離才是訊號。</div>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
   <div style="padding:13px;border:1px solid var(--line);border-radius:10px"><strong>① 空頭比例上升＋NAV 下跌</strong><p class="desc">空頭部位增加與價格走弱同時出現，可能反映避險需求升高或看空部位累積；留意市場壓力是否延續。</p></div>
   <div style="padding:13px;border:1px solid var(--line);border-radius:10px"><strong>② 空頭比例下降＋NAV 上漲</strong><p class="desc">空頭部位減少與價格走強並行，可能代表空頭回補或避險需求降溫；仍需確認是否有其他資金流因素。</p></div>
