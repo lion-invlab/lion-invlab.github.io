@@ -2,6 +2,7 @@
 """Verify the published special-reports index matches generator ordering."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,11 +37,12 @@ class ArticleTitles(HTMLParser):
 
 def main():
     module = runpy.run_path(str(ROOT / "scripts" / "build-special-reports-index.py"))
-    expected = [item[1] for item in module["load_articles"]()]
     html = (ROOT / "special-reports.html").read_text(encoding="utf-8")
     if html.count(START) != 1 or html.count(END) != 1:
         raise SystemExit("Special reports article markers are missing or duplicated.")
     region = html.split(START, 1)[1].split(END, 1)[0]
+    existing_hrefs = re.findall(r'<a class="read-link" href="([^"]+)"', region)
+    expected = [item[1] for item in module["load_articles"](existing_hrefs)]
     parser = ArticleTitles()
     parser.feed(region)
     if parser.titles != expected:
