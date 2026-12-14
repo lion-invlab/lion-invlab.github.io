@@ -36,7 +36,7 @@ class ArticleTitles(HTMLParser):
 
 def main():
     module = runpy.run_path(str(ROOT / "scripts" / "build-special-reports-index.py"))
-    expected = [item[1] for item in module["load_articles"]()]
+    expected = [item[1] for item in module["load_articles"]([])]
     html = (ROOT / "special-reports.html").read_text(encoding="utf-8")
     if html.count(START) != 1 or html.count(END) != 1:
         raise SystemExit("Special reports article markers are missing or duplicated.")
@@ -49,6 +49,7 @@ def main():
         "看懂股價圖表：從零認識技術分析",
         "K 線型態與市場心理（上）：單根 K 線與雙 K 組合",
         "K 線型態與市場心理（下）：反轉、整理與突破",
+        "成交量與價量關係實戰：用量能確認趨勢、突破與背離",
         "綜合基本面投資判讀：從企業體質到合理估值",
     ]
     missing = [title for title in required if title not in parser.titles]
