@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - research/us-mmf-chart-20261116
+      - research/us-mmf-chart-20261214
     paths:
       - "research/us-mmf-chart/chart-preview.html"
       - "research/us-mmf-chart/README.md"
@@ -33,7 +33,7 @@ jobs:
       - name: Checkout research branch
         uses: actions/checkout@v4
         with:
-          ref: research/us-mmf-chart-20261116
+          ref: research/us-mmf-chart-20261214
 
       - name: Set up Python
         uses: actions/setup-python@v5

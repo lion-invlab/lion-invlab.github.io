@@ -1,13 +1,18 @@
 name: U.S. MMF Public Data QA
+# Rebased onto current Main on 2026-12-14; research-only writes remain on this branch.
+# ICI weekly source uses the official XLS export; xlrd is installed before parsing.
 
 on:
   push:
     branches:
-      - research/us-mmf-chart-20261116
+      - research/us-mmf-chart-20261214
     paths:
       - "scripts/us_mmf/**"
       - "data/us-mmf/**"
       - ".github/workflows/us-mmf-public-data-qa.yml"
+  schedule:
+    # Friday 08:30 Asia/Taipei; ICI weekly data is normally posted Thursday U.S. afternoon.
+    - cron: '30 0 * * 5'
   workflow_dispatch:
 
 permissions:
@@ -24,18 +29,24 @@ jobs:
       - name: Checkout research branch
         uses: actions/checkout@v4
         with:
-          ref: research/us-mmf-chart-20261116
+          ref: research/us-mmf-chart-20261214
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Install ICI XLS reader
+        run: python -m pip install xlrd==2.0.1
+
       - name: Compile data scripts
-        run: python -m py_compile scripts/us_mmf/update_public_data.py scripts/us_mmf/test_fed_aum_data.py scripts/us_mmf/test_fund_type_breakdown.py scripts/us_mmf/test_mmf_transactions.py scripts/us_mmf/test_efa_holdings.py scripts/us_mmf/test_ofr_portfolio.py scripts/us_mmf/normalize_ofr_repo_dimensions.py scripts/us_mmf/test_ofr_repo_dimensions.py
+        run: python -m py_compile scripts/us_mmf/update_public_data.py scripts/us_mmf/test_fed_aum_data.py scripts/us_mmf/test_fund_type_breakdown.py scripts/us_mmf/test_mmf_transactions.py scripts/us_mmf/test_efa_holdings.py scripts/us_mmf/test_ofr_portfolio.py scripts/us_mmf/normalize_ofr_repo_dimensions.py scripts/us_mmf/test_ofr_repo_dimensions.py scripts/us_mmf/test_ici_weekly_mmf.py
 
       - name: Download free public source snapshots
         run: python scripts/us_mmf/update_public_data.py
+
+      - name: Validate ICI latest weekly MMF asset snapshot
+        run: python scripts/us_mmf/test_ici_weekly_mmf.py data/us-mmf/ici_weekly_mmf_latest.csv
 
       - name: Validate Fed Z.1 quarterly AUM snapshot
         run: python scripts/us_mmf/test_fed_aum_data.py data/us-mmf/fed_mmmffaq027s_latest.csv
@@ -62,11 +73,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/us-mmf/fed_mmmffaq027s_latest.csv data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv data/us-mmf/fed_mmf_transactions_latest.csv data/us-mmf/fed_mmf_holdings_by_type_latest.csv data/us-mmf/fed_mmf_ofr_portfolio_latest.csv data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv data/us-mmf/latest_manifest.json
+          git add data/us-mmf/fed_mmmffaq027s_latest.csv data/us-mmf/fed_mmf_aum_by_fund_type_latest.csv data/us-mmf/fed_mmf_transactions_latest.csv data/us-mmf/fed_mmf_holdings_by_type_latest.csv data/us-mmf/fed_mmf_ofr_portfolio_latest.csv data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv data/us-mmf/ici_weekly_mmf_latest.csv data/us-mmf/latest_manifest.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh U.S. MMF public data snapshots"
-            git pull --rebase origin research/us-mmf-chart-20261116
-            git push origin HEAD:research/us-mmf-chart-20261116
+            git pull --rebase origin research/us-mmf-chart-20261214
+            git push origin HEAD:research/us-mmf-chart-20261214
           fi
 
       - name: Upload immutable raw source snapshots and manifest
@@ -82,5 +93,6 @@ jobs:
             data/us-mmf/fed_mmf_holdings_by_type_latest.csv
             data/us-mmf/fed_mmf_ofr_portfolio_latest.csv
             data/us-mmf/fed_mmf_ofr_repo_dimensions_latest.csv
+            data/us-mmf/ici_weekly_mmf_latest.csv
           if-no-files-found: error
           retention-days: 90
