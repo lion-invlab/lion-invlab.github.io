@@ -1,0 +1,17 @@
+{
+  "META-2023-dry-consolidation.csv": "d70f58049977d4c50bfb0cfbaf3a83d10567a1e82ac933d3e8420fe7eefd9bbd",
+  "MSFT-2023-low-volume-breakout.csv": "e29a89d41f2812ad676710c5559053b4004b994c9a7aa38b8373d103a0722b5d",
+  "PLTR-2024-volume-breakout.csv": "2fb97e22854c10a510d86baa2e40420a633a24030c36bdf6aee8982646111ab8",
+  "QQQ-2021-distribution-divergence.csv": "254a27b27ec2b1e1bfa398dcab6551abb3250671d1d3d28e69f93d6fc3fb0f12",
+  "SMCI-2024-exhaustion-volume.csv": "01b7eaba2408e4c8fcf5ef247875c13fe8d52ad8ba63fc0ef081c77ee6660d1a",
+  "SPY-2022-selling-climax.csv": "81e16c4e7d1c04ef1eabb1f547828565a79b2770725e93fdfe5f165614259959",
+  "TSLA-2020-climax-churn.csv": "bc3b8dbf3dc548f375adb33bd0902f0c5d31a0a091f6bcae6e1387306f66ee96",
+  "TSLA-2020-index-inclusion-volume.csv": "fa2fe1aadfb18ffac8de24f59f91d3598996fdf1342fa4493a6fd2cc542f36d5",
+  "raw-META-2021-2023-yahoo.csv": "07ccd13d6f4a0ef97a3c32d54c7c7e4f924acbc2f982bb33067748383c84f419",
+  "raw-MSFT-2022-2024-yahoo.csv": "b08ca4a5dbaded49ad6788096d0ae15f0dd4f9e662d02c79e9b8fd27c66d6c5b",
+  "raw-PLTR-2023-2025-yahoo.csv": "34665fd8269594285a635d1b7d0b318ba229231f365e94fd59cb79e39328190e",
+  "raw-QQQ-2020-2023-yahoo.csv": "6b1b1e1207a4bd2f3582b2656d56e9e9d0e48f8521cbe292d43c872aad42ab79",
+  "raw-SMCI-2023-2024-yahoo.csv": "a15b2689a5f64e03a245496abee69928453fbd402da6d41555946027db87dafb",
+  "raw-SPY-2020-2023-yahoo.csv": "24e39cb1971ffdec9ac6dbd23c11da5ac2968d936ce72fa024d6a31b355cf908",
+  "raw-TSLA-2019-2021-yahoo.csv": "c61d7b973adf021536665b4a4ddcb8f2847140e5f5a680fedde5ed2283c807ed"
+}
