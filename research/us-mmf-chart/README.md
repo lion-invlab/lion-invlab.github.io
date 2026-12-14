@@ -1,5 +1,9 @@
 # U.S. Money Market Funds — Research Workstream
 
+> **Current implementation status (2026-12-14):** The interactive research chart is implemented in `chart-preview.html` and the offline standalone version is implemented in `chart-preview-standalone.html`. Both are synchronized to the same six normalized datasets. MMF public-data QA (Run 49180453603) and desktop/mobile browser QA (Run 49180440428) passed. The latest verified source coverage is: Fed Z.1 AUM and fund-type split through 2026 Q3; Fed transactions through 2026 Q3; EFA holdings through 2026-07-31; OFR broad portfolio and repo collateral/tenor through 2026-10-31; OFR repo counterparty common coverage through 2026-09-30. ICI weekly data remains the last verified report week 2026-12-09 because the official ICI XLS endpoint returned HTTP 403; the chart labels this limitation and does not present the snapshot as newer.
+>
+> **Publication boundary:** This is a research-branch deliverable only. PR #436 is open and mergeable but not merged. No formal homepage or production index has been changed. The older research notes below contain historical checkpoints and should not override the current manifest at `data/us-mmf/latest_manifest.json`.
+
 Status: source validation and data architecture. No production chart, no homepage/index changes, and no main-branch writes.
 
 ## Scope
