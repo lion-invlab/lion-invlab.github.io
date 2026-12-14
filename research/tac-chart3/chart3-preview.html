@@ -428,42 +428,42 @@ function renderDailyRiskBrief(byId,weekly,generatedAt,sp500Snapshot){
   document.getElementById('risk-scale-caption').textContent='資料不足：四項指標需全部具備有效百分位，才顯示定位';
  }
  const trend='S&P 500 日線快照截至 '+sp500Snapshot.date+'：收盤 '+fmt(last)+'；13 週報酬 '+ret13.toFixed(2)+'%；252 交易日高點 '+fmt(sp500Snapshot.high252)+'，距高點回檔 '+dd13.toFixed(2)+'%；收盤'+(above13?'高於':'低於')+' 13 週均線（'+fmt(sp500Snapshot.ma13)+'），'+(last>=sp500Snapshot.ma26?'高於':'低於')+' 26 週均線（'+fmt(sp500Snapshot.ma26)+'）。';
- const thesis=enough?'VIX '+fmtP(val('VIXCLS'))+'（四週 '+fmtDelta(m.VIXCLS.delta)+'）；NFCI '+fmtP(val('NFCI'))+'、STLFSI4 '+fmtP(val('STLFSI4'))+'。'+(systemic?'兩項整體金融壓力指標均達 80 百分位以上，防禦優先。':vixSpike?'VIX 已升至高檔，但 NFCI／STLFSI4 尚未同時達 80 百分位；不因避險需求單獨清倉，新增資金改採分批與回檔進場。':financialTight?'金融環境與壓力指標已轉緊；停止追價，等待市場回檔與指標降溫再提高曝險。':calm?'三項主要風險指標均低於 60 百分位且近期未明顯升高；可按計畫分批投入，仍不一次押滿。':'目前未達系統性壓力門檻；維持核心部位，新增資金分批部署，等待價格與金融壓力訊號進一步確認。'):'部分壓力指標尚無足夠有效觀測，暫不生成完整風險結論，避免以缺值推測。';
+ const thesis=enough?(systemic?'金融狀況與金融壓力同時站上十年高壓區（80 百分位以上）——這不是單純的市場緊張，是融資環境真的在收緊，防禦優先。':vixSpike?'VIX 衝高代表避險需求急增，但金融狀況與壓力指標還沒跟上——目前是情緒緊張，不是系統性壓力，不用被嚇到清倉。':financialTight?'金融環境開始轉緊，壓力還沒到系統性等級——現在的重點是停止追價，並先想好再惡化時怎麼減碼。':calm?'三項壓力指標都在十年中段以下、近期也沒升溫——金融環境平穩，照原定計畫投入即可，不需要等回檔。':'壓力指標位置分歧，沒有一邊占上風——維持核心部位，新資金分批，等待訊號明朗。'):'部分壓力指標尚無足夠有效觀測，暫不生成完整風險結論，避免以缺值推測。';
  document.getElementById('risk-thesis').textContent=thesis;
  document.getElementById('sp500-return').textContent='13 週 '+(ret13>0?'+':'')+ret13.toFixed(2)+'%｜收盤 '+fmt(last);
  document.getElementById('sp500-detail').textContent=trend+'（依 '+sp500Snapshot.observations.toLocaleString('en-US')+' 筆真實交易日收盤價計算；非即時報價。）';
  let eqTitle,eqDetail,defTitle,defDetail,triggers=[];
  if(systemic){
-  eqTitle=systemicExtreme?'分批減碼現有股票部位 30–50%':'分批減碼現有股票部位 20–30%';
-  eqDetail='分 2–3 次執行，不一次清倉；優先減少高波動、槓桿與單一產業集中部位。若 S&P 500 仍在 13 週均線下方，暫停新增股票資金。';
-  defTitle='提高防禦，保留現金';
-  defDetail='債券以高品質、投資級為主；減少高收益債與長久期集中風險。減碼所得先留現金，待 NFCI 與 STLFSI4 回落且價格重新站回 13 週均線，再分批部署。';
+  eqTitle=systemicExtreme?'分批減碼 30–50%，先降風險再說':'分批減碼 20–30%';
+  eqDetail='分 2–3 次賣，不一次清倉。先砍高波動、槓桿和單一產業過度集中的部位，核心持股最後動。S&P 500 還在 13 週均線下方時，不要新增股票資金。';
+  defTitle='減碼的錢先留現金';
+  defDetail='不要急著把減碼的錢塞進債券。高收益債在這種環境跟股票一起跌，避不開；要放就放高品質投資級債，或乾脆留現金。等金融壓力指標回落、價格站回 13 週均線，再分批買回。';
  }else if(vixSpike){
-  eqTitle='核心持股續抱；新增資金等回檔分批進場';
-  eqDetail='不追高、不因 VIX 單獨急升而全面出場。新增資金分 3 批：S&P 500 自近期高點回落 3–5% 投入第一批、回落 5–8% 投入第二批；第三批待價格止跌並重新站回 13 週均線。';
-  defTitle='維持防禦部位，不急著大幅轉倉';
-  defDetail='保留原有高品質債券配置與約 10–20% 可動用現金作為機動資金；避免為短期波動追買高收益債或一次性大幅提高現金。';
+  eqTitle='不賣、不追：續抱核心，新錢等回檔';
+  eqDetail='VIX 單獨衝高通常是短期事件，歷史上多半自己退燒，為它清倉常常賣在低點。新資金分 3 批等回檔：自高點回落 3–5% 進第一批、5–8% 進第二批，第三批等價格止跌站回 13 週均線。';
+  defTitle='防禦部位不用動';
+  defDetail='原本的債券和現金配置維持就好。不要因為幾天波動就大幅轉倉，也不要追買高收益債——那是在壓力還沒確認前先付了成本。';
  }else if(financialTight){
-  eqTitle='續抱核心；暫停追價，回檔後再分批';
-  eqDetail='新增資金先等待 3–5% 回檔，分 2–3 批投入；若 NFCI 與 STLFSI4 同時升至 80 百分位以上，且 S&P 500 跌破 13 週均線，先減碼現有股票部位 10–20%。';
-  defTitle='略提高防禦，保留 10–20% 機動現金';
-  defDetail='債券以高品質、投資級為核心；避免集中高收益債。若金融壓力指標連續回落，再逐步恢復原定風險配置。';
+  eqTitle='續抱，但停止追價';
+  eqDetail='金融環境轉緊時追價的勝率最差。新資金等 3–5% 回檔再分批；同時先訂好減碼線：金融狀況與壓力同時站上 80、且 S&P 500 跌破 13 週均線，就先減 10–20%，不要到時候才猶豫。';
+  defTitle='現金水位先拉起來';
+  defDetail='新資金先留現金，不要急著投入；債券只留高品質投資級。若壓力指標連續幾週回落，再逐步恢復原定配置。';
  }else if(calm){
-  eqTitle='核心持股續抱；新增資金分批等回檔';
-  eqDetail='不一次重押。新增資金分 3 批：先保留至少 2/3，待 S&P 500 自近期高點回落 3–5% 且收盤止跌後投入第一批；其餘批次等待更深回檔或趨勢重新確認。';
-  defTitle='維持原定債券配置，現金保留彈性';
-  defDetail='債券以投資級及符合期限需求的部位為主；保留約 10–20% 可動用現金，避免在低波動時把資金一次投入。';
+  eqTitle='照計畫投入，不用等回檔';
+  eqDetail='金融環境平穩時等回檔，常常等到的是更高價格。新資金照原定節奏分批投入即可，不需要預留大半等下跌；唯一的紀律是分批，不要一次押滿。';
+  defTitle='債券現金照原配置';
+  defDetail='維持原定股債比例，定期再平衡就好。低波動不是加槓桿的理由，現金留到能應付生活需求的水位即可。';
  }else{
-  eqTitle='核心持股續抱；新資金先不追價';
-  eqDetail='待 S&P 500 自近期高點回落 3–5% 且收盤止跌，再分 2–3 批進場；若跌破 13 週均線，延後加碼，等重新站回後再執行。目前收盤'+(above13?'高於':'低於')+'13 週均線；依實際收盤價與回檔條件判讀，不以視覺曲線估算。';
-  defTitle='維持防禦配置與 10–20% 機動現金';
-  defDetail='保留高品質債券作為組合穩定器；現金用於回檔時分批投入，不因單一指標變化全面轉為現金。';
+  eqTitle='續抱核心，新錢分批不追價';
+  eqDetail='訊號分歧時最忌諱大動作。新資金等回落 3–5% 且止跌再分批；跌破 13 週均線就延後，站回再說。目前收盤'+(above13?'高於':'低於')+' 13 週均線。';
+  defTitle='防禦配置維持，留一點機動現金';
+  defDetail='高品質債券當穩定器，現金留給回檔分批用。單一指標變化不值得全面轉現金。';
  }
  document.getElementById('equity-decision').textContent=eqTitle;document.getElementById('equity-detail').textContent=eqDetail;
  document.getElementById('defensive-decision').textContent=defTitle;document.getElementById('defensive-detail').textContent=defDetail;
- triggers.push('加碼：S&P 500 自近期高點回落 3–5% 且收盤止跌時，投入預定新資金的第一批；若跌破 13 週均線，等重新站回後再加碼。以已載入的真實日線收盤價及均線判定是否觸發。');
- triggers.push('減碼：NFCI 與 STLFSI4 同時達 80 百分位以上且仍上升，並伴隨 S&P 500 跌破 13 週均線，分批減少現有股票部位 10–20%；若 VIX、NFCI、STLFSI4 同時達 90 百分位且價格跌破 26 週均線，再評估擴大防禦。');
- triggers.push('全面清倉：不由單一指標或單週急跌觸發；本判讀框架不自動建議全部賣出，須另行評估投資期限、現金需求與投資組合承受能力。');
+ triggers.push('加碼：S&P 500 自高點回落 3–5% 且止跌，投入新資金第一批；跌破 13 週均線就等站回再加。');
+ triggers.push('減碼：金融狀況與金融壓力同時站上 80 且還在上升、S&P 500 又跌破 13 週均線，先減 10–20%；三項同時站上 90 且跌破 26 週均線，擴大防禦。');
+ triggers.push('不清倉：單一指標或單週急跌不觸發全面賣出。要不要清倉看你的投資期限和現金需求，不看這張圖。');
  document.getElementById('decision-triggers').innerHTML=triggers.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('daily-risk-brief').hidden=false;
 }
