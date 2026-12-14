@@ -44,8 +44,9 @@ with sync_playwright() as p:
             record("quiz_correct_answer_feedback", "答對" in q.locator(".feedback").inner_text(),q.locator(".feedback").inner_text())
             record("quiz_explanation_shown",q.locator(".answer").is_visible())
             record("quiz_answers_disabled_after_selection",all(q.locator("button").nth(i).is_disabled() for i in range(3)))
+            correct_options = [1, 1, 2, 0, 2]
             for i in range(1,5):
-                quizzes.nth(i).locator("button").first.click()
+                quizzes.nth(i).locator("button").nth(correct_options[i]).click()
             record("quiz_score_updates",page.locator("#score").inner_text()=="目前得分：5／5",page.locator("#score").inner_text())
             page.screenshot(path=str(OUT/"lesson-03-desktop-quiz.png"),full_page=True)
         overflow=page.evaluate("({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})")
