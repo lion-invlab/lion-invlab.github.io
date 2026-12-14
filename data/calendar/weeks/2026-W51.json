@@ -32,7 +32,8 @@
           "observed_at": "2026-12-15T04:31:36+08:00",
           "notes": "官方12月Tankan：大型製造業DI 27（9月24；市場共識26），大型非製造業36（9月35）；大型製造業未來三個月預測23。",
           "secondary_refs": [
-            "https://www.boj.or.jp/en/about/calendar/index.htm"
+            "https://www.boj.or.jp/en/about/calendar/index.htm",
+            "https://www.japantimes.co.jp/business/2026/12/14/economy/boj-tankan-december/"
           ]
         },
         "previous_applicable": true,
@@ -2731,15 +2732,14 @@
       "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
       "https://www.reuters.com/markets/asia/indonesia-central-bank-expects-keep-benchmark-rate-6-2027-governor-says-2026-11-25/",
       "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm",
-      "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
       "https://www.stlouisfed.org/from-the-president/remarks",
       "https://www.newyorkfed.org/press",
       "https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2612.pdf",
-      "https://www.meti.go.jp/statistics/tyo/iip/index.html",
       "https://www.investing.com/economic-calendar/produo-industrial-159",
       "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm",
       "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214b-eng.htm",
-      "https://www.stlouisfed.org/from-the-president/remarks/2026/cnbc-interview-dec-14-2026"
+      "https://www.stlouisfed.org/from-the-president/remarks/2026/cnbc-interview-dec-14-2026",
+      "https://www.japantimes.co.jp/business/2026/12/14/economy/boj-tankan-december/"
     ],
     "pending": [
       "印尼 BI-Rate：官方確認 12/15–16 RDG，第二天決策；公告精確時間未列，維持 time_known=false。6.00% 年底利率為央行年度假設，不作會議 forecast。",
