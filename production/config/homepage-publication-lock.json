@@ -1,24 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-14",
+  "report_date": "2026-12-15",
   "timezone": "Asia/Taipei",
-  "run_id": "TAC-2026-12-14-48876315935",
-  "preview_path": "preview/main/2026-12-14-review-muse.html",
-  "preview_git_blob_sha": "c6809b8f102f4815d0db64a47a792428818d7306",
+  "preview_path": "preview/main/2026-12-15-review-muse.html",
+  "preview_git_blob_sha": "dee469df77eadcd6d46a050e37c7e374bb99fe48",
   "index_path": "index.html",
-  "index_git_blob_sha": "29f9a40235780d6f4d073db3e2e5da74c9cd9846",
-  "commit_marker": "[publish-tac-report:2026-12-14]",
+  "index_git_blob_sha": "eb278fd1b0e98ab01b9d7a90553b601dc31c9d36",
+  "commit_marker": "[publish-tac-report:2026-12-15]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-12",
-    "evidence": "User explicitly instructed at 2026-12-12 08:01 Asia/Taipei: 「可以成為正式版了」, authorizing publication of the current 12/14 MUSE review version (preview blob 9a71bdd6, including the Fed weekly agenda and its overlap CSS fix)."
+    "approved_at": "2026-12-15",
+    "evidence": "User explicitly approved at 2026-12-15 06:16 Asia/Taipei: 「這版可以，發布到首頁成為正式版」, authorizing publication of the 12/15 MUSE review version (preview blob dee469df, including the 樞紐→多空分水嶺 wording change)."
   },
   "prior_homepage": {
-    "report_date": "2026-12-11",
-    "git_blob_sha": "918547d75605d8ab50c9e3a1520c91aac63ef5b0",
-    "archived_path": "history/index_2026-12-11.html",
+    "report_date": "2026-12-14",
+    "git_blob_sha": "29f9a40235780d6f4d073db3e2e5da74c9cd9846",
+    "archived_path": "history/index_2026-12-14.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-14-review-muse.html (MUSE review version, blob 9a71bdd6) using the established homepage publication transformation: the Monday header status label alone is changed from 週一審核版 to 週一正式版 (one occurrence). The semantic DOM was compared against the source preview with only this status-label change. The prior 2026-12-11 homepage is already archived at history/index_2026-12-11.html and matches its prior homepage blob. The formal 12/14 pipeline run TAC-2026-12-14-48876315935 produced Stage 1 only and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. The header badge wording Main 審核版｜正式首頁尚未更新 remains as in prior formal versions (template-baked; owner is aware). Correction 2026-12-12 (user approved option A at 16:13 Asia/Taipei, 「A：補進首頁，行程區含媒體訪談」): a fifth Fed agenda event was added by direct edit to index.html, history/index_2026-12-14.html and the preview — St. Louis Fed President Musalem CNBC interview, 2026-12-14 21:30 Taipei, listed first; nothing else changed. Fed agenda scope henceforth includes media interviews. Correction 2026-12-13 (user requested at 06:10 Asia/Taipei: 「早報首頁的總結可以參考一下別人的總結 再重新撰寫一次嗎」): the bluf summary was rewritten by direct edit in index.html, history/index_2026-12-14.html and the preview, incorporating themes from an external summary supplied by the user (weak technical rebound / hedge reduction rather than rebuilt long positions, year-end thin liquidity, and tactical positioning until the hiking cycle nears its end); nothing else changed."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-15-review-muse.html (MUSE review version, blob dee469df) using the established homepage publication transformation: the weekday header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence); nothing else changed. history/index_2026-12-15.html is identical to the published homepage. The prior 2026-12-14 homepage is already archived at history/index_2026-12-14.html. The formal 12/15 pipeline produced no Run and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. Wording note: per owner decision 2026-12-15, the key-level pivot is called 多空分水嶺 throughout."
 }
