@@ -22,7 +22,7 @@ data_path = ROOT / "data" / "tac-chart1" / "chart1_quarterly.json"
 data = json.loads(data_path.read_text(encoding="utf-8"))
 if data.get("schema_version") != "1.0.0" or len(data.get("observations", [])) < 100:
     raise SystemExit("Chart 1 official data snapshot is missing or incomplete")
-if data.get("series") != {"gdp": "A191RO1Q156NBEA", "cpi": "CPIAUCSL"}:
+if data.get("series") != {"gdp": "BEA:T10111-Q:A191RO", "cpi": "BLS:CUSR0000SA0"}:
     raise SystemExit("Chart 1 data snapshot series identity mismatch")
 
 def check(name, ok, detail=None):
