@@ -4,7 +4,6 @@ import json, re, sys, tempfile, time
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from openpyxl import load_workbook
 
@@ -88,9 +87,20 @@ def parse_bls_cpi() -> list[dict]:
     # BLS public API v1 permits up to ten years per request; use non-overlapping windows.
     for start_year in range(1947, current_year + 1, 10):
         end_year = min(start_year + 9, current_year)
-        query = urlencode({"startyear": start_year, "endyear": end_year})
-        url = BLS_API_URL + CPI_SERIES + "?" + query
-        req = Request(url, headers={"User-Agent": "TAC-Investment-Research/1.0 (Chart 1 official data refresh)"})
+        body = json.dumps({
+            "seriesid": [CPI_SERIES],
+            "startyear": str(start_year),
+            "endyear": str(end_year),
+        }).encode("utf-8")
+        req = Request(
+            BLS_API_URL,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": "TAC-Investment-Research/1.0 (Chart 1 official data refresh)",
+            },
+            method="POST",
+        )
         with urlopen(req, timeout=60) as response:
             payload = json.loads(response.read().decode("utf-8"))
         if payload.get("status") != "REQUEST_SUCCEEDED":
