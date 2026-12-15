@@ -77,20 +77,10 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
 <footer class="method" style="padding:14px 3px 0">TAC 投資決策圖表模組｜Chart 01 · 資料來源及計算口徑如上。圖表定位僅供研究參考，不構成個別投資建議。</footer>
 </main>
 <script>
-const GDP_URL='https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RO1Q156NBEA';
-const CPI_URL='https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL';
+const DATA_URL='../../data/tac-chart1/chart1_quarterly.json';
 const $=id=>document.getElementById(id);
 const fmt=v=>Number(v).toFixed(2)+'%';
-function parseCSV(text){const lines=text.trim().split(/\r?\n/);return lines.slice(1).map(line=>{const p=line.split(',');const v=Number(p[1]);return {date:p[0],value:Number.isFinite(v)?v:null};}).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date));}
-async function loadCSV(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status+'：'+url);return parseCSV(await r.text());}
-function qKey(date){const d=new Date(date+'T00:00:00Z');return d.getUTCFullYear()+'-Q'+(Math.floor(d.getUTCMonth()/3)+1);}
-function buildQuarterly(gdp,cpi){
- const cpiByDate=new Map(cpi.map(x=>[x.date,x.value])),monthly=[];
- for(const x of cpi){if(x.value===null)continue;const d=new Date(x.date+'T00:00:00Z'),prev=new Date(Date.UTC(d.getUTCFullYear()-1,d.getUTCMonth(),1)),key=prev.toISOString().slice(0,10),old=cpiByDate.get(key);if(old!==undefined&&old!==null)monthly.push({date:x.date,quarter:qKey(x.date),inflation:(x.value/old-1)*100});}
- const grouped=new Map();for(const x of monthly){if(!grouped.has(x.quarter))grouped.set(x.quarter,[]);grouped.get(x.quarter).push(x.inflation);}
- const out=[];for(const x of gdp){if(x.value===null)continue;const key=qKey(x.date),vals=grouped.get(key);if(!vals||vals.length!==3)continue;const d=new Date(x.date+'T00:00:00Z');out.push({quarter:key,date:x.date,year:d.getUTCFullYear(),gdp:x.value,cpi:vals.reduce((a,b)=>a+b,0)/vals.length});}
- return out.sort((a,b)=>a.date.localeCompare(b.date));
-}
+async function loadChartData(){const r=await fetch(DATA_URL,{cache:'no-store'});if(!r.ok)throw new Error('資料檔讀取失敗 HTTP '+r.status);const data=await r.json();if(data.schema_version!=='1.0.0'||!Array.isArray(data.observations)||data.observations.length<100)throw new Error('資料檔版本或觀測筆數不符');return data;}
 const quadOf=p=>p.gdp>=2?(p.cpi>=2?'再通膨／過熱':'金髮女郎'):(p.cpi>=2?'停滯性通膨':'通縮壓力／需求降溫');
 const quadText={
  '再通膨／過熱':'成長高於 2% 參考線、通膨高於 2% 參考線。需求動能較強，但價格壓力仍在；市場通常更關注利率維持高檔的時間，以及長天期債券、估值較高股票對實質利率的敏感度。',
@@ -126,12 +116,12 @@ $('quarter-slider').addEventListener('input',e=>{stop();selectPoint(Number(e.tar
 document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.range==='all'?'all':Number(b.dataset.range))));
 $('reset').addEventListener('click',()=>{stop();setRange(20);selectPoint(points.length-1);});
 $('play').addEventListener('click',()=>{if(playing){stop();return;}playing=true;$('play').textContent='Ⅱ 暫停';if(selected>=points.length-1)selectPoint(0);playTimer=setInterval(()=>{if(selected>=points.length-1){stop();return;}selectPoint(selected+1);},650);});
-Promise.all([loadCSV(GDP_URL),loadCSV(CPI_URL)]).then(([gdp,cpi])=>{
- points=buildQuarterly(gdp,cpi);if(points.length<20)throw new Error('可配對的季度資料不足，拒絕呈現不完整圖表');
+loadChartData().then(data=>{
+ points=data.observations;if(points.length<100)throw new Error('可配對的季度資料不足，拒絕呈現不完整圖表');
  const p=points.at(-1);$('gdp-latest').textContent=fmt(p.gdp);$('gdp-date').textContent=p.quarter+'｜BEA 實質 GDP';
  $('cpi-latest').textContent=fmt(p.cpi);$('cpi-date').textContent=p.quarter+'｜CPI 季平均年增率';
  $('quad-latest').textContent=quadOf(p);$('quad-desc').textContent='GDP 2% 參考線／CPI 2% 比較線';
- $('asof').textContent='最新完整季度 '+p.quarter+'｜FRED 最新修訂版本';
+ $('asof').textContent='最新完整季度 '+p.quarter+'｜資料更新 '+(data.generated_at||'日期未提供').slice(0,10)+'';
  $('chart-status').hidden=true;$('quarter-slider').max=points.length-1;$('quarter-slider').value=points.length-1;
  $('range-start').textContent=points[0].quarter;$('range-end').textContent=p.quarter;
  selectPoint(points.length-1);setRange(20);
