@@ -18,6 +18,13 @@ server = ThreadingHTTPServer(("127.0.0.1", 8765), QuietHandler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 report = {"status": "FAIL", "checks": [], "console_errors": [], "page_errors": [], "failed_requests": []}
 
+data_path = ROOT / "data" / "tac-chart1" / "chart1_quarterly.json"
+data = json.loads(data_path.read_text(encoding="utf-8"))
+if data.get("schema_version") != "1.0.0" or len(data.get("observations", [])) < 100:
+    raise SystemExit("Chart 1 official data snapshot is missing or incomplete")
+if data.get("series") != {"gdp": "A191RO1Q156NBEA", "cpi": "CPIAUCSL"}:
+    raise SystemExit("Chart 1 data snapshot series identity mismatch")
+
 def check(name, ok, detail=None):
     report["checks"].append({"name": name, "status": "PASS" if ok else "FAIL", "detail": detail})
     if not ok:
