@@ -15,10 +15,11 @@ FRED_CPI_URL = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={FRED_CPI_SE
 
 def download(url: str, destination: Path) -> None:
     last_error = None
-    for attempt in range(1, 5):
+    print(f"Downloading official FRED CSV: {url}", flush=True)
+    for attempt in range(1, 3):
         try:
-            req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TAC-Investment-Research/1.0)"})
-            with urlopen(req, timeout=120) as response, destination.open("wb") as out:
+            req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TAC-Investment-Research/1.0)", "Accept": "text/csv,*/*"})
+            with urlopen(req, timeout=25) as response, destination.open("wb") as out:
                 while True:
                     chunk = response.read(1024 * 1024)
                     if not chunk:
@@ -26,15 +27,16 @@ def download(url: str, destination: Path) -> None:
                     out.write(chunk)
             if not destination.is_file() or destination.stat().st_size < 1000:
                 raise RuntimeError(f"Downloaded source file is unexpectedly small: {url}")
+            print(f"Downloaded {destination.name}: {destination.stat().st_size} bytes", flush=True)
             return
         except Exception as exc:
             last_error = exc
-            if attempt == 4:
+            if attempt == 2:
                 break
-            wait = attempt * 10
-            print(f"Download attempt {attempt}/4 failed ({exc}); retrying in {wait}s", flush=True)
+            wait = 5
+            print(f"Download attempt {attempt}/2 failed ({exc}); retrying in {wait}s", flush=True)
             time.sleep(wait)
-    raise RuntimeError(f"Unable to download official FRED series after 4 attempts: {url}: {last_error}")
+    raise RuntimeError(f"Unable to download official FRED series after 2 attempts: {url}: {last_error}")
 
 def parse_number(value):
     if value is None:
