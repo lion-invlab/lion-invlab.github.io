@@ -42,6 +42,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Fetch and normalize official FRED data
+        run: python .github/scripts/update_chart1_data.py
       - name: Render and validate desktop and mobile previews
         run: python .github/scripts/test_chart1_preview_browser.py
       - name: Upload screenshots and QA report
