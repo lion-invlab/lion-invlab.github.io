@@ -105,7 +105,11 @@ def parse_bls_cpi() -> list[dict]:
             payload = json.loads(response.read().decode("utf-8"))
         if payload.get("status") != "REQUEST_SUCCEEDED":
             raise RuntimeError(f"BLS API request failed for {start_year}-{end_year}: {payload.get('message')}")
-        series = payload.get("Results", {}).get("series", [])
+        results = payload.get("Results", {})
+        if isinstance(results, list):
+            series = results[0].get("series", []) if results else []
+        else:
+            series = results.get("series", [])
         if not series or series[0].get("seriesID") != CPI_SERIES:
             raise RuntimeError(f"BLS API series identity mismatch for {start_year}-{end_year}")
         for item in series[0].get("data", []):
