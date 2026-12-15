@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tac-chart1-preview-visual-qa
+  group: tac-chart1-preview-visual-qa-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
