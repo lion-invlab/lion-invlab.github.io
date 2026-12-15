@@ -9,6 +9,7 @@ on:
       - "history/**"
       - "research/**"
       - "data/tac-chart2/**"
+      - "data/tac-chart1/**"
       - "interactive-charts/**"
       - "preview/main/**"
       - "index.html"
