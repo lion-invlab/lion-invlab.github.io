@@ -101,7 +101,7 @@ const quadText={
 let points=[],selected=0,rangeYears=20,playing=false,playTimer=null;
 function draw(){
  const data=points,shown=rangeYears==='all'?data:data.filter(p=>p.year>=data.at(-1).year-rangeYears+1),W=1000,H=620,L=86,R=28,T=42,B=78,iw=W-L-R,ih=H-T-B;
- const minX=-2,maxX=8,minY=-1,maxY=10,x=v=>L+(v-minX)/(maxX-minX)*iw,y=v=>T+(maxY-v)/(maxY-minY)*ih;
+ const minX=-5,maxX=15,minY=-2,maxY=16,x=v=>L+(v-minX)/(maxX-minX)*iw,y=v=>T+(maxY-v)/(maxY-minY)*ih;
  const midX=x(2),midY=y(2),parts=[];
  parts.push('<rect x="'+L+'" y="'+T+'" width="'+(midX-L)+'" height="'+(midY-T)+'" fill="#fff0f1"/>');
  parts.push('<rect x="'+midX+'" y="'+T+'" width="'+(W-R-midX)+'" height="'+(midY-T)+'" fill="#fff6f0"/>');
@@ -110,7 +110,7 @@ function draw(){
  for(let v=-2;v<=8;v+=2){const xx=x(v);parts.push('<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'" stroke="#e5e8ed"/><text x="'+xx+'" y="'+(H-B+25)+'" text-anchor="middle" font-size="12">'+v.toFixed(0)+'%</text>');}
  for(let v=0;v<=10;v+=2){const yy=y(v);parts.push('<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e5e8ed"/><text x="'+(L-15)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+v.toFixed(0)+'%</text>');}
  parts.push('<line x1="'+midX+'" y1="'+T+'" x2="'+midX+'" y2="'+(H-B)+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/><line x1="'+L+'" y1="'+midY+'" x2="'+(W-R)+'" y2="'+midY+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/>');
- const labels=[['再通膨／過熱',L+18,T+28],['金髮女郎',midX+18,T+28],['通縮壓力／需求降溫',L+18,H-B-18],['停滯性通膨',midX+18,H-B-18]];
+ const labels=[['停滯性通膨',L+18,T+28],['再通膨／過熱',midX+18,T+28],['通縮壓力／需求降溫',L+18,H-B-18],['金髮女郎',midX+18,H-B-18]];
  for(const [t,xx,yy] of labels)parts.push('<text x="'+xx+'" y="'+yy+'" font-size="15" font-weight="800" fill="#9e2634">'+t+'</text>');
  let path='';for(let i=0;i<shown.length;i++){const p=shown[i],xx=x(p.gdp),yy=y(p.cpi);path+=(i?' L':'M')+xx.toFixed(2)+' '+yy.toFixed(2);}
  parts.push('<path d="'+path+'" fill="none" stroke="#c7a66a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
