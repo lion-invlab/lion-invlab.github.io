@@ -1,0 +1,49 @@
+name: TAC Chart 1 official data refresh
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "research/tac-chart1/chart1-preview.html"
+      - ".github/scripts/update_chart1_data.py"
+      - ".github/workflows/chart1-data-refresh.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tac-chart1-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and normalize official FRED data
+        run: python .github/scripts/update_chart1_data.py
+      - name: Commit data snapshot when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/tac-chart1/chart1_quarterly.json
+          if git diff --cached --quiet; then
+            echo "No new official observations; data snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(chart1): refresh official GDP and CPI series"
+          git push origin HEAD:main
