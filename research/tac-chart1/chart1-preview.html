@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAC Chart 1｜經濟成長 × 通膨四象限</title>
+<style>
+:root{--red:#b8202f;--red2:#d94b57;--ink:#202630;--muted:#737d8b;--line:#e4e8ee;--paper:#f5f6f8;--navy:#111d30;--gold:#c7a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:26px 20px 54px}
+header{position:relative;overflow:hidden;padding:26px 28px;border-radius:16px;background:linear-gradient(112deg,#fff 0%,#fff 60%,#fff2f3 100%);border:1px solid #eadadd;box-shadow:0 8px 24px #35151b0a}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #b8202f22;border-radius:50%;right:-95px;top:-150px;box-shadow:0 0 0 24px #b8202f08,0 0 0 52px #b8202f05}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:900}h1{font-size:clamp(23px,4vw,34px);margin:9px 0 8px;font-weight:950}.lead{max-width:800px;color:#626c79;font-size:13px;line-height:1.8;margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{font-size:11px;padding:6px 10px;border-radius:99px;background:#fff;border:1px solid #eadadd;color:#7a3440}
+.card{margin-top:16px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 22px #15203308}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h2{font-size:17px;margin:0 0 5px}.desc{font-size:12px;line-height:1.65;color:var(--muted)}.asof{font-size:11px;color:var(--muted);text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.kpi{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.kpi small{display:block;color:var(--muted);font-size:10px;font-weight:800}.kpi strong{display:block;font-size:23px;margin:3px 0;font-variant-numeric:tabular-nums}.kpi span{font-size:10px;color:var(--muted)}
+.chart-wrap{position:relative;width:100%;overflow:hidden;margin-top:10px}.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}.chart-wrap svg text{font-family:inherit;fill:#3e4857}.tooltip{position:absolute;z-index:2;display:none;min-width:150px;padding:9px 11px;background:#111d30;color:#fff;border-radius:8px;font-size:11px;line-height:1.6;box-shadow:0 6px 20px #0003;pointer-events:none}.tooltip b{color:#ffd9dc}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.controls button,.controls select{border:1px solid #d9dee6;border-radius:8px;background:#fff;padding:8px 11px;font-size:11px;font-weight:800;color:#394454;cursor:pointer}.controls button.active{background:#fff0f1;border-color:#e5b7bd;color:var(--red)}.controls input[type=range]{flex:1;min-width:120px;accent-color:var(--red)}.range-label{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.quad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}.quad{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.quad b{display:block;font-size:13px;margin-bottom:5px}.quad p{margin:0;font-size:11px;line-height:1.65;color:#66717f}.quad .tag{font-size:9px;font-weight:900;color:var(--red);letter-spacing:.4px}
+.interpret{border-left:4px solid var(--red);padding:12px 14px;background:#fff7f7;border-radius:7px;margin-top:13px;font-size:12px;line-height:1.75;color:#4f5967}.interpret strong{color:#9e1f2d}
+.method{font-size:11px;line-height:1.75;color:#707b89}.method a{color:#9e2634;text-decoration:underline}
+.status{padding:16px;border:1px dashed #cbd2dc;border-radius:10px;color:#697483;background:#fafbfc;font-size:12px;line-height:1.7}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#66717f;margin-top:7px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--red)}
+@media(max-width:760px){main{padding:14px 10px 36px}header{padding:21px 18px}.card{padding:13px 11px}.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:1/-1}.quad-grid{grid-template-columns:1fr 1fr}.asof{text-align:left}.controls button{padding:8px 9px}.chart-wrap svg{min-width:0}}
+@media(max-width:390px){.quad-grid{grid-template-columns:1fr}.kpi strong{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">TAC INVESTMENT DECISION CHARTS · CHART 01</div>
+ <h1>經濟成長 × 通膨四象限</h1>
+ <p class="lead">用實質 GDP 年增率與 CPI 年增率定位美國景氣環境，追蹤經濟週期如何在「成長」與「物價」之間移動。圖中每個圓點代表一季，沿時間順序連接，可切換觀察區間並逐季檢視。</p>
+ <div class="meta"><span class="pill">美國宏觀經濟</span><span class="pill">季度資料</span><span class="pill">歷史軌跡</span><span class="pill">互動判讀</span></div>
+</header>
+<section class="card">
+ <div class="card-head"><div><h2>最新經濟週期定位</h2><div class="desc">橫軸：實質 GDP 年增率｜縱軸：CPI 年增率。紅色十字為參考分界線。</div></div><div class="asof" id="asof">資料載入中…</div></div>
+ <div class="kpis">
+  <div class="kpi"><small>實質 GDP 年增率</small><strong id="gdp-latest">—</strong><span id="gdp-date">等待資料</span></div>
+  <div class="kpi"><small>CPI 年增率</small><strong id="cpi-latest">—</strong><span id="cpi-date">等待資料</span></div>
+  <div class="kpi"><small>目前所處象限</small><strong id="quad-latest" style="font-size:18px">—</strong><span id="quad-desc">等待資料</span></div>
+ </div>
+</section>
+<section class="card">
+ <div class="card-head"><div><h2>景氣循環四象限</h2><div class="desc">選取任一季度檢視當時的成長與通膨組合；紅色圓點代表最新完整季度。</div></div><div class="asof" id="selected-date">—</div></div>
+ <div id="chart-status" class="status">正在讀取 FRED 歷史資料。首次載入可能需要數秒。</div>
+ <div class="chart-wrap" id="chart-wrap" hidden><div class="tooltip" id="tooltip"></div><svg id="quadrant-chart" viewBox="0 0 1000 620" role="img" aria-label="美國經濟成長與通膨四象限歷史軌跡圖"></svg></div>
+ <div class="legend"><span><i class="dot"></i>最新完整季度</span><span><i class="dot" style="background:#c7a66a"></i>歷史季度</span><span>連線方向：由早至晚</span></div>
+ <div class="controls">
+  <button type="button" data-range="10">近 10 年</button><button type="button" data-range="20" class="active">近 20 年</button><button type="button" data-range="40">近 40 年</button><button type="button" data-range="all">全部歷史</button>
+  <button type="button" id="play">▶ 播放週期</button><button type="button" id="reset">回到最新</button>
+ </div>
+ <div class="controls"><span class="range-label" id="range-start">—</span><input id="quarter-slider" type="range" min="0" max="0" value="0" step="1" aria-label="選擇季度"><span class="range-label" id="range-end">—</span></div>
+ <div class="interpret" id="interpretation">載入資料後，這裡會顯示所選季度的景氣環境與判讀重點。</div>
+</section>
+<section class="card">
+ <h2>四種景氣環境怎麼看</h2>
+ <div class="quad-grid">
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↑</span><b>再通膨／過熱</b><p>成長高於參考線、通膨高於目標。需求偏強但物價壓力升高，利率可能維持高檔；留意長天期債券與高估值資產的利率敏感度。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↓</span><b>金髮女郎</b><p>成長維持韌性、通膨回落。較有利於企業獲利與風險性資產，但仍須確認通膨下降是否伴隨需求急凍。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↑</span><b>停滯性通膨</b><p>成長降溫但物價仍高。央行政策取捨困難，企業成本與消費購買力承壓，股債可能同時面臨波動。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↓</span><b>通縮壓力／需求降溫</b><p>成長與通膨同步偏弱。若只是溫和降溫，利率下行可支撐高品質債券；若衰退風險升高，信用風險與企業獲利下修更重要。</p></div>
+ </div>
+ <div class="interpret"><strong>判讀原則：</strong>四象限是宏觀環境分類工具，不是單獨的買賣訊號。應搭配就業、薪資、企業獲利、金融條件及央行政策，確認經濟變化的廣度與持續性。</div>
+</section>
+<section class="card">
+ <h2>資料與計算方法</h2>
+ <div class="method">
+  <p><b>經濟成長：</b>美國 BEA 實質 GDP 年增率（季度、季節調整），FRED series <code>A191RO1Q156NBEA</code>。<br>
+  <b>通膨：</b>美國 BLS CPI-U 全項指數（季節調整），FRED series <code>CPIAUCSL</code>；以月指數計算 12 個月年增率，再取同季有效月份平均值，與 GDP 季度配對。僅納入具備完整 CPI 同季資料的季度。<br>
+  <b>象限分界：</b>GDP 年增率 2.0% 為長期成長參考線（簡化基準，並非 CBO 對潛在 GDP 的即時估計）；CPI 年增率 2.0% 對應聯準會長期通膨目標。四象限名稱用於描述經濟組合，不代表官方景氣循環認定。<br>
+  <b>資料修訂：</b>GDP 與 CPI 歷史資料可能隨 BEA／BLS 修訂而回溯變動；本圖顯示 FRED 最新可取得版本，非即時預測或即時 nowcast。</p>
+  <p>來源：<a href="https://fred.stlouisfed.org/series/A191RO1Q156NBEA" target="_blank" rel="noopener">FRED／BEA：實質 GDP 年增率</a> · <a href="https://fred.stlouisfed.org/series/CPIAUCSL" target="_blank" rel="noopener">FRED／BLS：CPI-U 指數</a> · <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf" target="_blank" rel="noopener">Federal Reserve：長期目標與政策策略</a></p>
+ </div>
+</section>
+<footer class="method" style="padding:14px 3px 0">TAC 投資決策圖表模組｜Chart 01 · 資料來源及計算口徑如上。圖表定位僅供研究參考，不構成個別投資建議。</footer>
+</main>
+<script>
+const GDP_URL='https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RO1Q156NBEA';
+const CPI_URL='https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL';
+const $=id=>document.getElementById(id);
+const fmt=v=>Number(v).toFixed(2)+'%';
+function parseCSV(text){const lines=text.trim().split(/\r?\n/);return lines.slice(1).map(line=>{const p=line.split(',');const v=Number(p[1]);return {date:p[0],value:Number.isFinite(v)?v:null};}).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date));}
+async function loadCSV(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status+'：'+url);return parseCSV(await r.text());}
+function qKey(date){const d=new Date(date+'T00:00:00Z');return d.getUTCFullYear()+'-Q'+(Math.floor(d.getUTCMonth()/3)+1);}
+function buildQuarterly(gdp,cpi){
+ const cpiByDate=new Map(cpi.map(x=>[x.date,x.value])),monthly=[];
+ for(const x of cpi){if(x.value===null)continue;const d=new Date(x.date+'T00:00:00Z'),prev=new Date(Date.UTC(d.getUTCFullYear()-1,d.getUTCMonth(),1)),key=prev.toISOString().slice(0,10),old=cpiByDate.get(key);if(old!==undefined&&old!==null)monthly.push({date:x.date,quarter:qKey(x.date),inflation:(x.value/old-1)*100});}
+ const grouped=new Map();for(const x of monthly){if(!grouped.has(x.quarter))grouped.set(x.quarter,[]);grouped.get(x.quarter).push(x.inflation);}
+ const out=[];for(const x of gdp){if(x.value===null)continue;const key=qKey(x.date),vals=grouped.get(key);if(!vals||vals.length!==3)continue;const d=new Date(x.date+'T00:00:00Z');out.push({quarter:key,date:x.date,year:d.getUTCFullYear(),gdp:x.value,cpi:vals.reduce((a,b)=>a+b,0)/vals.length});}
+ return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+const quadOf=p=>p.gdp>=2?(p.cpi>=2?'再通膨／過熱':'金髮女郎'):(p.cpi>=2?'停滯性通膨':'通縮壓力／需求降溫');
+const quadText={
+ '再通膨／過熱':'成長高於 2% 參考線、通膨高於 2% 目標。需求動能較強，但價格壓力仍在；市場通常更關注利率維持高檔的時間，以及長天期債券、估值較高股票對實質利率的敏感度。',
+ '金髮女郎':'成長高於參考線、通膨低於目標。這是相對有利的組合，企業營收與獲利較有支撐，通膨壓力又未升高；仍須確認通膨下降來自供給改善，而非需求快速轉弱。',
+ '停滯性通膨':'成長低於參考線、通膨高於目標。政策兩難加劇：降息可能讓通膨預期再升，維持緊縮又可能壓低需求；企業成本與消費購買力都可能承壓。',
+ '通縮壓力／需求降溫':'成長與通膨均低於參考線。若屬溫和降溫，利率下行可能支撐高品質債券；若就業與企業獲利同步惡化，信用風險及衰退風險會成為焦點。'
+};
+let points=[],selected=0,rangeYears=20,playing=false,playTimer=null;
+function draw(){
+ const data=points,shown=rangeYears==='all'?data:data.filter(p=>p.year>=data.at(-1).year-rangeYears+1),W=1000,H=620,L=86,R=28,T=42,B=78,iw=W-L-R,ih=H-T-B;
+ const minX=-2,maxX=8,minY=-1,maxY=10,x=v=>L+(v-minX)/(maxX-minX)*iw,y=v=>T+(maxY-v)/(maxY-minY)*ih;
+ const midX=x(2),midY=y(2),parts=[];
+ parts.push('<rect x="'+L+'" y="'+T+'" width="'+(midX-L)+'" height="'+(midY-T)+'" fill="#fff0f1"/>');
+ parts.push('<rect x="'+midX+'" y="'+T+'" width="'+(W-R-midX)+'" height="'+(midY-T)+'" fill="#fff6f0"/>');
+ parts.push('<rect x="'+L+'" y="'+midY+'" width="'+(midX-L)+'" height="'+(H-B-midY)+'" fill="#f3f4f6"/>');
+ parts.push('<rect x="'+midX+'" y="'+midY+'" width="'+(W-R-midX)+'" height="'+(H-B-midY)+'" fill="#fff8f8"/>');
+ for(let v=-2;v<=8;v+=2){const xx=x(v);parts.push('<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'" stroke="#e5e8ed"/><text x="'+xx+'" y="'+(H-B+25)+'" text-anchor="middle" font-size="12">'+v.toFixed(0)+'%</text>');}
+ for(let v=0;v<=10;v+=2){const yy=y(v);parts.push('<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e5e8ed"/><text x="'+(L-15)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+v.toFixed(0)+'%</text>');}
+ parts.push('<line x1="'+midX+'" y1="'+T+'" x2="'+midX+'" y2="'+(H-B)+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/><line x1="'+L+'" y1="'+midY+'" x2="'+(W-R)+'" y2="'+midY+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/>');
+ const labels=[['再通膨／過熱',L+18,T+28],['金髮女郎',midX+18,T+28],['通縮壓力／需求降溫',L+18,H-B-18],['停滯性通膨',midX+18,H-B-18]];
+ for(const [t,xx,yy] of labels)parts.push('<text x="'+xx+'" y="'+yy+'" font-size="15" font-weight="800" fill="#9e2634">'+t+'</text>');
+ let path='';for(let i=0;i<shown.length;i++){const p=shown[i],xx=x(p.gdp),yy=y(p.cpi);path+=(i?' L':'M')+xx.toFixed(2)+' '+yy.toFixed(2);}
+ parts.push('<path d="'+path+'" fill="none" stroke="#c7a66a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
+ shown.forEach((p,i)=>{const xx=x(p.gdp),yy=y(p.cpi),globalIndex=points.indexOf(p),isLast=globalIndex===points.length-1,isSelected=globalIndex===selected;parts.push('<circle data-index="'+globalIndex+'" cx="'+xx+'" cy="'+yy+'" r="'+(isSelected?8:isLast?7:3.5)+'" fill="'+(isLast?'#b8202f':isSelected?'#111d30':'#c7a66a')+'" stroke="#fff" stroke-width="'+(isSelected||isLast?2.5:1)+'" opacity="'+(isSelected||isLast?1:.72)+'"><title>'+p.quarter+'｜GDP '+fmt(p.gdp)+'｜CPI '+fmt(p.cpi)+'</title></circle>');});
+ parts.push('<text x="'+(L+iw/2)+'" y="'+(H-17)+'" text-anchor="middle" font-size="14" font-weight="800">實質 GDP 年增率（%）→</text><text transform="translate(23 '+(T+ih/2)+') rotate(-90)" text-anchor="middle" font-size="14" font-weight="800">CPI 年增率（%）→</text>');
+ $('quadrant-chart').innerHTML=parts.join('');$('chart-wrap').hidden=false;
+ $('quadrant-chart').querySelectorAll('circle[data-index]').forEach(c=>{c.addEventListener('click',()=>selectPoint(Number(c.dataset.index)));c.addEventListener('pointerenter',e=>{const p=points[Number(c.dataset.index)],tip=$('tooltip'),r=$('chart-wrap').getBoundingClientRect();tip.innerHTML='<b>'+p.quarter+'</b><br>實質 GDP：'+fmt(p.gdp)+'<br>CPI：'+fmt(p.cpi)+'<br>'+quadOf(p);tip.style.display='block';tip.style.left=Math.min(r.width-165,Math.max(5,e.offsetX+12))+'px';tip.style.top=Math.max(5,e.offsetY-20)+'px';});c.addEventListener('pointerleave',()=>$('tooltip').style.display='none');});
+}
+function selectPoint(i){selected=Math.max(0,Math.min(points.length-1,i));const p=points[selected],q=quadOf(p);$('quarter-slider').value=selected;$('selected-date').textContent=p.quarter+'｜'+q;$('interpretation').innerHTML='<strong>'+p.quarter+'｜'+q+'</strong><br>實質 GDP 年增率 '+fmt(p.gdp)+'；CPI 年增率 '+fmt(p.cpi)+'。'+quadText[q];$('range-start').textContent=points[0].quarter;$('range-end').textContent=points.at(-1).quarter;draw();}
+function setRange(y){rangeYears=y;document.querySelectorAll('[data-range]').forEach(b=>b.classList.toggle('active',String(y)===b.dataset.range));draw();}
+function stop(){playing=false;clearInterval(playTimer);$('play').textContent='▶ 播放週期';}
+$('quarter-slider').addEventListener('input',e=>{stop();selectPoint(Number(e.target.value));});
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.range==='all'?'all':Number(b.dataset.range))));
+$('reset').addEventListener('click',()=>{stop();setRange(20);selectPoint(points.length-1);});
+$('play').addEventListener('click',()=>{if(playing){stop();return;}playing=true;$('play').textContent='Ⅱ 暫停';if(selected>=points.length-1)selectPoint(0);playTimer=setInterval(()=>{if(selected>=points.length-1){stop();return;}selectPoint(selected+1);},650);});
+Promise.all([loadCSV(GDP_URL),loadCSV(CPI_URL)]).then(([gdp,cpi])=>{
+ points=buildQuarterly(gdp,cpi);if(points.length<20)throw new Error('可配對的季度資料不足，拒絕呈現不完整圖表');
+ const p=points.at(-1);$('gdp-latest').textContent=fmt(p.gdp);$('gdp-date').textContent=p.quarter+'｜BEA 實質 GDP';
+ $('cpi-latest').textContent=fmt(p.cpi);$('cpi-date').textContent=p.quarter+'｜CPI 季平均年增率';
+ $('quad-latest').textContent=quadOf(p);$('quad-desc').textContent='GDP 2% 參考線／CPI 2% 目標線';
+ $('asof').textContent='最新完整季度 '+p.quarter+'｜FRED 最新修訂版本';
+ $('chart-status').hidden=true;$('quarter-slider').max=points.length-1;$('quarter-slider').value=points.length-1;
+ $('range-start').textContent=points[0].quarter;$('range-end').textContent=p.quarter;
+ selectPoint(points.length-1);setRange(20);
+}).catch(e=>{$('chart-status').textContent='資料載入失敗：'+e.message+'。請稍後重試；圖表不會以搜尋摘要或估算數值替代官方歷史序列。'});
+</script>
+</body>
+</html>
