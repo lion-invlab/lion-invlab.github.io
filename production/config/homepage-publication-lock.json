@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-15",
+  "report_date": "2026-12-16",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-15-review-muse.html",
-  "preview_git_blob_sha": "dee469df77eadcd6d46a050e37c7e374bb99fe48",
+  "preview_path": "preview/main/2026-12-16-review-muse.html",
+  "preview_git_blob_sha": "2a7f5f1354b0d719e4faf3dd0e5f18ba5433403c",
   "index_path": "index.html",
-  "index_git_blob_sha": "eb278fd1b0e98ab01b9d7a90553b601dc31c9d36",
-  "commit_marker": "[publish-tac-report:2026-12-15]",
+  "index_git_blob_sha": "ab23903a28133b65860fc613e9de540f1d2bd481",
+  "commit_marker": "[publish-tac-report:2026-12-16]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-15",
-    "evidence": "User explicitly approved at 2026-12-15 06:16 Asia/Taipei: 「這版可以，發布到首頁成為正式版」, authorizing publication of the 12/15 MUSE review version (preview blob dee469df, including the 樞紐→多空分水嶺 wording change)."
+    "approved_at": "2026-12-16",
+    "evidence": "User explicitly approved at 2026-12-16 05:58 Asia/Taipei: 「這版可以，發布到首頁成為正式版」, authorizing publication of the 12/16 MUSE review version (preview blob 2a7f5f13)."
   },
   "prior_homepage": {
-    "report_date": "2026-12-14",
-    "git_blob_sha": "29f9a40235780d6f4d073db3e2e5da74c9cd9846",
-    "archived_path": "history/index_2026-12-14.html",
+    "report_date": "2026-12-15",
+    "git_blob_sha": "eb278fd1b0e98ab01b9d7a90553b601dc31c9d36",
+    "archived_path": "history/index_2026-12-15.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-15-review-muse.html (MUSE review version, blob dee469df) using the established homepage publication transformation: the weekday header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence); nothing else changed. history/index_2026-12-15.html is identical to the published homepage. The prior 2026-12-14 homepage is already archived at history/index_2026-12-14.html. The formal 12/15 pipeline produced no Run and no formal review version; this owner-authorized publication of the MUSE review version does not promote any QA or data status to PASS. Wording note: per owner decision 2026-12-15, the key-level pivot is called 多空分水嶺 throughout."
+  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-16-review-muse.html (MUSE review version, blob 2a7f5f13) using the established homepage publication transformation: the weekday header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence); nothing else changed. history/index_2026-12-16.html is identical to the published homepage. The prior 2026-12-15 homepage is already archived at history/index_2026-12-15.html. The formal 12/16 pipeline produced Run TAC-2026-12-16-49647276645 but no formal review version; the published version is the Muse self-produced review, and this owner-authorized publication does not promote any QA or data status to PASS. Wording note: per owner decision 2026-12-15, the key-level pivot is called 多空分水嶺 throughout."
 }
