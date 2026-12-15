@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import csv, json, re, sys, tempfile
+import json, re, sys, tempfile, time
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "tac-chart1" / "chart1_quarterly.json"
 BEA_URL = "https://apps.bea.gov/national/Release/XLS/Survey/Section1All_xls.xlsx"
-BLS_URL = "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"
+BLS_API_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 GDP_SERIES = "A191RO"
 CPI_SERIES = "CUSR0000SA0"
 
@@ -81,22 +82,33 @@ def parse_bea_gdp(path: Path) -> list[dict]:
         raise RuntimeError(f"BEA GDP series has insufficient valid quarterly observations: {len(out)}")
     return out
 
-def parse_bls_cpi(path: Path) -> list[dict]:
-    text = path.read_text(encoding="utf-8-sig")
-    reader = csv.DictReader(text.splitlines(), delimiter="\t")
+def parse_bls_cpi() -> list[dict]:
+    current_year = datetime.now(timezone.utc).year
     out = []
-    for row in reader:
-        clean = {str(k).strip(): str(v).strip() if v is not None else "" for k, v in row.items()}
-        if clean.get("series_id") != CPI_SERIES:
-            continue
-        year = int(clean["year"])
-        period = clean["period"]
-        if not re.fullmatch(r"M(?:0[1-9]|1[0-2])", period):
-            continue
-        month = int(period[1:])
-        value = parse_number(clean.get("value"))
-        if value is not None:
+    # BLS public API v1 permits up to ten years per request; use non-overlapping windows.
+    for start_year in range(1947, current_year + 1, 10):
+        end_year = min(start_year + 9, current_year)
+        query = urlencode({"startyear": start_year, "endyear": end_year})
+        url = BLS_API_URL + CPI_SERIES + "?" + query
+        req = Request(url, headers={"User-Agent": "TAC-Investment-Research/1.0 (Chart 1 official data refresh)"})
+        with urlopen(req, timeout=60) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if payload.get("status") != "REQUEST_SUCCEEDED":
+            raise RuntimeError(f"BLS API request failed for {start_year}-{end_year}: {payload.get('message')}")
+        series = payload.get("Results", {}).get("series", [])
+        if not series or series[0].get("seriesID") != CPI_SERIES:
+            raise RuntimeError(f"BLS API series identity mismatch for {start_year}-{end_year}")
+        for item in series[0].get("data", []):
+            period = item.get("period", "")
+            if not re.fullmatch(r"M(?:0[1-9]|1[0-2])", period):
+                continue
+            value = parse_number(item.get("value"))
+            if value is None:
+                continue
+            year, month = int(item["year"]), int(period[1:])
             out.append({"date": f"{year}-{month:02d}-01", "value": value})
+        time.sleep(0.15)
+    out.sort(key=lambda x: x["date"])
     if len(out) < 500:
         raise RuntimeError(f"BLS CPI series has insufficient monthly observations: {len(out)}")
     return out
@@ -108,11 +120,9 @@ def quarter(date_text: str) -> str:
 def main() -> None:
     with tempfile.TemporaryDirectory() as temp:
         bea_file = Path(temp) / "Section1All_xls.xlsx"
-        bls_file = Path(temp) / "cu.data.1.AllItems"
         download(BEA_URL, bea_file)
-        download(BLS_URL, bls_file)
         gdp = parse_bea_gdp(bea_file)
-        cpi = parse_bls_cpi(bls_file)
+    cpi = parse_bls_cpi()
 
     cpi_by_date = {x["date"]: x["value"] for x in cpi}
     monthly = defaultdict(list)
@@ -145,7 +155,7 @@ def main() -> None:
         "series": {"gdp": "BEA:T10111-Q:A191RO", "cpi": "BLS:CUSR0000SA0"},
         "sources": {
             "gdp": BEA_URL,
-            "cpi": BLS_URL,
+            "cpi": "https://api.bls.gov/publicAPI/v1/timeseries/data/" + CPI_SERIES,
             "gdp_metadata": "https://www.bea.gov/data/gdp/gross-domestic-product",
             "cpi_metadata": "https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm",
         },
