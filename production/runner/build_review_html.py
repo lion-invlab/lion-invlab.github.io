@@ -295,6 +295,167 @@ def populate_fed_weekly_agenda(soup, data):
     return len(records)
 
 
+# Intraday sparkline shapes (user-approved 2026-12-16 layout): optional input
+# field "sparklines" = {group: {item_key: {"points": [...], "prev_close": n,
+# "invert": bool}}}, keyed exactly like the quote groups (global_markets /
+# sectors / bonds / fx / energy / metals). Shapes come from Yahoo Finance
+# delayed intraday series; closing values remain Investing.com. Sentiment
+# items (VIX / MOVE / fear-greed) never get a chart. Without the field the
+# output is byte-identical to the pre-sparkline Builder.
+MUSE_SPARKLINE_CSS = """
+.row.spark-row{display:grid!important;grid-template-columns:minmax(130px,42%) 90px 1fr!important;grid-template-areas:"n s p" "n s c"!important;align-items:center;column-gap:18px!important}
+.row.spark-row>*:nth-child(1){grid-area:n}
+.row.spark-row>*:nth-child(2){grid-area:s;justify-self:start}
+.row.spark-row>*:nth-child(3){grid-area:p;text-align:right}
+.row.spark-row>*:nth-child(4){grid-area:c;text-align:right}
+.sector-row.spark-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 90px 1fr!important;align-items:center;column-gap:18px!important}
+.spark{display:flex;align-items:center}
+.spark-note{color:#888;font-size:12px;padding:10px 14px;line-height:1.6}
+@media(max-width:700px){
+  .row.spark-row{grid-template-columns:minmax(118px,40%) 60px 1fr!important;column-gap:14px!important}
+  .sector-row.spark-sector{grid-template-columns:auto minmax(100px,36%) 60px 1fr!important;column-gap:14px!important}
+  .spark svg{width:60px;height:24px}
+}
+"""
+
+SPARKLINE_NOTE = ("走勢小圖為盤中形狀（Yahoo Finance 延遲資料），收盤數字以 "
+                  "Investing.com 為準；2 年期形狀取自公債期貨。市場情緒三項不加圖。")
+
+
+def _sparkline_svg(soup, entry, up):
+    points = [float(p) for p in entry.get("points", [])]
+    prev = entry.get("prev_close")
+    if len(points) < 2 or prev is None:
+        return None
+    prev = float(prev)
+    if entry.get("invert"):
+        points = [-p for p in points]
+        prev = -prev
+    if len(points) > 90:
+        step = len(points) // 90 + 1
+        points = points[::step]
+    width, height = 90, 28
+    low = min(min(points), prev)
+    high = max(max(points), prev)
+    span = (high - low) or 1
+    x = lambda i: 2 + i * (width - 4) / (len(points) - 1)
+    y = lambda v: 3 + (high - v) / span * (height - 6)
+    line = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(points))
+    color = "#d32f2f" if up else "#1a8f4a"
+    span_node = soup.new_tag("span")
+    span_node["class"] = ["spark"]
+    svg = soup.new_tag("svg", width=str(width), height=str(height),
+                       viewBox=f"0 0 {width} {height}")
+    svg["aria-hidden"] = "true"
+    baseline = soup.new_tag("line", x1="0", x2=str(width),
+                            y1=f"{y(prev):.1f}", y2=f"{y(prev):.1f}",
+                            stroke="#bbb")
+    baseline["stroke-dasharray"] = "3 3"
+    polyline = soup.new_tag("polyline", points=line, fill="none",
+                            stroke=color)
+    polyline["stroke-width"] = "1.6"
+    svg.append(baseline)
+    svg.append(polyline)
+    span_node.append(svg)
+    return span_node
+
+
+def _row_is_up(row):
+    change = row.select("span.r")
+    node = change[-1] if change else None
+    classes = node.get("class", []) if node else []
+    if "up" in classes:
+        return True
+    if "down" in classes:
+        return False
+    text = node.get_text(strip=True) if node else ""
+    return not text.startswith(("-", "−", "－"))
+
+
+def apply_sparklines(soup, data):
+    """Inject optional intraday sparkline shapes next to quote rows.
+
+    Runs after every value/link gate, so it cannot disturb verified quotes.
+    Returns the number of charts rendered; 0 when no sparklines supplied.
+    """
+    sparklines = data.get("sparklines")
+    if not sparklines:
+        return 0
+    if not isinstance(sparklines, dict):
+        raise ValueError("sparklines must be an object keyed by quote group")
+    containers = {
+        "global_markets": "#global-markets",
+        "bonds": "#bonds",
+        "fx": "#fx",
+        "energy": "#tac-assets-panel-3",
+        "metals": "#tac-assets-panel-4",
+    }
+    rendered = 0
+    for group, entries in sparklines.items():
+        if group.startswith("_"):
+            continue
+        if group == "sectors":
+            panel = soup.select_one("#tac-assets-panel-0")
+            if panel is None:
+                raise ValueError("sparkline sector panel missing")
+            for ticker, entry in entries.items():
+                rows = [r for r in panel.select(".sector-row")
+                        if re.search(rf"\b{re.escape(ticker)}\b",
+                                     r.get_text(" ", strip=True))]
+                if len(rows) != 1:
+                    raise ValueError(f"sparkline sector row {ticker!r} count={len(rows)}")
+                node = _sparkline_svg(soup, entry, _row_is_up(rows[0]))
+                if node is None:
+                    continue
+                rows[0]["class"] = list(rows[0].get("class", [])) + ["spark-sector"]
+                rows[0].select_one("span.r").insert_before(node)
+                rendered += 1
+            continue
+        if group not in containers:
+            raise ValueError(f"unknown sparkline group {group!r}")
+        container = soup.select_one(containers[group])
+        if container is None:
+            raise ValueError(f"sparkline container missing: {group}")
+        for label, entry in entries.items():
+            # Visible label may be the display_name (contract code moved to
+            # the source disclosure), e.g. 黃金期貨 GC renders as 黃金期貨.
+            record = data.get(group, {}).get(label, {})
+            candidates = [label, record.get("display_name")]
+            rows = []
+            for candidate in candidates:
+                if not candidate:
+                    continue
+                normalized = "".join(str(candidate).split())
+                rows = [r for r in container.select(".row")
+                        if normalized in "".join(r.get_text(" ", strip=True).split())]
+                if rows:
+                    break
+            if len(rows) != 1:
+                raise ValueError(f"sparkline row {group}/{label!r} count={len(rows)}")
+            node = _sparkline_svg(soup, entry, _row_is_up(rows[0]))
+            if node is None:
+                continue
+            rows[0]["class"] = list(rows[0].get("class", [])) + ["spark-row"]
+            rows[0].select_one("span.r").insert_before(node)
+            rendered += 1
+    if rendered == 0:
+        raise ValueError("sparklines supplied but no chart rendered; check item keys")
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("sparkline layout needs a <style> element to append to")
+    if "MUSE_SPARKLINE_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_SPARKLINE_CSS */" + MUSE_SPARKLINE_CSS)
+    note = soup.new_tag("div")
+    note["class"] = ["spark-note"]
+    note.string = SPARKLINE_NOTE
+    footer = soup.select_one("footer.footer")
+    if footer is not None:
+        footer.insert_before(note)
+    elif soup.body is not None:
+        soup.body.append(note)
+    return rendered
+
+
 def reject_cfd_cash_index_quotes(data):
     """Prevent an explicitly identified CFD index series from rendering as a cash-index close."""
     rejected = []
@@ -3713,6 +3874,8 @@ def main():
             raise ValueError("no five-star previous-week economic cards rendered")
         for index, card in enumerate(previous_cards, 1):
             validate_economic_card(card, f"final previous-week card #{index}", "econ-event-toggle")
+    # Optional intraday sparkline shapes; after all quote gates, before provenance.
+    apply_sparklines(soup, data)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
     if report_meta is None or report_meta.get("content") != report_iso:
