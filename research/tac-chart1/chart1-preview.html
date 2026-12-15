@@ -91,14 +91,14 @@ const quadText={
 let points=[],selected=0,rangeYears=20,playing=false,playTimer=null;
 function draw(){
  const data=points,shown=rangeYears==='all'?data:data.filter(p=>p.year>=data.at(-1).year-rangeYears+1),W=1000,H=620,L=86,R=28,T=42,B=78,iw=W-L-R,ih=H-T-B;
- const minX=-5,maxX=15,minY=-2,maxY=16,x=v=>L+(v-minX)/(maxX-minX)*iw,y=v=>T+(maxY-v)/(maxY-minY)*ih;
+ const minX=-12,maxX=15,minY=-4,maxY=16,x=v=>L+(v-minX)/(maxX-minX)*iw,y=v=>T+(maxY-v)/(maxY-minY)*ih;
  const midX=x(2),midY=y(2),parts=[];
  parts.push('<rect x="'+L+'" y="'+T+'" width="'+(midX-L)+'" height="'+(midY-T)+'" fill="#fff0f1"/>');
  parts.push('<rect x="'+midX+'" y="'+T+'" width="'+(W-R-midX)+'" height="'+(midY-T)+'" fill="#fff6f0"/>');
  parts.push('<rect x="'+L+'" y="'+midY+'" width="'+(midX-L)+'" height="'+(H-B-midY)+'" fill="#f3f4f6"/>');
  parts.push('<rect x="'+midX+'" y="'+midY+'" width="'+(W-R-midX)+'" height="'+(H-B-midY)+'" fill="#fff8f8"/>');
- for(let v=-4;v<=14;v+=2){const xx=x(v);parts.push('<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'" stroke="#e5e8ed"/><text x="'+xx+'" y="'+(H-B+25)+'" text-anchor="middle" font-size="12">'+v.toFixed(0)+'%</text>');}
- for(let v=0;v<=10;v+=2){const yy=y(v);parts.push('<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e5e8ed"/><text x="'+(L-15)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+v.toFixed(0)+'%</text>');}
+ for(let v=-12;v<=14;v+=2){const xx=x(v);parts.push('<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'" stroke="#e5e8ed"/><text x="'+xx+'" y="'+(H-B+25)+'" text-anchor="middle" font-size="12">'+v.toFixed(0)+'%</text>');}
+ for(let v=-4;v<=16;v+=2){const yy=y(v);parts.push('<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e5e8ed"/><text x="'+(L-15)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+v.toFixed(0)+'%</text>');}
  parts.push('<line x1="'+midX+'" y1="'+T+'" x2="'+midX+'" y2="'+(H-B)+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/><line x1="'+L+'" y1="'+midY+'" x2="'+(W-R)+'" y2="'+midY+'" stroke="#b8202f" stroke-width="2" stroke-dasharray="7 5"/>');
  const labels=[['停滯性通膨',L+18,T+28],['再通膨／過熱',midX+18,T+28],['通縮壓力／需求降溫',L+18,H-B-18],['金髮女郎',midX+18,H-B-18]];
  for(const [t,xx,yy] of labels)parts.push('<text x="'+xx+'" y="'+yy+'" font-size="15" font-weight="800" fill="#9e2634">'+t+'</text>');
