@@ -32,9 +32,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install workbook parser
-        run: python -m pip install openpyxl
-      - name: Fetch and normalize official BEA and BLS data
+      - name: Fetch and normalize official FRED GDP and CPI series
         run: python .github/scripts/update_chart1_data.py
       - name: Commit data snapshot when changed
         shell: bash
