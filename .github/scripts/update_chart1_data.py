@@ -41,6 +41,9 @@ def parse_bea_gdp(path: Path) -> list[dict]:
     if "T10111-Q" not in wb.sheetnames:
         raise RuntimeError("BEA workbook missing required NIPA table T10111-Q")
     ws = wb["T10111-Q"]
+    print("BEA workbook sheets:", wb.sheetnames[:20])
+    for probe_idx, probe_row in enumerate(ws.iter_rows(min_row=1, max_row=15, max_col=18, values_only=True), start=1):
+        print("BEA T10111-Q probe", probe_idx, [str(v)[:80] if v is not None else None for v in probe_row])
     header_row = None
     headers = None
     for row_idx, row in enumerate(ws.iter_rows(min_row=1, max_row=20, values_only=True), start=1):
