@@ -57,10 +57,10 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
 <section class="card">
  <h2>四種景氣環境怎麼看</h2>
  <div class="quad-grid">
-  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↑</span><b>再通膨／過熱</b><p>成長高於參考線、通膨高於目標。需求偏強但物價壓力升高，利率可能維持高檔；留意長天期債券與高估值資產的利率敏感度。</p></div>
-  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↓</span><b>金髮女郎</b><p>成長維持韌性、通膨回落。較有利於企業獲利與風險性資產，但仍須確認通膨下降是否伴隨需求急凍。</p></div>
-  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↑</span><b>停滯性通膨</b><p>成長降溫但物價仍高。央行政策取捨困難，企業成本與消費購買力承壓，股債可能同時面臨波動。</p></div>
-  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↓</span><b>通縮壓力／需求降溫</b><p>成長與通膨同步偏弱。若只是溫和降溫，利率下行可支撐高品質債券；若衰退風險升高，信用風險與企業獲利下修更重要。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↑</span><b>再通膨／過熱</b><p>成長高於參考線、CPI 高於 2% 比較線。需求偏強但物價壓力升高，利率可能維持高檔；留意長天期債券與高估值資產的利率敏感度。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↓</span><b>金髮女郎</b><p>成長維持韌性、CPI 低於 2% 比較線。較有利於企業獲利與風險性資產，但仍須確認通膨下降是否伴隨需求急凍。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↑</span><b>停滯性通膨</b><p>成長降溫但 CPI 仍高於 2% 比較線。央行政策取捨困難，企業成本與消費購買力承壓，股債可能同時面臨波動。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↓</span><b>通縮壓力／需求降溫</b><p>成長與 CPI 同步低於各自參考線。若只是溫和降溫，利率下行可支撐高品質債券；若衰退風險升高，信用風險與企業獲利下修更重要。</p></div>
  </div>
  <div class="interpret"><strong>判讀原則：</strong>四象限是宏觀環境分類工具，不是單獨的買賣訊號。應搭配就業、薪資、企業獲利、金融條件及央行政策，確認經濟變化的廣度與持續性。</div>
 </section>
@@ -83,10 +83,10 @@ const fmt=v=>Number(v).toFixed(2)+'%';
 async function loadChartData(){const r=await fetch(DATA_URL,{cache:'no-store'});if(!r.ok)throw new Error('資料檔讀取失敗 HTTP '+r.status);const data=await r.json();if(data.schema_version!=='1.0.0'||!Array.isArray(data.observations)||data.observations.length<100)throw new Error('資料檔版本或觀測筆數不符');return data;}
 const quadOf=p=>p.gdp>=2?(p.cpi>=2?'再通膨／過熱':'金髮女郎'):(p.cpi>=2?'停滯性通膨':'通縮壓力／需求降溫');
 const quadText={
- '再通膨／過熱':'成長高於 2% 參考線、通膨高於 2% 參考線。需求動能較強，但價格壓力仍在；市場通常更關注利率維持高檔的時間，以及長天期債券、估值較高股票對實質利率的敏感度。',
- '金髮女郎':'成長高於參考線、通膨低於目標。這是相對有利的組合，企業營收與獲利較有支撐，通膨壓力又未升高；仍須確認通膨下降來自供給改善，而非需求快速轉弱。',
- '停滯性通膨':'成長低於參考線、通膨高於目標。政策兩難加劇：降息可能讓通膨預期再升，維持緊縮又可能壓低需求；企業成本與消費購買力都可能承壓。',
- '通縮壓力／需求降溫':'成長與通膨均低於參考線。若屬溫和降溫，利率下行可能支撐高品質債券；若就業與企業獲利同步惡化，信用風險及衰退風險會成為焦點。'
+ '再通膨／過熱':'成長高於 2% 參考線、CPI 高於 2% 比較線。需求動能較強，但價格壓力仍在；市場通常更關注利率維持高檔的時間，以及長天期債券、估值較高股票對實質利率的敏感度。',
+ '金髮女郎':'成長高於參考線、CPI 低於 2% 比較線。這是相對有利的組合，企業營收與獲利較有支撐，CPI 年增率低於 2% 比較線；仍須確認通膨下降來自供給改善，而非需求快速轉弱。',
+ '停滯性通膨':'成長低於參考線、CPI 高於 2% 比較線。政策兩難加劇：降息可能讓通膨預期再升，維持緊縮又可能壓低需求；企業成本與消費購買力都可能承壓。',
+ '通縮壓力／需求降溫':'成長與CPI 低於 2% 比較線。若屬溫和降溫，利率下行可能支撐高品質債券；若就業與企業獲利同步惡化，信用風險及衰退風險會成為焦點。'
 };
 let points=[],selected=0,rangeYears=20,playing=false,playTimer=null;
 function draw(){
@@ -109,7 +109,7 @@ function draw(){
  $('quadrant-chart').innerHTML=parts.join('');$('chart-wrap').hidden=false;
  $('quadrant-chart').querySelectorAll('circle[data-index]').forEach(c=>{c.addEventListener('click',()=>selectPoint(Number(c.dataset.index)));c.addEventListener('pointerenter',e=>{const p=points[Number(c.dataset.index)],tip=$('tooltip'),r=$('chart-wrap').getBoundingClientRect();tip.innerHTML='<b>'+p.quarter+'</b><br>實質 GDP：'+fmt(p.gdp)+'<br>CPI：'+fmt(p.cpi)+'<br>'+quadOf(p);tip.style.display='block';tip.style.left=Math.min(r.width-165,Math.max(5,e.offsetX+12))+'px';tip.style.top=Math.max(5,e.offsetY-20)+'px';});c.addEventListener('pointerleave',()=>$('tooltip').style.display='none');});
 }
-function selectPoint(i){selected=Math.max(0,Math.min(points.length-1,i));const p=points[selected];if(rangeYears!=='all'&&p.year<points.at(-1).year-rangeYears+1)setRange('all');const q=quadOf(p);$('quarter-slider').value=selected;$('selected-date').textContent=p.quarter+'｜'+q;$('interpretation').innerHTML='<strong>'+p.quarter+'｜'+q+'</strong><br>實質 GDP 年增率 '+fmt(p.gdp)+'；CPI 年增率 '+fmt(p.cpi)+'（相對 2% 比較線）。'+quadText[q];$('range-start').textContent=points[0].quarter;$('range-end').textContent=points.at(-1).quarter;draw();}
+function selectPoint(i){selected=Math.max(0,Math.min(points.length-1,i));const p=points[selected];if(rangeYears!=='all'&&p.year<points.at(-1).year-rangeYears+1)setRange('all');const q=quadOf(p);$('quarter-slider').value=selected;$('selected-date').textContent=p.quarter+'｜'+q;$('interpretation').innerHTML='<strong>'+p.quarter+'｜'+q+'</strong><br>實質 GDP 年增率 '+fmt(p.gdp)+'；CPI 年增率 '+fmt(p.cpi)+'（CPI 2% 為比較線，非聯準會 CPI 目標）。'+quadText[q];$('range-start').textContent=points[0].quarter;$('range-end').textContent=points.at(-1).quarter;draw();}
 function setRange(y){rangeYears=y;document.querySelectorAll('[data-range]').forEach(b=>b.classList.toggle('active',String(y)===b.dataset.range));draw();}
 function stop(){playing=false;clearInterval(playTimer);$('play').textContent='▶ 播放週期';}
 $('quarter-slider').addEventListener('input',e=>{stop();selectPoint(Number(e.target.value));});
