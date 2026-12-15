@@ -52,7 +52,7 @@ def validate(page, label, width):
     check(label+"_svg_rendered", page.locator("#quadrant-chart circle[data-index]").count() > 20)
     check(label+"_latest_values_populated", all(v not in ["—",""] for v in [page.locator("#gdp-latest").inner_text(),page.locator("#cpi-latest").inner_text(),page.locator("#quad-latest").inner_text()]))
     check(label+"_latest_quarter_consistent", page.locator("#asof").inner_text().split("｜")[0].endswith(page.locator("#selected-date").inner_text().split("｜")[0]))
-    check(label+"_four_quadrant_labels", all(x in page.locator("#quadrant-chart").inner_text() for x in ["停滯性通膨","再通膨／過熱","通縮壓力／需求降溫","金髮女郎"]))
+    check(label+"_four_quadrant_labels", all(x in page.locator("#quadrant-chart").evaluate("(e)=>e.textContent || \"\"") for x in ["停滯性通膨","再通膨／過熱","通縮壓力／需求降溫","金髮女郎"]))
     check(label+"_source_method_visible", all(x in page.locator(".method").inner_text() for x in ["A191RO1Q156NBEA","CPIAUCSL","2.0%"]))
     check(label+"_range_controls", page.locator("[data-range]").count()==4)
     page.locator('[data-range="10"]').click()
