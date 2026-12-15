@@ -2663,7 +2663,7 @@ def main():
             set_text(node, f"{report_label}（{report_weekday}）｜{'週一審核版' if monday else '週二至週五審核版'}；行情資料基準 {previous_trade}，各指標依項目日期與來源判讀")
     review_notice = "本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。"
     scope_note = (
-        f"五項關鍵價位採 {key_levels_date_label} 同日現金指數 OHLC 人工覆核，依傳統樞紐點公式計算 S2/S1/P/R1/R2；"
+        f"五項關鍵價位採 {key_levels_date_label} 同日現金指數 OHLC 人工覆核，依傳統多空分水嶺公式計算 S2/S1/P/R1/R2；"
         f"其餘44項行情、新聞與行事曆為 {report_cutoff} 查核快照"
         if is_live_key_levels else
         "本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面"
@@ -3438,7 +3438,7 @@ def main():
             detail_body.append(source_link(item["url"], item.get("source_name") or "OHLC source"))
             detail_body.append("。")
     else:
-        detail_body.append("本次五項現金指數 OHLC 高低價欄位未完整取得；五大指數收盤價仍依本報行情表呈現。樞紐點數值待核實，因此不沿用母版舊數值，也不以 CFD／期貨替代。")
+        detail_body.append("本次五項現金指數 OHLC 高低價欄位未完整取得；五大指數收盤價仍依本報行情表呈現。多空分水嶺數值待核實，因此不沿用母版舊數值，也不以 CFD／期貨替代。")
     if data.get("core_observation"):
         core_panel = unique(view, ".focus-panel.focus-core", "core observation tab")
         callout = unique(core_panel, ".callout", "core observation content")
