@@ -7,6 +7,9 @@ on:
       - "research/tac-chart1/**"
       - "interactive-charts/index.html"
       - ".github/scripts/test_chart1_preview_browser.py"
+      - ".github/scripts/update_chart1_data.py"
+      - ".github/workflows/chart1-data-refresh.yml"
+      - ".github/workflows/pages.yml"
       - ".github/workflows/chart1-preview-visual-qa.yml"
   push:
     branches: [main]
