@@ -43,7 +43,7 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           python -m pip install --upgrade pip
-          python -m pip install playwright openpyxl
+          python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Fetch and normalize official BEA and FRED CPI data
         run: python .github/scripts/update_chart1_data.py
