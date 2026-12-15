@@ -45,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright openpyxl
           python -m playwright install --with-deps chromium
-      - name: Fetch and normalize official BEA and BLS data
+      - name: Fetch and normalize official BEA and FRED CPI data
         run: python .github/scripts/update_chart1_data.py
       - name: Render and validate desktop and mobile previews
         run: python .github/scripts/test_chart1_preview_browser.py
