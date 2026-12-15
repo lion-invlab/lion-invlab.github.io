@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TAC Chart 1｜經濟成長 × 通膨四象限</title>
+<title>TAC Chart 1｜美國景氣在哪一格？成長 × 通膨四象限</title>
 <style>
 :root{--red:#b8202f;--red2:#d94b57;--ink:#202630;--muted:#737d8b;--line:#e4e8ee;--paper:#f5f6f8;--navy:#111d30;--gold:#c7a66a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -30,10 +30,16 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
 <main>
 <header>
  <div class="eyebrow">TAC INVESTMENT DECISION CHARTS · CHART 01</div>
- <h1>經濟成長 × 通膨四象限</h1>
- <p class="lead">用實質 GDP 年增率與 CPI 年增率定位美國景氣環境，追蹤經濟週期如何在「成長」與「物價」之間移動。圖中每個圓點代表一季，沿時間順序連接，可切換觀察區間並逐季檢視。</p>
+ <h1>美國景氣在哪一格？成長 × 通膨四象限</h1>
+ <p class="lead"><b>這張圖在回答：美國經濟現在是過熱、剛剛好、停滯性通膨，還是需求降溫？</b>橫軸是實質 GDP 年增率、縱軸是 CPI 年增率，每個圓點代表一季，沿時間順序連成軌跡；先看最前面的現階段解讀，再用下圖驗證。</p>
  <div class="meta"><span class="pill">美國宏觀經濟</span><span class="pill">季度資料</span><span class="pill">歷史軌跡</span><span class="pill">互動判讀</span></div>
 </header>
+<section class="card">
+ <h2>現階段解讀（2026/12/15）</h2>
+ <p class="desc" style="margin:6px 0 0;font-size:13px;line-height:1.8;color:#4f5967"><b>現在的位置：</b>最新完整季度 2026-Q3，實質 GDP 年增 2.3%、CPI 年增 3.46%，落在「再通膨／過熱」格，已經連續 14 季在同一格，CPI 更是自 2021-Q2 起連續 21 季高於 2%。但這個標籤有點名不符實：成長只比分界線高 0.3 個百分點，是近 20 年的中位水準，一點都不過熱；真正的問題是通膨離 2% 還差 1.46 個百分點，下不來。</p>
+ <p class="desc" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#4f5967"><b>方向的變化：</b>2026-Q2 CPI 一度衝到 3.80%，Q3 回落到 3.46%，是再升之後緩和、不是回到低檔；GDP 從 2.6% 降到 2.2–2.3%，降溫後持平。整體是在同一格裡，往「成長弱一點、通膨高一點」的方向慢慢漂。</p>
+ <p class="desc" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#4f5967"><b>對操作的含義：</b>通膨卡在 3% 以上，聯準會降息空間受限，長天期債券和高估值股票對利率最敏感；但成長還守在 2% 上方，還不是停滯性通膨那種股債雙殺的劇本。改判的觸發點：GDP 跌破 2% 且 CPI 還在 3% 以上，就正式往停滯性通膨移動；CPI 回到 2.5% 以下、GDP 守住 2%，才接近金髮女郎。本段是 12/15 當下解讀；季度資料落後即時狀況約一季，這是後照鏡，不是即時定位。</p>
+</section>
 <section class="card">
  <div class="card-head"><div><h2>最新經濟週期定位</h2><div class="desc">橫軸：實質 GDP 年增率｜縱軸：CPI 年增率。紅色十字為參考分界線。</div></div><div class="asof" id="asof">資料載入中…</div></div>
  <div class="kpis">
@@ -43,7 +49,7 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
  </div>
 </section>
 <section class="card">
- <div class="card-head"><div><h2>景氣循環四象限</h2><div class="desc">選取任一季度檢視當時的成長與通膨組合；紅色圓點代表最新完整季度。</div></div><div class="asof" id="selected-date">—</div></div>
+ <div class="card-head"><div><h2>景氣循環四象限</h2><div class="desc">讀法三步驟：① 先看紅點落在哪一格；② 再看離紅色分界線多遠——貼著線和深入格子裡，意義完全不同；③ 最後看最近幾季往哪個方向移動。選取任一季度可檢視當時的組合。<br>注意：四象限標籤是依兩條 2% 參考線做的機械分類，不是官方景氣認定；CPI 的 2% 是比較線，聯準會的 2% 目標看的是 PCE、不是 CPI。資料缺 2025-Q4 一季，軌跡線是跨過缺口直接連接的。</div></div><div class="asof" id="selected-date">—</div></div>
  <div id="chart-status" class="status">正在讀取 FRED 歷史資料。首次載入可能需要數秒。</div>
  <div class="chart-wrap" id="chart-wrap" hidden><div class="tooltip" id="tooltip"></div><svg id="quadrant-chart" viewBox="0 0 1000 620" role="img" aria-label="美國經濟成長與通膨四象限歷史軌跡圖"></svg></div>
  <div class="legend"><span><i class="dot"></i>最新完整季度</span><span><i class="dot" style="background:#c7a66a"></i>歷史季度</span><span>連線方向：由早至晚</span></div>
@@ -57,8 +63,8 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
 <section class="card">
  <h2>四種景氣環境怎麼看</h2>
  <div class="quad-grid">
-  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↑</span><b>再通膨／過熱</b><p>成長高於參考線、CPI 高於 2% 比較線。需求偏強但物價壓力升高，利率可能維持高檔；留意長天期債券與高估值資產的利率敏感度。</p></div>
-  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↓</span><b>金髮女郎</b><p>成長維持韌性、CPI 低於 2% 比較線。較有利於企業獲利與風險性資產，但仍須確認通膨下降是否伴隨需求急凍。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↑</span><b>再通膨／過熱</b><p>成長高於參考線、CPI 高於 2% 比較線。需求偏強但物價壓力升高，利率可能維持高檔；留意長天期債券與高估值資產的利率敏感度。若成長只是貼著 2% 線、通膨卻高出很多，那不是過熱，是通膨下不來，要看離分界線的距離。</p></div>
+  <div class="quad"><span class="tag">GROWTH ↑ · INFLATION ↓</span><b>金髮女郎（剛剛好）</b><p>成長不過熱、通膨也不高，剛剛好的組合：成長維持韌性、CPI 低於 2% 比較線。較有利於企業獲利與風險性資產，但仍須確認通膨下降是否伴隨需求急凍。</p></div>
   <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↑</span><b>停滯性通膨</b><p>成長降溫但 CPI 仍高於 2% 比較線。央行政策取捨困難，企業成本與消費購買力承壓，股債可能同時面臨波動。</p></div>
   <div class="quad"><span class="tag">GROWTH ↓ · INFLATION ↓</span><b>通縮壓力／需求降溫</b><p>成長與 CPI 同步低於各自參考線。若只是溫和降溫，利率下行可支撐高品質債券；若衰退風險升高，信用風險與企業獲利下修更重要。</p></div>
  </div>
@@ -70,6 +76,7 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
   <p><b>經濟成長：</b>美國 BEA 實質 GDP 年增率（季度、季節調整），BEA 實質 GDP 年增率，FRED series <code>A191RO1Q156NBEA</code>（原始來源為 BEA）。<br>
   <b>通膨：</b>美國 BLS CPI-U 全項指數（季節調整），BLS CPI-U 全項目、季節調整後序列，FRED series <code>CPIAUCSL</code>；以 CPIAUCSL 月指數計算 12 個月年增率，再取同季三個月平均值，與 GDP 季度配對。僅納入具備完整 CPI 同季資料的季度。<br>
   <b>象限分界：</b>GDP 年增率 2.0% 為長期成長參考線（簡化基準，並非 CBO 對潛在 GDP 的即時估計）；CPI 年增率 2.0% 為比較參考線；聯準會正式 2% 長期通膨目標以 PCE 價格指數衡量，並非 CPI。四象限名稱用於描述經濟組合，不代表官方景氣循環認定。<br>
+  <b>缺漏季度：</b>2025-Q4 不在資料中（僅納入具備完整 CPI 同季資料的季度），圖上軌跡跨過該季直接連接，判讀移動方向時請留意。<br>
   <b>資料修訂：</b>GDP 與 CPI 歷史資料可能隨 BEA／BLS 修訂而回溯變動；本圖顯示 FRED 所發布、源自 BEA 與 BLS 的最新可取得資料版本，非即時預測或即時 nowcast。</p>
   <p>來源：<a href="https://www.bea.gov/data/gdp/gross-domestic-product" target="_blank" rel="noopener">BEA：實質 GDP 年增率</a> · <a href="https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm" target="_blank" rel="noopener">BLS：CPI-U 指數與序列代碼</a> · <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf" target="_blank" rel="noopener">Federal Reserve：長期目標與政策策略</a></p>
  </div>
