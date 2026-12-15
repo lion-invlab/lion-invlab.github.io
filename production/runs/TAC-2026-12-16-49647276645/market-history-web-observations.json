@@ -3103,7 +3103,7 @@
   ],
   "fedwatch": {
     "status": "VERIFIED",
-    "source_name": "Investing.com Fed Rate Monitor Tool",
+    "source_name": "Investing.com Fed Rate Monitor",
     "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
     "read_method": "CHATGPT_WEB_OPEN_FEDWATCH_PAGE",
     "read_status": "PAGE_CONTENT_READ_SUCCESS",
@@ -3119,14 +3119,16 @@
         "probability": 14.2,
         "previous_day_probability": 14.2,
         "previous_week_probability": 27.5,
-        "normalized_outcome": "HOLD"
+        "normalized_outcome": "HOLD",
+        "outcome": "hold"
       },
       {
         "rate_range": "4.25 - 4.50",
         "probability": 85.8,
         "previous_day_probability": 85.8,
         "previous_week_probability": 70,
-        "normalized_outcome": "HIKE"
+        "normalized_outcome": "HIKE",
+        "outcome": "hike"
       }
     ],
     "probability_total": 100,
@@ -3145,7 +3147,9 @@
     "official_current_target_range_line_start": 8,
     "official_current_target_range_line_end": 15,
     "official_current_target_range_checked_at_utc": "2026-12-15T21:15:53Z",
-    "reason": null
+    "reason": null,
+    "report_date": "2026-12-16",
+    "trading_date": "2026-12-15"
   },
   "capture_notes": [
     "All 44 market identities were read from the target-date row dated 2026-12-15.",
