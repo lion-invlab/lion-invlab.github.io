@@ -67,11 +67,11 @@ header:after{content:"";position:absolute;width:260px;height:260px;border:1px so
 <section class="card">
  <h2>資料與計算方法</h2>
  <div class="method">
-  <p><b>經濟成長：</b>美國 BEA 實質 GDP 年增率（季度、季節調整），FRED series <code>A191RO1Q156NBEA</code>。<br>
-  <b>通膨：</b>美國 BLS CPI-U 全項指數（季節調整），FRED series <code>CPIAUCSL</code>；以月指數計算 12 個月年增率，再取同季有效月份平均值，與 GDP 季度配對。僅納入具備完整 CPI 同季資料的季度。<br>
+  <p><b>經濟成長：</b>美國 BEA 實質 GDP 年增率（季度、季節調整），BEA NIPA Table 1.1.11，series <code>A191RO</code>。<br>
+  <b>通膨：</b>美國 BLS CPI-U 全項指數（季節調整），BLS CPI-U seasonally adjusted series <code>CUSR0000SA0</code>；以月指數計算 12 個月年增率，再取同季有效月份平均值，與 GDP 季度配對。僅納入具備完整 CPI 同季資料的季度。<br>
   <b>象限分界：</b>GDP 年增率 2.0% 為長期成長參考線（簡化基準，並非 CBO 對潛在 GDP 的即時估計）；CPI 年增率 2.0% 為比較參考線；聯準會正式 2% 長期通膨目標以 PCE 價格指數衡量，並非 CPI。四象限名稱用於描述經濟組合，不代表官方景氣循環認定。<br>
-  <b>資料修訂：</b>GDP 與 CPI 歷史資料可能隨 BEA／BLS 修訂而回溯變動；本圖顯示 FRED 最新可取得版本，非即時預測或即時 nowcast。</p>
-  <p>來源：<a href="https://fred.stlouisfed.org/series/A191RO1Q156NBEA" target="_blank" rel="noopener">FRED／BEA：實質 GDP 年增率</a> · <a href="https://fred.stlouisfed.org/series/CPIAUCSL" target="_blank" rel="noopener">FRED／BLS：CPI-U 指數</a> · <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf" target="_blank" rel="noopener">Federal Reserve：長期目標與政策策略</a></p>
+  <b>資料修訂：</b>GDP 與 CPI 歷史資料可能隨 BEA／BLS 修訂而回溯變動；本圖顯示 BEA 與 BLS 最新可取得發布版本，非即時預測或即時 nowcast。</p>
+  <p>來源：<a href="https://www.bea.gov/data/gdp/gross-domestic-product" target="_blank" rel="noopener">BEA：實質 GDP 年增率</a> · <a href="https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm" target="_blank" rel="noopener">BLS：CPI-U 指數與序列代碼</a> · <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf" target="_blank" rel="noopener">Federal Reserve：長期目標與政策策略</a></p>
  </div>
 </section>
 <footer class="method" style="padding:14px 3px 0">TAC 投資決策圖表模組｜Chart 01 · 資料來源及計算口徑如上。圖表定位僅供研究參考，不構成個別投資建議。</footer>
