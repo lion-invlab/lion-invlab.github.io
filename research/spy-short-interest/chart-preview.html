@@ -38,7 +38,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <div class="kpi"><div class="kpi-label">有效空單比例觀測</div><div class="kpi-value" id="validCount">—</div><div class="kpi-foot">共 210 筆歷史觀測；1 筆缺少同日分母</div></div>
 </section>
 <section class="card">
- <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc"><b>重點：紅線方向跟藍線一不一致。</b>紅線是空頭比例（左軸），藍線是 SPY 價格（右軸）；最新比例約 9.4%（2026/11 結算），落在近九年約第 6 百分位，屬歷史低檔——空頭部位目前偏輕。</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
+ <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc"><b>重點：紅線方向跟藍線一不一致。</b>紅線是空頭比例（左軸），藍線是 SPY 價格（右軸）；最新比例約 9.9%（2026/11/30 結算），落在近九年約第 11 百分位，仍屬歷史低檔——空頭部位偏輕，但已較前一期回升。</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
  <div class="controls" aria-label="時間範圍">
   <button data-range="1">近 1 年</button><button data-range="3">近 3 年</button><button data-range="5">近 5 年</button><button data-range="all" class="active">完整期間</button>
  </div>
@@ -68,7 +68,7 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <div class="method-body">
   <p><strong>空頭未平倉比例</strong>＝Short Interest Shares ÷ Shares Outstanding × 100。空單資料取自 <a href="https://www.chartmill.com/stock/quote/SPY/ownership/short-interest" target="_blank" rel="noopener">ChartMill SPY Short Interest 歷史表</a>；分母採 State Street SPDR S&amp;P 500 ETF Trust 官方 NAV 歷史檔中與每筆 Settlement Date 完全相同日期的 Shares Outstanding。</p>
   <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一筆可用交易日的原始 NAV 值呈現（2026/12 資料截至 12/04）；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
-  <p>空單資料涵蓋 2017/12/29–2026/11/13，共 210 筆；其中 209 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/04。</p>
+  <p>空單資料涵蓋 2017/12/29–2026/11/30，共 211 筆；其中 210 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/04。</p>
   <p>資料檔：<a href="../../data/spy-short-interest/spy-short-interest.json" target="_blank" rel="noopener">SPY Short Interest / NAV JSON</a>。</p>
  </div>
 </details>
