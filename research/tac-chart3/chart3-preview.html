@@ -1,4 +1,4 @@
-<!-- S&P 500 daily history data refreshed through 2026-11-18; no visual layout changes -->
+<!-- S&P 500 daily history data refreshed through 2026-12-11 (FRED SP500 increment); stress data refreshed 2026-12-15 from FRED -->
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -89,9 +89,9 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
 </header>
 <section class="card" style="margin-bottom:15px">
  <h2>現階段解讀（2026/12/15）</h2>
- <p class="desc" style="margin:6px 0 0"><b>現在的位置：</b>依本頁資料（週頻指標截至 2026/11/27、VIX 截至 12/04），四項壓力百分位是 VIX 約 77、金融狀況約 73、信用約 72、金融壓力約 79——全部在十年中段以上、逼近 80 高壓線，但還沒站上系統性防禦門檻。S&amp;P 500（12/07 收盤 7,223）低於 13 週均線約 7,607，短線趨勢偏弱。</p>
- <p class="desc" style="margin:8px 0 0"><b>方向的變化：</b>金融壓力四週內從約 43 衝到 79，金融狀況也從約 65 升到 73，壓力是真的在擴散、不是只有情緒；VIX 反而從約 87 回落到 77，恐慌峰值已過。這個組合是「融資環境轉緊」，不是崩盤式恐慌。</p>
- <p class="desc" style="margin:8px 0 0"><b>對操作的含義：</b>照本頁判讀規則，現在是「續抱，但停止追價」：新資金等回檔分批、先訂好減碼線——金融狀況與金融壓力同時站上 80、且指數還在 13 週均線下方，就先減 10–20%。下方「每日市場風險判讀」會隨資料自動更新，本段是 12/15 當下解讀；若兩項指標站上 80，基調就要從停止追價升級為分批減碼。</p>
+ <p class="desc" style="margin:6px 0 0"><b>現在的位置：</b>依最新資料（週頻指標截至 2026/12/04、VIX 截至 12/11），四項壓力百分位是 VIX 約 82、金融狀況約 71、信用約 71、金融壓力約 53——只有 VIX 站在十年高檔，融資面的壓力已明顯退下來，離系統性防禦門檻（金融狀況與金融壓力同站 80）還很遠。S&amp;P 500（12/11 收盤 7,066）低於 13 週均線約 7,575，短線趨勢仍偏弱。</p>
+ <p class="desc" style="margin:8px 0 0"><b>方向的變化：</b>上一週還逼近高壓線的金融壓力，最新一週從約 79 大幅掉到 53（原始值 -0.14 降到 -0.45），金融狀況也穩在約 71 沒再上升——壓力沒有擴散，融資環境反而鬆下來。真正衝高的是 VIX：四週百分位上升約 16 點到 82，是避險需求急增。這個組合是「情緒緊張、融資面沒事」，訊號分歧，不是系統性壓力。</p>
+ <p class="desc" style="margin:8px 0 0"><b>對操作的含義：</b>照本頁判讀規則，現在是「不賣、不追：續抱核心，新錢等回檔」——VIX 單獨衝高多半是短期事件，為它清倉常常賣在低點；新資金分批等回檔（自高點回落 3–5% 第一批、5–8% 第二批，第三批等站回 13 週均線）。減碼線不變：金融狀況與金融壓力同時站上 80 且還在上升、指數又在 13 週均線下方，就先減 10–20%。下方「每日市場風險判讀」會隨資料自動更新，本段是 12/15 當下解讀。</p>
 </section>
 
 
@@ -152,7 +152,7 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
  <div class="event-filter-panel"><div class="event-filter-heading"><strong>歷史事件／市場回檔篩選</strong><span>預設全選；可分別控制事件區帶與回檔標記</span></div><div class="event-filter-actions"><button type="button" id="select-all-history">全選</button><button type="button" id="clear-all-history">全部取消</button></div><div class="event-key" id="event-drawdown-key" aria-label="可勾選的歷史重大事件與標普500回檔清單"></div></div>
  <details class="method-details" id="method-details">
   <summary>資料計算與觀測方法 <span>點此展開</span></summary>
-  <div class="method-details-content"><div class="desc combined-note">壓力指標百分位只在累積滿 520 筆有效週頻觀測後才開始顯示；每週使用當週及以前最近 520 筆，不使用未來資料。樣本不足期間保留空白，不插值、不補值、不 forward-fill。S&P 500 使用日收盤價序列（1927/12/30–2026/11/10）；四項金融壓力指標仍使用週頻觀測。四項金融壓力指標仍各自獨立，不合成綜合分數。</div></div>
+  <div class="method-details-content"><div class="desc combined-note">壓力指標百分位只在累積滿 520 筆有效週頻觀測後才開始顯示；每週使用當週及以前最近 520 筆，不使用未來資料。樣本不足期間保留空白，不插值、不補值、不 forward-fill。S&P 500 使用日收盤價序列（1927/12/30–2026/12/11）；四項金融壓力指標仍使用週頻觀測。四項金融壓力指標仍各自獨立，不合成綜合分數。</div></div>
  </details>
 </section>
 <section class="guide" id="beginner-reading-guide" aria-labelledby="beginner-guide-title">
@@ -178,7 +178,7 @@ svg text{font-family:inherit;fill:#354256;font-size:11px}
  <div class="note"><strong>資料處理原則</strong>保留原始缺值與各系列原生日期，不做插值、補值、前值填補或頻率重採樣。</div>
 </div>
 <details class="method-details" id="percentile-reading"><summary>百分位讀法與投資判讀限制 <span>點此展開</span></summary><div class="method-details-content"><div class="desc">百分位以各指標近 520 週有效觀測計算，只用當週以前的資料，不使用未來資料；樣本不足期間留白。判讀門檻見上方「判讀尺」；買賣建議依門檻與 S&amp;P 500 趨勢共同判斷，不因單一指標直接全數清倉。</div></div></details>
-<footer id="data-provenance"><strong>資料來源與資料說明</strong><br>金融壓力序列：VIXCLS 來源為 Chicago Board Options Exchange（經 FRED / ALFRED）；NFCI 與 NFCICREDIT 來源為 Federal Reserve Bank of Chicago（經 FRED / ALFRED）；STLFSI4 來源為 Federal Reserve Bank of St. Louis（經 FRED / ALFRED）。各系列保留原生頻率、日期與缺值，不插值、不前值填補。NFCICREDIT 為 NFCI 子指標，不視為獨立第二訊號。各系列資料來源與版本資訊依原始資料頁標示。<br>S&amp;P 500 日收盤價共 24,839 筆，1927-12-30 至 2026-11-18。1927-12-30 至 1993-12-30 使用固定版本 FJA 歷史檔；該專案 README 指出原始資料來自 Yahoo Finance。1993-12-31 至 2026-11-10 使用先前驗證的近期 compact snapshot；2026-11-11 至 2026-11-18 追加六筆 Yahoo Finance ^GSPC 歷史資料頁的每日 Close，來源、查核時間與 SHA-256 保存在 Manifest 的增量帳來源紀錄。1993-12-31 邊界重疊差異為 0；不插值、不前值填補。FJA 專案與其上游資料分別標示來源。<a href="https://github.com/fja05680/dow-sp500-100-years" target="_blank" rel="noopener">FJA 歷史資料與來源說明</a>。價格指數不含股息，非即時報價。<br>本頁使用 FRED® / ALFRED 資料，但不代表 Federal Reserve Bank of St. Louis 背書或認證。完整資料版本、雜湊、Vintage 覆蓋與來源資訊見 <a href="../../data/tac-chart3/manifest.json">Chart 3 data manifest</a>。判讀參考：<a href="https://www.stlouisfed.org/publications/page-one-economics/2020/09/15/measuring-financial-and-economic-risk-with-fred" target="_blank" rel="noopener">St. Louis Fed：VIX 與金融風險</a>、<a href="https://www.chicagofed.org/publications/chicago-fed-letter/2017/386" target="_blank" rel="noopener">Chicago Fed：NFCI 解讀</a>、<a href="https://www.stlouisfed.org/on-the-economy/2014/june/what-is-the-st-louis-fed-financial-stress-index" target="_blank" rel="noopener">St. Louis Fed：STLFSI 解讀</a>。Release date 未由 observations endpoint 提供時維持空白，不以觀測日期代替發布日期。</footer>
+<footer id="data-provenance"><strong>資料來源與資料說明</strong><br>金融壓力序列：VIXCLS 來源為 Chicago Board Options Exchange（經 FRED / ALFRED）；NFCI 與 NFCICREDIT 來源為 Federal Reserve Bank of Chicago（經 FRED / ALFRED）；STLFSI4 來源為 Federal Reserve Bank of St. Louis（經 FRED / ALFRED）。各系列保留原生頻率、日期與缺值，不插值、不前值填補。NFCICREDIT 為 NFCI 子指標，不視為獨立第二訊號。各系列資料來源與版本資訊依原始資料頁標示。<br>S&amp;P 500 日收盤價共 24,851 筆，1927-12-30 至 2026-12-11。1927-12-30 至 1993-12-30 使用固定版本 FJA 歷史檔；該專案 README 指出原始資料來自 Yahoo Finance。1993-12-31 至 2026-12-07 使用先前驗證的近期 compact snapshot（含 TAC 早報查核增量）；2026-12-08 至 2026-12-11 追加四筆 FRED SP500 官方日收盤價（2026-12-15 抓取）。1993-12-31 邊界重疊差異為 0；不插值、不前值填補。FJA 專案與其上游資料分別標示來源。<a href="https://github.com/fja05680/dow-sp500-100-years" target="_blank" rel="noopener">FJA 歷史資料與來源說明</a>。價格指數不含股息，非即時報價。<br>本頁使用 FRED® / ALFRED 資料，但不代表 Federal Reserve Bank of St. Louis 背書或認證。完整資料版本、雜湊、Vintage 覆蓋與來源資訊見 <a href="../../data/tac-chart3/manifest.json">Chart 3 data manifest</a>。判讀參考：<a href="https://www.stlouisfed.org/publications/page-one-economics/2020/09/15/measuring-financial-and-economic-risk-with-fred" target="_blank" rel="noopener">St. Louis Fed：VIX 與金融風險</a>、<a href="https://www.chicagofed.org/publications/chicago-fed-letter/2017/386" target="_blank" rel="noopener">Chicago Fed：NFCI 解讀</a>、<a href="https://www.stlouisfed.org/on-the-economy/2014/june/what-is-the-st-louis-fed-financial-stress-index" target="_blank" rel="noopener">St. Louis Fed：STLFSI 解讀</a>。Release date 未由 observations endpoint 提供時維持空白，不以觀測日期代替發布日期。</footer>
 </main>
 <script>
 const DATA_URL='../../data/tac-chart3/chart3_market_stress.json';
@@ -420,7 +420,7 @@ function renderDailyRiskBrief(byId,weekly,generatedAt,sp500Snapshot){
  const fmtDelta=x=>x===null?'變化不足':(x>0?'▲ +':x<0?'▼ ':'→ ')+Math.abs(x).toFixed(1)+' 百分點';
  const metricNames={VIXCLS:'VIX｜市場避險需求',NFCI:'NFCI｜金融環境',NFCICREDIT:'NFCI Credit｜信用風險',STLFSI4:'STLFSI4｜金融壓力'};
  document.getElementById('risk-metrics').innerHTML=Object.keys(metricNames).map(id=>'<div class="risk-metric"><span class="risk-metric-name">'+metricNames[id]+'<br><small style="color:#91a2ba">'+(m[id].date||'無有效觀測')+'</small></span><span class="risk-metric-value">'+fmtP(m[id].value)+'</span><span class="risk-metric-delta '+(m[id].delta>0?'up':m[id].delta<0?'down':'')+'">'+fmtDelta(m[id].delta)+'</span></div>').join('');
- document.getElementById('decision-asof').textContent='資料版本 '+generatedAt.slice(0,10)+'｜四項指標下次共同更新：2026-11-18（週三，依 FRED 公布行事曆）';
+ const genDate=new Date(generatedAt.slice(0,10)+'T00:00:00Z');const nextWed=new Date(genDate);nextWed.setUTCDate(nextWed.getUTCDate()+((3-genDate.getUTCDay()+7)%7||7));document.getElementById('decision-asof').textContent='資料版本 '+generatedAt.slice(0,10)+'｜四項指標下次共同更新：'+nextWed.toISOString().slice(0,10)+'（週三，依 FRED 公布行事曆）';
  document.getElementById('risk-state').textContent=state;
  document.getElementById('risk-grade').textContent=grade;
  const riskPosition=enough?Object.values(m).reduce((sum,item)=>sum+item.value,0)/4:null;
