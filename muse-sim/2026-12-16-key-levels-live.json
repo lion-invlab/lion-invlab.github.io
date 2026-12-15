@@ -1,0 +1,75 @@
+{
+ "baseline_date": "2026-12-15",
+ "items": [
+  {
+   "key": "dow",
+   "name": "道瓊工業指數",
+   "trading_date": "2026-12-15",
+   "quote_type": "cash_index",
+   "ohlc": "開 48,584.20／高 48,714.05／低 47,706.92／收 47,713.77",
+   "s2": "47,037.78",
+   "s1": "47,375.78",
+   "p": "48,044.91",
+   "r1": "48,382.91",
+   "r2": "49,052.04",
+   "source_name": "Investing.com Historical Data",
+   "url": "https://www.investing.com/indices/us-30-historical-data"
+  },
+  {
+   "key": "sp500",
+   "name": "S&P 500",
+   "trading_date": "2026-12-15",
+   "quote_type": "cash_index",
+   "ohlc": "開 7,025.07／高 7,026.04／低 6,920.63／收 6,931.26",
+   "s2": "6,853.90",
+   "s1": "6,892.58",
+   "p": "6,959.31",
+   "r1": "6,997.99",
+   "r2": "7,064.72",
+   "source_name": "Investing.com Historical Data",
+   "url": "https://www.investing.com/indices/us-spx-500-historical-data"
+  },
+  {
+   "key": "nasdaq",
+   "name": "Nasdaq Composite",
+   "trading_date": "2026-12-15",
+   "quote_type": "cash_index",
+   "ohlc": "開 23,525.23／高 23,543.52／低 23,213.03／收 23,264.38",
+   "s2": "23,009.82",
+   "s1": "23,137.10",
+   "p": "23,340.31",
+   "r1": "23,467.59",
+   "r2": "23,670.80",
+   "source_name": "Investing.com Historical Data",
+   "url": "https://www.investing.com/indices/nasdaq-composite-historical-data"
+  },
+  {
+   "key": "sox",
+   "name": "費城半導體指數（SOX）",
+   "trading_date": "2026-12-15",
+   "quote_type": "cash_index",
+   "ohlc": "開 8,998.50／高 9,120.90／低 8,838.60／收 8,840.10",
+   "s2": "8,650.90",
+   "s1": "8,745.50",
+   "p": "8,933.20",
+   "r1": "9,027.80",
+   "r2": "9,215.50",
+   "source_name": "Investing.com Historical Data",
+   "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+  },
+  {
+   "key": "russell2000",
+   "name": "Russell 2000",
+   "trading_date": "2026-12-15",
+   "quote_type": "cash_index",
+   "ohlc": "開 2,632.34／高 2,637.68／低 2,585.09／收 2,586.94",
+   "s2": "2,550.65",
+   "s1": "2,568.79",
+   "p": "2,603.24",
+   "r1": "2,621.38",
+   "r2": "2,655.83",
+   "source_name": "Investing.com Historical Data",
+   "url": "https://www.investing.com/indices/smallcap-2000-historical-data"
+  }
+ ]
+}

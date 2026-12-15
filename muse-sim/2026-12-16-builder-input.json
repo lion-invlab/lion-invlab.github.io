@@ -1,0 +1,1760 @@
+{
+ "report_date": "2026-12-16",
+ "timezone": "Asia/Taipei",
+ "trading_date": "2026-12-15",
+ "summary": "緊縮未完被坐實，先守不追。定性：連跌第二天不是單一利空：核心 PPI 黏、Williams 明說再緊縮、亞股晶片跟跌，賣壓擴散到金融與能源。標普站回多空分水嶺 6,959.31 且金融止跌，才談加碼。Fed：1 月升息機率 83.5%。今晚零售銷售與 Bowman 演講是驗證點；機率沒回 70% 以下不加高估值股，零售若強、再降曝險。AI 分化：Oracle 與 Cloudflare 漲、Nvidia 中國出貨暫停創新低：只留有訂單與現金流者，台股守 36,000、台積電守 2,000 元再評估。",
+ "sentiment": "恐懼貪婪指數 22（Extreme Fear，前一日 23）、VIX 25.38（+3.13%）。情緒續降、波動回升：連跌第二天。修復條件：升息機率回 70% 以下、標普站回多空分水嶺 6,959.31、金融止跌。",
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-16T02:15:00+08:00",
+   "source": "Reuters",
+   "title": "Williams：明年可能需要進一步緊縮，通膨 2029 年才回 2%",
+   "summary": "紐約聯準會總裁 Williams 升息後首度公開發言，明說「some further tightening」明年可能適當，未給時點與幅度；預估 PCE 通膨 2027 年約 2.5%、2029 年才回 2%，GDP 增 2.75%–3%、失業率降至 3.75%，並稱 AI 已成持續性通膨驅動因子。",
+   "url": "https://wtbx.com/2026/12/15/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely/",
+   "published_at_tw": "2026-12-16 02:15",
+   "published_at_source": "2026-12-16 02:15",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-16T05:00:00+08:00",
+   "source": "WSJ",
+   "title": "道瓊與那指抹去 2026 年漲幅，能源金融領跌",
+   "summary": "週二道瓊跌 786 點、那指與道瓊雙雙抹去今年漲幅，標普仍小幅年漲；Oracle 漲 9.9% 難抵 AI 與通膨疑慮，能源與金融為主要拖累。連跌第二天，賣壓由科技擴散到傳產與金融。",
+   "url": "https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8",
+   "published_at_tw": "2026-12-16 05:00",
+   "published_at_source": "2026-12-16 05:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-15T21:30:00+08:00",
+   "source": "Zacks",
+   "title": "PPI 整體降溫靠能源，核心月增 0.4% 為預期兩倍",
+   "summary": "11 月 PPI 月減 0.1%、年增 5.7% 低於預期，但核心 PPI 月增 0.4%（預期 0.2%）、年增 4.9%；Empire State 製造業指數跳升至 15.9、價格支付指數 58.0。數據不給 Fed 停手理由。",
+   "url": "https://www.zacks.com/stock/news/3045643/ppi-advances-slower-empire-state-stronger",
+   "published_at_tw": "2026-12-15 21:30",
+   "published_at_source": "2026-12-15 21:30",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "WSJ",
+   "title": "Oracle 週二漲 9.9%：200 億美元募資完成，資金備妥",
+   "summary": "Oracle 宣布 200 億美元募資完成、FY27–FY30 投資資金備妥，Q3 指引營收增 36%–40%；週二股價收漲約 9.9%。但 RPO 季減至 6,380 億美元、自由現金流 -244 億美元，融資疑慮只是緩解、未消失。",
+   "url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998",
+   "published_at_tw": "2026-12-16 01:00",
+   "published_at_source": "2026-12-16 01:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-15T13:56:00+08:00",
+   "source": "中央社 CNA",
+   "title": "台股收跌 926 點力守 36,000，台積電跌 50 元收 2,000",
+   "summary": "加權指數跌 926.11 點收 36,102.06，盤中一度失守 36,000；台積電跌 50 元收 2,000 元整數關卡，聯發科跌 2.75%。三大法人賣超 298.43 億元，投信大砍 213.99 億元，新台幣收 33.118 元。",
+   "url": "https://www.cna.com.tw/news/afe/202612150145.aspx",
+   "published_at_tw": "2026-12-15 13:56",
+   "published_at_source": "2026-12-15 13:56",
+   "source_timezone": "Asia/Taipei"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-15T23:00:00+08:00",
+   "source": "Finpresso",
+   "title": "Bowman 參議院聽證談監管改革，未釋利率訊號",
+   "summary": "Bowman 晚間聽證為監管主題：Basel III 資本改革四支柱完成、2028 年生效，CAMELS 定案，坦承 SVB 監督未能化解關鍵脆弱點。先前 FSB 預錄致詞談監管現代化。兩場都沒有貨幣政策訊號，今晚 22:00 演講才是利率看點。",
+   "url": "https://finpresso.com/blog/bowman-senate-capital-rewrite-supervision-rebuild",
+   "published_at_tw": "2026-12-15 23:00",
+   "published_at_source": "2026-12-15 23:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-15T16:00:00+08:00",
+   "source": "AP",
+   "title": "亞股跟跌：韓股跌 2.4%、台股跌 2.5%，晶片領跌",
+   "summary": "AI 賣壓擴散至亞洲：KOSPI 跌 2.36% 收 5,010.04，SK 海力士跌 3%、三星跌 2.2%；日經跌 0.83%、恆生跌 0.92%、台股跌 2.50%，只有深證成指小漲。",
+   "url": "https://medianews.tech/article.php?id=95dd74ec82c2&lang=en",
+   "published_at_tw": "2026-12-15 16:00",
+   "published_at_source": "2026-12-15 16:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-15T10:00:00+08:00",
+   "source": "共同通信",
+   "title": "中國 11 月零售僅增 0.5%，日本短觀現況強預期弱",
+   "summary": "中國零售年增 0.5%、工業生產年增 4.6%、房地產開發投資年減 22.1%，內需仍弱；日本短觀大型製造業 DI 升至 27，但企業預估明年 3 月降至 23。",
+   "url": "https://www.yamagata-np.jp/news_core/index_pr.php?kate=Economics&no=2026121501000776",
+   "published_at_tw": "2026-12-15 10:00",
+   "published_at_source": "2026-12-15 10:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-16T05:00:00+08:00",
+   "source": "Bloomberg",
+   "title": "油弱金強：WTI 跌至 75 美元區，黃金反彈",
+   "summary": "週二 WTI 期貨跌至 75.56 美元、Brent 83.24 美元，荷姆茲溢價再退；黃金期貨漲 1.14% 至 3,731.57 美元、白銀漲 2.23%，避險買盤回貴金屬，美元指數高檔整理。",
+   "url": "https://www.swissinfo.ch/eng/us-stocks-drop-for-second-day-on-fed,-ai-concerns:-markets-wrap/92541958",
+   "published_at_tw": "2026-12-16 05:00",
+   "published_at_source": "2026-12-16 05:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "Investor's Business Daily",
+   "title": "Nvidia 暫停中國 AI 晶片出貨，股價創新低",
+   "summary": "Reuters 報導 Nvidia 暫停向中國出貨數款符合出口管制的 AI 晶片，股價週二跌約 3.6% 至 119.18 美元、創 2026 年新低，較 10 月高點近腰斬。出口管制審查成 AI 鏈新變數。",
+   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-ppi-inflation-report-oracle-stock-orcl-earnings/",
+   "published_at_tw": "2026-12-16 01:00",
+   "published_at_source": "2026-12-16 01:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "CNA／Reuters",
+   "title": "Cloudflare 簽 86 億美元 AI 合約，股價漲約一成",
+   "summary": "Cloudflare 與未具名美國 AI 公司簽 7 年逾 86 億美元合約，上修 Q4 營收目標，股價漲約 9.5%–10%；主要營收 2027 年才開始認列。AI 訂單有真金白銀，但回收期拉長。",
+   "url": "https://www.channelnewsasia.com/business/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-6716156",
+   "published_at_tw": "2026-12-16 01:00",
+   "published_at_source": "2026-12-16 01:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "Barron's",
+   "title": "Pfizer 2027 年指引遜於預期，專利到期衝擊 50 億美元",
+   "summary": "Pfizer 2027 年營收中點約 600 億美元、EPS 約 2.80 美元，雙雙低於 2026 年，股價跌 4.4%；Tesla 因歐盟核准輔助駕駛全區推出漲 1.8%，Anthropic 解禁後漲 5.6%。",
+   "url": "https://www.barrons.com/articles/stock-movers-8909fb64",
+   "published_at_tw": "2026-12-16 01:00",
+   "published_at_source": "2026-12-16 01:00",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-16T05:15:00+08:00",
+   "source": "HEICO 公司新聞稿",
+   "title": "HEICO 財報雙優：EPS 1.77 美元、營收增 21% 創紀錄",
+   "summary": "HEICO Q4 FY2026 稀釋 EPS 1.77 美元（共識約 1.62–1.65）、淨銷售 14.591 億美元年增 21%（共識約 14.3 億）、淨利增 33% 創紀錄；盤後股價約跌 0.7%，法說台北今晚 22:00。",
+   "url": "https://www.tradingview.com/news/acceswire:64de346c1094b:0-heico-corporation-reports-record-net-income-up-33-on-record-operating-income-up-35-and-record-net-sales-up-21-for-the-fourth-quarter-of-fiscal-2026/",
+   "published_at_tw": "2026-12-16 05:15",
+   "published_at_source": "2026-12-16 05:15",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-16T05:10:00+08:00",
+   "source": "Worthington 公司新聞稿",
+   "title": "Worthington 財報大優於預期，盤後漲約 13%",
+   "summary": "Worthington Q2 FY2027 淨銷售 3.811 億美元年增 16%（共識約 3.56 億）、調整後 EPS 0.90 美元（共識約 0.70–0.71）、淨利增 57%；盤後股價漲約 12.97%，法說台北今晚 21:30。",
+   "url": "https://www.worthingtonenterprises.com/company/news-events/worthington-enterprises-reports-second-quarter-fiscal-2027-results",
+   "published_at_tw": "2026-12-16 05:10",
+   "published_at_source": "2026-12-16 05:10",
+   "source_timezone": "Asia/Taipei"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-15T20:00:00+08:00",
+   "source": "Benzinga",
+   "title": "Nordson 盤後財報截點後公布，實際值待確認",
+   "summary": "Nordson Q4 FY2026 預定台北 12/16 05:30 公布，在本報 05:25 截點之後，實際值待確認、不以預期充數；共識 EPS 約 3.46 美元、營收約 8.29 億美元，週二收跌 1.67%。",
+   "url": "https://longbridge.com/en/news/308714259",
+   "published_at_tw": "2026-12-15 20:00",
+   "published_at_source": "2026-12-15 20:00",
+   "source_timezone": "Asia/Taipei"
+  }
+ ],
+ "global_markets": {
+  "道瓊工業指數": {
+   "display": "47,713.77",
+   "change_display": "-1.62%",
+   "source": {
+    "name": "Investing.com｜道瓊工業指數歷史資料",
+    "url": "https://www.investing.com/indices/us-30-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "道瓊工業指數",
+    "source_page_fetched": true,
+    "close_value": 47713.77,
+    "daily_change_percent": -1.62,
+    "history_close": "47,713.77",
+    "history_change": "-1.62%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "47,713.77",
+    "observed_change": "-1.62%"
+   },
+   "label": "道瓊工業指數"
+  },
+  "標普500指數": {
+   "display": "6,931.26",
+   "change_display": "-0.76%",
+   "source": {
+    "name": "Investing.com｜標普500指數歷史資料",
+    "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "標普500指數",
+    "source_page_fetched": true,
+    "close_value": 6931.26,
+    "daily_change_percent": -0.76,
+    "history_close": "6,931.26",
+    "history_change": "-0.76%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "6,931.26",
+    "observed_change": "-0.76%"
+   },
+   "label": "標普500指數"
+  },
+  "那斯達克綜合指數": {
+   "display": "23,264.38",
+   "change_display": "-0.19%",
+   "source": {
+    "name": "Investing.com｜那斯達克綜合指數歷史資料",
+    "url": "https://www.investing.com/indices/nasdaq-composite-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "那斯達克綜合指數",
+    "source_page_fetched": true,
+    "close_value": 23264.38,
+    "daily_change_percent": -0.19,
+    "history_close": "23,264.38",
+    "history_change": "-0.19%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "23,264.38",
+    "observed_change": "-0.19%"
+   },
+   "label": "那斯達克綜合指數"
+  },
+  "羅素2000指數": {
+   "display": "2,586.94",
+   "change_display": "-1.28%",
+   "source": {
+    "name": "Investing.com｜羅素2000指數歷史資料",
+    "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "羅素2000指數",
+    "source_page_fetched": true,
+    "close_value": 2586.94,
+    "daily_change_percent": -1.28,
+    "history_close": "2,586.94",
+    "history_change": "-1.28%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "2,586.94",
+    "observed_change": "-1.28%"
+   },
+   "label": "羅素2000指數"
+  },
+  "費城半導體指數": {
+   "display": "8,840.10",
+   "change_display": "-0.52%",
+   "source": {
+    "name": "Investing.com HK｜費城半導體指數歷史資料",
+    "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "費城半導體指數",
+    "source_page_fetched": true,
+    "close_value": 8840.1,
+    "daily_change_percent": -0.52,
+    "history_close": "8,840.10",
+    "history_change": "-0.52%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "8,840.10",
+    "observed_change": "-0.52%"
+   },
+   "label": "費城半導體指數"
+  },
+  "日經225": {
+   "display": "58,198.21",
+   "change_display": "-0.83%",
+   "source": {
+    "name": "Investing.com｜日經225歷史資料",
+    "url": "https://www.investing.com/indices/japan-ni225-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "日經225",
+    "source_page_fetched": true,
+    "close_value": 58198.21,
+    "daily_change_percent": -0.83,
+    "history_close": "58,198.21",
+    "history_change": "-0.83%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "58,198.21",
+    "observed_change": "-0.83%"
+   },
+   "label": "日經225"
+  },
+  "韓國 KOSPI": {
+   "display": "5,010.04",
+   "change_display": "-2.36%",
+   "source": {
+    "name": "Investing.com｜韓國 KOSPI歷史資料",
+    "url": "https://www.investing.com/indices/kospi-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "韓國 KOSPI",
+    "source_page_fetched": true,
+    "close_value": 5010.04,
+    "daily_change_percent": -2.36,
+    "history_close": "5,010.04",
+    "history_change": "-2.36%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "5,010.04",
+    "observed_change": "-2.36%"
+   },
+   "label": "韓國 KOSPI"
+  },
+  "台灣加權指數": {
+   "display": "36,102.06",
+   "change_display": "-2.50%",
+   "source": {
+    "name": "Investing.com｜台灣加權指數歷史資料",
+    "url": "https://www.investing.com/indices/taiwan-weighted-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "台灣加權指數",
+    "source_page_fetched": true,
+    "close_value": 36102.06,
+    "daily_change_percent": -2.5,
+    "history_close": "36,102.06",
+    "history_change": "-2.50%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "36,102.06",
+    "observed_change": "-2.50%"
+   },
+   "label": "台灣加權指數"
+  },
+  "新加坡海峽時報指數 STI": {
+   "display": "4,759.52",
+   "change_display": "-1.29%",
+   "source": {
+    "name": "Investing.com｜新加坡海峽時報指數 STI歷史資料",
+    "url": "https://www.investing.com/indices/singapore-straits-time-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "新加坡海峽時報指數 STI",
+    "source_page_fetched": true,
+    "close_value": 4759.52,
+    "daily_change_percent": -1.29,
+    "history_close": "4,759.52",
+    "history_change": "-1.29%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "4,759.52",
+    "observed_change": "-1.29%"
+   },
+   "label": "新加坡海峽時報指數 STI"
+  },
+  "澳洲 S&P/ASX 200": {
+   "display": "8,838.30",
+   "change_display": "-0.31%",
+   "source": {
+    "name": "Investing.com｜澳洲 S&P/ASX 200歷史資料",
+    "url": "https://www.investing.com/indices/aus-200-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "澳洲 S&P/ASX 200",
+    "source_page_fetched": true,
+    "close_value": 8838.3,
+    "daily_change_percent": -0.31,
+    "history_close": "8,838.30",
+    "history_change": "-0.31%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "8,838.30",
+    "observed_change": "-0.31%"
+   },
+   "label": "澳洲 S&P/ASX 200"
+  },
+  "上海綜合指數": {
+   "display": "3,627.56",
+   "change_display": "-0.14%",
+   "source": {
+    "name": "Investing.com｜上海綜合指數歷史資料",
+    "url": "https://www.investing.com/indices/shanghai-composite-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "上海綜合指數",
+    "source_page_fetched": true,
+    "close_value": 3627.56,
+    "daily_change_percent": -0.14,
+    "history_close": "3,627.56",
+    "history_change": "-0.14%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "3,627.56",
+    "observed_change": "-0.14%"
+   },
+   "label": "上海綜合指數"
+  },
+  "深證成指": {
+   "display": "10,771.87",
+   "change_display": "+0.21%",
+   "source": {
+    "name": "Investing.com｜深證成指歷史資料",
+    "url": "https://www.investing.com/indices/szse-component-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "深證成指",
+    "source_page_fetched": true,
+    "close_value": 10771.87,
+    "daily_change_percent": 0.21,
+    "history_close": "10,771.87",
+    "history_change": "+0.21%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "10,771.87",
+    "observed_change": "+0.21%"
+   },
+   "label": "深證成指"
+  },
+  "香港恆生指數": {
+   "display": "22,126.36",
+   "change_display": "-0.92%",
+   "source": {
+    "name": "Investing.com｜香港恆生指數歷史資料",
+    "url": "https://www.investing.com/indices/hang-sen-40-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "香港恆生指數",
+    "source_page_fetched": true,
+    "close_value": 22126.36,
+    "daily_change_percent": -0.92,
+    "history_close": "22,126.36",
+    "history_change": "-0.92%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "22,126.36",
+    "observed_change": "-0.92%"
+   },
+   "label": "香港恆生指數"
+  },
+  "英國 FTSE 100": {
+   "display": "10,604.21",
+   "change_display": "-1.43%",
+   "source": {
+    "name": "Investing.com｜英國 FTSE 100歷史資料",
+    "url": "https://www.investing.com/indices/uk-100-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "英國 FTSE 100",
+    "source_page_fetched": true,
+    "close_value": 10604.21,
+    "daily_change_percent": -1.43,
+    "history_close": "10,604.21",
+    "history_change": "-1.43%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "10,604.21",
+    "observed_change": "-1.43%"
+   },
+   "label": "英國 FTSE 100"
+  },
+  "德國 DAX": {
+   "display": "25,141.77",
+   "change_display": "-0.85%",
+   "source": {
+    "name": "Investing.com｜德國 DAX歷史資料",
+    "url": "https://www.investing.com/indices/germany-30-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "德國 DAX",
+    "source_page_fetched": true,
+    "close_value": 25141.77,
+    "daily_change_percent": -0.85,
+    "history_close": "25,141.77",
+    "history_change": "-0.85%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "25,141.77",
+    "observed_change": "-0.85%"
+   },
+   "label": "德國 DAX"
+  },
+  "法國 CAC 40": {
+   "display": "8,124.02",
+   "change_display": "-1.12%",
+   "source": {
+    "name": "Investing.com｜法國 CAC 40歷史資料",
+    "url": "https://www.investing.com/indices/france-40-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "法國 CAC 40",
+    "source_page_fetched": true,
+    "close_value": 8124.02,
+    "daily_change_percent": -1.12,
+    "history_close": "8,124.02",
+    "history_change": "-1.12%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "8,124.02",
+    "observed_change": "-1.12%"
+   },
+   "label": "法國 CAC 40"
+  },
+  "STOXX Europe 600": {
+   "display": "634.72",
+   "change_display": "-1.16%",
+   "source": {
+    "name": "Investing.com｜STOXX Europe 600歷史資料",
+    "url": "https://www.investing.com/indices/stoxx-600-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "STOXX Europe 600",
+    "source_page_fetched": true,
+    "close_value": 634.72,
+    "daily_change_percent": -1.16,
+    "history_close": "634.72",
+    "history_change": "-1.16%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "634.72",
+    "observed_change": "-1.16%"
+   },
+   "label": "STOXX Europe 600"
+  }
+ },
+ "sectors": {
+  "XLP": "-1.29%",
+  "XLV": "-1.02%",
+  "XLE": "-2.26%",
+  "XLU": "-0.62%",
+  "XLRE": "-0.07%",
+  "XLF": "-1.58%",
+  "XLB": "-2.24%",
+  "XLC": "-0.77%",
+  "XLY": "-1.53%",
+  "XLI": "-1.83%",
+  "XLK": "-0.78%"
+ },
+ "bonds": {
+  "2年期美債殖利率": {
+   "display": "4.677%",
+   "change_display": "-1.25%",
+   "source": {
+    "name": "Investing.com｜2年期美債殖利率歷史資料",
+    "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "treasury_yield",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "United States 2-Year Bond Yield",
+    "source_page_fetched": true,
+    "close_value": 4.677,
+    "daily_change_percent": -1.25,
+    "history_close": "4.677%",
+    "history_change": "-1.25%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "4.677%",
+    "observed_change": "-1.25%"
+   },
+   "instrument_url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data"
+  },
+  "10年期美債殖利率": {
+   "display": "4.831%",
+   "change_display": "-0.58%",
+   "source": {
+    "name": "Investing.com｜10年期美債殖利率歷史資料",
+    "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "treasury_yield",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "United States 10-Year Bond Yield",
+    "source_page_fetched": true,
+    "close_value": 4.831,
+    "daily_change_percent": -0.58,
+    "history_close": "4.831%",
+    "history_change": "-0.58%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "4.831%",
+    "observed_change": "-0.58%"
+   },
+   "instrument_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+  },
+  "30年期美債殖利率": {
+   "display": "5.234%",
+   "change_display": "-0.15%",
+   "source": {
+    "name": "Investing.com｜30年期美債殖利率歷史資料",
+    "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "treasury_yield",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "United States 30-Year Bond Yield",
+    "source_page_fetched": true,
+    "close_value": 5.234,
+    "daily_change_percent": -0.15,
+    "history_close": "5.234%",
+    "history_change": "-0.15%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "5.234%",
+    "observed_change": "-0.15%"
+   },
+   "instrument_url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data"
+  }
+ },
+ "fx": {
+  "美元指數": {
+   "display": "105.39",
+   "change_display": "-0.18%",
+   "source": {
+    "name": "Investing.com｜美元指數歷史資料",
+    "url": "https://www.investing.com/currencies/us-dollar-index-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "provider_index_reference_series",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "US Dollar Index Futures (DX, Mar 27) — Investing.com page is DX futures, not spot DXY",
+    "source_page_fetched": true,
+    "close_value": 105.395,
+    "daily_change_percent": -0.18,
+    "history_close": "105.39",
+    "history_change": "-0.18%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "105.39",
+    "observed_change": "-0.18%"
+   }
+  },
+  "美元／新台幣": {
+   "display": "33.11",
+   "change_display": "+0.13%",
+   "source": {
+    "name": "Investing.com｜美元／新台幣歷史資料",
+    "url": "https://www.investing.com/currencies/usd-twd-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "spot_daily_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "USD/TWD",
+    "source_page_fetched": true,
+    "close_value": 33.112,
+    "daily_change_percent": 0.13,
+    "history_close": "33.11",
+    "history_change": "+0.13%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "33.11",
+    "observed_change": "+0.13%"
+   }
+  },
+  "歐元／美元": {
+   "display": "1.0769",
+   "change_display": "+0.24%",
+   "source": {
+    "name": "Investing.com｜歐元／美元歷史資料",
+    "url": "https://www.investing.com/currencies/eur-usd-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "spot_daily_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "EUR/USD",
+    "source_page_fetched": true,
+    "close_value": 1.0769,
+    "daily_change_percent": 0.24,
+    "history_close": "1.0769",
+    "history_change": "+0.24%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "1.0769",
+    "observed_change": "+0.24%"
+   }
+  },
+  "英鎊／美元": {
+   "display": "1.2849",
+   "change_display": "+0.02%",
+   "source": {
+    "name": "Investing.com｜英鎊／美元歷史資料",
+    "url": "https://www.investing.com/currencies/gbp-usd-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "spot_daily_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "GBP/USD",
+    "source_page_fetched": true,
+    "close_value": 1.2849,
+    "daily_change_percent": 0.02,
+    "history_close": "1.2849",
+    "history_change": "+0.02%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "1.2849",
+    "observed_change": "+0.02%"
+   }
+  },
+  "澳幣／美元": {
+   "display": "0.6437",
+   "change_display": "-0.26%",
+   "source": {
+    "name": "Investing.com｜澳幣／美元歷史資料",
+    "url": "https://www.investing.com/currencies/aud-usd-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "spot_daily_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "AUD/USD",
+    "source_page_fetched": true,
+    "close_value": 0.6437,
+    "daily_change_percent": -0.26,
+    "history_close": "0.6437",
+    "history_change": "-0.26%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "0.6437",
+    "observed_change": "-0.26%"
+   }
+  },
+  "美元／日圓": {
+   "display": "161.79",
+   "change_display": "-0.04%",
+   "source": {
+    "name": "Investing.com｜美元／日圓歷史資料",
+    "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "spot_daily_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "USD/JPY",
+    "source_page_fetched": true,
+    "close_value": 161.79,
+    "daily_change_percent": -0.04,
+    "history_close": "161.79",
+    "history_change": "-0.04%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "161.79",
+    "observed_change": "-0.04%"
+   }
+  }
+ },
+ "energy": {
+  "WTI原油期貨": {
+   "display": "75.56",
+   "change_display": "-1.72%",
+   "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data",
+   "display_name": "WTI 原油期貨",
+   "contract_label": "WTI原油期貨 - 2027年1月 (OIL)",
+   "source": {
+    "name": "Investing.com｜WTI 原油期貨歷史數據",
+    "url": "https://hk.investing.com/commodities/crude-oil-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "investing_historical_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "WTI 原油期貨",
+    "source_page_fetched": true,
+    "close_value": 75.56,
+    "daily_change_percent": -1.72,
+    "history_close": "75.56",
+    "history_change": "-1.72%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "75.56",
+    "observed_change": "-1.72%"
+   }
+  },
+  "Brent原油期貨": {
+   "display": "83.24",
+   "change_display": "-1.82%",
+   "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data",
+   "display_name": "Brent 原油期貨",
+   "contract_label": "Brent原油期貨 - 2027年2月 (LCOG7)",
+   "source": {
+    "name": "Investing.com｜Brent 原油期貨歷史數據",
+    "url": "https://hk.investing.com/commodities/brent-oil-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "investing_historical_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "Brent 原油期貨",
+    "source_page_fetched": true,
+    "close_value": 83.24,
+    "daily_change_percent": -1.82,
+    "history_close": "83.24",
+    "history_change": "-1.82%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "83.24",
+    "observed_change": "-1.82%"
+   }
+  }
+ },
+ "metals": {
+  "黃金期貨 GC": {
+   "display": "3,731.57",
+   "change_display": "+1.14%",
+   "instrument_url": "https://hk.investing.com/commodities/gold-historical-data",
+   "display_name": "黃金期貨",
+   "contract_label": "黃金期貨 - 2027年2月 (GCG7)",
+   "source": {
+    "name": "Investing.com｜黃金期貨歷史數據",
+    "url": "https://hk.investing.com/commodities/gold-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "investing_historical_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "黃金期貨",
+    "source_page_fetched": true,
+    "close_value": 3731.57,
+    "daily_change_percent": 1.14,
+    "history_close": "3,731.57",
+    "history_change": "+1.14%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "3,731.57",
+    "observed_change": "+1.14%"
+   }
+  },
+  "白銀期貨 SI": {
+   "display": "43.060",
+   "change_display": "+2.23%",
+   "instrument_url": "https://hk.investing.com/commodities/silver-historical-data",
+   "display_name": "白銀期貨",
+   "contract_label": "白銀期貨 - 2027年3月 (SIH7)",
+   "source": {
+    "name": "Investing.com｜白銀期貨歷史數據",
+    "url": "https://hk.investing.com/commodities/silver-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "investing_historical_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "白銀期貨",
+    "source_page_fetched": true,
+    "close_value": 43.06,
+    "daily_change_percent": 2.23,
+    "history_close": "43.060",
+    "history_change": "+2.23%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "43.060",
+    "observed_change": "+2.23%"
+   }
+  }
+ },
+ "risk": {
+  "vix": {
+   "display": "25.38",
+   "change_display": "+3.13%",
+   "source": {
+    "name": "Investing.com HK｜CBOE Volatility Index 歷史資料",
+    "url": "https://hk.investing.com/indices/volatility-s-p-500-historical-data",
+    "data_date": "2026-12-15",
+    "quote_type": "cash_index_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "CBOE Volatility Index (VIX)",
+    "source_page_fetched": true,
+    "close_value": 25.38,
+    "daily_change_percent": 3.13,
+    "history_close": "25.38",
+    "history_change": "+3.13%",
+    "source_role": "PRIMARY",
+    "read_method": "LIVE_BROWSER_DIRECT_HISTORICAL_PAGE",
+    "observed_value": "25.38",
+    "observed_change": "+3.13%"
+   }
+  },
+  "move": {
+   "display": "92.603",
+   "change_display": "+0.27%",
+   "source": {
+    "name": "TradingView｜ICE BofAML MOVE（WR 備援）",
+    "url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+    "data_date": "2026-12-15",
+    "quote_type": "displayed_close",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "ICE BofAML MOVE (MOVE)",
+    "source_page_fetched": true,
+    "close_value": 92.6031,
+    "daily_change_percent": 0.27,
+    "history_close": "92.603",
+    "history_change": "+0.27%",
+    "source_role": "BACKUP_1",
+    "note": "Investing.com 無 2026-12-15 列（最新 12/14：92.36）；依 WR 備援以 TradingView ICE:MOVE 92.6031 為準，前收 92.3565。",
+    "read_method": "LIVE_BROWSER_DIRECT",
+    "observed_value": "92.603",
+    "observed_change": "+0.27%"
+   }
+  },
+  "fear_greed": {
+   "display": "22",
+   "change_display": "+0.00%",
+   "value": 22,
+   "as_of": "2026-12-15",
+   "source": {
+    "name": "CNN｜Fear & Greed Index 官方儀表板",
+    "url": "https://edition.cnn.com/markets/fear-and-greed",
+    "data_date": "2026-12-15",
+    "quote_type": "cnn_official_dashboard",
+    "verification_status": "VERIFIED",
+    "instrument_identity": "CNN Fear & Greed Index",
+    "source_page_fetched": true,
+    "close_value": 22,
+    "history_close": "22",
+    "score_value": 24,
+    "source_role": "PRIMARY",
+    "note": "CNN official: 22/100 Extreme Fear; Last updated Dec 15 4:20:01 PM ET; Previous Close 23.",
+    "read_method": "LIVE_BROWSER_DIRECT",
+    "daily_change_percent": 0.0,
+    "history_change": "+0.00%",
+    "observed_value": "22",
+    "observed_change": "+0.00%"
+   }
+  }
+ },
+ "fedwatch": {
+  "status": "VERIFIED",
+  "source_name": "Investing.com Fed Rate Monitor",
+  "source_url": "https://hk.investing.com/central-banks/fed-rate-monitor",
+  "report_date": "2026-12-16",
+  "trading_date": "2026-12-15",
+  "target_meeting": "2027-01-27",
+  "current_target_range": "4.00 - 4.25%",
+  "updated_at_tw": "2026-12-16 05:15 CST (HK page)",
+  "probabilities": [
+   {
+    "outcome": "hold",
+    "rate_range": "4.00 - 4.25%",
+    "probability": 16.5
+   },
+   {
+    "outcome": "hike",
+    "rate_range": "4.25 - 4.50%",
+    "probability": 83.5
+   }
+  ],
+  "future_price": 95.83
+ },
+ "observation": {
+  "heading": "盤面觀察重點",
+  "text": "可驗證訊號：標普站回多空分水嶺 6,959.31、SOX 站回 8,933.20；升息機率是否回落至 70% 以下；台股守 36,000、台積電守 2,000 元；Brent 守 82 美元。確認條件：零售不強、Bowman 不放鷹、金融止跌。失效條件：零售強且機率升破 90%、台股跌破 36,000。",
+  "points": []
+ },
+ "calendar": {},
+ "earnings": {},
+ "summary_title": "緊縮未完被坐實，先守不追",
+ "market_comments": {
+  "global_markets": [
+   "美股連跌第二天，道瓊與那指抹去今年漲幅。主因是緊縮未完被坐實：核心 PPI 黏、Williams 明說再緊縮，賣壓從科技擴散到金融與能源。判讀線是標普多空分水嶺 6,959.31 與 SOX 8,933.20：站不回去，反彈就是逃命波，先不抄底。",
+   "亞股週二晶片領跌：台股跌 2.50% 力守 36,000、台積電收 2,000 元整數關卡，韓股跌 2.36%。投信大砍 213.99 億元是台股重挫主因之一。今天台股 36,000 與台積電 2,000 元守不住，就先降曝險。",
+   "歐股週二全面下跌，FTSE 跌 1.43%、CAC 跌 1.12%、DAX 跌 0.85%。歐股反映的是 Fed 緊縮與本週英歐央行決策前的觀望。今晚美國零售與週四英歐決策，才是歐股方向的觸發點。"
+  ],
+  "sectors": "板塊幾乎全跌：能源 -2.26%、原材料 -2.24%、工業 -1.83% 最弱，房地產 -0.07% 相對抗跌，科技 -0.78% 跌幅收斂。賣壓擴散到傳產與金融，不是健康輪動。判讀標準：金融與能源何時止跌，兩者都止跌才算賣壓告一段落。",
+  "bonds": "美債殖利率小幅回落，2 年期 4.677%、10 年期 4.831%，避險買盤進場。但短端預期沒鬆：Williams 明說再緊縮，FedWatch 1 月升息機率 83.5%。殖利率回落是避險、不是 Fed 轉鴿。判讀線：機率回 70% 以下且 2 年期跌破 4.60% 才加碼；今晚零售強就再降曝險。",
+  "fx": "美元高檔整理，美元指數 105.395（DX 期貨口徑），美元兌日圓 161.79、美元兌新台幣 33.112，歐元小幅反彈。美元站穩 105 上方代表升息預期還在定價，亞股壓力未解除。判讀線是 105：跌破壓力才緩解；日圓逼近 162，週五日銀決策前留意干預風險。",
+  "energy": "原油續跌，WTI 75.56 美元、Brent 83.24 美元，荷姆茲觸雷溢價再退、需求疑慮接手。判讀線：Brent 跌破 82 美元，能源曝險續降；站回 89 美元上方才代表溢價回來。油價跌對通膨是好消息，但市場現在看的是核心與服務。",
+  "metals": "貴金屬反彈：黃金期貨漲 1.14% 至 3,731.57 美元，白銀漲 2.23%。避險買盤回來，但美元仍在高檔，金價反彈是避險、不是趨勢翻多。判讀線是美元指數 105 與 10 年期 4.831%：美元跌破 105，金銀才有續漲空間。"
+ },
+ "last_week_calendar": [],
+ "last_week_earnings": [],
+ "summary_points": [
+  {
+   "title": "定性",
+   "label": "定性",
+   "text": "連跌第二天不是單一利空：核心 PPI 黏、Williams 明說再緊縮、亞股晶片跟跌，賣壓擴散到金融與能源。標普站回多空分水嶺 6,959.31 且金融止跌，才談加碼。"
+  },
+  {
+   "title": "Fed",
+   "label": "Fed",
+   "text": "1 月升息機率 83.5%。今晚零售銷售與 Bowman 演講是驗證點；機率沒回 70% 以下不加高估值股，零售若強、再降曝險。"
+  },
+  {
+   "title": "AI 分化",
+   "label": "AI 分化",
+   "text": "Oracle 與 Cloudflare 漲、Nvidia 中國出貨暫停創新低：只留有訂單與現金流者，台股守 36,000、台積電守 2,000 元再評估。"
+  }
+ ],
+ "warning_note": "MUSE 自製審核版，非正式首頁；正式發布須使用者明確核准。",
+ "sector_sources": {
+  "XLB": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLB",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLI": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLI",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLK": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-select-sector---technology-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLK",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLE": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLE",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLRE": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLRE",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLU": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLU",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLF": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLF",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLC": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/communication-services-select-spdr-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLC",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLY": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLY",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLP": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr---consumer-staples-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLP",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  },
+  "XLV": {
+   "name": "Investing.com｜SPDR Select Sector ETF historical data",
+   "url": "https://www.investing.com/etfs/spdr---health-care-historical-data",
+   "data_date": "2026-12-15",
+   "quote_type": "ETF_daily_close",
+   "verification_status": "VERIFIED",
+   "source_role": "PRIMARY",
+   "instrument_identity": "XLV",
+   "source_page_fetched": true,
+   "note": "Stage 2 verified 2026-12-15 close from the linked Historical Data page (live browser)."
+  }
+ },
+ "key_levels": {
+  "baseline_date": "2026-12-15",
+  "formula": "傳統多空分水嶺公式：P=(H+L+C)/3；S1=2P-H；R1=2P-L；S2=P-(H-L)；R2=P+(H-L)。數值由 2026-12-15 OHLC 計算，非交易所提供之價位。",
+  "items": [
+   {
+    "key": "dow",
+    "name": "道瓊工業指數",
+    "trading_date": "2026-12-15",
+    "quote_type": "cash_index",
+    "ohlc": "開 48,584.20／高 48,714.05／低 47,706.92／收 47,713.77",
+    "s2": "47,037.78",
+    "s1": "47,375.78",
+    "p": "48,044.91",
+    "r1": "48,382.91",
+    "r2": "49,052.04",
+    "source_name": "Investing.com Historical Data",
+    "url": "https://www.investing.com/indices/us-30-historical-data"
+   },
+   {
+    "key": "sp500",
+    "name": "S&P 500",
+    "trading_date": "2026-12-15",
+    "quote_type": "cash_index",
+    "ohlc": "開 7,025.07／高 7,026.04／低 6,920.63／收 6,931.26",
+    "s2": "6,853.90",
+    "s1": "6,892.58",
+    "p": "6,959.31",
+    "r1": "6,997.99",
+    "r2": "7,064.72",
+    "source_name": "Investing.com Historical Data",
+    "url": "https://www.investing.com/indices/us-spx-500-historical-data"
+   },
+   {
+    "key": "nasdaq",
+    "name": "Nasdaq Composite",
+    "trading_date": "2026-12-15",
+    "quote_type": "cash_index",
+    "ohlc": "開 23,525.23／高 23,543.52／低 23,213.03／收 23,264.38",
+    "s2": "23,009.82",
+    "s1": "23,137.10",
+    "p": "23,340.31",
+    "r1": "23,467.59",
+    "r2": "23,670.80",
+    "source_name": "Investing.com Historical Data",
+    "url": "https://www.investing.com/indices/nasdaq-composite-historical-data"
+   },
+   {
+    "key": "sox",
+    "name": "費城半導體指數（SOX）",
+    "trading_date": "2026-12-15",
+    "quote_type": "cash_index",
+    "ohlc": "開 8,998.50／高 9,120.90／低 8,838.60／收 8,840.10",
+    "s2": "8,650.90",
+    "s1": "8,745.50",
+    "p": "8,933.20",
+    "r1": "9,027.80",
+    "r2": "9,215.50",
+    "source_name": "Investing.com Historical Data",
+    "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+   },
+   {
+    "key": "russell2000",
+    "name": "Russell 2000",
+    "trading_date": "2026-12-15",
+    "quote_type": "cash_index",
+    "ohlc": "開 2,632.34／高 2,637.68／低 2,585.09／收 2,586.94",
+    "s2": "2,550.65",
+    "s1": "2,568.79",
+    "p": "2,603.24",
+    "r1": "2,621.38",
+    "r2": "2,655.83",
+    "source_name": "Investing.com Historical Data",
+    "url": "https://www.investing.com/indices/smallcap-2000-historical-data"
+   }
+  ]
+ },
+ "core_observation": {
+  "heading": "第一｜資料紀律",
+  "text": "連跌第二天，先承認反彈判斷要修正。週五反彈已被週一、週二連跌否定；Oracle 漲 9.9% 也救不了整體賣壓。不要因為單一財報好就追價；先等今晚零售與 Bowman 演講。",
+  "points": [
+   {
+    "label": "第二｜經濟事件",
+    "text": "已公布：美國 11 月 PPI 月減 0.1% 但核心月增 0.4%，Empire State 跳升 15.9，中國零售僅增 0.5%。今晚美國零售銷售與工業生產、Bowman 演講，週四英國與歐洲央行決策。Fed 下次會議 2027/01/26–27，1 月再升 1 碼機率 83.5%。"
+   },
+   {
+    "label": "第三｜財報品質",
+    "text": "HEICO EPS 1.77 美元、營收增 21% 創紀錄，Worthington EPS 0.90 美元大優於預期，傳產財報穩；Oracle 資金備妥但現金流疑慮未消。Nordson 實際值截點後公布、待確認。財報判讀看現金流與訂單，不看單季 headline。"
+   },
+   {
+    "label": "第四｜政策風險",
+    "text": "Williams 接力 Musalem 放鷹，明說再緊縮、通膨 2029 年才回 2%；Bowman 今晚貨幣政策演講是下一個看點。Nvidia 中國出貨暫停顯示出口管制審查升級，是 AI 鏈新尾部風險。"
+   },
+   {
+    "label": "第五｜操作原則",
+    "text": "先做什麼——現金先留、槓桿先降，今晚零售出來再決定。分批加碼條件：升息機率回 70% 以下、標普站回 6,959.31、金融止跌。重新防禦條件：零售強、機率升破 90% 或台股跌破 36,000。"
+   }
+  ]
+ },
+ "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
+ "market_sentiment": "恐懼貪婪指數 22（Extreme Fear，前一日 23）、VIX 25.38（+3.13%）。情緒續降、波動回升：連跌第二天。修復條件：升息機率回 70% 以下、標普站回多空分水嶺 6,959.31、金融止跌。",
+ "quality_note": "MUSE 自製版：44 項行情為 MUSE 真實瀏覽器直讀（Investing.com 為準，MOVE 用 TradingView 備援、恐懼貪婪用 CNN）；新聞與分析為 MUSE 獨立撰寫；行事曆讀 main W51 權威檔，HEICO／Worthington 缺漏自行補卡；盈餘健康度依使用者決定先隱藏、保留槽位。",
+ "report_cutoff_taipei": "2026-12-16 05:25",
+ "news_window_taipei": {
+  "start": "2026-12-15T12:00:00+08:00",
+  "cutoff": "2026-12-16T05:25:00+08:00",
+  "rule": "Weekday report: prior day 12:00 through cutoff (MUSE sim)."
+ },
+ "key_levels_overrides": [],
+ "review_notice": "本頁為 MUSE 自製審核版，非正式首頁；需使用者核准後才可進行任何正式發布。",
+ "pending_items": [
+  "正式發布需使用者另外核准並同步更新發布鎖",
+  "Nordson 實際值截點後公布待確認",
+  "HEICO／Worthington 法說台北今晚，細節待確認"
+ ],
+ "review_ready_blockers": [],
+ "earnings_health": null,
+ "report_layer_earnings_actuals": [
+  {
+   "event_id": "w51-orcl-20261214",
+   "ticker": "ORCL",
+   "event_date": "2026-12-14",
+   "eps_actual": 2.04,
+   "eps_actual_display": "US$2.04",
+   "eps_actual_basis": "Non-GAAP diluted EPS",
+   "eps_actual_basis_code": "non_gaap_diluted",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q2 FY2027",
+   "revenue_actual": 22.089,
+   "revenue_actual_display": "US$22.089B",
+   "revenue_actual_basis": "Total revenues",
+   "revenue_actual_basis_code": "total_revenue",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q2 FY2027",
+   "judgment": "營收與調整後 EPS 雙雙優於預期，雲端基礎設施增 146%；200 億美元募資完成、FY27–FY30 資金備妥，週二股價漲 9.9%。但 RPO 季減至 6,380 億美元、自由現金流 -244 億美元，融資疑慮緩解未消失。",
+   "price_reaction": "週二收漲約 9.9%（財報後第二個交易日）。",
+   "actual_source": {
+    "name": "Oracle — Q2 FY2027 results announcement",
+    "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx",
+    "publisher": "Oracle Investor Relations",
+    "published_at": "2026-12-14"
+   }
+  },
+  {
+   "event_id": "w51-hei-20261215",
+   "ticker": "HEI",
+   "event_date": "2026-12-15",
+   "eps_actual": 1.77,
+   "eps_actual_display": "US$1.77",
+   "eps_actual_basis": "Diluted EPS",
+   "eps_actual_basis_code": "diluted",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q4 FY2026",
+   "revenue_actual": 1.4591,
+   "revenue_actual_display": "US$1.459B",
+   "revenue_actual_basis": "Net sales",
+   "revenue_actual_basis_code": "net_sales",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q4 FY2026",
+   "judgment": "EPS 與營收雙雙優於預期，淨銷售年增 21%、淨利年增 33% 雙創紀錄，航太維修需求強勁；盤後股價小跌，顯示好消息已反映、追價意願低。法說台北 12/16 22:00，細節待法說確認。",
+   "price_reaction": "盤後約 -0.70%（16:21 ET 快照，截點前口徑）。",
+   "actual_source": {
+    "name": "HEICO — Q4 FY2026 results announcement",
+    "url": "https://www.tradingview.com/news/acceswire:64de346c1094b:0-heico-corporation-reports-record-net-income-up-33-on-record-operating-income-up-35-and-record-net-sales-up-21-for-the-fourth-quarter-of-fiscal-2026/",
+    "publisher": "HEICO Corporation",
+    "published_at": "2026-12-15"
+   }
+  },
+  {
+   "event_id": "w51-wor-20261215",
+   "ticker": "WOR",
+   "event_date": "2026-12-15",
+   "eps_actual": 0.9,
+   "eps_actual_display": "US$0.90",
+   "eps_actual_basis": "Adjusted EPS",
+   "eps_actual_basis_code": "adjusted",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q2 FY2027",
+   "revenue_actual": 0.3811,
+   "revenue_actual_display": "US$0.381B",
+   "revenue_actual_basis": "Net sales",
+   "revenue_actual_basis_code": "net_sales",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q2 FY2027",
+   "judgment": "調整後 EPS 與營收大幅優於預期，淨銷售年增 16%、淨利年增 57%，工業需求與併購貢獻強勁；盤後大漲約 13%。法說台北 12/16 21:30，細節待法說確認。",
+   "price_reaction": "盤後約 +12.97%（16:21 ET 快照，截點前口徑）。",
+   "actual_source": {
+    "name": "Worthington Enterprises — Q2 FY2027 results",
+    "url": "https://www.worthingtonenterprises.com/company/news-events/worthington-enterprises-reports-second-quarter-fiscal-2027-results",
+    "publisher": "Worthington Enterprises",
+    "published_at": "2026-12-15"
+   }
+  }
+ ],
+ "news_cutoff_taipei": "2026-12-16 05:25",
+ "report_layer_earnings_status": [],
+ "last_week_economic_overrides": [],
+ "last_week_earnings_actuals": [],
+ "market_analysis": {
+  "political": {
+   "paragraphs": [
+    "事件：▪️Nvidia 中國出貨暫停｜Reuters 報導 Nvidia 暫停向中國出貨數款合規 AI 晶片，股價創新低、較 10 月高點近腰斬。 ▪️荷姆茲溢價再退｜油價週二跌逾 1.7%，觸雷消息未升級，戰爭溢價繼續退潮。 ▪️Bowman 聽證無利率訊號｜參議院聽證談資本與監管改革，坦承 SVB 監督缺失，未談貨幣政策。推論：▪️出口管制變成估值因子｜審查不確定性直接壓 AI 龍頭，連合規產品都出不了貨。應對：▪️晶片不抄底｜Nvidia 未止跌、SOX 未站回多空分水嶺 8,933.20 前，晶片曝險先降；Brent 跌破 82 美元，能源續降。"
+   ],
+   "sources": [
+    {
+     "label": "Investor's Business Daily：Nvidia 暫停中國 AI 晶片出貨，股價創新低",
+     "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-ppi-inflation-report-oracle-stock-orcl-earnings/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T01:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "Bloomberg：油弱金強：WTI 跌至 75 美元區，黃金反彈",
+     "url": "https://www.swissinfo.ch/eng/us-stocks-drop-for-second-day-on-fed,-ai-concerns:-markets-wrap/92541958",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T05:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "Finpresso：Bowman 參議院聽證談監管改革，未釋利率訊號",
+     "url": "https://finpresso.com/blog/bowman-senate-capital-rewrite-supervision-rebuild",
+     "status": "VERIFIED",
+     "published_at": "2026-12-15T23:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    }
+   ]
+  },
+  "policy_industry": {
+   "paragraphs": [
+    "事件：▪️Oracle 資金備妥｜200 億美元募資完成、股價漲 9.9%，但 RPO 季減、自由現金流 -244 億美元。 ▪️Cloudflare 大單｜86 億美元 AI 合約、股價漲約一成，主要營收 2027 年才認列。 ▪️HEICO 與 Worthington 雙優｜航太與工業財報優於預期，Worthington 盤後漲約 13%。推論：▪️AI 分化、傳產有撐｜有訂單有現金流的漲，靠融資與題材的跌；非 AI 財報反而穩。應對：▪️只留真訂單｜neocloud 與高槓桿 AI 先降；HEICO 盤後小跌顯示好消息也難追價，不追高。"
+   ],
+   "sources": [
+    {
+     "label": "WSJ：Oracle 週二漲 9.9%：200 億美元募資完成，資金備妥",
+     "url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T01:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "CNA／Reuters：Cloudflare 簽 86 億美元 AI 合約，股價漲約一成",
+     "url": "https://www.channelnewsasia.com/business/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-6716156",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T01:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "HEICO 公司新聞稿：HEICO 財報雙優：EPS 1.77 美元、營收增 21% 創紀錄",
+     "url": "https://www.tradingview.com/news/acceswire:64de346c1094b:0-heico-corporation-reports-record-net-income-up-33-on-record-operating-income-up-35-and-record-net-sales-up-21-for-the-fourth-quarter-of-fiscal-2026/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T05:15:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    }
+   ]
+  },
+  "macro": {
+   "paragraphs": [
+    "事件：▪️Williams 明說再緊縮｜明年可能進一步緊縮，通膨 2029 年才回 2%，AI 成持續性通膨因子。 ▪️核心 PPI 黏｜月增 0.4% 為預期兩倍，Empire State 跳升 15.9、價格支付 58.0。 ▪️FedWatch｜1 月升息機率 83.5%（維持 16.5%），現行區間 4.00%–4.25%。推論：▪️官員與數據同向｜Musalem、Williams 接力，數據又不降溫，升息路徑被坐實。應對：▪️判讀線寫死｜機率回 70% 以下且 2 年期跌破 4.60% 才加碼；今晚零售強或 Bowman 放鷹，再降曝險。"
+   ],
+   "sources": [
+    {
+     "label": "Reuters：Williams：明年可能需要進一步緊縮，通膨 2029 年才回 2%",
+     "url": "https://wtbx.com/2026/12/15/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T02:15:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "Zacks：PPI 整體降溫靠能源，核心月增 0.4% 為預期兩倍",
+     "url": "https://www.zacks.com/stock/news/3045643/ppi-advances-slower-empire-state-stronger",
+     "status": "VERIFIED",
+     "published_at": "2026-12-15T21:30:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "Finpresso：Bowman 參議院聽證談監管改革，未釋利率訊號",
+     "url": "https://finpresso.com/blog/bowman-senate-capital-rewrite-supervision-rebuild",
+     "status": "VERIFIED",
+     "published_at": "2026-12-15T23:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    }
+   ]
+  },
+  "markets": {
+   "paragraphs": [
+    "事件：▪️美股連跌第二天｜道瓊與那指抹去今年漲幅，能源、原材料、工業最弱，房地產相對抗跌。 ▪️亞股晶片跟跌｜台股跌 2.50% 守 36,000，韓股跌 2.36%，台積電收 2,000 元整數關卡。 ▪️油弱金強｜WTI 跌至 75.56 美元，黃金漲 1.14%、VIX 升至 25.38，恐懼貪婪 22。推論：▪️賣壓擴散不是輪動｜金融與傳產一起跌，避險進黃金，風險偏好還在退。應對：▪️守線才算數｜標普站回 6,959.31、那指站回 23,340.31、SOX 站回 8,933.20 才分批加碼；台股跌破 36,000 先降。"
+   ],
+   "sources": [
+    {
+     "label": "WSJ：道瓊與那指抹去 2026 年漲幅，能源金融領跌",
+     "url": "https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T05:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "中央社 CNA：台股收跌 926 點力守 36,000，台積電跌 50 元收 2,000",
+     "url": "https://www.cna.com.tw/news/afe/202612150145.aspx",
+     "status": "VERIFIED",
+     "published_at": "2026-12-15T13:56:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "AP：亞股跟跌：韓股跌 2.4%、台股跌 2.5%，晶片領跌",
+     "url": "https://medianews.tech/article.php?id=95dd74ec82c2&lang=en",
+     "status": "VERIFIED",
+     "published_at": "2026-12-15T16:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    }
+   ]
+  },
+  "strategy": {
+   "paragraphs": [
+    "事件：▪️本週定調｜Fed 緊縮未完被數據與官員坐實，AI 分化，今晚零售銷售與 Bowman 演講、週四英歐央行與美光財報接連驗證。推論：▪️基準情境｜指數區間偏弱、反彈有人賣、美元高檔，部位防禦為主。 ▪️風險情境｜零售強加 Bowman 放鷹，升息機率衝 90%，或台股跌破 36,000 引發亞股續殺。應對：▪️先做什麼｜現金先留、槓桿先降，今晚數據出來再決定。 ▪️加碼條件｜機率回 70% 以下、標普站回多空分水嶺、金融止跌，三者齊備才分批加碼。"
+   ],
+   "sources": [
+    {
+     "label": "WSJ：道瓊與那指抹去 2026 年漲幅，能源金融領跌",
+     "url": "https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T05:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "Reuters：Williams：明年可能需要進一步緊縮，通膨 2029 年才回 2%",
+     "url": "https://wtbx.com/2026/12/15/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely/",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T02:15:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    },
+    {
+     "label": "WSJ：Oracle 週二漲 9.9%：200 億美元募資完成，資金備妥",
+     "url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998",
+     "status": "VERIFIED",
+     "published_at": "2026-12-16T01:00:00+08:00",
+     "checked_at": "2026-12-16T05:25:00+08:00"
+    }
+   ]
+  }
+ },
+ "political_scan": {
+  "checked_at": "2026-12-16T05:25:00+08:00",
+  "domains_checked": [
+   "us_policy",
+   "us_china",
+   "geopolitics",
+   "trade_sanctions",
+   "major_economies",
+   "energy_resources"
+  ],
+  "findings": [
+   {
+    "title": "Williams 明說再緊縮，FedWatch 1 月升息機率 83.5%",
+    "domain": "us_policy",
+    "classification": "政策預期轉鷹",
+    "source_url": "https://wtbx.com/2026/12/15/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely/",
+    "published_at": "2026-12-16T02:15:00+08:00",
+    "checked_at": "2026-12-16T05:25:00+08:00",
+    "transmission": "Williams 稱明年可能進一步緊縮、通膨 2029 年才回 2%、AI 成持續性通膨因子。官員接力放鷹，高估值股加碼條件未成立。"
+   },
+   {
+    "title": "Nvidia 暫停中國 AI 晶片出貨",
+    "domain": "us_china",
+    "classification": "出口管制升級",
+    "source_url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-ppi-inflation-report-oracle-stock-orcl-earnings/",
+    "published_at": "2026-12-16T01:00:00+08:00",
+    "checked_at": "2026-12-16T05:25:00+08:00",
+    "transmission": "合規產品也暫停出貨，審查不確定性壓 AI 龍頭估值，亞洲晶片股跟跌。"
+   },
+   {
+    "title": "荷姆茲溢價再退，油價續跌",
+    "domain": "geopolitics",
+    "classification": "戰爭溢價退潮",
+    "source_url": "https://www.swissinfo.ch/eng/us-stocks-drop-for-second-day-on-fed,-ai-concerns:-markets-wrap/92541958",
+    "published_at": "2026-12-16T05:00:00+08:00",
+    "checked_at": "2026-12-16T05:25:00+08:00",
+    "transmission": "Brent 跌至 83.24 美元，觸雷消息未升級；跌破 82 美元代表需求疑慮接手。"
+   },
+   {
+    "title": "核心 PPI 月增 0.4%，Empire State 跳升",
+    "domain": "major_economies",
+    "classification": "通膨黏性",
+    "source_url": "https://www.zacks.com/stock/news/3045643/ppi-advances-slower-empire-state-stronger",
+    "published_at": "2026-12-15T21:30:00+08:00",
+    "checked_at": "2026-12-16T05:25:00+08:00",
+    "transmission": "整體 PPI 降溫靠能源，核心與服務仍黏，數據不給 Fed 停手理由。"
+   },
+   {
+    "title": "Oracle 募資完成、Cloudflare 大單，AI 分化",
+    "domain": "energy_resources",
+    "classification": "產業分化",
+    "source_url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998",
+    "published_at": "2026-12-16T01:00:00+08:00",
+    "checked_at": "2026-12-16T05:25:00+08:00",
+    "transmission": "有訂單與資金者漲，靠融資者跌；AI 不是崩盤是分化，選股重於押注整體。"
+   }
+  ],
+  "no_material_change_note": ""
+ },
+ "news_window": {},
+ "run_metadata": {
+  "run_id": "MUSE-SIM-2026-12-16",
+  "fixture_path": "muse-sim/2026-12-16-builder-input.json",
+  "main_commit_sha": "22e4b9b718f9954bb540e2d780a27e79958c2155"
+ },
+ "last_week_calendar_impact_overrides": [],
+ "stage2_market_bootstrap": {},
+ "market_analysis_takeaways": [
+  {
+   "layer": "political",
+   "takeaway": "出口管制壓 AI 龍頭，油價溢價退潮。"
+  },
+  {
+   "layer": "policy_industry",
+   "takeaway": "AI 分化，有訂單者漲、靠融資者跌。"
+  },
+  {
+   "layer": "macro",
+   "takeaway": "Williams 與核心 PPI 同向，緊縮未完。"
+  },
+  {
+   "layer": "markets",
+   "takeaway": "賣壓擴散到金融傳產，避險進黃金。"
+  },
+  {
+   "layer": "strategy",
+   "takeaway": "先守現金，今晚零售與 Bowman 驗證。"
+  }
+ ],
+ "market_analysis_structured": {
+  "political": [
+   {
+    "group": "事件",
+    "items": [
+     {
+      "sub": "Nvidia 中國出貨暫停",
+      "text": "Reuters 報導 Nvidia 暫停向中國出貨數款合規 AI 晶片，股價創新低、較 10 月高點近腰斬。",
+      "tag": "利空"
+     },
+     {
+      "sub": "荷姆茲溢價再退",
+      "text": "油價週二跌逾 1.7%，觸雷消息未升級，戰爭溢價繼續退潮。",
+      "tag": "觀望"
+     },
+     {
+      "sub": "Bowman 聽證無利率訊號",
+      "text": "參議院聽證談資本與監管改革，坦承 SVB 監督缺失，未談貨幣政策。",
+      "tag": "觀望"
+     }
+    ]
+   },
+   {
+    "group": "推論",
+    "items": [
+     {
+      "sub": "出口管制變成估值因子",
+      "text": "審查不確定性直接壓 AI 龍頭，連合規產品都出不了貨。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "應對",
+    "items": [
+     {
+      "sub": "晶片不抄底",
+      "text": "Nvidia 未止跌、SOX 未站回多空分水嶺 8,933.20 前，晶片曝險先降；Brent 跌破 82 美元，能源續降。",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "policy_industry": [
+   {
+    "group": "事件",
+    "items": [
+     {
+      "sub": "Oracle 資金備妥",
+      "text": "200 億美元募資完成、股價漲 9.9%，但 RPO 季減、自由現金流 -244 億美元。",
+      "tag": null
+     },
+     {
+      "sub": "Cloudflare 大單",
+      "text": "86 億美元 AI 合約、股價漲約一成，主要營收 2027 年才認列。",
+      "tag": null
+     },
+     {
+      "sub": "HEICO 與 Worthington 雙優",
+      "text": "航太與工業財報優於預期，Worthington 盤後漲約 13%。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "推論",
+    "items": [
+     {
+      "sub": "AI 分化、傳產有撐",
+      "text": "有訂單有現金流的漲，靠融資與題材的跌；非 AI 財報反而穩。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "應對",
+    "items": [
+     {
+      "sub": "只留真訂單",
+      "text": "neocloud 與高槓桿 AI 先降；HEICO 盤後小跌顯示好消息也難追價，不追高。",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "macro": [
+   {
+    "group": "事件",
+    "items": [
+     {
+      "sub": "Williams 明說再緊縮",
+      "text": "明年可能進一步緊縮，通膨 2029 年才回 2%，AI 成持續性通膨因子。",
+      "tag": "利空"
+     },
+     {
+      "sub": "核心 PPI 黏",
+      "text": "月增 0.4% 為預期兩倍，Empire State 跳升 15.9、價格支付 58.0。",
+      "tag": "利空"
+     },
+     {
+      "sub": "FedWatch",
+      "text": "1 月升息機率 83.5%（維持 16.5%），現行區間 4.00%–4.25%。",
+      "tag": "利空"
+     }
+    ]
+   },
+   {
+    "group": "推論",
+    "items": [
+     {
+      "sub": "官員與數據同向",
+      "text": "Musalem、Williams 接力，數據又不降溫，升息路徑被坐實。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "應對",
+    "items": [
+     {
+      "sub": "判讀線寫死",
+      "text": "機率回 70% 以下且 2 年期跌破 4.60% 才加碼；今晚零售強或 Bowman 放鷹，再降曝險。",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "markets": [
+   {
+    "group": "事件",
+    "items": [
+     {
+      "sub": "美股連跌第二天",
+      "text": "道瓊與那指抹去今年漲幅，能源、原材料、工業最弱，房地產相對抗跌。",
+      "tag": "利空"
+     },
+     {
+      "sub": "亞股晶片跟跌",
+      "text": "台股跌 2.50% 守 36,000，韓股跌 2.36%，台積電收 2,000 元整數關卡。",
+      "tag": "利空"
+     },
+     {
+      "sub": "油弱金強",
+      "text": "WTI 跌至 75.56 美元，黃金漲 1.14%、VIX 升至 25.38，恐懼貪婪 22。",
+      "tag": "觀望"
+     }
+    ]
+   },
+   {
+    "group": "推論",
+    "items": [
+     {
+      "sub": "賣壓擴散不是輪動",
+      "text": "金融與傳產一起跌，避險進黃金，風險偏好還在退。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "應對",
+    "items": [
+     {
+      "sub": "守線才算數",
+      "text": "標普站回 6,959.31、那指站回 23,340.31、SOX 站回 8,933.20 才分批加碼；台股跌破 36,000 先降。",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "strategy": [
+   {
+    "group": "事件",
+    "items": [
+     {
+      "sub": "本週定調",
+      "text": "Fed 緊縮未完被數據與官員坐實，AI 分化，今晚零售銷售與 Bowman 演講、週四英歐央行與美光財報接連驗證。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "推論",
+    "items": [
+     {
+      "sub": "基準情境",
+      "text": "指數區間偏弱、反彈有人賣、美元高檔，部位防禦為主。",
+      "tag": null
+     },
+     {
+      "sub": "風險情境",
+      "text": "零售強加 Bowman 放鷹，升息機率衝 90%，或台股跌破 36,000 引發亞股續殺。",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "group": "應對",
+    "items": [
+     {
+      "sub": "先做什麼",
+      "text": "現金先留、槓桿先降，今晚數據出來再決定。",
+      "tag": null
+     },
+     {
+      "sub": "加碼條件",
+      "text": "機率回 70% 以下、標普站回多空分水嶺、金融止跌，三者齊備才分批加碼。",
+      "tag": null
+     }
+    ]
+   }
+  ]
+ }
+}

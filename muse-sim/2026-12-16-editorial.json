@@ -1,0 +1,165 @@
+{
+ "report_date": "2026-12-16",
+ "trading_date": "2026-12-15",
+ "run_id": "MUSE-SIM-2026-12-16",
+ "summary_title": "緊縮未完被坐實，先守不追",
+ "summary_points": [
+  {
+   "title": "定性",
+   "label": "定性",
+   "text": "連跌第二天不是單一利空：核心 PPI 黏、Williams 明說再緊縮、亞股晶片跟跌，賣壓擴散到金融與能源。標普站回多空分水嶺 6,959.31 且金融止跌，才談加碼。"
+  },
+  {
+   "title": "Fed",
+   "label": "Fed",
+   "text": "1 月升息機率 83.5%。今晚零售銷售與 Bowman 演講是驗證點；機率沒回 70% 以下不加高估值股，零售若強、再降曝險。"
+  },
+  {
+   "title": "AI 分化",
+   "label": "AI 分化",
+   "text": "Oracle 與 Cloudflare 漲、Nvidia 中國出貨暫停創新低：只留有訂單與現金流者，台股守 36,000、台積電守 2,000 元再評估。"
+  }
+ ],
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-16T02:15:00+08:00",
+   "source": "Reuters",
+   "title": "Williams：明年可能需要進一步緊縮，通膨 2029 年才回 2%",
+   "summary": "紐約聯準會總裁 Williams 升息後首度公開發言，明說「some further tightening」明年可能適當，未給時點與幅度；預估 PCE 通膨 2027 年約 2.5%、2029 年才回 2%，GDP 增 2.75%–3%、失業率降至 3.75%，並稱 AI 已成持續性通膨驅動因子。",
+   "url": "https://wtbx.com/2026/12/15/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely/"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-16T05:00:00+08:00",
+   "source": "WSJ",
+   "title": "道瓊與那指抹去 2026 年漲幅，能源金融領跌",
+   "summary": "週二道瓊跌 786 點、那指與道瓊雙雙抹去今年漲幅，標普仍小幅年漲；Oracle 漲 9.9% 難抵 AI 與通膨疑慮，能源與金融為主要拖累。連跌第二天，賣壓由科技擴散到傳產與金融。",
+   "url": "https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-15T21:30:00+08:00",
+   "source": "Zacks",
+   "title": "PPI 整體降溫靠能源，核心月增 0.4% 為預期兩倍",
+   "summary": "11 月 PPI 月減 0.1%、年增 5.7% 低於預期，但核心 PPI 月增 0.4%（預期 0.2%）、年增 4.9%；Empire State 製造業指數跳升至 15.9、價格支付指數 58.0。數據不給 Fed 停手理由。",
+   "url": "https://www.zacks.com/stock/news/3045643/ppi-advances-slower-empire-state-stronger"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "WSJ",
+   "title": "Oracle 週二漲 9.9%：200 億美元募資完成，資金備妥",
+   "summary": "Oracle 宣布 200 億美元募資完成、FY27–FY30 投資資金備妥，Q3 指引營收增 36%–40%；週二股價收漲約 9.9%。但 RPO 季減至 6,380 億美元、自由現金流 -244 億美元，融資疑慮只是緩解、未消失。",
+   "url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-15T13:56:00+08:00",
+   "source": "中央社 CNA",
+   "title": "台股收跌 926 點力守 36,000，台積電跌 50 元收 2,000",
+   "summary": "加權指數跌 926.11 點收 36,102.06，盤中一度失守 36,000；台積電跌 50 元收 2,000 元整數關卡，聯發科跌 2.75%。三大法人賣超 298.43 億元，投信大砍 213.99 億元，新台幣收 33.118 元。",
+   "url": "https://www.cna.com.tw/news/afe/202612150145.aspx"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-15T23:00:00+08:00",
+   "source": "Finpresso",
+   "title": "Bowman 參議院聽證談監管改革，未釋利率訊號",
+   "summary": "Bowman 晚間聽證為監管主題：Basel III 資本改革四支柱完成、2028 年生效，CAMELS 定案，坦承 SVB 監督未能化解關鍵脆弱點。先前 FSB 預錄致詞談監管現代化。兩場都沒有貨幣政策訊號，今晚 22:00 演講才是利率看點。",
+   "url": "https://finpresso.com/blog/bowman-senate-capital-rewrite-supervision-rebuild"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-15T16:00:00+08:00",
+   "source": "AP",
+   "title": "亞股跟跌：韓股跌 2.4%、台股跌 2.5%，晶片領跌",
+   "summary": "AI 賣壓擴散至亞洲：KOSPI 跌 2.36% 收 5,010.04，SK 海力士跌 3%、三星跌 2.2%；日經跌 0.83%、恆生跌 0.92%、台股跌 2.50%，只有深證成指小漲。",
+   "url": "https://medianews.tech/article.php?id=95dd74ec82c2&lang=en"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-15T10:00:00+08:00",
+   "source": "共同通信",
+   "title": "中國 11 月零售僅增 0.5%，日本短觀現況強預期弱",
+   "summary": "中國零售年增 0.5%、工業生產年增 4.6%、房地產開發投資年減 22.1%，內需仍弱；日本短觀大型製造業 DI 升至 27，但企業預估明年 3 月降至 23。",
+   "url": "https://www.yamagata-np.jp/news_core/index_pr.php?kate=Economics&no=2026121501000776"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-16T05:00:00+08:00",
+   "source": "Bloomberg",
+   "title": "油弱金強：WTI 跌至 75 美元區，黃金反彈",
+   "summary": "週二 WTI 期貨跌至 75.56 美元、Brent 83.24 美元，荷姆茲溢價再退；黃金期貨漲 1.14% 至 3,731.57 美元、白銀漲 2.23%，避險買盤回貴金屬，美元指數高檔整理。",
+   "url": "https://www.swissinfo.ch/eng/us-stocks-drop-for-second-day-on-fed,-ai-concerns:-markets-wrap/92541958"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "Investor's Business Daily",
+   "title": "Nvidia 暫停中國 AI 晶片出貨，股價創新低",
+   "summary": "Reuters 報導 Nvidia 暫停向中國出貨數款符合出口管制的 AI 晶片，股價週二跌約 3.6% 至 119.18 美元、創 2026 年新低，較 10 月高點近腰斬。出口管制審查成 AI 鏈新變數。",
+   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-ppi-inflation-report-oracle-stock-orcl-earnings/"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "CNA／Reuters",
+   "title": "Cloudflare 簽 86 億美元 AI 合約，股價漲約一成",
+   "summary": "Cloudflare 與未具名美國 AI 公司簽 7 年逾 86 億美元合約，上修 Q4 營收目標，股價漲約 9.5%–10%；主要營收 2027 年才開始認列。AI 訂單有真金白銀，但回收期拉長。",
+   "url": "https://www.channelnewsasia.com/business/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-6716156"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-16T01:00:00+08:00",
+   "source": "Barron's",
+   "title": "Pfizer 2027 年指引遜於預期，專利到期衝擊 50 億美元",
+   "summary": "Pfizer 2027 年營收中點約 600 億美元、EPS 約 2.80 美元，雙雙低於 2026 年，股價跌 4.4%；Tesla 因歐盟核准輔助駕駛全區推出漲 1.8%，Anthropic 解禁後漲 5.6%。",
+   "url": "https://www.barrons.com/articles/stock-movers-8909fb64"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-16T05:15:00+08:00",
+   "source": "HEICO 公司新聞稿",
+   "title": "HEICO 財報雙優：EPS 1.77 美元、營收增 21% 創紀錄",
+   "summary": "HEICO Q4 FY2026 稀釋 EPS 1.77 美元（共識約 1.62–1.65）、淨銷售 14.591 億美元年增 21%（共識約 14.3 億）、淨利增 33% 創紀錄；盤後股價約跌 0.7%，法說台北今晚 22:00。",
+   "url": "https://www.tradingview.com/news/acceswire:64de346c1094b:0-heico-corporation-reports-record-net-income-up-33-on-record-operating-income-up-35-and-record-net-sales-up-21-for-the-fourth-quarter-of-fiscal-2026/"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-16T05:10:00+08:00",
+   "source": "Worthington 公司新聞稿",
+   "title": "Worthington 財報大優於預期，盤後漲約 13%",
+   "summary": "Worthington Q2 FY2027 淨銷售 3.811 億美元年增 16%（共識約 3.56 億）、調整後 EPS 0.90 美元（共識約 0.70–0.71）、淨利增 57%；盤後股價漲約 12.97%，法說台北今晚 21:30。",
+   "url": "https://www.worthingtonenterprises.com/company/news-events/worthington-enterprises-reports-second-quarter-fiscal-2027-results"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-15T20:00:00+08:00",
+   "source": "Benzinga",
+   "title": "Nordson 盤後財報截點後公布，實際值待確認",
+   "summary": "Nordson Q4 FY2026 預定台北 12/16 05:30 公布，在本報 05:25 截點之後，實際值待確認、不以預期充數；共識 EPS 約 3.46 美元、營收約 8.29 億美元，週二收跌 1.67%。",
+   "url": "https://longbridge.com/en/news/308714259"
+  }
+ ],
+ "market_analysis": {
+  "political": "事件：▪️Nvidia 中國出貨暫停｜Reuters 報導 Nvidia 暫停向中國出貨數款合規 AI 晶片，股價創新低、較 10 月高點近腰斬。 ▪️荷姆茲溢價再退｜油價週二跌逾 1.7%，觸雷消息未升級，戰爭溢價繼續退潮。 ▪️Bowman 聽證無利率訊號｜參議院聽證談資本與監管改革，坦承 SVB 監督缺失，未談貨幣政策。推論：▪️出口管制變成估值因子｜審查不確定性直接壓 AI 龍頭，連合規產品都出不了貨。應對：▪️晶片不抄底｜Nvidia 未止跌、SOX 未站回多空分水嶺 8,933.20 前，晶片曝險先降；Brent 跌破 82 美元，能源續降。",
+  "policy_industry": "事件：▪️Oracle 資金備妥｜200 億美元募資完成、股價漲 9.9%，但 RPO 季減、自由現金流 -244 億美元。 ▪️Cloudflare 大單｜86 億美元 AI 合約、股價漲約一成，主要營收 2027 年才認列。 ▪️HEICO 與 Worthington 雙優｜航太與工業財報優於預期，Worthington 盤後漲約 13%。推論：▪️AI 分化、傳產有撐｜有訂單有現金流的漲，靠融資與題材的跌；非 AI 財報反而穩。應對：▪️只留真訂單｜neocloud 與高槓桿 AI 先降；HEICO 盤後小跌顯示好消息也難追價，不追高。",
+  "macro": "事件：▪️Williams 明說再緊縮｜明年可能進一步緊縮，通膨 2029 年才回 2%，AI 成持續性通膨因子。 ▪️核心 PPI 黏｜月增 0.4% 為預期兩倍，Empire State 跳升 15.9、價格支付 58.0。 ▪️FedWatch｜1 月升息機率 83.5%（維持 16.5%），現行區間 4.00%–4.25%。推論：▪️官員與數據同向｜Musalem、Williams 接力，數據又不降溫，升息路徑被坐實。應對：▪️判讀線寫死｜機率回 70% 以下且 2 年期跌破 4.60% 才加碼；今晚零售強或 Bowman 放鷹，再降曝險。",
+  "markets": "事件：▪️美股連跌第二天｜道瓊與那指抹去今年漲幅，能源、原材料、工業最弱，房地產相對抗跌。 ▪️亞股晶片跟跌｜台股跌 2.50% 守 36,000，韓股跌 2.36%，台積電收 2,000 元整數關卡。 ▪️油弱金強｜WTI 跌至 75.56 美元，黃金漲 1.14%、VIX 升至 25.38，恐懼貪婪 22。推論：▪️賣壓擴散不是輪動｜金融與傳產一起跌，避險進黃金，風險偏好還在退。應對：▪️守線才算數｜標普站回 6,959.31、那指站回 23,340.31、SOX 站回 8,933.20 才分批加碼；台股跌破 36,000 先降。",
+  "strategy": "事件：▪️本週定調｜Fed 緊縮未完被數據與官員坐實，AI 分化，今晚零售銷售與 Bowman 演講、週四英歐央行與美光財報接連驗證。推論：▪️基準情境｜指數區間偏弱、反彈有人賣、美元高檔，部位防禦為主。 ▪️風險情境｜零售強加 Bowman 放鷹，升息機率衝 90%，或台股跌破 36,000 引發亞股續殺。應對：▪️先做什麼｜現金先留、槓桿先降，今晚數據出來再決定。 ▪️加碼條件｜機率回 70% 以下、標普站回多空分水嶺、金融止跌，三者齊備才分批加碼。"
+ },
+ "market_analysis_takeaways": [
+  "政治：出口管制壓 AI 龍頭，油價溢價退潮。",
+  "政策產業：AI 分化，有訂單者漲、靠融資者跌。",
+  "宏觀：Williams 與核心 PPI 同向，緊縮未完。",
+  "市場：賣壓擴散到金融傳產，避險進黃金。",
+  "策略：先守現金，今晚零售與 Bowman 驗證。"
+ ],
+ "sentiment": "恐懼貪婪指數 22（Extreme Fear，前一日 23）、VIX 25.38（+3.13%）。情緒續降、波動回升：連跌第二天。修復條件：升息機率回 70% 以下、標普站回多空分水嶺 6,959.31、金融止跌。",
+ "calendar_note": "本週（W51）重點：週三美國零售銷售與工業生產、英國 CPI、Bowman 演講；週四英國與歐洲央行決策、美光財報。W51 檔 04:38 更新，五場 Fed 事件保留；HEICO、Worthington 行事曆缺漏已自行補卡，Nordson 實際值截點後公布待確認。",
+ "observations": "44 項行情以 Investing.com Historical Data Dec 15 列直讀為準（MOVE 用 TradingView 備援、恐懼貪婪用 CNN）；標普與那指重讀一致，與新聞收盤口徑差異已註記。",
+ "outlook": "今晚看零售銷售與 Bowman 演講；判讀線：標普多空分水嶺 6,959.31、升息機率 70%、台股 36,000。"
+}
