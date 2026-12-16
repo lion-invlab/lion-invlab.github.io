@@ -561,15 +561,30 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
             change_field = raw.get("observed_change_field")
             headers = set(raw.get("observed_headers") or [])
             tool_read_failure = raw.get("read_status") == "TOOL_READ_FAILURE"
-            if not tool_read_failure and (value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS):
+            # A readable page can legitimately have no target-date observation.
+            # In that state the worker may describe the page's apparent columns,
+            # but those labels are not a mapping for a quote that does not exist.
+            # Require a valid mapping only when a dated row was read or numeric
+            # observations are being asserted. Keep all identity, source, date,
+            # row-evidence and no-data checks below in force.
+            source_has_quote = (
+                raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS"
+                or raw.get("observed_value") is not None
+                or raw.get("observed_change") is not None
+            )
+            if not tool_read_failure and source_has_quote and (
+                value_field not in VALUE_FIELDS or change_field not in CHANGE_FIELDS
+            ):
                 raise ValueError(f"{group}/{name}: invalid historical table field mapping")
             is_fg_backup = group == "risk" and name == "fear_greed" and source.get("source_role") in ("BACKUP_1", "BACKUP", "SECONDARY")
-            if is_fg_backup:
+            if is_fg_backup and source_has_quote:
                 # The canonical Score/Band mapping was normalized above, but
                 # retain explicit assertions here as a fail-closed invariant.
                 if value_field != "Score" or change_field != "Band":
                     raise ValueError("Fear & Greed backup must map Score and Band columns")
-            if not tool_read_failure and (value_field not in headers or change_field not in headers):
+            if not tool_read_failure and source_has_quote and (
+                value_field not in headers or change_field not in headers
+            ):
                 raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
             if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
                 raise ValueError(f"{group}/{name}: direct web reader citation and source line range are required")
