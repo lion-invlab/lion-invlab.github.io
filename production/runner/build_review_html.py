@@ -515,6 +515,73 @@ def apply_sparklines(soup, data):
     return rendered
 
 
+MUSE_NAV_POSITION_FIX = """
+<style id="tac-nav-position-fix">
+/* 置頂導覽定位修正（2026-12-17）：偏移依 .top 實際高度動態量測，
+   取代母版 tac-anchor-offset-fix 的寫死值（桌機 0／手機 48px，
+   漏算標題列，且未涵蓋 #overview 與 #sentiment）。 */
+:root{--tac-header-h:92px}
+main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
+</style>
+<script id="tac-nav-position-fix-js">
+(function(){
+  var top=document.querySelector('.top');
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  if(!top||!links.length)return;
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  var observer=null;
+  function setActive(id){
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+  }
+  function measure(){
+    var h=top.offsetHeight;
+    document.documentElement.style.setProperty('--tac-header-h',h+'px');
+    if(observer)observer.disconnect();
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+      },{rootMargin:'-'+(h+12)+'px 0px -60% 0px',threshold:0});
+      targets.forEach(function(t){observer.observe(t);});
+    }
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});
+  });
+  measure();
+  var timer=null;
+  window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(measure,120);});
+  window.addEventListener('load',measure);
+})();
+</script>
+"""
+
+
+def apply_nav_position_fix(soup):
+    """Sticky-nav anchor offset + scrollspy (owner decision 2026-12-17).
+
+    The mother template's tac-anchor-offset-fix hardcodes scroll-margin
+    0 (desktop) / 48px (mobile), which misses the title row of the sticky
+    .top header (real height ~92px desktop / ~110px mobile) and does not
+    cover #overview (the <main> itself) or #sentiment (an <article>), so
+    anchor jumps land with the section title hidden under the header.
+    There is also no scrollspy: the nav highlight is hardcoded to 總結.
+    This injects a dynamic measurement of .top into --tac-header-h, a
+    scroll-margin covering main[id]/section/article anchors, and an
+    IntersectionObserver scrollspy. Review and release pages differ in
+    header height (review badge), so the height must be measured, never
+    hardcoded.
+    """
+    if soup.find(id="tac-nav-position-fix") is not None:
+        return False
+    body = soup.body
+    if body is None:
+        raise ValueError("nav position fix needs a <body> element")
+    fragment = BeautifulSoup(MUSE_NAV_POSITION_FIX, "html.parser")
+    for node in list(fragment.contents):
+        body.append(node.extract())
+    return True
+
+
 def to_release_html(html):
     """Convert an approved review page to the formal homepage version.
 
@@ -3962,6 +4029,7 @@ def main():
     # Change-% outline box always; optional sparkline shapes after it so the
     # sparkline column layout overrides. Both after all quote gates.
     apply_pct_boxes(soup)
+    apply_nav_position_fix(soup)
     apply_sparklines(soup, data)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
