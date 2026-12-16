@@ -2293,7 +2293,7 @@ a.tac-market-link:focus-visible,a.global-index-link:focus-visible,a.tac-sector-l
 <div style="margin-top:10px;padding:12px 14px;border:1px solid var(--line,#e1e5e9);border-radius:10px"><div style="font-size:13px;font-weight:900;margin-bottom:6px">收入面與解讀</div><div style="font-size:13px;line-height:1.75"><b>混合營收年增率：</b>+12.7%（10/23 快照）。<br/><b>營收優於預期公司比率：</b>66%；平均營收超預期 +1.2%。<br/><b>保留：</b>這些數字代表 10/23 官方快照，不是 10/27 即時進度；不得推算未公布公司的實績。</div></div>
 <div style="margin-top:9px;padding:10px 12px;background:#fff8ed;border:1px solid #efdfc7;border-radius:9px;font-size:12px;line-height:1.65"><b>接下來看三件事：</b>最新已公布公司 EPS／營收超預期比率是否擴大、科技以外產業的盈餘成長是否擴散、整體 EPS 預估是否停止下修。</div>
 <details style="margin-top:8px;font-size:11px;color:var(--muted)"><summary style="cursor:pointer;font-weight:800">資料來源與統計口徑</summary><div style="padding:8px 0;line-height:1.6">FactSet 10/23 官方報告：24% 的 S&amp;P 500 公司已公布 Q3 實績；83% EPS 高於估計，平均高出估計 2.1%；混合盈餘成長率 29.5%，混合營收成長率 12.7%，66% 公司營收高於預期、平均高出 1.2%。數字僅代表該快照。<br/><a href="https://insight.factset.com/sp-500-earnings-season-update-october-23-2026" rel="noopener" target="_blank">FactSet 官方報告（10/23）</a></div></details></section>
-<div style="height:14px"></div><section class="card fed-live fed-compact-preview" id="fed">
+<div style="height:14px"></div><section class="card fed-live fed-compact-preview" id="fed"><span id="fed-watch"></span>
 <div class="title fed-live-title">Fed 限時動態</div>
 <div class="fed-live-tabs">
 <input checked="" id="fed-live-tab-watch" name="fed-live-tab" type="radio"/><input id="fed-live-tab-fomc" name="fed-live-tab" type="radio"/>
@@ -4210,7 +4210,9 @@ html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-w
    取代母版 tac-anchor-offset-fix 的寫死值（桌機 0／手機 48px，
    漏算標題列，且未涵蓋 #overview 與 #sentiment）。 */
 :root{--tac-header-h:92px}
-main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
+html,body{overflow-x:clip!important}
+.top{position:sticky!important;top:0!important;z-index:1000!important}
+main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
 </style>
 <script id="tac-nav-position-fix-js">
 (function(){
@@ -4239,7 +4241,9 @@ main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-head
   measure();
   var timer=null;
   window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(measure,120);});
-  window.addEventListener('load',measure);
+  function jumpToHash(){if(!location.hash)return;var el=document.getElementById(location.hash.slice(1));if(el){measure();el.scrollIntoView();}}
+  window.addEventListener('load',function(){measure();jumpToHash();});
+  window.addEventListener('hashchange',jumpToHash);
 })();
 </script>
 </body>

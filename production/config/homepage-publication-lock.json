@@ -4,14 +4,14 @@
   "report_date": "2026-12-17",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-17-review-muse.html",
-  "preview_git_blob_sha": "a39eeab3b148668b065ab8164167e70dc8f2b9c9",
+  "preview_git_blob_sha": "ae1f30848d3eb95dd7e04141cca1ffeeab93dfbe",
   "index_path": "index.html",
-  "index_git_blob_sha": "4a62c850e72ee64ca842581ef18c5dba3ec9cc5b",
+  "index_git_blob_sha": "3cc22f856b2ba30a1bce79dffa9874ab6a659589",
   "commit_marker": "[publish-tac-report:2026-12-17]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-17",
-    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix. Correction 2026-12-17 06:27: owner directed removal of the review badge/footer review wording from the formal homepage and removal of the sparkline footnote from all copies; preview retains its review badge. Nav fix 2026-12-17 06:36: owner approved dynamic header-height measure + scrollspy applied to Builder and the 12/17 formal homepage/history/preview (anchor offset + highlight only, no content change). Dated-title fix 2026-12-17 06:42: owner directed shrinking the date in 今日觀察重點｜2026/12/17（四） so the weekday does not wrap on phones; applied to homepage/history/preview and Builder (generic dated section titles)."
+    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix. Correction 2026-12-17 06:27: owner directed removal of the review badge/footer review wording from the formal homepage and removal of the sparkline footnote from all copies; preview retains its review badge. Nav fix 2026-12-17 06:36: owner approved dynamic header-height measure + scrollspy applied to Builder and the 12/17 formal homepage/history/preview (anchor offset + highlight only, no content change). Dated-title fix 2026-12-17 06:42: owner directed shrinking the date in 今日觀察重點｜2026/12/17（四） so the weekday does not wrap on phones; applied to homepage/history/preview and Builder (generic dated section titles). Desktop nav fix 2026-12-17 06:59: owner approved checking/fixing desktop sticky top nav and the #fed-watch anchor; applied sticky reinforcement, overflow-x clip, fed-watch alias and hash jump to homepage/history/preview and Builder (no content change)."
   },
   "prior_homepage": {
     "report_date": "2026-12-16",
