@@ -36,7 +36,7 @@ jobs:
           from zoneinfo import ZoneInfo
           body=os.environ.get("COMMENT_BODY","").strip()
           start=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
-          amend=re.fullmatch(r"/tac-amend (2026-12-17) (TAC-2026-12-17-49904974589) (STAGE_2) (.{12,240})", body)
+          amend=re.fullmatch(r"/tac-amend (2026-12-17) (TAC-2026-12-17-49904974589) (STAGE_2|STAGE_4) (.{12,240})", body)
           if amend:
               report_date, run_id, stage, reason=amend.groups()
               if any(ord(ch)<32 for ch in reason) or reason != reason.strip():
@@ -136,7 +136,7 @@ jobs:
             amend)
               test "$REPORT_DATE" = "2026-12-17"
               test "$RUN_ID" = "TAC-2026-12-17-49904974589"
-              test "$AMEND_STAGE" = "STAGE_2"
+              case "$AMEND_STAGE" in STAGE_2|STAGE_4) ;; *) echo "Unsupported amendment stage: $AMEND_STAGE" >&2; exit 1 ;; esac
               test -n "$AMEND_REASON"
               ;;
             *) echo "Invalid mode $DISPATCH_MODE" >&2; exit 1 ;;
