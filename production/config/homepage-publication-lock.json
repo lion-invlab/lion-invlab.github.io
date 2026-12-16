@@ -4,14 +4,14 @@
   "report_date": "2026-12-17",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-17-review-muse.html",
-  "preview_git_blob_sha": "a73ea0f750c3e38004431804c904ed5481b9984d",
+  "preview_git_blob_sha": "385dbb43db80224d0c7658b19f7d3453cca5a941",
   "index_path": "index.html",
-  "index_git_blob_sha": "13db173d8812cdf062ff661cb60f9c29dfadb3f8",
+  "index_git_blob_sha": "8b9d184c65d444909acffb1e8c02e301f474a87c",
   "commit_marker": "[publish-tac-report:2026-12-17]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-17",
-    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix."
+    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix. Correction 2026-12-17 06:27: owner directed removal of the review badge/footer review wording from the formal homepage and removal of the sparkline footnote from all copies; preview retains its review badge."
   },
   "prior_homepage": {
     "report_date": "2026-12-16",
@@ -19,5 +19,5 @@
     "archived_path": "history/index_2026-12-16.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the exact approved preview/main/2026-12-17-review-muse.html (MUSE review version, blob a73ea0f7) using the established homepage publication transformation: the weekday header status label alone is changed from 週二至週五審核版 to 週二至週五正式版 (one occurrence); nothing else changed. history/index_2026-12-17.html is identical to the published homepage. The prior 2026-12-16 homepage is already archived at history/index_2026-12-16.html. The formal 12/17 pipeline produced Run TAC-2026-12-17-49904974589 with Stage 1 PASS but Stage 2 FAILED and no formal review version; the published version is the Muse self-produced review, and this owner-authorized publication does not promote any QA or data status to PASS. Wording note: per owner decision 2026-12-15, the key-level pivot is called 多空分水嶺 throughout."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-17-review-muse.html (MUSE review version) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, sidebar/footer review wording converted to formal, sparkline footnote removed per owner 2026-12-17. history/index_2026-12-17.html is identical to the homepage. Preview retains its review badge, footnote removed. The formal 12/17 pipeline produced Run TAC-2026-12-17-49904974589 with Stage 1 PASS but Stage 2 FAILED and no formal review version; the published version is the Muse self-produced review. Wording note: pivot is called 多空分水嶺 throughout."
 }
