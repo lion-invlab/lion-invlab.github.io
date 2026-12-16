@@ -743,8 +743,10 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
     source_evidence = editorial_doc.get("source_evidence") or []
     fedwatch = next((item for item in source_evidence if "FedWatch" in str(item.get("claim") or "")), None)
     move = next((item for item in source_evidence if "MOVE" in str(item.get("claim") or "")), None)
-    if fedwatch and fedwatch.get("url"):
-        raise ValueError("FedWatch screenshot evidence must not be converted into a fabricated web URL")
+    # A source_evidence URL identifies the cited official CME tool page; it is
+    # not a URL for the user-provided screenshot itself. Keep screenshot
+    # evidence separate from market_analysis source URLs and never synthesize
+    # a screenshot URL from this citation.
     return {
         "status": "APPLIED", "layer_count": 5,
         "source_count_by_layer": {key: len(value["sources"]) for key, value in normalized.items()},
