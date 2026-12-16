@@ -311,7 +311,6 @@ MUSE_SPARKLINE_CSS = """
 .sector-row.spark-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 90px 1fr!important;align-items:center;column-gap:18px!important}
 .sector-row.spark-sector>*:last-child{justify-self:end}
 .spark{display:flex;align-items:center}
-.spark-note{color:#888;font-size:12px;padding:10px 14px;line-height:1.6}
 @media(max-width:700px){
   .row.spark-row{grid-template-columns:minmax(118px,40%) 60px 1fr!important;column-gap:14px!important}
   .sector-row.spark-sector{grid-template-columns:auto minmax(100px,36%) 60px 1fr!important;column-gap:14px!important}
@@ -327,8 +326,7 @@ MUSE_SPARKLINE_CSS = """
 }
 """
 
-SPARKLINE_NOTE = ("走勢小圖為盤中形狀（Yahoo Finance 延遲資料），收盤數字以 "
-                  "Investing.com 為準；2 年期形狀取自公債期貨。市場情緒三項不加圖。")
+# 2026-12-17 owner decision: no sparkline footnote is rendered on the page.
 
 
 def _sparkline_svg(soup, entry, up):
@@ -514,16 +512,28 @@ def apply_sparklines(soup, data):
         raise ValueError("sparkline layout needs a <style> element to append to")
     if "MUSE_SPARKLINE_CSS" not in str(styles[-1]):
         styles[-1].append("\n/* MUSE_SPARKLINE_CSS */" + MUSE_SPARKLINE_CSS)
-    note = soup.new_tag("div")
-    note["class"] = ["spark-note"]
-    note.string = SPARKLINE_NOTE
-    footer = soup.select_one("footer.footer")
-    if footer is not None:
-        footer.insert_before(note)
-    elif soup.body is not None:
-        soup.body.append(note)
     return rendered
 
+
+def to_release_html(html):
+    """Convert an approved review page to the formal homepage version.
+
+    Publication transformation (owner decision 2026-12-17): changing only the
+    status label is not enough. The review badge (.top-warning), the internal
+    data-sync warning, the sidebar review line, the footer review wording and
+    any sparkline footnote must all be removed/converted, so the formal page
+    contains no 審核版 / 正式首頁尚未更新 residue. The review preview itself
+    keeps its badge so it stays identifiable as a review version.
+    """
+    html = re.sub(r'<span class="top-warning">.*?</span>', '', html, count=1, flags=re.S)
+    html = re.sub(r'<div class="data-sync-warning"[^>]*>.*?</div>\n?', '', html, count=1, flags=re.S)
+    html = re.sub(r'<div class="spark-note">.*?</div>', '', html, flags=re.S)
+    html = html.replace('Main 審核版｜正式首頁尚未更新', '正式版')
+    html = html.replace('週一審核版', '週一正式版').replace('週二至週五審核版', '週二至週五正式版')
+    html = html.replace('；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。', '。')
+    html = html.replace('審核版｜行情資料基準', '正式版｜行情資料基準')
+    html = html.replace('審核版', '正式版')  # comments/metadata residue
+    return html
 
 def reject_cfd_cash_index_quotes(data):
     """Prevent an explicitly identified CFD index series from rendering as a cash-index close."""
