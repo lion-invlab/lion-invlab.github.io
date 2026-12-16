@@ -298,8 +298,9 @@
     },
     "markets": {
       "paragraphs": [
-        "美股反彈以科技及半導體最為突出，Stage 2快照顯示SOX上漲6.10%、XLK上漲2.98%，標普與那斯達克同步上揚；但11大產業ETF仍有XLP、XLB、XLY等收低，並非全面齊漲。歐洲STOXX 600下跌0.89%，顯示全球風險偏好仍不一致。",
-        "利率與匯率並未配合股市反彈：2年、10年及30年期美債殖利率分別為4.713%、4.897%及5.291%，10年期單日上升5.8個基點；美元指數升至106.59。VIX降至23.50、Fear & Greed為23（極度恐懼），MOVE則因目標日歷史列未取得而保留待核實，不能推測債券波動方向。"
+        "美股反彈以科技及半導體最為突出，Stage 2快照顯示那斯達克綜合指數與標普500指數同步收高，費城半導體指數上漲6.10%；羅素2000指數與等權市場廣度仍需觀察。11大產業ETF並非全面齊漲，XLK領先、XLP與XLB等仍收低；歐洲STOXX 600下跌0.89%，全球風險偏好並未同步改善。",
+        "利率與匯率並未配合股市反彈：2年期美債殖利率4.713%、10年期美債殖利率4.897%、30年期美債殖利率5.291%，10年期單日上升5.8個基點；美元指數106.59、美元／日圓162.21。VIX為23.50、Fear & Greed為23（Extreme Fear）；MOVE目標日歷史列未取得，保留待核實，不推測其方向。",
+        "商品市場分化：WTI原油期貨78.88美元、Brent原油期貨86.62美元，庫存下降與航運風險推升能源價格；黃金期貨 GC 3,661.70美元、白銀期貨 SI 42.240美元則回落，反映美元及美債殖利率上行對貴金屬的壓力。"
       ],
       "sources": [
         {
@@ -320,9 +321,9 @@
     },
     "strategy": {
       "paragraphs": [
-        "基準情境採取選擇性風險承擔，而非追價全面加碼。半導體強彈有基本面合作消息支撐，但美國PMI降速、FedWatch升息機率高、美元及長端殖利率上行，對高估值科技與長久期資產形成抵銷。先檢視持倉集中度、槓桿及未來再融資需求，避免將單日反彈當成趨勢反轉。",
-        "偏多確認條件：SOX強勢能擴散至羅素2000、等權指數及更多產業ETF；美債殖利率停止上行，美元漲勢放緩，企業財報證明AI資本支出帶來可持續訂單與現金流。符合條件後才考慮分批提高風險曝險。",
-        "偏空失效條件：若PMI持續下滑、投入價格維持高檔、Fed升息定價再上修，且油價因航運風險持續上漲，則成長與成本壓力可能同時惡化。此時優先降低高估值、高槓桿與單一主題集中部位；若後續通膨與活動數據同步降溫、殖利率回落，則需重新評估防禦部位是否過度。"
+        "基準情境：維持選擇性風險承擔，而非追價全面加碼。那斯達克綜合指數與費城半導體指數反彈，但羅素2000指數與更多產業ETF仍需確認市場廣度；美國PMI降速、FedWatch升息機率高、美元及長端殖利率上行，對高估值科技與長久期資產形成抵銷。先檢視持倉集中度、槓桿及未來再融資需求。",
+        "風險情境：若美國PMI持續下滑、投入價格維持高檔、Fed升息定價再上修，且2年期美債殖利率與長端殖利率同步走高，成長與成本壓力可能同時惡化。此時優先降低高估值、高槓桿與單一主題集中部位；若通膨與活動數據同步降溫、殖利率回落，則重新評估防禦部位是否過度。",
+        "嚴重情境：若波斯灣航運風險轉化為實際供應中斷，WTI原油期貨與Brent原油期貨持續急升，同時那斯達克綜合指數及費城半導體指數轉弱，應優先降低高Beta與槓桿曝險、提高流動性。目前僅觀察到事件風險溢價，不能將此情境描述為已發生。"
       ],
       "sources": [
         {
@@ -395,8 +396,8 @@
         "title": "Fed偏鷹政策與2027年升息定價",
         "domain": "us_policy",
         "classification": "policy_guidance_and_market_pricing",
-        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-        "published_at": "2026-12-09T14:00:00-05:00",
+        "source_url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
+        "published_at": "2026-12-16T13:11:00-05:00",
         "checked_at": "2026-12-17T07:40:17+08:00",
         "transmission": "升息預期若延續，美元與美債殖利率可能維持高檔，壓抑長久期成長股估值與高槓桿企業融資能力。"
       },
@@ -422,10 +423,10 @@
         "title": "歐洲成長降速與央行決策分歧",
         "domain": "major_economies",
         "classification": "macro_and_monetary_policy",
-        "source_url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
-        "published_at": "2026-12-16",
+        "source_url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
+        "published_at": "2026-12-16T04:17:00-05:00",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "低速成長與能源通膨可能使ECB面臨政策取捨，歐洲企業估值與銀行淨息差將受利率路徑影響。"
+        "transmission": "歐元區低速成長與通膨降溫，可能使ECB在升息與經濟動能之間權衡，歐洲企業估值及銀行淨息差將受利率路徑影響。"
       }
     ],
     "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。"
