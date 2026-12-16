@@ -2,7 +2,7 @@
  "report_date": "2026-12-17",
  "timezone": "Asia/Taipei",
  "trading_date": "2026-12-16",
- "summary": "晶片止跌反彈，利率還沒轉向。定性：週三是晶片領漲的止跌反彈，不是 Fed 轉鴿：美元與殖利率同升、歐股連五跌、恐懼貪婪仍 23。標普站回多空分水嶺 6,954.46 上方才算修復，先分批、不追高。Fed：核心零售偏強、Bowman 稱通膨頑固，1 月升息機率 83.5%。機率沒回 70% 以下，高估值股只買有訂單者；今晚英歐央行與美光財報是驗證點。台股：台股 V 轉但外資僅買超 0.56 億、淨空單 9.96 萬口，籌碼未翻多。台積電 ADR 大漲指引開高，36,866 上方量價跟不上就先減碼。",
+ "summary": "晶片止跌反彈，利率還沒轉向。主因：週三美股反彈主因是晶片止跌：美光與蘋果簽 85 億美元大單、Jabil 財報大優於預期並上修展望、北京讀出川習晶片合作，推升科技與費半。不是 Fed 轉鴿，定性止跌修復，分批不追高。利率：核心零售月增 0.7% 偏強、Bowman 稱通膨頑固，美元與殖利率同升、1 月升息機率 83.5%。Lennar 財報大遜預期盤後重挫，利率敏感股續弱；今晚英歐央行與美光財報驗證。台股：台股 V 轉靠台積電德州建廠與美股期指翻紅，但外資僅買超 0.56 億、淨空單 9.96 萬口，籌碼未翻多。ADR 大漲指引開高，36,866 上方量價跟不上就先減碼。",
  "sentiment": "恐懼貪婪指數 23（Extreme Fear，前一日 22）、VIX 23.75（-6.50%）。情緒小幅修復但仍在極度恐懼：反彈還沒變成信心。修復條件：升息機率回 70% 以下、標普守多空分水嶺 6,954.46、金融續強。",
  "focus_news": [
   {
@@ -975,19 +975,19 @@
  "last_week_earnings": [],
  "summary_points": [
   {
-   "title": "定性",
-   "label": "定性",
-   "text": "週三是晶片領漲的止跌反彈，不是 Fed 轉鴿：美元與殖利率同升、歐股連五跌、恐懼貪婪仍 23。標普站回多空分水嶺 6,954.46 上方才算修復，先分批、不追高。"
+   "title": "主因",
+   "label": "主因",
+   "text": "週三美股反彈主因是晶片止跌：美光與蘋果簽 85 億美元大單、Jabil 財報大優於預期並上修展望、北京讀出川習晶片合作，推升科技與費半。不是 Fed 轉鴿，定性止跌修復，分批不追高。"
   },
   {
-   "title": "Fed",
-   "label": "Fed",
-   "text": "核心零售偏強、Bowman 稱通膨頑固，1 月升息機率 83.5%。機率沒回 70% 以下，高估值股只買有訂單者；今晚英歐央行與美光財報是驗證點。"
+   "title": "利率",
+   "label": "利率",
+   "text": "核心零售月增 0.7% 偏強、Bowman 稱通膨頑固，美元與殖利率同升、1 月升息機率 83.5%。Lennar 財報大遜預期盤後重挫，利率敏感股續弱；今晚英歐央行與美光財報驗證。"
   },
   {
    "title": "台股",
    "label": "台股",
-   "text": "台股 V 轉但外資僅買超 0.56 億、淨空單 9.96 萬口，籌碼未翻多。台積電 ADR 大漲指引開高，36,866 上方量價跟不上就先減碼。"
+   "text": "台股 V 轉靠台積電德州建廠與美股期指翻紅，但外資僅買超 0.56 億、淨空單 9.96 萬口，籌碼未翻多。ADR 大漲指引開高，36,866 上方量價跟不上就先減碼。"
   }
  ],
  "warning_note": "MUSE 自製審核版，非正式首頁；正式發布須使用者明確核准。",
@@ -1334,24 +1334,79 @@
     "publisher": "Jabil Investor Relations",
     "published_at": "2026-12-16"
    }
-  }
- ],
- "news_cutoff_taipei": "2026-12-17 05:25",
- "report_layer_earnings_status": [
+  },
+  {
+   "event_id": "w51-ndsn-20261215",
+   "ticker": "NDSN",
+   "event_date": "2026-12-15",
+   "eps_actual": 3.52,
+   "eps_actual_display": "US$3.52",
+   "eps_actual_basis": "Adjusted diluted EPS",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q4 FY2026",
+   "revenue_actual": 0.848,
+   "revenue_actual_display": "US$0.848B",
+   "revenue_actual_basis": "Sales",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q4 FY2026",
+   "judgment": "調整後 EPS 與營收雙創單季紀錄，營收年增 13%、訂單年增 36%，優於預期。",
+   "price_reaction": "法說 12/16 美東上午。",
+   "actual_source": {
+    "name": "Nordson — Q4 FY2026 results",
+    "url": "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Reports-Record-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx",
+    "published_at": "2026-12-15"
+   }
+  },
+  {
+   "event_id": "w51-ttc-20261216",
+   "ticker": "TTC",
+   "event_date": "2026-12-16",
+   "eps_actual": 1.03,
+   "eps_actual_display": "US$1.03",
+   "eps_actual_basis": "Adjusted diluted EPS",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q4 FY2026",
+   "revenue_actual": 1.164,
+   "revenue_actual_display": "US$1.164B",
+   "revenue_actual_basis": "Net sales",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q4 FY2026",
+   "judgment": "調整後 EPS 1.03 美元、淨銷售年增 9%，優於預期；FY2027 指引調整後 EPS 4.90–5.20 美元。",
+   "price_reaction": "12/16 盤前公布。",
+   "actual_source": {
+    "name": "Toro — Q4 FY2026 results",
+    "url": "https://www.businesswire.com/news/home/20261216978849/en/The-Toro-Company-Reports-Record-Fourth-Quarter-and-Full-Year-Fiscal-2026-Financial-Results",
+    "published_at": "2026-12-16"
+   }
+  },
   {
    "event_id": "w51-len-20261216",
    "ticker": "LEN",
    "event_date": "2026-12-16",
-   "status": "pending_verification",
-   "note": "Lennar Q4 FY2026 排定美東 12/16 盤後公布，截至本報 05:25 截點實際 EPS／營收尚未釋出，標實際值待確認，不以預期值充數，也不作優於／低於預期判斷。",
-   "status_source": {
-    "name": "Zacks — Lennar Q4 earnings preview",
-    "url": "https://www.zacks.com/stock/news/3045715/lennar-to-report-q4-earnings-heres-what-to-expect-this-season",
-    "publisher": "Zacks",
+   "eps_actual": 0.79,
+   "eps_actual_display": "US$0.79",
+   "eps_actual_basis": "Adjusted diluted EPS ex-items (GAAP US$0.06)",
+   "eps_actual_currency": "USD",
+   "eps_actual_period": "Q4 FY2026",
+   "revenue_actual": 7.646,
+   "revenue_actual_display": "US$7.646B",
+   "revenue_actual_basis": "Total revenues",
+   "revenue_actual_currency": "USD",
+   "revenue_actual_unit": "B",
+   "revenue_actual_period": "Q4 FY2026",
+   "judgment": "調整後 EPS 0.79 美元、營收年減 18%，大幅低於預期；新訂單年減 20%、交屋年減 16%。",
+   "price_reaction": "盤後重挫約 8%。",
+   "actual_source": {
+    "name": "Lennar — Q4 FY2026 results",
+    "url": "https://www.prnewswire.com/news-releases/lennar-reports-fourth-quarter-and-fiscal-2026-results-302969831.html",
     "published_at": "2026-12-16"
    }
   }
  ],
+ "news_cutoff_taipei": "2026-12-17 05:25",
+ "report_layer_earnings_status": [],
  "last_week_economic_overrides": [],
  "last_week_earnings_actuals": [],
  "market_analysis": {
