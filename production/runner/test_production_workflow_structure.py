@@ -1,5 +1,6 @@
 """Regression test for the Stage 1 exit / Stage 2-3 / Stage 4-6 job boundaries."""
 from pathlib import Path
+import json
 
 workflow = Path(".github/workflows/tac-production.yml").read_text(encoding="utf-8")
 assert "  stage1-create-run:" in workflow
@@ -95,7 +96,7 @@ assert 'steps.guard.outputs.should_run' in workflow
 # Exact governance compatibility regression tests: Stage 5 may continue after
 # explicitly approved shared schedule/control drift, without inventing Stage 6 scope.
 import unittest
-from governance_compatibility import GOVERNANCE_PATHS, evaluate_compatibility
+from governance_compatibility import ALLOWED_STAGE5_PATHS, GOVERNANCE_PATHS, evaluate_compatibility, verify_governance_compatibility
 
 
 class GovernanceCompatibilityScopeTests(unittest.TestCase):
@@ -179,6 +180,18 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stage 6 changes are not authorized"):
             evaluate_compatibility(context, actual, registry)
 
+
+
+    def test_20261216_exact_run_stage5_compatibility_is_approved(self):
+        run_id = "TAC-2026-12-16-49647276645"
+        context_path = Path("production/runs") / run_id / "run-context.json"
+        context = json.loads(context_path.read_text(encoding="utf-8"))
+        result = verify_governance_compatibility(context, Path("."))
+        self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
+        self.assertEqual(result["run_id"], run_id)
+        self.assertEqual(set(result["approved_paths"]), set(result["mismatches"]))
+        self.assertIn("production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md", ALLOWED_STAGE5_PATHS)
+        self.assertIn("production/runner/run_stage2.py", ALLOWED_STAGE5_PATHS)
 
 if __name__ == "__main__":
     unittest.main()

@@ -35,6 +35,9 @@ ALLOWED_STAGE5_PATHS = {
     "production/runner/test_stage2_field_provenance.py",
     "production/runner/validate_chatgpt_web_observations.py",
     "production/stages/STAGE_2_MARKET.md",
+    # Exact-run Stage5 continuation may accept the owner-approved Stage2 worker control/runner updates only through a registry entry.
+    "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
+    "production/runner/run_stage2.py",
 }
 ALLOWED_STAGE6_PATHS = {
     "production/runner/run_stage6.py",
