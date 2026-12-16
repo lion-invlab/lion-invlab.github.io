@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-16-49647276645",
+  "report_date": "2026-12-16",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-16-49647276645",
+      "baseline_commit_sha": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
+        "production/config/builder-approval.json",
+        "production/input/market-history-web-observations.schema.json",
+        "production/runner/accept_stage_submission.py",
+        "production/runner/run_stage2.py",
+        "production/runner/run_stage5.py",
+        "production/runner/test_production_workflow_structure.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/stages/STAGE_2_MARKET.md"
+      ],
+      "mismatches": {
+        "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md": {
+          "from": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+          "to": "e7a2c9a3ab645ca68f3da3974658e09bd691cab9"
+        },
+        "production/stages/STAGE_2_MARKET.md": {
+          "from": "1094ebc3a53466cb8fcff7c639413e7482940a13",
+          "to": "435670410bf4d4b776ae6489096d3f41fe987404"
+        },
+        "production/config/builder-approval.json": {
+          "from": "f5f4975969bb59f3642113976aa04b3367af244e",
+          "to": "fd56dfc5b3f83683c233ba15eecb1d373dbc39fd"
+        },
+        "production/runner/accept_stage_submission.py": {
+          "from": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+          "to": "311aca22db5ae1f783838e99eec4abd98c168d7f"
+        },
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f",
+          "to": "76611a2538924e2f3f1bacb67576378f66f9b8a0"
+        },
+        "production/input/market-history-web-observations.schema.json": {
+          "from": "db8e8e8155488a037a10c841812863e035216f2b",
+          "to": "1d9d27bc2817a2f2971e02773f0623e0b7b64bb3"
+        },
+        "production/runner/run_stage2.py": {
+          "from": "5be4fee4158062e0558ec7560042b16c4029185c",
+          "to": "372550542c2d9f367019b60df6c53c0e5047c1e0"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
+          "to": "67d2a39de1eabe87877cd50c222357425a4195ed"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "4580af94fe30f6a33186c51bdd954e35832ef535",
+          "to": "95fcb444f9f2c698b13f1bc8004c85d7996a4254"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
+          "to": "a3f0b938936b29a16b91be305f127911d8fe37dc"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-16",
+        "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication. The owner then explicitly approved exact Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in this same Run; builder-approval.json now pins that exact SHA, with all runtime QA mandatory. Owner then explicitly authorized the Stage 5 adapter and regression-test correction for this exact Run. The only production runner transition is production/runner/run_stage5.py, recorded as STAGE_5_ONLY; the accompanying regression test is test-only. Stage 4 evidence remains immutable and Stage 5 QA remains mandatory. The same exact-Run Stage 5-only adapter successor was further amended to recognize the already verified official ONS and ZEW focus-news sources in the Stage 5 interaction smoke adapter; source host and source attribution must both match. The same exact-Run Stage 5-only adapter also includes the current-week St. Louis Fed President Musalem event in its agenda speaker filter; all five calendar events remain intact and Stage 5 QA remains mandatory."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c"
+  },
+  "payload_commit_sha": "0f767b8c8d71e7f1a8c621cd48b82c55e054c3be",
+  "pages_deployment_commit_sha": "0f767b8c8d71e7f1a8c621cd48b82c55e054c3be",
+  "final_receipt_commit_sha": "b4d4d73f984abe588f5cbfeabaecb2e720e42d5f",
+  "pages_workflow_run_id": 49728436326,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-16-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69",
+  "qa_sha256": "9712ecea0ecae644846bf8b013f615b58b2c7c02dde592b1d446d317304c1a17",
+  "delivery_receipt_sha256": "14e203433cf810da2a00b53ecb36c9a8fb40b91d24b8f00bf73a74cc0c3edcf6",
+  "delivered_at_utc": "2026-12-16T05:42:07.117841+00:00",
+  "overall_status": "PARTIAL"
+}
