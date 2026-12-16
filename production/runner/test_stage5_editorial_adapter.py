@@ -299,5 +299,39 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
                          if isinstance(editorial["market_analysis"]["strategy"], dict)
                          else [editorial["market_analysis"]["strategy"]])
 
+
+    def test_fedwatch_official_source_url_is_not_mistaken_for_screenshot_url(self):
+        editorial = copy.deepcopy(self.editorial)
+        cme_url = "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
+        editorial.setdefault("source_evidence", []).append({
+            "claim": "CME FedWatch screenshot evidence for the current Run",
+            "source": "CME Group | FedWatch Tool",
+            "url": cme_url,
+            "published_at": "2026-12-16T04:25:00+08:00",
+            "checked_at": CHECKED_AT,
+            "verification_status": "VERIFIED",
+        })
+        editorial_before = copy.deepcopy(editorial)
+        fixture = copy.deepcopy(self.fixture)
+
+        receipt = normalize_stage4_editorial_for_builder(
+            fixture, editorial, self.manifest, CHECKED_AT, self.observations
+        )
+
+        # The official CME page is a source citation, not a locator for the
+        # user-provided screenshot. Stage 5 must neither reject the citation
+        # nor promote it into market-analysis screenshot/source evidence.
+        self.assertEqual(editorial, editorial_before)
+        self.assertEqual(
+            receipt["screenshot_evidence"]["fedwatch"],
+            "USER_PROVIDED_SCREENSHOT_NO_URL",
+        )
+        market_urls = [
+            source["url"]
+            for layer in fixture["market_analysis"].values()
+            for source in layer["sources"]
+        ]
+        self.assertNotIn(cme_url, market_urls)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
