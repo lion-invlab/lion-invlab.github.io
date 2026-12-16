@@ -4193,17 +4193,16 @@ html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-w
 </style>
 
 <style>
-/* 電腦版美化試作 v2：僅 ≥1024px */
+/* 電腦版美化試作 v3：僅 ≥1024px */
 @media(min-width:1024px){
- body .row.spark-row{grid-template-columns:280px 1fr 180px!important;column-gap:24px!important;max-width:1080px;margin:0 auto;padding:12px 18px!important;border-radius:12px;align-items:center}
+ body .row.spark-row{grid-template-columns:270px 320px 180px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px;align-items:center}
  body .row.spark-row:hover{background:#faf7f5}
- body .row.spark-row .spark{text-align:center}
- body .row.spark-row .spark svg{width:240px!important;height:44px!important}
- body .sector-row.spark-sector{grid-template-columns:auto 260px 1fr 140px!important;column-gap:24px!important;max-width:1080px;margin:0 auto;padding:12px 18px!important;border-radius:12px;align-items:center}
+ body .row.spark-row .spark svg{width:320px!important;height:46px!important}
+ body .sector-row.spark-sector{grid-template-columns:auto 250px 320px 140px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px;align-items:center}
  body .sector-row.spark-sector:hover{background:#faf7f5}
- body .sector-row.spark-sector .spark{text-align:center}
- body .sector-row.spark-sector .spark svg{width:240px!important;height:44px!important}
+ body .sector-row.spark-sector .spark svg{width:320px!important;height:46px!important}
 }
 </style>
+<script>document.querySelectorAll('.spark svg').forEach(function(s){s.setAttribute('preserveAspectRatio','none')})</script>
 </body>
 </html>
