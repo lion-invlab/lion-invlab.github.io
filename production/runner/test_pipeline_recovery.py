@@ -5,6 +5,7 @@ Covers the two real failures:
 - 2026-12-15: Stage 1 late, Stage 2 worker gone, failure never persisted.
 - 2026-12-16: MOVE non-session enum alias rejected by exact-match validator.
 """
+import inspect
 import json
 import sys
 import tempfile
@@ -19,6 +20,7 @@ from validate_chatgpt_web_observations import (  # noqa: E402
     is_move_after_hours_quote,
     normalize_observation_enums,
     normalize_fear_greed_backup_mapping,
+    validate_bundle,
 )
 from watchdog import decide  # noqa: E402
 
@@ -120,6 +122,13 @@ class FearGreedBackupMappingTests(unittest.TestCase):
         )
         self.assertEqual(self.row, original)
 
+
+    def test_normalization_runs_before_generic_field_allowlist(self):
+        validator_source = inspect.getsource(validate_bundle)
+        self.assertLess(
+            validator_source.index("normalize_fear_greed_backup_mapping(raw, source, method)"),
+            validator_source.index("invalid historical table field mapping"),
+        )
 
 class MoveEnumTests(unittest.TestCase):
     def test_alias_accepted_after_close(self):
