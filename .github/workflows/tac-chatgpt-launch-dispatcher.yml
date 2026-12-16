@@ -40,6 +40,7 @@ jobs:
               raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
           report_date=match.group(1)
           requested=date.fromisoformat(report_date)
+          # Stale commands never create Runs.
           today=datetime.now(ZoneInfo("Asia/Taipei")).date()
           if today.weekday()==5:
               expected=today+timedelta(days=2)
