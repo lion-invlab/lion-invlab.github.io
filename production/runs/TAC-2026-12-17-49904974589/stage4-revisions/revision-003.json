@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "report_date": "2026-12-17",
+  "stage": "STAGE_4",
+  "revision": 3,
+  "reason": "Weekday visual QA requires the core panel heading 今日核心觀察：; set the Stage 4 core_observation heading to the locked mother label and rerun Stage 5-6.",
+  "created_at": "2026-12-16T23:51:20.118642Z",
+  "previous_state_version": 35,
+  "new_state_version": 36,
+  "previous_stage_states": {
+    "STAGE_4": {
+      "status": "PASS",
+      "attempt": 3,
+      "started_at": "2026-12-16T23:49:22.542141Z",
+      "completed_at": "2026-12-16T23:49:24.641348Z",
+      "input_sha256": "82398a285fc7ec3b6e510137b393c79e64b2beaf02c9d5a2d9d02e2693eb8f9f",
+      "output_sha256": "1a6c14192079a4d866d5ac4f89e5f97c4fc2947099b0b09501a56ba5188efff4",
+      "receipt_path": "production/runs/TAC-2026-12-17-49904974589/stage4-analysis-receipt.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "FAILED",
+      "attempt": 3,
+      "started_at": "2026-12-16T23:49:26.495789Z",
+      "completed_at": "2026-12-16T23:49:51.250719Z",
+      "input_sha256": "1a6c14192079a4d866d5ac4f89e5f97c4fc2947099b0b09501a56ba5188efff4",
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": "WORKFLOW_JOB_FAILED_build-and-deliver_49935058749",
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  },
+  "archived_files": [
+    {
+      "path": "stage4-analysis-receipt.json",
+      "archive_path": "stage4-revisions/revision-003-artifacts/stage4-analysis-receipt.json",
+      "sha256": "1a6c14192079a4d866d5ac4f89e5f97c4fc2947099b0b09501a56ba5188efff4",
+      "size_bytes": 2052
+    },
+    {
+      "path": "stage4-editorial-content.json",
+      "archive_path": "stage4-revisions/revision-003-artifacts/stage4-editorial-content.json",
+      "sha256": "82398a285fc7ec3b6e510137b393c79e64b2beaf02c9d5a2d9d02e2693eb8f9f",
+      "size_bytes": 44077
+    }
+  ],
+  "archive_dir": "production/runs/TAC-2026-12-17-49904974589/stage4-revisions/revision-003-artifacts"
+}
