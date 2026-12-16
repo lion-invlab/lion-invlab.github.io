@@ -401,8 +401,8 @@
         "title": "Fed偏鷹政策與2027年升息定價",
         "domain": "us_policy",
         "classification": "policy_guidance_and_market_pricing",
-        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-        "published_at": "2026-12-09T14:00:00-05:00",
+        "source_url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
+        "published_at": "2026-12-16T13:11:00-05:00",
         "checked_at": "2026-12-17T07:40:17+08:00",
         "transmission": "升息預期若延續，美元與美債殖利率可能維持高檔，壓抑長久期成長股估值與高槓桿企業融資能力。"
       },
@@ -428,10 +428,10 @@
         "title": "歐洲成長降速與央行決策分歧",
         "domain": "major_economies",
         "classification": "macro_and_monetary_policy",
-        "source_url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
-        "published_at": "2026-12-16",
+        "source_url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
+        "published_at": "2026-12-16T04:17:00-05:00",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "低速成長與能源通膨可能使ECB面臨政策取捨，歐洲企業估值與銀行淨息差將受利率路徑影響。"
+        "transmission": "歐元區低速成長與通膨降溫，可能使ECB在升息與經濟動能之間權衡，歐洲企業估值及銀行淨息差將受利率路徑影響。"
       }
     ],
     "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。"
