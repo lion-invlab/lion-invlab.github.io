@@ -1,0 +1,78 @@
+name: TAC main production watchdog
+
+# Check the authoritative Run ledger every ten minutes during the Taiwan
+# production morning. The watchdog can recover GitHub jobs, but cannot wake
+# the ChatGPT worker; that condition is surfaced as a loud failure.
+on:
+  schedule:
+    - cron: "20,30,40,50 21 * * 1-5"
+    - cron: "0,10,20,30,40,50 22 * * 1-5"
+    - cron: "0,10,20,30,40 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: tac-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Decide watchdog action from run-state
+        id: decide
+        run: python3 production/runner/watchdog.py --repo-root .
+      - name: Execute watchdog action
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ steps.decide.outputs.action }}
+          REPORT_DATE: ${{ steps.decide.outputs.report_date }}
+          RUN_ID: ${{ steps.decide.outputs.run_id }}
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: |
+          set -euo pipefail
+          echo "Watchdog action=$ACTION report_date=$REPORT_DATE run_id=$RUN_ID reason=$REASON" >> "$GITHUB_STEP_SUMMARY"
+          case "$ACTION" in
+            none)
+              echo "No action: $REASON"
+              ;;
+            alert)
+              echo "::error::TAC watchdog: $REASON (run $RUN_ID, report $REPORT_DATE)"
+              exit 1
+              ;;
+            dispatch_new|dispatch_recover|dispatch_continue)
+              ACTIVE="$(gh run list --repo lion-invlab/lion-invlab.github.io \
+                --workflow tac-production.yml --limit 20 \
+                --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')"
+              if [ "$ACTIVE" != "0" ]; then
+                echo "Production workflow already active ($ACTIVE); skipping dispatch this tick."
+                exit 0
+              fi
+              case "$ACTION" in
+                dispatch_new) MODE=new ;;
+                dispatch_recover) MODE=recover ;;
+                dispatch_continue) MODE=continue ;;
+              esac
+              gh workflow run .github/workflows/tac-production.yml \
+                --repo lion-invlab/lion-invlab.github.io \
+                --ref main \
+                -f mode="$MODE" \
+                -f report_date="$REPORT_DATE" \
+                -f run_id="$RUN_ID"
+              echo "Dispatched tac-production mode=$MODE report_date=$REPORT_DATE run_id=$RUN_ID"
+              ;;
+            *)
+              echo "::error::Unknown watchdog action $ACTION"
+              exit 1
+              ;;
+          esac
