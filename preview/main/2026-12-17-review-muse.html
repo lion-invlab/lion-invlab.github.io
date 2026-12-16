@@ -4199,5 +4199,42 @@ html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-w
   body .sector-row.spark-sector .spark svg{width:320px!important;height:46px!important}
 }
 </style>
+<style id="tac-nav-position-fix">
+/* 置頂導覽定位修正（2026-12-17）：偏移依 .top 實際高度動態量測，
+   取代母版 tac-anchor-offset-fix 的寫死值（桌機 0／手機 48px，
+   漏算標題列，且未涵蓋 #overview 與 #sentiment）。 */
+:root{--tac-header-h:92px}
+main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
+</style>
+<script id="tac-nav-position-fix-js">
+(function(){
+  var top=document.querySelector('.top');
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  if(!top||!links.length)return;
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  var observer=null;
+  function setActive(id){
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+  }
+  function measure(){
+    var h=top.offsetHeight;
+    document.documentElement.style.setProperty('--tac-header-h',h+'px');
+    if(observer)observer.disconnect();
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+      },{rootMargin:'-'+(h+12)+'px 0px -60% 0px',threshold:0});
+      targets.forEach(function(t){observer.observe(t);});
+    }
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});
+  });
+  measure();
+  var timer=null;
+  window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(measure,120);});
+  window.addEventListener('load',measure);
+})();
+</script>
 </body>
 </html>

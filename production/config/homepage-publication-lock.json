@@ -4,14 +4,14 @@
   "report_date": "2026-12-17",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-17-review-muse.html",
-  "preview_git_blob_sha": "385dbb43db80224d0c7658b19f7d3453cca5a941",
+  "preview_git_blob_sha": "c264aa5a967d57eb7a3a362dffa27562a4ca9c5e",
   "index_path": "index.html",
-  "index_git_blob_sha": "8b9d184c65d444909acffb1e8c02e301f474a87c",
+  "index_git_blob_sha": "cc36663a553d7c9771e82ea5d397462bdd1b398d",
   "commit_marker": "[publish-tac-report:2026-12-17]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-17",
-    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix. Correction 2026-12-17 06:27: owner directed removal of the review badge/footer review wording from the formal homepage and removal of the sparkline footnote from all copies; preview retains its review badge."
+    "evidence": "User explicitly approved at 2026-12-17 06:19 Asia/Taipei: 「發布到首頁成為正式版」, authorizing publication of the 12/17 MUSE review version (preview blob a73ea0f7), after reviewing the corrected summary drivers and earnings-tab classification and after the Builder classification fix. Correction 2026-12-17 06:27: owner directed removal of the review badge/footer review wording from the formal homepage and removal of the sparkline footnote from all copies; preview retains its review badge. Nav fix 2026-12-17 06:36: owner approved dynamic header-height measure + scrollspy applied to Builder and the 12/17 formal homepage/history/preview (anchor offset + highlight only, no content change)."
   },
   "prior_homepage": {
     "report_date": "2026-12-16",
