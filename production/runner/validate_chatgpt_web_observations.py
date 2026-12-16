@@ -423,6 +423,8 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                         primary, captured, group, name, require_target_date=False
                     )
                     primary["browser_evidence_sha256"] = primary_digest
+                if raw.get("source_type") not in (None, "TRADINGVIEW_HISTORICAL_PAGE"):
+                    raise ValueError("MOVE TradingView backup source type must be TRADINGVIEW_HISTORICAL_PAGE")
                 raw["source_role"]="BACKUP_1"
                 raw["evidence_source_url"]=tradingview_url
                 raw["source_type"]="TRADINGVIEW_HISTORICAL_PAGE"
