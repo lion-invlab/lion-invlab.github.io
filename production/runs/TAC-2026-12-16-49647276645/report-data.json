@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-15",
   "summary": "風險廣度｜12/15美股三大指數與羅素2000同步收跌，道瓊跌幅較深；標普11大產業ETF全數收低，顯示賣壓由單一科技股擴散至週期與金融類股。費城半導體指數逆勢上漲0.87%，但尚不足以扭轉整體廣度偏弱。\\n\\n利率再定價｜美國PPI月減0.1%但核心服務價格仍偏黏，Williams再度釋出2027年可能需要緊縮的訊號；FedWatch對2027年1月升息25bp的機率升至85.8%，高於一週前70%。短端殖利率回落，債券波動指標卻上升，市場仍在重新評估政策路徑。\\n\\n跨資產分歧｜油價跌至四個月低點，黃金與白銀反而走高；美元盤中突破106後回落，日圓仍在162附近。VIX小幅回落但MOVE上升、Fear & Greed降至22極度恐懼，顯示股市波動暫緩不等於整體風險情緒修復。",
-  "sentiment": "Risk-Off／偏空：全球主要股市普遍收跌、11大產業ETF全數走弱，市場廣度偏弱；費城半導體與貴金屬相對抗跌，但MOVE上升、Fear & Greed處極度恐懼，尚未出現全面風險偏好修復。",
+  "sentiment": "Risk-Off／偏空：全球主要股市普遍收跌、11大產業ETF全數走弱，市場廣度偏弱；費城半導體與貴金屬相對抗跌，但MOVE上升、Fear & Greed處極度恐懼，尚未出現全面風險偏好修復。；CNN Fear & Greed 採用FGScore備援，分數22",
   "focus_news": [
     {
       "title": "美國11月PPI月減0.1%，但核心服務價格仍偏黏",
@@ -1673,15 +1673,208 @@
     "markets": {
       "paragraphs": [
         "美股主要指數普遍收跌，道瓊跌1.24%、標普500跌0.61%、那斯達克跌0.21%、羅素2000跌0.96%，只有費城半導體指數逆勢上漲0.87%。標普11大產業ETF全數收低，能源與材料跌幅最大，代表賣壓並非只集中於大型科技；亞洲以台灣與韓國跌幅較深，歐洲主要指數也同步走弱。",
-        "美債殖利率曲線前端回落較多：2年期降5.5bp至4.681%，10年期降2.4bp至4.835%，30年期降0.7bp至5.235%，10年減2年利差約15.4bp。VIX回落0.98%至24.37，但MOVE上升5.44%至92.60，Fear & Greed為22、處於Extreme Fear；股市波動略緩不代表利率市場風險同步消退。"
+        "美債殖利率曲線前端回落較多：2年期降5.5bp至4.681%，10年期降2.4bp至4.835%，30年期降0.7bp至5.235%，10年減2年利差約15.4bp。VIX回落0.98%至24.37，但MOVE上升5.44%至92.60，Fear & Greed為22、處於Extreme Fear；股市波動略緩不代表利率市場風險同步消退。；CNN Fear & Greed 採用FGScore備援，分數22"
       ],
-      "sources": []
+      "sources": [
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:23.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:27.000+08:00"
+        },
+        {
+          "label": "Investing.com｜S&P 500 歷史資料頁",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:23.000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:23.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:45.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:45.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:08.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:41.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:41.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:41.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:49.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
+          "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:45.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:45.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:49.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:12:49.000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:40.000+08:00"
+        },
+        {
+          "label": "Investing.com｜10年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:40.000+08:00"
+        },
+        {
+          "label": "Investing.com｜30年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:40.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:50.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜USD/JPY 歷史資料",
+          "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:03.000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:08.000+08:00"
+        },
+        {
+          "label": "FGScore | CNN Provider Index",
+          "url": "https://fgscore.com/en/markets/sp500",
+          "status": "BACKUP_VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:12.000+08:00"
+        },
+        {
+          "label": "TradingView ICE:MOVE",
+          "url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+          "status": "BACKUP_VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:12.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜WTI原油期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:55.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Brent期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:14:55.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜黃金期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:03.000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜白銀期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-16T05:15:03.000+08:00"
+        }
+      ]
     },
     "strategy": {
       "paragraphs": [
         "基準情境仍是選擇性風險趨避：在11大產業ETF全數收低、羅素2000落後且MOVE上升的環境下，不宜把半導體單日反彈視為全面風險偏好回升。觀察重點應放在市場廣度是否改善、長端殖利率是否停止上行，以及AI雲端營收能否轉化為自由現金流。",
         "偏多確認條件：SOX維持相對強勢，同時羅素2000、等權指數與更多產業ETF止跌回升；MOVE回落，FedWatch升息機率不再上修，企業財報持續證明AI資本支出有可持續的營收與現金流回報。",
-        "偏空風險情境：核心服務通膨持續偏黏、Fed官員維持鷹派、長端殖利率與MOVE再升，並伴隨油價反彈或出口限制擴大；此時高估值與高資本支出企業的折現率及融資壓力可能同時增加，應優先檢視槓桿、現金流與持倉集中度。"
+        "偏空風險情境：核心服務通膨持續偏黏、Fed官員維持鷹派、長端殖利率與MOVE再升，並伴隨油價反彈或出口限制擴大；此時高估值與高資本支出企業的折現率及融資壓力可能同時增加，應優先檢視槓桿、現金流與持倉集中度。",
+        "基準情境：若美方中國營運風險警示仍停留在風險揭露、尚未形成新制裁或正式出口限制，且 Nasdaq／SOX 維持相對強勢並逐步擴大市場廣度，保留科技核心部位，待 Russell 2000 與等權指數跟漲後再分批調整。",
+        "風險情境：若晶片部署後追蹤擴大到更多境外雲端業者、合規成本上升，或短端殖利率因就業／價格數據偏強而續升，降低政策敏感、高估值及長久期部位，控制整體風險預算。",
+        "嚴重情境：若風險警示轉化為具約束力的制裁／出口限制，並同時出現能源運輸實際中斷，或 Nasdaq／SOX 跌破 11/30 反彈日低點且半導體領跌，優先降低高 beta 與槓桿曝險、提高流動性；目前不將此情境描述為已發生。"
       ],
       "sources": [
         {
@@ -1704,101 +1897,71 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "EVENT",
-        "summary": "美國在G20反對建立全球統一AI監督架構，並與印度、越南簽署臨時貿易協議；協議細節及最終關稅仍待確認。",
-        "note": "政策宣示與臨時協議尚未等同完整法規或最終關稅安排。"
-      },
-      {
-        "domain": "us_china",
-        "status": "EVENT",
-        "summary": "Nvidia暫停向中國客戶出貨符合美國出口規範的AI晶片；美中仍面臨科技合規與AI治理分歧。",
-        "note": "目前證據支持企業暫停出貨與合規審查，不應寫成美國政府新發布全面禁令。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "WATCH",
-        "summary": "G20期間主要經濟體在貿易、AI治理及對外政策上出現分歧，部分國家另行建立區域合作框架。",
-        "note": "未確認本窗口內出現足以立即改變全球資產配置的重大軍事升級；聚焦貿易與科技政策傳導。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "EVENT",
-        "summary": "美印、越南臨時貿易協議已宣布；墨西哥未能取得美國關稅緩解；印度與歐盟的投資保障協定仍卡在稅務及仲裁條款。",
-        "note": "各項協議仍待正式文本與落地細節，不將政治宣示視為關稅已全面調整。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "EVENT",
-        "summary": "美國PPI與Fed官員談話偏向利率風險，英國勞動市場數據呈現混合訊號，ZEW顯示歐洲景氣預期回落；主要央行決策集中於本週。",
-        "note": "英國薪資統計有約0.2個百分點低估風險，需保留解讀彈性。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "EVENT",
-        "summary": "油價跌至四個月低點，需求疑慮壓過航運風險；G20另有關鍵礦物合作倡議，供應鏈安全仍是政策焦點。",
-        "note": "本窗口未確認原油實際供應中斷，油價走弱主要反映需求及供需平衡疑慮。"
-      }
-    ],
     "findings": [
       {
-        "title": "Fed與美國通膨政策路徑",
         "domain": "us_policy",
+        "title": "Fed與美國通膨政策路徑",
         "classification": "policy_guidance",
         "source_url": "https://www.investing.com/news/economy-news/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely-5088058",
         "published_at": "2026-12-15T13:16:00-05:00",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "若市場持續提高2027年升息預期，短端利率與高估值資產折現率將承壓；PPI服務價格仍偏黏，使政策寬鬆空間受限。"
+        "transmission": "Fed與美國通膨政策路徑"
       },
       {
-        "title": "Nvidia暫停對中國出貨符合美國規範的AI晶片",
         "domain": "us_china",
+        "title": "Nvidia暫停對中國出貨符合美國規範的AI晶片",
         "classification": "corporate_compliance_action",
         "source_url": "https://www.investing.com/news/stock-market-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-rules-reuters-5086417",
         "published_at": "2026-12-15T00:23:00-05:00",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "晶片供應鏈合規與中國需求不確定性提高，可能影響AI硬體銷售組合及區域化部署成本；目前不等同新的全面出口禁令。"
+        "transmission": "Nvidia暫停對中國出貨符合美國規範的AI晶片"
       },
       {
-        "title": "G20區域合作框架與貿易政策分歧",
         "domain": "geopolitics",
+        "title": "G20區域合作框架與貿易政策分歧",
         "classification": "regional_cooperation_framework",
         "source_url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-g20-trade-truce-nears-expiry-5086557",
         "published_at": "2026-12-15T02:05:00-05:00",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "若區域夥伴在關鍵礦物、糧食與貿易上建立替代合作，供應鏈可能逐步降低對單一市場的依賴；正式執行仍待後續文本。"
+        "transmission": "G20區域合作框架與貿易政策分歧"
       },
       {
-        "title": "美印、越南臨時貿易協議與墨西哥未取得關稅緩解",
         "domain": "trade_sanctions",
+        "title": "美印、越南臨時貿易協議與墨西哥未取得關稅緩解",
         "classification": "interim_trade_agreement",
         "source_url": "https://ca.investing.com/news/economy-news/trump-signs-interim-trade-deals-with-india-and-vietnam-at-g20-summit-5013314",
         "published_at": "2026-12-15T00:14:00-05:00",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "協議可能改變部分製造、航空及服務業採購路徑，但在關稅稅率、原產地規則與實施時間明確前，不宜高估短期供應鏈轉移幅度。"
+        "transmission": "美印、越南臨時貿易協議與墨西哥未取得關稅緩解"
       },
       {
-        "title": "印度與歐盟投資保障協定未能如期完成",
         "domain": "trade_sanctions",
+        "title": "印度與歐盟投資保障協定未能如期完成",
         "classification": "investment_treaty_negotiation_delay",
         "source_url": "https://www.reuters.com/world/india/india-eu-fail-conclude-investment-pact-coincide-with-trade-deal-2026-12-15/",
         "published_at": "2026-12-15T13:21:49Z",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "投資人稅務救濟及仲裁程序仍有分歧，可能影響歐洲企業在印度新增投資的風險評估；此事與FTA本身分開。"
+        "transmission": "印度與歐盟投資保障協定未能如期完成"
       },
       {
-        "title": "原油跌至四個月低點",
         "domain": "energy_resources",
+        "title": "原油跌至四個月低點",
         "classification": "commodity_price_and_demand_signal",
         "source_url": "https://au.investing.com/news/commodities-news/oil-prices-fall-to-fourmonth-low-as-demand-worries-outweigh-shipping-threats-4835913",
         "published_at": "2026-12-15T17:43:00Z",
         "checked_at": "2026-12-16T12:20:00+08:00",
-        "transmission": "油價走弱有助緩和能源通膨，但若反映終端需求轉弱，亦可能對能源股、資源出口國及週期企業獲利形成壓力。"
+        "transmission": "原油跌至四個月低點"
       }
     ],
-    "no_material_change_note": "本窗口未確認新的全面制裁措施或原油供應中斷；G20貿易與AI治理宣示仍待正式文本及執行細節，不能視為全面解除關稅或新監管規則已生效。"
+    "no_material_change_note": "本窗口未確認新的全面制裁措施或原油供應中斷；G20貿易與AI治理宣示仍待正式文本及執行細節，不能視為全面解除關稅或新監管規則已生效。",
+    "domain_notes": {
+      "us_policy": "政策宣示與臨時協議尚未等同完整法規或最終關稅安排。",
+      "us_china": "目前證據支持企業暫停出貨與合規審查，不應寫成美國政府新發布全面禁令。",
+      "geopolitics": "未確認本窗口內出現足以立即改變全球資產配置的重大軍事升級；聚焦貿易與科技政策傳導。",
+      "trade_sanctions": "各項協議仍待正式文本與落地細節，不將政治宣示視為關稅已全面調整。",
+      "major_economies": "英國薪資統計有約0.2個百分點低估風險，需保留解讀彈性。",
+      "energy_resources": "本窗口未確認原油實際供應中斷，油價走弱主要反映需求及供需平衡疑慮。"
+    }
   },
   "news_window": {},
   "run_metadata": {

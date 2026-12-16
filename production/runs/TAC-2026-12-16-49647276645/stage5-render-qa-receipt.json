@@ -1,0 +1,125 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-16-49647276645",
+  "report_date": "2026-12-16",
+  "trading_date": "2026-12-15",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-16-49647276645",
+      "baseline_commit_sha": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c",
+      "approved_paths": [
+        ".github/workflows/tac-production.yml",
+        "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
+        "production/config/builder-approval.json",
+        "production/input/market-history-web-observations.schema.json",
+        "production/runner/accept_stage_submission.py",
+        "production/runner/run_stage2.py",
+        "production/runner/run_stage5.py",
+        "production/runner/test_production_workflow_structure.py",
+        "production/runner/validate_chatgpt_web_observations.py",
+        "production/stages/STAGE_2_MARKET.md"
+      ],
+      "mismatches": {
+        "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md": {
+          "from": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+          "to": "e7a2c9a3ab645ca68f3da3974658e09bd691cab9"
+        },
+        "production/stages/STAGE_2_MARKET.md": {
+          "from": "1094ebc3a53466cb8fcff7c639413e7482940a13",
+          "to": "435670410bf4d4b776ae6489096d3f41fe987404"
+        },
+        "production/config/builder-approval.json": {
+          "from": "f5f4975969bb59f3642113976aa04b3367af244e",
+          "to": "fd56dfc5b3f83683c233ba15eecb1d373dbc39fd"
+        },
+        "production/runner/accept_stage_submission.py": {
+          "from": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+          "to": "311aca22db5ae1f783838e99eec4abd98c168d7f"
+        },
+        "production/runner/test_production_workflow_structure.py": {
+          "from": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f",
+          "to": "76611a2538924e2f3f1bacb67576378f66f9b8a0"
+        },
+        "production/input/market-history-web-observations.schema.json": {
+          "from": "db8e8e8155488a037a10c841812863e035216f2b",
+          "to": "1d9d27bc2817a2f2971e02773f0623e0b7b64bb3"
+        },
+        "production/runner/run_stage2.py": {
+          "from": "5be4fee4158062e0558ec7560042b16c4029185c",
+          "to": "372550542c2d9f367019b60df6c53c0e5047c1e0"
+        },
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
+          "to": "67d2a39de1eabe87877cd50c222357425a4195ed"
+        },
+        "production/runner/run_stage5.py": {
+          "from": "4580af94fe30f6a33186c51bdd954e35832ef535",
+          "to": "95fcb444f9f2c698b13f1bc8004c85d7996a4254"
+        },
+        ".github/workflows/tac-production.yml": {
+          "from": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
+          "to": "a3f0b938936b29a16b91be305f127911d8fe37dc"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-16",
+        "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication. The owner then explicitly approved exact Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in this same Run; builder-approval.json now pins that exact SHA, with all runtime QA mandatory. Owner then explicitly authorized the Stage 5 adapter and regression-test correction for this exact Run. The only production runner transition is production/runner/run_stage5.py, recorded as STAGE_5_ONLY; the accompanying regression test is test-only. Stage 4 evidence remains immutable and Stage 5 QA remains mandatory. The same exact-Run Stage 5-only adapter successor was further amended to recognize the already verified official ONS and ZEW focus-news sources in the Stage 5 interaction smoke adapter; source host and source attribution must both match. The same exact-Run Stage 5-only adapter also includes the current-week St. Louis Fed President Musalem event in its agenda speaker filter; all five calendar events remain intact and Stage 5 QA remains mandatory."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "22",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "f3e6d7893a359e13e1e388e4fd2b13a48b4185736c1c5d4f4876f38c2f07fcfb",
+  "stage2_qa_receipt_sha256": "dab109b435101a3054fd88349e922cbad4c5ce3b7eeb46c5e43d6ac516d7e984",
+  "stage2_handoff_receipt_sha256": "dc90843d714bf65861b9b6aa7bff2d4895d36beafc22326f0f39a0fb2122be05",
+  "builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+  "research_bundle_sha256": "86b3c70039d94753609ea3e17cc38837c4c218ae5313d4d95500a2d681a014f0",
+  "market_snapshot_sha256": "8a5cfcc86252272505033263b43c0d1b343a250de254a81d9cc461e105e1e53d",
+  "html_path": "production/runs/TAC-2026-12-16-49647276645/review.html",
+  "html_sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69",
+  "visual_interaction_status": "PASS",
+  "visual_content_findings": [],
+  "interaction_smoke_adapter": {
+    "status": "APPLIED",
+    "source_path": "production/runner/interaction_smoke.mjs",
+    "source_sha256": "a5bfe1265b519dd2f0b538139d538a56a35cd31b54f82ec238ccb930c7d4696a",
+    "adapter_path": "production/runs/TAC-2026-12-16-49647276645/interaction_smoke_run_adapter.mjs",
+    "adapter_sha256": "415a40daeb03efde11a17495c8802f6c85e968e12b87c4a2c120986d9c75af7e",
+    "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+    "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+    "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
+    "calendar_agenda_policy_extension": "Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
+  },
+  "render_manifest_sha256": "6f6147263e807ed877865d973fea7d11d7a521058c5b2440e1b7c88000d58643",
+  "qa_sidecar_sha256": "8289ca1d07d225c3af5584be0f86f042404b6f82f81e73960ee5d18a86772cf8",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 33.506
+}
