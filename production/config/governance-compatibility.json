@@ -841,9 +841,9 @@
         {
           "path": "production/runner/validate_chatgpt_web_observations.py",
           "from_blob_sha": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
-          "to_blob_sha": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "to_blob_sha": "94d964ee124665255e947552ffc634b682cb6bf4",
           "scope": "STAGE_5_ONLY",
-          "reason": "Validator successor aligns the frozen observation bundle with canonical enums and timestamp fact checks. Stage 2 PASS and its receipt remain immutable; all existing Stage 5 receipt QA checks remain mandatory."
+          "reason": "Validator successor aligns the frozen observation bundle with canonical enums and timestamp fact checks. Stage 2 PASS and its receipt remain immutable; all existing Stage 5 receipt QA checks remain mandatory. Explicit owner-approved follow-up amendment on 2026-12-17: the shared validator now also avoids requiring successful-quote field mappings for SOURCE_NO_DATA while retaining source identity, target-date, evidence and null-numeric checks. This exact SHA successor is recorded for governance compatibility only; the 2026-12-16 Stage 2 PASS receipt and frozen observations are not rerun or rewritten."
         },
         {
           "path": ".github/workflows/tac-production.yml",
@@ -872,7 +872,17 @@
         "approved_by_owner": true,
         "approved_at": "2026-12-16",
         "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication. The owner then explicitly approved exact Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in this same Run; builder-approval.json now pins that exact SHA, with all runtime QA mandatory. Owner then explicitly authorized the Stage 5 adapter and regression-test correction for this exact Run. The only production runner transition is production/runner/run_stage5.py, recorded as STAGE_5_ONLY; the accompanying regression test is test-only. Stage 4 evidence remains immutable and Stage 5 QA remains mandatory. The same exact-Run Stage 5-only adapter successor was further amended to recognize the already verified official ONS and ZEW focus-news sources in the Stage 5 interaction smoke adapter; source host and source attribution must both match. The same exact-Run Stage 5-only adapter also includes the current-week St. Louis Fed President Musalem event in its agenda speaker filter; all five calendar events remain intact and Stage 5 QA remains mandatory."
-      }
+      },
+      "amendments": [
+        {
+          "date": "2026-12-17",
+          "path": "production/runner/validate_chatgpt_web_observations.py",
+          "previous_to_blob_sha": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "new_to_blob_sha": "94d964ee124665255e947552ffc634b682cb6bf4",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner explicitly approved this exact SHA amendment so the 2026-12-16 Stage 5 governance compatibility regression continues to pass after the shared validator receives the separately approved 2026-12-17 Stage 2 SOURCE_NO_DATA correction. The original 2026-12-16 baseline SHA, approval date, Stage 1–4 evidence, Stage 2 PASS receipt and all other SHA pins remain unchanged. No 2026-12-16 Stage 2 rerun, evidence rewrite, QA waiver, or broader path authorization."
+        }
+      ]
     },
     {
       "run_id": "TAC-2026-12-17-49904974589",
