@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED",
-  "purpose": "Allow the immutable 2026-11-30 Run to continue Stage 5 under the corrected Stage 5 source policy and matching interaction QA, without rewriting Stage 1 provenance or Stage 1-4 artifacts. A separate exact-run Stage 5-only entry covers the 2026-12-01 Run and does not authorize Stage 6.",
+  "purpose": "Allow the immutable 2026-11-30 Run to continue Stage 5 under the corrected Stage 5 source policy and matching interaction QA, without rewriting Stage 1 provenance or Stage 1-4 artifacts. A separate exact-run Stage 5-only entry covers the 2026-12-01 Run and does not authorize Stage 6. This additional exact-run entry records only the owner-approved Stage 2/worker-control successors already consumed by TAC-2026-12-16-49647276645 so its mandatory Stage 5 and Stage 6 validation can continue without mutating frozen Stage 1–4 evidence.",
   "entries": [
     {
       "run_id": "TAC-2026-11-30-46145696903",
@@ -789,7 +789,77 @@
           "reason": "After the exact Run continuation successfully installed Chromium on ubuntu-24.04, the job failed only during setup-python post-job pip-cache cleanup because the cache directory did not exist (dependencies are installed in the project virtualenv). Remove pip caching from this exact Stage 2/3 job setup; preserve Python 3.12, full Chromium setup, all Stage 5/6 QA, and the exact Run-only ubuntu-24.04 condition. No stage rerun or QA waiver."
         }
       ]
+    },
+    {
+      "run_id": "TAC-2026-12-16-49647276645",
+      "report_date": "2026-12-16",
+      "baseline_commit_sha": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c",
+      "scope": "STAGE_5_ONLY",
+      "changes": [
+        {
+          "path": "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
+          "from_blob_sha": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+          "to_blob_sha": "e7a2c9a3ab645ca68f3da3974658e09bd691cab9",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-approved 2026-12-16 Stage 2/4 worker prompt update: multi-checkpoint idempotent wakes and exact Run-scoped Stage 4 instructions. The exact Run has already completed Stage 2, Stage 3 and Stage 4 PASS; this entry only permits Stage 5 to validate those frozen artifacts and does not authorize another Stage 2/4 worker execution."
+        },
+        {
+          "path": "production/stages/STAGE_2_MARKET.md",
+          "from_blob_sha": "1094ebc3a53466cb8fcff7c639413e7482940a13",
+          "to_blob_sha": "435670410bf4d4b776ae6489096d3f41fe987404",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-approved Stage 2 WR successor aligns canonical observation enums, MOVE non-session quote basis and multi-checkpoint worker handoff. Stage 2 is already PASS for this exact Run; no recapture, evidence promotion or Stage 1–4 rewrite is authorized."
+        },
+        {
+          "path": "production/runner/accept_stage_submission.py",
+          "from_blob_sha": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+          "to_blob_sha": "311aca22db5ae1f783838e99eec4abd98c168d7f",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-approved submission acceptance successor used by the exact Run's Stage 2/4 handoffs. Stage 2 and Stage 4 receipts have already been accepted; this compatibility record does not change their evidence or permit re-acceptance with different content."
+        },
+        {
+          "path": "production/runner/test_production_workflow_structure.py",
+          "from_blob_sha": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f",
+          "to_blob_sha": "76611a2538924e2f3f1bacb67576378f66f9b8a0",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Regression coverage for the owner-approved recovery workflow, exact dispatcher output contract and this exact Run's Stage 5 compatibility entry. Test-only successor; no production evidence or Stage 6 implementation changes."
+        },
+        {
+          "path": "production/input/market-history-web-observations.schema.json",
+          "from_blob_sha": "db8e8e8155488a037a10c841812863e035216f2b",
+          "to_blob_sha": "1d9d27bc2817a2f2971e02773f0623e0b7b64bb3",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Observation schema successor accepts the canonical enum vocabulary used by the frozen 44-row Stage 2 bundle and validates the complete submission. The exact Run's Stage 2 receipt is already PASS; no validation threshold or market value is changed."
+        },
+        {
+          "path": "production/runner/run_stage2.py",
+          "from_blob_sha": "5be4fee4158062e0558ec7560042b16c4029185c",
+          "to_blob_sha": "372550542c2d9f367019b60df6c53c0e5047c1e0",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Stage 2 runner successor normalizes known non-session enum aliases and validates MOVE timestamps against the US close. The exact Run's Stage 2 is already PASS; this entry allows mandatory downstream validation only and does not authorize a new capture."
+        },
+        {
+          "path": "production/runner/validate_chatgpt_web_observations.py",
+          "from_blob_sha": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
+          "to_blob_sha": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Validator successor aligns the frozen observation bundle with canonical enums and timestamp fact checks. Stage 2 PASS and its receipt remain immutable; all existing Stage 5 receipt QA checks remain mandatory."
+        },
+        {
+          "path": ".github/workflows/tac-production.yml",
+          "from_blob_sha": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
+          "to_blob_sha": "a3f0b938936b29a16b91be305f127911d8fe37dc",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner-approved workflow successor extends Stage 2/4 wait windows, persists job failures, resumes the exact same-day Run and enables the watchdog. The exact Run has already resumed and completed Stage 2–4 PASS; this entry permits Stage 5/6 to continue under current Main without rerunning completed stages, changing schedule, altering QA thresholds or publishing the homepage."
+        }
+      ],
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-16",
+        "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication."
+      }
     }
   ],
-  "compatibility_module_blob_sha": "a1085e85d8b784b3e78ce3bba6d86346d56a7938"
+  "compatibility_module_blob_sha": "5a51830067bac85723619cb9a54e3498d5c69bcb"
 }
