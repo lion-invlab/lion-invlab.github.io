@@ -60,13 +60,14 @@ def _move_capture_is_after_us_close(raw: dict) -> bool:
         return False
     if target.weekday() >= 5:
         return False
-    # Prefer the actual completed read timestamp. Some valid per-attempt
-    # observations carry their finish time only inside the attempt record.
-    stamp = raw.get("finished_at_utc") or raw.get("captured_at_utc")
-    if not stamp:
-        attempts = raw.get("attempts") or []
-        if attempts and isinstance(attempts[-1], dict):
-            stamp = attempts[-1].get("finished_at_utc") or attempts[-1].get("captured_at_utc")
+    # The page attempt timestamp is per-instrument evidence. The bundle-level
+    # captured_at_utc may be later than the target session date, so it must not
+    # override the actual completed read timestamp for this row.
+    attempts = raw.get("attempts") or []
+    stamp = None
+    if attempts and isinstance(attempts[-1], dict):
+        stamp = attempts[-1].get("finished_at_utc") or attempts[-1].get("captured_at_utc")
+    stamp = stamp or raw.get("finished_at_utc") or raw.get("captured_at_utc")
     if not stamp:
         return False
     try:
