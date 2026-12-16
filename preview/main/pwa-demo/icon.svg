@@ -1,7 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#202328"/>
-<polyline points="70,330 150,285 215,315 300,235 370,260 445,175" fill="none" stroke="#e5b85c" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="445" cy="175" r="20" fill="#c62828"/>
-<text x="256" y="150" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="150" font-weight="900" fill="#ffffff">TAC</text>
-<text x="256" y="452" text-anchor="middle" font-family="'PingFang TC','Microsoft JhengHei',sans-serif" font-size="62" font-weight="700" fill="#ffffff">投資早報</text>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e8f1fb"/><stop offset="1" stop-color="#b9d2ea"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".18"/></linearGradient>
+<linearGradient id="refl" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".35"/>
+<stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="panel"><rect x="34" y="34" width="444" height="444" rx="98"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="80" cy="70" r="150" fill="#7fb8f0" opacity=".45"/>
+<circle cx="450" cy="440" r="160" fill="#f2b8c6" opacity=".45"/>
+<circle cx="440" cy="60" r="110" fill="#ffe3a3" opacity=".55"/>
+<g clip-path="url(#panel)">
+<rect x="34" y="34" width="444" height="444" fill="url(#glass)"/>
+<polygon points="90,478 300,34 410,34 200,478" fill="url(#refl)"/>
+<ellipse cx="150" cy="10" rx="230" ry="120" fill="#ffffff" opacity=".35"/>
+</g>
+<rect x="34" y="34" width="444" height="444" rx="98" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="3"/>
+<text x="256" y="205" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="132" font-weight="900" fill="#10294f">TAC</text>
+<polyline points="92,322 162,282 222,308 300,238 364,262 424,196" fill="none" stroke="#c9932b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424" cy="196" r="19" fill="#d92332"/><circle cx="417" cy="189" r="6" fill="#ffffff" opacity=".9"/>
+<rect x="126" y="378" width="260" height="60" rx="30" fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-width="2"/>
+<text x="256" y="420" text-anchor="middle" font-family="'PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" font-weight="700" letter-spacing="10" fill="#10294f">投資早報</text>
 </svg>

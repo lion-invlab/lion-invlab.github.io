@@ -1,9 +1,9 @@
 // TAC PWA prototype service worker.
 // Strategy: network-first for pages (a new morning report must never be
 // stuck behind yesterday's cache), cache fallback when offline.
-const CACHE = "tac-pwa-demo-v1";
+const CACHE = "tac-pwa-demo-v2";
 const PRECACHE = ["./", "./index.html", "./history.html", "./install.html",
-  "./offline.html", "./manifest.webmanifest", "./icon.svg"];
+  "./offline.html", "./manifest.webmanifest", "./icon.svg?v=2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
