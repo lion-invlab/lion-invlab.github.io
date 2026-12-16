@@ -347,6 +347,8 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         self.assertIn("officialOecd", adapter)
         self.assertIn("officialOns || officialZew", adapter)
         self.assertIn("official ONS and official ZEW", record["source_policy_extension"])
+        self.assertIn("|Musalem", adapter)
+        self.assertIn("St. Louis Fed President Musalem", record["calendar_agenda_policy_extension"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
