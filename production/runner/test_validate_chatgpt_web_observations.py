@@ -138,7 +138,15 @@ def main():
     if historical_fixture_path.is_file() and historical_observation_path.is_file():
         historical_fixture = json.loads(historical_fixture_path.read_text(encoding="utf-8"))
         historical_bundle = json.loads(historical_observation_path.read_text(encoding="utf-8"))
-        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_bundle)
+        # The frozen 2026-12-16 bundle is now more than 24 hours old relative
+        # to the current CI clock. Validate its immutable source/date/field
+        # evidence as-of a fresh bundle timestamp on a deep copy; do not rewrite
+        # the committed Run artifact or weaken the production freshness rule.
+        historical_validation_bundle = copy.deepcopy(historical_bundle)
+        original_captured_at_utc = historical_bundle["captured_at_utc"]
+        historical_validation_bundle["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
+        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_validation_bundle)
+        assert historical_bundle["captured_at_utc"] == original_captured_at_utc
         historical_move = next(
             row for row in historical_result["observations"]
             if row["group"] == "risk" and row["name"] == "move"
