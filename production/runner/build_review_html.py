@@ -307,8 +307,9 @@ MUSE_SPARKLINE_CSS = """
 .row.spark-row>*:nth-child(1){grid-area:n}
 .row.spark-row>*:nth-child(2){grid-area:s;justify-self:start}
 .row.spark-row>*:nth-child(3){grid-area:p;text-align:right}
-.row.spark-row>*:nth-child(4){grid-area:c;text-align:right}
+.row.spark-row>*:nth-child(4){grid-area:c;text-align:right;justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600;font-size:0.82em}
 .sector-row.spark-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 90px 1fr!important;align-items:center;column-gap:18px!important}
+.sector-row.spark-sector>*:last-child{justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600;font-size:1em}
 .spark{display:flex;align-items:center}
 .spark-note{color:#888;font-size:12px;padding:10px 14px;line-height:1.6}
 @media(max-width:700px){
