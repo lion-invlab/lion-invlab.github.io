@@ -129,6 +129,25 @@ def main():
         assert json.loads(diagnostic_path.read_text(encoding="utf-8")) == {"changed": True}
 
     data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+    # Read-only regression against the exact submitted 2026-12-16 Observation.
+    # These Run artifacts are test inputs and must never be rewritten.
+    historical_run = Path("production/runs/TAC-2026-12-16-49647276645")
+    historical_fixture_path = historical_run / "stage1-fixture.json"
+    historical_observation_path = historical_run / "market-history-web-observations.json"
+    if historical_fixture_path.is_file() and historical_observation_path.is_file():
+        historical_fixture = json.loads(historical_fixture_path.read_text(encoding="utf-8"))
+        historical_bundle = json.loads(historical_observation_path.read_text(encoding="utf-8"))
+        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_bundle)
+        historical_move = next(
+            row for row in historical_result["observations"]
+            if row["group"] == "risk" and row["name"] == "move"
+        )
+        assert historical_move["source_type"] == "TRADINGVIEW_HISTORICAL_PAGE"
+        assert historical_move["source_role"] == "BACKUP_1"
+        assert historical_move["market_session_status_raw"] == "NON_SESSION_AFTER_US_CLOSE"
+        assert historical_move["market_session_status"] == "NON_SESSION"
+        assert historical_move["status"] == "VERIFIED"
     data["risk"]["move"]["source"]["approved_backup_urls"] = ["https://www.tradingview.com/symbols/ICE-MOVE/"]
 
     # Investing.com HK's native Traditional Chinese historical table headers
