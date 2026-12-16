@@ -578,7 +578,11 @@ MUSE_NAV_POSITION_FIX = """
    取代母版 tac-anchor-offset-fix 的寫死值（桌機 0／手機 48px，
    漏算標題列，且未涵蓋 #overview 與 #sentiment）。 */
 :root{--tac-header-h:92px}
-main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
+/* 桌機置頂強化（2026-12-17）：.top 明確 sticky 覆寫，html/body 只用
+   overflow-x:clip（hidden 會建立捲動容器使 sticky 失效）。 */
+html,body{overflow-x:clip!important}
+.top{position:sticky!important;top:0!important;z-index:1000!important}
+main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
 </style>
 <script id="tac-nav-position-fix-js">
 (function(){
@@ -607,7 +611,13 @@ main[id],main section[id],main article[id]{scroll-margin-top:calc(var(--tac-head
   measure();
   var timer=null;
   window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(measure,120);});
-  window.addEventListener('load',measure);
+  function jumpToHash(){
+    if(!location.hash)return;
+    var el=document.getElementById(location.hash.slice(1));
+    if(el){measure();el.scrollIntoView();}
+  }
+  window.addEventListener('load',function(){measure();jumpToHash();});
+  window.addEventListener('hashchange',jumpToHash);
 })();
 </script>
 """
@@ -630,6 +640,12 @@ def apply_nav_position_fix(soup):
     """
     if soup.find(id="tac-nav-position-fix") is not None:
         return False
+    # #fed-watch alias (2026-12-17): the Fed section id is #fed, so external
+    # #fed-watch links landed nowhere. Insert an alias anchor at its top.
+    fed = soup.find(id="fed")
+    if fed is not None and soup.find(id="fed-watch") is None:
+        alias = soup.new_tag("span", id="fed-watch")
+        fed.insert(0, alias)
     body = soup.body
     if body is None:
         raise ValueError("nav position fix needs a <body> element")
