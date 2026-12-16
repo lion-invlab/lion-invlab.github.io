@@ -35,31 +35,47 @@ jobs:
           from datetime import date, datetime, timedelta
           from zoneinfo import ZoneInfo
           body=os.environ.get("COMMENT_BODY","").strip()
-          match=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
-          if not match:
-              raise SystemExit("Ignored: comment is not the exact /tac-start YYYY-MM-DD command.")
-          report_date=match.group(1)
-          requested=date.fromisoformat(report_date)
-          # Stale commands never create Runs.
-          today=datetime.now(ZoneInfo("Asia/Taipei")).date()
-          if today.weekday()==5:
-              expected=today+timedelta(days=2)
-          elif today.weekday() in (1,2,3,4):
-              expected=today
+          start=re.fullmatch(r"/tac-start (\d{4}-\d{2}-\d{2})", body)
+          amend=re.fullmatch(r"/tac-amend (2026-12-17) (TAC-2026-12-17-49904974589) (STAGE_2) (.{12,240})", body)
+          if amend:
+              report_date, run_id, stage, reason=amend.groups()
+              if any(ord(ch)<32 for ch in reason) or reason != reason.strip():
+                  raise SystemExit("Amendment reason must be one clean line.")
+              print("mode=amend")
+              print(f"report_date={report_date}")
+              print(f"run_id={run_id}")
+              print(f"amend_stage={stage}")
+              print(f"reason={reason}")
+          elif start:
+              report_date=start.group(1)
+              requested=date.fromisoformat(report_date)
+              today=datetime.now(ZoneInfo("Asia/Taipei")).date()
+              if today.weekday()==5:
+                  expected=today+timedelta(days=2)
+              elif today.weekday() in (1,2,3,4):
+                  expected=today
+              else:
+                  raise SystemExit(f"No TAC production on Taiwan weekday {today.weekday()}; launch refused.")
+              if requested != expected:
+                  raise SystemExit(f"Launch refused: /tac-start date {requested} is not today's Taiwan report date {expected}.")
+              print("mode=start")
+              print(f"report_date={report_date}")
+              print("run_id=")
+              print("amend_stage=")
+              print("reason=")
           else:
-              raise SystemExit(f"No TAC production on Taiwan weekday {today.weekday()}; launch refused.")
-          if requested != expected:
-              raise SystemExit(f"Launch refused: /tac-start date {requested} is not today's Taiwan report date {expected}.")
-          print(f"report_date={report_date}")
+              raise SystemExit("Ignored: comment is not an exact supported command.")
           PY
 
       - name: Checkout Main to protect existing Runs
+        if: ${{ steps.command.outputs.mode == 'start' }}
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
 
       - name: Validate supersession chain and choose recover vs new
+        if: ${{ steps.command.outputs.mode == 'start' }}
         id: plan
         env:
           REPORT_DATE: ${{ steps.command.outputs.report_date }}
@@ -108,16 +124,26 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_DATE: ${{ steps.command.outputs.report_date }}
-          DISPATCH_MODE: ${{ steps.plan.outputs.mode }}
-          RUN_ID: ${{ steps.plan.outputs.run_id }}
+          DISPATCH_MODE: ${{ steps.command.outputs.mode == 'amend' && 'amend' || steps.plan.outputs.mode }}
+          RUN_ID: ${{ steps.command.outputs.run_id != '' && steps.command.outputs.run_id || steps.plan.outputs.run_id }}
+          AMEND_STAGE: ${{ steps.command.outputs.amend_stage }}
+          AMEND_REASON: ${{ steps.command.outputs.reason }}
         run: |
           set -euo pipefail
           test -n "$REPORT_DATE"
-          case "$DISPATCH_MODE" in new|recover|continue) ;; *) echo "Invalid mode $DISPATCH_MODE" >&2; exit 1 ;; esac
-          gh workflow run .github/workflows/tac-production.yml \
-            --repo lion-invlab/lion-invlab.github.io \
-            --ref main \
-            -f mode="$DISPATCH_MODE" \
-            -f report_date="$REPORT_DATE" \
-            -f run_id="$RUN_ID"
+          case "$DISPATCH_MODE" in
+            new|recover|continue) ;;
+            amend)
+              test "$REPORT_DATE" = "2026-12-17"
+              test "$RUN_ID" = "TAC-2026-12-17-49904974589"
+              test "$AMEND_STAGE" = "STAGE_2"
+              test -n "$AMEND_REASON"
+              ;;
+            *) echo "Invalid mode $DISPATCH_MODE" >&2; exit 1 ;;
+          esac
+          args=(--repo lion-invlab/lion-invlab.github.io --ref main -f mode="$DISPATCH_MODE" -f report_date="$REPORT_DATE" -f run_id="$RUN_ID")
+          if [ "$DISPATCH_MODE" = "amend" ]; then
+            args+=(-f amend_stage="$AMEND_STAGE" -f reason="$AMEND_REASON")
+          fi
+          gh workflow run .github/workflows/tac-production.yml "\${args[@]}"
           echo "Dispatched tac-production.yml mode=$DISPATCH_MODE for Taiwan report date $REPORT_DATE."
