@@ -664,6 +664,7 @@ jobs:
           python production/runner/wait_for_trading_date_close.py "$RUN_DIR/run-context.json"
           OBSERVATION_PATH="$RUN_DIR/market-history-web-observations.json"
           FOUND=false
+          # 2026-12-16 recovery: idempotent worker wakes have a 75-minute acceptance window.
           for attempt in $(seq 1 150); do
             git fetch origin main
             git merge --ff-only origin/main
@@ -968,6 +969,7 @@ jobs:
           CONTENT_FILE="$RUN_DIR/stage4-editorial-content.json"
           test -s "$RUN_DIR/run-context.json"
           READY=false
+          # 2026-12-16 recovery: idempotent editorial worker wakes have a 60-minute acceptance window.
           for attempt in $(seq 1 120); do
             git fetch origin main
             git merge --ff-only origin/main
