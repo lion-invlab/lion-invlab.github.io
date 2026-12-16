@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "report_date": "2026-12-17",
+  "market_snapshot_sha256": "5277392aa21fa958155d8285e9f2e223f9d51a36e71061a4dfe0890cdab238db",
+  "research_bundle_sha256": "1c98890ea77bad83f6052c14c133bdcb510f68ad2da71f46daa61f4ead01ec7d",
+  "summary_points": [
+    {
+      "title": "科技反彈與市場廣度",
+      "label": "科技反彈與市場廣度",
+      "text": "費城半導體指數上漲6.10%，Micron與Apple擴大美國記憶體合作，帶動AI硬體鏈回補；但歐洲與亞洲市場表現分歧，反彈仍集中於科技與半導體，尚待小型股及更多產業確認。"
+    },
+    {
+      "title": "升息預期與美元走強",
+      "label": "升息預期與美元走強",
+      "text": "Fed現行目標區間4.00%–4.25%，FedWatch對2027年1月升息一碼定價83.5%；美元升至21個月高點，美債殖利率上行。即使成長指標降溫，服務與投入成本仍偏高，利率敏感資產的折現壓力未解除。"
+    },
+    {
+      "title": "成長降速與能源風險",
+      "label": "成長降速與能源風險",
+      "text": "美國11月零售銷售持平，12月綜合PMI降至51.3、製造業產出跌破50；另一方面，原油庫存下降及波斯灣油輪事件推升油價。需求降速與成本風險並存，增加企業利潤率及政策判斷難度。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "Fed升息預期升溫，美元升至21個月高點",
+      "source": "Reuters／Investing.com",
+      "url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
+      "published_at": "2026-12-16T13:11:00-05:00",
+      "published_at_taipei": "2026-12-17T02:11:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國貨幣政策／外匯",
+      "summary": "Fed上週升息一碼並暗示2027年仍可能進一步緊縮，Williams與Bowman的通膨談話延續偏鷹訊號，市場對1月再升息的定價超過八成。美元指數升至2025年3月以來高點，歐元、英鎊及日圓承壓。若美國利差優勢持續擴大，美元與短端殖利率可能維持強勢，高估值股票及新興市場資產將承受折現與匯率雙重壓力。",
+      "supporting_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "美國11月零售銷售持平，核心消費仍有韌性",
+      "source": "Investing.com／Reuters",
+      "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+      "published_at": "2026-12-16T08:41:00-05:00",
+      "published_at_taipei": "2026-12-16T21:41:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國消費／宏觀經濟",
+      "summary": "美國11月零售銷售月增0%，汽油價格下跌拖累加油站收入；扣除汽車與汽油後銷售增加0.7%，控制組亦增加0.7%，服飾、電子產品及餐飲支出仍具支撐。消費尚未全面失速，但headline持平也提醒市場不能只以少數品類推論整體需求強勁。",
+      "supporting_url": "https://www.census.gov/retail/sales.html",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "美國12月企業活動急降，製造業產出轉為收縮",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+      "published_at": "2026-12-16T09:49:00-05:00",
+      "published_at_taipei": "2026-12-16T22:49:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國景氣／企業活動",
+      "summary": "S&P Global Flash綜合PMI由11月53.7降至51.3，創3月以來低點；製造業產出指數降至49.2，為2025年5月以來首次收縮，服務業PMI也降至51.7。投入價格指數升至62.1，呈現成長降速與成本黏性並存，降低Fed快速轉向寬鬆的空間。",
+      "supporting_url": "https://www.spglobal.com/marketintelligence/en/mi/research-analysis/flash-us-pmi.html",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "歐元區PMI降至六個月低點，復甦動能仍脆弱",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
+      "published_at": "2026-12-16T04:17:00-05:00",
+      "published_at_taipei": "2026-12-16T17:17:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "歐洲景氣／央行政策",
+      "summary": "歐元區綜合PMI由51.9降至51.3，創六個月低點，法國活動持續疲弱、德國動能減弱；新訂單改善、服務需求回升，通膨壓力則連續降溫。整體仍在50以上，並非全面衰退，但低速擴張與通膨降溫使ECB面臨成長與能源通膨的政策取捨。",
+      "supporting_url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "英國通膨維持3.6%，BoE升息機率回落但能源風險未解",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "Publication date only; exact publication time not exposed",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "英國通膨／央行政策",
+      "summary": "英國11月CPI年增3.6%，低於市場預期3.7%；服務通膨3.7%、核心CPI 2.8%也低於預期，使市場對週四升息機率降至74%。然而家庭能源費率預計明年1月上調逾25%，可能延後通膨回落，BoE仍須評估能源成本是否傳導至工資與服務價格。",
+      "supporting_url": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Micron與Apple簽署85億美元美國記憶體合作，量產預計2028年啟動",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/micron-apple-sign-85-billion-deal-for-usmade-memory-chips-5090289",
+      "published_at": "2026-12-16T09:20:00-05:00",
+      "published_at_taipei": "2026-12-16T22:20:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "半導體／供應鏈",
+      "summary": "Micron與Apple擴大合作，涉及約85億美元直接財務承諾，為Apple自研5G數據機供應美國製造的先進記憶體，預計2028年開始生產。Micron將擴充維吉尼亞州產能，有助其客戶結構由AI資料中心向更多終端產品延伸。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "半導體指數大漲約6%，科技股帶動美股反彈",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "Publication date only; exact publication time not exposed",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美股／科技",
+      "summary": "科技板塊領漲，半導體指數大幅上漲，Micron、Nvidia等晶片股反彈，帶動美股主要指數收高。前期AI交易擁擠與估值疑慮尚未消失，單日強彈仍需由市場廣度、後續財報及現金流確認。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美國原油庫存意外下降，波斯灣油輪事件推升油價",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+      "published_at": "2026-12-16T17:44:00Z",
+      "published_at_taipei": "2026-12-17T01:44:00+08:00",
+      "source_timezone": "UTC",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "能源／地緣風險",
+      "summary": "美國原油庫存意外減少約210萬桶，加上波斯灣與伊拉克周邊油輪事件，市場提高航運及供應中斷風險溢價。惟全球供給過剩與需求疲弱仍限制油價上行空間，事件風險尚不等於持續性供應中斷。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美元指數升至21個月高點，市場提高明年Fed升息定價",
+      "source": "Reuters／Investing.com",
+      "url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
+      "published_at": "2026-12-16T13:11:00-05:00",
+      "published_at_taipei": "2026-12-17T02:11:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "外匯／利率",
+      "summary": "Fed偏鷹政策訊號與美國相對利差優勢推升美元，美元指數觸及2025年3月以來高點。歐元與英鎊受歐洲成長及英國通膨數據影響走弱，日圓則面臨美日利差與日本央行會議前的雙向波動。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "歐洲股市連跌五日，STOXX 600跌至三週低點",
+      "source": "Reuters／MarketScreener",
+      "url": "https://www.marketscreener.com/news/european-shares-slide-as-soft-euro-zone-pmi-data-adds-to-growth-fears-ce7850dcdd88f727",
+      "published_at": "2026-12-16T13:01:00-05:00",
+      "published_at_taipei": "2026-12-17T02:01:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "歐股／景氣",
+      "summary": "歐元區PMI降至六個月低點，市場同時消化ECB可能升息與成長放緩的拉扯，STOXX 600收跌約0.9%，連續第五個交易日下跌，顯示全球風險偏好並未同步改善。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "瑞典央行維持利率2%，下修2027年初升息可能性",
+      "source": "Sveriges Riksbank",
+      "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent/",
+      "published_at": "2026-12-16T09:30:00+01:00",
+      "published_at_taipei": "2026-12-16T16:30:00+08:00",
+      "source_timezone": "Europe/Stockholm (CET, UTC+1)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "央行政策",
+      "summary": "瑞典央行維持政策利率2%，認為經濟活動已回到大致正常水準，通膨上行風險略低於先前評估，年初升息機率也較前次下降，顯示歐洲各國政策週期分歧。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美國11月零售銷售持平，扣除汽車與汽油後仍增長",
+      "source": "Investing.com／Reuters",
+      "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+      "published_at": "2026-12-16T08:41:00-05:00",
+      "published_at_taipei": "2026-12-16T21:41:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國消費",
+      "summary": "汽油價格下跌拖累總零售銷售，但扣除汽車與汽油後增加0.7%，餐飲、服飾及電子產品仍有支撐。消費韌性尚存，但headline持平與實質購買力壓力仍需觀察。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美國12月綜合PMI降至51.3，製造業產出跌破榮枯線",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+      "published_at": "2026-12-16T09:49:00-05:00",
+      "published_at_taipei": "2026-12-16T22:49:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國景氣",
+      "summary": "綜合PMI降至51.3，製造業產出指數49.2，顯示企業活動明顯降速；投入價格仍升高，需求轉弱卻未能同步緩解成本，形成滯脹風險的早期訊號，但尚不足以判定經濟衰退。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "英國11月通膨低於預期，市場下修BoE本週升息機率",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "Publication date only; exact publication time not exposed",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "英國貨幣政策",
+      "summary": "CPI年增率維持3.6%，低於市場預期；核心及服務通膨也略低於預期，市場對英格蘭銀行升息機率降至74%。但明年初家庭能源費率上調仍可能使通膨再度回升。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美債殖利率上行，長端利率與油價共同增加估值壓力",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "Publication date only; exact publication time not exposed",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "債券／跨資產",
+      "summary": "科技股反彈、油價走高及Fed偏鷹預期推升美債殖利率，10年期殖利率上升約5個基點。若長端利率持續走高，科技股即使獲利預期改善，也可能面臨估值折現率上升的抵銷。",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美中科技政策出現訊號交錯：市場報導美方可能擴大部分晶片對中出口的政策討論，但白宮未確認相關說法，不能將媒體轉述寫成正式政策變更。美國對先進晶片出口與企業合規的國會監督仍在，企業需同時評估市場准入與政策不確定性。",
+        "中東航運風險再度進入能源定價。Reuters報導波斯灣及伊拉克周邊油輪發生爆炸與攻擊事件，部分細節尚未能獨立核實；目前可確認的是市場提高運輸風險溢價，尚不能推論原油供應已出現持續性中斷。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜美中晶片出口訊號與全球市場反應",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜美國原油庫存及波斯灣油輪事件",
+          "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T17:44:00Z",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "聯準會現行政策利率目標區間為4.00%至4.25%，FedWatch對2027年1月會議維持此區間的機率為16.5%，上調一碼至4.25%–4.50%的機率為83.5%。這是相對現行區間的升息定價，不是維持利率的機率；若升息預期持續，長久期成長股、房地產及高槓桿企業將面臨更高折現率與再融資成本。",
+        "Micron與Apple的85億美元合作反映美國本土記憶體供應鏈投資，有助Micron分散AI資料中心以外的客戶需求；但合作預計2028年開始量產，短期營收貢獻仍有限。投資評價仍應檢查產能投資、資本支出回收、客戶集中度及記憶體價格週期，不能把長期採購合作等同近期自由現金流。"
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve｜12月9日FOMC政策聲明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜Micron與Apple 85億美元記憶體合作",
+          "url": "https://www.investing.com/news/stock-market-news/micron-apple-sign-85-billion-deal-for-usmade-memory-chips-5090289",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:20:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "美國零售銷售11月持平，但扣除汽車與汽油後仍增加0.7%，顯示消費需求尚未全面轉弱；相較之下，12月綜合PMI由53.7降至51.3，製造業產出指數跌至49.2，反映企業活動與新訂單動能明顯降速。投入價格指數升至62.1，顯示成本壓力仍在，這種成長降速與通膨黏性並存的組合，降低Fed快速轉向寬鬆的空間。",
+        "歐元區綜合PMI降至51.3、英國CPI維持3.6%，瑞典央行則維持利率2%並下修年初升息可能性。歐洲各國的成長、通膨與政策週期並不同步；若ECB仍偏向緊縮而景氣持續降速，歐元資產可能同時受到獲利預期與融資成本壓力。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters／Investing.com｜美國12月Flash PMI",
+          "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:49:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters／Investing.com｜美國11月零售銷售",
+          "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T08:41:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜歐元區12月PMI",
+          "url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜英國11月CPI",
+          "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股反彈以科技及半導體最為突出，Stage 2快照顯示SOX上漲6.10%、XLK上漲2.98%，標普與那斯達克同步上揚；但11大產業ETF仍有XLP、XLB、XLY等收低，並非全面齊漲。歐洲STOXX 600下跌0.89%，顯示全球風險偏好仍不一致。",
+        "利率與匯率並未配合股市反彈：2年、10年及30年期美債殖利率分別為4.713%、4.897%及5.291%，10年期單日上升5.8個基點；美元指數升至106.59。VIX降至23.50、Fear & Greed為23（極度恐懼），MOVE則因目標日歷史列未取得而保留待核實，不能推測債券波動方向。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜美股科技反彈、美元與美債殖利率上行",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters／MarketScreener｜歐洲股市連跌五日",
+          "url": "https://www.marketscreener.com/news/european-shares-slide-as-soft-euro-zone-pmi-data-adds-to-growth-fears-ce7850dcdd88f727",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T13:01:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境採取選擇性風險承擔，而非追價全面加碼。半導體強彈有基本面合作消息支撐，但美國PMI降速、FedWatch升息機率高、美元及長端殖利率上行，對高估值科技與長久期資產形成抵銷。先檢視持倉集中度、槓桿及未來再融資需求，避免將單日反彈當成趨勢反轉。",
+        "偏多確認條件：SOX強勢能擴散至羅素2000、等權指數及更多產業ETF；美債殖利率停止上行，美元漲勢放緩，企業財報證明AI資本支出帶來可持續訂單與現金流。符合條件後才考慮分批提高風險曝險。",
+        "偏空失效條件：若PMI持續下滑、投入價格維持高檔、Fed升息定價再上修，且油價因航運風險持續上漲，則成長與成本壓力可能同時惡化。此時優先降低高估值、高槓桿與單一主題集中部位；若後續通膨與活動數據同步降溫、殖利率回落，則需重新評估防禦部位是否過度。"
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve｜12月FOMC政策聲明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-09",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜美國企業活動與投入價格",
+          "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:49:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-17T07:40:17+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "status": "EVENT",
+        "summary": "聯準會12月9日升息一碼至4.00%–4.25%，官員持續強調通膨風險；FedWatch對2027年1月再升息一碼定價83.5%。",
+        "note": "FedWatch為市場機率，不是聯準會承諾。"
+      },
+      {
+        "domain": "us_china",
+        "status": "WATCH",
+        "summary": "市場報導美中領導人會談觸及擴大晶片出口可能性，但美方未確認政策調整；美國國會對先進晶片出口及企業合規仍保持關注。",
+        "note": "不將媒體轉述寫成正式出口許可或全面放寬政策。"
+      },
+      {
+        "domain": "geopolitics",
+        "status": "WATCH",
+        "summary": "波斯灣及伊拉克周邊油輪事件推升市場對航運安全的關注；部分細節仍未能獨立核實。",
+        "note": "可確認市場風險溢價上升，不能推論已發生持續性原油供應中斷。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "status": "WATCH",
+        "summary": "美中科技供應鏈仍受出口管制及合規審查影響，企業投資與採購逐步納入本土化及供應鏈安全考量。",
+        "note": "本窗口未核實新的全面關稅或制裁措施正式生效。"
+      },
+      {
+        "domain": "major_economies",
+        "status": "EVENT",
+        "summary": "美國零售銷售持平、Flash PMI降至51.3；歐元區PMI降至六個月低點；英國通膨低於預期；瑞典央行維持利率2%。",
+        "note": "各國政策與景氣週期分歧，不宜將單一國家訊號外推至全球。"
+      },
+      {
+        "domain": "energy_resources",
+        "status": "EVENT",
+        "summary": "美國原油庫存意外下降及波斯灣油輪事件推升油價；但全球供給過剩與需求放緩仍限制中期上行空間。",
+        "note": "供應風險與需求基本面需分開追蹤。"
+      }
+    ],
+    "findings": [
+      {
+        "title": "Fed偏鷹政策與2027年升息定價",
+        "domain": "us_policy",
+        "classification": "policy_guidance_and_market_pricing",
+        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "published_at": "2026-12-09T14:00:00-05:00",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "升息預期若延續，美元與美債殖利率可能維持高檔，壓抑長久期成長股估值與高槓桿企業融資能力。"
+      },
+      {
+        "title": "美中晶片出口政策訊號尚未形成正式決定",
+        "domain": "us_china",
+        "classification": "policy_uncertainty",
+        "source_url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+        "published_at": "2026-12-16",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "若部分出口放寬落地，可能改變晶片廠中國市場收入結構；若監管審查收緊，則增加產品合規與區域供應鏈成本。"
+      },
+      {
+        "title": "波斯灣油輪事件提高能源運輸風險溢價",
+        "domain": "geopolitics",
+        "classification": "shipping_security_risk",
+        "source_url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+        "published_at": "2026-12-16T17:44:00Z",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "若事件擴大並影響航運保險或運輸路線，油價與能源通膨可能再上行；若未形成實際供應中斷，價格風險溢價可能回吐。"
+      },
+      {
+        "title": "歐洲成長降速與央行決策分歧",
+        "domain": "major_economies",
+        "classification": "macro_and_monetary_policy",
+        "source_url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
+        "published_at": "2026-12-16",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "低速成長與能源通膨可能使ECB面臨政策取捨，歐洲企業估值與銀行淨息差將受利率路徑影響。"
+      }
+    ],
+    "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。"
+  },
+  "core_observation": {
+    "heading": "盤面觀察重點",
+    "text": "本日核心矛盾是科技股反彈與利率緊縮預期同時存在：半導體強勢需要更廣泛的市場參與確認，而美國景氣降速與成本黏性可能讓Fed維持偏緊政策。",
+    "points": [
+      {
+        "title": "反彈廣度",
+        "label": "半導體強勢能否擴散",
+        "signal": "SOX上漲6.10%、XLK上漲2.98%，但多個產業ETF仍收低，歐洲市場連續走弱。",
+        "confirm": "若羅素2000、等權指數與多數產業ETF同步轉強，才確認反彈擴散。",
+        "invalidation": "若SOX獨強而小型股、等權指數及多數產業持續落後，反彈仍屬窄幅輪動。"
+      },
+      {
+        "title": "Fed政策定價",
+        "label": "1月升息預期是否續升",
+        "signal": "Fed現行區間4.00%–4.25%，FedWatch 1月升息一碼機率83.5%；美元及各期限美債殖利率走高。",
+        "confirm": "若通膨與投入價格仍高、Fed官員持續偏鷹且2年期殖利率續升，利率壓力將延續。",
+        "invalidation": "若通膨降溫、升息機率回落且短端殖利率下行，政策再定價才有緩和跡象。"
+      },
+      {
+        "title": "美國成長動能",
+        "label": "PMI降速是否擴散",
+        "signal": "美國綜合PMI降至51.3，製造業產出49.2；零售銷售持平但控制組仍增0.7%。",
+        "confirm": "若新訂單、就業及消費指標連續轉弱，需下修企業營收與景氣假設。",
+        "invalidation": "若消費維持韌性、服務業活動回穩且新訂單改善，PMI下滑可能只是短期降速。"
+      },
+      {
+        "title": "能源風險",
+        "label": "油價上漲是否轉成供給衝擊",
+        "signal": "美國庫存意外下降及波斯灣油輪事件推升WTI與Brent，但中期供給過剩預期仍在。",
+        "confirm": "若航運保險、運費及實際出口量同步惡化，才表示風險由事件溢價轉為供應衝擊。",
+        "invalidation": "若航運恢復、庫存回升且需求指標持續走弱，油價溢價可能回吐。"
+      },
+      {
+        "title": "債券市場風險",
+        "label": "殖利率上行是否持續",
+        "signal": "10年期美債殖利率升至4.897%，30年期升至5.291%；MOVE目標日資料未取得。",
+        "confirm": "若長端殖利率續升且後續MOVE可讀數值同步走高，應提高久期風險警戒。",
+        "invalidation": "若殖利率回落且MOVE取得可核實數據後同步下降，債券市場壓力才可視為緩和。"
+      }
+    ]
+  },
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "科技股強彈尚未消除利率、成長與能源風險；應等待市場廣度及債券市場同步確認。",
+    "points": [
+      {
+        "label": "市場廣度",
+        "text": "觀察半導體漲勢能否擴散至小型股、等權指數及其他產業ETF。"
+      },
+      {
+        "label": "利率路徑",
+        "text": "追蹤FedWatch 1月升息機率與美債殖利率是否續升。"
+      },
+      {
+        "label": "AI現金流",
+        "text": "檢查Micron等企業訂單、產能投資與自由現金流，不以長期合作金額直接推估短期獲利。"
+      },
+      {
+        "label": "能源風險",
+        "text": "區分油輪事件帶來的短期風險溢價與實際供應中斷。"
+      },
+      {
+        "label": "MOVE缺值",
+        "text": "MOVE 12/16目標日無可用歷史報價，保留待核實，不沿用舊值。"
+      }
+    ]
+  },
+  "key_levels": [
+    {
+      "label": "標普500指數",
+      "value": "6,984.40",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；非技術支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/us-spx-500-historical-data"
+    },
+    {
+      "label": "費城半導體指數",
+      "value": "9,379.8",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；用於觀察半導體相對強弱。",
+      "source_url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+    },
+    {
+      "label": "10年期美債殖利率",
+      "value": "4.897%",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；長端殖利率仍處高檔。",
+      "source_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+    },
+    {
+      "label": "VIX",
+      "value": "23.50",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；股市波動指標。",
+      "source_url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487"
+    }
+  ],
+  "market_comments": {
+    "global_markets": [
+      "美股主要指數普遍收高，科技與半導體領漲；費城半導體指數上漲6.10%，但歐洲STOXX 600下跌0.89%，全球風險偏好並未同步改善。",
+      "台灣加權指數上漲2.12%、韓國KOSPI上漲0.59%，日經225下跌0.28%；亞洲市場分歧，顯示資金偏向選擇性回補。"
+    ],
+    "sectors": "11大產業ETF並非全面齊漲，科技XLK上漲2.98%、通訊服務XLC上漲0.70%、金融XLF上漲0.64%；必需消費XLP下跌0.23%、原物料XLB下跌0.14%、非必需消費XLY下跌0.29%。科技領漲但市場廣度仍需確認。",
+    "bonds": "2年期美債殖利率4.713%（+2.2bp）、10年期4.897%（+5.8bp）、30年期5.291%（+4.8bp）。長短端同步上行，市場重新定價通膨與2027年政策緊縮風險。",
+    "commodities": "WTI原油78.88美元（+3.68%）、Brent 86.62美元（+4.15%）；黃金3,661.70美元（-1.69%）、白銀42.240美元（-1.83%）。能源走強而貴金屬回落，顯示商品價格更受供給與美元因素影響。",
+    "fx": "美元指數106.59（+0.82%），美元／新台幣33.120（+0.02%）、歐元／美元1.0667（-0.89%）、英鎊／美元1.2755（-0.69%）、澳幣／美元0.6389（-0.73%）、美元／日圓162.21（+0.25%）。美元走強反映利差與Fed政策預期。",
+    "risk": "VIX 23.50（-7.48%），Fear & Greed 23、Extreme Fear；MOVE 12/16無可用目標日歷史報價，標示待核實。股市波動回落不代表債券波動已改善。",
+    "earnings_calendar_note": "Stage 3行事曆與財報投影已PASS；本次依同一Run資料呈現，未回寫或修正週行事曆。Micron、Nike等企業事件需依各自財報發布時間及市場時段判讀。",
+    "energy": "WTI與Brent同步走高，庫存下降與航運風險帶來短期供給溢價；但需求降速與全球供給過剩預期仍是中期上限。",
+    "metals": "黃金與白銀下跌，與美元走強及美債殖利率上行一致；若實質利率持續走高，貴金屬可能承壓。"
+  },
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "news_cutoff_taipei": "2026-12-17T05:25:00+08:00",
+  "news_window_taipei": "2026-12-16T12:00:00+08:00/2026-12-17T05:25:00+08:00"
+}
