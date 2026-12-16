@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import copy
 import json
+import tempfile
 from pathlib import Path
 import unittest
 
-from run_stage5 import normalize_stage4_editorial_for_builder
+from run_stage5 import normalize_stage4_editorial_for_builder, prepare_pending_aware_interaction_smoke
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN_ID = "TAC-2026-12-01-46524408951"
@@ -332,6 +333,20 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
             for source in layer["sources"]
         ]
         self.assertNotIn(cme_url, market_urls)
+
+
+    def test_run_scoped_interaction_adapter_allows_verified_official_ons_and_zew_sources(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary_dir:
+            adapter_path, record = prepare_pending_aware_interaction_smoke(Path(temporary_dir))
+            adapter = adapter_path.read_text(encoding="utf-8")
+
+        self.assertIn('host === "ons.gov.uk" || host.endsWith(".ons.gov.uk")', adapter)
+        self.assertIn('source.includes("office for national statistics") || source.includes("ons")', adapter)
+        self.assertIn('host === "zew.de" || host.endsWith(".zew.de")', adapter)
+        self.assertIn('source.includes("zew")', adapter)
+        self.assertIn("officialOecd", adapter)
+        self.assertIn("officialOns || officialZew", adapter)
+        self.assertIn("official ONS and official ZEW", record["source_policy_extension"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
