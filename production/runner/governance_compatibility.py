@@ -6,6 +6,9 @@ import subprocess
 from pathlib import Path
 
 REGISTRY_PATH = "production/config/governance-compatibility.json"
+ALLOWED_STAGE2_PATHS = {
+    "production/runner/validate_chatgpt_web_observations.py",
+}
 ALLOWED_STAGE5_PATHS = {
     "production/stages/STAGE_5_RENDER_QA.md",
     "production/runner/stage_wr_loader.py",
@@ -153,7 +156,7 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
     entry_scope = entry.get("scope")
     if (entry.get("baseline_commit_sha") != baseline_commit
             or entry.get("report_date") != context.get("report_date")
-            or entry_scope not in {"STAGE_5_ONLY", "STAGE_5_AND_STAGE_6", "STAGE_5_AFTER_SHARED_CONTROL_UPDATE"}):
+            or entry_scope not in {"STAGE_2_ONLY", "STAGE_5_ONLY", "STAGE_5_AND_STAGE_6", "STAGE_5_AFTER_SHARED_CONTROL_UPDATE"}):
         raise ValueError("Compatibility entry does not match this Run baseline/date or approved Stage 5/6 scope")
     approval = entry.get("approval") or {}
     if approval.get("status") != "APPROVED" or approval.get("approved_by_owner") is not True:
@@ -168,7 +171,8 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
         path = item.get("path")
         scope = item.get("scope")
         allowed = (
-            (scope == "STAGE_5_ONLY" and path in ALLOWED_STAGE5_PATHS)
+            (scope == "STAGE_2_ONLY" and path in ALLOWED_STAGE2_PATHS)
+            or (scope == "STAGE_5_ONLY" and path in ALLOWED_STAGE5_PATHS)
             or (scope == "STAGE_6_ONLY" and path in ALLOWED_STAGE6_PATHS)
             or (scope == "STAGE_5_AND_STAGE_6" and path in ALLOWED_SHARED_PATHS)
             or (scope == "SHARED_CONTROL" and path in ALLOWED_SHARED_CONTROL_PATHS)
@@ -185,6 +189,8 @@ def evaluate_compatibility(context: dict, actual_blobs: dict, registry: dict) ->
         if {"from": registered["from"], "to": registered["to"]} != pair:
             raise ValueError(f"Governance compatibility SHA mismatch for {path}")
     scopes = {value["scope"] for value in approved.values()}
+    if entry_scope == "STAGE_2_ONLY" and scopes != {"STAGE_2_ONLY"}:
+        raise ValueError("Stage 2-only compatibility entry contains another stage scope")
     if entry_scope == "STAGE_5_ONLY" and scopes != {"STAGE_5_ONLY"}:
         raise ValueError("Stage 5-only compatibility entry contains another stage scope")
     if entry_scope == "STAGE_5_AND_STAGE_6":
