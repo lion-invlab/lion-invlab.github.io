@@ -160,6 +160,20 @@ def main():
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; Stage 2 is blocked.")
     web_payload=load(web_bundle)
+    # Enforce the Observation JSON schema (2026-12-16 repair): vocabulary
+    # drift between worker, schema and validator previously went undetected
+    # until a value hit an exact-match check mid-production. Report every
+    # violation at once so one repair pass fixes the whole bundle.
+    schema_path=ROOT/"production/input/market-history-web-observations.schema.json"
+    if schema_path.is_file():
+        import jsonschema
+        schema=load(schema_path)
+        errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
+                      key=lambda e: [str(x) for x in e.path])
+        if errors:
+            lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors[:50]]
+            raise SystemExit("Stage 2 Observation schema validation failed "
+                             f"({len(errors)} violation(s)):\n" + "\n".join(lines))
     fedwatch_observation=validate_fedwatch_observation(web_payload.get("fedwatch"),context)
     if not cnn_observation.is_file():
         cnn_observation.write_text(json.dumps({

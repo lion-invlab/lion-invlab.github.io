@@ -35,8 +35,8 @@
     ],
     "schedule_acceptance_window_minutes": 15,
     "stage2_worker_local": {
-      "winter": "05:00",
-      "summer": "04:00"
+      "winter": "05:10",
+      "summer": "04:10"
     },
     "preview_delivery_target_local": {
       "winter": "05:30",
@@ -55,7 +55,39 @@
     "production_date_timezone": "Asia/Taipei",
     "report_date_timezone": "Asia/Taipei",
     "saturday_rule": "Saturday production_date creates next Monday report_date, uses Monday mother and reads report week plus previous week calendar JSON.",
-    "exclusive_writer": true
+    "exclusive_writer": true,
+    "stage1_backup_local": {
+      "winter": "05:06",
+      "summer": "04:06",
+      "mechanism": "ChatGPT Scheduled Task posts /tac-start YYYY-MM-DD on Issue #386; dispatcher validates the date is today's Taiwan report date and resumes (recover/continue) an unfinished same-day Run instead of superseding it."
+    },
+    "stage2_worker_checkpoints_local": {
+      "winter": [
+        "05:10",
+        "05:25",
+        "05:40",
+        "05:55",
+        "06:10"
+      ],
+      "summer": [
+        "04:10",
+        "04:25",
+        "04:40",
+        "04:55",
+        "05:10"
+      ],
+      "mechanism": "Idempotent checkpoint wakes (2026-12-16 repair). Each wake reads the single active Run state: Stage2 READY/DEFERRED without Observation -> capture and submit; Stage3 PASS and Stage4 READY/DEFERRED without editorial -> research and submit; already PASS -> exit. A late Stage 1 is picked up by the next checkpoint instead of DEFERRED-forever."
+    },
+    "github_wait_windows_minutes": {
+      "stage2_observation": 75,
+      "stage4_editorial": 60
+    },
+    "watchdog": {
+      "workflow": ".github/workflows/tac-watchdog.yml",
+      "local_time": "05:20-07:40 every 10 minutes, Tue-Sat Asia/Taipei",
+      "mechanism": "Reads run-state; dispatches new/recover/continue idempotently or fails loudly when waiting on the ChatGPT worker."
+    },
+    "failure_persistence": "Production jobs record DEFERRED/FAILED plus error_code into run-state.json on failure; overall RUNNING must never describe a dead job."
   },
   "chart3": {
     "local_time": "05:30",
@@ -69,6 +101,6 @@
     "workflow": "TAC Chart 3 downstream workflow and monitor",
     "scope": "Downstream only; Stage 2 is the sole S&P 500 daily increment writer. Chart 3 merge/monitor must not block Stage 4-6 or compete with the Stage 2 writer."
   },
-  "cutover_status": "NOT_CUT_OVER",
-  "rule": "This file documents the approved Taiwan production cadence. Do not change live GitHub schedules, enable/switch formal production, or publish the homepage until deterministic validation, real-data E2E, and explicit owner cutover approval are complete."
+  "cutover_status": "OWNER_APPROVED_REPAIR_2026-12-16",
+  "rule": "Owner approved the 2026-12-16 pipeline recovery repair (multi-checkpoint worker wakes, extended GitHub wait windows, enum normalization with fact checks, schema enforcement, failure persistence, watchdog). Homepage publication still requires explicit owner approval."
 }

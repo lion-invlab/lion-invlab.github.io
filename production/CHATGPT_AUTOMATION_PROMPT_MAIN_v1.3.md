@@ -13,7 +13,7 @@
 ## 每次喚醒必做 Preflight
 
 1. 只讀 Main branch；完整讀取 `production/MASTER_WR.md`、`production/contracts/RUN_CONTRACT.md`、`production/contracts/HANDOFF_CONTRACT.md`、`production/contracts/STATUS_ENUM.json`。
-2. 完整讀取 `production/stages/STAGE_2_MARKET.md`。開始 Stage 4 前，另完整讀取 `production/stages/STAGE_4_NEWS_ANALYSIS.md`，並讀取同一 Run 的 `capture-stage-receipt.json` 中 `stage4_work_instructions.full_text`。
+2. 完整讀取 `production/stages/STAGE_2_MARKET.md`。開始 Stage 4 前，另完整讀取 `production/stages/STAGE_4_NEWS_ANALYSIS.md`，並讀取同一 Run 的 `stage4-work-instructions.json` 的完整指示。
 3. 讀取 `production/runner/run_state.py`、`production/input/report-content.schema.json` 及當次 Run 的 governance pin；不得只看摘要。
 4. 取得 Main 最新 commit，尋找與本次排程 report_date 相符的唯一正式 Run。必須以 `run-state.json` 的 `run_id` 為唯一身分；不可用日期共用檔、舊 Run、Fixture 或 Preview 推測當次 Run。
 5. 核對 `run-context.json`、`stage1-fixture.json`、`report-data.json`、`stage1-receipt.json`、`run-state.json` 的 report_date、trading_date、run_id、SHA 及 Stage 1 PASS。Stage 2 WR SHA 必須等於 Stage 1 governance pin。
@@ -50,13 +50,13 @@
 
 ### 開工條件
 - 只有同一 Run 的 Stage 3=PASS 且 Stage 4=READY，才可開始。
-- 讀取 `stage3-calendar-receipt.json`、`stage4-research-bundle.json`、`stage4-research-bundle-receipt.json`、Stage 2 凍結行情／FedWatch、`capture-stage-receipt.json`；重新計算並核對 run_id、report_date、market snapshot SHA、Research Bundle SHA、Stage 3 receipt SHA 及 Stage 4 WR SHA。
+- 讀取 `stage3-calendar-receipt.json`、`stage4-research-bundle.json`、`stage4-research-bundle-receipt.json`、Stage 2 凍結行情／FedWatch、`stage4-work-instructions.json`；重新計算並核對 run_id、report_date、market snapshot SHA、Research Bundle SHA、Stage 3 receipt SHA 及 Stage 4 WR SHA。
 - 若 Stage 4=SUBMITTED，驗證現有 editorial JSON SHA，不得重新產生；若 Stage 4=PASS，直接結束 Stage 4。
 - Stage 4=DEFERRED 時，只在同一 Run 的 Stage 3 已 PASS 且沒有有效 lease 時提交必要 editorial JSON；由 GitHub acceptance runner 負責狀態轉移。Stage 4=RUNNING 時不得搶占或更新 lease；Stage 4=SUBMITTED 時核對既有 JSON SHA，不得重做新聞研究或改寫已提交內容；Stage 4=PASS 時直接結束。Stage 4=FAILED 不得自行 recovery，只等待已核准的 GitHub recover 流程。
 - ChatGPT worker 對 run-state.json 僅能讀取，不得 claim、更新 lease、改狀態、改 state_version 或提交 run-state.json。
 
 ### 內容要求
-- 完整遵守 Stage 4 WR 及其 `capture-stage-receipt.json` 完整指示。
+- 完整遵守 Stage 4 WR 及其 `stage4-work-instructions.json` 完整指示。
 - Global Focus News 5 則，聚焦總體、政策及全球宏觀事件；Market Hot Headlines 10 則，聚焦市場、企業及產業事件，每則約 3–4 行。
 - 週一版使用上週回顧與本週展望；週二至週五版依 Stage 4 WR 三段式回顧上一實際交易日並展望。總結不得逐項重述指數漲跌幅。
 - 固定五層市場分析順序：政治與地緣政治、政策傳導與企業／產業鏈、宏觀經濟、金融市場定價／情緒／風險、機構資金與投資策略。不得合併或調換。
@@ -79,3 +79,16 @@
 - Stage 5 PASS 後 overall_status=REVIEW_READY；Stage 5 PARTIAL 必須使 Stage 6=SKIPPED。
 - Stage 6 PASS 後 overall_status=AWAITING_APPROVAL，交付公開 Preview URL 與 QA／Delivery receipt 狀態。這不代表可更新 `index.html` 或正式封存。
 - 只在需要使用者授權、遇到不可安全判斷的來源／資料衝突、或正式 workflow／state 損壞時停下；回報 Run ID、Stage、state_version、具體錯誤及已完成證據。
+
+
+## 2026-12-16 修復：多檢查點冪等喚醒（取代單次固定喚醒）
+
+- Stage 2／Stage 4 worker 改為多檢查點喚醒：冬令 05:10、05:25、05:40、05:55、06:10（夏令各提前 1 小時），週二至週六 Asia/Taipei。
+- 每次喚醒先讀當日唯一 active Run 的 `run-state.json`，依狀態行動，全部冪等：
+  - 無 Run 或 Stage 1 handoff 未齊：本次直接結束，等下一檢查點（不再是 DEFERRED 後永久離開）。
+  - Stage2=READY 或 DEFERRED 且無 Observation：擷取 44 項並提交。
+  - Stage2=SUBMITTED 或 PASS/PARTIAL：不重做 Stage 2。
+  - Stage3=PASS 且 Stage4=READY 或 DEFERRED 且無 editorial：做 Stage 4 研究並提交 `stage4-editorial-content.json`。
+  - Stage4=PASS：直接結束。
+- MOVE 盤後備援 canonical enum：`market_session_status=NON_SESSION`、`quote_basis=LATEST_NON_SESSION_QUOTE_AS_CLOSE`、`observed_date_basis=INFERRED_FROM_LATEST_NON_SESSION_QUOTE`。擷取時間必須在 target_date 美股 16:00 ET 收盤之後，Runner 會以時間戳事實驗證，標籤正確但時間在盤中會被拒絕。
+- 一般歷史列：`market_session_status=CLOSED`、`observed_date_basis=HISTORICAL_TABLE_ROW_DATE`、`quote_basis=HISTORICAL_DAILY_CLOSE`。Observation 會先過 JSON Schema 驗證，enum 漂移會整批列出錯誤。

@@ -9,8 +9,9 @@ import tempfile
 import sys
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date as _date_cls, time as _time_cls
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from stage2_market_fixture_bootstrap import blank_fixture, populate_fixture
 
@@ -23,8 +24,57 @@ CHANGE_FIELDS = {"Change %", "升跌（%）", "漲跌（%）", "變動%", "升�
 
 TRADINGVIEW_MOVE_URL = "https://www.tradingview.com/symbols/ICE-MOVE/"
 
+# Canonical vocabulary (2026-12-16 repair): workers have emitted a small set
+# of synonymous enum values. Normalize only these known aliases, preserve the
+# raw value for audit, and let every other value fail closed. The JSON schema
+# (production/input/market-history-web-observations.schema.json) carries the
+# same alias list and is enforced in run_stage2.py before validation.
+ENUM_ALIASES = {
+    "market_session_status": {
+        "NON_SESSION_AFTER_US_CLOSE": "NON_SESSION",
+        "AFTER_US_CLOSE": "NON_SESSION",
+    },
+    "observed_date_basis": {
+        "LATEST_NON_SESSION_QUOTE_AFTER_US_CLOSE": "INFERRED_FROM_LATEST_NON_SESSION_QUOTE",
+    },
+}
+
+def normalize_observation_enums(raw: dict) -> dict:
+    for field, aliases in ENUM_ALIASES.items():
+        value = raw.get(field)
+        if value in aliases:
+            raw.setdefault(field + "_raw", value)
+            raw[field] = aliases[value]
+    return raw
+
+def _move_capture_is_after_us_close(raw: dict) -> bool:
+    """Fact-check the non-session claim instead of trusting the label.
+
+    The capture must fall on the target session date in America/New_York at
+    or after the 16:00 ET close. A label that says NON_SESSION while the
+    capture timestamp is inside the session is rejected.
+    """
+    try:
+        target = _date_cls.fromisoformat(str(raw.get("target_date")))
+    except ValueError:
+        return False
+    if target.weekday() >= 5:
+        return False
+    stamp = raw.get("captured_at_utc") or raw.get("finished_at_utc")
+    if not stamp:
+        return False
+    try:
+        captured = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if captured.tzinfo is None:
+        return False
+    eastern = captured.astimezone(ZoneInfo("America/New_York"))
+    return eastern.date() == target and eastern.time() >= _time_cls(16, 0)
+
 def is_move_after_hours_quote(raw: dict, group: str, name: str) -> bool:
     """Allow TradingView latest quote as the completed close only outside market hours."""
+    normalize_observation_enums(raw)
     return (
         group == "risk" and name == "move"
         and raw.get("source_url") == TRADINGVIEW_MOVE_URL
@@ -36,6 +86,8 @@ def is_move_after_hours_quote(raw: dict, group: str, name: str) -> bool:
         and raw.get("observed_change") is not None
         and raw.get("observed_value_field") in VALUE_FIELDS
         and raw.get("observed_change_field") in CHANGE_FIELDS
+        and raw.get("observed_date") in (None, raw.get("target_date"))
+        and _move_capture_is_after_us_close(raw)
     )
 
 
@@ -312,7 +364,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
     for key in sorted(expected):
         group, name = key
         source = expected[key]
-        raw = dict(by_key[key])
+        raw = normalize_observation_enums(dict(by_key[key]))
         method = raw.get("read_method")
         if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
             raw["browser_evidence_sha256"] = validate_box_browser_evidence(raw, captured, group, name)
@@ -441,7 +493,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         move_after_hours_quote = is_move_after_hours_quote(raw, group, name)
         if raw.get("read_status") not in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE") and raw.get("observed_date") != target_date and not move_after_hours_quote:
             raise ValueError(f"{group}/{name}: observed date mismatch")
-        if move_after_hours_quote and raw.get("observed_date") != target_date:
+        if move_after_hours_quote:
             raw["observed_date"] = target_date
             raw["observed_date_basis"] = "INFERRED_FROM_LATEST_NON_SESSION_QUOTE"
         if not tool_read_failure and (raw.get("page_title") is None or not str(raw.get("page_title")).strip()):

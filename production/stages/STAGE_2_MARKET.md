@@ -15,7 +15,7 @@ Stage 2 必須先完整讀取本文件及確認本文件完整可讀後，直接
 - `report_cutoff_taipei` 是資料截點而非排程啟動時間：美東 16:25，台灣夏令 04:25／冬令 05:25。各商品仍須依自身市場已完成交易時段、實際歷史表格日期及資料可讀性判定；不得把 04:45 盤中值當收盤，也不得因 05:00 到點就把尚未更新的歷史表格當成已核實收盤。尚未出現收盤列時，只能維持 PENDING 並依本 WR 刷新同一來源，或在交付期限到達時如實標示來源狀態；不得用盤中價、舊值或未核准來源替代。
 
 ## Stage 2 ChatGPT 擷取工作者開工前必讀
-- 在讀取任何使用者截圖、Investing.com Historical Data 頁或建立 observation 前，必須先完整讀取本 WR；隨後等待唯一同一 run_id 的 Stage 1 Run 已提交 `run-context.json`、`stage1-fixture.json`、`stage1-receipt.json`、`run-state.json`。確認 Run ID、report_date 與 trading_date 相符後，即可開始擷取。Stage 2 worker 於 05:00（夏令 04:00）啟動時，Stage 1 handoff 正常應已在前 15 分鐘完成。只允許最多 5 分鐘短暫交接容錯；期間自動重讀 Main 的唯一 Run 狀態，不得要求使用者回覆或改用其他 Run。若 5 分鐘內仍無完整 handoff，本次 ChatGPT worker execution 僅回報 DEFERRED（不是 FAILED/BLOCKED），保留已知 Run ID 並附上排程／Run 證據；不得修改 run-state.json。GitHub production workflow 是唯一 state writer，依自己的等待結果決定後續狀態；worker 不得建立新 Run、不得預擷取、不得停用或自行改動排程。
+- 在讀取任何使用者截圖、Investing.com Historical Data 頁或建立 observation 前，必須先完整讀取本 WR；隨後等待唯一同一 run_id 的 Stage 1 Run 已提交 `run-context.json`、`stage1-fixture.json`、`stage1-receipt.json`、`run-state.json`。確認 Run ID、report_date 與 trading_date 相符後，即可開始擷取。Stage 2 worker 採多檢查點冪等喚醒（2026-12-16 修復）：冬令 05:10、05:25、05:40、05:55、06:10（夏令各提前 1 小時）。每次喚醒先讀 run-state：無完整 handoff 或無 Run 時本次直接結束、等下一檢查點，不得要求使用者回覆或改用其他 Run；Stage2=READY/DEFERRED 且無 Observation 時擷取提交；SUBMITTED/PASS/PARTIAL 時不重做。worker 不得建立新 Run、不得預擷取、不得修改 run-state.json（GitHub production workflow 是唯一 state writer）、不得停用或自行改動排程。
 - 正式 Observation 唯一路徑為 `production/runs/<run_id>/market-history-web-observations.json`，不得使用 `production/input/market-history-web-observations-YYYY-MM-DD.json` 日期共用檔。根層必須包含同一 Run 的識別資訊及日期，不附 Stage WR SHA。
 - 同日期明確 rerun 時，必須使用新的 Run ID 與獨立 Run 目錄；不得刪除、覆寫或沿用任何舊 Run 的 observation bundle、截圖、FedWatch 或網頁讀取紀錄。所有 44 列的 `prior_observation_reused` 必須為 false，`captured_at_utc` 必須記錄本輪實際擷取時間；Stage 2 不得使用 `--reuse-observations`。
 - 能源與金屬期貨（WTI、Brent、Gold、Silver）必須從 Investing.com 歷史頁標題擷取當前選定合約的完整 `contract_label`（含合約月份與頁面顯示代碼），寫入該 observation 的 `contract_label`；`page_title` 必須保留完整商品標題。不得自行推算月份、只填通用商品名稱，或用前一 Run 的合約標籤。Stage 2 populate fixture 會將本輪 `contract_label` 寫入報告資料，供快照驗證與商品名稱顯示。
@@ -84,3 +84,10 @@ market fixture、44-row Observation bundle、source manifest、metadata audit、
 - 若 Web Reader 回傳內容標示為舊快取、抓取日期不在本次查核窗口、頁面表格沒有目標日期列，或無法取得足以回查的行號，必須標示 TOOL_READ_FAILURE 或 SOURCE_NO_DATA，依重讀上限處理；不得把頁面即時值、過期值或搜尋摘要標記 VERIFIED。工具能力無法提供足夠新鮮證據時，明確保留未核實狀態並繼續其餘可獨立完成的列。
 - 不得以 Box 證據物件、Box SHA、Box session 或 Box reader ref 填入 Observation；不得為取得網頁資料要求使用者儲值、登入或啟用 Box。
 - MOVE TradingView 備援中的 Investing.com `primary_attempt` 必須使用同一 ChatGPT Web Reader 直接頁面證據，記錄實際 `web_reader_ref` 與行號；僅因 TOOL_READ_FAILURE／SOURCE_NO_DATA 而豁免目標日期報價列，不得豁免主來源失敗證據。MOVE TradingView 備援仍須依 7a 記錄備援頁面來源及本輪實際可回查證據。
+
+
+## Canonical enum（2026-12-16 修復）
+
+- 一般歷史列：`market_session_status=CLOSED`、`observed_date_basis=HISTORICAL_TABLE_ROW_DATE`、`quote_basis=HISTORICAL_DAILY_CLOSE`。
+- MOVE TradingView 盤後備援：`market_session_status=NON_SESSION`、`quote_basis=LATEST_NON_SESSION_QUOTE_AS_CLOSE`、`observed_date_basis=INFERRED_FROM_LATEST_NON_SESSION_QUOTE`；擷取時間戳必須在 target_date 美股 16:00 ET 收盤之後（Runner 事實驗證）。
+- Observation 提交後先過 `production/input/market-history-web-observations.schema.json` 驗證；已知同義詞由 Runner 正規化並保留 `*_raw`，未知 enum 整批拒絕並列出全部錯誤。
