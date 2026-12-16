@@ -851,13 +851,20 @@
           "to_blob_sha": "a3f0b938936b29a16b91be305f127911d8fe37dc",
           "scope": "STAGE_5_ONLY",
           "reason": "Owner-approved workflow successor extends Stage 2/4 wait windows, persists job failures, resumes the exact same-day Run and enables the watchdog. The exact Run has already resumed and completed Stage 2–4 PASS; this entry permits Stage 5/6 to continue under current Main without rerunning completed stages, changing schedule, altering QA thresholds or publishing the homepage."
+        },
+        {
+          "path": "production/config/builder-approval.json",
+          "from_blob_sha": "f5f4975969bb59f3642113976aa04b3367af244e",
+          "to_blob_sha": "fd56dfc5b3f83683c233ba15eecb1d373dbc39fd",
+          "scope": "STAGE_5_ONLY",
+          "reason": "Owner explicitly approved the exact Main Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in Run TAC-2026-12-16-49647276645. The builder approval record is updated to that exact SHA; runtime QA remains mandatory and no Stage 6 code change or homepage publication is authorized."
         }
       ],
       "approval": {
         "status": "APPROVED",
         "approved_by_owner": true,
         "approved_at": "2026-12-16",
-        "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication."
+        "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication. The owner then explicitly approved exact Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in this same Run; builder-approval.json now pins that exact SHA, with all runtime QA mandatory."
       }
     }
   ],
