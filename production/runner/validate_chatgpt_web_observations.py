@@ -69,6 +69,9 @@ def _move_capture_is_after_us_close(raw: dict) -> bool:
         stamp = attempts[-1].get("finished_at_utc") or attempts[-1].get("captured_at_utc")
     stamp = stamp or raw.get("finished_at_utc") or raw.get("captured_at_utc")
     if not stamp:
+        browser_evidence = raw.get("browser_evidence") or {}
+        stamp = browser_evidence.get("captured_at_utc")
+    if not stamp:
         return False
     try:
         captured = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
