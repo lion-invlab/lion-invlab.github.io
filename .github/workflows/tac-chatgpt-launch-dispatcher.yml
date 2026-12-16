@@ -145,5 +145,5 @@ jobs:
           if [ "$DISPATCH_MODE" = "amend" ]; then
             args+=(-f amend_stage="$AMEND_STAGE" -f reason="$AMEND_REASON")
           fi
-          gh workflow run .github/workflows/tac-production.yml "\${args[@]}"
+          gh workflow run .github/workflows/tac-production.yml "${args[@]}"
           echo "Dispatched tac-production.yml mode=$DISPATCH_MODE for Taiwan report date $REPORT_DATE."
