@@ -706,7 +706,13 @@ def classify_calendar_group(item, report_iso, report_cutoff):
     cutoff_dt = parse_taipei_local_datetime(report_cutoff, "report_cutoff_taipei")
     report_day = datetime.strptime(str(report_iso)[:10], "%Y-%m-%d").date()
     event_day = event_dt.date()
-    time_known = item.get("time_known") is True
+    # A date-only event_date (e.g. US earnings dated 2026-12-17 with only a
+    # before/after-market session) has no real clock time: parsing yields
+    # Taipei midnight, which must never be treated as the release time.
+    # US same-day earnings release Taipei evening/next morning, so they are
+    # "today", not "published", unless a real timestamp proves otherwise.
+    has_clock_time = bool(re.search(r"[T ]\d{1,2}:\d{2}", event_text))
+    time_known = item.get("time_known") is True and has_clock_time
 
     if status in ("released", "published", "completed"):
         state = "released"
