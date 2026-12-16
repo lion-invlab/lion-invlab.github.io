@@ -300,16 +300,16 @@ def populate_fed_weekly_agenda(soup, data):
 # "invert": bool}}}, keyed exactly like the quote groups (global_markets /
 # sectors / bonds / fx / energy / metals). Shapes come from Yahoo Finance
 # delayed intraday series; closing values remain Investing.com. Sentiment
-# items (VIX / MOVE / fear-greed) never get a chart. Without the field the
-# output is byte-identical to the pre-sparkline Builder.
+# items (VIX / MOVE / fear-greed) never get a chart. Without the field no
+# charts render; the change-% outline box (below) still always shows.
 MUSE_SPARKLINE_CSS = """
 .row.spark-row{display:grid!important;grid-template-columns:minmax(130px,42%) 90px 1fr!important;grid-template-areas:"n s p" "n s c"!important;align-items:center;column-gap:18px!important}
 .row.spark-row>*:nth-child(1){grid-area:n}
 .row.spark-row>*:nth-child(2){grid-area:s;justify-self:start}
 .row.spark-row>*:nth-child(3){grid-area:p;text-align:right}
-.row.spark-row>*:nth-child(4){grid-area:c;text-align:right;justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600;font-size:0.82em}
+.row.spark-row>*:nth-child(4){grid-area:c;text-align:right}
 .sector-row.spark-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 90px 1fr!important;align-items:center;column-gap:18px!important}
-.sector-row.spark-sector>*:last-child{justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600;font-size:1em}
+.sector-row.spark-sector>*:last-child{justify-self:end}
 .spark{display:flex;align-items:center}
 .spark-note{color:#888;font-size:12px;padding:10px 14px;line-height:1.6}
 @media(max-width:700px){
@@ -371,6 +371,65 @@ def _row_is_up(row):
         return False
     text = node.get_text(strip=True) if node else ""
     return not text.startswith(("-", "−", "－"))
+
+
+# Change-% outline box (user-approved 2026-12-16, decoupled from sparklines
+# the same day): the 41 quote rows always show the box, whether or not an
+# intraday shape was fetched. Sentiment items never get a box. This CSS is
+# injected before MUSE_SPARKLINE_CSS so sparkline rows override the column
+# layout while keeping the box on the change span itself.
+MUSE_PCT_BOX_CSS = """
+.row.pct-box-row{display:grid!important;grid-template-columns:minmax(130px,42%) 1fr!important;grid-template-areas:"n p" "n c"!important;align-items:center;column-gap:18px!important}
+.row.pct-box-row>*:nth-child(1){grid-area:n}
+.row.pct-box-row>*:nth-child(2){grid-area:p;text-align:right}
+.row.pct-box-row>*:nth-child(3){grid-area:c;text-align:right}
+.sector-row.pct-box-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 1fr!important;align-items:center;column-gap:18px!important}
+.sector-row.pct-box-sector>*:last-child{justify-self:end}
+.row>span.r.pct-box,.sector-row>span.r.pct-box{justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600}
+.row>span.r.pct-box{font-size:0.82em}
+.sector-row>span.r.pct-box{font-size:1em}
+@media(max-width:700px){
+  .row.pct-box-row{grid-template-columns:minmax(118px,40%) 1fr!important;column-gap:14px!important}
+  .sector-row.pct-box-sector{grid-template-columns:auto minmax(100px,36%) 1fr!important;column-gap:14px!important}
+}
+"""
+
+PCT_BOX_CONTAINERS = ("#global-markets", "#bonds", "#fx",
+                      "#tac-assets-panel-3", "#tac-assets-panel-4")
+
+
+def apply_pct_boxes(soup):
+    """Always outline the change-% on the 41 quote rows (not sentiment)."""
+    boxed = 0
+    for selector in PCT_BOX_CONTAINERS:
+        container = soup.select_one(selector)
+        if container is None:
+            raise ValueError(f"pct-box container missing: {selector}")
+        for row in container.select(".row"):
+            changes = row.select("span.r")
+            if len(changes) < 2:
+                continue
+            row["class"] = list(row.get("class", [])) + ["pct-box-row"]
+            changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
+            boxed += 1
+    panel = soup.select_one("#tac-assets-panel-0")
+    if panel is None:
+        raise ValueError("pct-box sector panel missing")
+    for row in panel.select(".sector-row"):
+        changes = row.select("span.r")
+        if not changes:
+            continue
+        row["class"] = list(row.get("class", [])) + ["pct-box-sector"]
+        changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
+        boxed += 1
+    if boxed == 0:
+        raise ValueError("pct-box found no quote rows")
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("pct-box layout needs a <style> element to append to")
+    if "MUSE_PCT_BOX_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_PCT_BOX_CSS */" + MUSE_PCT_BOX_CSS)
+    return boxed
 
 
 def apply_sparklines(soup, data):
@@ -3875,7 +3934,9 @@ def main():
             raise ValueError("no five-star previous-week economic cards rendered")
         for index, card in enumerate(previous_cards, 1):
             validate_economic_card(card, f"final previous-week card #{index}", "econ-event-toggle")
-    # Optional intraday sparkline shapes; after all quote gates, before provenance.
+    # Change-% outline box always; optional sparkline shapes after it so the
+    # sparkline column layout overrides. Both after all quote gates.
+    apply_pct_boxes(soup)
     apply_sparklines(soup, data)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
