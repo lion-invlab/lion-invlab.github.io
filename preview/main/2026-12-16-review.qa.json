@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-16-49647276645",
+  "report_date": "2026-12-16",
+  "trading_date": "2026-12-15",
+  "status": "PARTIAL",
+  "groups": {
+    "data_content": {
+      "status": "PASS",
+      "stage2_receipt_sha256": "dab109b435101a3054fd88349e922cbad4c5ce3b7eeb46c5e43d6ac516d7e984",
+      "stage2_handoff_receipt_sha256": "dc90843d714bf65861b9b6aa7bff2d4895d36beafc22326f0f39a0fb2122be05",
+      "stage2_summary_sha256": "756a6b76934044aec64b2e415a9c20447e6609c0d29a54630f04faa9c22c1897",
+      "stage3_receipt_sha256": "039ca2ffe89b41a1a678451da4f66a6f0bb935f63aaea0cfabcc41a7259ee75e",
+      "stage_wr_loaded": {
+        "status": "PASS",
+        "stage": "STAGE_5",
+        "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+        "wr_loaded": true,
+        "wr_read_mode": "FULL_UTF8_FILE_READ",
+        "wr_bytes_read": 7382,
+        "rules_text_loaded": true,
+        "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+        "governance_compatibility": {
+          "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+          "run_id": "TAC-2026-12-16-49647276645",
+          "baseline_commit_sha": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c",
+          "approved_paths": [
+            ".github/workflows/tac-production.yml",
+            "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
+            "production/config/builder-approval.json",
+            "production/input/market-history-web-observations.schema.json",
+            "production/runner/accept_stage_submission.py",
+            "production/runner/run_stage2.py",
+            "production/runner/run_stage5.py",
+            "production/runner/test_production_workflow_structure.py",
+            "production/runner/validate_chatgpt_web_observations.py",
+            "production/stages/STAGE_2_MARKET.md"
+          ],
+          "mismatches": {
+            "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md": {
+              "from": "890a6109f43e316b11175bd9fbb37b3162dbfe08",
+              "to": "e7a2c9a3ab645ca68f3da3974658e09bd691cab9"
+            },
+            "production/stages/STAGE_2_MARKET.md": {
+              "from": "1094ebc3a53466cb8fcff7c639413e7482940a13",
+              "to": "435670410bf4d4b776ae6489096d3f41fe987404"
+            },
+            "production/config/builder-approval.json": {
+              "from": "f5f4975969bb59f3642113976aa04b3367af244e",
+              "to": "fd56dfc5b3f83683c233ba15eecb1d373dbc39fd"
+            },
+            "production/runner/accept_stage_submission.py": {
+              "from": "4827efc3877ea12c5e91c5f39388a31bb91c3962",
+              "to": "311aca22db5ae1f783838e99eec4abd98c168d7f"
+            },
+            "production/runner/test_production_workflow_structure.py": {
+              "from": "48d0ef21462cbcee0ec2910a14981a58e7a63e3f",
+              "to": "76611a2538924e2f3f1bacb67576378f66f9b8a0"
+            },
+            "production/input/market-history-web-observations.schema.json": {
+              "from": "db8e8e8155488a037a10c841812863e035216f2b",
+              "to": "1d9d27bc2817a2f2971e02773f0623e0b7b64bb3"
+            },
+            "production/runner/run_stage2.py": {
+              "from": "5be4fee4158062e0558ec7560042b16c4029185c",
+              "to": "372550542c2d9f367019b60df6c53c0e5047c1e0"
+            },
+            "production/runner/validate_chatgpt_web_observations.py": {
+              "from": "d8c4ad1d838e3dd8cc987721cf00ebec9e83ec10",
+              "to": "67d2a39de1eabe87877cd50c222357425a4195ed"
+            },
+            "production/runner/run_stage5.py": {
+              "from": "4580af94fe30f6a33186c51bdd954e35832ef535",
+              "to": "95fcb444f9f2c698b13f1bc8004c85d7996a4254"
+            },
+            ".github/workflows/tac-production.yml": {
+              "from": "8d2df2f25f4dda96cec8984e372a7c56302d336b",
+              "to": "a3f0b938936b29a16b91be305f127911d8fe37dc"
+            }
+          },
+          "approval": {
+            "status": "APPROVED",
+            "approved_by_owner": true,
+            "approved_at": "2026-12-16",
+            "evidence": "The owner supplied and explicitly approved the complete 2026-12-16 TAC recovery instructions, including PR #442 workflow repair, multi-checkpoint Stage 2/4 wakes, canonical observation enums, failure persistence, watchdog, and continuation of exact Run TAC-2026-12-16-49647276645 through Stage 4–6. This entry is limited to the exact baseline commit bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c and the eight listed baseline-to-current blob transitions. Stage 1–4 evidence and receipts are immutable; Stage 2, Stage 3 and Stage 4 are already PASS. The entry permits only the mandatory Stage 5 and Stage 6 compatibility validation to continue; it does not authorize Stage 1–4 reruns, evidence rewrites, market recapture, QA threshold changes or waivers, any Stage 6 code/WR change, schedule modification, Simulation changes, or formal homepage publication. The owner then explicitly approved exact Builder SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for Stage 5-only execution in this same Run; builder-approval.json now pins that exact SHA, with all runtime QA mandatory. Owner then explicitly authorized the Stage 5 adapter and regression-test correction for this exact Run. The only production runner transition is production/runner/run_stage5.py, recorded as STAGE_5_ONLY; the accompanying regression test is test-only. Stage 4 evidence remains immutable and Stage 5 QA remains mandatory. The same exact-Run Stage 5-only adapter successor was further amended to recognize the already verified official ONS and ZEW focus-news sources in the Stage 5 interaction smoke adapter; source host and source attribution must both match. The same exact-Run Stage 5-only adapter also includes the current-week St. Louis Fed President Musalem event in its agenda speaker filter; all five calendar events remain intact and Stage 5 QA remains mandatory."
+          }
+        },
+        "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+        "stage1_pinned_commit": "bf3fdb9dcc7115e8772aa7a61f27784cbd67f81c"
+      },
+      "stage4_receipt_sha256": "f3e6d7893a359e13e1e388e4fd2b13a48b4185736c1c5d4f4876f38c2f07fcfb",
+      "chart3_handoff_status": "APPENDED",
+      "chart3_handoff_required": false,
+      "chart3_handoff_non_blocking": true,
+      "unresolved_rows": [],
+      "pending_items": [
+        {
+          "id": "stage3-orcl-calendar-status",
+          "status": "PENDING_UPDATE",
+          "detail": "Stage3財報行事曆仍將ORCL 2026-12-14事件標示為upcoming，但Oracle Q2 FY2027結果已公布。Stage4不修改Stage3；需由TAC行事曆資料庫後續校正事件狀態。"
+        }
+      ],
+      "editorial_content_status": "PASS",
+      "stage5_input_compatibility": {
+        "status": "APPLIED",
+        "provider": "FGScore",
+        "source_role": "BACKUP_1",
+        "score": "22",
+        "fields": [
+          "sentiment",
+          "market_analysis.markets.paragraphs"
+        ],
+        "source_url": "https://fgscore.com/en/markets/sp500",
+        "reason": "Render disclosure for an already verified Stage 2 backup observation."
+      },
+      "stage5_editorial_adapter": {
+        "status": "APPLIED",
+        "layer_count": 5,
+        "source_count_by_layer": {
+          "political": 4,
+          "policy_industry": 5,
+          "macro": 3,
+          "markets": 27,
+          "strategy": 1
+        },
+        "political_domains_checked": 6,
+        "political_findings": 6,
+        "scenario_labels": [
+          "基準情境",
+          "風險情境",
+          "嚴重情境"
+        ],
+        "screenshot_evidence": {
+          "move": "NOT_PRESENT",
+          "fedwatch": "USER_PROVIDED_SCREENSHOT_NO_URL"
+        }
+      },
+      "summary_points_count": 3,
+      "sentiment_char_count": 130,
+      "market_analysis_layer_count": 5,
+      "market_analysis_source_count_by_layer": {
+        "macro": 3,
+        "policy_industry": 5,
+        "strategy": 1,
+        "markets": 27,
+        "political": 4
+      },
+      "political_geopolitical_scan": "PASS",
+      "political_domains_checked": [
+        "us_policy",
+        "us_china",
+        "geopolitics",
+        "trade_sanctions",
+        "major_economies",
+        "energy_resources"
+      ],
+      "political_event_status_classifications": [
+        "policy_guidance",
+        "corporate_compliance_action",
+        "regional_cooperation_framework",
+        "interim_trade_agreement",
+        "investment_treaty_negotiation_delay",
+        "commodity_price_and_demand_signal"
+      ],
+      "policy_transmission_completeness": 6,
+      "scenario_analysis_coverage": 3,
+      "scenario_analysis_status": "PASS",
+      "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified."
+    },
+    "html_structure": {
+      "status": "PASS",
+      "artifact_validator": "PASS",
+      "mother_dom_contract": "PASS",
+      "main_branding_status": "PASS",
+      "main_review_labels": {
+        ".top-warning": "⚠️ Main 審核版｜正式首頁尚未更新",
+        ".tac-side-foot": "TAC 投資早報 Main 審核版｜正式首頁尚未更新",
+        ".data-sync-warning": "Main 審核版｜報告日期 2026-12-16｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面。本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。",
+        "footer.footer": "TAC 投資早報｜2026/12/16（三）審核版｜行情資料基準 2026-12-15｜本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。。資訊整理，不構成投資建議。"
+      }
+    },
+    "visual_interaction": {
+      "status": "PASS",
+      "visual_report": "production/runs/TAC-2026-12-16-49647276645/visual/visual-regression.json",
+      "visual_content_findings": [],
+      "interaction_report": "production/runs/TAC-2026-12-16-49647276645/interaction-smoke.json",
+      "interaction_summary": {
+        "status": "PASS",
+        "nav_count": 10,
+        "nav_targets": [
+          "#overview",
+          "#sentiment",
+          "#news-scan",
+          "#global-markets",
+          "#industry-bonds-fx-commodities",
+          "#calendar",
+          "#earnings",
+          "#sp500-earnings-health",
+          "#fed",
+          "#view"
+        ],
+        "details_tests": [
+          {
+            "selector": "#earnings .week-earnings-panels > .calendar-status-group:nth-child(2) details.earnings-accordion",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "#calendar .week-econ-panels > .calendar-status-group:nth-child(1) details.econ-event",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          },
+          {
+            "selector": "details.sector-collapse",
+            "before": false,
+            "after": true,
+            "restored": false,
+            "ancestor_was_open": null
+          }
+        ],
+        "focus_news_links": 5,
+        "headline_links": 10,
+        "investing_links": 115,
+        "cnyes_links": 1,
+        "fear_greed_marker_test": {
+          "status": "VERIFIED",
+          "displayed_score": 22,
+          "rendered_position_pct": 22,
+          "synthetic_tests": [
+            {
+              "score": 20,
+              "rendered_position_pct": 20
+            },
+            {
+              "score": 40,
+              "rendered_position_pct": 40
+            },
+            {
+              "score": 75,
+              "rendered_position_pct": 75
+            }
+          ]
+        },
+        "fed_official_agenda_layout": [
+          {
+            "viewport_width": 1440,
+            "document_width": 1440,
+            "agenda_left": 263,
+            "agenda_right": 1385,
+            "agenda_width": 1122,
+            "has_event_row": true,
+            "empty_width": 0,
+            "empty_client_width": 0,
+            "empty_scroll_width": 0,
+            "row_width": 1096,
+            "row_client_width": 1096,
+            "row_scroll_width": 1096,
+            "date_right": 370,
+            "date_bottom": 1003.515625,
+            "content_left": 378,
+            "content_top": 967.515625,
+            "content_width": 994,
+            "content_client_width": 994,
+            "content_scroll_width": 994
+          },
+          {
+            "viewport_width": 412,
+            "document_width": 412,
+            "agenda_left": 44,
+            "agenda_right": 368,
+            "agenda_width": 324,
+            "has_event_row": true,
+            "empty_width": 0,
+            "empty_client_width": 0,
+            "empty_scroll_width": 0,
+            "row_width": 298,
+            "row_client_width": 298,
+            "row_scroll_width": 298,
+            "date_right": 355,
+            "date_bottom": 3597.4375,
+            "content_left": 57,
+            "content_top": 3600.4375,
+            "content_width": 298,
+            "content_client_width": 298,
+            "content_scroll_width": 298
+          },
+          {
+            "viewport_width": 390,
+            "document_width": 390,
+            "agenda_left": 44,
+            "agenda_right": 346,
+            "agenda_width": 302,
+            "has_event_row": true,
+            "empty_width": 0,
+            "empty_client_width": 0,
+            "empty_scroll_width": 0,
+            "row_width": 276,
+            "row_client_width": 276,
+            "row_scroll_width": 276,
+            "date_right": 333,
+            "date_bottom": 3650.015625,
+            "content_left": 57,
+            "content_top": 3653.015625,
+            "content_width": 276,
+            "content_client_width": 276,
+            "content_scroll_width": 276
+          },
+          {
+            "viewport_width": 360,
+            "document_width": 360,
+            "agenda_left": 44,
+            "agenda_right": 316,
+            "agenda_width": 272,
+            "has_event_row": true,
+            "empty_width": 0,
+            "empty_client_width": 0,
+            "empty_scroll_width": 0,
+            "row_width": 246,
+            "row_client_width": 246,
+            "row_scroll_width": 246,
+            "date_right": 303,
+            "date_bottom": 3762.78125,
+            "content_left": 57,
+            "content_top": 3765.78125,
+            "content_width": 246,
+            "content_client_width": 246,
+            "content_scroll_width": 246
+          },
+          {
+            "viewport_width": 320,
+            "document_width": 320,
+            "agenda_left": 44,
+            "agenda_right": 276,
+            "agenda_width": 232,
+            "has_event_row": true,
+            "empty_width": 0,
+            "empty_client_width": 0,
+            "empty_scroll_width": 0,
+            "row_width": 206,
+            "row_client_width": 206,
+            "row_scroll_width": 206,
+            "date_right": 263,
+            "date_bottom": 3965.140625,
+            "content_left": 57,
+            "content_top": 3968.140625,
+            "content_width": 206,
+            "content_client_width": 206,
+            "content_scroll_width": 206
+          }
+        ],
+        "page_errors": []
+      },
+      "interaction_smoke_adapter": {
+        "status": "APPLIED",
+        "source_path": "production/runner/interaction_smoke.mjs",
+        "source_sha256": "a5bfe1265b519dd2f0b538139d538a56a35cd31b54f82ec238ccb930c7d4696a",
+        "adapter_path": "production/runs/TAC-2026-12-16-49647276645/interaction_smoke_run_adapter.mjs",
+        "adapter_sha256": "415a40daeb03efde11a17495c8802f6c85e968e12b87c4a2c120986d9c75af7e",
+        "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+        "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
+        "calendar_agenda_policy_extension": "Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
+      }
+    },
+    "run_integration": {
+      "status": "PASS",
+      "same_run_id": true,
+      "html_sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69",
+      "render_manifest_sha256": "6f6147263e807ed877865d973fea7d11d7a521058c5b2440e1b7c88000d58643"
+    }
+  },
+  "html": {
+    "path": "production/runs/TAC-2026-12-16-49647276645/review.html",
+    "sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69"
+  },
+  "tested_at_utc": "2026-12-16T05:40:52.907921+00:00",
+  "delivery": {
+    "status": "PAGES_DEPLOY_PENDING",
+    "branch": "main",
+    "path": "preview/main/2026-12-16-review.html",
+    "run_id": "TAC-2026-12-16-49647276645",
+    "html_sha256": "b87767007325a4c538793b6fadbac5a3e8089b67bab47000b392c9f1db9b4c69",
+    "stage5_status": "PARTIAL"
+  }
+}
