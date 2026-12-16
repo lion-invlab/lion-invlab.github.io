@@ -515,6 +515,63 @@ def apply_sparklines(soup, data):
     return rendered
 
 
+MUSE_DATED_TITLE_CSS = """
+<style id="tac-dated-title-fix">
+/* 帶日期區塊標題修正（2026-12-17）：日期縮小且不換行，
+   避免「今日觀察重點｜2026/12/17（四）」星期掉到下一行。 */
+.title .tac-title-date{font-size:.76em;white-space:nowrap}
+.today-focus-title{white-space:nowrap}
+</style>
+"""
+
+
+def apply_dated_title_fix(soup):
+    """Shrink dates inside section titles so the title stays on one line.
+
+    Owner decision 2026-12-17: in 今日觀察重點｜2026/12/17（四） the weekday
+    wrapped to a second line on phones because the date rendered at full
+    title size. Wrap any full date (with optional weekday) that sits
+    directly in a .title heading in .tac-title-date (0.76em, nowrap).
+    Dates already inside <small> (calendar / earnings-health titles) are
+    already small and nowrap, so they are left untouched.
+    """
+    if soup.find(id="tac-dated-title-fix") is not None:
+        return 0
+    date_pattern = re.compile(
+        r"20\d{2}[/-]\d{2}[/-]\d{2}(?:（[一二三四五六日]）)?"
+    )
+    wrapped = 0
+    for title in soup.select(".title"):
+        text_nodes = [
+            node for node in title.find_all(string=True)
+            if not any(parent.name == "small" for parent in node.parents
+                       if parent is not title)
+            and date_pattern.search(str(node))
+        ]
+        for node in text_nodes:
+            parts = date_pattern.split(str(node))
+            dates = date_pattern.findall(str(node))
+            replacement = []
+            for index, part in enumerate(parts):
+                if part:
+                    replacement.append(NavigableString(part))
+                if index < len(dates):
+                    span = soup.new_tag("span")
+                    span["class"] = ["tac-title-date"]
+                    span.string = dates[index]
+                    replacement.append(span)
+                    wrapped += 1
+            node.replace_with(*replacement)
+    if wrapped:
+        body = soup.body
+        if body is None:
+            raise ValueError("dated title fix needs a <body> element")
+        fragment = BeautifulSoup(MUSE_DATED_TITLE_CSS, "html.parser")
+        for node in list(fragment.contents):
+            body.append(node.extract())
+    return wrapped
+
+
 MUSE_NAV_POSITION_FIX = """
 <style id="tac-nav-position-fix">
 /* 置頂導覽定位修正（2026-12-17）：偏移依 .top 實際高度動態量測，
@@ -4029,6 +4086,7 @@ def main():
     # Change-% outline box always; optional sparkline shapes after it so the
     # sparkline column layout overrides. Both after all quote gates.
     apply_pct_boxes(soup)
+    apply_dated_title_fix(soup)
     apply_nav_position_fix(soup)
     apply_sparklines(soup, data)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
