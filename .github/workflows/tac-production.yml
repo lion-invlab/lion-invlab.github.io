@@ -574,7 +574,7 @@ jobs:
       run_id: ${{ needs['stage1-create-run'].outputs.run_id }}
       report_date: ${{ needs['stage1-create-run'].outputs.report_date }}
     runs-on: ${{ inputs.mode == 'continue' && inputs.run_id == 'TAC-2026-12-11-48654773506' && 'ubuntu-24.04' || 'ubuntu-latest' }}
-    timeout-minutes: 45
+    timeout-minutes: 120
     permissions:
       contents: write
     concurrency:
@@ -664,7 +664,7 @@ jobs:
           python production/runner/wait_for_trading_date_close.py "$RUN_DIR/run-context.json"
           OBSERVATION_PATH="$RUN_DIR/market-history-web-observations.json"
           FOUND=false
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 150); do
             git fetch origin main
             git merge --ff-only origin/main
             if git cat-file -e "HEAD:$OBSERVATION_PATH" 2>/dev/null; then
@@ -674,7 +674,7 @@ jobs:
             fi
             sleep 30
           done
-          test "$FOUND" = true || { echo "::error::Stage 2 worker did not publish the exact Run-scoped observation bundle within 15 minutes."; exit 1; }
+          test "$FOUND" = true || { echo "::error::Stage 2 worker did not publish the exact Run-scoped observation bundle within 75 minutes."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$RUN_DIR/run-state.json"
@@ -834,6 +834,28 @@ jobs:
           test "$PUSHED" = true
           git fetch origin main
           git merge --ff-only origin/main
+      - name: Persist job failure into run-state
+        if: failure()
+        shell: bash
+        run: |
+          set -uo pipefail
+          git fetch origin main || true
+          git merge --ff-only origin/main || true
+          if [ -s "$RUN_DIR/run-state.json" ]; then
+            python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
+              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "$RUN_DIR/run-state.json" || true
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(tac): record stage failure $RUN_ID" || true
+              for attempt in 1 2 3 4 5; do
+                if git push origin HEAD:main; then break; fi
+                git fetch origin main || true
+                git rebase origin/main || true
+              done
+            fi
+          fi
       - name: Upload complete Run evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -847,12 +869,16 @@ jobs:
     needs: [stage2-and-stage3]
     if: ${{ always() && needs['stage2-and-stage3'].result == 'success' }}
     runs-on: ${{ inputs.mode == 'continue' && inputs.run_id == 'TAC-2026-12-11-48654773506' && 'ubuntu-24.04' || 'ubuntu-latest' }}
-    timeout-minutes: 45
+    timeout-minutes: 120
     permissions:
       contents: write
       actions: write
     # Stage 4-6 is the second half of the same scheduled Run; no push-triggered continuation.
     # Chart 3 is downstream and owns its separate data-maintenance lock.
+    env:
+      RUN_ID: ${{ needs['stage2-and-stage3'].outputs.run_id }}
+      REPORT_DATE: ${{ needs['stage2-and-stage3'].outputs.report_date }}
+      RUN_DIR: production/runs/${{ needs['stage2-and-stage3'].outputs.run_id }}
     steps:
       - name: Checkout main only with full history
         uses: actions/checkout@v4
@@ -942,7 +968,7 @@ jobs:
           CONTENT_FILE="$RUN_DIR/stage4-editorial-content.json"
           test -s "$RUN_DIR/run-context.json"
           READY=false
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 120); do
             git fetch origin main
             git merge --ff-only origin/main
             if [ -s "$CONTENT_FILE" ]; then
@@ -991,7 +1017,7 @@ jobs:
             fi
             sleep 30
           done
-          test "$READY" = true || { echo "::error::Stage 4 worker did not publish the exact Run-scoped editorial artifact within 15 minutes."; exit 1; }
+          test "$READY" = true || { echo "::error::Stage 4 worker did not publish the exact Run-scoped editorial artifact within 60 minutes."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$RUN_DIR/run-state.json"
@@ -1142,6 +1168,28 @@ jobs:
           test "$PUSHED" = true
           git fetch origin main
           git merge --ff-only origin/main
+      - name: Persist job failure into run-state
+        if: failure()
+        shell: bash
+        run: |
+          set -uo pipefail
+          git fetch origin main || true
+          git merge --ff-only origin/main || true
+          if [ -s "$RUN_DIR/run-state.json" ]; then
+            python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
+              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "$RUN_DIR/run-state.json" || true
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(tac): record stage failure $RUN_ID" || true
+              for attempt in 1 2 3 4 5; do
+                if git push origin HEAD:main; then break; fi
+                git fetch origin main || true
+                git rebase origin/main || true
+              done
+            fi
+          fi
       - name: Upload complete Run evidence
         if: always()
         uses: actions/upload-artifact@v4
