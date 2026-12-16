@@ -99,8 +99,8 @@ jobs:
               else:
                   run_id=""
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
-              f.write(f"mode={mode}\\n")
-              f.write(f"run_id={run_id}\\n")
+              f.write(f"mode={mode}\n")
+              f.write(f"run_id={run_id}\n")
           print(f"PASS: {len(active)} active Run(s) for {target}; dispatching mode={mode}.")
           PY
 
