@@ -652,7 +652,8 @@ def main():
         try:
             validate_bundle(blank_data, "2026-11-24", rejected_bundle)
         except ValueError as exc:
-            assert "observed date mismatch" in str(exc)
+            expected_error = "source type" if "source_type" in invalid_fields else "observed date mismatch"
+            assert expected_error in str(exc)
         else:
             raise AssertionError(
                 f"Invalid MOVE quote/source basis was accepted: {invalid_fields}"
