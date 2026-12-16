@@ -584,6 +584,12 @@ def main():
     forged_row = next(x for x in forged_no_data["observations"]
                       if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
     forged_row["observed_value"] = "123.45"
+    # Keep field mapping valid so this assertion reaches the explicit
+    # SOURCE_NO_DATA numeric-value prohibition rather than failing earlier
+    # on the independent quote-mapping guard.
+    forged_row["observed_value_field"] = "Price"
+    forged_row["observed_change_field"] = "Change %"
+    forged_row["observed_headers"] = ["Date", "Price", "Open", "High", "Low", "Change %"]
     try:
         validate_bundle(data, "2026-11-24", forged_no_data)
     except ValueError as exc:
