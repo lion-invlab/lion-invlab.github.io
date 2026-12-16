@@ -317,6 +317,14 @@ MUSE_SPARKLINE_CSS = """
   .sector-row.spark-sector{grid-template-columns:auto minmax(100px,36%) 60px 1fr!important;column-gap:14px!important}
   .spark svg{width:60px;height:24px}
 }
+@media(min-width:1024px){
+  body .row.spark-row{grid-template-columns:270px 320px 180px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .row.spark-row:hover{background:#faf7f5}
+  body .row.spark-row .spark svg{width:320px!important;height:46px!important}
+  body .sector-row.spark-sector{grid-template-columns:auto 250px 320px 140px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .sector-row.spark-sector:hover{background:#faf7f5}
+  body .sector-row.spark-sector .spark svg{width:320px!important;height:46px!important}
+}
 """
 
 SPARKLINE_NOTE = ("走勢小圖為盤中形狀（Yahoo Finance 延遲資料），收盤數字以 "
@@ -347,6 +355,7 @@ def _sparkline_svg(soup, entry, up):
     span_node["class"] = ["spark"]
     svg = soup.new_tag("svg", width=str(width), height=str(height),
                        viewBox=f"0 0 {width} {height}")
+    svg["preserveAspectRatio"] = "none"
     svg["aria-hidden"] = "true"
     baseline = soup.new_tag("line", x1="0", x2=str(width),
                             y1=f"{y(prev):.1f}", y2=f"{y(prev):.1f}",
