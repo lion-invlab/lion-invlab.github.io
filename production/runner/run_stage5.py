@@ -38,6 +38,8 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }"""
     return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
+    speaker_pattern_old='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
+    speaker_pattern_new='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
     return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
     source_policy_old="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
         && source.includes("federal reserve");
@@ -59,10 +61,11 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     source_return_new="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
         || officialFederalReserve || officialOecd || officialOns || officialZew
         || officialReleaseSyndication || reutersSyndication || focusTaiwanCna || marketWatchOriginal;"""
-    if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1:
+    if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1 or source.count(speaker_pattern_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
     adapted=adapted.replace(source_policy_old,source_policy_new,1).replace(source_return_old,source_return_new,1)
+    adapted=adapted.replace(speaker_pattern_old,speaker_pattern_new,1)
     restore_start="  // Restore the generated score-bound position after synthetic coordinate tests.\n"
     restore_end="  // Navigation is locked to the approved mother."
     start=adapted.find(restore_start)
@@ -88,7 +91,8 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
         "adapter_sha256":sha(output),
         "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
         "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
-        "source_policy_extension":"Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged."
+        "source_policy_extension":"Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
+        "calendar_agenda_policy_extension":"Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
     }
     (run_dir/"interaction-smoke-adapter.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return output,record
