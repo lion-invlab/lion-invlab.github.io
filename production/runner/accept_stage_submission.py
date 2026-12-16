@@ -136,6 +136,18 @@ def _transition_to_submitted(state: dict, stage: str, context: dict,
             expected_version=state["state_version"], expected_status="DEFERRED",
             new_status="READY")
         current = "READY"
+    if current == "FAILED":
+        # 2026-12-16 repair: a validator failure is now persisted as FAILED.
+        # A corrected artifact may be re-accepted only while no downstream
+        # receipt has frozen the previous submission.
+        receipt_name = ("stage2-market-snapshot-receipt.json" if stage == "STAGE_2"
+                        else "stage4-analysis-receipt.json")
+        if (artifact_path.parent / receipt_name).exists():
+            raise ValueError(f"{stage} already FAILED after its receipt was persisted; use amend/rerun")
+        state = transition_state(state, stage=stage,
+            expected_version=state["state_version"], expected_status="FAILED",
+            new_status="READY", recovery=True)
+        current = "READY"
     if current != "READY":
         raise ValueError(f"{stage} must be READY before accepting a worker artifact; found {current}")
     now = datetime.now(timezone.utc)

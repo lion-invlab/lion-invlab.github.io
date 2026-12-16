@@ -52,7 +52,7 @@ assert "if: ${{ always() && needs['stage1-create-run'].result == 'success' }}" i
 assert "needs: [stage1-create-run]" in stage2
 assert "needs['stage1-create-run'].outputs.run_id" in stage2 or "needs.stage1-create-run.outputs.run_id" in stage2
 assert "needs['stage1-create-run'].outputs.run_dir" in stage2 or "needs.stage1-create-run.outputs.run_dir" in stage2
-assert "timeout-minutes: 45" in stage2
+assert "timeout-minutes: 120" in stage2  # 2026-12-16 repair: 75-min Stage 2 wait window
 assert "Wait for exact Run-scoped Stage 2 worker handoff" in stage2
 assert "market-history-web-observations.json" in stage2
 assert "accept_stage_submission.py --run-dir \"$RUN_DIR\" --stage STAGE_2" in stage2
@@ -182,3 +182,14 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# 2026-12-16 pipeline recovery repair structure checks
+assert "seq 1 150" in workflow, "Stage 2 Observation wait must be 75 minutes"
+assert "seq 1 120" in workflow, "Stage 4 editorial wait must be 60 minutes"
+assert workflow.count("Persist job failure into run-state") == 2
+assert "record_stage_failure.py" in workflow
+_watchdog = Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
+assert "production/runner/watchdog.py" in _watchdog
+_dispatcher = Path(".github/workflows/tac-chatgpt-launch-dispatcher.yml").read_text(encoding="utf-8")
+assert "Stale commands never create Runs" in _dispatcher
+assert 'mode="recover"' in _dispatcher or "mode=recover" in _dispatcher or '"recover"' in _dispatcher

@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Regression tests for the 2026-12-16 pipeline recovery repair.
+
+Covers the two real failures:
+- 2026-12-15: Stage 1 late, Stage 2 worker gone, failure never persisted.
+- 2026-12-16: MOVE non-session enum alias rejected by exact-match validator.
+"""
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from record_stage_failure import record_failure  # noqa: E402
+from validate_chatgpt_web_observations import (  # noqa: E402
+    is_move_after_hours_quote,
+    normalize_observation_enums,
+)
+from watchdog import decide  # noqa: E402
+
+TAIPEI = ZoneInfo("Asia/Taipei")
+
+
+def move_row(**overrides):
+    row = {
+        "group": "risk", "name": "move",
+        "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+        "source_type": "TRADINGVIEW_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
+        "market_session_status": "NON_SESSION_AFTER_US_CLOSE",
+        "observed_date_basis": "LATEST_NON_SESSION_QUOTE_AFTER_US_CLOSE",
+        "observed_value": 92.5994, "observed_change": 5.44,
+        "observed_value_field": "Price", "observed_change_field": "Change %",
+        "target_date": "2026-12-15", "observed_date": "2026-12-15",
+        "captured_at_utc": "2026-12-15T21:15:12Z",
+        "finished_at_utc": "2026-12-15T21:15:12Z",
+    }
+    row.update(overrides)
+    return row
+
+
+def make_run(root: Path, run_id="TAC-2026-12-16-49647276645",
+             report_date="2026-12-16", stages=None, files=()):
+    run_dir = root / "production" / "runs" / run_id
+    run_dir.mkdir(parents=True)
+    stage_names = ("STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6")
+    defaults = {"STAGE_1": "PASS", "STAGE_2": "READY", "STAGE_3": "NOT_STARTED",
+                "STAGE_4": "NOT_STARTED", "STAGE_5": "NOT_STARTED", "STAGE_6": "NOT_STARTED"}
+    defaults.update(stages or {})
+    state = {
+        "schema_version": "1.0", "state_version": 1, "run_id": run_id,
+        "report_date": report_date, "production_date": report_date,
+        "trading_date": "2026-12-15", "main_commit_sha": "0" * 40,
+        "workflow_run_id": "49647276645",
+        "created_at": "2026-12-15T21:06:04Z", "updated_at": "2026-12-15T21:06:04Z",
+        "current_stage": "STAGE_2", "last_passed_stage": "STAGE_1",
+        "overall_status": "RUNNING",
+        "stages": {name: {"status": defaults[name], "attempt": 0, "started_at": None,
+                          "completed_at": None, "input_sha256": None,
+                          "output_sha256": None, "receipt_path": None,
+                          "error_code": None, "lease_owner": None,
+                          "lease_expires_at": None} for name in stage_names},
+    }
+    (run_dir / "run-state.json").write_text(json.dumps(state), encoding="utf-8")
+    (run_dir / "run-context.json").write_text(json.dumps(
+        {"run_id": run_id, "report_date": report_date}), encoding="utf-8")
+    for name in files:
+        (run_dir / name).write_text("{}", encoding="utf-8")
+    return run_dir
+
+
+class MoveEnumTests(unittest.TestCase):
+    def test_alias_accepted_after_close(self):
+        row = move_row()
+        self.assertTrue(is_move_after_hours_quote(row, "risk", "move"))
+        self.assertEqual(row["market_session_status"], "NON_SESSION")
+        self.assertEqual(row["market_session_status_raw"], "NON_SESSION_AFTER_US_CLOSE")
+
+    def test_in_session_capture_rejected_despite_label(self):
+        row = move_row(captured_at_utc="2026-12-15T18:00:00Z",
+                       finished_at_utc="2026-12-15T18:00:00Z")
+        self.assertFalse(is_move_after_hours_quote(row, "risk", "move"))
+
+    def test_unknown_enum_not_normalized(self):
+        row = normalize_observation_enums({"market_session_status": "WHATEVER"})
+        self.assertEqual(row["market_session_status"], "WHATEVER")
+
+
+class FailurePersistenceTests(unittest.TestCase):
+    def test_ready_stage_becomes_deferred(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = make_run(Path(tmp))
+            result = record_failure(run_dir, "WORKFLOW_JOB_FAILED_TEST")
+            self.assertEqual(result["status"], "DEFERRED")
+            state = json.loads((run_dir / "run-state.json").read_text())
+            self.assertEqual(state["stages"]["STAGE_2"]["status"], "DEFERRED")
+            self.assertEqual(state["stages"]["STAGE_2"]["error_code"],
+                             "WORKFLOW_JOB_FAILED_TEST")
+
+    def test_submitted_stage_becomes_failed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = make_run(Path(tmp), stages={"STAGE_2": "SUBMITTED"})
+            result = record_failure(run_dir, "VALIDATOR_FAILED")
+            self.assertEqual(result["status"], "FAILED")
+            state = json.loads((run_dir / "run-state.json").read_text())
+            self.assertEqual(state["overall_status"], "FAILED")
+
+
+class WatchdogTests(unittest.TestCase):
+    def at(self, hhmm):
+        return datetime.fromisoformat(f"2026-12-16T{hhmm}:00").replace(tzinfo=TAIPEI)
+
+    def test_no_run_dispatches_new(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = decide(Path(tmp), self.at("05:30"))
+            self.assertEqual(result["action"], "dispatch_new")
+
+    def test_observation_present_dispatches_recover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(Path(tmp), stages={"STAGE_2": "SUBMITTED"},
+                     files=("market-history-web-observations.json",))
+            result = decide(Path(tmp), self.at("05:30"))
+            self.assertEqual(result["action"], "dispatch_recover")
+
+    def test_waiting_on_worker_alerts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(Path(tmp))
+            result = decide(Path(tmp), self.at("06:00"))
+            self.assertEqual(result["action"], "alert")
+
+    def test_delivered_is_none(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(Path(tmp), stages={"STAGE_2": "PASS", "STAGE_3": "PASS",
+                                        "STAGE_4": "PASS", "STAGE_5": "PASS",
+                                        "STAGE_6": "PASS"})
+            result = decide(Path(tmp), self.at("06:00"))
+            self.assertEqual(result["action"], "none")
+
+    def test_stage4_pass_dispatches_continue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(Path(tmp), stages={"STAGE_2": "PASS", "STAGE_3": "PASS",
+                                        "STAGE_4": "PASS", "STAGE_5": "READY"})
+            result = decide(Path(tmp), self.at("06:00"))
+            self.assertEqual(result["action"], "dispatch_continue")
+
+
+if __name__ == "__main__":
+    unittest.main()
