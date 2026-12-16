@@ -343,6 +343,35 @@ def validate_box_browser_evidence(raw: dict, captured: datetime, group: str, nam
     return digest
 
 
+
+def normalize_fear_greed_backup_mapping(raw: dict, source: dict, method: str) -> None:
+    """Normalize FGScore's native Score/Band columns before generic label validation.
+
+    Workers may report an adjacent display column (for example, "Change to now")
+    even though the same page visibly exposes the canonical Score and Band
+    headers. Accept that mapping only for the fixture-pinned approved backup URL
+    and only when both canonical headers are present in the captured page.
+    """
+    if not (
+        raw.get("group") == "risk"
+        and raw.get("name") == "fear_greed"
+        and method in ("CHATGPT_WEB_OPEN_HISTORICAL_PAGE", "BOX_BROWSER_DIRECT_HISTORICAL_PAGE")
+        and source.get("source_role") in ("BACKUP_1", "BACKUP", "SECONDARY")
+    ):
+        return
+    approved = source.get("approved_backup_urls") or []
+    source_url = raw.get("source_url")
+    if source_url not in approved:
+        raise ValueError("Fear & Greed historical-page fallback must use a fixture-approved backup URL")
+    headers = set(raw.get("observed_headers") or [])
+    if not {"Score", "Band"}.issubset(headers):
+        raise ValueError("FGScore backup must visibly expose both Score and Band headers")
+    raw["observed_value_field"] = "Score"
+    raw["observed_change_field"] = "Band"
+    raw["source_role"] = "BACKUP_1" if source_url == approved[0] else "BACKUP_2"
+    raw["evidence_source_url"] = source_url
+
+
 def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
     if bundle.get("report_date") != report_date:
         raise ValueError("web observation bundle report_date mismatch")
@@ -376,6 +405,10 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         source = expected[key]
         raw = normalize_observation_enums(dict(by_key[key]))
         method = raw.get("read_method")
+        # Normalize the provider's canonical Score/Band columns before applying
+        # the generic field-label allowlist; otherwise an adjacent page column
+        # such as "Change to now" is rejected before the safe normalization runs.
+        normalize_fear_greed_backup_mapping(raw, source, method)
         if method == "BOX_BROWSER_DIRECT_HISTORICAL_PAGE":
             raw["browser_evidence_sha256"] = validate_box_browser_evidence(raw, captured, group, name)
         # A successful page quote may be held in legacy "unreconciled" fields
@@ -532,18 +565,10 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 raise ValueError(f"{group}/{name}: invalid historical table field mapping")
             is_fg_backup = group == "risk" and name == "fear_greed" and source.get("source_role") in ("BACKUP_1", "BACKUP", "SECONDARY")
             if is_fg_backup:
-                # FGScore exposes Score and Band as native summary columns.
-                # Normalize an incorrect capture label only when both columns
-                # are independently present in the original observed headers.
-                if not {"Score", "Band"}.issubset(headers):
-                    raise ValueError("FGScore backup must visibly expose both Score and Band headers")
-                if raw.get("source_url") not in (source.get("approved_backup_urls") or []):
-                    raise ValueError("FGScore backup URL is not one of the fixture-pinned backup sources")
-                raw["observed_value_field"] = "Score"
-                raw["observed_change_field"] = "Band"
-                raw["source_role"] = "BACKUP_1" if raw["source_url"] == (source.get("approved_backup_urls") or [None])[0] else "BACKUP_2"
-                value_field = raw["observed_value_field"]
-                change_field = raw["observed_change_field"]
+                # The canonical Score/Band mapping was normalized above, but
+                # retain explicit assertions here as a fail-closed invariant.
+                if value_field != "Score" or change_field != "Band":
+                    raise ValueError("Fear & Greed backup must map Score and Band columns")
             if not tool_read_failure and (value_field not in headers or change_field not in headers):
                 raise ValueError(f"{group}/{name}: mapped columns are absent from observed headers")
             if method == "CHATGPT_WEB_OPEN_HISTORICAL_PAGE" and not tool_read_failure and (not raw.get("web_reader_ref") or not isinstance(raw.get("web_line_start"), int) or not isinstance(raw.get("web_line_end"), int)):
