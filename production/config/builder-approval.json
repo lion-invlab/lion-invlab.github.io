@@ -2,22 +2,22 @@
   "schema_version": "1.0",
   "status": "APPROVED_MAIN",
   "builder_path": "production/runner/build_review_html.py",
-  "builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
+  "builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
   "source_sim_builder_blob_sha": "6bf6eb2f5ae29774addf696c541c5b806953c7a3",
   "mother_manifest_path": "production/config/mother-template-manifest.json",
   "validation_evidence": {
     "status": "PENDING_STAGE5_RUNTIME_QA",
-    "approved_builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
-    "note": "Owner authorized the exact-Run Stage 5 continuation and the FedWatch two-distinct-rate-range rendering correction in PR #398. This exact Main Builder blob is approved for Stage 5-only execution in Run TAC-2026-12-02-46757923207; runtime QA remains pending. No Stage 6, publication, Stage 1-4 rewrite, or QA waiver is authorized."
+    "approved_builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+    "note": "Owner explicitly authorized this exact Main Builder SHA for Stage 5 execution in Run TAC-2026-12-16-49647276645 only. This is not a global Stage 6 or publication approval. All Stage 5 runtime QA remains mandatory; no QA gate is waived."
   },
   "approved_by_owner": true,
-  "approved_at": "2026-12-02",
+  "approved_at": "2026-12-16",
   "owner_approval_record": {
     "decision": "APPROVED",
-    "approved_builder_blob_sha": "d0c2ff24bae277ef78782aa2d98cd3622b1fd325",
-    "approval_scope": "Exact Builder blob approved for Stage 5-only execution in Run TAC-2026-12-02-46757923207 after the FedWatch two-distinct-rate-range correction. Does not authorize Stage 6, publishing, rewriting Stage 1-4 artifacts, or bypassing any Stage 5 QA gate.",
-    "approved_at": "2026-12-02",
-    "evidence": "Owner directed continuation of this exact Run and approved the Stage 5 FedWatch correction merged in PR #398; the exact resulting Main Builder SHA is registered here for runtime QA."
+    "approved_builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+    "approval_scope": "Exact Main Builder blob approved for Stage 5-only execution in Run TAC-2026-12-16-49647276645. Stage 5 QA remains mandatory. This does not authorize a different Run, Stage 6 code changes, or homepage publication.",
+    "approved_at": "2026-12-16",
+    "evidence": "The owner explicitly replied '授權' to the exact SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for the exact 2026-12-16 Run, with the stated scope limited to Stage 5 QA and Stage 6 review-preview continuation, not formal homepage publication."
   },
   "previous_validation_evidence": {
     "workflow_run_id": 46001434146,
