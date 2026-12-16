@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>離線｜TAC 投資早報</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#17191d;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+.top{background:#202328;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 16px}
+.top .logo{font-size:24px;font-weight:950}.top .logo i{font-style:normal;color:#c62828}
+.top p{margin:5px 0 0;color:#c9ced6;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:16px 14px 30px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:12px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:17px}.card p,.card li{font-size:15px;line-height:1.75}
+.card ol,.card ul{margin:6px 0;padding-left:22px}
+.date-row{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#17191d;padding:13px 4px;border-bottom:1px solid #eef0f2;font-weight:800}
+.date-row:last-child{border-bottom:0}.date-row span{color:#737981;font-weight:700;font-size:13px}
+.iconbox{display:flex;gap:14px;align-items:center}.iconbox img{width:76px;height:76px;border-radius:17px}
+.note{color:#737981;font-size:13px;line-height:1.7}
+.btn{display:block;text-align:center;background:#c62828;color:#fff;text-decoration:none;font-weight:900;border-radius:10px;padding:13px;margin-top:10px}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#202328">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TAC早報">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style id="tac-pwa-style">
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.tac-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;border-top:1px solid #e1e4e8;display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px #00000012}
+.tac-bottomnav a{flex:1;text-align:center;text-decoration:none;color:#737981;font-size:11px;font-weight:800;padding:8px 2px 7px;line-height:1.25}
+.tac-bottomnav a svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+.tac-bottomnav a.active{color:#c62828}
+.tac-install{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:998;background:#202328;color:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 10px 30px #00000038;font-size:14px;line-height:1.55;display:none}
+.tac-install b{font-size:15px}
+.tac-install .row{display:flex;gap:8px;margin-top:9px}
+.tac-install button,.tac-install a.btn{flex:1;border:0;border-radius:9px;padding:9px 6px;font-weight:850;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}
+.tac-install .go{background:#c62828;color:#fff}
+.tac-install .later{background:#ffffff22;color:#fff}
+.tac-offline{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1000;background:#202328;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 14px;display:none;box-shadow:0 6px 20px #00000030}
+@media (display-mode: standalone){.tac-install{display:none!important}}
+</style>
+</head>
+<body><header class="top"><div class="logo">TAC<i>.</i> 投資早報</div><p>目前離線</p></header>
+<main class="wrap"><section class="card"><h2>現在連不上網路</h2>
+    <p>已快取的早報還在。回到今日早報就能離線閱讀；連上網路後重新整理，會自動載入最新版。</p>
+    <a class="btn" href="./index.html">看已快取的早報</a></section></main>
+<div class="tac-install" id="tacInstall">
+  <b>把 TAC 早報加入主畫面</b><br>
+  <span id="tacInstallText">iPhone：點 Safari 下方「分享」→「加入主畫面」，之後點桌面圖示全螢幕閱讀。</span>
+  <div class="row">
+    <button class="go" id="tacInstallGo" type="button">看安裝說明</button>
+    <button class="later" id="tacInstallLater" type="button">稍後再說</button>
+  </div>
+</div>
+<div class="tac-offline" id="tacOffline">目前離線，顯示已快取版本</div>
+<nav class="tac-bottomnav" aria-label="App 導覽"><a href="./index.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H4z M7 9h7 M7 13h7 M17 9h3v10h-3"/></svg>今日早報</a><a href="./history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a7 7 0 1 1-6.3 4 M5 4v5h5 M12 9v4l3 2"/></svg>歷史早報</a><a href="/interactive-charts/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10 M10 20V4 M16 20v-8 M22 20H2"/></svg>互動圖表</a><a href="./install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 21h16"/></svg>安裝說明</a></nav>
+<script id="tac-pwa-script">
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+  }
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var card = document.getElementById("tacInstall");
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    var t = document.getElementById("tacInstallText");
+    if (t) t.textContent = "點「安裝 App」，之後從桌面圖示直接開啟早報。";
+    var go = document.getElementById("tacInstallGo");
+    if (go) go.textContent = "安裝 App";
+    if (card && !standalone) card.style.display = "block";
+  });
+  if (card && !standalone && !localStorage.getItem("tac-pwa-install-dismissed")) {
+    setTimeout(function(){ if (!deferred) card.style.display = "block"; }, 1200);
+  }
+  var later = document.getElementById("tacInstallLater");
+  if (later) later.addEventListener("click", function(){
+    card.style.display = "none";
+    try { localStorage.setItem("tac-pwa-install-dismissed", "1"); } catch(e){}
+  });
+  var go = document.getElementById("tacInstallGo");
+  if (go) go.addEventListener("click", function(){
+    if (deferred) { deferred.prompt(); deferred = null; card.style.display = "none"; }
+    else { location.href = "./install.html"; }
+  });
+  var off = document.getElementById("tacOffline");
+  function net(){ if (off) off.style.display = navigator.onLine ? "none" : "block"; }
+  window.addEventListener("online", net); window.addEventListener("offline", net); net();
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){
+    if (a.hostname !== location.hostname) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+})();
+</script>
+</body></html>
