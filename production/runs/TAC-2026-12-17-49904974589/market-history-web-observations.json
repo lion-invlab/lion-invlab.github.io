@@ -2246,7 +2246,22 @@
       "primary_web_reader_ref": "turn889535view2",
       "primary_web_line_start": 48,
       "primary_web_line_end": 48,
-      "primary_source_latest_row": "Dec 15, 2026 | 92.60 | 92.36 | 93.18 | 92.12 | +0.26%"
+      "primary_source_latest_row": "Dec 15, 2026 | 92.60 | 92.36 | 93.18 | 92.12 | +0.26%",
+      "primary_attempt": {
+        "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+        "target_date": "2026-12-16",
+        "observed_date": null,
+        "read_status": "SOURCE_NO_DATA",
+        "source_page_fetched": true,
+        "observed_value": null,
+        "observed_change": null,
+        "observed_row_text": "Dec 15, 2026 | 92.60 | 92.36 | 93.18 | 92.12 | +0.26%",
+        "web_reader_ref": "turn889535view2",
+        "web_line_start": 48,
+        "web_line_end": 48,
+        "started_at_utc": "2026-12-16T21:13:19.902Z",
+        "finished_at_utc": "2026-12-16T21:13:19.902Z"
+      }
     },
     {
       "group": "risk",
