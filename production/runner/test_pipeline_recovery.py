@@ -18,6 +18,7 @@ from record_stage_failure import record_failure  # noqa: E402
 from validate_chatgpt_web_observations import (  # noqa: E402
     is_move_after_hours_quote,
     normalize_observation_enums,
+    normalize_fear_greed_backup_mapping,
 )
 from watchdog import decide  # noqa: E402
 
@@ -71,6 +72,53 @@ def make_run(root: Path, run_id="TAC-2026-12-16-49647276645",
     for name in files:
         (run_dir / name).write_text("{}", encoding="utf-8")
     return run_dir
+
+
+class FearGreedBackupMappingTests(unittest.TestCase):
+    def setUp(self):
+        self.source = {
+            "source_role": "BACKUP_1",
+            "approved_backup_urls": [
+                "https://fgscore.com/en/markets/sp500",
+                "https://staging.fcontext.com/en/fear-and-greed",
+            ],
+        }
+        self.row = {
+            "group": "risk", "name": "fear_greed",
+            "source_url": "https://fgscore.com/en/markets/sp500",
+            "observed_value_field": "Score",
+            "observed_change_field": "Change to now",
+            "observed_headers": ["When", "Score", "Change to now", "Band"],
+        }
+
+    def test_adjacent_display_column_is_normalized_to_native_score_band(self):
+        normalize_fear_greed_backup_mapping(
+            self.row, self.source, "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+        )
+        self.assertEqual(self.row["observed_value_field"], "Score")
+        self.assertEqual(self.row["observed_change_field"], "Band")
+        self.assertEqual(self.row["source_role"], "BACKUP_1")
+
+    def test_normalization_fails_closed_without_band_header(self):
+        self.row["observed_headers"].remove("Band")
+        with self.assertRaisesRegex(ValueError, "Score and Band"):
+            normalize_fear_greed_backup_mapping(
+                self.row, self.source, "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+            )
+
+    def test_normalization_fails_closed_for_unapproved_url(self):
+        self.row["source_url"] = "https://example.com/fear-greed"
+        with self.assertRaisesRegex(ValueError, "approved backup URL"):
+            normalize_fear_greed_backup_mapping(
+                self.row, self.source, "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+            )
+
+    def test_primary_cnn_dashboard_is_not_rewritten(self):
+        original = dict(self.row)
+        normalize_fear_greed_backup_mapping(
+            self.row, self.source, "CNN_OFFICIAL_CURRENT_DASHBOARD"
+        )
+        self.assertEqual(self.row, original)
 
 
 class MoveEnumTests(unittest.TestCase):
