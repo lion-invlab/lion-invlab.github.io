@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "report_date": "2026-12-17",
+  "stage": "STAGE_4",
+  "revision": 1,
+  "reason": "Stage 5 rejected political findings without dated matching news; rebind the findings to the same in-window Stage 4 news entries and rerun the downstream build.",
+  "created_at": "2026-12-16T23:45:31.529533Z",
+  "previous_state_version": 23,
+  "new_state_version": 24,
+  "previous_stage_states": {
+    "STAGE_4": {
+      "status": "PASS",
+      "attempt": 1,
+      "started_at": "2026-12-16T23:43:23.499523Z",
+      "completed_at": "2026-12-16T23:43:25.488082Z",
+      "input_sha256": "a35ac4366448af32e82d70393de4d22d8e0bcf38ab900d5bc61e9825a323d1a4",
+      "output_sha256": "62d4c63c123bd91c4591f329676b0fc4ff8cf0bb8cc029187d8b21674c0cbff8",
+      "receipt_path": "production/runs/TAC-2026-12-17-49904974589/stage4-analysis-receipt.json",
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_5": {
+      "status": "FAILED",
+      "attempt": 1,
+      "started_at": "2026-12-16T23:43:27.537383Z",
+      "completed_at": "2026-12-16T23:43:28.068454Z",
+      "input_sha256": "62d4c63c123bd91c4591f329676b0fc4ff8cf0bb8cc029187d8b21674c0cbff8",
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": "WORKFLOW_JOB_FAILED_build-and-deliver_49927474913",
+      "lease_owner": null,
+      "lease_expires_at": null
+    },
+    "STAGE_6": {
+      "status": "NOT_STARTED",
+      "attempt": 0,
+      "started_at": null,
+      "completed_at": null,
+      "input_sha256": null,
+      "output_sha256": null,
+      "receipt_path": null,
+      "error_code": null,
+      "lease_owner": null,
+      "lease_expires_at": null
+    }
+  },
+  "archived_files": [
+    {
+      "path": "stage4-analysis-receipt.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-analysis-receipt.json",
+      "sha256": "62d4c63c123bd91c4591f329676b0fc4ff8cf0bb8cc029187d8b21674c0cbff8",
+      "size_bytes": 2052
+    },
+    {
+      "path": "stage4-editorial-content.json",
+      "archive_path": "stage4-revisions/revision-001-artifacts/stage4-editorial-content.json",
+      "sha256": "fb2b4ba6eed62990862ff8f84142a416a9b089fbac8c48421dd3e55f740b473e",
+      "size_bytes": 44026
+    }
+  ],
+  "archive_dir": "production/runs/TAC-2026-12-17-49904974589/stage4-revisions/revision-001-artifacts"
+}
