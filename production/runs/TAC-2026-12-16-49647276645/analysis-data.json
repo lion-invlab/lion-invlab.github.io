@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.0",
+  "run_id": "TAC-2026-12-16-49647276645",
+  "report_date": "2026-12-16",
+  "market_snapshot_sha256": "8a5cfcc86252272505033263b43c0d1b343a250de254a81d9cc461e105e1e53d",
+  "research_bundle_sha256": "86b3c70039d94753609ea3e17cc38837c4c218ae5313d4d95500a2d681a014f0",
+  "summary_points": [
+    {
+      "title": "風險廣度",
+      "label": "風險廣度",
+      "text": "12/15美股三大指數與羅素2000同步收跌，道瓊跌幅較深；標普11大產業ETF全數收低，顯示賣壓由單一科技股擴散至週期與金融類股。費城半導體指數逆勢上漲0.87%，但尚不足以扭轉整體廣度偏弱。"
+    },
+    {
+      "title": "利率再定價",
+      "label": "利率再定價",
+      "text": "美國PPI月減0.1%但核心服務價格仍偏黏，Williams再度釋出2027年可能需要緊縮的訊號；FedWatch對2027年1月升息25bp的機率升至85.8%，高於一週前70%。短端殖利率回落，債券波動指標卻上升，市場仍在重新評估政策路徑。"
+    },
+    {
+      "title": "跨資產分歧",
+      "label": "跨資產分歧",
+      "text": "油價跌至四個月低點，黃金與白銀反而走高；美元盤中突破106後回落，日圓仍在162附近。VIX小幅回落但MOVE上升、Fear & Greed降至22極度恐懼，顯示股市波動暫緩不等於整體風險情緒修復。"
+    }
+  ],
+  "focus_news": [
+    {
+      "title": "美國11月PPI月減0.1%，但核心服務價格仍偏黏",
+      "source": "美國勞工統計局（BLS）",
+      "url": "https://www.bls.gov/news.release/ppi.htm",
+      "published_at": "2026-12-15T08:30:00-05:00",
+      "published_at_taipei": "2026-12-15T21:30:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "美國通膨／宏觀經濟",
+      "summary": "11月最終需求PPI月減0.1%、年增5.7%；商品價格月減1.4%，服務價格月增0.5%。扣除食品、能源及貿易服務的核心指標月增0.4%、年增4.9%，顯示總體回落尚未轉化為服務端全面降溫，利率政策仍有黏性通膨風險。",
+      "supporting_url": "https://www.bls.gov/news.release/ppi.htm",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "Fed Williams：2027年可能仍需進一步緊縮，通膨回到2%恐延至2029年",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely-5088058",
+      "published_at": "2026-12-15T13:16:00-05:00",
+      "published_at_taipei": "2026-12-16T02:16:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "聯準會／貨幣政策",
+      "summary": "紐約聯準銀行總裁Williams表示美國經濟成長強勁、就業市場穩健，但通膨回到2%的時間比先前預期更久，可能要到2029年；他認為2027年仍可能需要進一步提高借貸成本。這與12月SEP的2027年利率中位數4.6%及FedWatch升息機率上升方向一致。",
+      "supporting_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    },
+    {
+      "title": "英國失業率降至4.7%，薪資增速放緩但統計存在低估風險",
+      "source": "英國國家統計局（ONS）",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+      "published_at": "2026-12-15T07:00:00Z",
+      "published_at_taipei": "2026-12-15T15:00:00+08:00",
+      "source_timezone": "UTC (ONS官方發布時程；英國冬令GMT)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "英國勞動市場",
+      "summary": "英國失業率降至4.7%，定期薪資年增3.4%、含獎金薪資年增3.3%，職缺約70.4萬個。ONS提醒薪資資料流問題可能使年增率低估約0.2個百分點，因此薪資降溫訊號需保留資料修正風險，不能直接推論勞動市場快速轉弱。",
+      "supporting_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+      "verification_status": "VERIFIED",
+      "importance": "MEDIUM"
+    },
+    {
+      "title": "ZEW景氣預期年末回落，德國與歐元區信心同步降溫",
+      "source": "ZEW經濟研究中心",
+      "url": "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
+      "published_at": "2026-12-15T11:05:00+01:00",
+      "published_at_taipei": "2026-12-15T18:05:00+08:00",
+      "source_timezone": "Europe/Berlin (CET, UTC+1)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "歐洲景氣",
+      "summary": "歐元區ZEW景氣預期降至21.6、月減4.9點；德國降至24.0、月減11.6點，現況指標仍處負值。這代表市場對2027年景氣的信心轉弱，ECB決策前歐洲成長與通膨的取捨仍具不確定性。",
+      "supporting_url": "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
+      "verification_status": "VERIFIED",
+      "importance": "MEDIUM"
+    },
+    {
+      "title": "Nvidia暫停向中國客戶出貨符合美國出口規範的AI晶片",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-rules-reuters-5086417",
+      "published_at": "2026-12-15T00:23:00-05:00",
+      "published_at_taipei": "2026-12-15T13:23:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5; Investing.com美國頁面顯示時間)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "美中科技政策／半導體",
+      "summary": "Reuters引述知情人士指出，Nvidia已告知中國客戶暫停出貨符合美國出口限制的AI晶片。此舉反映合規審查、跨境供應及中國市場需求的不確定性升高；目前不能將企業暫停出貨誤寫成美國政府發布新的全面禁令。",
+      "supporting_url": "https://www.investing.com/news/stock-market-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-rules-reuters-5086417",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Oracle雲端營收成長帶動股價反彈，AI投資回收仍待現金流驗證",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/oracle-rises-as-cloud-growth-eases-funding-worries-but-ai-fears-linger-5087678",
+      "published_at": "2026-12-15T09:10:00-05:00",
+      "published_at_taipei": "2026-12-15T22:10:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "企業財報／雲端AI",
+      "summary": "Oracle股價週二上漲約11%，雲端業務成長及融資規劃暫時緩解市場對AI投資回收的疑慮。市場仍需追蹤合約積壓、資本支出及自由現金流改善速度，不能只以雲端營收增長推論AI投資已轉化為穩定現金回報。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "J.P. Morgan與Jefferies下修2027年標普500目標，AI投資與Fed政策風險升高",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/jefferies-cuts-2027-sp-500-target-as-market-risks-mount-5086496",
+      "published_at": "2026-12-15T01:29:00-05:00",
+      "published_at_taipei": "2026-12-15T14:29:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "市場策略／券商預測",
+      "summary": "J.P. Morgan將2027年底標普500目標下修至7,700點，Jefferies由9,000點下修至8,200點，理由包括聯準會政策不確定性與AI投資風險。兩家機構仍預期指數有上行空間，但調整顯示市場開始要求AI資本支出具體轉化為獲利與現金流。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美國與印度、越南簽署G20臨時貿易協議，細節與關稅條件仍待確認",
+      "source": "Investing.com",
+      "url": "https://ca.investing.com/news/economy-news/trump-signs-interim-trade-deals-with-india-and-vietnam-at-g20-summit-5013314",
+      "published_at": "2026-12-15T00:14:00-05:00",
+      "published_at_taipei": "2026-12-15T13:14:00+08:00",
+      "source_timezone": "Investing.com北美頁面顯示時間（頁面未明示時區，依北美頁面顯示推算）",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "國際貿易／供應鏈",
+      "summary": "Trump表示已與印度、越南簽署臨時貿易協議，印度協議以2030年前雙邊貿易額達5,000億美元為目標，並涉及印度採購波音飛機。簽署時公開細節有限，市場仍需等待關稅稅率、採購承諾及執行時程的正式文本。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "印度與歐盟投資保障協定卡關，稅務與國際仲裁條款成主要分歧",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/india/india-eu-fail-conclude-investment-pact-coincide-with-trade-deal-2026-12-15/",
+      "published_at": "2026-12-15T13:21:49Z",
+      "published_at_taipei": "2026-12-15T21:21:49+08:00",
+      "source_timezone": "UTC (Reuters原始時間戳)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "跨境投資／貿易政策",
+      "summary": "印度與歐盟未能同步完成投資保障協定，爭議集中於外國投資人能否挑戰印度稅務措施，以及是否須先完成多年國內司法程序。此協定與雙方自由貿易協定分開，不能解讀為整體FTA談判破局；但投資保護的不確定性可能影響歐洲企業赴印布局。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "巴西、加拿大、墨西哥提出貿易與關鍵礦物合作框架，降低對美依賴",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-g20-trade-truce-nears-expiry-5086557",
+      "published_at": "2026-12-15T02:05:00-05:00",
+      "published_at_taipei": "2026-12-15T15:05:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "G20／關鍵礦物／供應鏈",
+      "summary": "G20期間巴西、加拿大與墨西哥提出涵蓋貿易、關鍵礦物、糧食安全及氣候的合作框架，未納入美國。這反映面對美國關稅壓力時，區域夥伴正尋求供應鏈與政策協調的替代路徑；正式執行仍待細節。",
+      "verification_status": "VERIFIED",
+      "window_note": "原始發布在窗口內；來源頁面於截止後更新，本版只採用原始發布時已可得的框架內容，不採用截止後新增內容。"
+    },
+    {
+      "title": "Trump反對全球AI監管架構，與中國討論安全護欄仍留有空間",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/world-news/trump-tells-world-leadersus-rejectsoverregulation-ofai-5087946",
+      "published_at": "2026-12-15T11:35:00-05:00",
+      "published_at_taipei": "2026-12-16T00:35:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "AI治理／科技政策",
+      "summary": "Trump在G20場合反對國際機構對AI進行統一監督，但表示仍可能與中國討論安全護欄；歐洲及中國領導人則主張更廣泛合作。AI治理分歧可能使模型部署、資料跨境及晶片供應鏈面臨不同地區的合規要求。",
+      "verification_status": "VERIFIED",
+      "window_note": "原始發布在窗口內；來源頁面於截止後更新，本版只採用原始發布時已可得的政策立場，不採用截止後更新內容。"
+    },
+    {
+      "title": "墨西哥結束G20行程仍未與美國達成臨時貿易協議",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/mexico-leaves-g20-without-us-trade-deal-as-tariffs-weigh-on-manufacturers-5087966",
+      "published_at": "2026-12-15T11:49:00-05:00",
+      "published_at_taipei": "2026-12-16T00:49:00+08:00",
+      "source_timezone": "America/New_York (EST, UTC-5)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "北美貿易／製造業",
+      "summary": "墨西哥未能在G20期間與美國簽署臨時協議，汽車、鋼鐵與鋁業仍面臨關稅壓力。北美製造供應鏈尚未取得新的關稅緩解，企業投資與跨境生產安排仍須保留政策風險溢價。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "美元盤中突破106、日圓觸及162，主要央行會議前匯市波動升高",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6694658",
+      "published_at": "2026-12-16T05:00:00+08:00",
+      "published_at_taipei": "2026-12-16T05:00:00+08:00",
+      "source_timezone": "Asia/Taipei (UTC+8)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "外匯／央行政策",
+      "summary": "美元指數盤中突破106並創2025年3月以來新高，美元兌日圓一度觸及162心理關卡；Fed偏鷹與避險需求支撐美元。Stage2收盤美元指數105.72、美元／日圓161.78，顯示盤中高點與收盤值需分開判讀。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "原油跌至四個月低點，需求疑慮壓過航運風險",
+      "source": "Reuters／Investing.com Australia",
+      "url": "https://au.investing.com/news/commodities-news/oil-prices-fall-to-fourmonth-low-as-demand-worries-outweigh-shipping-threats-4835913",
+      "published_at": "2026-12-15T17:43:00Z",
+      "published_at_taipei": "2026-12-16T01:43:00+08:00",
+      "source_timezone": "Australia/Sydney (AEDT, UTC+11)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "能源／大宗商品",
+      "summary": "原油跌至四個月低點，市場對需求與供給寬鬆的疑慮壓過航運風險。Stage2 12/15收盤Brent 83.04美元、WTI 76.17美元，分別下跌2.05%與1.74%，能源類股承壓。",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "title": "加拿大TSX收低約0.5%，能源股受油價下跌拖累",
+      "source": "Investing.com Canada",
+      "url": "https://ca.investing.com/news/stock-market-news/tsx-futures-edge-up-as-gold-firms-ahead-of-us-producer-price-gauge-5014164",
+      "published_at": "2026-12-15T07:47:00-05:00",
+      "published_at_taipei": "2026-12-15T20:47:00+08:00",
+      "source_timezone": "America/Toronto (EST, UTC-5; Investing.com Canada頁面顯示時間)",
+      "checked_at": "2026-12-16T12:20:00+08:00",
+      "category": "加拿大股市／能源股",
+      "summary": "加拿大TSX指數收低約0.5%，能源股受原油下跌拖累，市場同時消化美國批發通膨數據與金價走強。這反映商品價格波動對資源型市場的傳導仍直接。",
+      "verification_status": "VERIFIED",
+      "updated_at": "2026-12-15T16:16:00-05:00",
+      "updated_at_taipei": "2026-12-16T05:16:00+08:00"
+    }
+  ],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "G20期間，美國與印度、越南簽署臨時貿易協議，墨西哥則未能取得美國關稅緩解；印度與歐盟的投資保障協定也因稅務及仲裁條款分歧而延後。這些事件顯示全球貿易協議正在加速重組，但協議名稱與政治宣示不等於關稅條件已正式落地，企業仍須等待執行文本。",
+        "AI治理與科技供應鏈同時出現政策分歧：美國反對建立全球統一AI監督架構，但保留與中國討論安全護欄的空間；Nvidia則暫停向中國客戶出貨符合美國出口規範的AI晶片。政策重點已從單一關稅延伸至晶片合規、模型治理及跨境供應鏈，可能增加科技企業的區域化成本。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜G20期間巴西、加拿大、墨西哥合作框架（僅採原始發布內容）",
+          "url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-g20-trade-truce-nears-expiry-5086557",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T02:05:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜美印、越南臨時貿易協議",
+          "url": "https://ca.investing.com/news/economy-news/trump-signs-interim-trade-deals-with-india-and-vietnam-at-g20-summit-5013314",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T00:14:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜印度與歐盟投資保障協定未能完成",
+          "url": "https://www.reuters.com/world/india/india-eu-fail-conclude-investment-pact-coincide-with-trade-deal-2026-12-15/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T13:21:49Z",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜美國AI治理立場",
+          "url": "https://www.investing.com/news/world-news/trump-tells-world-leadersus-rejectsoverregulation-ofai-5087946",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T11:35:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "聯準會12月會議後的目標區間為4.00%至4.25%，SEP中位數顯示2027年底政策利率4.6%；Williams最新談話進一步指出，若通膨回落慢於預期，2027年仍可能需要緊縮。FedWatch顯示1月升息25bp機率85.8%，較一週前70.0%上升，市場已將政策風險提前反映至短端利率與高估值資產折現率。",
+        "AI產業的需求與投資回報正在分化。Oracle雲端業務高速成長，股價大幅反彈，但合約積壓與自由現金流仍須持續檢驗；Jefferies與J.P. Morgan下修2027年標普目標，Nvidia暫停中國出貨則增加出口合規不確定性。AI資本支出仍是長期成長來源，但市場評價已由單純訂單成長轉向現金流、融資成本及區域合規。"
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve｜12月SEP與政策利率中位數",
+          "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜Williams談2027年政策路徑",
+          "url": "https://www.investing.com/news/economy-news/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely-5088058",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T13:16:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "CME｜FedWatch 2027/1/27會議機率快照",
+          "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T04:25:00+08:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜Oracle雲端成長與AI現金流",
+          "url": "https://www.investing.com/news/stock-market-news/oracle-rises-as-cloud-growth-eases-funding-worries-but-ai-fears-linger-5087678",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T09:10:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "Reuters｜Nvidia暫停中國出貨",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-rules-reuters-5086417",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T00:23:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "美國11月PPI月減0.1%、年增5.7%，表面上有助緩和上游價格壓力；但服務價格月增0.5%，扣除食品、能源及貿易服務的核心指標月增0.4%、年增4.9%，說明服務端成本仍具黏性。這與Williams偏鷹談話及FedWatch升息機率上升相互呼應，市場不能只以單月總體PPI回落判定通膨風險解除。",
+        "英國失業率降至4.7%，薪資增速放緩，但ONS提醒薪資資料流問題可能低估約0.2個百分點；歐元區ZEW預期指數則年末回落，德國與歐元區現況指標仍偏弱。接下來BoE、ECB及BOJ決策將檢驗主要經濟體對通膨與成長的不同取捨，Micron、Nike等財報則提供企業需求與AI資本支出的新訊號。"
+      ],
+      "sources": [
+        {
+          "label": "BLS｜2026年11月PPI",
+          "url": "https://www.bls.gov/news.release/ppi.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T08:30:00-05:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "ONS｜英國12月勞動市場報告",
+          "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T07:00:00Z",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        },
+        {
+          "label": "ZEW｜12月經濟景氣預期",
+          "url": "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
+          "status": "VERIFIED",
+          "published_at": "2026-12-15T11:05:00+01:00",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股主要指數普遍收跌，道瓊跌1.24%、標普500跌0.61%、那斯達克跌0.21%、羅素2000跌0.96%，只有費城半導體指數逆勢上漲0.87%。標普11大產業ETF全數收低，能源與材料跌幅最大，代表賣壓並非只集中於大型科技；亞洲以台灣與韓國跌幅較深，歐洲主要指數也同步走弱。",
+        "美債殖利率曲線前端回落較多：2年期降5.5bp至4.681%，10年期降2.4bp至4.835%，30年期降0.7bp至5.235%，10年減2年利差約15.4bp。VIX回落0.98%至24.37，但MOVE上升5.44%至92.60，Fear & Greed為22、處於Extreme Fear；股市波動略緩不代表利率市場風險同步消退。"
+      ],
+      "sources": []
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境仍是選擇性風險趨避：在11大產業ETF全數收低、羅素2000落後且MOVE上升的環境下，不宜把半導體單日反彈視為全面風險偏好回升。觀察重點應放在市場廣度是否改善、長端殖利率是否停止上行，以及AI雲端營收能否轉化為自由現金流。",
+        "偏多確認條件：SOX維持相對強勢，同時羅素2000、等權指數與更多產業ETF止跌回升；MOVE回落，FedWatch升息機率不再上修，企業財報持續證明AI資本支出有可持續的營收與現金流回報。",
+        "偏空風險情境：核心服務通膨持續偏黏、Fed官員維持鷹派、長端殖利率與MOVE再升，並伴隨油價反彈或出口限制擴大；此時高估值與高資本支出企業的折現率及融資壓力可能同時增加，應優先檢視槓桿、現金流與持倉集中度。"
+      ],
+      "sources": [
+        {
+          "label": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+          "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+          "status": "VERIFIED",
+          "published_at": "2026-11-20",
+          "checked_at": "2026-12-16T12:20:00+08:00"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-16T12:20:00+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "domains": [
+      {
+        "domain": "us_policy",
+        "status": "EVENT",
+        "summary": "美國在G20反對建立全球統一AI監督架構，並與印度、越南簽署臨時貿易協議；協議細節及最終關稅仍待確認。",
+        "note": "政策宣示與臨時協議尚未等同完整法規或最終關稅安排。"
+      },
+      {
+        "domain": "us_china",
+        "status": "EVENT",
+        "summary": "Nvidia暫停向中國客戶出貨符合美國出口規範的AI晶片；美中仍面臨科技合規與AI治理分歧。",
+        "note": "目前證據支持企業暫停出貨與合規審查，不應寫成美國政府新發布全面禁令。"
+      },
+      {
+        "domain": "geopolitics",
+        "status": "WATCH",
+        "summary": "G20期間主要經濟體在貿易、AI治理及對外政策上出現分歧，部分國家另行建立區域合作框架。",
+        "note": "未確認本窗口內出現足以立即改變全球資產配置的重大軍事升級；聚焦貿易與科技政策傳導。"
+      },
+      {
+        "domain": "trade_sanctions",
+        "status": "EVENT",
+        "summary": "美印、越南臨時貿易協議已宣布；墨西哥未能取得美國關稅緩解；印度與歐盟的投資保障協定仍卡在稅務及仲裁條款。",
+        "note": "各項協議仍待正式文本與落地細節，不將政治宣示視為關稅已全面調整。"
+      },
+      {
+        "domain": "major_economies",
+        "status": "EVENT",
+        "summary": "美國PPI與Fed官員談話偏向利率風險，英國勞動市場數據呈現混合訊號，ZEW顯示歐洲景氣預期回落；主要央行決策集中於本週。",
+        "note": "英國薪資統計有約0.2個百分點低估風險，需保留解讀彈性。"
+      },
+      {
+        "domain": "energy_resources",
+        "status": "EVENT",
+        "summary": "油價跌至四個月低點，需求疑慮壓過航運風險；G20另有關鍵礦物合作倡議，供應鏈安全仍是政策焦點。",
+        "note": "本窗口未確認原油實際供應中斷，油價走弱主要反映需求及供需平衡疑慮。"
+      }
+    ],
+    "findings": [
+      {
+        "title": "Fed與美國通膨政策路徑",
+        "domain": "us_policy",
+        "classification": "policy_guidance",
+        "source_url": "https://www.investing.com/news/economy-news/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely-5088058",
+        "published_at": "2026-12-15T13:16:00-05:00",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "若市場持續提高2027年升息預期，短端利率與高估值資產折現率將承壓；PPI服務價格仍偏黏，使政策寬鬆空間受限。"
+      },
+      {
+        "title": "Nvidia暫停對中國出貨符合美國規範的AI晶片",
+        "domain": "us_china",
+        "classification": "corporate_compliance_action",
+        "source_url": "https://www.investing.com/news/stock-market-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-rules-reuters-5086417",
+        "published_at": "2026-12-15T00:23:00-05:00",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "晶片供應鏈合規與中國需求不確定性提高，可能影響AI硬體銷售組合及區域化部署成本；目前不等同新的全面出口禁令。"
+      },
+      {
+        "title": "G20區域合作框架與貿易政策分歧",
+        "domain": "geopolitics",
+        "classification": "regional_cooperation_framework",
+        "source_url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-g20-trade-truce-nears-expiry-5086557",
+        "published_at": "2026-12-15T02:05:00-05:00",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "若區域夥伴在關鍵礦物、糧食與貿易上建立替代合作，供應鏈可能逐步降低對單一市場的依賴；正式執行仍待後續文本。"
+      },
+      {
+        "title": "美印、越南臨時貿易協議與墨西哥未取得關稅緩解",
+        "domain": "trade_sanctions",
+        "classification": "interim_trade_agreement",
+        "source_url": "https://ca.investing.com/news/economy-news/trump-signs-interim-trade-deals-with-india-and-vietnam-at-g20-summit-5013314",
+        "published_at": "2026-12-15T00:14:00-05:00",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "協議可能改變部分製造、航空及服務業採購路徑，但在關稅稅率、原產地規則與實施時間明確前，不宜高估短期供應鏈轉移幅度。"
+      },
+      {
+        "title": "印度與歐盟投資保障協定未能如期完成",
+        "domain": "trade_sanctions",
+        "classification": "investment_treaty_negotiation_delay",
+        "source_url": "https://www.reuters.com/world/india/india-eu-fail-conclude-investment-pact-coincide-with-trade-deal-2026-12-15/",
+        "published_at": "2026-12-15T13:21:49Z",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "投資人稅務救濟及仲裁程序仍有分歧，可能影響歐洲企業在印度新增投資的風險評估；此事與FTA本身分開。"
+      },
+      {
+        "title": "原油跌至四個月低點",
+        "domain": "energy_resources",
+        "classification": "commodity_price_and_demand_signal",
+        "source_url": "https://au.investing.com/news/commodities-news/oil-prices-fall-to-fourmonth-low-as-demand-worries-outweigh-shipping-threats-4835913",
+        "published_at": "2026-12-15T17:43:00Z",
+        "checked_at": "2026-12-16T12:20:00+08:00",
+        "transmission": "油價走弱有助緩和能源通膨，但若反映終端需求轉弱，亦可能對能源股、資源出口國及週期企業獲利形成壓力。"
+      }
+    ],
+    "no_material_change_note": "本窗口未確認新的全面制裁措施或原油供應中斷；G20貿易與AI治理宣示仍待正式文本及執行細節，不能視為全面解除關稅或新監管規則已生效。"
+  },
+  "core_observation": {
+    "heading": "今日核心觀察",
+    "points": [
+      {
+        "title": "市場廣度與半導體背離",
+        "label": "半導體強勢能否擴散",
+        "signal": "SOX上漲0.87%，但道瓊、標普、那斯達克、羅素2000下跌，標普11大產業ETF全數收低。",
+        "confirm": "若羅素2000、等權指數及更多產業ETF同步止跌，才能確認半導體反彈擴散至整體市場。",
+        "invalidation": "若SOX維持強勢但多數產業及小型股持續落後，指數仍屬狹窄輪動。"
+      },
+      {
+        "title": "利率與通膨",
+        "label": "1月升息預期是否續升",
+        "signal": "FedWatch 1月升息機率85.8%，高於一週前70%；核心服務PPI仍月增0.4%。",
+        "confirm": "若Fed官員持續偏鷹、核心服務價格未降溫且2年期殖利率重新上行，利率壓力將延續。",
+        "invalidation": "若後續通膨數據回落、FedWatch升息機率下修且短端殖利率續降，政策再定價才可能緩和。"
+      },
+      {
+        "title": "AI資本支出與合規",
+        "label": "營收成長能否轉為現金流",
+        "signal": "Oracle雲端成長強，但現金流與合約積壓仍需驗證；Nvidia中國出貨暫停顯示合規風險升高。",
+        "confirm": "若雲端營收、訂單與自由現金流同步改善，且出口合規限制未再擴大，AI資本支出回報才更具可持續性。",
+        "invalidation": "若現金流持續惡化、訂單成長放緩或出口限制擴大，AI基礎設施估值可能再調整。"
+      },
+      {
+        "title": "跨資產風險訊號",
+        "label": "債券波動是否傳導至股市",
+        "signal": "VIX回落但MOVE上升5.44%，Fear & Greed為22極度恐懼；油價下跌、貴金屬走高。",
+        "confirm": "若MOVE回落、VIX與市場廣度同步改善，才可視為風險情緒修復。",
+        "invalidation": "若MOVE續升、長端殖利率再上行且股市廣度惡化，風險可能重新擴散。"
+      }
+    ],
+    "text": "今日最重要的不是單一指數跌幅，而是市場廣度、利率再定價與AI投資回報三者同時出現分歧。"
+  },
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "目前屬於廣度偏弱、利率政策不確定性升高的風險趨避盤；半導體與貴金屬相對抗跌，但尚未形成全面風險偏好回升。",
+    "points": [
+      {
+        "label": "市場廣度",
+        "text": "標普11大產業ETF全數收低，羅素2000跌幅大於標普；觀察小型股及等權指數能否止跌，避免將SOX單日反彈解讀成全面多頭。"
+      },
+      {
+        "label": "Fed與利率",
+        "text": "FedWatch顯示1月升息25bp機率85.8%，2年期殖利率雖回落，MOVE仍升至92.60；追蹤後續通膨與Fed官員談話是否讓升息預期續升。"
+      },
+      {
+        "label": "AI投資回報",
+        "text": "Oracle雲端成長強勁但現金流仍承壓，Nvidia中國出貨暫停；觀察雲端訂單能否轉成自由現金流，以及出口合規是否限制供應。"
+      },
+      {
+        "label": "央行決策",
+        "text": "英國、歐元區與日本央行決策集中於本週；英國薪資數據有低估風險，ZEW顯示歐洲景氣預期轉弱，需觀察政策指引差異。"
+      },
+      {
+        "label": "能源與避險",
+        "text": "油價跌至四個月低點而黃金、白銀走高；若油價續弱但MOVE與貴金屬維持強勢，需區分需求放緩與避險需求兩種訊號。"
+      }
+    ]
+  },
+  "key_levels": [
+    {
+      "label": "標普500指數",
+      "value": "6,942.08",
+      "type": "last_close_reference",
+      "note": "12/15收盤參考值；非技術支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/us-spx-500-historical-data"
+    },
+    {
+      "label": "費城半導體指數",
+      "value": "8,963.10",
+      "type": "last_close_reference",
+      "note": "12/15收盤參考值；用於觀察半導體相對強弱，不是技術支撐或壓力位。",
+      "source_url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+    },
+    {
+      "label": "10年期美債殖利率",
+      "value": "4.835%",
+      "type": "last_close_reference",
+      "note": "12/15收盤參考值；長端利率仍高於4.8%。",
+      "source_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+    },
+    {
+      "label": "MOVE",
+      "value": "92.60",
+      "type": "last_close_reference",
+      "note": "12/15收盤參考值；債券市場波動指標，非價格支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/ice-bofaml-move-historical-data"
+    }
+  ],
+  "market_comments": {
+    "global_markets": [
+      "美股主要指數普遍收跌，道瓊跌1.24%、標普500跌0.61%、那斯達克跌0.21%、羅素2000跌0.96%；費城半導體指數逆勢上漲0.87%，呈現大型科技與半導體相對抗跌、但市場廣度不足。",
+      "亞洲市場普遍走弱，台灣加權與韓國KOSPI跌幅較深；歐洲FTSE、DAX、CAC及STOXX Europe 600同步收低，顯示風險趨避並非只發生在美股。",
+      "標普11大產業ETF全數收低，能源、材料與工業跌幅較大；REIT與公用事業相對抗跌，但仍未轉為上漲，防禦輪動尚不完整。"
+    ],
+    "sectors": "11大產業ETF全數收低；能源XLE跌2.30%、材料XLB跌2.21%、工業XLI跌1.81%、金融XLF跌1.58%，REIT XLRE僅跌0.05%、公用事業XLU跌0.59%，顯示週期與商品相關產業賣壓較重。",
+    "bonds": "2年期美債殖利率降至4.681%（-5.5bp），10年期降至4.835%（-2.4bp），30年期降至5.235%（-0.7bp）；短端降幅較大，10年減2年利差約15.4bp，長端仍維持高檔。",
+    "commodities": "Brent收在83.04美元、下跌2.05%；WTI收在76.17美元、下跌1.74%。黃金上漲1.29%至3,723.50美元，白銀上漲2.16%至42.725美元，呈現能源需求疑慮與貴金屬避險需求並存。",
+    "fx": "美元指數收在105.72、下跌0.19%，但盤中曾突破106；美元／日圓收在161.78，日圓仍接近162心理關卡。美元／新台幣收在33.098，歐元／美元1.0771、英鎊／美元1.2848，主要央行決策前匯市波動升高。",
+    "risk": "VIX收在24.37、下跌0.98%，但MOVE升至92.60、上漲5.44%；Fear & Greed為22、處於Extreme Fear。股市波動略緩而債券波動升高，市場風險並未全面消退。",
+    "earnings_calendar_note": "12/16行事曆列有Jabil、Toro及Lennar財報；12/17關注Accenture、Cintas、FactSet、General Mills、Micron及Nike。Stage3仍將ORCL 12/14事件標示為upcoming，但Oracle已公布Q2 FY2027結果；Stage4僅標示此差異，不回寫Stage3。",
+    "energy": "油價跌至四個月低點，市場對需求及供給寬鬆的疑慮壓過航運風險；能源ETF XLE跌幅居前，能源股與資源型市場對油價下行較敏感。",
+    "metals": "黃金與白銀同步上漲，與油價走弱形成分化；貴金屬相對強勢可能反映避險需求及市場對利率、政策風險的重新評估。"
+  },
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "news_cutoff_taipei": "2026-12-16T05:25:00+08:00",
+  "news_window_taipei": "2026-12-15T12:00:00+08:00/2026-12-16T05:25:00+08:00"
+}
