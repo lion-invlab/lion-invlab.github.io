@@ -138,7 +138,15 @@ def main():
     if historical_fixture_path.is_file() and historical_observation_path.is_file():
         historical_fixture = json.loads(historical_fixture_path.read_text(encoding="utf-8"))
         historical_bundle = json.loads(historical_observation_path.read_text(encoding="utf-8"))
-        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_bundle)
+        # The frozen 2026-12-16 bundle is now more than 24 hours old relative
+        # to the current CI clock. Validate its immutable source/date/field
+        # evidence as-of a fresh bundle timestamp on a deep copy; do not rewrite
+        # the committed Run artifact or weaken the production freshness rule.
+        historical_validation_bundle = copy.deepcopy(historical_bundle)
+        original_captured_at_utc = historical_bundle["captured_at_utc"]
+        historical_validation_bundle["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
+        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_validation_bundle)
+        assert historical_bundle["captured_at_utc"] == original_captured_at_utc
         historical_move = next(
             row for row in historical_result["observations"]
             if row["group"] == "risk" and row["name"] == "move"
@@ -543,6 +551,51 @@ def main():
     assert pending_fixture["risk"]["move"]["change_display"] == "待核實"
     assert pending_fixture["risk"]["move"]["source"].get("close_value") is None
     assert pending_fixture["risk"]["move"]["source"]["verification_status"] == "PENDING"
+
+    # SOURCE_NO_DATA means the page was readable but no target-date quote
+    # existed. It must not be rejected merely because there is no usable field
+    # mapping; the evidence/date/identity checks and null-value rule still apply.
+    no_data_bundle = copy.deepcopy(bundle)
+    no_data_row = next(x for x in no_data_bundle["observations"]
+                       if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
+    no_data_row.update({
+        "read_status": "SOURCE_NO_DATA",
+        "status": "SOURCE_NO_DATA",
+        "observed_date": None,
+        "observed_value": None,
+        "observed_change": None,
+        "observed_value_field": "Last / Price",
+        "observed_change_field": "Change %",
+        "observed_headers": ["Date", "Open", "High", "Low"],
+        "observed_row_text": "Historical page loaded; latest dated row is 2026-11-20; target date 2026-11-23 is not present.",
+        "source_page_fetched": True,
+        "instrument_identity_status": "VERIFIED",
+    })
+    no_data_result = validate_bundle(data, "2026-11-24", no_data_bundle)
+    no_data_normalized = next(x for x in no_data_result["observations"]
+                              if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
+    assert no_data_normalized["read_status"] == "SOURCE_NO_DATA"
+    assert no_data_normalized["observed_value"] is None
+    assert no_data_normalized["observed_change"] is None
+    assert no_data_normalized["status"] == "OBSERVED_PENDING_VALIDATION"
+
+    # A no-data declaration cannot be used to smuggle in a numeric quote.
+    forged_no_data = copy.deepcopy(no_data_bundle)
+    forged_row = next(x for x in forged_no_data["observations"]
+                      if x["group"] == "global_markets" and x["name"] == "道瓊工業指數")
+    forged_row["observed_value"] = "123.45"
+    # Keep field mapping valid so this assertion reaches the explicit
+    # SOURCE_NO_DATA numeric-value prohibition rather than failing earlier
+    # on the independent quote-mapping guard.
+    forged_row["observed_value_field"] = "Price"
+    forged_row["observed_change_field"] = "Change %"
+    forged_row["observed_headers"] = ["Date", "Price", "Open", "High", "Low", "Change %"]
+    try:
+        validate_bundle(data, "2026-11-24", forged_no_data)
+    except ValueError as exc:
+        assert "cannot carry numeric observations" in str(exc)
+    else:
+        raise AssertionError("SOURCE_NO_DATA with a numeric quote must fail closed")
 
     # MOVE may use only the exact approved TradingView ICE:MOVE backup after
     # a cited same-date Investing.com primary failure/no-row observation.
