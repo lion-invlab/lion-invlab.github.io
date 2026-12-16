@@ -666,6 +666,7 @@ jobs:
           OBSERVATION_PATH="$RUN_DIR/market-history-web-observations.json"
           FOUND=false
           # 2026-12-16 recovery: idempotent worker wakes have a 75-minute acceptance window.
+          # 2026-12-16 recovery follow-up: dispatcher output contract is validated in the same PR.
           for attempt in $(seq 1 150); do
             git fetch origin main
             git merge --ff-only origin/main
