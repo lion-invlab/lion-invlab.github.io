@@ -31,7 +31,7 @@ def is_move_after_hours_quote(raw: dict, group: str, name: str) -> bool:
         and raw.get("source_type") == "TRADINGVIEW_HISTORICAL_PAGE"
         and raw.get("read_status") == "PAGE_CONTENT_READ_SUCCESS"
         and raw.get("quote_basis") == "LATEST_NON_SESSION_QUOTE_AS_CLOSE"
-        and raw.get("market_session_status") == "NON_SESSION"
+        and raw.get("market_session_status") in {"NON_SESSION", "NON_SESSION_AFTER_US_CLOSE"}
         and raw.get("observed_value") is not None
         and raw.get("observed_change") is not None
         and raw.get("observed_value_field") in VALUE_FIELDS
