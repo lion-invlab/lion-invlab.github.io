@@ -131,6 +131,24 @@ def main():
     data = json.loads(FIXTURE.read_text(encoding="utf-8"))
     data["risk"]["move"]["source"]["approved_backup_urls"] = ["https://www.tradingview.com/symbols/ICE-MOVE/"]
 
+    # Read-only regression against the exact 2026-12-16 submitted Observation that
+    # exposed the production failure. Never rewrite either historical Run artifact.
+    historical_run = Path("production/runs/TAC-2026-12-16-49647276645")
+    historical_fixture_path = historical_run / "stage1-fixture.json"
+    historical_observation_path = historical_run / "market-history-web-observations.json"
+    if historical_fixture_path.is_file() and historical_observation_path.is_file():
+        historical_fixture = json.loads(historical_fixture_path.read_text(encoding="utf-8"))
+        historical_bundle = json.loads(historical_observation_path.read_text(encoding="utf-8"))
+        historical_result = validate_bundle(historical_fixture, "2026-12-16", historical_bundle)
+        historical_move = next(
+            row for row in historical_result["observations"]
+            if row["group"] == "risk" and row["name"] == "move"
+        )
+        assert historical_move["source_type"] == "TRADINGVIEW_HISTORICAL_PAGE"
+        assert historical_move["source_role"] == "BACKUP_1"
+        assert historical_move["market_session_status"] == "NON_SESSION_AFTER_US_CLOSE"
+        assert historical_move["status"] == "VERIFIED"
+
     # Investing.com HK's native Traditional Chinese historical table headers
     # must be accepted as screenshot field labels, including the clipped-width
     # single-character High/Low columns shown in mobile captures.
@@ -596,6 +614,50 @@ def main():
             "web_reader_ref": "TRADINGVIEW_MOVE_AFTER_HOURS_TEST",
         }],
     })
+    # Both documented non-session labels are valid; in-session and unknown labels
+    # must not bypass the dated-row requirement for an undated latest quote.
+    for valid_session_status in ("NON_SESSION", "NON_SESSION_AFTER_US_CLOSE"):
+        accepted_bundle = copy.deepcopy(undated_tv_bundle)
+        accepted_move = next(x for x in accepted_bundle["observations"]
+                             if x["group"] == "risk" and x["name"] == "move")
+        accepted_move["market_session_status"] = valid_session_status
+        accepted_result = validate_bundle(blank_data, "2026-11-24", accepted_bundle)
+        accepted_move_result = next(x for x in accepted_result["observations"]
+                                    if x["group"] == "risk" and x["name"] == "move")
+        assert accepted_move_result["status"] == "VERIFIED"
+        assert accepted_move_result["observed_date"] == accepted_move_result["target_date"]
+
+    for invalid_session_status in ("IN_SESSION", "SESSION", "PRE_MARKET", "UNKNOWN", None):
+        rejected_bundle = copy.deepcopy(undated_tv_bundle)
+        rejected_move = next(x for x in rejected_bundle["observations"]
+                             if x["group"] == "risk" and x["name"] == "move")
+        rejected_move["market_session_status"] = invalid_session_status
+        try:
+            validate_bundle(blank_data, "2026-11-24", rejected_bundle)
+        except ValueError as exc:
+            assert "observed date mismatch" in str(exc)
+        else:
+            raise AssertionError(
+                f"Unapproved MOVE session status was accepted: {invalid_session_status!r}"
+            )
+
+    for invalid_fields in (
+        {"quote_basis": "LIVE_INTRADAY_QUOTE"},
+        {"source_type": "INVESTING_HISTORICAL_PAGE"},
+    ):
+        rejected_bundle = copy.deepcopy(undated_tv_bundle)
+        rejected_move = next(x for x in rejected_bundle["observations"]
+                             if x["group"] == "risk" and x["name"] == "move")
+        rejected_move.update(invalid_fields)
+        try:
+            validate_bundle(blank_data, "2026-11-24", rejected_bundle)
+        except ValueError as exc:
+            assert "observed date mismatch" in str(exc)
+        else:
+            raise AssertionError(
+                f"Invalid MOVE quote/source basis was accepted: {invalid_fields}"
+            )
+
     undated_tv_result = validate_bundle(blank_data, "2026-11-24", undated_tv_bundle)
     undated_tv_normalized = next(x for x in undated_tv_result["observations"]
                                  if x["group"] == "risk" and x["name"] == "move")
