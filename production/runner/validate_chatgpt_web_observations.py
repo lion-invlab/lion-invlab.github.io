@@ -494,6 +494,18 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         }
         if method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
             obs["source_timestamp_utc"] = now_text
+        if valid and not is_move_backup:
+            is_fg_row = group == "risk" and name == "fear_greed"
+            obs["quote_basis"] = (
+                "PROVIDER_DAILY_SENTIMENT_READING" if is_fg_row else
+                "HISTORICAL_DAILY_CLOSE" if group in ("energy", "metals", "sectors") else
+                "DATED_HISTORICAL_ROW"
+            )
+            obs["market_session_status"] = "AS_OF_DATE" if is_fg_row else "CLOSED"
+            obs["observed_date_basis"] = (
+                "SOURCE_AS_OF_DATE" if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
+                "HISTORICAL_TABLE_ROW_DATE"
+            )
         if is_move_backup:
             obs.update({
                 "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
