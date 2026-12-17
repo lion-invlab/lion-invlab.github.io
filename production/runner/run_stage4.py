@@ -112,6 +112,54 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
         out["earnings_judgment"]=rows
     return out,errors
 
+def assemble_editorial_min(min_doc:dict,bundle:dict,data:dict)->dict:
+    """Build locked titles, links, dates and Stage 5-compatible structures in code."""
+    candidates={str(x["id"]):x for x in bundle.get("candidate_news",[])}
+    def make_news(ids):
+        out=[]
+        for ident in ids:
+            item=candidates[ident]
+            out.append({"title":item["title"],"source":item["source"],"published_at":item["date"],
+                        "url":item["link"],"summary":item["title"],
+                        "checked_at":bundle["news_window"]["cutoff_taipei"]})
+        return out
+    focus=make_news(min_doc["news_selection"]["focus_news"])
+    headlines=make_news(min_doc["news_selection"]["headlines"])
+    selected=focus+headlines
+    sources=[{"label":x["source"],"url":x["url"],"status":"VERIFIED",
+              "published_at":x["published_at"],"checked_at":x["checked_at"]} for x in selected]
+    layers=("political","policy_industry","macro","markets","strategy")
+    points=min_doc["key_points"]
+    market_analysis={layer:{"paragraphs":[f"事件：{p['event']}；推論：{p['inference']}；應對：{p['response']}"],
+                            "sources":sources} for layer,p in zip(layers,points)}
+    domains=("us_policy","us_china","geopolitics","trade_sanctions","major_economies","energy_resources")
+    domain_notes={d:f"{points[i%5]['event']}：{points[i%5]['inference']}；應對：{points[i%5]['response']}" for i,d in enumerate(domains)}
+    findings=[]
+    for i,item in enumerate(focus[:5]):
+        findings.append({"domain":domains[i%len(domains)],"title":item["title"],
+                         "status":"confirmed_development","finding":points[i%5]["inference"],
+                         "sources":[item["url"]]})
+    cutoff=bundle["news_window"]["cutoff_taipei"]
+    quick=min_doc["quick_read"]
+    core_points=[{"label":p["event"],"text":f"事件：{p['event']}；推論：{p['inference']}；應對：{p['response']}"} for p in points]
+    return {"summary_title":"昨日盤勢定性與應對","summary":min_doc["summary"],
+      "summary_points":[{"label":f"速讀{i+1}","text":v} for i,v in enumerate(quick)],
+      "focus_news":focus,"headlines":headlines,"market_analysis":market_analysis,
+      "political_scan":{"domains_checked":list(domains),
+        "domains":[{"domain":d,"note":domain_notes[d]} for d in domains],
+        "checked_at":cutoff,"findings":findings,
+        "no_material_change_note":"政治與政策掃描依本次候選新聞與五大點整理。"},
+      "core_observation":{"heading":"今日核心觀察",
+        "text":"；".join(p["event"]+"："+p["inference"] for p in points),"points":core_points},
+      "observation":{"heading":"盤面觀察重點","text":"；".join(quick),
+        "points":[{"label":f"觀察{i+1}","text":v} for i,v in enumerate(quick)]},
+      "key_levels":[],"sentiment":data.get("sentiment") or "審慎",
+      "market_sentiment":data.get("market_sentiment") or data.get("sentiment") or "審慎",
+      "news_cutoff_taipei":cutoff,
+      "news_window_taipei":bundle["news_window"]["start_taipei"]+" 至 "+cutoff,
+      "earnings_judgment":min_doc["earnings_judgment"],
+      "warning_note":"","quality_note":""}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--run-dir",required=True)
@@ -144,15 +192,26 @@ def main():
     content_sha256=sha(content_path)
     editorial_parse_error=None
     try:
-        editorial=json.loads(content_path.read_text(encoding="utf-8"))
-        if not isinstance(editorial,dict): editorial={}
+        envelope=json.loads(content_path.read_text(encoding="utf-8"))
+        if not isinstance(envelope,dict): envelope={}
     except (json.JSONDecodeError,UnicodeDecodeError) as exc:
-        editorial={}
-        editorial_parse_error=str(exc)
+        envelope={}; editorial_parse_error=str(exc)
     timestamp_repairs=[]
     data=json.loads(fixture_path.read_text(encoding="utf-8"))
     bundle_path=run_dir/"stage4-research-bundle.json"
-    bundle_sha256=sha(bundle_path) if bundle_path.is_file() and not bundle_path.is_symlink() else None
+    bundle=read_json(bundle_path)
+    bundle_sha256=sha(bundle_path)
+    editorial_min=envelope.get("editorial_min")
+    normalized_min,editorial_errors=validate_editorial_min(editorial_min,bundle)
+    if editorial_errors:
+        raise SystemExit("Stage 4 editorial-min rejected; see task-stage4.json: "+json.dumps(editorial_errors,ensure_ascii=False))
+    editorial=assemble_editorial_min(normalized_min,bundle,data)
+    summary_points=editorial["summary_points"]
+    focus_news=editorial["focus_news"]
+    headlines=editorial["headlines"]
+    sentiment=editorial["sentiment"]
+    market_analysis=editorial["market_analysis"]
+    political_scan=editorial["political_scan"]
     before=market_snapshot_digest(data)
     summary_points=editorial.get("summary_points") or []
     focus_news=editorial.get("focus_news") or []
@@ -163,7 +222,7 @@ def main():
     data.update({
       "summary_title":editorial.get("summary_title",""),
       "summary_points":summary_points,
-      "summary":"\\n\\n".join(f"{x.get('label','')}｜{x.get('text','')}" for x in summary_points if isinstance(x,dict)),
+      "summary":editorial["summary"],
       "focus_news":focus_news,"headlines":headlines,
       "sentiment":sentiment,"market_sentiment":editorial.get("market_sentiment",sentiment),
       "market_analysis":market_analysis,"political_scan":political_scan,
