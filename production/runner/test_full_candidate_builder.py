@@ -249,6 +249,85 @@ if not absence_match or json.loads(absence_match.group(1)).get("review_ready") i
     raise SystemExit("Stage 4 absence fixture: valid downgraded candidate did not pass Builder readiness")
 outputs.append(str(absence_output.relative_to(ROOT)))
 
+
+# Monday counterpart: the previous-week earnings cards must also disappear,
+# while the previous-week economic calendar remains visible.
+monday_absence_report_date = "2026-11-23"
+monday_absence_trading_date = "2026-11-20"
+monday_absence_run_id = "TAC-2026-11-23-ABSENCE-FIXTURE"
+monday_absence_context = {
+    "run_id": monday_absence_run_id,
+    "report_date": monday_absence_report_date,
+    "trading_date": monday_absence_trading_date,
+}
+monday_absence_receipt = {
+    "schema_version": "1.0",
+    "status": "SKIPPED_DEADLINE",
+    "error_code": "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",
+    "absence_reason": "Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline.",
+    "deadline": "06:45 Asia/Taipei",
+    "declared_at_taipei": "2026-11-23T06:45:00+08:00",
+    **monday_absence_context,
+}
+monday_absence_data = json.loads((ROOT / "production/testdata/report-data-2026-11-23.json").read_text(encoding="utf-8"))
+monday_absence_data["run_id"] = monday_absence_run_id
+monday_absence_data["report_date"] = monday_absence_report_date
+monday_absence_data["trading_date"] = monday_absence_trading_date
+apply_stage4_absence_payload(monday_absence_data, monday_absence_receipt, monday_absence_context)
+monday_absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
+monday_absence_data["review_ready_blockers"] = []
+monday_absence_fixture = FIXTURES / "report-data-2026-11-23-absence-candidate.json"
+monday_absence_fixture.write_text(json.dumps(monday_absence_data, ensure_ascii=False, indent=2), encoding="utf-8")
+monday_absence_output = OUT / "2026-11-23-absence-candidate.html"
+monday_absence_master_sha = manifest["templates"]["monday"]["blob_sha"]
+subprocess.run([
+    sys.executable,
+    str(RUNNER / "build_review_html.py"),
+    "--data", str(monday_absence_fixture.relative_to(ROOT)),
+    "--output", str(monday_absence_output.relative_to(ROOT)),
+    "--expected-master-sha", monday_absence_master_sha,
+    "--candidate-test-output",
+], cwd=ROOT, env=test_env, check=True)
+monday_absence_html = monday_absence_output.read_text(encoding="utf-8")
+monday_absence_soup = BeautifulSoup(monday_absence_html, "html.parser")
+monday_absence_marker = monday_absence_data["editorial_absence"]["display_text"]
+banner = monday_absence_soup.select_one(".top-warning .editorial-absence-banner")
+if monday_absence_soup.html.get("data-editorial-absence") != "ABSENT_DEADLINE" or banner is None:
+    raise SystemExit("Monday Stage 4 absence fixture: root mode or prominent warning missing")
+if monday_absence_marker not in banner.get_text(" ", strip=True) or monday_absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True):
+    raise SystemExit("Monday Stage 4 absence fixture: top warning missing exact marker/error_code")
+for selector in ("#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"):
+    node = monday_absence_soup.select_one(selector)
+    if node is None or not node.has_attr("hidden"):
+        raise SystemExit(f"Monday Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+for selector in ("#global-markets", "#calendar", "#last-week-calendar", "#market-analysis"):
+    node = monday_absence_soup.select_one(selector)
+    if node is None or node.has_attr("hidden"):
+        raise SystemExit(f"Monday Stage 4 absence fixture: market/calendar section missing or hidden: {selector}")
+for key in ("political", "policy_industry", "macro", "markets", "strategy"):
+    node = monday_absence_soup.select_one(f'#market-analysis [data-analysis-layer="{key}"] [data-analysis-content="{key}"]')
+    if node is None or monday_absence_marker not in node.get_text(" ", strip=True):
+        raise SystemExit(f"Monday Stage 4 absence fixture: analysis layer {key} is blank or lacks absence marker")
+monday_summary = monday_absence_soup.select_one("#overview > section.grid.two > article.card.bluf")
+if monday_summary is None or monday_absence_marker not in monday_summary.get_text(" ", strip=True):
+    raise SystemExit("Monday Stage 4 absence fixture: summary card missing absence marker")
+monday_sentiment = monday_absence_soup.select_one("#sentiment")
+if monday_sentiment is None or monday_absence_marker not in monday_sentiment.get_text(" ", strip=True):
+    raise SystemExit("Monday Stage 4 absence fixture: sentiment area missing absence marker")
+monday_core = monday_absence_soup.select_one(".today-focus .focus-panel.focus-core .callout")
+if monday_core is None or "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" not in monday_core.get_text(" ", strip=True) or "交付說明" not in monday_core.get_text(" ", strip=True):
+    raise SystemExit("Monday Stage 4 absence fixture: core disclosure missing the absence reason or delivery-scope marker")
+monday_provenance_comment = next(
+    (str(x) for x in monday_absence_soup.find_all(string=lambda x: isinstance(x, Comment) and "TAC_BUILD_PROVENANCE" in str(x))),
+    None,
+)
+if not monday_provenance_comment:
+    raise SystemExit("Monday Stage 4 absence fixture: Builder provenance missing")
+monday_absence_match = re.search(r"TAC_BUILD_PROVENANCE\s+(\{.*\})", monday_provenance_comment, re.S)
+if not monday_absence_match or json.loads(monday_absence_match.group(1)).get("review_ready") is not True:
+    raise SystemExit("Monday Stage 4 absence fixture: valid downgraded candidate did not pass Builder readiness")
+outputs.append(str(monday_absence_output.relative_to(ROOT)))
+
 print(json.dumps({
     "status": "PASS",
     "mode": "candidate-validation-only",
