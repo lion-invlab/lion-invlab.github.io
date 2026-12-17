@@ -54,6 +54,7 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 const contentFindings = [];
 const oneRunCoreObservationPartial = reportPath.includes("production/runs/TAC-2026-12-04-47199111972/review.html");
+const absenceMode = /data-editorial-absence=["']ABSENT_DEADLINE["']/i.test(reportHtml);
 const snapshots = {};
 const fontAudits = [];
 async function load(page, file) {
@@ -186,7 +187,7 @@ try {
     // Special-focus sections are optional on ordinary report days; when present, validate them.
     if (specialAudit.exists && (!specialAudit.beforeSummary || specialAudit.width > v.width || specialAudit.right > v.width)) failures.push(`${v.name}: CPI special focus placement/overflow invalid`);
     if (specialAudit.exists && !["0.4%", "0.3%", "未公布", "Waller"].every(x => specialAudit.text.includes(x))) failures.push(`${v.name}: CPI special focus missing key data/analysis`);
-    const focusAudit = await reportPage.evaluate(({ reportDate, oneRunCoreObservationPartial }) => {
+    const focusAudit = await reportPage.evaluate(({ reportDate, oneRunCoreObservationPartial, absenceMode }) => {
       const levelsPanel = document.querySelector("#view .focus-levels");
       const levelsText = levelsPanel?.textContent || "";
       // Missing OHLC is a valid disclosed state: never require fabricated or stale pivot levels.
@@ -224,7 +225,14 @@ try {
           // Tue-Fri uses the weekday mother: one lead observation plus four
           // labeled follow-up slots, each with signal/confirmation/invalidation.
           const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
-          if (isWeekdayTemplate) {
+          if (absenceMode) {
+            const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
+            if (!text.includes("本日分析缺席：") || !text.includes("DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT")
+                || !text.includes("缺席原因") || headings.length !== 5
+                || headings.slice(1).some(x => x !== "分析缺席：")) {
+              invalid.push(item.id + ": Stage 4 absence core-observation slots do not all show the explicit absence marker");
+            }
+          } else if (isWeekdayTemplate) {
             const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
             if (!text.includes("今日核心觀察：") || headings.length !== 5 || headings.slice(1).some(x => !x.endsWith("："))) {
               const finding = item.id + ": weekday core-observation lead/four labeled slots are incomplete";
@@ -259,7 +267,7 @@ try {
         results.push({ id: item.id, checked: input.checked, visible, text_length: text.length, needles: item.needles });
       }
       return { count: results.length, results, invalid, partialFindings };
-    }, { reportDate, oneRunCoreObservationPartial });
+    }, { reportDate, oneRunCoreObservationPartial, absenceMode });
     contentFindings.push(...focusAudit.partialFindings);
     const fedPanel = reportPage.locator(".fed-live-watch");
     const fedWatchText = await fedPanel.innerText().catch(() => "");
