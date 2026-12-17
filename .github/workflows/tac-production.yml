@@ -702,11 +702,49 @@ jobs:
             git fetch origin main
             git merge --ff-only origin/main
           fi
-      - name: Stage 2 — validate and freeze 44 market indicators
+      - name: Stage 2 — validate, repair up to three rounds, then freeze
         if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
+        timeout-minutes: 100
         run: |
           set -euo pipefail
-          python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+          for round in 1 2 3; do
+            python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+            test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
+            test -s "$RUN_DIR/stage2-run-summary.json"
+            status="$(python -c 'import json,os; print(json.load(open(os.environ["RUN_DIR"]+"/stage2-run-summary.json"))["status"])')"
+            if [ "$status" != "REPAIR_REQUIRED" ]; then break; fi
+
+            # Publish all item-level errors so the same Stage 2 worker can repair
+            # only rejected IDs in this wake; the formal schedule is unchanged.
+            baseline_sha="$(sha256sum "$RUN_DIR/market-history-web-observations.json" | awk '{print $1}')"
+            git add -- "$RUN_DIR/task-stage2.json" "$RUN_DIR/stage2-run-summary.json"
+            git diff --cached --quiet && { echo "::error::Repair list did not produce a task-card update."; exit 1; }
+            git commit -m "chore(tac): publish Stage 2 item repair list $RUN_ID"
+            pushed=false
+            for push_attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then pushed=true; break; fi
+            done
+            test "$pushed" = true
+
+            deadline_epoch="$(python -c 'import datetime,json,os; d=json.load(open(os.environ["RUN_DIR"]+"/task-stage2.json"))["deadline_at_utc"]; print(int(datetime.datetime.fromisoformat(d.replace("Z","+00:00")).timestamp()))')"
+            updated=false
+            while [ "$(date -u +%s)" -lt "$deadline_epoch" ]; do
+              git fetch origin main
+              remote_sha="$(git show "origin/main:$RUN_DIR/market-history-web-observations.json" | sha256sum | awk '{print $1}')"
+              if [ "$remote_sha" != "$baseline_sha" ]; then
+                git merge --ff-only origin/main
+                updated=true
+                break
+              fi
+              sleep 15
+            done
+            if [ "$updated" != true ]; then
+              python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+              break
+            fi
+          done
           test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
           test -s "$RUN_DIR/stage2-run-summary.json"
       - name: Persist Stage 2 snapshot and optional Chart 3 increment
