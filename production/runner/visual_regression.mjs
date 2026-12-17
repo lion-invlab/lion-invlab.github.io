@@ -219,7 +219,13 @@ try {
         if (!visible) invalid.push(item.id + ": target panel is not visible after tab click");
         const contentForNeedles = item.id === "focus-tab-levels" && levelsPending ? levelsText : text;
         for (const needle of item.needles) if (!contentForNeedles.includes(needle)) invalid.push(item.id + ": missing expected content " + needle);
-        if (text.trim().length < (item.minLength || 0)) invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
+        if (absenceMode && item.id === "focus-tab-market") {
+          if (!text.includes("本日分析缺席") || !text.includes("僅行情與行事曆")) {
+            invalid.push(item.id + ": Stage 4 absence market tab is missing the explicit market/calendar-only marker");
+          }
+        } else if (text.trim().length < (item.minLength || 0)) {
+          invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
+        }
         if (item.id === "focus-tab-core") {
           // Monday uses the approved three-weekly-focus disclosure format.
           // Tue-Fri uses the weekday mother: one lead observation plus four
