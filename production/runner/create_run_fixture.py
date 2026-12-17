@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from stage2_market_fixture_bootstrap import blank_fixture
+from stage2_market_fixture_bootstrap import blank_fixture, build_task_stage2
 from builder_approval import current_governance_blob_shas
 from stage_wr_loader import load_stage_wr
 from run_state import initial_run_state, validate_state
@@ -131,7 +131,7 @@ def write_run_files(output:Path,run_id:str,result:dict,repo_root:Path=ROOT)->dic
     output=Path(output)
     if not output.is_absolute(): output=repo_root/output
     output.mkdir(parents=True,exist_ok=True)
-    protected=("run-context.json","stage1-fixture.json","report-data.json","stage1-receipt.json","run-state.json")
+    protected=("run-context.json","stage1-fixture.json","report-data.json","stage1-receipt.json","run-state.json","task-stage2.json")
     existing=[name for name in protected if (output/name).exists()]
     if existing:
         raise FileExistsError("Refusing to overwrite an existing Run handoff: "+", ".join(existing))
@@ -153,6 +153,9 @@ def write_run_files(output:Path,run_id:str,result:dict,repo_root:Path=ROOT)->dic
     working_fixture_path=output/"report-data.json"
     stage1_fixture_path.write_text(fixture_text,encoding="utf-8")
     working_fixture_path.write_text(fixture_text,encoding="utf-8")
+    task = build_task_stage2(data, context["report_date"], context["trading_date"])
+    task_path = output/"task-stage2.json"
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     receipt={"status":"PASS","run_id":run_id,"report_date":context["report_date"],"trading_date":context["trading_date"],
              "fixture_path":rel(stage1_fixture_path),"working_fixture_path":rel(working_fixture_path),
              "fixture_sha256":sha256(stage1_fixture_path),"run_context_sha256":sha256(context_path),
@@ -202,6 +205,11 @@ def main():
                 or existing_context.get("report_date")!=report_date.isoformat()
                 or (not args.resume_existing and str(existing_context.get("workflow_run_id"))!=str(expected_workflow))):
             raise SystemExit("Existing Run identity does not match this workflow retry/recovery; refusing to overwrite.")
+        task_path=output/"task-stage2.json"
+        if not task_path.is_file():
+            stage1_data=json.loads((output/"stage1-fixture.json").read_text(encoding="utf-8"))
+            task=build_task_stage2(stage1_data,existing_context["report_date"],existing_context["trading_date"])
+            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
         existing_receipt=json.loads((output/"stage1-receipt.json").read_text(encoding="utf-8"))
         print(json.dumps({**existing_receipt,"resume_existing_run":True,"run_state_version":existing_state["state_version"]},ensure_ascii=False,indent=2))
         return
