@@ -20,10 +20,10 @@ assert 'if mode not in ("new","recover","rerun"):' in workflow
 assert 'if [ "$DISPATCH_MODE" = "amend" ] || [ "$DISPATCH_MODE" = "continue" ]; then' in workflow
 assert "AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage || 'STAGE_2' }}" in workflow
 assert 'Stage 5-6 continuation requires Stage 1, 3, 4 PASS' in workflow
-assert "Stage 5 continuation requires Stage 2 PASS or PARTIAL" in workflow
+assert "Stage 5 continuation requires Stage 2 PASS or DELIVERED_WITH_NOTES" in workflow
 assert "Stage 5 is PARTIAL; resolve its QA blockers before delivery." not in workflow
 assert "steps.stage5.outputs.status == 'PARTIAL'" in workflow
-assert "stages['STAGE_2']['status'] not in ('PASS','PARTIAL')" in workflow
+assert "stages['STAGE_2']['status'] not in ('PASS','PARTIAL','DELIVERED_WITH_NOTES')" in workflow
 assert 'Stage 4 PASS and editorial SHA match; preserving its accepted receipt.' in workflow
 assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow
@@ -56,6 +56,9 @@ assert "needs['stage1-create-run'].outputs.run_id" in stage2 or "needs.stage1-cr
 assert "needs['stage1-create-run'].outputs.run_dir" in stage2 or "needs.stage1-create-run.outputs.run_dir" in stage2
 assert "timeout-minutes: 120" in stage2  # 2026-12-16 repair: 75-min Stage 2 wait window
 assert "Wait for exact Run-scoped Stage 2 worker handoff" in stage2
+assert "task-stage2.json" in stage1
+assert "build_task_stage2" in Path("production/runner/create_run_fixture.py").read_text(encoding="utf-8")
+assert "stage2_status != 'DELIVERED_WITH_NOTES'" in stage2
 assert "market-history-web-observations.json" in stage2
 assert "accept_stage_submission.py --run-dir \"$RUN_DIR\" --stage STAGE_2" in stage2
 
