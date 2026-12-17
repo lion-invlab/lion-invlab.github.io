@@ -16,7 +16,7 @@ class Stage4AbsencePayloadTests(unittest.TestCase):
                  "focus_news":[{"title":"old"}],"headlines":[{"title":"old"}]}
         result=apply_stage4_absence_payload(fixture,RECEIPT,CONTEXT)
         self.assertEqual(result["status"],"APPLIED")
-        self.assertEqual(fixture["summary_title"],"本日分析缺席｜僅行情與行事曆")
+        self.assertEqual(fixture["summary_title"],"本日分析缺席，僅行情與行事曆")
         self.assertIn("DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",fixture["summary_points"][0]["text"])
         self.assertEqual(fixture["focus_news"],[])
         self.assertEqual(fixture["headlines"],[])
@@ -29,7 +29,7 @@ class Stage4AbsencePayloadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"run_id"):
             apply_stage4_absence_payload({},RECEIPT,{**CONTEXT,"run_id":"OTHER"})
         with self.assertRaisesRegex(ValueError,"SKIPPED_DEADLINE"):
-            apply_stage4_absence_payload({},{"status":"FAILED",**RECEIPT},CONTEXT)
+            apply_stage4_absence_payload({},{**RECEIPT,"status":"FAILED"},CONTEXT)
 
     def test_does_not_mutate_receipt_or_context(self):
         receipt=copy.deepcopy(RECEIPT); context=copy.deepcopy(CONTEXT)
