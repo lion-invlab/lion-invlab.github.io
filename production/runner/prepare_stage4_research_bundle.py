@@ -61,7 +61,7 @@ def _compact(value, limit=320):
 
 def _project_events(doc, fields, limit):
     values=doc.get("events",[]) if isinstance(doc,dict) else []
-    return [{k:_compact(item.get(k),240 if k=="impact" else 140 if k in ("previous","forecast","actual","eps_comparison_reason","revenue_comparison_reason","eps_actual_display","eps_estimate_display","revenue_actual_display","revenue_estimate_display") else 160 if k=="source_url" else 120)
+    return [{k:_compact(item.get(k),140 if k=="impact" else 90 if k in ("previous","forecast","actual") else 100 if k in ("eps_comparison_reason","revenue_comparison_reason","eps_actual_display","eps_estimate_display","revenue_actual_display","revenue_estimate_display") else 140 if k=="source_url" else 100)
              for k in fields if item.get(k) is not None}
             for item in values[:limit] if isinstance(item,dict)]
 
@@ -116,7 +116,7 @@ def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     ce=_project_events(cal,cf,100); pce=_project_events(prior_cal,cf,40)
     ee=_project_events(earn,ef,80); pee=_project_events(prior_earn,ef,40)
     terms=("fed","federal reserve","fomc","powell","聯準會","聯儲","鮑爾","央行官員","媒體訪談","訪談","interview")
-    fed=[{k:_compact(e.get(k),120 if k=="impact" else 160) for k in ("id","date","event_date","region","name","source_url","source_name","impact") if e.get(k) is not None} for e in ce+pce if any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
+    fed=[{k:_compact(e.get(k),120 if k=="impact" else 160) for k in ("id","date","event_date","name","source_url","source_name") if e.get(k) is not None} for e in ce+pce if any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
     production_date=date.fromisoformat(context.get("production_date") or (report_date-timedelta(days=2) if report_date.weekday()==0 else report_date).isoformat())
     start_day=report_date-timedelta(days=3 if report_date.weekday()==0 else 1)
     start_tw=datetime.combine(start_day,time(12,0)).isoformat(timespec="minutes")
