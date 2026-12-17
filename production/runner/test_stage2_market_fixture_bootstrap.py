@@ -140,7 +140,7 @@ class BootstrapTests(unittest.TestCase):
         result=populate_fixture(blank,payload)
         self.assertEqual(result["stage2_market_bootstrap"]["verified_count"],43)
         self.assertEqual(result["stage2_market_bootstrap"]["pending_count"],1)
-        self.assertEqual(result["risk"]["move"]["display"],"待核實")
+        self.assertEqual(result["risk"]["move"]["display"],"待確認")
         self.assertEqual(result["risk"]["move"]["source"]["verification_status"],"PENDING")
         self.assertEqual(result["bonds"]["bonds_0"]["display"],"4.652%")
         self.assertEqual(result["bonds"]["bonds_0"]["change_display"],"-1.9 bp")
@@ -176,7 +176,7 @@ class BootstrapTests(unittest.TestCase):
             "evidence_sha256":"a"*64,"value":"98.12"}}
         result=populate_fixture(blank,{"report_date":"2026-11-26","trading_date":"2026-11-25","observations":rows})
         self.assertEqual(result["risk"]["move"]["display"],"98.12")
-        self.assertEqual(result["risk"]["move"]["change_display"],"待核實")
+        self.assertEqual(result["risk"]["move"]["change_display"],"待確認")
         self.assertEqual(result["risk"]["move"]["source"]["verification_status"],"PENDING")
 
     def test_screenshot_provenance_is_not_mislabeled_as_primary_page(self):
@@ -307,8 +307,8 @@ class BootstrapTests(unittest.TestCase):
                     "closure_evidence_line_end":12})
         result=populate_fixture(blank,{"report_date":"2026-11-26","trading_date":"2026-11-25","observations":rows})
         item=result["global_markets"]["global_markets_0"]
-        self.assertEqual(item["display"],"待核實")
-        self.assertEqual(item["change_display"],"待核實")
+        self.assertEqual(item["display"],"待確認")
+        self.assertEqual(item["change_display"],"待確認")
         self.assertEqual(item["source"]["verification_status"],"PENDING")
 
     def test_rejects_non_official_calendar_host_even_with_https_and_text(self):
@@ -325,8 +325,8 @@ class BootstrapTests(unittest.TestCase):
                     "closure_evidence_line_end":12})
         result=populate_fixture(blank,{"report_date":"2026-11-26","trading_date":"2026-11-25","observations":rows})
         item=result["global_markets"]["global_markets_0"]
-        self.assertEqual(item["display"],"待核實")
-        self.assertEqual(item["change_display"],"待核實")
+        self.assertEqual(item["display"],"待確認")
+        self.assertEqual(item["change_display"],"待確認")
         self.assertEqual(item["source"]["verification_status"],"PENDING")
 
     def test_official_market_closure_applies_to_sector_rows(self):
