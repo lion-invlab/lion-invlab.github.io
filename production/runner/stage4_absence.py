@@ -15,7 +15,7 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
     reason=str(receipt.get("absence_reason") or "").strip()
     if not error_code or not reason:
         raise ValueError("Stage 4 absence receipt must retain error_code and reason")
-    marker=f"本日分析缺席，僅行情與行事曆。缺席原因：{error_code}｜{reason}"
+    marker="本日分析缺席，僅行情與行事曆。"
     fixture["editorial_absence"]={
         "status":"ABSENT_DEADLINE","run_id":context["run_id"],
         "report_date":context["report_date"],"trading_date":context["trading_date"],
@@ -25,8 +25,8 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
     fixture["summary"]=marker
     fixture["summary_points"]=[
         {"label":"總結","text":marker+" 不提供市場總結或方向判斷。"},
-        {"label":"市場情緒","text":"本日市場情緒分析缺席；不引用舊文、不推測市場情緒。原因："+error_code+"｜"+reason},
-        {"label":"投資策略","text":"本日投資策略分析缺席；不提供買賣建議或深度解析。原因："+error_code+"｜"+reason}
+        {"label":"市場情緒","text":marker+" 市場情緒分析缺席；不引用舊文、不推測市場情緒。"},
+        {"label":"投資策略","text":marker+" 投資策略分析缺席；不提供買賣建議或深度解析。"}
     ]
     fixture["sentiment"]=marker+" 本日市場情緒分析缺席；不引用舊文、不推測市場情緒。"
     fixture["market_analysis"]={
