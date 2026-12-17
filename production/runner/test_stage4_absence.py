@@ -1,5 +1,8 @@
-import copy, unittest
+import copy, json, tempfile, unittest
+from pathlib import Path
 from stage4_absence import apply_stage4_absence_payload
+from prepare_stage4_absence import prepare_stage4_absence
+from run_state import initial_run_state, transition_state
 
 CONTEXT={"run_id":"TAC-2026-12-18-TEST","report_date":"2026-12-18","trading_date":"2026-12-17"}
 RECEIPT={"status":"SKIPPED_DEADLINE","error_code":"DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",
@@ -32,5 +35,72 @@ class Stage4AbsencePayloadTests(unittest.TestCase):
         receipt=copy.deepcopy(RECEIPT); context=copy.deepcopy(CONTEXT)
         apply_stage4_absence_payload({},receipt,context)
         self.assertEqual(receipt,RECEIPT); self.assertEqual(context,CONTEXT)
+
+
+def build_absent_run(run_dir: Path, *, failed_stage4: bool = True) -> dict:
+    run_id = "TAC-2026-12-18-ABSENCE-TEST"
+    context = {"run_id": run_id, "report_date": "2026-12-18", "trading_date": "2026-12-17"}
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "run-context.json").write_text(json.dumps(context), encoding="utf-8")
+    stage1 = {"run_id": run_id, "status": "PASS"}
+    state = initial_run_state(context, stage1, "a" * 64, now="2026-12-18T04:00:00+08:00")
+    state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+        expected_status="READY", new_status="RUNNING", now="2026-12-18T04:05:00+08:00",
+        lease_owner="test", lease_expires_at="2026-12-18T04:35:00+08:00")
+    state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+        expected_status="RUNNING", new_status="PASS", now="2026-12-18T04:20:00+08:00",
+        output_sha256="b" * 64, receipt_path=f"production/runs/{run_id}/stage2-receipt.json")
+    state = transition_state(state, stage="STAGE_3", expected_version=state["state_version"],
+        expected_status="READY", new_status="RUNNING", now="2026-12-18T04:21:00+08:00",
+        lease_owner="test", lease_expires_at="2026-12-18T04:51:00+08:00")
+    state = transition_state(state, stage="STAGE_3", expected_version=state["state_version"],
+        expected_status="RUNNING", new_status="PASS", now="2026-12-18T04:25:00+08:00",
+        output_sha256="c" * 64, receipt_path=f"production/runs/{run_id}/stage3-calendar-receipt.json")
+    (run_dir / "stage3-calendar-receipt.json").write_text(
+        json.dumps({"run_id": run_id, "status": "PASS"}), encoding="utf-8")
+    if failed_stage4:
+        state = transition_state(state, stage="STAGE_4", expected_version=state["state_version"],
+            expected_status="READY", new_status="RUNNING", now="2026-12-18T04:30:00+08:00",
+            lease_owner="test", lease_expires_at="2026-12-18T05:00:00+08:00")
+        state = transition_state(state, stage="STAGE_4", expected_version=state["state_version"],
+            expected_status="RUNNING", new_status="FAILED", now="2026-12-18T05:01:00+08:00",
+            error_code="STAGE4_WORKER_FAILED", reason="Worker failed before submitting editorial content.")
+    (run_dir / "run-state.json").write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    return context
+
+
+class Stage4AbsenceDeadlineTests(unittest.TestCase):
+    def test_absence_requires_deadline_to_have_arrived(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
+            build_absent_run(run_dir)
+            with self.assertRaisesRegex(ValueError, "before 06:45"):
+                prepare_stage4_absence(run_dir, now="2026-12-18T06:44:59+08:00")
+            self.assertFalse((run_dir / "stage4-absence-receipt.json").exists())
+
+    def test_deadline_absence_preserves_failure_history_and_unlocks_stage5(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
+            context = build_absent_run(run_dir)
+            receipt = prepare_stage4_absence(run_dir, now="2026-12-18T06:45:00+08:00")
+            state = json.loads((run_dir / "run-state.json").read_text(encoding="utf-8"))
+            stage4 = state["stages"]["STAGE_4"]
+            self.assertEqual(stage4["status"], "SKIPPED")
+            self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
+            self.assertEqual(state["stages"]["STAGE_6"]["status"], "NOT_STARTED")
+            self.assertTrue(any(x.get("to_status") == "FAILED" for x in stage4["attempt_history"]))
+            self.assertTrue(any(x.get("to_status") == "SKIPPED" for x in stage4["attempt_history"]))
+            self.assertEqual(receipt["run_id"], context["run_id"])
+            self.assertEqual(receipt["error_code"], "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT")
+            self.assertTrue(receipt["prior_stage4_errors"])
+            self.assertEqual(receipt["prior_stage4_errors"][0]["error_code"], "STAGE4_WORKER_FAILED")
+            self.assertIn("Worker failed", receipt["prior_stage4_errors"][0]["reason"])
+            self.assertEqual(receipt["deadline"], "06:45 Asia/Taipei")
+            self.assertEqual(receipt["declared_at_taipei"], "2026-12-18T06:45:00+08:00")
+            # A repeated wake-up is idempotent and must not rewrite the immutable receipt.
+            receipt_bytes = (run_dir / "stage4-absence-receipt.json").read_bytes()
+            again = prepare_stage4_absence(run_dir, now="2026-12-18T06:46:00+08:00")
+            self.assertEqual(again, receipt)
+            self.assertEqual((run_dir / "stage4-absence-receipt.json").read_bytes(), receipt_bytes)
 
 if __name__=="__main__": unittest.main()
