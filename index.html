@@ -2668,6 +2668,81 @@ html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
 @media (min-width:1200px){
 .tacd-fed-meet,.tacd-lad-title{color:#fff}
 }
+/* ---- dark surface completion (owner screenshot 2026-12-17 16:18):
+   Fed FOMC/statement/press cards and every remaining light surface go
+   dark panel + light text; light theme untouched (this sheet only
+   applies when the dark theme toggle enables it). ---- */
+@media (min-width:1200px){
+html body main#overview.wrap #fed .fc-fomc>div,
+html body main#overview.wrap #fed .fc-fomc-meeting,
+html body main#overview.wrap #fed .fc-fomc-press,
+html body main#overview.wrap #fed .fc-fomc-observation{
+background:var(--p-panel3)!important;border:1px solid var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap #fed .fc-fomc>div span{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-fomc>div b{color:#fff!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-events{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap #fed .fc-pill,
+html body main#overview.wrap #fed .fc-current-rate{
+background:var(--p-panel3)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .calendar-status-empty,
+html body main#overview.wrap .earnings-note,
+html body main#overview.wrap .earnings-reaction,
+html body main#overview.wrap .tac-tabset,
+html body main#overview.wrap .vol-dashboard-link,
+html body main#overview.wrap .fund-date-row,
+html body main#overview.wrap #overview .chip,
+html body main#overview.wrap .chip{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .earnings-reaction.up,
+html body main#overview.wrap .earnings-double,
+html body main#overview.wrap .earnings-badge.published{
+background:rgba(53,201,138,.14)!important;border-color:#1f4d38!important;color:#4ade9e!important}
+html body main#overview.wrap .earnings-reaction.down,
+html body main#overview.wrap .earnings-weak,
+html body main#overview.wrap .earnings-badge.today{
+background:rgba(255,96,80,.14)!important;border-color:#5c2e2a!important;color:#ff9a8a!important}
+html body main#overview.wrap .earnings-mixed{
+background:rgba(217,184,74,.14)!important;border-color:#54471c!important;color:#f0d98c!important}
+html body main#overview.wrap .earnings-reaction.wait,
+html body main#overview.wrap .earnings-wait,
+html body main#overview.wrap .earnings-badge.upcoming{
+background:#1b2a42!important;border-color:#2b3d5c!important;color:#a9c6ea!important}
+html body main#overview.wrap .event-table th{
+background:var(--p-panel3)!important;color:#a9c6ea!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .event-table tbody tr,
+html body main#overview.wrap .event-table td{
+background:transparent!important;color:#dbe5f2!important;border-color:var(--p-line)!important}
+html body main#overview.wrap details.calendar-collapse,
+html body main#overview.wrap details.last-week-calendar-collapse,
+html body main#overview.wrap details.last-week-earnings-collapse,
+html body main#overview.wrap .sector-collapse{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important}
+html body main#overview.wrap details.calendar-collapse>summary,
+html body main#overview.wrap details.last-week-calendar-collapse>summary,
+html body main#overview.wrap details.last-week-earnings-collapse>summary,
+html body main#overview.wrap .sector-collapse>summary,
+html body main#overview.wrap #industry-bonds-fx-commodities .sector-collapse>summary{
+background:var(--p-panel3)!important;color:#e6edf7!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .earnings-accordion-details{
+background:transparent!important;color:#dbe5f2!important}
+html body main#overview.wrap #sp500-earnings-health div[style]{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+.history-panel,.history-nav{background:#0e1624!important;color:#dbe5f2!important;border-color:#22314a!important}
+.history-field input,.history-btn.secondary,.history-btn.latest{
+background:#16233a!important;color:#e6edf7!important;border-color:#2b3d5c!important;color-scheme:dark}
+#tac-fund-notice .tfn-dialog,#tac-fund-notice .tfn-head,#tac-fund-notice .tfn-card,
+#tac-fund-notice .tfn-item,#tac-fund-notice .tfn-foot,#tac-fund-notice .tfn-x{
+background:#121b2a!important;color:#dbe5f2!important;border-color:#22314a!important}
+#tac-fund-notice .tfn-dialog *{color:#dbe5f2!important}
+#tac-fund-notice .tfn-dialog a{color:#a9c6ea!important}
+.tac-tools-hint,body #tac-tools-hint.tac-tools-hint{
+background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+.tac-toolbar-bubble-preview{background:#16233a!important;color:#e6edf7!important}
+.tac-toolbar-bubble-preview:after,.tac-toolbar-bubble-preview:before{background:#16233a!important}
+#tac-side-tools .tac-side-link,#tac-side-tools .tac-side-icon,#tac-side-tools .tac-side-close,
+#tac-side-tools .tac-side-open{background:transparent!important;color:#d7e0ec!important}
+}
 </style><script id="tac-desktop-theme-init">
 (function(){try{
   if(localStorage.getItem('tac-desktop-theme')==='dark'){
