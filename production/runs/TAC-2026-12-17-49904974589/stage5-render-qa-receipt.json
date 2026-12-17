@@ -1,0 +1,80 @@
+{
+  "status": "PARTIAL",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "report_date": "2026-12-17",
+  "trading_date": "2026-12-16",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_5",
+    "wr_path": "production/stages/STAGE_5_RENDER_QA.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 7382,
+    "rules_text_loaded": true,
+    "wr_sha256": "b39cd1c4ca8d3e7a3762c0f289cd46314f9eac7f09afa59becd4cb67bd0db427",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-17-49904974589",
+      "baseline_commit_sha": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d",
+      "approved_paths": [
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "to": "94d964ee124665255e947552ffc634b682cb6bf4"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-17",
+        "evidence": "The owner explicitly approved adding a Stage 2-only compatibility record for exact Run TAC-2026-12-17-49904974589, limited to the validator blob transition listed above. The 2026-12-16 entry and all of its SHA pins remain unchanged; no source policy, quote validation, QA threshold, schedule, or homepage publication is waived."
+      }
+    },
+    "wr_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_git_blob_sha": "07f9a268bf80b667c3f3220a0550b9c82fee29f6",
+    "stage1_pinned_commit": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d"
+  },
+  "stage5_input_compatibility": {
+    "status": "APPLIED",
+    "provider": "FGScore",
+    "source_role": "BACKUP_1",
+    "score": "23",
+    "fields": [
+      "sentiment",
+      "market_analysis.markets.paragraphs"
+    ],
+    "source_url": "https://fgscore.com/en/markets/sp500",
+    "reason": "Render disclosure for an already verified Stage 2 backup observation."
+  },
+  "stage4_receipt_sha256": "cb93ba236b8d2ec5a27b5e4f27d20c82d00ebedcd03f23c515a3d5a15a766567",
+  "stage2_qa_receipt_sha256": "83b2b90a3f33a56e6f18e4acb0a431e085b7ef8b54006b2b63e9362e9b80c09a",
+  "stage2_handoff_receipt_sha256": "c65c1b36b1a4741a3df345e9099b4d999658e8a30c2616341221dfd467f421e5",
+  "builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+  "research_bundle_sha256": "1c98890ea77bad83f6052c14c133bdcb510f68ad2da71f46daa61f4ead01ec7d",
+  "market_snapshot_sha256": "5277392aa21fa958155d8285e9f2e223f9d51a36e71061a4dfe0890cdab238db",
+  "html_path": "production/runs/TAC-2026-12-17-49904974589/review.html",
+  "html_sha256": "862b9f0e4ec408253abb1dd898a643c7cc976c1b32048c16e0fbd88e332d3e89",
+  "visual_interaction_status": "PASS",
+  "visual_content_findings": [],
+  "interaction_smoke_adapter": {
+    "status": "APPLIED",
+    "source_path": "production/runner/interaction_smoke.mjs",
+    "source_sha256": "a5bfe1265b519dd2f0b538139d538a56a35cd31b54f82ec238ccb930c7d4696a",
+    "adapter_path": "production/runs/TAC-2026-12-17-49904974589/interaction_smoke_run_adapter.mjs",
+    "adapter_sha256": "415a40daeb03efde11a17495c8802f6c85e968e12b87c4a2c120986d9c75af7e",
+    "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+    "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+    "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
+    "calendar_agenda_policy_extension": "Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
+  },
+  "render_manifest_sha256": "51365304ebd6ef8da710a71d36a67d6c53a5c01e8e1d18f04841abf42aae22b1",
+  "qa_sidecar_sha256": "d7048584dba5126690e5594ed1f2a039f0baf77fc852f030ea29ce73c83788a7",
+  "scenario_analysis_coverage": 3,
+  "scenario_analysis_status": "PASS",
+  "scenario_analysis_reason": "Political findings are present; all three required scenarios were verified.",
+  "political_geopolitical_scan": "PASS",
+  "editorial_content_status": "PASS",
+  "elapsed_seconds": 35.219
+}

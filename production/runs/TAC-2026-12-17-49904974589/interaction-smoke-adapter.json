@@ -1,0 +1,11 @@
+{
+  "status": "APPLIED",
+  "source_path": "production/runner/interaction_smoke.mjs",
+  "source_sha256": "a5bfe1265b519dd2f0b538139d538a56a35cd31b54f82ec238ccb930c7d4696a",
+  "adapter_path": "production/runs/TAC-2026-12-17-49904974589/interaction_smoke_run_adapter.mjs",
+  "adapter_sha256": "415a40daeb03efde11a17495c8802f6c85e968e12b87c4a2c120986d9c75af7e",
+  "pending_state": "Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+  "verified_state": "Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
+  "source_policy_extension": "Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
+  "calendar_agenda_policy_extension": "Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
+}

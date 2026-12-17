@@ -3,7 +3,7 @@
   "timezone": "Asia/Taipei",
   "trading_date": "2026-12-16",
   "summary": "科技反彈與市場廣度｜費城半導體指數上漲6.10%，Micron與Apple擴大美國記憶體合作，帶動AI硬體鏈回補；但歐洲與亞洲市場表現分歧，反彈仍集中於科技與半導體，尚待小型股及更多產業確認。\\n\\n升息預期與美元走強｜Fed現行目標區間4.00%–4.25%，FedWatch對2027年1月升息一碼定價83.5%；美元升至21個月高點，美債殖利率上行。即使成長指標降溫，服務與投入成本仍偏高，利率敏感資產的折現壓力未解除。\\n\\n成長降速與能源風險｜美國11月零售銷售持平，12月綜合PMI降至51.3、製造業產出跌破50；另一方面，原油庫存下降及波斯灣油輪事件推升油價。需求降速與成本風險並存，增加企業利潤率及政策判斷難度。",
-  "sentiment": "Risk-On反彈但廣度仍不完整：美股科技與半導體領漲，SOX上漲6.10%，VIX回落；但美元走強、美債殖利率上行、歐洲市場偏弱，Fear & Greed仍為23（Extreme Fear），MOVE因目標日無可用報價而待核實，不能將單日反彈視為全面風險偏好反轉。",
+  "sentiment": "Risk-On反彈但廣度仍不完整：美股科技與半導體領漲，SOX上漲6.10%，VIX回落；但美元走強、美債殖利率上行、歐洲市場偏弱，Fear & Greed仍為23（Extreme Fear），MOVE因目標日無可用報價而待核實，不能將單日反彈視為全面風險偏好反轉。；CNN Fear & Greed 採用FGScore備援，分數23",
   "focus_news": [
     {
       "title": "Fed升息預期升溫，美元升至21個月高點",
@@ -1633,7 +1633,7 @@
     "markets": {
       "paragraphs": [
         "美股反彈以科技及半導體最為突出，Stage 2快照顯示那斯達克綜合指數與標普500指數同步收高，費城半導體指數上漲6.10%；羅素2000指數與等權市場廣度仍需觀察。11大產業ETF並非全面齊漲，XLK領先、XLP與XLB等仍收低；歐洲STOXX 600下跌0.89%，全球風險偏好並未同步改善。",
-        "利率與匯率並未配合股市反彈：2年期美債殖利率4.713%、10年期美債殖利率4.897%、30年期美債殖利率5.291%，10年期單日上升5.8個基點；美元指數106.59、美元／日圓162.21。VIX為23.50、Fear & Greed為23（Extreme Fear）；MOVE目標日歷史列未取得，保留待核實，不推測其方向。",
+        "利率與匯率並未配合股市反彈：2年期美債殖利率4.713%、10年期美債殖利率4.897%、30年期美債殖利率5.291%，10年期單日上升5.8個基點；美元指數106.59、美元／日圓162.21。VIX為23.50、Fear & Greed為23（Extreme Fear）；MOVE目標日歷史列未取得，保留待核實，不推測其方向。；CNN Fear & Greed 採用FGScore備援，分數23",
         "商品市場分化：WTI原油期貨78.88美元、Brent原油期貨86.62美元，庫存下降與航運風險推升能源價格；黃金期貨 GC 3,661.70美元、白銀期貨 SI 42.240美元則回落，反映美元及美債殖利率上行對貴金屬的壓力。"
       ],
       "sources": [
@@ -1650,6 +1650,125 @@
           "status": "VERIFIED",
           "published_at": "2026-12-16T13:01:00-05:00",
           "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜S&P 500 歷史資料頁",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜10年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜30年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜USD/JPY 歷史資料",
+          "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜WTI原油期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Brent期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜黃金期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜白銀期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
         }
       ]
     },
@@ -1673,6 +1792,34 @@
           "status": "VERIFIED",
           "published_at": "2026-12-16T09:49:00-05:00",
           "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
         }
       ]
     }
@@ -1687,83 +1834,53 @@
       "major_economies",
       "energy_resources"
     ],
-    "domains": [
-      {
-        "domain": "us_policy",
-        "status": "EVENT",
-        "summary": "聯準會12月9日升息一碼至4.00%–4.25%，官員持續強調通膨風險；FedWatch對2027年1月再升息一碼定價83.5%。",
-        "note": "FedWatch為市場機率，不是聯準會承諾。"
-      },
-      {
-        "domain": "us_china",
-        "status": "WATCH",
-        "summary": "市場報導美中領導人會談觸及擴大晶片出口可能性，但美方未確認政策調整；美國國會對先進晶片出口及企業合規仍保持關注。",
-        "note": "不將媒體轉述寫成正式出口許可或全面放寬政策。"
-      },
-      {
-        "domain": "geopolitics",
-        "status": "WATCH",
-        "summary": "波斯灣及伊拉克周邊油輪事件推升市場對航運安全的關注；部分細節仍未能獨立核實。",
-        "note": "可確認市場風險溢價上升，不能推論已發生持續性原油供應中斷。"
-      },
-      {
-        "domain": "trade_sanctions",
-        "status": "WATCH",
-        "summary": "美中科技供應鏈仍受出口管制及合規審查影響，企業投資與採購逐步納入本土化及供應鏈安全考量。",
-        "note": "本窗口未核實新的全面關稅或制裁措施正式生效。"
-      },
-      {
-        "domain": "major_economies",
-        "status": "EVENT",
-        "summary": "美國零售銷售持平、Flash PMI降至51.3；歐元區PMI降至六個月低點；英國通膨低於預期；瑞典央行維持利率2%。",
-        "note": "各國政策與景氣週期分歧，不宜將單一國家訊號外推至全球。"
-      },
-      {
-        "domain": "energy_resources",
-        "status": "EVENT",
-        "summary": "美國原油庫存意外下降及波斯灣油輪事件推升油價；但全球供給過剩與需求放緩仍限制中期上行空間。",
-        "note": "供應風險與需求基本面需分開追蹤。"
-      }
-    ],
     "findings": [
       {
-        "title": "Fed偏鷹政策與2027年升息定價",
         "domain": "us_policy",
+        "title": "Fed偏鷹政策與2027年升息定價",
         "classification": "policy_guidance_and_market_pricing",
         "source_url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/",
         "published_at": "2026-12-16",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "升息預期若延續，美元與美債殖利率可能維持高檔，壓抑長久期成長股估值與高槓桿企業融資能力。"
+        "transmission": "Fed偏鷹政策與2027年升息定價"
       },
       {
-        "title": "美中晶片出口政策訊號尚未形成正式決定",
         "domain": "us_china",
+        "title": "美中晶片出口政策訊號尚未形成正式決定",
         "classification": "policy_uncertainty",
         "source_url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
         "published_at": "2026-12-16",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "若部分出口放寬落地，可能改變晶片廠中國市場收入結構；若監管審查收緊，則增加產品合規與區域供應鏈成本。"
+        "transmission": "美中晶片出口政策訊號尚未形成正式決定"
       },
       {
-        "title": "波斯灣油輪事件提高能源運輸風險溢價",
         "domain": "geopolitics",
+        "title": "波斯灣油輪事件提高能源運輸風險溢價",
         "classification": "shipping_security_risk",
         "source_url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
         "published_at": "2026-12-16T17:44:00Z",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "若事件擴大並影響航運保險或運輸路線，油價與能源通膨可能再上行；若未形成實際供應中斷，價格風險溢價可能回吐。"
+        "transmission": "波斯灣油輪事件提高能源運輸風險溢價"
       },
       {
-        "title": "歐洲成長降速與央行決策分歧",
         "domain": "major_economies",
+        "title": "歐洲成長降速與央行決策分歧",
         "classification": "macro_and_monetary_policy",
         "source_url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
         "published_at": "2026-12-16T04:17:00-05:00",
         "checked_at": "2026-12-17T07:40:17+08:00",
-        "transmission": "歐元區低速成長與通膨降溫，可能使ECB在升息與經濟動能之間權衡，歐洲企業估值及銀行淨息差將受利率路徑影響。"
+        "transmission": "歐洲成長降速與央行決策分歧"
       }
     ],
-    "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。"
+    "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。",
+    "domain_notes": {
+      "us_policy": "FedWatch為市場機率，不是聯準會承諾。",
+      "us_china": "不將媒體轉述寫成正式出口許可或全面放寬政策。",
+      "geopolitics": "可確認市場風險溢價上升，不能推論已發生持續性原油供應中斷。",
+      "trade_sanctions": "本窗口未核實新的全面關稅或制裁措施正式生效。",
+      "major_economies": "各國政策與景氣週期分歧，不宜將單一國家訊號外推至全球。",
+      "energy_resources": "供應風險與需求基本面需分開追蹤。"
+    }
   },
   "news_window": {},
   "run_metadata": {

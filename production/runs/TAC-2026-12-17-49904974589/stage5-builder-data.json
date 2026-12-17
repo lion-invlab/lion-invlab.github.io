@@ -1,0 +1,1931 @@
+{
+  "report_date": "2026-12-17",
+  "timezone": "Asia/Taipei",
+  "trading_date": "2026-12-16",
+  "summary": "科技反彈與市場廣度｜費城半導體指數上漲6.10%，Micron與Apple擴大美國記憶體合作，帶動AI硬體鏈回補；但歐洲與亞洲市場表現分歧，反彈仍集中於科技與半導體，尚待小型股及更多產業確認。\\n\\n升息預期與美元走強｜Fed現行目標區間4.00%–4.25%，FedWatch對2027年1月升息一碼定價83.5%；美元升至21個月高點，美債殖利率上行。即使成長指標降溫，服務與投入成本仍偏高，利率敏感資產的折現壓力未解除。\\n\\n成長降速與能源風險｜美國11月零售銷售持平，12月綜合PMI降至51.3、製造業產出跌破50；另一方面，原油庫存下降及波斯灣油輪事件推升油價。需求降速與成本風險並存，增加企業利潤率及政策判斷難度。",
+  "sentiment": "Risk-On反彈但廣度仍不完整：美股科技與半導體領漲，SOX上漲6.10%，VIX回落；但美元走強、美債殖利率上行、歐洲市場偏弱，Fear & Greed仍為23（Extreme Fear），MOVE因目標日無可用報價而待核實，不能將單日反彈視為全面風險偏好反轉。；CNN Fear & Greed 採用FGScore備援，分數23",
+  "focus_news": [
+    {
+      "title": "Fed升息預期升溫，美元升至21個月高點",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國貨幣政策／外匯",
+      "summary": "Reuters報導美元升至21個月高點，市場消化Fed偏鷹預測與最新美國數據；Fed上週升息一碼並暗示2027年可能進一步緊縮，Williams與Bowman的談話延續偏鷹訊號。CME FedWatch當時顯示1月升息一碼機率超過八成。若美國利差優勢持續擴大，美元與短端殖利率可能維持強勢，高估值股票及新興市場資產將承受折現與匯率雙重壓力。",
+      "supporting_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH",
+      "published_at_tw": "2026-12-16",
+      "published_at_source": "2026-12-16",
+      "publication_time_precision": "DATE_ONLY"
+    },
+    {
+      "title": "美國11月零售銷售持平，核心消費仍有韌性",
+      "source": "Investing.com／Reuters",
+      "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+      "published_at": "2026-12-16T08:41:00-05:00",
+      "published_at_taipei": "2026-12-16T21:41:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國消費／宏觀經濟",
+      "summary": "美國11月零售銷售月增0%，汽油價格下跌拖累加油站收入；扣除汽車與汽油後銷售增加0.7%，控制組亦增加0.7%，服飾、電子產品及餐飲支出仍具支撐。消費尚未全面失速，但headline持平也提醒市場不能只以少數品類推論整體需求強勁。",
+      "supporting_url": "https://www.census.gov/retail/sales.html",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH",
+      "published_at_tw": "2026-12-16 21:41",
+      "published_at_source": "2026-12-16 08:41",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "美國12月企業活動急降，製造業產出轉為收縮",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+      "published_at": "2026-12-16T09:49:00-05:00",
+      "published_at_taipei": "2026-12-16T22:49:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國景氣／企業活動",
+      "summary": "S&P Global Flash綜合PMI由11月53.7降至51.3，創3月以來低點；製造業產出指數降至49.2，為2025年5月以來首次收縮，服務業PMI也降至51.7。投入價格指數升至62.1，呈現成長降速與成本黏性並存，降低Fed快速轉向寬鬆的空間。",
+      "supporting_url": "https://www.spglobal.com/marketintelligence/en/mi/research-analysis/flash-us-pmi.html",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH",
+      "published_at_tw": "2026-12-16 22:49",
+      "published_at_source": "2026-12-16 09:49",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "歐元區PMI降至六個月低點，復甦動能仍脆弱",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
+      "published_at": "2026-12-16T04:17:00-05:00",
+      "published_at_taipei": "2026-12-16T17:17:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "歐洲景氣／央行政策",
+      "summary": "歐元區綜合PMI由51.9降至51.3，創六個月低點，法國活動持續疲弱、德國動能減弱；新訂單改善、服務需求回升，通膨壓力則連續降溫。整體仍在50以上，並非全面衰退，但低速擴張與通膨降溫使ECB面臨成長與能源通膨的政策取捨。",
+      "supporting_url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH",
+      "published_at_tw": "2026-12-16 17:17",
+      "published_at_source": "2026-12-16 04:17",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "英國通膨維持3.6%，BoE升息機率回落但能源風險未解",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "英國通膨／央行政策",
+      "summary": "英國11月CPI年增3.6%，低於市場預期3.7%；服務通膨3.7%、核心CPI 2.8%也低於預期，使市場對週四升息機率降至74%。然而家庭能源費率預計明年1月上調逾25%，可能延後通膨回落，BoE仍須評估能源成本是否傳導至工資與服務價格。",
+      "supporting_url": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+      "verification_status": "VERIFIED",
+      "importance": "HIGH",
+      "published_at_tw": "2026-12-16",
+      "published_at_source": "2026-12-16",
+      "publication_time_precision": "DATE_ONLY"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Micron與Apple簽署85億美元美國記憶體合作，量產預計2028年啟動",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/micron-apple-sign-85-billion-deal-for-usmade-memory-chips-5090289",
+      "published_at": "2026-12-16T09:20:00-05:00",
+      "published_at_taipei": "2026-12-16T22:20:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "半導體／供應鏈",
+      "summary": "Micron與Apple擴大合作，涉及約85億美元直接財務承諾，為Apple自研5G數據機供應美國製造的先進記憶體，預計2028年開始生產。Micron將擴充維吉尼亞州產能，有助其客戶結構由AI資料中心向更多終端產品延伸。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16 22:20",
+      "published_at_source": "2026-12-16 09:20",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "半導體指數大漲約6%，科技股帶動美股反彈",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美股／科技",
+      "summary": "科技板塊領漲，半導體指數大幅上漲，Micron、Nvidia等晶片股反彈，帶動美股主要指數收高。前期AI交易擁擠與估值疑慮尚未消失，單日強彈仍需由市場廣度、後續財報及現金流確認。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16",
+      "published_at_source": "2026-12-16",
+      "publication_time_precision": "DATE_ONLY"
+    },
+    {
+      "title": "美國原油庫存意外下降，波斯灣油輪事件推升油價",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+      "published_at": "2026-12-16T17:44:00Z",
+      "published_at_taipei": "2026-12-17T01:44:00+08:00",
+      "source_timezone": "UTC",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "能源／地緣風險",
+      "summary": "美國原油庫存意外減少約210萬桶，加上波斯灣與伊拉克周邊油輪事件，市場提高航運及供應中斷風險溢價。惟全球供給過剩與需求疲弱仍限制油價上行空間，事件風險尚不等於持續性供應中斷。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-17 01:44",
+      "published_at_source": "2026-12-16 17:44",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "美元指數升至21個月高點，市場提高明年Fed升息定價",
+      "source": "Reuters／Investing.com",
+      "url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
+      "published_at": "2026-12-16T13:11:00-05:00",
+      "published_at_taipei": "2026-12-17T02:11:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "外匯／利率",
+      "summary": "Fed偏鷹政策訊號與美國相對利差優勢推升美元，美元指數觸及2025年3月以來高點。歐元與英鎊受歐洲成長及英國通膨數據影響走弱，日圓則面臨美日利差與日本央行會議前的雙向波動。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-17 02:11",
+      "published_at_source": "2026-12-16 13:11",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "歐洲股市連跌五日，STOXX 600跌至三週低點",
+      "source": "Reuters／MarketScreener",
+      "url": "https://www.marketscreener.com/news/european-shares-slide-as-soft-euro-zone-pmi-data-adds-to-growth-fears-ce7850dcdd88f727",
+      "published_at": "2026-12-16T13:01:00-05:00",
+      "published_at_taipei": "2026-12-17T02:01:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "歐股／景氣",
+      "summary": "歐元區PMI降至六個月低點，市場同時消化ECB可能升息與成長放緩的拉扯，STOXX 600收跌約0.9%，連續第五個交易日下跌，顯示全球風險偏好並未同步改善。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-17 02:01",
+      "published_at_source": "2026-12-16 13:01",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "瑞典央行維持利率2%，下修2027年初升息可能性",
+      "source": "Sveriges Riksbank",
+      "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent/",
+      "published_at": "2026-12-16T09:30:00+01:00",
+      "published_at_taipei": "2026-12-16T16:30:00+08:00",
+      "source_timezone": "UTC+01:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "央行政策",
+      "summary": "瑞典央行維持政策利率2%，認為經濟活動已回到大致正常水準，通膨上行風險略低於先前評估，年初升息機率也較前次下降，顯示歐洲各國政策週期分歧。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16 16:30",
+      "published_at_source": "2026-12-16 09:30",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "美國11月零售銷售持平，扣除汽車與汽油後仍增長",
+      "source": "Investing.com／Reuters",
+      "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+      "published_at": "2026-12-16T08:41:00-05:00",
+      "published_at_taipei": "2026-12-16T21:41:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國消費",
+      "summary": "汽油價格下跌拖累總零售銷售，但扣除汽車與汽油後增加0.7%，餐飲、服飾及電子產品仍有支撐。消費韌性尚存，但headline持平與實質購買力壓力仍需觀察。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16 21:41",
+      "published_at_source": "2026-12-16 08:41",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "美國12月綜合PMI降至51.3，製造業產出跌破榮枯線",
+      "source": "Reuters／Investing.com",
+      "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+      "published_at": "2026-12-16T09:49:00-05:00",
+      "published_at_taipei": "2026-12-16T22:49:00+08:00",
+      "source_timezone": "UTC-05:00",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "美國景氣",
+      "summary": "綜合PMI降至51.3，製造業產出指數49.2，顯示企業活動明顯降速；投入價格仍升高，需求轉弱卻未能同步緩解成本，形成滯脹風險的早期訊號，但尚不足以判定經濟衰退。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16 22:49",
+      "published_at_source": "2026-12-16 09:49",
+      "publication_time_precision": "MINUTE"
+    },
+    {
+      "title": "英國11月通膨低於預期，市場下修BoE本週升息機率",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "英國貨幣政策",
+      "summary": "CPI年增率維持3.6%，低於市場預期；核心及服務通膨也略低於預期，市場對英格蘭銀行升息機率降至74%。但明年初家庭能源費率上調仍可能使通膨再度回升。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16",
+      "published_at_source": "2026-12-16",
+      "publication_time_precision": "DATE_ONLY"
+    },
+    {
+      "title": "美債殖利率上行，長端利率與油價共同增加估值壓力",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "DATE_ONLY",
+      "checked_at": "2026-12-17T07:40:17+08:00",
+      "category": "債券／跨資產",
+      "summary": "科技股反彈、油價走高及Fed偏鷹預期推升美債殖利率，10年期殖利率上升約5個基點。若長端利率持續走高，科技股即使獲利預期改善，也可能面臨估值折現率上升的抵銷。",
+      "verification_status": "VERIFIED",
+      "published_at_tw": "2026-12-16",
+      "published_at_source": "2026-12-16",
+      "publication_time_precision": "DATE_ONLY"
+    }
+  ],
+  "global_markets": {
+    "道瓊工業指數": {
+      "display": "47,955.55",
+      "change_display": "+0.51%",
+      "source": {
+        "name": "Investing.com HK｜Dow Jones 30 歷史資料",
+        "url": "https://hk.investing.com/indices/us-30-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Dow Jones Industrial Average (DJI)",
+        "source_page_fetched": true,
+        "close_value": 47955.55,
+        "daily_change_percent": 0.51,
+        "history_close": 47955.55,
+        "history_change": 0.51,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 47955.55,
+        "observed_change": 0.51,
+        "browser_observation_record_sha256": "ea62e7d0e82a89f0d4abbf34bfe5b81cff0d54eb86e21c69793bb1c70e48bb28"
+      }
+    },
+    "標普500指數": {
+      "display": "6,984.40",
+      "change_display": "+1.32%",
+      "source": {
+        "name": "Investing.com｜S&P 500 歷史資料頁",
+        "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "S&P 500 (SPX)",
+        "source_page_fetched": true,
+        "close_value": 6984.4,
+        "daily_change_percent": 1.32,
+        "history_close": 6984.4,
+        "history_change": 1.32,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 6984.4,
+        "observed_change": 1.32,
+        "browser_observation_record_sha256": "1077df926b82a15ef1ead60418d37816f28fa8642bff0e430111fbfee2aac4b5"
+      }
+    },
+    "那斯達克綜合指數": {
+      "display": "23,493.64",
+      "change_display": "+1.68%",
+      "source": {
+        "name": "Investing.com HK｜Nasdaq Composite 歷史資料",
+        "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Nasdaq Composite (IXIC)",
+        "source_page_fetched": true,
+        "close_value": 23493.64,
+        "daily_change_percent": 1.68,
+        "history_close": 23493.64,
+        "history_change": 1.68,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 23493.64,
+        "observed_change": 1.68,
+        "browser_observation_record_sha256": "5982a57ba4e2432ccc856fdb1b95822598c683da29c6504e93a5cecafb8958fa"
+      }
+    },
+    "羅素2000指數": {
+      "display": "2,612.82",
+      "change_display": "+1.05%",
+      "source": {
+        "name": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+        "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Russell 2000 (RUT)",
+        "source_page_fetched": true,
+        "close_value": 2612.82,
+        "daily_change_percent": 1.05,
+        "history_close": 2612.82,
+        "history_change": 1.05,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 2612.82,
+        "observed_change": 1.05,
+        "browser_observation_record_sha256": "3df61c01d67d019a15b2342bcd85d23f9f6897b978cbbf7776747306118355d9"
+      }
+    },
+    "費城半導體指數": {
+      "display": "9,379.8",
+      "change_display": "+6.10%",
+      "source": {
+        "name": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+        "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "PHLX Semiconductor (SOX)",
+        "source_page_fetched": true,
+        "close_value": 9379.8,
+        "daily_change_percent": 6.1,
+        "history_close": 9379.8,
+        "history_change": 6.1,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 9379.8,
+        "observed_change": 6.1,
+        "browser_observation_record_sha256": "de00acb2dc9d1e98c0a255a2ffdb60f132322fff578f4fdb036ba9bfb671681b"
+      }
+    },
+    "日經225": {
+      "display": "58,033.11",
+      "change_display": "-0.28%",
+      "source": {
+        "name": "Investing.com｜Nikkei 225 Historical Data",
+        "url": "https://www.investing.com/indices/japan-ni225-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "investing_provider_index_reference_series",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Nikkei 225 (N225)",
+        "source_page_fetched": true,
+        "close_value": 58033.11,
+        "daily_change_percent": -0.28,
+        "history_close": 58033.11,
+        "history_change": -0.28,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 58033.11,
+        "observed_change": -0.28,
+        "browser_observation_record_sha256": "351426ea06ecf830ae98dda10cdeeca4667f1f9c1f9359a7e0b5840ec1aca3fc"
+      }
+    },
+    "韓國 KOSPI": {
+      "display": "5,039.69",
+      "change_display": "+0.59%",
+      "source": {
+        "name": "Investing.com HK｜KOSPI 歷史資料",
+        "url": "https://hk.investing.com/indices/kospi-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "KOSPI (KS11)",
+        "source_page_fetched": true,
+        "close_value": 5039.69,
+        "daily_change_percent": 0.59,
+        "history_close": 5039.69,
+        "history_change": 0.59,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 5039.69,
+        "observed_change": 0.59,
+        "browser_observation_record_sha256": "b710405b03173169fb6091d7e5e6bfd7fe752f3cf5bcaa0ca946dd608244f273"
+      }
+    },
+    "台灣加權指數": {
+      "display": "36,866.52",
+      "change_display": "+2.12%",
+      "source": {
+        "name": "Investing.com HK｜Taiwan Weighted 歷史資料",
+        "url": "https://hk.investing.com/indices/taiwan-weighted-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Taiwan Weighted (TWII)",
+        "source_page_fetched": true,
+        "close_value": 36866.52,
+        "daily_change_percent": 2.12,
+        "history_close": 36866.52,
+        "history_change": 2.12,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 36866.52,
+        "observed_change": 2.12,
+        "browser_observation_record_sha256": "6c244bf885165c4da8a9ef4874d7962c09609efad656bcaeb7f906d4703fdff5"
+      }
+    },
+    "新加坡海峽時報指數 STI": {
+      "display": "4,754.80",
+      "change_display": "-0.10%",
+      "source": {
+        "name": "Investing.com HK｜Singapore Straits Times 歷史資料",
+        "url": "https://hk.investing.com/indices/singapore-straits-time-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "FTSE Straits Times Singapore (STI)",
+        "source_page_fetched": true,
+        "close_value": 4754.8,
+        "daily_change_percent": -0.1,
+        "history_close": 4754.8,
+        "history_change": -0.1,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 4754.8,
+        "observed_change": -0.1,
+        "browser_observation_record_sha256": "3ab495904639296a9f6ce4501c4b49597bbe954f3a018d3d3dcfad60fd872907"
+      }
+    },
+    "澳洲 S&P/ASX 200": {
+      "display": "8,721.80",
+      "change_display": "-1.32%",
+      "source": {
+        "name": "Investing.com HK｜S&P/ASX 200 歷史資料",
+        "url": "https://hk.investing.com/indices/aus-200-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "S&P/ASX 200 (AXJO)",
+        "source_page_fetched": true,
+        "close_value": 8721.8,
+        "daily_change_percent": -1.32,
+        "history_close": 8721.8,
+        "history_change": -1.32,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 8721.8,
+        "observed_change": -1.32,
+        "browser_observation_record_sha256": "4da557ece3e229424eba9039f13c6e4d1da779aa90161578731a069d9e11172a"
+      }
+    },
+    "上海綜合指數": {
+      "display": "3,622.14",
+      "change_display": "-0.15%",
+      "source": {
+        "name": "Investing.com HK｜Shanghai Composite 歷史資料",
+        "url": "https://hk.investing.com/indices/shanghai-composite-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Shanghai Composite (SSEC)",
+        "source_page_fetched": true,
+        "close_value": 3622.14,
+        "daily_change_percent": -0.15,
+        "history_close": 3622.14,
+        "history_change": -0.15,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 3622.14,
+        "observed_change": -0.15,
+        "browser_observation_record_sha256": "8ac09bb5fb44c93549938266c9a2df8aee1b4555cef9b6191c898d2af41b2fe7"
+      }
+    },
+    "深證成指": {
+      "display": "10,806.19",
+      "change_display": "+0.32%",
+      "source": {
+        "name": "Investing.com HK｜SZSE Component 歷史資料",
+        "url": "https://hk.investing.com/indices/szse-component-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "SZSE Component (SZI)",
+        "source_page_fetched": true,
+        "close_value": 10806.19,
+        "daily_change_percent": 0.32,
+        "history_close": 10806.19,
+        "history_change": 0.32,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 10806.19,
+        "observed_change": 0.32,
+        "browser_observation_record_sha256": "6da4c4c0ff92a0a057cd5567649ee5eea37fb0423f19133573573be8389a486e"
+      }
+    },
+    "香港恆生指數": {
+      "display": "21,956.81",
+      "change_display": "-0.77%",
+      "source": {
+        "name": "Investing.com｜Hang Seng 歷史數據（Real-time derived）",
+        "url": "https://www.investing.com/indices/hang-sen-40-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Hang Seng (HSI)",
+        "source_page_fetched": true,
+        "close_value": 21956.81,
+        "daily_change_percent": -0.77,
+        "history_close": 21956.81,
+        "history_change": -0.77,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 21956.81,
+        "observed_change": -0.77,
+        "browser_observation_record_sha256": "9de40f589ca5e142ce91bcc57b7b910ce2fd351afb6619added1c845b3ec7216"
+      }
+    },
+    "英國 FTSE 100": {
+      "display": "10,498.86",
+      "change_display": "-1.00%",
+      "source": {
+        "name": "Investing.com｜FTSE 100 歷史數據（Real-time derived）",
+        "url": "https://www.investing.com/indices/uk-100-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "FTSE 100 (FTSE)",
+        "source_page_fetched": true,
+        "close_value": 10498.86,
+        "daily_change_percent": -1.0,
+        "history_close": 10498.86,
+        "history_change": -1.0,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 10498.86,
+        "observed_change": -1,
+        "browser_observation_record_sha256": "2691778b6af5fc657a18656232317b2782cc03dcd4e67a66b74eb2a490c16b05"
+      }
+    },
+    "德國 DAX": {
+      "display": "24,797.21",
+      "change_display": "-1.37%",
+      "source": {
+        "name": "Investing.com｜DAX 歷史數據（Xetra）",
+        "url": "https://www.investing.com/indices/germany-30-historical-data?cid=23657",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "DAX (GDAXI)",
+        "source_page_fetched": true,
+        "close_value": 24797.21,
+        "daily_change_percent": -1.37,
+        "history_close": 24797.21,
+        "history_change": -1.37,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 24797.21,
+        "observed_change": -1.37,
+        "browser_observation_record_sha256": "7c58da0434f4870caf289f04fbefb2cfa21956d50bc476bc382b7e1a1b240348"
+      }
+    },
+    "法國 CAC 40": {
+      "display": "8,012.95",
+      "change_display": "-1.37%",
+      "source": {
+        "name": "Investing.com HK｜CAC 40 歷史資料",
+        "url": "https://hk.investing.com/indices/france-40-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "CAC 40 (FCHI)",
+        "source_page_fetched": true,
+        "close_value": 8012.95,
+        "daily_change_percent": -1.37,
+        "history_close": 8012.95,
+        "history_change": -1.37,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 8012.95,
+        "observed_change": -1.37,
+        "browser_observation_record_sha256": "987ad3ab37a592437b4cced018b236c97a7125fcb9a427ec451fb535bec802ee"
+      }
+    },
+    "STOXX Europe 600": {
+      "display": "629.04",
+      "change_display": "-0.89%",
+      "source": {
+        "name": "Investing.com｜STOXX 600 歷史數據（Real-time derived）",
+        "url": "https://www.investing.com/indices/stoxx-600-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "instrument_type": "cash_index",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "STOXX 600 (STOXX)",
+        "source_page_fetched": true,
+        "close_value": 629.04,
+        "daily_change_percent": -0.89,
+        "history_close": 629.04,
+        "history_change": -0.89,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 629.04,
+        "observed_change": -0.89,
+        "browser_observation_record_sha256": "3597632be4a50842e1054eaf2042f7718d82a9e46530e71443b6b8fcf4e7a11a"
+      }
+    }
+  },
+  "sectors": {
+    "XLP": "-0.23%",
+    "XLV": "+0.26%",
+    "XLE": "+0.42%",
+    "XLU": "+0.17%",
+    "XLRE": "+0.57%",
+    "XLF": "+0.64%",
+    "XLB": "-0.14%",
+    "XLC": "+0.70%",
+    "XLY": "-0.29%",
+    "XLI": "+0.58%",
+    "XLK": "+2.98%"
+  },
+  "bonds": {
+    "2年期美債殖利率": {
+      "display": "4.713%",
+      "source": {
+        "name": "Investing.com｜2年期美債殖利率歷史資料",
+        "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "treasury_yield",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield",
+        "verification_status": "VERIFIED",
+        "instrument_identity": "United States 2-Year Bond Yield",
+        "source_page_fetched": true,
+        "close_value": 4.713,
+        "daily_change_percent": 0.46,
+        "history_close": 4.713,
+        "history_change": 0.46,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 4.713,
+        "observed_change": 0.46,
+        "browser_observation_record_sha256": "f1af502af397629a1d5ad3c3dcd974227911313563363056e92047b9fd25df7c"
+      },
+      "change_display": "+2.2 bp"
+    },
+    "10年期美債殖利率": {
+      "display": "4.897%",
+      "source": {
+        "name": "Investing.com｜10年期美債殖利率歷史資料",
+        "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "treasury_yield",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield",
+        "verification_status": "VERIFIED",
+        "instrument_identity": "United States 10-Year Bond Yield",
+        "source_page_fetched": true,
+        "close_value": 4.897,
+        "daily_change_percent": 1.2,
+        "history_close": 4.897,
+        "history_change": 1.2,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 4.897,
+        "observed_change": 1.2,
+        "browser_observation_record_sha256": "b17913edb06a4f4b3229137f20345ef2206b68280ea8ce90ff55c16a2cf1b3e8"
+      },
+      "change_display": "+5.8 bp"
+    },
+    "30年期美債殖利率": {
+      "display": "5.291%",
+      "source": {
+        "name": "Investing.com｜30年期美債殖利率歷史資料",
+        "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "treasury_yield",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield",
+        "verification_status": "VERIFIED",
+        "instrument_identity": "United States 30-Year Bond Yield",
+        "source_page_fetched": true,
+        "close_value": 5.291,
+        "daily_change_percent": 0.92,
+        "history_close": 5.291,
+        "history_change": 0.92,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 5.291,
+        "observed_change": 0.92,
+        "browser_observation_record_sha256": "efb3d7b866c3d6b55c494ecb21dc07b8aeac297eabbcc51365966f2e5f7d8dd6"
+      },
+      "change_display": "+4.8 bp"
+    }
+  },
+  "fx": {
+    "美元指數": {
+      "display": "106.59",
+      "change_display": "+0.82%",
+      "source": {
+        "name": "Investing.com Global｜US Dollar Index 歷史資料",
+        "url": "https://www.investing.com/indices/usdollar-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "provider_index_reference_series",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "US Dollar Index (DXY)",
+        "source_page_fetched": true,
+        "close_value": 106.59,
+        "daily_change_percent": 0.82,
+        "history_close": 106.59,
+        "history_change": 0.82,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 106.59,
+        "observed_change": 0.82,
+        "browser_observation_record_sha256": "2da99a623a4e3a5e23e038e29ec75f5bef6317bbe7c0c4973455f117aa8b3c9a"
+      }
+    },
+    "美元／新台幣": {
+      "display": "33.120",
+      "change_display": "+0.02%",
+      "source": {
+        "name": "Investing.com HK｜USD/TWD 歷史資料",
+        "url": "https://hk.investing.com/currencies/usd-twd-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "spot_daily_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "USD/TWD",
+        "source_page_fetched": true,
+        "close_value": 33.12,
+        "daily_change_percent": 0.02,
+        "history_close": 33.12,
+        "history_change": 0.02,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 33.12,
+        "observed_change": 0.02,
+        "browser_observation_record_sha256": "2b9245ac513a0ad37b355f16580d904e496b23214f142846d93cf1b21f96177e"
+      }
+    },
+    "歐元／美元": {
+      "display": "1.0667",
+      "change_display": "-0.89%",
+      "source": {
+        "name": "Investing.com HK｜EUR/USD 歷史資料",
+        "url": "https://hk.investing.com/currencies/eur-usd-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "spot_daily_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "EUR/USD",
+        "source_page_fetched": true,
+        "close_value": 1.0667,
+        "daily_change_percent": -0.89,
+        "history_close": 1.0667,
+        "history_change": -0.89,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 1.0667,
+        "observed_change": -0.89,
+        "browser_observation_record_sha256": "c167d9c5fbb8950f37d65d217c528fd56803a7fa28ef588ededa137ff5a7a32a"
+      }
+    },
+    "英鎊／美元": {
+      "display": "1.2755",
+      "change_display": "-0.69%",
+      "source": {
+        "name": "Investing.com HK｜GBP/USD 歷史資料",
+        "url": "https://hk.investing.com/currencies/gbp-usd-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "spot_daily_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "GBP/USD",
+        "source_page_fetched": true,
+        "close_value": 1.2755,
+        "daily_change_percent": -0.69,
+        "history_close": 1.2755,
+        "history_change": -0.69,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 1.2755,
+        "observed_change": -0.69,
+        "browser_observation_record_sha256": "10082e4c1f5e6f73963dd898761190628b652d3aa4b76535fd41cbd2afcb21b6"
+      }
+    },
+    "澳幣／美元": {
+      "display": "0.6389",
+      "change_display": "-0.73%",
+      "source": {
+        "name": "Investing.com HK｜AUD/USD 歷史資料",
+        "url": "https://hk.investing.com/currencies/aud-usd-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "spot_daily_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "AUD/USD",
+        "source_page_fetched": true,
+        "close_value": 0.6389,
+        "daily_change_percent": -0.73,
+        "history_close": 0.6389,
+        "history_change": -0.73,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 0.6389,
+        "observed_change": -0.73,
+        "browser_observation_record_sha256": "ef90644702773e365940f7f896f02b1d1b4236ef569230174f742cc2aa668b91"
+      }
+    },
+    "美元／日圓": {
+      "display": "162.21",
+      "change_display": "+0.25%",
+      "source": {
+        "name": "Investing.com HK｜USD/JPY 歷史資料",
+        "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "spot_daily_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "USD/JPY",
+        "source_page_fetched": true,
+        "close_value": 162.21,
+        "daily_change_percent": 0.25,
+        "history_close": 162.21,
+        "history_change": 0.25,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 162.21,
+        "observed_change": 0.25,
+        "browser_observation_record_sha256": "0d0327066e3fc651ec6bb3e9d676f7b7761d2a3a4c18bc5040a33acbd1671f96"
+      }
+    }
+  },
+  "energy": {
+    "WTI原油期貨": {
+      "display": "78.88",
+      "change_display": "+3.68%",
+      "source": {
+        "name": "Investing.com HK｜WTI原油期貨歷史數據",
+        "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+        "data_date": "2026-12-16",
+        "quote_type": "investing_historical_close",
+        "link_label": "Investing.com 歷史數據",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "WTI Crude Oil Futures",
+        "source_page_fetched": true,
+        "close_value": 78.88,
+        "daily_change_percent": 3.68,
+        "history_close": "78.88",
+        "history_change": "+3.68%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 78.88,
+        "observed_change": 3.68,
+        "browser_observation_record_sha256": "d535fababceff6521bfc0973f7accf8521ab55038dcf0b5535a096c60cf237c3"
+      },
+      "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+      "display_name": "WTI 原油期貨",
+      "contract_label": "2027年1月 (OIL)"
+    },
+    "Brent原油期貨": {
+      "display": "86.62",
+      "change_display": "+4.15%",
+      "source": {
+        "name": "Investing.com HK｜Brent期貨歷史數據",
+        "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+        "data_date": "2026-12-16",
+        "quote_type": "investing_historical_close",
+        "link_label": "Investing.com 歷史數據",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "verification_status": "VERIFIED",
+        "instrument_identity": "Brent Oil Futures",
+        "source_page_fetched": true,
+        "close_value": 86.62,
+        "daily_change_percent": 4.15,
+        "history_close": "86.62",
+        "history_change": "+4.15%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 86.62,
+        "observed_change": 4.15,
+        "browser_observation_record_sha256": "e1fae0201fc575cd596c3474f335a21bc502e45303486accb9168980936ba138"
+      },
+      "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+      "display_name": "Brent 原油期貨",
+      "contract_label": "2027年2月 (LCOG7)"
+    }
+  },
+  "metals": {
+    "黃金期貨 GC": {
+      "display": "3,661.70",
+      "change_display": "-1.69%",
+      "source": {
+        "name": "Investing.com HK｜黃金期貨歷史數據",
+        "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+        "data_date": "2026-12-16",
+        "quote_type": "investing_historical_close",
+        "link_label": "Investing.com 歷史數據",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Gold Futures",
+        "source_page_fetched": true,
+        "close_value": 3661.7,
+        "daily_change_percent": -1.69,
+        "history_close": "3,661.70",
+        "history_change": "-1.69%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 3661.7,
+        "observed_change": -1.69,
+        "browser_observation_record_sha256": "c3e84ab05edacae04ec77abe6f53f6af808ce455a21ace6370092a945a02b7d4"
+      },
+      "instrument_url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+      "display_name": "黃金期貨",
+      "contract_label": "2027年1月 (GCG7)"
+    },
+    "白銀期貨 SI": {
+      "display": "42.240",
+      "change_display": "-1.83%",
+      "source": {
+        "name": "Investing.com HK｜白銀期貨歷史數據",
+        "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+        "data_date": "2026-12-16",
+        "quote_type": "investing_historical_close",
+        "link_label": "Investing.com 歷史數據",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "Silver Futures",
+        "source_page_fetched": true,
+        "close_value": 42.24,
+        "daily_change_percent": -1.83,
+        "history_close": "42.240",
+        "history_change": "-1.83%",
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 42.24,
+        "observed_change": -1.83,
+        "browser_observation_record_sha256": "fe25225ad08837f048b0920d0ff476db32b6087d497d0ca312f1a1ac8a78314e"
+      },
+      "instrument_url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+      "display_name": "白銀期貨",
+      "contract_label": "2027年1月 (SIH7)"
+    }
+  },
+  "risk": {
+    "vix": {
+      "display": "23.50",
+      "change_display": "-7.48%",
+      "source": {
+        "name": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+        "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+        "data_date": "2026-12-16",
+        "quote_type": "cash_index_close",
+        "verification_status": "VERIFIED",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "instrument_identity": "CBOE Volatility Index (VIX)",
+        "source_page_fetched": true,
+        "close_value": 23.5,
+        "daily_change_percent": -7.48,
+        "history_close": 23.5,
+        "history_change": -7.48,
+        "source_role": "PRIMARY",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 23.5,
+        "observed_change": -7.48,
+        "browser_observation_record_sha256": "e4d810def21f39c5d96c28490a106a59af3b46562b61964514a9368738c898a3"
+      }
+    },
+    "move": {
+      "display": "待核實",
+      "change_display": "待核實",
+      "source": {
+        "name": "Investing.com｜ICE BofAML MOVE 歷史資料",
+        "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+        "data_date": "2026-12-16",
+        "quote_type": "displayed_close",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "verification_status": "PENDING",
+        "instrument_identity": "ICE BofAML MOVE (MOVE)",
+        "_stage2_format": {
+          "close": {
+            "decimals": 2,
+            "commas": false,
+            "prefix": "",
+            "suffix": "",
+            "plus": false
+          },
+          "change": {
+            "decimals": 2,
+            "commas": false,
+            "prefix": "",
+            "suffix": "%",
+            "plus": false
+          }
+        },
+        "approved_backup_urls": [
+          "https://www.tradingview.com/symbols/ICE-MOVE/"
+        ],
+        "source_role": "PRIMARY",
+        "source_page_fetched": true,
+        "read_status": "SOURCE_NO_DATA"
+      }
+    },
+    "fear_greed": {
+      "display": "23",
+      "change_display": "Extreme Fear",
+      "source": {
+        "name": "FGScore | CNN Provider Index",
+        "url": "https://fgscore.com/en/markets/sp500",
+        "data_date": "2026-12-16",
+        "quote_type": "third_party_provider_index",
+        "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+        "verification_status": "BACKUP_VERIFIED",
+        "source_role": "BACKUP_1",
+        "instrument_identity": "CNN Fear & Greed Index (provider index)",
+        "approved_primary_urls": [
+          "https://edition.cnn.com/markets/fear-and-greed",
+          "https://www.cnn.com/markets/fear-and-greed"
+        ],
+        "approved_backup_urls": [
+          "https://fgscore.com/en/markets/sp500",
+          "https://staging.fcontext.com/en/fear-and-greed"
+        ],
+        "source_page_fetched": true,
+        "close_value": 23.0,
+        "daily_change_percent": null,
+        "history_close": 23,
+        "score_value": 23,
+        "source_score_value": null,
+        "cnn_target_date_score": 23,
+        "band": "Extreme Fear",
+        "history_change": null,
+        "verified_source_role": "BACKUP_1",
+        "evidence_source_url": "https://fgscore.com/en/markets/sp500",
+        "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "observed_value": 23,
+        "observed_change": "Extreme Fear",
+        "browser_observation_record_sha256": "2ebfdecacdaed6798ae16e0e39f971d29eac52ee98aa992c932bed784193e20a",
+        "score_band": "Extreme Fear",
+        "observation_record_status": "VERIFIED",
+        "display_value_matches_saved_observation": true,
+        "verified_at_tw": "2026-12-17T05:13:19.902000+08:00",
+        "backup_source_score_value": 23,
+        "cross_check": {
+          "status": "DATE_MAPPING_UNRESOLVED",
+          "note": "Official CNN current dashboard was unavailable; approved CNN provider-index backup used."
+        }
+      }
+    }
+  },
+  "fedwatch": {
+    "status": "VERIFIED",
+    "source_name": "Investing.com Fed Rate Monitor",
+    "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+    "report_date": "2026-12-17",
+    "trading_date": "2026-12-16",
+    "captured_at_utc": "2026-12-16T21:13:19.902Z",
+    "target_meeting": "2027-01-27",
+    "current_target_range": "4.00-4.25%",
+    "updated_at_tw": "2026-12-17 04:35:00+08:00",
+    "probabilities": [
+      {
+        "outcome": "hold",
+        "rate_range": "4.00-4.25%",
+        "probability": 16.5
+      },
+      {
+        "outcome": "hike",
+        "rate_range": "4.25-4.50%",
+        "probability": 83.5
+      }
+    ],
+    "web_reader_ref": "turn382702view0",
+    "web_line_start": 392,
+    "web_line_end": 420,
+    "reason": null,
+    "observation_sha256": "f36a51b45e71ab6ed169a284431602b8b70c12112497e33ed7ad2a01f0321033"
+  },
+  "observation": {
+    "heading": "盤面觀察重點",
+    "text": "科技股強彈尚未消除利率、成長與能源風險；應等待市場廣度及債券市場同步確認。；市場廣度：觀察那斯達克綜合指數、費城半導體指數的漲勢能否擴散至羅素2000及更多產業ETF。；利率路徑：追蹤FedWatch 1月升息機率、美元指數與美債殖利率是否續升。；成長與能源：同步觀察美國PMI、新訂單與零售消費，以及WTI、Brent和波斯灣航運風險是否升高。；MOVE缺值：MOVE 12/16目標日無可用歷史報價，保留待核實，不沿用舊值。",
+    "points": []
+  },
+  "calendar": {},
+  "earnings": {},
+  "summary_title": "科技股強彈但利率壓力未退，市場進入成長與通膨雙重檢驗",
+  "market_comments": {
+    "global_markets": [
+      "美股：道瓊 +0.51%、標普500 +1.32%、Nasdaq +1.68%、Russell 2000 +1.05%、費半 +6.10%。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
+      "亞股：日經 -0.28%、KOSPI +0.59%、台股 +2.12%、新加坡 -0.10%、澳洲 -1.32%、上證 -0.15%、深證 +0.32%、香港 -0.77%。區域表現有強弱差異，不能概括為全面同步上漲。",
+      "歐股：FTSE 100 -1.00%、DAX -1.37%、CAC 40 -1.37%、STOXX 600 -0.89%。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
+    ],
+    "sectors": "11大產業ETF並非全面齊漲，科技XLK上漲2.98%、通訊服務XLC上漲0.70%、金融XLF上漲0.64%；必需消費XLP下跌0.23%、原物料XLB下跌0.14%、非必需消費XLY下跌0.29%。科技領漲但市場廣度仍需確認。",
+    "bonds": "2年期美債殖利率4.713%（+2.2bp）、10年期4.897%（+5.8bp）、30年期5.291%（+4.8bp）。長短端同步上行，市場重新定價通膨與2027年政策緊縮風險。",
+    "commodities": "WTI原油78.88美元（+3.68%）、Brent 86.62美元（+4.15%）；黃金3,661.70美元（-1.69%）、白銀42.240美元（-1.83%）。能源走強而貴金屬回落，顯示商品價格更受供給與美元因素影響。",
+    "fx": "美元指數106.59（+0.82%），美元／新台幣33.120（+0.02%）、歐元／美元1.0667（-0.89%）、英鎊／美元1.2755（-0.69%）、澳幣／美元0.6389（-0.73%）、美元／日圓162.21（+0.25%）。美元走強反映利差與Fed政策預期。",
+    "risk": "VIX 23.50（-7.48%），Fear & Greed 23、Extreme Fear；MOVE 12/16無可用目標日歷史報價，標示待核實。股市波動回落不代表債券波動已改善。",
+    "earnings_calendar_note": "Stage 3行事曆與財報投影已PASS；本次依同一Run資料呈現，未回寫或修正週行事曆。Micron、Nike等企業事件需依各自財報發布時間及市場時段判讀。",
+    "energy": "WTI與Brent同步走高，庫存下降與航運風險帶來短期供給溢價；但需求降速與全球供給過剩預期仍是中期上限。",
+    "metals": "黃金與白銀下跌，與美元走強及美債殖利率上行一致；若實質利率持續走高，貴金屬可能承壓。"
+  },
+  "last_week_calendar": {},
+  "last_week_earnings": {},
+  "summary_points": [
+    {
+      "title": "科技反彈與市場廣度",
+      "label": "科技反彈與市場廣度",
+      "text": "費城半導體指數上漲6.10%，Micron與Apple擴大美國記憶體合作，帶動AI硬體鏈回補；但歐洲與亞洲市場表現分歧，反彈仍集中於科技與半導體，尚待小型股及更多產業確認。"
+    },
+    {
+      "title": "升息預期與美元走強",
+      "label": "升息預期與美元走強",
+      "text": "Fed現行目標區間4.00%–4.25%，FedWatch對2027年1月升息一碼定價83.5%；美元升至21個月高點，美債殖利率上行。即使成長指標降溫，服務與投入成本仍偏高，利率敏感資產的折現壓力未解除。"
+    },
+    {
+      "title": "成長降速與能源風險",
+      "label": "成長降速與能源風險",
+      "text": "美國11月零售銷售持平，12月綜合PMI降至51.3、製造業產出跌破50；另一方面，原油庫存下降及波斯灣油輪事件推升油價。需求降速與成本風險並存，增加企業利潤率及政策判斷難度。"
+    }
+  ],
+  "warning_note": "MOVE 12/16目標日無可用歷史報價，保留待核實；其餘行情與FedWatch依Stage 2快照呈現。Stage 2狀態為PARTIAL，並非44項全部完整核實。",
+  "sector_sources": {
+    "XLE": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Energy Select Sector SPDR ETF (XLE)",
+      "source_page_fetched": true,
+      "close_value": 57.2,
+      "daily_change_percent": 0.42,
+      "history_close": 57.2,
+      "history_change": 0.42,
+      "change_display": "+0.42%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 57.2,
+      "observed_change": 0.42,
+      "browser_observation_record_sha256": "e477254737925aaf76f41f6d088d5fa27a7b68bf43ab840bbd74919ca944f54d"
+    },
+    "XLF": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Financial Select Sector SPDR ETF (XLF)",
+      "source_page_fetched": true,
+      "close_value": 53.15,
+      "daily_change_percent": 0.64,
+      "history_close": 53.15,
+      "history_change": 0.64,
+      "change_display": "+0.64%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 53.15,
+      "observed_change": 0.64,
+      "browser_observation_record_sha256": "576d306e648437e82e2e02768855aeaf9de4d80a2d741968bc5803facdafbac2"
+    },
+    "XLK": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Technology Select Sector SPDR ETF (XLK)",
+      "source_page_fetched": true,
+      "close_value": 156.53,
+      "daily_change_percent": 2.98,
+      "history_close": 156.53,
+      "history_change": 2.98,
+      "change_display": "+2.98%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 156.53,
+      "observed_change": 2.98,
+      "browser_observation_record_sha256": "919ddbd7d87fddbec42b0d646884e7b63aed9123bc42093914ccd641ba19536d"
+    },
+    "XLI": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Industrial Select Sector SPDR ETF (XLI)",
+      "source_page_fetched": true,
+      "close_value": 160.11,
+      "daily_change_percent": 0.58,
+      "history_close": 160.11,
+      "history_change": 0.58,
+      "change_display": "+0.58%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 160.11,
+      "observed_change": 0.58,
+      "browser_observation_record_sha256": "9554c4583d419699f63cba73acc9a201d31f725a7302a93499298d0a7b3aeb5d"
+    },
+    "XLC": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Communication Services Select Sector SPDR ETF (XLC)",
+      "source_page_fetched": true,
+      "close_value": 108.77,
+      "daily_change_percent": 0.7,
+      "history_close": 108.77,
+      "history_change": 0.7,
+      "change_display": "+0.70%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 108.77,
+      "observed_change": 0.7,
+      "browser_observation_record_sha256": "92db219283f1f095da77d830e69e4d4f5605ce6d01a8d929f104018ef8ac9466"
+    },
+    "XLB": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Materials Select Sector SPDR ETF (XLB)",
+      "source_page_fetched": true,
+      "close_value": 47.94,
+      "daily_change_percent": -0.14,
+      "history_close": 47.94,
+      "history_change": -0.14,
+      "change_display": "-0.14%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 47.94,
+      "observed_change": -0.14,
+      "browser_observation_record_sha256": "77baa1009f1733e72c272621dad7ce88b109291960918dcbac2d33b4036b29a2"
+    },
+    "XLU": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Utilities Select Sector SPDR ETF (XLU)",
+      "source_page_fetched": true,
+      "close_value": 41.96,
+      "daily_change_percent": 0.17,
+      "history_close": 41.96,
+      "history_change": 0.17,
+      "change_display": "+0.17%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 41.96,
+      "observed_change": 0.17,
+      "browser_observation_record_sha256": "de556e8500bd9e1f2cd68c6f9d35cef73de87940f1ab567d960e319948896939"
+    },
+    "XLRE": {
+      "name": "Investing.com Global｜State Street Real Estate Select Sector SPDR ETF (XLRE) historical data",
+      "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Real Estate Select Sector SPDR ETF (XLRE)",
+      "source_page_fetched": true,
+      "close_value": 43.76,
+      "daily_change_percent": 0.57,
+      "history_close": 43.76,
+      "history_change": 0.57,
+      "change_display": "+0.57%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 43.76,
+      "observed_change": 0.57,
+      "browser_observation_record_sha256": "a52443e6b65b66c6900b2103347cbfc96f6d9f1a31d880e22cdf5b0e7a77eb51"
+    },
+    "XLY": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Consumer Discretionary Select Sector SPDR ETF (XLY)",
+      "source_page_fetched": true,
+      "close_value": 113.33,
+      "daily_change_percent": -0.29,
+      "history_close": 113.33,
+      "history_change": -0.29,
+      "change_display": "-0.29%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 113.33,
+      "observed_change": -0.29,
+      "browser_observation_record_sha256": "abd37b278cd981a9ed0bc647fbd2bd7fcd0faf1cc627e40d75ad96aaa3385228"
+    },
+    "XLP": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Consumer Staples Select Sector SPDR ETF (XLP)",
+      "source_page_fetched": true,
+      "close_value": 87.7,
+      "daily_change_percent": -0.23,
+      "history_close": 87.7,
+      "history_change": -0.23,
+      "change_display": "-0.23%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 87.7,
+      "observed_change": -0.23,
+      "browser_observation_record_sha256": "4bdd23d9c733f2b8417e94bb5b5f9ca1870b5f3918cb8b184e23db35dc01ff93"
+    },
+    "XLV": {
+      "name": "Investing.com Global｜SPDR Select Sector ETF historical data",
+      "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+      "data_date": "2026-12-16",
+      "quote_type": "ETF_daily_close",
+      "verification_status": "VERIFIED",
+      "note": "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward.",
+      "instrument_identity": "State Street Health Care Select Sector SPDR ETF (XLV)",
+      "source_page_fetched": true,
+      "close_value": 176.34,
+      "daily_change_percent": 0.26,
+      "history_close": 176.34,
+      "history_change": 0.26,
+      "change_display": "+0.26%",
+      "source_role": "PRIMARY",
+      "checked_at_tw": "2026-12-17T05:13:19.902000+08:00",
+      "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+      "read_status": "PAGE_CONTENT_READ_SUCCESS",
+      "observed_value": 176.34,
+      "observed_change": 0.26,
+      "browser_observation_record_sha256": "79571893fe7800f5420b974c56af68aa96cd21b15cf0d15dfc59e187e1403cfd"
+    }
+  },
+  "key_levels": {
+    "items": []
+  },
+  "core_observation": {
+    "heading": "今日核心觀察",
+    "text": "本日核心矛盾是科技股反彈與利率緊縮預期同時存在：半導體強勢需要更廣泛的市場參與確認，而美國景氣降速與成本黏性可能讓Fed維持偏緊政策。",
+    "points": [
+      {
+        "label": "反彈廣度",
+        "text": "訊號：SOX上漲6.10%、XLK上漲2.98%，但多個產業ETF仍收低，歐洲市場連續走弱。；確認條件：若羅素2000、等權指數與多數產業ETF同步轉強，才確認反彈擴散。；失效條件：若SOX獨強而小型股、等權指數及多數產業持續落後，反彈仍屬窄幅輪動。"
+      },
+      {
+        "label": "Fed政策定價",
+        "text": "訊號：Fed現行區間4.00%–4.25%，FedWatch 1月升息一碼機率83.5%；美元及各期限美債殖利率走高。；確認條件：若通膨與投入價格仍高、Fed官員持續偏鷹且2年期殖利率續升，利率壓力將延續。；失效條件：若通膨降溫、升息機率回落且短端殖利率下行，政策再定價才有緩和跡象。"
+      },
+      {
+        "label": "成長與能源風險",
+        "text": "訊號：美國綜合PMI降至51.3、製造業產出49.2；美國庫存意外下降及波斯灣油輪事件推升WTI與Brent，但中期供給過剩預期仍在。；確認條件：若新訂單與消費續弱，同時航運保險、運費及實際出口量惡化，將形成需求降速與能源成本上升的雙重壓力。；失效條件：若消費維持韌性、服務業活動回穩，且航運恢復、庫存回升，則成長降速與油價溢價均可能緩和。"
+      },
+      {
+        "label": "債券市場風險",
+        "text": "訊號：10年期美債殖利率升至4.897%，30年期升至5.291%；MOVE目標日資料未取得。；確認條件：若長端殖利率續升且後續MOVE可讀數值同步走高，應提高久期風險警戒。；失效條件：若殖利率回落且MOVE取得可核實數據後同步下降，債券市場壓力才可視為緩和。"
+      }
+    ]
+  },
+  "qa_run_revision": "SIM-1.4-manual-takeover-2026-11-26-retry-2",
+  "market_sentiment": "Risk-On反彈但廣度仍不完整：美股科技與半導體領漲，SOX上漲6.10%，VIX回落；但美元走強、美債殖利率上行、歐洲市場偏弱，Fear & Greed仍為23（Extreme Fear），MOVE因目標日無可用報價而待核實，不能將單日反彈視為全面風險偏好反轉。",
+  "quality_note": "Stage 1 PASS、Stage 2 PARTIAL（44項中1項MOVE待核實）、Stage 3 PASS。新聞窗口依Main Stage 4設定為台北時間12/16 12:00至12/17 05:25；未使用截止後新聞。行情與FedWatch綁定同一Run研究包；Stage 4僅提交編輯內容，不修改run-state、Stage 2快照或Stage 3行事曆。",
+  "report_cutoff_taipei": "2026-12-17 05:25",
+  "news_window_taipei": "2026-12-16T12:00:00+08:00/2026-12-17T05:25:00+08:00",
+  "key_levels_overrides": [],
+  "review_notice": "本頁為Simulation隔離區審核版，非正式首頁；需使用者核准後才可進行任何正式發布。",
+  "pending_items": [
+    {
+      "id": "move-20261216",
+      "status": "PENDING",
+      "detail": "MOVE 12/16目標日未取得可用歷史報價，Stage 2保留SOURCE_NO_DATA，數值為null；本次不引用舊值、不以其他日期替代。"
+    }
+  ],
+  "review_ready_blockers": [],
+  "earnings_health": {
+    "source": "FactSet｜S&P 500 Earnings Insight（2026/11/20）",
+    "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+    "as_of_date": "2026-11-20",
+    "period": "Q3 2026",
+    "reported_pct": "93%",
+    "eps_beat_pct": "84%",
+    "revenue_beat_pct": "74%",
+    "blended_eps_yoy": "+32.9%",
+    "blended_revenue_yoy": "+14.6%",
+    "eps_surprise": "+3.5%",
+    "revenue_surprise": "+2.2%",
+    "forward_pe": "17.1 倍",
+    "eps_beat_avg_5y": "78%",
+    "eps_beat_avg_10y": "77%",
+    "revenue_beat_avg_5y": "70%",
+    "revenue_beat_avg_10y": "68%",
+    "eps_surprise_avg_5y": "7.5%",
+    "eps_surprise_avg_10y": "8.0%",
+    "revenue_surprise_avg_5y": "1.8%",
+    "forward_pe_avg_5y": "19.8 倍",
+    "forward_pe_avg_10y": "19.1 倍",
+    "prior_blended_eps_yoy": "+31.9%",
+    "prior_blended_revenue_yoy": "+14.4%",
+    "mag7_eps_growth": "+27.0%",
+    "other_493_eps_growth": "+34.7%",
+    "interpretation": "Q3獲利與營收年增仍強；EPS beat比例84%，但EPS surprise 3.5%低於五年平均7.5%。Mag 7 EPS成長27.0%，低於其他493家公司的34.7%，顯示獲利成長來源擴散；市場仍需檢驗資本支出回報與現金流。"
+  },
+  "report_layer_earnings_actuals": [],
+  "news_cutoff_taipei": "2026-12-17 05:25",
+  "report_layer_earnings_status": [],
+  "last_week_economic_overrides": [],
+  "last_week_earnings_actuals": [],
+  "market_analysis": {
+    "political": {
+      "paragraphs": [
+        "美中科技政策出現訊號交錯：市場報導美方可能擴大部分晶片對中出口的政策討論，但白宮未確認相關說法，不能將媒體轉述寫成正式政策變更。美國對先進晶片出口與企業合規的國會監督仍在，企業需同時評估市場准入與政策不確定性。",
+        "中東航運風險再度進入能源定價。Reuters報導波斯灣及伊拉克周邊油輪發生爆炸與攻擊事件，部分細節尚未能獨立核實；目前可確認的是市場提高運輸風險溢價，尚不能推論原油供應已出現持續性中斷。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜美中晶片出口訊號與全球市場反應",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜美國原油庫存及波斯灣油輪事件",
+          "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T17:44:00Z",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "policy_industry": {
+      "paragraphs": [
+        "聯準會現行政策利率目標區間為4.00%至4.25%，FedWatch對2027年1月會議維持此區間的機率為16.5%，上調一碼至4.25%–4.50%的機率為83.5%。這是相對現行區間的升息定價，不是維持利率的機率；若升息預期持續，長久期成長股、房地產及高槓桿企業將面臨更高折現率與再融資成本。",
+        "Micron與Apple的85億美元合作反映美國本土記憶體供應鏈投資，有助Micron分散AI資料中心以外的客戶需求；但合作預計2028年開始量產，短期營收貢獻仍有限。投資評價仍應檢查產能投資、資本支出回收、客戶集中度及記憶體價格週期，不能把長期採購合作等同近期自由現金流。"
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve｜12月9日FOMC政策聲明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜Micron與Apple 85億美元記憶體合作",
+          "url": "https://www.investing.com/news/stock-market-news/micron-apple-sign-85-billion-deal-for-usmade-memory-chips-5090289",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:20:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "macro": {
+      "paragraphs": [
+        "美國零售銷售11月持平，但扣除汽車與汽油後仍增加0.7%，顯示消費需求尚未全面轉弱；相較之下，12月綜合PMI由53.7降至51.3，製造業產出指數跌至49.2，反映企業活動與新訂單動能明顯降速。投入價格指數升至62.1，顯示成本壓力仍在，這種成長降速與通膨黏性並存的組合，降低Fed快速轉向寬鬆的空間。",
+        "歐元區綜合PMI降至51.3、英國CPI維持3.6%，瑞典央行則維持利率2%並下修年初升息可能性。歐洲各國的成長、通膨與政策週期並不同步；若ECB仍偏向緊縮而景氣持續降速，歐元資產可能同時受到獲利預期與融資成本壓力。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters／Investing.com｜美國12月Flash PMI",
+          "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:49:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters／Investing.com｜美國11月零售銷售",
+          "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-5090131",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T08:41:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜歐元區12月PMI",
+          "url": "https://www.reuters.com/markets/europe/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜英國11月CPI",
+          "url": "https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        }
+      ]
+    },
+    "markets": {
+      "paragraphs": [
+        "美股反彈以科技及半導體最為突出，Stage 2快照顯示那斯達克綜合指數與標普500指數同步收高，費城半導體指數上漲6.10%；羅素2000指數與等權市場廣度仍需觀察。11大產業ETF並非全面齊漲，XLK領先、XLP與XLB等仍收低；歐洲STOXX 600下跌0.89%，全球風險偏好並未同步改善。",
+        "利率與匯率並未配合股市反彈：2年期美債殖利率4.713%、10年期美債殖利率4.897%、30年期美債殖利率5.291%，10年期單日上升5.8個基點；美元指數106.59、美元／日圓162.21。VIX為23.50、Fear & Greed為23（Extreme Fear）；MOVE目標日歷史列未取得，保留待核實，不推測其方向。；CNN Fear & Greed 採用FGScore備援，分數23",
+        "商品市場分化：WTI原油期貨78.88美元、Brent原油期貨86.62美元，庫存下降與航運風險推升能源價格；黃金期貨 GC 3,661.70美元、白銀期貨 SI 42.240美元則回落，反映美元及美債殖利率上行對貴金屬的壓力。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters｜美股科技反彈、美元與美債殖利率上行",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters／MarketScreener｜歐洲股市連跌五日",
+          "url": "https://www.marketscreener.com/news/european-shares-slide-as-soft-euro-zone-pmi-data-adds-to-growth-fears-ce7850dcdd88f727",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T13:01:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜S&P 500 歷史資料頁",
+          "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜SPDR Select Sector ETF historical data",
+          "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜10年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜30年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜US Dollar Index 歷史資料",
+          "url": "https://www.investing.com/indices/usdollar-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜USD/JPY 歷史資料",
+          "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com Global｜CBOE Volatility Index 歷史資料",
+          "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜WTI原油期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Brent期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜黃金期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜白銀期貨歷史數據",
+          "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        }
+      ]
+    },
+    "strategy": {
+      "paragraphs": [
+        "基準情境：維持選擇性風險承擔，而非追價全面加碼。那斯達克綜合指數與費城半導體指數反彈，但羅素2000指數與更多產業ETF仍需確認市場廣度；美國PMI降速、FedWatch升息機率高、美元及長端殖利率上行，對高估值科技與長久期資產形成抵銷。先檢視持倉集中度、槓桿及未來再融資需求。",
+        "風險情境：若美國PMI持續下滑、投入價格維持高檔、Fed升息定價再上修，且2年期美債殖利率與長端殖利率同步走高，成長與成本壓力可能同時惡化。此時優先降低高估值、高槓桿與單一主題集中部位；若通膨與活動數據同步降溫、殖利率回落，則重新評估防禦部位是否過度。",
+        "嚴重情境：若波斯灣航運風險轉化為實際供應中斷，WTI原油期貨與Brent原油期貨持續急升，同時那斯達克綜合指數及費城半導體指數轉弱，應優先降低高Beta與槓桿曝險、提高流動性。目前僅觀察到事件風險溢價，不能將此情境描述為已發生。"
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve｜12月FOMC政策聲明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "status": "VERIFIED",
+          "published_at": "2026-12-09",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Reuters｜美國企業活動與投入價格",
+          "url": "https://www.investing.com/news/economy-news/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-5090427",
+          "status": "VERIFIED",
+          "published_at": "2026-12-16T09:49:00-05:00",
+          "checked_at": "2026-12-17T07:40:17+08:00"
+        },
+        {
+          "label": "Investing.com HK｜Nasdaq Composite 歷史資料",
+          "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com HK｜PHLX Semiconductor 歷史資料",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com CA｜Russell 2000 Historical Data (RUT, NYSE)",
+          "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        },
+        {
+          "label": "Investing.com｜2年期美債殖利率歷史資料",
+          "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+          "status": "VERIFIED",
+          "published_at": "",
+          "checked_at": "2026-12-17T05:13:19.902000+08:00"
+        }
+      ]
+    }
+  },
+  "political_scan": {
+    "checked_at": "2026-12-17T07:40:17+08:00",
+    "domains_checked": [
+      "us_policy",
+      "us_china",
+      "geopolitics",
+      "trade_sanctions",
+      "major_economies",
+      "energy_resources"
+    ],
+    "findings": [
+      {
+        "domain": "us_policy",
+        "title": "Fed偏鷹政策與2027年升息定價",
+        "classification": "policy_guidance_and_market_pricing",
+        "source_url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/",
+        "published_at": "2026-12-16",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "Fed偏鷹政策與2027年升息定價"
+      },
+      {
+        "domain": "us_china",
+        "title": "美中晶片出口政策訊號尚未形成正式決定",
+        "classification": "policy_uncertainty",
+        "source_url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/",
+        "published_at": "2026-12-16",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "美中晶片出口政策訊號尚未形成正式決定"
+      },
+      {
+        "domain": "geopolitics",
+        "title": "波斯灣油輪事件提高能源運輸風險溢價",
+        "classification": "shipping_security_risk",
+        "source_url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+        "published_at": "2026-12-16T17:44:00Z",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "波斯灣油輪事件提高能源運輸風險溢價"
+      },
+      {
+        "domain": "major_economies",
+        "title": "歐洲成長降速與央行決策分歧",
+        "classification": "macro_and_monetary_policy",
+        "source_url": "https://www.investing.com/news/economic-indicators/euro-zone-growth-slows-to-sixmonth-low-in-december-but-new-orders-confidence-improve-pmi-shows-5089289",
+        "published_at": "2026-12-16T04:17:00-05:00",
+        "checked_at": "2026-12-17T07:40:17+08:00",
+        "transmission": "歐洲成長降速與央行決策分歧"
+      }
+    ],
+    "no_material_change_note": "本窗口未核實新的全面制裁措施或正式全面放寬晶片出口政策；波斯灣航運風險尚未證實造成持續性原油供應中斷。",
+    "domain_notes": {
+      "us_policy": "FedWatch為市場機率，不是聯準會承諾。",
+      "us_china": "不將媒體轉述寫成正式出口許可或全面放寬政策。",
+      "geopolitics": "可確認市場風險溢價上升，不能推論已發生持續性原油供應中斷。",
+      "trade_sanctions": "本窗口未核實新的全面關稅或制裁措施正式生效。",
+      "major_economies": "各國政策與景氣週期分歧，不宜將單一國家訊號外推至全球。",
+      "energy_resources": "供應風險與需求基本面需分開追蹤。"
+    }
+  },
+  "news_window": {},
+  "run_metadata": {
+    "run_id": "TAC-2026-12-17-49904974589",
+    "run_dir": "production/runs/TAC-2026-12-17-49904974589",
+    "fixture_path": "production/runs/TAC-2026-12-17-49904974589/report-data.json",
+    "stage1_fixture_path": "production/runs/TAC-2026-12-17-49904974589/stage1-fixture.json",
+    "main_commit_sha": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d",
+    "market_audit_path": "production/runs/TAC-2026-12-17-49904974589/market-snapshot-audit.json",
+    "market_manifest_path": "production/runs/TAC-2026-12-17-49904974589/market-source-verification-manifest.json",
+    "observations_path": "production/runs/TAC-2026-12-17-49904974589/market-history-browser-observations.json",
+    "stage2_receipt_path": "production/runs/TAC-2026-12-17-49904974589/stage2-market-snapshot-receipt.json"
+  },
+  "last_week_calendar_impact_overrides": [],
+  "stage2_market_bootstrap": {
+    "status": "PARTIAL",
+    "preexisting_market_values_used": false,
+    "row_count": 44,
+    "verified_count": 43,
+    "pending_count": 1,
+    "pending_rows": [
+      "risk/move"
+    ],
+    "report_date": "2026-12-17",
+    "trading_date": "2026-12-16",
+    "observation_bundle_sha256": "f4c647ec1cc629b71b329158bb344d5c7b09d0e97dffc7888ffd69aa88f2168f"
+  },
+  "key_levels_reference_items": [
+    {
+      "label": "標普500指數",
+      "value": "6,984.40",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；非技術支撐或壓力位。",
+      "source_url": "https://www.investing.com/indices/us-spx-500-historical-data"
+    },
+    {
+      "label": "費城半導體指數",
+      "value": "9,379.8",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；用於觀察半導體相對強弱。",
+      "source_url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+    },
+    {
+      "label": "10年期美債殖利率",
+      "value": "4.897%",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；長端殖利率仍處高檔。",
+      "source_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+    },
+    {
+      "label": "VIX",
+      "value": "23.50",
+      "type": "last_close_reference",
+      "note": "12/16 Stage 2核實收盤參考值；股市波動指標。",
+      "source_url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487"
+    }
+  ]
+}
