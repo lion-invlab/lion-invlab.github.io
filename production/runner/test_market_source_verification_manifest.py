@@ -373,6 +373,8 @@ def main():
     backup_manifest = build_manifest(cnn_data, "2026-11-23", backup_observations)
     backup_row = next(r for r in backup_manifest["rows"] if r["group"] == "risk" and r["name"] == "fear_greed")
     assert backup_row["verification_status"] == "BACKUP_VERIFIED"
+    assert "核准備援來源" in backup_row["notes"]
+    assert backup_row["evidence_source_role"] == "BACKUP_1"
     assert backup_row["browser_observation_record"]["expected_source_raw_value"] == "17"
 
     print("PASS: synthetic test-only current-run observation bundle exercises the positive manifest path")
