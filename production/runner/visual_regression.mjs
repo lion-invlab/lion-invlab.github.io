@@ -112,12 +112,22 @@ try {
     for (const page of [masterPage, reportPage]) {
       const energyTab = page.locator('label[for="tac-assets-3"]');
       if (await energyTab.count() !== 1) throw new Error(`${v.name}: Energy tab label missing or duplicated`);
-      await energyTab.click();
-      await page.waitForFunction(() => {
-        const radio = document.querySelector("#tac-assets-3");
-        const panel = document.querySelector("#tac-assets-panel-3");
-        return !!radio?.checked && !!panel && getComputedStyle(panel).display !== "none";
-      });
+      if (v.width >= 1200 && page === reportPage) {
+        // Unified MUSE desktop layout deliberately shows all market panels in
+        // one grid and hides the tab strip; the energy panel is already visible.
+        await page.waitForFunction(() => {
+          const panel = document.querySelector("#tac-assets-panel-3");
+          return !!panel && getComputedStyle(panel).display !== "none"
+            && panel.getBoundingClientRect().width > 0;
+        });
+      } else {
+        await energyTab.click();
+        await page.waitForFunction(() => {
+          const radio = document.querySelector("#tac-assets-3");
+          const panel = document.querySelector("#tac-assets-panel-3");
+          return !!radio?.checked && !!panel && getComputedStyle(panel).display !== "none";
+        });
+      }
     }
     const energyAudit = await reportPage.evaluate(() => {
       const panel = document.querySelector("#tac-assets-panel-3");
