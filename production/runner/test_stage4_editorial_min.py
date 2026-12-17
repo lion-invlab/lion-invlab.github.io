@@ -24,7 +24,7 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
         self.valid={"summary":"  昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。  ",
           "quick_read":[" 一句一 ","一句二","一句三","一句四","一句五"],
           "key_points":[{"event":f"事件{i}","inference":f"推論{i}","response":f"應對{i}"} for i in range(5)],
-          "news_selection":{"focus_news":["n1","n2","n3","n4","n5"],"headlines":[]},
+          "news_selection":{"focus_news":["n1","n2","n3","n4","n5"],"headlines":["n6","n7","n8","n9","n10","n11","n12","n13","n14","n15"]},
           "earnings_judgment":[{"id":"e1","judgment":"實際值待確認"}]}
     def test_three_round_fixture_reproduces_1217_four_rejection_classes(self):
         round1=dict(self.valid)
@@ -39,7 +39,7 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
         self.assertIn("summary_title",ids)
         self.assertIn("bad-domain",ids)
         round2=dict(self.valid)
-        round2["news_selection"]={"focus_news":["n1","bad-domain"],"headlines":[]}
+        round2["news_selection"]={"focus_news":["n1","bad-domain","n3","n4","n5"],"headlines":["n6","n7","n8","n9","n10","n11","n12","n13","n14","n15"]}
         _,errors2=validate_editorial_min(round2,self.bundle)
         self.assertEqual({x["item_id"] for x in errors2},{"bad-domain"})
         round3,errors3=validate_editorial_min(self.valid,self.bundle)
@@ -49,7 +49,7 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
         self.assertEqual(len(round3["key_points"]),5)
     def test_unknown_candidate_id_is_item_level_fact_error(self):
         payload=dict(self.valid)
-        payload["news_selection"]={"focus_news":["missing-id"],"headlines":[]}
+        payload["news_selection"]={"focus_news":["missing-id","n2","n3","n4","n5"],"headlines":["n6","n7","n8","n9","n10","n11","n12","n13","n14","n15"]}
         _,errors=validate_editorial_min(payload,self.bundle)
         self.assertEqual([e["item_id"] for e in errors],["missing-id"])
     def test_strict_nested_additional_properties_and_format_normalization(self):
