@@ -74,6 +74,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(len({row["id"] for row in task["items"]}), 44)
         self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
+        self.assertEqual(task["fedwatch"]["unavailable_reason_field"], "reason")
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(set(schema["required"]), {"observations_min", "fedwatch_min"})
         self.assertFalse(schema["additionalProperties"])
