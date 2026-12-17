@@ -212,8 +212,38 @@ def main():
             raise SystemExit("Stage 4 absence metadata must retain error_code and reason")
         if "本日分析缺席，僅行情與行事曆" not in sentiment_text or "本日分析缺席" not in core_interpretation:
             raise SystemExit("Stage 4 absence sentiment must be visibly marked absent")
-        if str(fg_marker.get("data-score", "")).strip() != fg_display:
-            raise SystemExit("market Fear & Greed numeric marker must remain bound to the current fixture")
+        if fg_status == "VERIFIED":
+            if (fg_source.get("read_method")=="CNN_OFFICIAL_PREVIOUS_CLOSE"
+                    or fg_source.get("quote_type")!="cnn_fear_greed_current_score"
+                    or fg_source.get("url") not in (fg_source.get("approved_primary_urls") or [])
+                    or fg_source.get("source_score_value") is None):
+                raise SystemExit("Stage 4 absence cannot weaken official CNN Fear & Greed source verification")
+            try:
+                canonical_fg=str(int(float(fg_source["source_score_value"])+0.5))
+            except (TypeError,ValueError):
+                raise SystemExit("CNN Fear & Greed source score is not numeric")
+            if canonical_fg!=fg_display or str(fg_marker.get("data-score","")).strip()!=fg_display:
+                raise SystemExit("current CNN Fear & Greed score/marker differs from its verified source")
+        elif fg_status == "BACKUP_VERIFIED":
+            backup_value=fg_source.get("backup_source_score_value")
+            if backup_value is None or str(fg_source.get("source_role","")).upper() not in ("BACKUP_1","BACKUP_2","BACKUP","SECONDARY"):
+                raise SystemExit("Stage 4 absence cannot weaken verified Fear & Greed backup identity")
+            try:
+                canonical_fg=str(int(float(backup_value)+0.5))
+            except (TypeError,ValueError):
+                raise SystemExit("CNN Fear & Greed backup source score is not numeric")
+            if canonical_fg!=fg_display or str(fg_marker.get("data-score","")).strip()!=fg_display:
+                raise SystemExit("verified Fear & Greed backup score/marker mismatch")
+        elif fg_status in ("PENDING","TOOL_READ_FAILURE","SOURCE_NO_DATA","DATE_MISMATCH"):
+            if (fg_display!="待確認" or fg_source.get("verified_at_tw")
+                    or fg_source.get("verification_status")!=fg_status
+                    or fg_source.get("source_score_value") is not None
+                    or fg_source.get("backup_source_score_value") is not None
+                    or str(fg_marker.get("data-score","")).strip()
+                    or fg_marker.get("aria-hidden")!="true"):
+                raise SystemExit("Stage 4 absence must preserve the unverified Fear & Greed pending state")
+        else:
+            raise SystemExit(f"unsupported CNN Fear & Greed verification status: {fg_status!r}")
     elif fg_status == "VERIFIED":
         if fg_source.get("read_method")=="CNN_OFFICIAL_PREVIOUS_CLOSE":
             raise SystemExit("CNN previous_close must never be substituted for the current Fear & Greed dashboard score")

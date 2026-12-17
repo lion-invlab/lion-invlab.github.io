@@ -21,7 +21,7 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
         "report_date":context["report_date"],"trading_date":context["trading_date"],
         "error_code":error_code,"reason":reason,"display_text":marker
     }
-    fixture["summary_title"]="本日分析缺席｜僅行情與行事曆"
+    fixture["summary_title"]="本日分析缺席，僅行情與行事曆"
     fixture["summary"]=marker
     fixture["summary_points"]=[
         {"label":"總結","text":marker+" 不提供市場總結或方向判斷。"},
