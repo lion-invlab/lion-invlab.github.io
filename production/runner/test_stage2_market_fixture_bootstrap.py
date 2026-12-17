@@ -200,9 +200,11 @@ class BootstrapTests(unittest.TestCase):
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
             "fedwatch_min": {
-                "target_meeting": "2026-12-16", "current_target_range": "3.75-4.00%",
-                "updated_at_tw": "2026-11-26 06:30", "probabilities": [{"range":"3.50-3.75%","probability":25}],
-                "web_reader_ref": "turn1view0", "web_line_start": 10, "web_line_end": 15,
+                "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
+                "updated_at_tw": "2026-11-26 05:00", "probabilities": [
+                    {"outcome": "hold", "rate_range": "3.50%-3.75%", "probability": 100}
+                ],
+                "web_reader_ref": "test-web-ref", "web_line_start": 1, "web_line_end": 5
             },
         }, blank, task, context)
         self.assertEqual(errors, [])
