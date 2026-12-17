@@ -184,6 +184,11 @@ def main():
     internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
     task["rejected_items"]=item_errors
     task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
+    task["retry_status"]=(
+        "AUTO_RETRY_REQUIRED" if item_errors and task["repair_round"] < 3
+        else "DEADLINE_DELIVER_WITH_NOTES" if item_errors
+        else "CLEAR"
+    )
     task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     internal_bundle=run_dir/"market-history-web-observations-normalized.json"
     internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
