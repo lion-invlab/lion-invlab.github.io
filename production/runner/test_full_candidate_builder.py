@@ -349,8 +349,8 @@ monday_sentiment = monday_absence_soup.select_one("#sentiment")
 if monday_sentiment is None or monday_absence_marker not in monday_sentiment.get_text(" ", strip=True):
     raise SystemExit("Monday Stage 4 absence fixture: sentiment area missing absence marker")
 monday_core = monday_absence_soup.select_one(".today-focus .focus-panel.focus-core .callout")
-if monday_core is None or "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" not in monday_core.get_text(" ", strip=True) or "交付說明" not in monday_core.get_text(" ", strip=True):
-    raise SystemExit("Monday Stage 4 absence fixture: core disclosure missing the absence reason or delivery-scope marker")
+if monday_core is None or monday_absence_marker not in monday_core.get_text(" ", strip=True) or "交付說明" not in monday_core.get_text(" ", strip=True):
+    raise SystemExit("Monday Stage 4 absence fixture: core disclosure missing the absence marker or delivery-scope marker")
 monday_provenance_comment = next(
     (str(x) for x in monday_absence_soup.find_all(string=lambda x: isinstance(x, Comment) and "TAC_BUILD_PROVENANCE" in str(x))),
     None,
