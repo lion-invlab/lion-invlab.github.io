@@ -641,6 +641,21 @@ body{padding-top:var(--tac-fixed-header-h,0px)!important}
 #tac-fund-notice .tfn-dialog{width:min(380px,calc(100vw - 36px))!important;max-height:62dvh!important;border-radius:14px!important;box-shadow:0 14px 44px rgba(11,31,58,.30)!important}
 }
 @media print{header.top{position:static!important}body{padding-top:0!important}}
+/* Toolbar buttons/scroll fix (owner report 2026-12-17 12:04): the navy
+   sidebar unification changed text colour but not the original white
+   .tac-side-link background (white buttons, unreadable), and the
+   permanent sidebar had no vertical scroll so the history picker was
+   clipped on short screens. Static toolbar pages carry the same rules. */
+@media (min-width:1100px){
+#tac-side-tools{height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin}
+#tac-side-tools>*{flex-shrink:0!important}
+#tac-side-tools a.tac-side-link{background:transparent!important;color:#d7e0ec!important}
+#tac-side-tools a.tac-side-link:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#tac-side-tools a.tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.06)!important}
+#tac-side-tools .tac-history-mini button{background:rgba(255,255,255,.14)!important;color:#fff!important}
+#tac-side-tools .tac-history-mini button.primary{background:#b8202f!important;color:#fff!important}
+}
 </style>
 <script id="tac-unify-fix-js">
 (function(){
