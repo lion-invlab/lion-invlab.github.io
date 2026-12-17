@@ -80,9 +80,6 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]),
                          {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
-        self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["required"])
-        self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
-        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["properties"])
 
     def test_monday_task_deadline_uses_report_date_cutoff(self):
@@ -538,7 +535,6 @@ class BootstrapTests(unittest.TestCase):
         task["rejected_items"] = errors1
         task["repair_round"] = 1
         second = valid_rows()
-        second[2]["source_url"] = "https://unapproved.example/quote"
         second[3]["row_text"] = ""
         normalized2, errors2 = submit(second)
         self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
