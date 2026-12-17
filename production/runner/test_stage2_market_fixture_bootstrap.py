@@ -62,6 +62,7 @@ class BootstrapTests(unittest.TestCase):
         task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
         self.assertEqual(task["report_date"], "2026-11-26")
         self.assertEqual(task["target_trading_date"], "2026-11-25")
+        self.assertEqual(task["deadline_at_utc"], "2026-11-25T22:45:00Z")
         self.assertEqual(len(task["items"]), 44)
         self.assertEqual(len(task["model_output_fields"]) * len(task["items"]), 308)
         self.assertEqual(len(task["model_authored_fields"]) * len(task["items"]), 264)
