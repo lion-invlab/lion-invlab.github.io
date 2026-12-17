@@ -88,6 +88,10 @@ for report_date, template_key, source_name in cases:
         }
         for key, title in layers
     }
+    data["market_analysis_takeaways"] = [
+        {"layer": key, "label": label, "takeaway": f"合成速讀句 {index + 1}：僅驗證 Builder 五句速讀槽位，不代表真實市場判斷。"}
+        for index, ((key, _), label) in enumerate(zip(layers, ("政治", "政策", "宏觀", "市場", "策略")))
+    ]
     data["political_scan"] = {
         "checked_at": "2026-11-22T08:10:00+08:00",
         "domains_checked": domains,
@@ -119,6 +123,11 @@ for report_date, template_key, source_name in cases:
     article = soup.select_one("#market-analysis")
     if article is None:
         raise SystemExit(f"{template_key}: candidate Builder output missing #market-analysis")
+    speed_read = article.select_one(".muse-speed")
+    if speed_read is None or len(speed_read.select("li")) != 5:
+        raise SystemExit(f"{template_key}: five authored Stage 4 quick-read lines did not render")
+    if "合成速讀句 5" not in speed_read.get_text(" ", strip=True):
+        raise SystemExit(f"{template_key}: fifth quick-read sentence is missing")
     actual = [
         (node.get("data-analysis-layer"), node.find(["h2", "h3", "h4"], recursive=False).get_text(" ", strip=True))
         for node in article.select(":scope > .market-analysis-layer")
