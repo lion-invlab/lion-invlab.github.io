@@ -79,6 +79,13 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id"})
         self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
 
+    def test_monday_task_deadline_uses_saturday_production_date(self):
+        data = fixture()
+        data["report_date"] = "2026-11-30"
+        data["trading_date"] = "2026-11-27"
+        task = build_task_stage2(data)
+        self.assertEqual(task["deadline_at_utc"], "2026-11-27T22:45:00Z")
+
     def test_task_uses_cnn_official_designated_url_and_keeps_backups_ordered(self):
         data = fixture()
         source = data["risk"]["fear_greed"]["source"]
