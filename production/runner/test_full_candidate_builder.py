@@ -19,6 +19,21 @@ OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(RUNNER))
 import build_review_html as builder
 
+
+def authoritative_calendar_fixture(report_date):
+    previous_ref = os.environ.get("GITHUB_REF")
+    os.environ["GITHUB_REF"] = "refs/heads/main"
+    try:
+        return builder.project_calendar_data(
+            builder.load_authoritative_calendar(report_date)
+        )["calendar"]
+    finally:
+        if previous_ref is None:
+            os.environ.pop("GITHUB_REF", None)
+        else:
+            os.environ["GITHUB_REF"] = previous_ref
+
+
 manifest = json.loads((ROOT / "production/config/mother-template-manifest.json").read_text(encoding="utf-8"))
 domains = ["us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources"]
 layers = [
@@ -194,9 +209,7 @@ absence_data["run_id"] = absence_run_id
 absence_data["report_date"] = absence_report_date
 absence_data["trading_date"] = absence_trading_date
 apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
-absence_calendar = builder.project_calendar_data(
-    builder.load_authoritative_calendar(absence_report_date)
-)["calendar"]
+absence_calendar = authoritative_calendar_fixture(absence_report_date)
 (OUT / f"calendar-{absence_report_date}.json").write_text(
     json.dumps(absence_calendar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
@@ -327,9 +340,7 @@ for override in monday_absence_data.get("calendar_impact_overrides", []):
     event = monday_events.get(override.get("event_id"), {})
     override["source"] = event.get("source_url")
 apply_stage4_absence_payload(monday_absence_data, monday_absence_receipt, monday_absence_context)
-monday_absence_calendar = builder.project_calendar_data(
-    builder.load_authoritative_calendar(monday_absence_report_date)
-)["calendar"]
+monday_absence_calendar = authoritative_calendar_fixture(monday_absence_report_date)
 (OUT / f"calendar-{monday_absence_report_date}.json").write_text(
     json.dumps(monday_absence_calendar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
