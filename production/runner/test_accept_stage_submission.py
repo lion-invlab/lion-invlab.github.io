@@ -143,9 +143,7 @@ class AcceptStageSubmissionTests(unittest.TestCase):
     def test_stage4_corrected_submission_after_pass_is_audited_and_reaccepted(self):
         mark_stage2_and_stage3_pass(self.run)
         artifact = self.run / "stage4-editorial-content.json"
-        payload = {"run_id": self.context["run_id"],
-                   "report_date": self.context["report_date"],
-                   "trading_date": self.context["trading_date"]}
+        payload = editorial_min_payload()
         put(artifact, payload)
         acceptor.accept_stage_submission(self.run, "STAGE_4")
         receipt = self.run / "stage4-analysis-receipt.json"
