@@ -35,6 +35,7 @@ _ALLOWED = {
     "FAILED": set(),
     "PARTIAL": set(),
     "PASS": set(),
+    "DELIVERED_WITH_NOTES": set(),
     "SKIPPED": set(),
 }
 
@@ -248,8 +249,6 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
     stages = state.get("stages")
     if not isinstance(stages, dict) or set(stages) != set(STAGES):
         raise ValueError("run-state must contain exactly six canonical stages")
-    if stages["STAGE_2"]["status"] == "DELIVERED_WITH_NOTES" and "DELIVERED_WITH_NOTES" not in STAGE_STATUS:
-        raise ValueError("Stage 2 delivery status is invalid")
     if stages["STAGE_1"]["status"] != "PASS":
         raise ValueError("Stage 1 must remain PASS for every initialized Run")
     if sum(1 for s in STAGES if stages[s]["status"] == "RUNNING") > 1:
