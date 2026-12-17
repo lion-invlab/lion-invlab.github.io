@@ -3933,97 +3933,6 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         raise ValueError(f"market analysis mother layer order mismatch: {actual_keys}")
 
     political_scan_receipt = validate_political_scan(data)
-    # Optional structured layout input (validated before any DOM mutation).
-    # Absent keys mean plain paragraph rendering, exactly as before.
-    absence = data.get("editorial_absence")
-    scan = data.get("political_scan")
-    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
-        if not all(str(absence.get(key) or "").strip() for key in ("run_id","report_date","trading_date","error_code","reason","display_text")):
-            raise ValueError("Stage 4 absence marker is missing Run identity, error_code or reason")
-        if not isinstance(scan, dict) or scan.get("status") != "ABSENT_DEADLINE" or scan.get("domains_checked") != [] or scan.get("findings") != []:
-            raise ValueError("Stage 4 absence political scan must be explicitly absent, not reported as a completed scan")
-        return {"status":"ABSENT_DEADLINE","checked_at":str(scan.get("checked_at") or ""),
-            "domains_checked":[],"finding_count":0,"event_status_classifications":[],
-            "policy_transmission_completeness":0,"scenario_analysis_coverage":0,
-            "scenario_analysis_status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
-            "no_material_change_note":str(absence["reason"])}
-    if not isinstance(scan, dict):
-        raise ValueError("Fixture is missing required political_scan evidence object")
-    checked_at = str(scan.get("checked_at") or "").strip()
-    if not checked_at:
-        raise ValueError("political_scan.checked_at is required")
-    domains = scan.get("domains_checked")
-    if not isinstance(domains, list) or domains != list(POLITICAL_DOMAINS):
-        raise ValueError("political_scan.domains_checked must contain all six scan domains")
-    findings = scan.get("findings")
-    if not isinstance(findings, list):
-        raise ValueError("political_scan.findings must be a list")
-    classifications = []
-    for index, finding in enumerate(findings):
-        if not isinstance(finding, dict) or not str(finding.get("title") or "").strip():
-            raise ValueError(f"political_scan.findings[{index}] requires a title")
-        if finding.get("domain") not in POLITICAL_DOMAINS:
-            raise ValueError(f"political_scan.findings[{index}] has an unknown domain")
-        classification = str(finding.get("classification") or "").strip()
-        if not classification:
-            raise ValueError(f"political_scan.findings[{index}] requires an explicit classification")
-        classifications.append(classification)
-        if not str(finding.get("source_url") or "").startswith(("https://", "http://")):
-            raise ValueError(f"political_scan.findings[{index}] requires a source URL")
-        if not str(finding.get("published_at") or "").strip() or not str(finding.get("checked_at") or "").strip():
-            raise ValueError(f"political_scan.findings[{index}] requires publication and check timestamps")
-        if not str(finding.get("transmission") or "").strip():
-            raise ValueError(f"political_scan.findings[{index}] requires a transmission explanation")
-    if not findings and not str(scan.get("no_material_change_note") or "").strip():
-        raise ValueError("empty political_scan.findings requires no_material_change_note")
-    strategy = ((data.get("market_analysis") or {}).get("strategy") or {})
-    strategy_paragraphs = strategy.get("paragraphs") or []
-    required_scenarios = ("基準情境", "風險情境", "嚴重情境")
-    scenarios_covered = [
-        label for label in required_scenarios
-        if any(label in str(paragraph) for paragraph in strategy_paragraphs)
-    ]
-    scenario_coverage = len(scenarios_covered)
-    scenario_status = "PASS" if scenario_coverage == 3 else ("PARTIAL" if scenario_coverage else "NOT_TESTED")
-    return {
-        "status": "PASS",
-        "checked_at": checked_at,
-        "domains_checked": list(domains),
-        "finding_count": len(findings),
-        "event_status_classifications": classifications,
-        "policy_transmission_completeness": len(findings),
-        "scenario_analysis_coverage": scenario_coverage,
-        "scenario_analysis_status": scenario_status,
-        "scenario_labels_covered": scenarios_covered,
-        "no_material_change_note": str(scan.get("no_material_change_note") or ""),
-    }
-
-def populate_market_analysis_preserving_dom(soup, data, manifest):
-    """Populate five mother-owned analysis nodes; validate evidence but never render citations."""
-    contract = manifest.get("analysis_slots", {}).get("market_analysis")
-    if not isinstance(contract, dict) or contract.get("required") is not True:
-        raise ValueError("Manifest has no required market_analysis slot contract")
-    container = unique(soup, contract.get("container_selector", ""), "five-layer market analysis container")
-    parent = unique(soup, contract.get("parent_selector", ""), "market analysis parent")
-    if container.parent is not parent:
-        raise ValueError("market analysis container is not a direct child of its approved parent")
-    sentiment = unique(soup, "#sentiment", "market sentiment")
-    if container.find_next(id="sentiment") is not sentiment:
-        raise ValueError("market analysis must appear before the existing sentiment section")
-    title = unique(container, contract.get("title_selector", ""), "market analysis title")
-    if title.get_text(" ", strip=True) != "市場深度解析":
-        raise ValueError("market analysis mother title changed unexpectedly")
-
-    layers = contract.get("layers")
-    if not isinstance(layers, list) or len(layers) != len(ANALYSIS_LAYER_KEYS):
-        raise ValueError("Manifest must define exactly five ordered market analysis layers")
-    actual_layer_nodes = container.select(":scope > .market-analysis-layer")
-    expected_keys = [key for key, _ in ANALYSIS_LAYER_KEYS]
-    actual_keys = [node.get("data-analysis-layer") for node in actual_layer_nodes]
-    if actual_keys != expected_keys:
-        raise ValueError(f"market analysis mother layer order mismatch: {actual_keys}")
-
-    political_scan_receipt = validate_political_scan(data)
     absence = data.get("editorial_absence")
     analysis = data.get("market_analysis")
     if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
@@ -4058,7 +3967,8 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         return {"container_selector":contract["container_selector"],"layer_order":expected_keys,
             "layers":receipt,"political_scan":political_scan_receipt,"visible_sources":False,
             "source_evidence_retained_in_receipt":False,"editorial_absence":"ABSENT_DEADLINE"}
-
+    # Optional structured layout input (validated before any DOM mutation).
+    # Absent keys mean plain paragraph rendering, exactly as before.
     structured, takeaways = validate_market_analysis_layout(data, expected_keys)
     analysis = data.get("market_analysis")
     if not isinstance(analysis, dict):
