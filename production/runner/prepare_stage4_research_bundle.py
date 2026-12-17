@@ -91,8 +91,16 @@ def _candidate_news(data, run_dir):
         ident=str(item.get("id") or hashlib.sha256((title+"|"+link).encode()).hexdigest()[:12])
         if ident in seen: continue
         seen.add(ident); result.append({"id":ident,"title":title,"source":publisher,"date":published,"link":link})
-        if len(result)>=15: break
-    return result
+        if len(result)>=30: break
+    def priority(item):
+        source=str(item.get("source") or "").casefold()
+        link=str(item.get("link") or "").casefold()
+        if "鉅亨" in source or "cnyes.com" in link: return 0
+        if "investing.com" in source or "investing.com" in link: return 1
+        if "reuters" in source or "reuters.com" in link or "ap " in source or "apnews.com" in link: return 2
+        return 3
+    result.sort(key=priority)
+    return result[:15]
 
 def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     context=read_json(run_dir/"run-context.json"); data=read_json(run_dir/"report-data.json")
@@ -130,7 +138,7 @@ def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
       "market_snapshot_sha256":market_digest(data),
       "frozen_market_summary":{"row_count":len(compact_rows),"rows":compact_rows,"unresolved_rows":unresolved_compact,"market_status_counts":counts,"fedwatch":fw},
       "calendar":{"current_week":ce,"previous_week":pce},
-      "earnings":{"current_week":ee,"previous_week":pee,"classification_timezone":"Asia/Taipei","cutoff":"05:25"},
+      "earnings":{"current_week":ee,"previous_week":pee,"classification_timezone":"Asia/Taipei","cutoff":"05:25","cutoff_taipei":context["report_date"]+" 05:25"},
       "fed_schedule":{"events":fed,"includes_media_interviews":True},
       "candidate_news":_candidate_news(data,run_dir),
       "news_window":{"start_taipei":start_tw,"cutoff_taipei":cutoff,"rule":"Original publication time in Asia/Taipei; report-date and earnings classification use 05:25 Taipei cutoff. Monday report reviews prior week."},
