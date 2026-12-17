@@ -76,15 +76,15 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
-        self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
+        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
 
-    def test_monday_task_deadline_uses_saturday_production_date(self):
+    def test_monday_task_deadline_uses_report_date_cutoff(self):
         data = fixture()
         data["report_date"] = "2026-11-30"
         data["trading_date"] = "2026-11-27"
         task = build_task_stage2(data)
-        self.assertEqual(task["deadline_at_utc"], "2026-11-27T22:45:00Z")
+        self.assertEqual(task["deadline_at_utc"], "2026-11-29T22:45:00Z")
 
     def test_task_uses_cnn_official_designated_url_and_keeps_backups_ordered(self):
         data = fixture()
@@ -132,7 +132,7 @@ class BootstrapTests(unittest.TestCase):
         rows[4]["observation_record_sha256"] = "model-must-not-author-this"
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
-            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
+            "report_date": "2026-12-17", "target_trading_date": "2026-12-16",
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
@@ -164,7 +164,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("observation_record_sha256", normalized["observations_min"][4])
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
-        self.assertTrue(normalized["observations"][3]["observed_row_text"].startswith("2026-11-25"))
+        self.assertEqual(normalized["observations"][3]["observed_row_text"], "2026-11-25 | close and daily change from the dated source row")
         self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"} for row in rows[:4]))
         self.assertEqual(len(errors), 3)
         self.assertEqual(sum(len(item["errors"]) for item in errors), 3)
@@ -185,24 +185,26 @@ class BootstrapTests(unittest.TestCase):
         blank["risk"]["move"]["source"]["approved_backup_urls"] = [
             "https://www.tradingview.com/symbols/ICE-MOVE/"
         ]
-        task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
+        blank["report_date"] = "2026-12-17"
+        blank["trading_date"] = "2026-12-16"
+        task = build_task_stage2(blank, "2026-12-17", "2026-12-16")
         rows = []
         for spec in task["items"]:
             row = {
                 "id": spec["id"], "close": "100.00", "change_pct": "+0.50",
-                "row_date": "2026-11-25",
-                "row_text": "2026-11-25 | dated historical row",
+                "row_date": "2026-12-16",
+                "row_text": "2026-12-16 | dated historical row",
                 "source_url": spec["url"], "captured_at": "2000-01-01T00:00:00Z",
             }
             if spec["id"] == "risk:move":
                 row.update({
                     "close": "72.10", "change_pct": "-1.20",
                     "row_date": None,
-                    "row_text": "2026-11-25 | latest non-session quote",
+                    "row_text": "2026-12-16 | latest non-session quote",
                     "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
                 })
             rows.append(row)
-        context = {"run_id": "TAC-2026-11-26-MOVE", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
+        context = {"run_id": "TAC-2026-12-17-MOVE", "report_date": "2026-12-17", "trading_date": "2026-12-16"}
         normalized, errors = normalize_minimal_bundle({
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
