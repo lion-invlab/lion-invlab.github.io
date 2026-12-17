@@ -624,6 +624,78 @@ main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
 """
 
 
+# Consistency unification (owner-approved 2026-12-17): desktop top nav
+# (incl. theme toggle) stays pinned, fund-countdown notice becomes a
+# bottom-right corner card instead of a centre modal covering the
+# dashboard, and the sidebar history date picker is prefilled with
+# today like every other page. Desktop-only (>=1200px); mobile layout
+# untouched. Static toolbar pages carry the matching navy sidebar.
+MUSE_UNIFY_FIX = """
+<style id="tac-unify-fix">
+@media (min-width:1200px){
+header.top{position:fixed!important;left:208px!important;right:0!important;top:0!important;z-index:1000!important}
+body{padding-top:var(--tac-fixed-header-h,0px)!important}
+#tac-side-tools .tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
+#tac-fund-notice{inset:auto!important;right:18px!important;bottom:18px!important;left:auto!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;display:block!important;z-index:100500}
+#tac-fund-notice[hidden]{display:none!important}
+#tac-fund-notice .tfn-dialog{width:min(380px,calc(100vw - 36px))!important;max-height:62dvh!important;border-radius:14px!important;box-shadow:0 14px 44px rgba(11,31,58,.30)!important}
+}
+@media print{header.top{position:static!important}body{padding-top:0!important}}
+</style>
+<script id="tac-unify-fix-js">
+(function(){
+  var mq=window.matchMedia('(min-width:1200px)');
+  var header=document.querySelector('header.top');
+  function measure(){
+    if(!header||!mq.matches)return;
+    if(window.scrollY>140&&document.documentElement.style.getPropertyValue('--tac-fixed-header-h'))return;
+    var h=header.offsetHeight;
+    document.documentElement.style.setProperty('--tac-fixed-header-h',h+'px');
+    document.documentElement.style.setProperty('--tac-header-h',h+'px');
+  }
+  measure();
+  window.addEventListener('load',measure);
+  var t=null;
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(measure,120);});
+  var dateInput=document.getElementById('tacHistoryDate');
+  if(dateInput&&!dateInput.value){
+    var n=new Date();
+    dateInput.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  }
+  var notice=document.getElementById('tac-fund-notice');
+  if(notice&&mq.matches){
+    var key='tac-fund-notice-dismissed';
+    var today=new Date().toDateString();
+    var dismissed=false;
+    try{dismissed=window.localStorage.getItem(key)===today;}catch(e){}
+    document.addEventListener('DOMContentLoaded',function(){
+      document.body.style.overflow='';
+      if(dismissed)notice.hidden=true;
+    });
+    var remember=function(){try{window.localStorage.setItem(key,today);}catch(e){}};
+    var closeBtn=document.getElementById('tfn-close');
+    var ack=document.getElementById('tfn-ack');
+    if(closeBtn)closeBtn.addEventListener('click',remember);
+    if(ack)ack.addEventListener('change',function(){if(this.checked)remember();});
+  }
+})();
+</script>
+"""
+
+
+def apply_unify_consistency(soup):
+    """Pin desktop top nav, corner-card fund notice, prefill history date."""
+    if soup.find(id="tac-unify-fix") is not None:
+        return False
+    body = soup.body
+    if body is None:
+        raise ValueError("unify consistency fix needs a <body> element")
+    fragment = BeautifulSoup(MUSE_UNIFY_FIX, "html.parser")
+    for node in list(fragment.contents):
+        body.append(node.extract())
+    return True
+
+
 def apply_toolbar_home_link(soup):
     """Add 早報首頁 as the first toolbar item (owner decision 2026-12-17).
 
@@ -5564,6 +5636,7 @@ def main():
     apply_sparklines(soup, data)
     apply_desktop_layout(soup)
     apply_seasonal_theme(soup, report_date)
+    apply_unify_consistency(soup)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
     if report_meta is None or report_meta.get("content") != report_iso:
