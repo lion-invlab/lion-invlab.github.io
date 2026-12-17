@@ -190,6 +190,8 @@ apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
 # Mirror the Stage 5-only one-line title normalization; never pass the raw
 # editorial separator title into the Builder's constrained H1 slot.
 absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
+absence_data["earnings_health"] = {}
+absence_data.pop("earnings_health_note", None)
 absence_data["review_ready_blockers"] = []
 absence_fixture = FIXTURES / "report-data-2026-11-20-absence-candidate.json"
 absence_json = json.dumps(absence_data, ensure_ascii=False, indent=2) + "\n"
@@ -280,6 +282,8 @@ monday_absence_data["report_date"] = monday_absence_report_date
 monday_absence_data["trading_date"] = monday_absence_trading_date
 apply_stage4_absence_payload(monday_absence_data, monday_absence_receipt, monday_absence_context)
 monday_absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
+monday_absence_data["earnings_health"] = {}
+monday_absence_data.pop("earnings_health_note", None)
 monday_absence_data["review_ready_blockers"] = []
 monday_absence_fixture = FIXTURES / "report-data-2026-11-23-absence-candidate.json"
 monday_absence_fixture.write_text(json.dumps(monday_absence_data, ensure_ascii=False, indent=2), encoding="utf-8")
