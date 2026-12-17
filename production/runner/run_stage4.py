@@ -161,7 +161,7 @@ def assemble_editorial_min(min_doc:dict,bundle:dict,data:dict)->dict:
         "points":[{"label":f"觀察{i+1}","text":v} for i,v in enumerate(quick)]},
       "key_levels":[],"sentiment":data.get("sentiment") or "審慎",
       "market_sentiment":data.get("market_sentiment") or data.get("sentiment") or "審慎",
-      "news_cutoff_taipei":cutoff,
+      "news_cutoff_taipei":cutoff,"report_cutoff_taipei":cutoff,
       "news_window_taipei":bundle["news_window"]["start_taipei"]+" 至 "+cutoff,
       "earnings_judgment":min_doc["earnings_judgment"],
       "warning_note":"","quality_note":""}
@@ -226,6 +226,12 @@ def main():
     market_analysis=editorial.get("market_analysis") or {}
     political_scan=editorial.get("political_scan") or {}
     data["earnings_judgment"]=editorial.get("earnings_judgment",[])
+    earnings_map={str(x["id"]):x["judgment"] for x in editorial.get("earnings_judgment",[]) if x.get("id")}
+    earnings_doc=data.get("earnings")
+    if isinstance(earnings_doc,dict) and isinstance(earnings_doc.get("events"),list):
+        for event in earnings_doc["events"]:
+            if isinstance(event,dict) and str(event.get("id")) in earnings_map:
+                event["editorial_judgment"]=earnings_map[str(event.get("id"))]
     data.update({
       "summary_title":editorial.get("summary_title",""),
       "summary_points":summary_points,
@@ -235,7 +241,7 @@ def main():
       "market_analysis":market_analysis,"political_scan":political_scan,
       "core_observation":editorial.get("core_observation",[]),"observation":editorial.get("observation",[]),
       "key_levels":editorial.get("key_levels",[]),"market_comments":editorial.get("market_comments",{}),
-      "news_cutoff_taipei":editorial.get("news_cutoff_taipei",""),
+      "news_cutoff_taipei":editorial.get("news_cutoff_taipei",""),"report_cutoff_taipei":editorial.get("report_cutoff_taipei",""),
       "news_window_taipei":editorial.get("news_window_taipei",""),
       "warning_note":editorial.get("warning_note",""),"quality_note":editorial.get("quality_note","")
     })
