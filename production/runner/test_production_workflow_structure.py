@@ -63,7 +63,7 @@ assert stage2.index("Refresh main after Stage 1 handoff") < stage2.index("Inspec
 assert "if: ${{ always() && needs['stage1-create-run'].result == 'success' }}" in stage2
 assert 'git merge --ff-only origin/main' in stage2
 assert 'validate_state(state,expected_run_id=context["run_id"])' in stage2
-assert 'stage2_status=state["stages"]["STAGE_2"]["status"]' in stage2
+assert 'state[\'stages\'][\'STAGE_2\'][\'status\']' in stage2
 assert "task-stage2.json" in stage1
 
 assert "task-stage2.json" in stage1
