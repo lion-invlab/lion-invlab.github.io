@@ -926,7 +926,7 @@ def main():
         raise SystemExit("Stage 5 editorial QA found empty or duplicated summary paragraphs")
     sentiment_text=str(fixture_doc.get("sentiment") or "").strip()
     sentiment_adapter={"status":"NOT_REQUIRED","reason":"Stage 4 market sentiment already meets the Stage 5 editorial contract"}
-    if len(sentiment_text)<80:
+    if not stage4_absent and len(sentiment_text)<80:
         # Stage 4 currently supplies a short headline in sentiment while its
         # market-analysis layer contains the full, evidence-backed market read.
         # Build a distinct sentiment synthesis from those existing observations;
@@ -950,7 +950,11 @@ def main():
         sentiment_text=expanded
         sentiment_adapter={"status":"APPLIED","source":"market_analysis.markets",
             "reason":"Expanded the short Stage 4 sentiment headline into an evidence-backed synthesis using only existing Stage 4 market observations; the substantive/distinct QA threshold remains unchanged."}
-    if len(sentiment_text)<80 or sentiment_text in summary_texts:
+    if stage4_absent:
+        if "本日分析缺席" not in sentiment_text or stage4_doc.get("error_code") not in sentiment_text:
+            raise SystemExit("Stage 5 absence mode must not generate a market-sentiment interpretation")
+        sentiment_adapter={"status":"ABSENT_DEADLINE","reason":stage4_doc.get("absence_reason")}
+    elif len(sentiment_text)<80 or sentiment_text in summary_texts:
         raise SystemExit("Stage 5 editorial QA requires a substantive, distinct market-sentiment interpretation")
     # Normalize only the Stage 5 Builder copy. The upstream editorial payload may
     # carry an ISO-8601 offset timestamp; the legacy Builder contract is Taipei
@@ -962,11 +966,16 @@ def main():
             builder_fixture_doc.get("summary_points"))
     except ValueError as exc:
         raise SystemExit(str(exc))
-    try:
-        builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
-            builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
-    except ValueError as exc:
-        raise SystemExit(str(exc))
+    if stage4_absent:
+        builder_fixture_doc["focus_news"]=[]
+        builder_fixture_doc["headlines"]=[]
+        builder_headlines_window_adapter={"status":"NOT_APPLICABLE_ABSENT_EDITORIAL","retained_count":0}
+    else:
+        try:
+            builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
+                builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
     editorial_earnings_note=""
     current_earnings_health=builder_fixture_doc.get("earnings_health")
@@ -1092,18 +1101,28 @@ def main():
     europe_values=verified_region_changes(europe_specs,3)
     def pct_text(values):
         return "、".join(f"{label} {value:+.2f}%" for label,value in values)
-    builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
-        "美股：" + pct_text(us_values) + "。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
-        "亞股：" + pct_text(asia_values) + "。區域表現有強弱差異，不能概括為全面同步上漲。",
-        "歐股：" + pct_text(europe_values) + "。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
-    ]
+    if stage4_absent:
+        builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
+            "美股行情數據：" + pct_text(us_values) + "。本日分析缺席，不提供市場解讀。",
+            "亞股行情數據：" + pct_text(asia_values) + "。本日分析缺席，不提供市場解讀。",
+            "歐股行情數據：" + pct_text(europe_values) + "。本日分析缺席，不提供市場解讀。"
+        ]
+    else:
+        builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
+            "美股：" + pct_text(us_values) + "。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
+            "亞股：" + pct_text(asia_values) + "。區域表現有強弱差異，不能概括為全面同步上漲。",
+            "歐股：" + pct_text(europe_values) + "。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
+        ]
     builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     analysis_payload=fixture_doc.get("market_analysis") or {}
     expected_layer_keys={"political","policy_industry","macro","markets","strategy"}
     if set(analysis_payload)!=expected_layer_keys:
         raise SystemExit("Stage 5 editorial QA requires all five distinct analysis layers")
     source_count_by_layer={key:len((analysis_payload.get(key) or {}).get("sources") or []) for key in expected_layer_keys}
-    if any(count<1 for count in source_count_by_layer.values()):
+    if stage4_absent:
+        if any(count!=0 for count in source_count_by_layer.values()):
+            raise SystemExit("Stage 4 absence must not contain synthetic or carried-forward analysis sources")
+    elif any(count<1 for count in source_count_by_layer.values()):
         raise SystemExit("Stage 5 editorial QA requires traceable sources in all five analysis layers")
     strategy_paragraphs=(analysis_payload.get("strategy") or {}).get("paragraphs") or []
     sp500_item=(fixture_doc.get("global_markets") or {}).get("標普500指數") or {}
@@ -1165,14 +1184,22 @@ def main():
     political_domains=artifact_validation.get("political_domains_checked") or []
     political_classes=artifact_validation.get("political_event_status_classifications") or []
     political_findings=(fixture_doc.get("political_scan") or {}).get("findings") or []
-    if artifact_validation.get("political_geopolitical_scan")!="PASS" or len(political_domains)!=6:
-        raise SystemExit("Stage 5 political/geopolitical scan QA is incomplete")
-    if len(political_classes)!=len(political_findings) or artifact_validation.get("policy_transmission_completeness")!=len(political_findings):
-        raise SystemExit("Stage 5 policy-transmission QA does not cover all classified findings")
-    try:
-        scenario_qa=evaluate_scenario_qa(fixture_doc,strategy_paragraphs,builder_scan_receipt,artifact_validation)
-    except ValueError as exc:
-        raise SystemExit(str(exc))
+    if stage4_absent:
+        if (artifact_validation.get("political_geopolitical_scan")!="ABSENT_DEADLINE"
+                or political_domains or political_classes
+                or artifact_validation.get("policy_transmission_completeness")!=0):
+            raise SystemExit("Stage 4 absence political scan must be explicitly absent, not represented as completed research")
+        scenario_qa={"coverage":0,"status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "reason":stage4_doc.get("absence_reason")}
+    else:
+        if artifact_validation.get("political_geopolitical_scan")!="PASS" or len(political_domains)!=6:
+            raise SystemExit("Stage 5 political/geopolitical scan QA is incomplete")
+        if len(political_classes)!=len(political_findings) or artifact_validation.get("policy_transmission_completeness")!=len(political_findings):
+            raise SystemExit("Stage 5 policy-transmission QA does not cover all classified findings")
+        try:
+            scenario_qa=evaluate_scenario_qa(fixture_doc,strategy_paragraphs,builder_scan_receipt,artifact_validation)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     execute([sys.executable,str(RUNNER/"validate_mother_dom_contract.py"),
         "--mother",str((ROOT/context["mother"]["path"]).relative_to(ROOT)),
         "--report",report_arg,"--template",template_key],run_dir/"qa-dom-contract.log")
@@ -1183,7 +1210,7 @@ def main():
     interaction_smoke_script,interaction_smoke_adapter=prepare_pending_aware_interaction_smoke(run_dir)
     os.environ["TEMPLATE_KEY"]="monday" if template_key=="monday" else "weekday"
     execute(["node",str(interaction_smoke_script.relative_to(ROOT)),report_arg,
-        str(interaction_json.relative_to(ROOT)),str((run_dir/"stage4-editorial-content.json").relative_to(ROOT))],run_dir/"qa-interaction.log")
+        str(interaction_json.relative_to(ROOT)),str((run_dir/("stage4-absence-receipt.json" if stage4_absent else "stage4-editorial-content.json")).relative_to(ROOT))],run_dir/"qa-interaction.log")
     if sha(output)!=html_sha:raise SystemExit("Review HTML bytes changed during QA")
     visual_report=visual_dir/"visual-regression.json"
     if not visual_report.is_file():raise SystemExit("Visual regression report missing")
@@ -1227,12 +1254,12 @@ def main():
     }
     render_path=run_dir/"render-manifest.json"
     render_path.write_text(json.dumps(render_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    stage5_status=determine_stage5_status(stage2_doc,fixture_doc)
+    stage5_status="DELIVERED_WITH_NOTES" if stage4_absent else determine_stage5_status(stage2_doc,fixture_doc)
     if visual_content_findings:stage5_status="DELIVERED_WITH_NOTES"
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
-        "data_content":{"status":stage2_doc.get("status","DELIVERED_WITH_NOTES"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
+        "data_content":{"status":stage2_doc.get("status","DELIVERED_WITH_NOTES"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"ABSENT_DEADLINE" if stage4_absent else "PASS","stage4_absence":stage4_doc if stage4_absent else None,"stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
         "visual_interaction":{"status":"DELIVERED_WITH_NOTES" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction,"interaction_smoke_adapter":interaction_smoke_adapter},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
@@ -1244,11 +1271,11 @@ def main():
     qa_path.write_text(json.dumps(qa,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt={"status":stage5_status,"run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "stage_wr_loaded":wr_loaded,"stage5_input_compatibility":stage5_input_compatibility,
-      "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding["research_bundle_sha256"],
+      "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding.get("research_bundle_sha256"),
       "market_snapshot_sha256":editorial_binding["market_snapshot_sha256"],"html_path":str(output.relative_to(ROOT)),"html_sha256":html_sha,
       "visual_interaction_status":"DELIVERED_WITH_NOTES" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,"interaction_smoke_adapter":interaction_smoke_adapter,
       "render_manifest_sha256":sha(render_path),"qa_sidecar_sha256":sha(qa_path),
-      "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"PASS",
+      "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"ABSENT_DEADLINE" if stage4_absent else "PASS","stage4_absence":stage4_doc if stage4_absent else None,
       "elapsed_seconds":round(time.monotonic()-start,3)}
     receipt_path=run_dir/"stage5-render-qa-receipt.json"
     receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
