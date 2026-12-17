@@ -2423,7 +2423,7 @@ def classify_calendar_group(item, report_iso, report_cutoff):
     # Date-only calendar entries (especially US earnings with a before/after
     # market session) parse to Taipei midnight. They are not release timestamps:
     # never promote them to "published" solely because time_known was set.
-    has_clock_time = bool(re.search(r"[T ]\\d{1,2}:\\d{2}", event_text))
+    has_clock_time = bool(re.search(r"[T ]\d{1,2}:\d{2}", event_text))
     time_known = item.get("time_known") is True and has_clock_time
 
     if status in ("released", "published", "completed"):
