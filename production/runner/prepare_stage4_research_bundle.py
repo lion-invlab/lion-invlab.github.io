@@ -61,7 +61,7 @@ def _compact(value, limit=320):
 
 def _project_events(doc, fields, limit):
     values=doc.get("events",[]) if isinstance(doc,dict) else []
-    return [{k:_compact(item.get(k),500 if k in ("impact","judgment","earnings_commentary") else 180)
+    return [{k:_compact(item.get(k),240 if k=="impact" else 140 if k in ("previous","forecast","actual","eps_comparison_reason","revenue_comparison_reason","eps_actual_display","eps_estimate_display","revenue_actual_display","revenue_estimate_display") else 160 if k=="source_url" else 120)
              for k in fields if item.get(k) is not None}
             for item in values[:limit] if isinstance(item,dict)]
 
@@ -83,10 +83,10 @@ def _candidate_news(data, run_dir):
     result=[]; seen=set()
     for item in raw:
         if not isinstance(item,dict): continue
-        title=_compact(item.get("title") or item.get("headline"),220)
+        title=_compact(item.get("title") or item.get("headline"),180)
         link=str(item.get("url") or item.get("link") or item.get("source_url") or "").strip()
-        publisher=_compact(item.get("source") or item.get("source_name") or item.get("publisher"),100)
-        published=_compact(item.get("published_at") or item.get("date") or item.get("published_date"),80)
+        publisher=_compact(item.get("source") or item.get("source_name") or item.get("publisher"),70)
+        published=_compact(item.get("published_at") or item.get("date") or item.get("published_date"),40)
         if not title or not publisher or not published or not link.startswith("https://"): continue
         ident=str(item.get("id") or hashlib.sha256((title+"|"+link).encode()).hexdigest()[:12])
         if ident in seen: continue
@@ -102,21 +102,21 @@ def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     if data.get("report_date")!=context["report_date"] or data.get("trading_date")!=context["trading_date"]:
         raise ValueError("Run dates do not match the working report data")
     rows,unresolved=market_rows(data); compact_rows=[]
-    keep=("group","name","display","change_display","verification_status","data_date","quote_type","source_name","source_url","instrument_identity","market_data_status")
+    keep=("group","name","display","change_display","verification_status","data_date","source_name","source_url")
     for row in rows: compact_rows.append({k:_compact(row.get(k),180) for k in keep if row.get(k) is not None})
     counts={}
     for row in compact_rows:
         status=row.get("market_data_status") or row.get("verification_status") or "MISSING"
         counts[status]=counts.get(status,0)+1
-    unresolved_compact=[r for r in compact_rows if (r.get("market_data_status") or r.get("verification_status")) not in ("VERIFIED","BACKUP_VERIFIED","CLOSED")]
+    unresolved_compact=[{"group":r.get("group"),"name":r.get("name"),"status":r.get("verification_status","MISSING")} for r in compact_rows if r.get("verification_status") not in ("VERIFIED","BACKUP_VERIFIED")]
     cal=read_optional(run_dir/"calendar.json",{}); prior_cal=read_optional(run_dir/"last-week-calendar.json",{})
     earn=read_optional(run_dir/"earnings.json",{}); prior_earn=read_optional(run_dir/"last-week-earnings.json",{})
     cf=("id","date","event_date","region","name","stars","time_known","status","previous","forecast","actual","impact","source_url","source_name")
-    ef=("id","date","event_date","company","ticker","industry","stars","session","time_type","time_known","status","reporting_period","eps_actual_display","eps_estimate_display","eps_comparison_status","eps_comparison_reason","revenue_actual_display","revenue_estimate_display","revenue_comparison_status","revenue_comparison_reason","earnings_comparison_summary","earnings_commentary","judgment","price_reaction","source_url","source_name")
+    ef=("id","date","event_date","company","ticker","industry","stars","session","time_type","time_known","status","reporting_period","eps_actual_display","eps_estimate_display","eps_comparison_status","eps_comparison_reason","revenue_actual_display","revenue_estimate_display","revenue_comparison_status","revenue_comparison_reason","source_url","source_name")
     ce=_project_events(cal,cf,100); pce=_project_events(prior_cal,cf,40)
     ee=_project_events(earn,ef,80); pee=_project_events(prior_earn,ef,40)
     terms=("fed","federal reserve","fomc","powell","聯準會","聯儲","鮑爾","央行官員","媒體訪談","訪談","interview")
-    fed=[e for e in ce+pce if any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
+    fed=[{k:_compact(e.get(k),120 if k=="impact" else 160) for k in ("id","date","event_date","region","name","source_url","source_name","impact") if e.get(k) is not None} for e in ce+pce if any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
     production_date=date.fromisoformat(context.get("production_date") or (report_date-timedelta(days=2) if report_date.weekday()==0 else report_date).isoformat())
     start_day=report_date-timedelta(days=3 if report_date.weekday()==0 else 1)
     start_tw=datetime.combine(start_day,time(12,0)).isoformat(timespec="minutes")
