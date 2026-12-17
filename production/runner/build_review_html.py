@@ -2277,6 +2277,7 @@ def main():
         raise ValueError("stale mother-template sentiment interpretation remains")
     absence = data.get("editorial_absence")
     if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        news_window_label = "本日分析缺席"
         news_scan = unique(soup, "#news-scan", "news scan")
         news_scan["hidden"] = "hidden"
         news_scan["style"] = (str(news_scan.get("style") or "") + ";display:none!important").strip(";")
