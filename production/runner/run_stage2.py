@@ -184,11 +184,11 @@ def main():
     internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
     task["rejected_items"]=item_errors
     task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
-    task["retry_status"]=(
-        "AUTO_RETRY_REQUIRED" if item_errors and task["repair_round"] < 3
-        else "DEADLINE_DELIVER_WITH_NOTES" if item_errors
-        else "CLEAR"
-    )
+    deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
+    now_utc=datetime.now(timezone.utc)
+    retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline
+    task["retry_status"]=("AUTO_RETRY_REQUIRED" if retry_open else
+                          "DEADLINE_DELIVER_WITH_NOTES" if item_errors else "CLEAR")
     task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     internal_bundle=run_dir/"market-history-web-observations-normalized.json"
     internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
@@ -232,7 +232,7 @@ def main():
     receipt_path.write_text(json.dumps(stage2_receipt_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt=stage2_receipt_doc
     handoff={
-      "status":receipt.get("status"),
+      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),\n      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
       "run_id":context["run_id"],
       "report_date":report_date,
       "trading_date":context["trading_date"],
@@ -253,7 +253,7 @@ def main():
         chart3["ledger_path"]=str(ledger_path.relative_to(ROOT))
     elapsed=round(time.monotonic()-started,3)
     observations=load(observations_path)
-    output_files=[fixture_path,observations_path,manifest_path,receipt_path]
+    output_files=[fixture_path,observations_path,manifest_path,receipt_path,task_path]
     if ledger_path.is_file() and chart3.get("status") in ("APPENDED","NOOP_IDENTICAL_OBSERVATION"):
         output_files.append(ledger_path)
     summary={
@@ -282,15 +282,21 @@ def main():
     summary_path=run_dir/"stage2-run-summary.json"
     summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     state=load(state_path)
+    if summary["status"] == "REPAIR_REQUIRED":
+        summary["run_state"]={"state_version":state["state_version"],"stage2_status":state["stages"]["STAGE_2"]["status"],"next_stage":state["current_stage"]}
+        summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
+        summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        print(json.dumps(summary,ensure_ascii=False,indent=2))
+        return
     stage2_status=summary["status"]
     state=transition_state(state,stage="STAGE_2",expected_version=state["state_version"],expected_status="SUBMITTED",new_status=stage2_status,
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=web_bundle_sha256,output_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
         receipt_path=str(receipt_path.relative_to(ROOT)))
-    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     summary["run_state"]={"state_version":state["state_version"],"stage2_status":state["stages"]["STAGE_2"]["status"],"next_stage":state["current_stage"]}
     summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
-    summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     if summary["status"] not in ("PASS","DELIVERED_WITH_NOTES"):
         raise SystemExit("Stage 2 did not produce a valid handoff")
