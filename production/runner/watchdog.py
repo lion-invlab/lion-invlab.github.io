@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 TAIPEI = ZoneInfo("Asia/Taipei")
 WINDOW_START = time(5, 20)
 WINDOW_END = time(7, 40)
-WORKER_ALERT_AFTER = time(5, 40)
+WORKER_ALERT_AFTER = time(6, 45)
 DELIVERY_DEADLINE = time(6, 45)
 
 

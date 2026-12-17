@@ -272,10 +272,16 @@ class WatchdogTests(unittest.TestCase):
             result = decide(Path(tmp), self.at("05:30"))
             self.assertEqual(result["action"], "dispatch_recover")
 
-    def test_waiting_on_worker_alerts(self):
+    def test_no_run_after_deadline_does_not_start_late_production(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result=decide(Path(tmp),self.at("06:45"))
+            self.assertEqual(result["action"],"alert")
+            self.assertIn("no Run exists",result["reason"])
+
+    def test_waiting_on_worker_alerts_at_0645_deadline(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_run(Path(tmp))
-            result = decide(Path(tmp), self.at("06:00"))
+            result = decide(Path(tmp), self.at("06:45"))
             self.assertEqual(result["action"], "alert")
 
     def test_delivered_is_none(self):

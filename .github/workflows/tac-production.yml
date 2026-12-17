@@ -696,6 +696,11 @@ jobs:
           # 2026-12-16 recovery: idempotent worker wakes have a 75-minute acceptance window.
           # 2026-12-16 recovery follow-up: dispatcher output contract is validated in the same PR.
           for attempt in $(seq 1 150); do
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45 Asia/Taipei."
+              exit 1
+            fi
             git fetch origin main
             git merge --ff-only origin/main
             if git cat-file -e "HEAD:$OBSERVATION_PATH" 2>/dev/null; then
@@ -733,6 +738,11 @@ jobs:
         run: |
           set -euo pipefail
           for round in 1 2 3; do
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 validation/repair exceeded 06:45 Asia/Taipei."
+              exit 1
+            fi
             python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
             test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
             test -s "$RUN_DIR/stage2-run-summary.json"
@@ -912,8 +922,13 @@ jobs:
           git fetch origin main || true
           git merge --ff-only origin/main || true
           if [ -s "$RUN_DIR/run-state.json" ]; then
+            ERROR_CODE="WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}"
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              ERROR_CODE="DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}"
+            fi
             python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
-              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+              --error-code "$ERROR_CODE" || true
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- "$RUN_DIR/run-state.json" || true
@@ -1041,6 +1056,11 @@ jobs:
           REJECTED_SHA=""
           # 2026-12-16 recovery: idempotent editorial worker wakes have a 60-minute acceptance window.
           for attempt in $(seq 1 120); do
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45 Asia/Taipei."
+              exit 1
+            fi
             git fetch origin main
             git merge --ff-only origin/main
             if [ -s "$CONTENT_FILE" ]; then

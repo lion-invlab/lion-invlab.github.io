@@ -258,3 +258,7 @@ watchdog_source = Path("production/runner/watchdog.py").read_text(encoding="utf-
 assert "DELIVERY_DEADLINE = time(6, 45)" in watchdog_source
 assert "DELIVERY_DEADLINE_EXCEEDED" in watchdog_source
 assert "FAILED persisted in run-state" in watchdog_source
+
+assert "DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45" in workflow
+assert "DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45" in workflow
+assert "DELIVERY_DEADLINE_EXCEEDED_" in workflow
