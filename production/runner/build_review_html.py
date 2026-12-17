@@ -1743,7 +1743,18 @@ POLITICAL_CLASSIFICATIONS = {
 
 def validate_political_scan(data):
     """Validate dated political findings and explicit base/risk/severe scenario coverage."""
+    absence = data.get("editorial_absence")
     scan = data.get("political_scan")
+    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        if not all(str(absence.get(key) or "").strip() for key in ("run_id","report_date","trading_date","error_code","reason","display_text")):
+            raise ValueError("Stage 4 absence marker is missing Run identity, error_code or reason")
+        if not isinstance(scan, dict) or scan.get("status") != "ABSENT_DEADLINE" or scan.get("domains_checked") != [] or scan.get("findings") != []:
+            raise ValueError("Stage 4 absence political scan must be explicitly absent, not reported as a completed scan")
+        return {"status":"ABSENT_DEADLINE","checked_at":str(scan.get("checked_at") or ""),
+            "domains_checked":[],"finding_count":0,"event_status_classifications":[],
+            "policy_transmission_completeness":0,"scenario_analysis_coverage":0,
+            "scenario_analysis_status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "no_material_change_note":str(absence["reason"])}
     if not isinstance(scan, dict):
         raise ValueError("Fixture is missing required political_scan evidence object")
     checked_at = str(scan.get("checked_at") or "").strip()
@@ -1821,7 +1832,40 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         raise ValueError(f"market analysis mother layer order mismatch: {actual_keys}")
 
     political_scan_receipt = validate_political_scan(data)
+    absence = data.get("editorial_absence")
     analysis = data.get("market_analysis")
+    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        marker = str(absence.get("display_text") or "").strip()
+        if not marker.startswith("本日分析缺席，僅行情與行事曆"):
+            raise ValueError("Stage 4 absence display marker is missing or malformed")
+        if not isinstance(analysis, dict) or set(analysis) != set(expected_keys):
+            raise ValueError("Stage 4 absence must retain the five mother-owned analysis layer slots")
+        receipt=[]
+        for expected, (key, expected_title) in zip(layers, ANALYSIS_LAYER_KEYS):
+            if expected.get("key") != key or expected.get("title") != expected_title:
+                raise ValueError(f"Manifest market analysis layer contract mismatch for {key}")
+            section=unique(container,expected.get("section_selector",""),f"market analysis section {key}")
+            content=unique(section,expected.get("content_selector",""),f"market analysis content {key}")
+            payload=analysis[key]
+            if not isinstance(payload,dict) or payload.get("paragraphs") != [marker] or payload.get("sources") != []:
+                raise ValueError(f"Stage 4 absence {key} layer must contain only the explicit absence marker and zero sources")
+            if section.parent is not container:
+                raise ValueError(f"market analysis section {key} is not a direct child of its container")
+            heading=section.find(["h2","h3","h4"],recursive=False)
+            if heading is None or heading.get_text(" ",strip=True)!=expected_title:
+                raise ValueError(f"market analysis heading changed unexpectedly for {key}")
+            content.clear()
+            paragraph=BeautifulSoup("","html.parser").new_tag("p")
+            paragraph["class"]=["editorial-absence-marker"]
+            paragraph.string=marker
+            content.append(paragraph)
+            section["data-editorial-absence"]="true"
+            receipt.append({"key":key,"title":expected_title,"paragraph_count":1,
+                "source_count":0,"sources":[],"status":"ABSENT_DEADLINE","text":marker})
+        container["data-editorial-absence"]="true"
+        return {"container_selector":contract["container_selector"],"layer_order":expected_keys,
+            "layers":receipt,"political_scan":political_scan_receipt,"visible_sources":False,
+            "source_evidence_retained_in_receipt":False,"editorial_absence":"ABSENT_DEADLINE"}
     if not isinstance(analysis, dict):
         raise ValueError("Fixture is missing required market_analysis five-layer object")
     if set(analysis) != set(expected_keys):
@@ -2225,66 +2269,85 @@ def main():
         raise ValueError("market sentiment interpretation did not render from current report data")
     if "10/27 已核實" in sent.get_text(" ", strip=True):
         raise ValueError("stale mother-template sentiment interpretation remains")
-    # Rebuild every news card's complete data-bearing fields from the current JSON.
-    # Never retain mother-template source URLs, publication timestamps or report-window labels.
-    from urllib.parse import urlparse
-    # Derive the report-specific news window before rendering either news section.
-    news_window_start = (report_date - timedelta(days=3 if monday else 1)).strftime("%Y/%m/%d")
-    news_window_start_label = news_window_start + " 12:00"
-    news_cutoff = str(data.get("news_cutoff_taipei") or report_cutoff)
-    try:
-        news_cutoff_dt = datetime.strptime(news_cutoff[:16], "%Y-%m-%d %H:%M")
-    except ValueError as exc:
-        raise ValueError("news_cutoff_taipei must be an explicit Taipei YYYY-MM-DD HH:MM timestamp") from exc
-    news_start_dt = datetime.strptime(news_window_start + " 12:00", "%Y/%m/%d %H:%M")
-    if news_cutoff_dt < news_start_dt:
-        raise ValueError("news cutoff precedes the Monday/weekday news-window start")
-    news_window_end_label = news_cutoff_dt.strftime("%Y/%m/%d %H:%M")
-    news_window_label = f"{news_window_start_label}–{news_window_end_label}（台灣時間）"
-    for section_id, items_key, expected, section_label in [
-        ("global-focus","focus_news",5,"全球焦點"),
-        ("headlines","headlines",10,"市場熱門頭條")
-    ]:
-        box=unique(soup,f"#{section_id}",section_id)
-        nodes=box.select(".newsitem")
-        items=data[items_key]
-        if len(items)!=expected:
-            raise ValueError(f"{items_key}: expected exactly {expected} current records, got {len(items)}")
-        if len(nodes)<expected:
-            raise ValueError(f"{section_id}: mother cards {len(nodes)} < {expected}")
-        for idx,item in enumerate(items):
-            if not item.get("title") or not item.get("summary") or not item.get("url") or not item.get("published_at_tw"):
-                raise ValueError(f"{items_key}[{idx}]: title/summary/url/published_at_tw required")
-            if not str(item["url"]).startswith("https://"):
-                raise ValueError(f"{items_key}[{idx}]: non-HTTPS source URL")
-            node=nodes[idx]
-            title=unique(node,".news-title, h3, h4, strong",f"{section_id}[{idx}] title")
-            prefix=(f"{idx+1}. " if section_id=="global-focus" else f"{idx+1:02d}｜")
-            set_text(title,prefix+item["title"])
-            summary_nodes=node.select(".news-summary, p, .summary")
-            if not summary_nodes:
-                raise ValueError(f"{section_id}[{idx}]: summary slot missing")
-            set_text(summary_nodes[0],item["summary"])
-            meta=unique(node,".newsmeta",f"{section_id}[{idx}] source metadata")
-            meta.clear()
-            host=urlparse(item["url"]).hostname or "原始來源"
-            source=soup.new_tag("a",href=item["url"],target="_blank",rel="noopener")
-            published_source = str(item.get("published_at_source") or item['published_at_tw'])
-            source_timezone = str(item.get("source_timezone") or "Asia/Taipei")
-            published_display = f"{published_source} {source_timezone}" if source_timezone == "Asia/Taipei" else f"{published_source} {source_timezone}（台灣 {item['published_at_tw']}）"
-            updated_source = str(item.get("updated_at_source") or item.get("updated_at_tw") or "原文未標示")
-            updated_tw = str(item.get("updated_at_tw") or "原文未標示")
-            updated_display = updated_source if ("未標示" in updated_source or "未提供絕對時間" in updated_source) else f"{updated_source}（台灣 {updated_tw}）"
-            source.string=f"{host}｜原文發布 {published_display}｜最後更新 {updated_display}｜閱讀原文 ↗"
-            meta.append(source)
-        # Keep the report date and window visible in both news section headers.
-        panel_meta=box.select_one(".tab-panel-meta")
-        if panel_meta:
-            set_text(panel_meta,f"{section_label}｜報告日期 {report_label}｜新聞時間窗：{news_window_label}")
-        warning=box.select_one(".news-window-warning")
-        if warning and section_id=="global-focus":
-            set_text(warning,f"新聞時間窗｜{news_window_label}（台灣時間）。以下 5 則逐則列出發布時間與原始來源；不以行情報價或波動率數據充當新聞。")
-    # Replace stale mother-template market snapshot labels; never leave its old 10/23 dates.
+    absence = data.get("editorial_absence")
+    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        news_scan = unique(soup, "#news-scan", "news scan")
+        news_scan["hidden"] = "hidden"
+        news_scan["style"] = (str(news_scan.get("style") or "") + ";display:none!important").strip(";")
+        for section_id in ("global-focus", "headlines"):
+            box = unique(soup, f"#{section_id}", section_id)
+            for node in box.select(".newsitem"):
+                node.decompose()
+            box["data-editorial-absence"] = "true"
+        for section_id in ("earnings", "sp500-earnings-health"):
+            node = soup.select_one(f"#{section_id}")
+            if node is not None:
+                node["hidden"] = "hidden"
+                node["style"] = (str(node.get("style") or "") + ";display:none!important").strip(";")
+        for link in soup.select('a[href="#news-scan"], a[href="#earnings"], a[href="#sp500-earnings-health"]'):
+            link["hidden"] = "hidden"
+            link["aria-hidden"] = "true"
+    else:
+        # Rebuild every news card's complete data-bearing fields from the current JSON.
+        # Never retain mother-template source URLs, publication timestamps or report-window labels.
+        from urllib.parse import urlparse
+        # Derive the report-specific news window before rendering either news section.
+        news_window_start = (report_date - timedelta(days=3 if monday else 1)).strftime("%Y/%m/%d")
+        news_window_start_label = news_window_start + " 12:00"
+        news_cutoff = str(data.get("news_cutoff_taipei") or report_cutoff)
+        try:
+            news_cutoff_dt = datetime.strptime(news_cutoff[:16], "%Y-%m-%d %H:%M")
+        except ValueError as exc:
+            raise ValueError("news_cutoff_taipei must be an explicit Taipei YYYY-MM-DD HH:MM timestamp") from exc
+        news_start_dt = datetime.strptime(news_window_start + " 12:00", "%Y/%m/%d %H:%M")
+        if news_cutoff_dt < news_start_dt:
+            raise ValueError("news cutoff precedes the Monday/weekday news-window start")
+        news_window_end_label = news_cutoff_dt.strftime("%Y/%m/%d %H:%M")
+        news_window_label = f"{news_window_start_label}–{news_window_end_label}（台灣時間）"
+        for section_id, items_key, expected, section_label in [
+            ("global-focus","focus_news",5,"全球焦點"),
+            ("headlines","headlines",10,"市場熱門頭條")
+        ]:
+            box=unique(soup,f"#{section_id}",section_id)
+            nodes=box.select(".newsitem")
+            items=data[items_key]
+            if len(items)!=expected:
+                raise ValueError(f"{items_key}: expected exactly {expected} current records, got {len(items)}")
+            if len(nodes)<expected:
+                raise ValueError(f"{section_id}: mother cards {len(nodes)} < {expected}")
+            for idx,item in enumerate(items):
+                if not item.get("title") or not item.get("summary") or not item.get("url") or not item.get("published_at_tw"):
+                    raise ValueError(f"{items_key}[{idx}]: title/summary/url/published_at_tw required")
+                if not str(item["url"]).startswith("https://"):
+                    raise ValueError(f"{items_key}[{idx}]: non-HTTPS source URL")
+                node=nodes[idx]
+                title=unique(node,".news-title, h3, h4, strong",f"{section_id}[{idx}] title")
+                prefix=(f"{idx+1}. " if section_id=="global-focus" else f"{idx+1:02d}｜")
+                set_text(title,prefix+item["title"])
+                summary_nodes=node.select(".news-summary, p, .summary")
+                if not summary_nodes:
+                    raise ValueError(f"{section_id}[{idx}]: summary slot missing")
+                set_text(summary_nodes[0],item["summary"])
+                meta=unique(node,".newsmeta",f"{section_id}[{idx}] source metadata")
+                meta.clear()
+                host=urlparse(item["url"]).hostname or "原始來源"
+                source=soup.new_tag("a",href=item["url"],target="_blank",rel="noopener")
+                published_source = str(item.get("published_at_source") or item['published_at_tw'])
+                source_timezone = str(item.get("source_timezone") or "Asia/Taipei")
+                published_display = f"{published_source} {source_timezone}" if source_timezone == "Asia/Taipei" else f"{published_source} {source_timezone}（台灣 {item['published_at_tw']}）"
+                updated_source = str(item.get("updated_at_source") or item.get("updated_at_tw") or "原文未標示")
+                updated_tw = str(item.get("updated_at_tw") or "原文未標示")
+                updated_display = updated_source if ("未標示" in updated_source or "未提供絕對時間" in updated_source) else f"{updated_source}（台灣 {updated_tw}）"
+                source.string=f"{host}｜原文發布 {published_display}｜最後更新 {updated_display}｜閱讀原文 ↗"
+                meta.append(source)
+            # Keep the report date and window visible in both news section headers.
+            panel_meta=box.select_one(".tab-panel-meta")
+            if panel_meta:
+                set_text(panel_meta,f"{section_label}｜報告日期 {report_label}｜新聞時間窗：{news_window_label}")
+            warning=box.select_one(".news-window-warning")
+            if warning and section_id=="global-focus":
+                set_text(warning,f"新聞時間窗｜{news_window_label}（台灣時間）。以下 5 則逐則列出發布時間與原始來源；不以行情報價或波動率數據充當新聞。")
+        # Replace stale mother-template market snapshot labels; never leave its old 10/23 dates.
     for section_id, section_label in [
         ("global-markets", "全球主要股市"),
         ("bonds", "美債殖利率"),
@@ -3452,6 +3515,7 @@ def main():
         "builder_path": str(Path(__file__).relative_to(ROOT)),
         "builder_blob_sha": sha_blob(Path(__file__).read_text(encoding="utf-8")),
         "market_analysis_slot_receipt": market_analysis_receipt,
+        "editorial_absence": data.get("editorial_absence"),
         "summary_source_receipt": summary_source_receipt,
         # Repository and branch metadata live on each week record, not the
         # top-level calendar envelope returned by load_authoritative_calendar().
