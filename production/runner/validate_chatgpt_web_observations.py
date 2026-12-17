@@ -80,7 +80,7 @@ def _move_capture_is_after_us_close(raw: dict) -> bool:
     if captured.tzinfo is None:
         return False
     eastern = captured.astimezone(ZoneInfo("America/New_York"))
-    return eastern.date() == target and eastern.time() >= _time_cls(16, 0)
+    return eastern.date() > target or (eastern.date() == target and eastern.time() >= _time_cls(16, 0))
 
 def is_move_after_hours_quote(raw: dict, group: str, name: str) -> bool:
     """Allow TradingView latest quote as the completed close only outside market hours."""
