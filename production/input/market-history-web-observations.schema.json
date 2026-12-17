@@ -3,19 +3,9 @@
   "title": "TAC Stage 2 minimal model observations",
   "type": "object",
   "required": [
-    "report_date",
-    "target_trading_date",
     "observations_min"
   ],
   "properties": {
-    "report_date": {
-      "type": "string",
-      "format": "date"
-    },
-    "target_trading_date": {
-      "type": "string",
-      "format": "date"
-    },
     "observations_min": {
       "type": "array",
       "items": {
@@ -70,5 +60,5 @@
       "additionalProperties": true
     }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }
