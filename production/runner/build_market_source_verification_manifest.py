@@ -461,7 +461,12 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
                 "checked_at_tw": source.get("verified_at_tw") or source.get("read_at_taipei") or source.get("read_at"),
                 "source_record_updated_at_tw": source.get("checked_at_tw"),
                 **verification,
-                "notes": source.get("note") if verification["verification_status"] in ("VERIFIED", "BACKUP_VERIFIED", "CLOSED") and verification.get("evidence_status") != "MARKET_CLOSED_UNVERIFIED" else "待擷取來源歷史資料列並逐項核對；目前僅有 Fixture 內來源中繼資料。",
+                "notes": (
+                    f"核准備援來源：{observation.get('source_type') or observation.get('source_role') or 'approved backup'}（{observation.get('evidence_source_url') or observation.get('source_url')}）"
+                    if verification["verification_status"] == "BACKUP_VERIFIED"
+                    else source.get("note") if verification["verification_status"] in ("VERIFIED", "CLOSED") and verification.get("evidence_status") != "MARKET_CLOSED_UNVERIFIED"
+                    else "待確認：來源資料列未完成核實。"
+                ),
             })
     for name, display in (data.get("sectors") or {}).items():
         source = (data.get("sector_sources") or {}).get(name) or {}
@@ -478,7 +483,12 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
             "checked_at_tw": source.get("verified_at_tw") or source.get("read_at_taipei") or source.get("read_at"),
             "source_record_updated_at_tw": source.get("checked_at_tw"),
             **verification,
-            "notes": source.get("note") if verification["verification_status"] == "VERIFIED" else "待擷取來源歷史資料列並逐項核對；目前僅有 Fixture 內來源中繼資料。",
+            "notes": (
+                f"核准備援來源：{source.get('name') or observation.get('source_role') or 'approved backup'}（{observation.get('evidence_source_url') or observation.get('source_url')}）"
+                if verification["verification_status"] == "BACKUP_VERIFIED"
+                else source.get("note") if verification["verification_status"] == "VERIFIED"
+                else "待確認：來源資料列未完成核實。"
+            ),
         })
     rows.sort(key=lambda row: (row["group"], row["name"]))
     if len(rows) != 44:
