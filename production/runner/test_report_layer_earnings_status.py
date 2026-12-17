@@ -32,7 +32,7 @@ def fixture(status="pending_verification", event_date=EVENT["event_date"]):
                 "name": "Investing.com（轉述Reuters；僅核對發布狀態）",
                 "url": "https://hk.investing.com/news/earnings/article-1768330",
             },
-            "note": "公告時間已過；第三方報導指出結果已發布，但官方實際值待核實。",
+            "note": "公告時間已過；第三方報導指出結果已發布，但官方實際值待確認。",
         }],
     }
 
@@ -45,18 +45,18 @@ def main():
     # Calendar grouping must compare aware event timestamps with a Taipei-local cutoff.
     assert classify_calendar_group(event, "2026-11-20", "2026-11-20 05:25") == "published"
     assert event["_calendar_publication_state"] == "pending_verification"
-    assert earnings_status_label(event, "eps", "pending") == "公告已發布；實際值待核實"
-    assert "官方實際值待核實" in earnings_commentary(event)
-    assert calendar_actual_display(event, "2026-11-20 05:25") == "公告已發布；實際值待核實"
+    assert earnings_status_label(event, "eps", "pending") == "公告已發布；實際值待確認"
+    assert "官方實際值待確認" in earnings_commentary(event)
+    assert calendar_actual_display(event, "2026-11-20 05:25") == "公告已發布；實際值待確認"
 
     # A report-layer flag must not force a future event into the published group.
     future = dict(EVENT, event_date="2026-11-20T06:00:00+08:00", status="pending_verification",
                   report_layer_status_only=True, report_layer_status_source={"url": "https://example.com/status"},
                   time_known=True)
     assert classify_calendar_group(future, "2026-11-20", "2026-11-20 05:25") == "today"
-    assert earnings_status_label(future, "eps", "pending") == "公布狀態待核實"
-    assert calendar_actual_display(future, "2026-11-20 05:25") == "公布狀態待核實"
-    assert "公布狀態待核實" in earnings_commentary(future)
+    assert earnings_status_label(future, "eps", "pending") == "公布狀態待確認"
+    assert calendar_actual_display(future, "2026-11-20 05:25") == "公布狀態待確認"
+    assert "公布狀態待確認" in earnings_commentary(future)
 
     # Source timestamps in another timezone must be converted before deriving the Taiwan event date.
     cross_tz = dict(EVENT, event_date="2026-11-22T17:00:00-05:00", status="upcoming", time_known=True)
@@ -66,10 +66,10 @@ def main():
     stale = dict(EVENT, event_date="2026-11-19T09:00:00+08:00", status="upcoming", time_known=True)
     assert classify_calendar_group(stale, "2026-11-20", "2026-11-20 05:25") == "published"
     assert stale["_calendar_publication_state"] == "pending_verification"
-    assert earnings_status_label(stale, "eps", "pending") == "公布狀態待核實"
-    assert calendar_actual_display(stale, "2026-11-20 05:25") == "公布狀態待核實"
+    assert earnings_status_label(stale, "eps", "pending") == "公布狀態待確認"
+    assert calendar_actual_display(stale, "2026-11-20 05:25") == "公布狀態待確認"
 
-    assert "公布狀態待核實" in earnings_commentary(stale)
+    assert "公布狀態待確認" in earnings_commentary(stale)
 
     # A report-date event with unknown time must not be treated as elapsed midnight.
     unknown_time = dict(EVENT, event_date="2026-11-20T00:00:00+08:00", status="upcoming", time_known=False)
