@@ -600,6 +600,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
     if(observer)observer.disconnect();
     if('IntersectionObserver' in window){
       observer=new IntersectionObserver(function(entries){
+        if(window.scrollY<50){if(targets.length)setActive(targets[0].id);return;}
         entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
       },{rootMargin:'-'+(h+12)+'px 0px -60% 0px',threshold:0});
       targets.forEach(function(t){observer.observe(t);});
@@ -652,6 +653,1028 @@ def apply_nav_position_fix(soup):
     fragment = BeautifulSoup(MUSE_NAV_POSITION_FIX, "html.parser")
     for node in list(fragment.contents):
         body.append(node.extract())
+    return True
+
+
+
+# Desktop professional layout + light/dark themes (owner-approved
+# 2026-12-17: "兩版都做，加深淺切換鈕"). At >=1200px the page is
+# restructured in the browser into a decision dashboard (summary +
+# five-sentence read + watchlist | sentiment / FedWatch bar / key-level
+# ladder), two-column market tables with breadth lines, an 11-sector
+# heatmap, two-column news, deep-analysis TOC and three-column earnings
+# cards, in Microsoft JhengHei-first typography. Two colour themes
+# (light morning-report default, dark terminal) share the one layout;
+# the toggle persists the reader choice in localStorage. Below 1200px
+# nothing changes: the restructure is fully reversible on resize and
+# the dark stylesheet is media-scoped to desktop widths. Every added
+# component is derived from the rendered page data; missing data
+# (FedWatch pending, no key levels, holiday closes) skips that
+# component instead of inventing values.
+MUSE_DESKTOP_CSS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17) — >=1200px only, mobile untouched. Light theme variables; dark theme overrides in tac-desktop-dark-css. */
+@media (min-width:1200px){
+:root{--p-navy:#0b1f3a;--p-navy2:#132e52;--p-gold:#c9a227;--p-gold-d:#9a7b14;
+--p-ink:#17202b;--p-mut:#5b6b7c;--p-line:#dde3ea;--p-bg:#edf0f4;
+--p-up:#b03a2e;--p-down:#1a7f4b;--p-up-bg:#fbeeec;--p-down-bg:#e8f5ee;
+--p-sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--p-bg)!important;color:var(--p-ink)!important;font-family:var(--p-sans)!important}
+body *{font-family:var(--p-sans)!important}
+h1,h2{font-weight:800!important}
+h3,h4{font-weight:700!important}
+*{font-variant-numeric:tabular-nums}
+
+/* sidebar integrated into navy system */
+#tac-side-tools{background:var(--p-navy)!important;border-right:3px solid var(--p-gold)!important;color:#d7e0ec!important}
+#tac-side-tools *{color:#d7e0ec!important;border-color:rgba(255,255,255,.14)!important}
+#tac-side-tools a:hover,#tac-side-tools button:hover{background:rgba(255,255,255,.08)!important}
+
+/* masthead */
+header.top{background:linear-gradient(180deg,#0d2444,var(--p-navy))!important;color:#fff!important;
+border-bottom:3px solid var(--p-gold)!important;box-shadow:0 2px 14px rgba(11,31,58,.25)!important;z-index:50!important}
+.topin{max-width:1440px!important;margin:auto!important;padding:16px 32px 4px!important;
+display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:24px!important;
+transition:all .25s ease;overflow:hidden}
+.logo{font-family:var(--p-sans)!important;font-size:27px!important;font-weight:800!important;letter-spacing:.01em;color:#fff!important;white-space:nowrap}
+.logo i{color:var(--p-gold)!important;font-style:normal!important}
+.logo .report-date{font-size:16px!important;color:#b9c6d8!important;font-weight:400}
+.status{font-size:12px!important;color:#9fb0c6!important;text-align:right!important;line-height:1.6!important}
+.tacd-meta{display:flex;gap:8px;flex-wrap:wrap;padding:8px 32px 10px;max-width:1440px;margin:auto;transition:all .25s ease;overflow:hidden}
+.tacd-meta span{font-size:11.5px;letter-spacing:.06em;color:#d7e0ec;border:1px solid rgba(255,255,255,.28);
+border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tacd-meta span b{color:var(--p-gold);font-weight:600}
+body.tacd-scrolled .topin,body.tacd-scrolled .tacd-meta{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0}
+nav.nav{max-width:1440px!important;margin:auto!important;padding:0 32px!important;gap:2px!important;
+border-top:1px solid rgba(255,255,255,.14)!important;align-items:center!important;overflow:visible!important}
+nav.nav a{color:#c8d4e4!important;font-size:13px!important;padding:10px 9px!important;border-bottom:2px solid transparent!important;
+background:transparent!important;border-radius:0!important;text-decoration:none!important;white-space:nowrap}
+nav.nav a:hover{color:#fff!important}
+nav.nav a.active{color:#fff!important;border-bottom-color:var(--p-gold)!important;font-weight:700!important}
+.tacd-ticker{margin-left:auto;font-size:12px;color:#9fb0c6;white-space:nowrap;padding-left:18px}
+.tacd-ticker b{color:#e8eef6;font-weight:600}
+.tacd-ticker .u{color:#ff9a8a}.tacd-ticker .d{color:#6fd598}
+.tacd-ticker i{font-style:normal;color:rgba(255,255,255,.25);margin:0 8px}
+
+/* layout */
+main.wrap{max-width:1440px!important;margin:auto!important;padding:24px 32px 52px!important}
+main.wrap>section,main.wrap>article{margin-bottom:22px!important}
+.card{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px!important;
+box-shadow:0 1px 3px rgba(11,31,58,.05)!important;padding:22px 26px!important}
+section[id],article[id]{scroll-margin-top:64px}
+.tacd-eyebrow{font-size:11px!important;font-weight:700!important;letter-spacing:.22em!important;color:#a8841a!important;margin:0 0 4px;text-transform:uppercase}
+h2,.tac-section-heading h2{font-family:var(--p-sans)!important;font-size:23px!important;font-weight:800!important;color:var(--p-navy)!important;
+letter-spacing:.01em;margin:0 0 14px!important}
+.title{font-size:12px!important;font-weight:700!important;letter-spacing:.18em!important;color:var(--p-gold-d)!important;margin-bottom:10px!important}
+
+/* dashboard */
+.tacd-dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(350px,1fr);gap:20px;align-items:start;margin-bottom:22px}
+.tacd-dash-l,.tacd-dash-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.tacd-dash .card{margin:0!important}
+article.bluf{border-top:4px solid var(--p-navy)!important}
+article.bluf h1{font-family:var(--p-sans)!important;font-size:34px!important;font-weight:800!important;line-height:1.35!important;
+color:var(--p-navy)!important;margin:2px 0 14px!important;letter-spacing:0}
+article.bluf p{font-size:16px!important;line-height:1.9!important;color:#26313f!important;margin:0!important}
+article.bluf p b{display:inline-block;background:#eef2f8;color:var(--p-navy);font-size:13px;
+padding:1px 9px;border-radius:3px;margin-right:4px;letter-spacing:.08em}
+.muse-speed{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px;padding:20px 26px;
+box-shadow:0 1px 3px rgba(11,31,58,.05)}
+.muse-speed h3{font-family:var(--p-sans)!important;font-size:18px!important;font-weight:700!important;letter-spacing:.01em;color:var(--p-navy)!important;margin:0 0 8px!important}
+.muse-speed ol{list-style:none!important;counter-reset:sp;margin:0!important;padding:0!important}
+.muse-speed li{counter-increment:sp;position:relative;padding:9px 0 9px 40px!important;
+border-bottom:1px solid #edf0f4;font-size:15px!important;line-height:1.65!important}
+.muse-speed li:last-child{border-bottom:0}
+.muse-speed li::before{content:counter(sp);position:absolute;left:0;top:9px;width:26px;height:26px;
+border-radius:50%;background:var(--p-navy);color:var(--p-gold);font-size:13px;font-weight:700;
+display:flex;align-items:center;justify-content:center}
+.muse-speed li b{color:var(--p-navy)}
+.muse-speed-note{font-size:12.5px!important;color:var(--p-mut)!important;margin:10px 0 0!important}
+.tacd-watch p{font-size:14.5px;line-height:1.85;color:#26313f;margin:0}
+.tacd-watch a{font-size:13px;color:var(--p-navy2);font-weight:600;text-decoration:none}
+.tacd-watch a:hover{text-decoration:underline}
+
+/* sentiment rail */
+#sentiment{padding:20px 22px!important}
+#sentiment .title{color:var(--p-gold-d)!important}
+#sentiment .sent{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px 18px!important}
+#sentiment .sbox{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important;
+padding:14px 16px!important;box-shadow:none!important}
+#sentiment .sbox .label,#sentiment .fg6-title{font-size:13px!important;color:var(--p-mut)!important;letter-spacing:.05em}
+#sentiment .sbox strong{font-size:30px!important;color:var(--p-navy)!important;line-height:1.2!important}
+#sentiment .sbox .down{color:var(--p-down)!important;font-weight:700}
+#sentiment .sbox .up{color:var(--p-up)!important;font-weight:700}
+#sentiment .cnn-fg-preview{grid-column:1/-1}
+#sentiment .sbox:last-child{grid-column:1/-1}
+#sentiment a{color:var(--p-navy2)!important;text-decoration:none!important}
+#sentiment a:hover{text-decoration:underline!important}
+
+html body main.wrap #sentiment.card{background:#fff!important;background-image:none!important;color:var(--p-ink)!important;border:1px solid var(--p-line)!important}
+html body main.wrap #sentiment.card .sent>.sbox,html body main.wrap #sentiment.card .sent>section.sbox{background:#f7f9fc!important;background-image:none!important;border:1px solid var(--p-line)!important;color:var(--p-ink)!important;box-shadow:none!important}
+body #sentiment .sbox .label,body #sentiment .fg6-title,body #sentiment .fg6-labels{color:var(--p-mut)!important}
+body #sentiment .sbox strong,body #sentiment .fg6-score-main{color:var(--p-navy)!important}
+body #sentiment .fg6-outof{color:var(--p-mut)!important}
+html body #sentiment .sent>.sbox:last-child{display:block!important;flex-direction:column!important}
+body #sentiment .sbox:last-child>div{width:auto!important;max-width:none!important}
+#tac-side-tools input{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+/* fedwatch + ladder cards */
+.tacd-fed .tacd-fed-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:12px 0 8px}
+.tacd-fed .tacd-fed-bar div{display:flex;align-items:center;justify-content:center;color:#fff;
+font-size:13px;font-weight:700;white-space:nowrap}
+.tacd-fed .hike{background:var(--p-up)}.tacd-fed .hold{background:#7d8ea3}
+.tacd-fed .tacd-fed-legend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--p-mut)}
+.tacd-fed .tacd-fed-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
+.tacd-ladder .tacd-lad-head{display:flex;justify-content:space-between;align-items:baseline}
+.tacd-ladder .tacd-lad-close{font-size:13px;color:var(--p-mut)}
+.tacd-ladder .tacd-lad-close b{font-size:19px;color:var(--p-navy)}
+.tacd-lad-row{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:12px;
+padding:7px 0;border-bottom:1px solid #edf0f4;font-size:13px}
+.tacd-lad-row:last-child{border-bottom:0}
+.tacd-lad-row .lab{color:var(--p-mut);letter-spacing:.05em}
+.tacd-lad-row .val{text-align:right;font-weight:700;color:var(--p-navy);font-size:14.5px}
+.tacd-lad-track{position:relative;height:8px;background:#edf0f4;border-radius:4px}
+.tacd-lad-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#b9c6d8}
+.tacd-lad-row.mid .lab{color:var(--p-gold-d);font-weight:700}
+.tacd-lad-row.mid .tacd-lad-fill{background:var(--p-gold)}
+.tacd-lad-row.res .tacd-lad-fill{background:#d8a49c}
+.tacd-lad-row.sup .tacd-lad-fill{background:#9fc6ae}
+.tacd-lad-close-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--p-navy)}
+.tacd-lad-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
+
+/* market tables */
+#global-markets,#industry-bonds-fx-commodities{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#global-markets .tac-tab-nav,#industry-bonds-fx-commodities .tac-tab-nav{display:none!important}
+#global-markets .tac-tab-panel,#industry-bonds-fx-commodities .tac-tab-panel{display:block!important}
+.tacd-mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.tacd-mkt-grid>.tac-tab-panel{min-width:0}
+.tacd-mkt-grid article.card{padding:18px 22px 12px!important;margin:0!important}
+.tacd-panel-title{font-family:var(--p-sans);font-size:18px;font-weight:700;letter-spacing:.01em;color:var(--p-navy);
+display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.tacd-panel-title small{font-family:var(--p-sans);font-size:11.5px;color:var(--p-mut);font-weight:400;letter-spacing:.04em}
+.tacd-breadth{font-size:12.5px;color:var(--p-mut);padding:6px 0 2px}
+.tacd-breadth .u{color:var(--p-up);font-weight:700}.tacd-breadth .d{color:var(--p-down);font-weight:700}
+.tab-panel-meta{font-size:11.5px!important;color:#8a97a8!important;padding:0 0 8px!important;text-align:left!important}
+.tacd-thead{display:grid;grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px;padding-left:10px;padding-right:10px;gap:10px;
+font-size:11px;letter-spacing:.14em;color:#8a97a8;padding:8px 10px 7px;
+border-bottom:2px solid var(--p-navy);text-transform:uppercase}
+.tacd-thead span:nth-child(3),.tacd-thead span:nth-child(4){text-align:right}
+html body .tacd-mkt-grid .row,html body .tacd-mkt-grid .sector-row{display:grid!important;
+grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important;grid-template-areas:none!important;grid-template-rows:auto!important;
+gap:10px!important;align-items:center!important;padding:7px 10px!important;
+border-bottom:1px solid #edf0f4!important;background:transparent!important;border-radius:0!important}
+.row:hover,.sector-row:hover{background:#f4f7fb!important}
+html body .tacd-mkt-grid .row>*,html body .tacd-mkt-grid .sector-row>*{grid-area:auto!important}
+.row b,.sector-label b{font-size:14px!important;font-weight:600!important}
+.row a,.sector-row a{color:var(--p-navy2)!important;text-decoration:none!important}
+.row a:hover,.sector-row a:hover{text-decoration:underline!important}
+html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{display:block!important;width:118px!important;max-width:118px!important;overflow:hidden!important}
+html body .tacd-mkt-grid .row .spark svg,html body .tacd-mkt-grid .sector-row .spark svg{width:118px!important;max-width:118px!important;height:30px!important;display:block!important}
+.row .r{font-size:15px!important;font-weight:600!important;color:var(--p-ink)!important;text-align:right!important}
+.pct-box{display:inline-block!important;justify-self:end;text-align:center!important;min-width:72px;
+padding:3px 0!important;border-radius:999px!important;border:0!important;font-size:13.5px!important;font-weight:700!important}
+.pct-box.up{background:var(--p-up-bg)!important;color:var(--p-up)!important}
+.pct-box.down{background:var(--p-down-bg)!important;color:var(--p-down)!important}
+.sector-row .rank{display:none!important}
+.sector-label small{display:block;font-size:11px;color:#8a97a8}
+.sector-row{grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important}
+.sector-row .r,.sector-row .pct-box-sector{grid-column:4}
+details.sector-collapse>summary{display:none!important}
+.sector-list{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px}
+
+/* heatmap */
+.tacd-heat{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
+.tacd-heat a{display:flex;flex-direction:column;justify-content:center;gap:1px;height:76px;
+padding:10px 12px;border-radius:5px;text-decoration:none!important}
+.tacd-heat .hn{font-size:13.5px;font-weight:700}
+.tacd-heat .ht{font-size:10.5px;letter-spacing:.12em;opacity:.75}
+.tacd-heat .hp{font-size:19px;font-weight:800;line-height:1.15}
+.tacd-heat-note{font-size:11.5px;color:#8a97a8;margin:-8px 0 12px}
+
+/* news */
+#news-scan{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#news-scan .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px}
+#news-scan .tac-tab-nav label{font-size:13.5px;padding:7px 16px;border:1px solid var(--p-line);
+border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer}
+#news-scan article.card{display:grid!important;grid-template-columns:1fr 1fr;gap:0 36px;padding:8px 30px 18px!important}
+#news-scan .tab-panel-meta{grid-column:1/-1;padding-top:14px!important}
+.newsitem{padding:18px 0 14px!important;border-bottom:1px solid #edf0f4!important;background:transparent!important}
+.newsitem.tacd-news-first{grid-column:1/-1}
+.newsitem h3{font-family:var(--p-sans)!important;font-size:16.5px!important;font-weight:700!important;line-height:1.5!important;letter-spacing:.01em;
+color:var(--p-navy)!important;margin:0 0 8px!important}
+.newsitem.tacd-news-first h3{font-size:23px!important;font-weight:800!important}
+.newsitem p{font-size:14px!important;line-height:1.8!important;color:#3a4656!important;margin:0 0 10px!important}
+.newsitem.tacd-news-first p{font-size:15px!important;max-width:920px}
+.newsmeta,.newsmeta a{font-size:12px!important;color:#8a97a8!important;text-decoration:none!important}
+.newsmeta a:hover{text-decoration:underline!important}
+
+/* deep analysis */
+#market-analysis{padding:24px 30px!important}
+.tacd-analysis-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:38px;align-items:start}
+.tacd-toc{position:sticky;top:70px;border-left:2px solid var(--p-line);padding-left:0}
+.tacd-toc button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+font-family:var(--p-sans);font-size:13.5px;line-height:1.55;color:var(--p-mut);
+padding:9px 0 9px 16px;margin-left:-2px;border-left:2px solid transparent}
+.tacd-toc button:hover{color:var(--p-navy)}
+.tacd-toc button.on{color:var(--p-navy);font-weight:700;border-left-color:var(--p-gold)}
+.tacd-analysis-body{max-width:820px}
+details.muse-layer{border:0!important;border-bottom:1px solid var(--p-line)!important;border-radius:0!important;
+background:transparent!important;padding:4px 0!important}
+details.muse-layer summary{cursor:pointer;padding:14px 2px!important;list-style:none}
+details.muse-layer summary::-webkit-details-marker{display:none}
+.muse-t{font-family:var(--p-sans)!important;font-size:18.5px!important;font-weight:700!important;color:var(--p-navy)!important}
+.muse-take{display:block;font-size:13.5px!important;color:var(--p-mut)!important;margin-top:3px}
+.muse-body{max-width:720px;padding:2px 2px 18px!important}
+.muse-body h4{font-size:12px!important;letter-spacing:.18em!important;color:var(--p-gold-d)!important;margin:16px 0 8px!important}
+.muse-event{border-left:3px solid var(--p-gold)!important;background:#f7f9fc!important;
+border-radius:0 5px 5px 0;padding:11px 16px!important;margin-bottom:9px!important}
+.muse-event b{font-size:14.5px;color:var(--p-navy)}
+.muse-event p{font-size:14px!important;line-height:1.8!important;color:#3a4656!important;margin:4px 0 0!important}
+
+/* calendar / earnings / fed / view */
+#calendar,#earnings,#fed,#view{padding:24px 30px!important}
+#calendar .tac-tab-nav,#earnings .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px}
+#calendar .tac-tab-nav label,#earnings .tac-tab-nav label{font-size:13.5px;padding:7px 16px;
+border:1px solid var(--p-line);border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer}
+.econ-event{border-bottom:1px solid #edf0f4!important;padding:10px 8px!important;background:transparent!important}
+.econ-event:hover{background:#f4f7fb!important}
+.econ-name{font-size:14.5px!important;font-weight:600!important;color:var(--p-navy)!important}
+.econ-date,.econ-time,.econ-country{font-size:12.5px!important;color:var(--p-mut)!important}
+.earnings-results-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
+.earnings-actual-card{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important;padding:16px 18px!important}
+.tacd-acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.earnings-accordion{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px!important}
+.earnings-company-name{font-family:var(--p-sans)!important;font-weight:700!important;letter-spacing:.01em;color:var(--p-navy)!important}
+#fed .fed-live-panel{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important}
+#view .focus-panel{font-size:15px;line-height:1.85}
+footer.footer{background:var(--p-navy)!important;color:#9fb0c6!important;font-size:12px!important;
+padding:20px 32px!important}
+}
+@media print{
+header.top nav,#tac-side-tools,#tac-fund-notice,.tacd-toc{display:none!important}
+body{background:#fff!important}
+.card{box-shadow:none!important;border:0!important}
+main.wrap{max-width:none!important}
+}
+
+@media (min-width:1200px){
+html body .tacd-mkt-grid .sector-row{border:0!important;border-bottom:1px solid #edf0f4!important;margin:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+html body .tacd-mkt-grid .sector-list{gap:0 36px!important}
+.tacd-ticker{font-size:11.5px}
+}
+@media (min-width:1200px){
+html body main.wrap #sentiment.card .sent .sbox .label,
+html body main.wrap #sentiment.card .sent .sbox .label-en,
+html body main.wrap #sentiment.card .sent .sbox .label-zh,
+html body main.wrap #sentiment.card .sent .fg6-title,
+html body main.wrap #sentiment.card .sent .fg6-title a{color:var(--p-mut)!important}
+html body main.wrap #sentiment.card .sent .fg6-score-main{color:var(--p-navy)!important}
+html body main.wrap #sentiment.card .sent .sbox:last-child div{color:#26313f!important}
+html body main.wrap #sentiment.card .sent .sbox .source,
+html body main.wrap #sentiment.card .sent .sbox summary{color:var(--p-mut)!important}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important}
+#tac-side-tools .tac-history-mini input{background:#fff!important;color:#17202b!important}
+}
+@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk3{display:none}}
+@media (min-width:1200px){
+.tacd-lad-track{display:block!important}
+.tacd-lad-fill{display:block!important;max-width:none!important}
+.tacd-lad-close-mark{display:block!important}
+}
+@media (min-width:1200px){
+html body main.wrap #calendar h2,html body main.wrap #earnings h2{color:var(--p-navy)!important}
+.tacd-econ-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+body .tacd-econ-grid .econ-event{margin:0!important;border:1px solid var(--p-line)!important;border-radius:6px!important;padding:14px 18px!important;background:#fbfcfe!important}
+}
+@media (min-width:1200px){
+html body main.wrap #calendar .econ-event-list{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 18px}
+html body main.wrap #calendar .econ-event{margin:0!important}
+html body main.wrap #calendar .card>.title,html body main.wrap #earnings .card>.title{
+font-family:var(--p-sans)!important;font-size:23px!important;font-weight:800!important;letter-spacing:.01em!important;color:var(--p-navy)!important}
+html body main.wrap #calendar .card>.title small,html body main.wrap #earnings .card>.title small{
+font-family:var(--p-sans)!important;font-size:12px!important;color:var(--p-mut)!important;letter-spacing:.05em!important}
+}
+@media (min-width:1200px){
+html body .tacd-mkt-grid .row .pct-box,html body .tacd-mkt-grid .sector-row .pct-box{grid-column:4!important;grid-row:1!important}
+html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{grid-column:2!important;grid-row:1!important}
+}
+
+@media (min-width:1200px){
+/* theme toggle (desktop only) */
+#tac-theme-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding:5px 13px;
+border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#d7e0ec;
+font-family:var(--p-sans);font-size:12.5px;font-weight:700;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+#tac-theme-toggle:hover{border-color:var(--p-gold);color:#fff}
+article.bluf .title{color:var(--p-up)!important}
+#news-scan .tac-tab-nav label.tacd-tab-on,#calendar .tac-tab-nav label.tacd-tab-on,
+#earnings .tac-tab-nav label.tacd-tab-on{background:var(--p-navy)!important;color:#fff!important;border-color:var(--p-navy)!important}
+.tacd-fed .seg-cut{background:#2b6f9e}
+.tacd-fed .seg-hold{background:#7d8ea3}
+.tacd-fed .seg-hike{background:var(--p-up)}
+}
+@media (max-width:1199px){#tac-theme-toggle{display:none!important}}
+@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk2{display:none}}
+@media (min-width:1200px) and (max-width:1319px){.tacd-ticker{display:none}}
+@media (min-width:1200px) and (max-width:1499px){nav.nav a{padding:10px 7px!important}}
+@media print{#tac-theme-toggle{display:none!important}}
+@media (min-width:1200px){
+.tacd-fed-meet{font-size:18px;font-weight:700;color:var(--p-navy)}
+.tacd-lad-title{font-size:18px;font-weight:700;color:var(--p-navy)}
+}
+@media (min-width:1200px){
+nav.nav{display:flex!important}
+nav.nav a{flex:none}
+.tacd-ticker{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tac-theme-toggle{flex:none;margin-left:auto}
+.tacd-ticker+#tac-theme-toggle{margin-left:14px}
+}
+"""
+
+MUSE_DESKTOP_DARK_CSS = r"""/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1200px only. */
+@media (min-width:1200px){
+:root{
+--p-panel:#121b2a;--p-panel2:#0e1624;--p-panel3:#18263c;
+--p-navy:#e6edf7;            /* headings / strong text on dark */
+--p-navy2:#a9c6ea;           /* links */
+--p-gold:#d9b84a;--p-gold-d:#d9b84a;
+--p-ink:#dbe5f2;--p-mut:#93a7c2;--p-line:#22314a;--p-bg:#0a0f1a;
+--p-up:#ff7a6b;--p-down:#35c98a;
+--p-up-bg:rgba(255,96,80,.15);--p-down-bg:rgba(53,201,138,.14);
+}
+html{background:#0a0f1a}
+body{background:radial-gradient(1200px 600px at 70% -10%,#101c30 0%,var(--p-bg) 55%)!important;color:var(--p-ink)!important}
+::selection{background:rgba(217,184,74,.35);color:#fff}
+
+/* sidebar + masthead merge into terminal chrome */
+#tac-side-tools{background:#0c1322!important;border-right:2px solid var(--p-gold)!important}
+header.top{background:linear-gradient(180deg,#0f1c31,#0a1220)!important;
+border-bottom:2px solid var(--p-gold)!important;box-shadow:0 4px 22px rgba(0,0,0,.55)!important}
+.tacd-ticker .u{color:#ff8f80}.tacd-ticker .d{color:#4ade9e}
+#tac-side-tools input,#tac-side-tools .tac-history-mini input{background:#16233a!important;color:#e6edf7!important;
+border:1px solid #2b3d5c!important;color-scheme:dark}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.04)!important;border:1px solid #22314a!important}
+
+/* panels */
+.card{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;
+box-shadow:0 6px 24px rgba(0,0,0,.35)!important;color:var(--p-ink)!important}
+.tacd-eyebrow{color:var(--p-gold)!important}
+.title{color:var(--p-gold)!important}
+
+/* dashboard */
+article.bluf{border-top:3px solid var(--p-gold)!important}
+article.bluf p{color:#c9d6e8!important}
+article.bluf p b{background:#1b2a42!important;color:#f0d98c!important}
+.muse-speed{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;
+box-shadow:0 6px 24px rgba(0,0,0,.35)!important;color:var(--p-ink)}
+.muse-speed li{border-bottom:1px solid #1c2940!important;color:#c9d6e8}
+.muse-speed li::before{background:#1b2a42!important;color:var(--p-gold)!important;border:1px solid #2b3d5c}
+.muse-speed li b{color:#fff}
+.tacd-watch p{color:#c9d6e8}
+.tacd-watch a{color:var(--p-navy2)}
+
+/* sentiment rail */
+html body main#overview.wrap #sentiment.card{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;color:var(--p-ink)!important}
+html body main#overview.wrap #sentiment.card .sent>.sbox,
+html body main#overview.wrap #sentiment.card .sent>section.sbox{background:var(--p-panel2)!important;
+border:1px solid var(--p-line)!important;color:var(--p-ink)!important}
+body #sentiment .sbox strong,body #sentiment .fg6-score-main,
+html body main#overview.wrap #sentiment.card .sent .fg6-score-main{color:#fff!important}
+html body main#overview.wrap #sentiment.card .sent .sbox:last-child div{color:#c9d6e8!important}
+#sentiment a{color:var(--p-navy2)!important}
+
+/* fedwatch + ladder */
+.tacd-fed .hike{background:#c93b31}.tacd-fed .hold{background:#46586e}
+.tacd-lad-row{border-bottom:1px solid #1c2940}
+.tacd-lad-track{background:#1c2940}
+.tacd-lad-fill{background:#5b7ba6}
+.tacd-lad-row.res .tacd-lad-fill{background:#c97b6e}
+.tacd-lad-row.sup .tacd-lad-fill{background:#3f9e70}
+.tacd-lad-row.mid .tacd-lad-fill{background:var(--p-gold)}
+.tacd-lad-close-mark{background:#fff}
+.tacd-lad-row .val{color:#fff}
+
+/* market tables */
+.tacd-thead{color:#7e93b1;border-bottom:2px solid #3a4f6e}
+body .tacd-mkt-grid .row,body .tacd-mkt-grid .sector-row{border-bottom:1px solid #1a2740!important}
+body .tacd-mkt-grid .sector-row{border-bottom:1px solid #1a2740!important}
+.row:hover,.sector-row:hover{background:#16233a!important}
+.row b,.sector-label b{color:#e6edf7}
+.row a,.sector-row a{color:#dce7f5!important}
+.row a:hover,.sector-row a:hover{color:var(--p-gold)!important;text-decoration:none!important}
+.row .r{color:#e6edf7!important}
+.sector-label small{color:#7e93b1}
+.tab-panel-meta{color:#7e93b1!important}
+.tacd-heat-note{color:#7e93b1}
+.tacd-heat a{border:1px solid rgba(255,255,255,.08)}
+/* sparklines on dark */
+.spark svg [stroke="#d32f2f"]{stroke:#ff7a6b}
+.spark svg [stroke="#1a8f4a"]{stroke:#35c98a}
+.spark svg [stroke="#bbb"]{stroke:#54677f}
+
+/* tab pills (news / calendar / earnings) */
+#news-scan .tac-tab-nav label,#calendar .tac-tab-nav label,#earnings .tac-tab-nav label{
+background:var(--p-panel)!important;border:1px solid var(--p-line)!important;color:var(--p-mut)!important}
+#news-scan .tac-tab-nav input:checked+label,#calendar .tac-tab-nav input:checked+label,
+#earnings .tac-tab-nav input:checked+label{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+
+/* news */
+.newsitem{border-bottom:1px solid #1c2940!important}
+.newsitem p{color:#b9c9de!important}
+.newsmeta,.newsmeta a{color:#7e93b1!important}
+
+/* deep analysis */
+.tacd-toc{border-left:2px solid var(--p-line)}
+.tacd-toc button{color:var(--p-mut)}
+.tacd-toc button:hover{color:#fff}
+.tacd-toc button.on{color:#fff;border-left-color:var(--p-gold)}
+details.muse-layer{border-bottom:1px solid var(--p-line)!important}
+.muse-take{color:var(--p-mut)!important}
+.muse-body h4{color:var(--p-gold)!important}
+.muse-event{background:var(--p-panel2)!important;border-left:3px solid var(--p-gold)!important}
+.muse-event b{color:#fff}
+.muse-event p{color:#b9c9de!important}
+.muse-body p,.muse-body li{color:#b9c9de}
+
+/* calendar / earnings / fed / view */
+.econ-event{border-bottom:1px solid #1c2940!important}
+.econ-event:hover{background:#16233a!important}
+body .tacd-econ-grid .econ-event{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap #calendar .econ-event{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+.earnings-actual-card{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+.earnings-accordion{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+#fed .fed-live-panel{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+footer.footer{background:#0c1322!important;color:#7e93b1!important;border-top:1px solid var(--p-line)}
+}
+
+/* ---- source-page inner surfaces (high specificity, dark terminal) ---- */
+@media (min-width:1200px){
+html body main#overview.wrap a{color:var(--p-navy2)}
+html body main#overview.wrap a:hover{color:var(--p-gold)}
+html body main#overview.wrap .tacd-heat a{color:#fff}
+html body main#overview.wrap p{color:#b9c9de}
+html body main#overview.wrap .tacd-eyebrow{color:var(--p-gold)!important}
+html body main#overview.wrap .title{color:var(--p-gold)!important}
+html body main#overview.wrap .title small{color:var(--p-mut)!important}
+html body main#overview.wrap article.bluf h1{color:#fff!important}
+html body main#overview.wrap article.bluf p{color:#c9d6e8!important}
+html body main#overview.wrap article.bluf p b{background:#1b2a42!important;color:#f0d98c!important}
+html body main#overview.wrap h2,html body main#overview.wrap h3,html body main#overview.wrap h4{color:#e6edf7!important}
+html body main#overview.wrap strong{color:#e6edf7}
+html body main#overview.wrap .tacd-fed-note,html body main#overview.wrap .tacd-lad-note,
+html body main#overview.wrap .tacd-heat-note,html body main#overview.wrap .muse-speed-note{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-company-name{color:#fff!important}
+html body main#overview.wrap .econ-name{color:#e6edf7!important}
+html body main#overview.wrap .econ-value{color:#dbe5f2!important}
+html body main#overview.wrap .earnings-detail-field,
+html body main#overview.wrap #earnings .calendar-status-group:nth-child(3) .earnings-detail-field.wide{
+background:var(--p-panel3)!important;border:1px solid var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .earnings-detail-field label{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-detail-value{color:#dbe5f2!important}
+html body main#overview.wrap .econ-event .econ-field{background:var(--p-panel3)!important;border:1px solid var(--p-line)}
+html body main#overview.wrap .econ-event .econ-field label{color:var(--p-mut)!important}
+html body main#overview.wrap .market-reason{background:var(--p-panel2)!important;color:#b9c9de!important;border-left-color:#c93b31!important}
+html body main#overview.wrap .market-reason b{color:#ff8f80!important}
+html body main#overview.wrap .earnings-results-grid{background:transparent!important}
+html body main#overview.wrap .earnings-actual-status.beat{background:rgba(53,201,138,.16)!important;color:#4ade9e!important}
+html body main#overview.wrap .earnings-actual-status.miss{background:rgba(217,184,74,.16)!important;color:#f0d98c!important}
+html body main#overview.wrap .earnings-actual-status.pending{background:#1b2a42!important;color:#a9c6ea!important}
+html body main#overview.wrap summary{background:transparent!important;color:#e6edf7}
+html body main#overview.wrap .earnings-accordion>summary{background:var(--p-panel2)!important}
+html body main#overview.wrap .tac-tab-nav,html body main#overview.wrap .week-econ-tab-labels,
+html body main#overview.wrap .week-earnings-tab-labels,html body main#overview.wrap .fed-live-tab-labels,
+html body main#overview.wrap .focus-tab-labels{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap .tac-tab-nav label,html body main#overview.wrap .week-econ-tab-labels label,
+html body main#overview.wrap .week-earnings-tab-labels label,html body main#overview.wrap .fed-live-tab-labels label,
+html body main#overview.wrap .focus-tab-labels label{background:transparent!important;color:var(--p-mut)!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .calendar-status-heading{background:#1b2a42!important;color:#dbe5f2!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap details.audit-details{background:transparent!important}
+html body main#overview.wrap .fc-split-wrap{background:transparent!important}
+html body main#overview.wrap .fc-prob.fc-hold{background:rgba(47,111,158,.18)!important;border:1px solid #2b4a68!important;border-top:4px solid #4a90c4!important}
+html body main#overview.wrap .fc-prob.fc-hike{background:rgba(201,59,49,.16)!important;border:1px solid #5c2e2a!important;border-top:4px solid #d64541!important}
+html body main#overview.wrap .fc-prob .fc-prob-label,html body main#overview.wrap .fc-prob .fc-range{color:var(--p-mut)!important}
+html body main#overview.wrap .fc-prob.fc-hold strong{color:#8fc3ec!important}
+html body main#overview.wrap .fc-prob.fc-hike strong{color:#ff9a8a!important}
+html body main#overview.wrap .key,html body main#overview.wrap .callout{background:var(--p-panel2)!important;color:#c9d6e8!important;border:1px solid var(--p-line)}
+html body main#overview.wrap .key b,html body main#overview.wrap .callout b{color:#fff!important}
+html body main#overview.wrap .muse-tag.bad{background:rgba(255,96,80,.16)!important;color:#ff9a8a!important}
+html body main#overview.wrap .muse-tag.watch{background:rgba(217,184,74,.16)!important;color:#f0d98c!important}
+html body main#overview.wrap table{background:transparent!important;color:#dbe5f2}
+html body main#overview.wrap th{background:var(--p-panel3)!important;color:#a9c6ea!important;border-color:var(--p-line)!important}
+html body main#overview.wrap td{background:transparent!important;color:#dbe5f2!important;border-color:var(--p-line)!important}
+html body main#overview.wrap li{color:#b9c9de}
+html body main#overview.wrap .muse-speed li{color:#c9d6e8}
+}
+
+/* checked tab labels (class added by tacd-dark.js) */
+@media (min-width:1200px){
+html body main#overview.wrap label.tacd-tab-on{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+}
+
+@media (min-width:1200px){
+html body main#overview.wrap p{color:#b9c9de!important}
+html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
+html body main#overview.wrap :is(#news-scan,#calendar,#earnings,#fed,#view) label.tacd-tab-on,
+html body main#overview.wrap section label.tacd-tab-on{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+html body main#overview.wrap #fed .fc-split-head span,
+html body main#overview.wrap #fed .fc-split-legend,
+html body main#overview.wrap #fed .fc-fomc-weekly-events-title{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-split-legend b,
+html body main#overview.wrap #fed .fc-fomc b,
+html body main#overview.wrap #fed .fc-fomc-weekly-event-name{color:#e6edf7!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event-date{color:#ff9a8a!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event{border-color:var(--p-line)!important;background:transparent!important}
+}
+
+@media (min-width:1200px){
+#tac-theme-toggle{border-color:#3a4f6e;color:#dbe5f2}
+#tac-theme-toggle:hover{border-color:var(--p-gold);color:#fff}
+html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
+.tacd-fed .seg-cut{background:#2f6f9e}
+.tacd-fed .seg-hold{background:#46586e}
+.tacd-fed .seg-hike{background:#c93b31}
+}
+@media (min-width:1200px){
+.tacd-fed-meet,.tacd-lad-title{color:#fff}
+}
+"""
+
+MUSE_DESKTOP_JS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17).
+   Restructures the report DOM only at >=1200px; fully reversible when the
+   viewport crosses back below 1200px (matchMedia listener, no reload).
+   Every added element is derived from the page's own rendered data;
+   missing data simply skips that component. Mobile DOM is untouched. */
+(function(){
+'use strict';
+var MQ=window.matchMedia('(min-width:1200px)');
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var state=null;
+
+function newState(){return{moves:[],created:[],classes:[],styles:[],listeners:[],opens:[],heatTiles:[]};}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(html!=null)e.innerHTML=html;state.created.push(e);return e;}
+function move(node,parent,before){
+  state.moves.push({node:node,parent:node.parentNode,next:node.nextSibling});
+  if(before)parent.insertBefore(node,before);else parent.appendChild(node);}
+function addClass(node,cls){if(node&&!node.classList.contains(cls)){
+  node.classList.add(cls);state.classes.push({node:node,cls:cls});}}
+function setStyle(node,prop,val){if(!node)return;
+  state.styles.push({node:node,prop:prop,old:node.style.getPropertyValue(prop),
+    prio:node.style.getPropertyPriority(prop)});
+  node.style.setProperty(prop,val);}
+function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);
+  state.listeners.push({target:target,type:type,fn:fn,opts:opts});}
+function pctOf(node){var p=$('.pct-box',node);if(!p)return null;
+  var v=parseFloat(p.textContent);return isNaN(v)?null:v;}
+function nameOf(node){var a=$('a',node);return a?a.textContent.trim():'';}
+function findRow(name){return $$('.row').filter(function(r){
+  return nameOf(r).indexOf(name)>=0})[0];}
+function priceOf(row){var ps=$$('.r',row).filter(function(x){
+  return !x.classList.contains('pct-box')});return ps[0]||null;}
+function isDark(){return document.documentElement.getAttribute('data-tac-theme')==='dark';}
+function paintHeat(){
+  var tiles=state?state.heatTiles:[];
+  var vals=tiles.map(function(t){return t.p});
+  var max=Math.max.apply(null,vals.map(function(v){return Math.abs(v)}).concat([0.01]));
+  tiles.forEach(function(t){
+    var k=Math.min(1,Math.abs(t.p)/max),alpha,bg,fg;
+    if(isDark()){
+      alpha=(0.30+0.58*k).toFixed(2);
+      bg=t.p>=0?'rgba(201,59,49,'+alpha+')':'rgba(24,140,88,'+alpha+')';
+      fg='#ffffff';
+    }else{
+      alpha=(0.14+0.72*k).toFixed(2);
+      bg=t.p>=0?'rgba(176,58,46,'+alpha+')':'rgba(26,127,75,'+alpha+')';
+      fg=k>0.38?'#fff':(t.p>=0?'#7c241a':'#0f5132');
+    }
+    t.a.style.background=bg;t.a.style.color=fg;});
+}
+window.__tacdPaintHeat=paintHeat;
+function paintTitles(){
+  var dark=isDark();
+  var st=$('#sentiment .title');
+  if(st)st.style.setProperty('color',dark?'#d9b84a':'#9a7b14','important');
+  var bt=$('article.bluf .title');
+  if(bt)bt.style.setProperty('color',dark?'#d9b84a':'#b42332','important');
+}
+window.__tacdPaintTitles=paintTitles;
+
+function build(){
+  if(state)return;
+  state=newState();
+  try{buildInner();}catch(err){
+    /* Never break the report for a desktop-layout fault: roll back. */
+    if(window.console)console.warn('tac desktop layout skipped:',err);
+    teardown();
+  }
+}
+function buildInner(){
+  /* ---- masthead meta pills + ticker (derived from page status/rows) ---- */
+  var header=$('header.top'),nav=$('nav.nav');
+  var statusEl=$('.status');
+  var statusText=statusEl?statusEl.textContent.replace(/\s+/g,' '):'';
+  var baseline=(statusText.match(/行情資料基準\s*(\d{4}-\d{2}-\d{2})/)||[])[1];
+  var monday=statusText.indexOf('週一')>=0;
+  if(header&&nav){
+    var pills=[];
+    if(baseline)pills.push('<span>行情基準 <b>'+baseline+'</b></span>');
+    pills.push(monday?'<span>週一版 <b>上週收盤</b></span>'
+                     :'<span>資料截點 <b>05:25</b> 台北時間</span>');
+    var spxRow=findRow('標普500指數');
+    if(spxRow){
+      var closed=spxRow.textContent.indexOf('休市')>=0;
+      pills.push('<span>美股 <b>'+(closed?'休市':'已收盤')+'</b></span>');
+    }
+    pills.push('<span>電腦版 <b>DESKTOP</b></span>');
+    var meta=el('div','tacd-meta',pills.join(''));
+    header.insertBefore(meta,nav);
+    var picks=[['SPX','標普500指數'],['SOX','費城半導體'],['DXY','美元指數']];
+    var parts=['<b>收盤</b>'];
+    picks.forEach(function(p){var r=findRow(p[1]);if(!r)return;
+      var price=priceOf(r),pc=$('.pct-box',r);
+      if(!price||!pc||isNaN(parseFloat(price.textContent.replace(/,/g,''))))return;
+      var cls=pc.classList.contains('up')?'u':'d';
+      parts.push('<span class="tk'+parts.length+'">'+p[0]+' <b>'+
+        price.textContent.trim()+'</b> <span class="'+cls+'">'+
+        pc.textContent.trim()+'</span></span>');});
+    if(parts.length>1){
+      var tick=el('span','tacd-ticker',parts.join('<i>|</i>'));
+      var toggle=document.getElementById('tac-theme-toggle');
+      if(toggle)nav.insertBefore(tick,toggle);else nav.appendChild(tick);
+    }
+    var onScroll=function(){
+      document.body.classList.toggle('tacd-scrolled',window.scrollY>140);};
+    listen(window,'scroll',onScroll,{passive:true});onScroll();
+  }
+
+  /* ---- section eyebrows ---- */
+  var eyebrows={'market-analysis':'DEEP DIVE','news-scan':'NEWS SCAN',
+    'global-markets':'GLOBAL MARKETS',
+    'industry-bonds-fx-commodities':'SECTORS · BONDS · FX · COMMODITIES',
+    'calendar':'ECONOMIC CALENDAR','earnings':'EARNINGS',
+    'fed':'FEDERAL RESERVE','view':"TODAY'S WATCHLIST"};
+  Object.keys(eyebrows).forEach(function(id){
+    var s=document.getElementById(id);if(!s)return;
+    var eb=el('p','tacd-eyebrow',eyebrows[id]);
+    var head=$('.tac-section-heading',s)||$('h2',s);
+    if(head&&head.parentNode===s)s.insertBefore(eb,head);
+    else if(head)head.parentNode.insertBefore(eb,head);
+    else s.insertBefore(eb,s.firstChild);});
+
+  /* ---- decision dashboard ---- */
+  var main=$('main.wrap');
+  var bluf=$('article.bluf'),speed=$('.muse-speed'),sentiment=$('#sentiment');
+  var view=document.getElementById('view');
+  if(main&&bluf&&sentiment){
+    var dash=el('section','tacd-dash');
+    dash.setAttribute('aria-label','今日決策儀表板');
+    var L=el('div','tacd-dash-l'),R=el('div','tacd-dash-r');
+    L.appendChild(el('p','tacd-eyebrow','MORNING BRIEF · 今日決策儀表板'));
+    move(bluf,L);
+    if(speed)move(speed,L);
+    if(view){
+      var cand=$$('p,div,li',view).filter(function(n){
+        return n.textContent.indexOf('可驗證訊號')>=0&&n.textContent.length<600;})
+        .sort(function(a,b){return a.textContent.length-b.textContent.length})[0];
+      if(cand){
+        var txt=cand.textContent.replace(/\s+/g,' ').trim()
+          .replace(/^盤面觀察重點\s*｜\s*/,'');
+        var watch=el('article','card tacd-watch',
+          '<div class="title">今日觀察重點 · WATCHLIST</div><p></p>'+
+          '<p style="margin-top:10px"><a href="#view">完整關鍵價位與核心觀察 ↓</a></p>');
+        $('p',watch).textContent=txt;L.appendChild(watch);
+      }
+    }
+    move(sentiment,R);
+    /* FedWatch card parsed from the rendered #fed probability cards;
+       pending （待核實） or unparsable data skips the card entirely. */
+    var fed=document.getElementById('fed');
+    if(fed){
+      var entries=$$('.fc-prob',fed).map(function(card){
+        var labelEl=$('.fc-prob-label span:not(.fc-dot)',card)||$('.fc-prob-label',card);
+        var strong=$('strong',card),range=$('.fc-range',card);
+        return{label:labelEl?labelEl.textContent.trim():'',
+          prob:strong?parseFloat(strong.textContent):NaN,
+          range:range?range.textContent.trim():''};})
+        .filter(function(e){return e.label&&!isNaN(e.prob)});
+      var total=entries.reduce(function(s,e){return s+e.prob},0);
+      if(entries.length>=2&&Math.abs(total-100)<=1){
+        var ft=fed.textContent.replace(/\s+/g,' ');
+        var meet=(ft.match(/目標會議\s*([\d-]+)/)||[])[1]||'';
+        var segClass=function(label){
+          return label.indexOf('升息')>=0?'seg-hike':
+                 label.indexOf('降息')>=0?'seg-cut':'seg-hold';};
+        var bar=entries.map(function(e){
+          return '<div class="'+segClass(e.label)+'" style="width:'+e.prob+'%">'+
+            e.label+' '+e.prob.toFixed(1)+'%</div>';}).join('');
+        var legend=entries.map(function(e){
+          return '<span>'+e.label+(e.range?' · '+e.range:'')+'</span>';}).join('');
+        var fc=el('article','card tacd-fed',
+          '<div class="title">FEDWATCH · 下一次會議機率</div>'+
+          '<div class="tacd-fed-meet">'+(meet?meet+' FOMC':'FOMC')+'</div>'+
+          '<div class="tacd-fed-bar">'+bar+'</div>'+
+          '<div class="tacd-fed-legend">'+legend+'</div>'+
+          '<p class="tacd-fed-note">機率與區間取自下方 Fed 限時動態區的核實資料。</p>');
+        R.appendChild(fc);
+      }
+    }
+    /* Key-level ladder parsed from #view (S&P 500); missing levels or a
+       non-numeric close (e.g. market holiday) skips the card. */
+    if(view){
+      var vt=view.textContent.replace(/\s+/g,' ');
+      var m=vt.match(/S&P 500：\s*第二支撐：([\d,]+\.\d+)｜第一支撐：([\d,]+\.\d+)｜(?:中樞|多空分水嶺)：([\d,]+\.\d+)｜第一壓力：([\d,]+\.\d+)｜第二壓力：([\d,]+\.\d+)/);
+      var spx=findRow('標普500指數');
+      var closeEl=spx?priceOf(spx):null;
+      var num=function(s){return parseFloat(String(s).replace(/,/g,''))};
+      if(m&&closeEl&&!isNaN(num(closeEl.textContent))){
+        var levels=[['第二壓力',m[5],'res'],['第一壓力',m[4],'res'],
+                    ['多空分水嶺',m[3],'mid'],['第一支撐',m[2],'sup'],
+                    ['第二支撐',m[1],'sup']];
+        var lo=num(m[1]),hi=num(m[5]),cv=num(closeEl.textContent);
+        if(hi>lo){
+          var mark=Math.max(0,Math.min(100,(cv-lo)/(hi-lo)*100)).toFixed(1);
+          var rows=levels.map(function(l){
+            var w=((num(l[1])-lo)/(hi-lo)*100).toFixed(1);
+            return '<div class="tacd-lad-row '+l[2]+'"><span class="lab">'+l[0]+
+              '</span><span class="tacd-lad-track"><span class="tacd-lad-fill" style="width:'+
+              w+'%"></span><span class="tacd-lad-close-mark" style="left:'+mark+
+              '%"></span></span><span class="val">'+l[1]+'</span></div>';}).join('');
+          var lc=el('article','card tacd-ladder',
+            '<div class="title">關鍵價位 · S&P 500</div>'+
+            '<div class="tacd-lad-head"><span class="tacd-lad-title">支撐／壓力階梯</span>'+
+            '<span class="tacd-lad-close">收盤 <b>'+closeEl.textContent.trim()+'</b></span></div>'+
+            rows+
+            '<p class="tacd-lad-note">直線為最新收盤位置；價位由原頁「今日關鍵價位」多空分水嶺公式計算，五大指數完整表見今日觀察重點區。</p>');
+          R.appendChild(lc);
+        }
+      }
+    }
+    dash.appendChild(L);dash.appendChild(R);
+    main.insertBefore(dash,main.firstChild);
+    $$('main.wrap > section.grid').forEach(function(s){
+      if(!s.textContent.trim())setStyle(s,'display','none');});
+  }
+
+  /* ---- market panels: titles, breadth, table heads, grids ---- */
+  var panelTitles={'tac-global-panel-0':'美國','tac-global-panel-1':'亞洲',
+    'tac-global-panel-2':'歐洲','tac-assets-panel-0':'標普 11 大產業 ETF',
+    'tac-assets-panel-1':'美國公債殖利率','tac-assets-panel-2':'匯率',
+    'tac-assets-panel-3':'能源','tac-assets-panel-4':'貴金屬'};
+  $$('#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel')
+  .forEach(function(panel){
+    var card=$('article.card',panel);if(!card)return;
+    var rows=$$('.row, .sector-row',card);
+    var title=panelTitles[panel.id];
+    if(title){
+      var metaEl=$('.tab-panel-meta',card);
+      var date=metaEl?(metaEl.textContent.match(/\d{4}-\d{2}-\d{2}/)||[])[0]:null;
+      var pt=el('div','tacd-panel-title','<span>'+title+'</span>'+
+        (date?'<small>'+date+' 收盤</small>':''));
+      card.insertBefore(pt,card.firstChild);
+    }
+    var scored=rows.map(function(r){return{n:nameOf(r),p:pctOf(r)}})
+      .filter(function(x){return x.p!==null});
+    if(scored.length>=2){
+      var up=scored.filter(function(x){return x.p>0}).length;
+      var dn=scored.filter(function(x){return x.p<0}).length;
+      var flat=scored.length-up-dn;
+      var best=scored.slice().sort(function(a,b){return b.p-a.p})[0];
+      var worst=scored.slice().sort(function(a,b){return a.p-b.p})[0];
+      var fmt=function(v){return (v>0?'+':'')+v.toFixed(2)+'%'};
+      var br=el('div','tacd-breadth',
+        '廣度：<span class="u">漲 '+up+'</span> · <span class="d">跌 '+dn+'</span>'+
+        (flat?' · 平 '+flat:'')+
+        '　最強 '+best.n+' <span class="'+(best.p>=0?'u':'d')+'">'+fmt(best.p)+'</span>'+
+        '　最弱 '+worst.n+' <span class="'+(worst.p>=0?'u':'d')+'">'+fmt(worst.p)+'</span>');
+      var meta=$('.tab-panel-meta',card);
+      if(meta)meta.parentNode.insertBefore(br,meta.nextSibling);
+      else card.appendChild(br);
+    }
+    if(panel.id==='tac-assets-panel-0')return;
+    if(rows.length){
+      var thead=el('div','tacd-thead',
+        '<span>商品</span><span>走勢</span><span>收盤</span><span>漲跌</span>');
+      var host=rows[0].parentNode;
+      if(host.classList.contains('sector-list'))host.parentNode.insertBefore(thead,host);
+      else host.insertBefore(thead,rows[0]);
+    }
+  });
+  ['global-markets','industry-bonds-fx-commodities'].forEach(function(id){
+    var sec=document.getElementById(id);if(!sec)return;
+    var panels=$$('.tac-tab-panel',sec);if(!panels.length)return;
+    var grid=el('div','tacd-mkt-grid');
+    sec.insertBefore(grid,panels[0]);
+    panels.forEach(function(p){move(p,grid)});
+    if(id==='industry-bonds-fx-commodities'&&panels[0])
+      setStyle(panels[0],'grid-column','1 / -1');
+    if(id==='global-markets'&&panels[0])
+      setStyle(panels[0],'grid-row','span 2');
+  });
+  $$('details.sector-collapse').forEach(function(d){
+    state.opens.push({node:d,open:d.open});d.open=true;});
+
+  /* ---- sector heatmap (skipped when too few verified sectors) ---- */
+  var sectorRows=$$('.sector-row');
+  if(sectorRows.length){
+    var data=sectorRows.map(function(r){
+      var a=$('.sector-label a',r),small=$('.sector-label small',r);
+      var tick=small?(small.textContent.match(/[A-Z]{3,4}/)||[''])[0]:'';
+      return{n:a?a.textContent.trim():'',t:tick,p:pctOf(r),href:a?a.href:'#'};})
+      .filter(function(x){return x.p!==null&&x.n});
+    if(data.length>=3){
+      var heat=el('div','tacd-heat');
+      data.forEach(function(x){
+        var a=el('a','','<span class="hn">'+x.n+'</span><span class="ht">'+x.t+
+          '</span><span class="hp">'+(x.p>0?'+':'')+x.p.toFixed(2)+'%</span>');
+        a.href=x.href;a.target='_blank';a.rel='noopener';
+        heat.appendChild(a);
+        state.heatTiles.push({a:a,p:x.p});});
+      var card=sectorRows[0].closest('article.card');
+      var brEl=$('.tacd-breadth',card);
+      if(brEl)brEl.parentNode.insertBefore(heat,brEl.nextSibling);
+      else card.appendChild(heat);
+      var note=el('p','tacd-heat-note',
+        '類股熱力圖：色塊深淺＝單日漲跌幅（紅漲綠跌），點按開啟 Investing.com 報價頁；下方為完整明細。');
+      heat.parentNode.insertBefore(note,heat.nextSibling);
+      paintHeat();
+    }
+  }
+
+  /* ---- deep analysis TOC ---- */
+  var analysis=document.getElementById('market-analysis');
+  if(analysis){
+    var layers=$$('details.muse-layer',analysis);
+    if(layers.length){
+      var grid2=el('div','tacd-analysis-grid');
+      var toc=el('aside','tacd-toc');
+      var body=el('div','tacd-analysis-body');
+      layers[0].parentNode.insertBefore(grid2,layers[0]);
+      layers.forEach(function(d,i){
+        var t=$('.muse-t',d);
+        var btn=el('button','',t?t.textContent.trim():'第 '+(i+1)+' 點');
+        btn.type='button';
+        btn.addEventListener('click',function(){
+          d.open=true;
+          $$('button',toc).forEach(function(b){b.classList.remove('on')});
+          btn.classList.add('on');
+          d.scrollIntoView({behavior:'smooth',block:'start'});});
+        toc.appendChild(btn);move(d,body);});
+      grid2.appendChild(toc);grid2.appendChild(body);
+    }
+  }
+
+  /* ---- news first item / calendar grid / earnings accordion grid ---- */
+  $$('#news-scan article.card').forEach(function(a){
+    var f=$('.newsitem',a);if(f)addClass(f,'tacd-news-first');});
+  $$('#calendar .tac-tab-panel').forEach(function(panel){
+    var evs=$$('.econ-event',panel);if(evs.length<2)return;
+    var wrap=el('div','tacd-econ-grid');
+    evs[0].parentNode.insertBefore(wrap,evs[0]);
+    evs.forEach(function(e){move(e,wrap)});});
+  var accs=$$('.earnings-accordion');
+  if(accs.length){
+    var groups=[];
+    accs.forEach(function(a){
+      var g=groups.filter(function(x){return x.p===a.parentNode})[0];
+      if(!g){g={p:a.parentNode,items:[]};groups.push(g);}
+      g.items.push(a);});
+    groups.forEach(function(g){
+      if(g.items.length<2)return;
+      var wrap=el('div','tacd-acc-grid');
+      g.p.insertBefore(wrap,g.items[0]);
+      g.items.forEach(function(a){move(a,wrap)});});
+  }
+
+  state.titleStyles=$$('#sentiment .title, article.bluf .title').map(function(n){
+    return{node:n,style:n.getAttribute('style')};});
+  paintTitles();
+
+  /* ---- active tab label marking (both themes) ---- */
+  var markTabs=function(){
+    $$('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+    $$('input[type="radio"]:checked').forEach(function(i){
+      if(!i.id)return;
+      var l=document.querySelector('label[for="'+i.id+'"]');
+      if(l)l.classList.add('tacd-tab-on');});};
+  markTabs();
+  listen(document,'change',markTabs);
+
+  /* Restructure changed section positions: let the sticky-nav script
+     re-measure, and keep the page-top highlight on 總結. */
+  window.dispatchEvent(new Event('resize'));
+  if(window.scrollY<50){
+    $$('nav.nav a[href^="#"]').forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#overview');});
+  }
+}
+
+function teardown(){
+  if(!state)return;
+  var s=state;state=null;
+  s.listeners.forEach(function(l){
+    l.target.removeEventListener(l.type,l.fn,l.opts);});
+  s.opens.forEach(function(o){o.node.open=o.open;});
+  (s.titleStyles||[]).forEach(function(t){
+    if(t.style)t.node.setAttribute('style',t.style);
+    else t.node.removeAttribute('style');});
+  s.styles.slice().reverse().forEach(function(st){
+    if(st.old)st.node.style.setProperty(st.prop,st.old,st.prio);
+    else st.node.style.removeProperty(st.prop);});
+  s.classes.forEach(function(c){c.node.classList.remove(c.cls);});
+  $$('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+  s.moves.slice().reverse().forEach(function(m){
+    if(!m.parent)return;
+    if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.node,m.next);
+    else m.parent.appendChild(m.node);});
+  s.created.slice().reverse().forEach(function(e){
+    if(e.parentNode)e.parentNode.removeChild(e);});
+  document.body.classList.remove('tacd-scrolled');
+  window.dispatchEvent(new Event('resize'));
+}
+
+function sync(){if(MQ.matches)build();else teardown();}
+if(MQ.addEventListener)MQ.addEventListener('change',sync);
+else if(MQ.addListener)MQ.addListener(sync);
+sync();
+})();
+
+/* ---- light/dark theme toggle (desktop only via CSS; choice persisted) ---- */
+(function(){
+'use strict';
+var KEY='tac-desktop-theme';
+var btn=document.getElementById('tac-theme-toggle');
+var darkCss=document.getElementById('tac-desktop-dark-css');
+function current(){
+  return document.documentElement.getAttribute('data-tac-theme')==='dark'
+    ?'dark':'light';}
+function apply(theme,save){
+  document.documentElement.setAttribute('data-tac-theme',theme);
+  if(darkCss)darkCss.disabled=(theme!=='dark');
+  if(btn){
+    btn.textContent=theme==='dark'?'☀ 淺色':'◐ 深色';
+    btn.setAttribute('aria-pressed',theme==='dark'?'true':'false');
+    btn.setAttribute('aria-label',
+      theme==='dark'?'切換為淺色主題':'切換為深色主題');
+  }
+  if(save){try{localStorage.setItem(KEY,theme);}catch(e){}}
+  if(window.__tacdPaintHeat)window.__tacdPaintHeat();
+  if(window.__tacdPaintTitles&&document.querySelector('.tacd-dash'))window.__tacdPaintTitles();
+}
+apply(current(),false);
+if(btn)btn.addEventListener('click',function(){
+  apply(current()==='dark'?'light':'dark',true);});
+window.addEventListener('beforeprint',function(){
+  if(darkCss)darkCss.disabled=true;});
+window.addEventListener('afterprint',function(){
+  if(darkCss)darkCss.disabled=(current()!=='dark');});
+})();
+"""
+
+MUSE_DESKTOP_THEME_INIT = """<script id="tac-desktop-theme-init">
+(function(){try{
+  if(localStorage.getItem('tac-desktop-theme')==='dark'){
+    document.documentElement.setAttribute('data-tac-theme','dark');
+    var s=document.getElementById('tac-desktop-dark-css');
+    if(s)s.disabled=false;
+  }
+}catch(e){}})();
+</script>
+"""
+
+
+def apply_desktop_layout(soup):
+    """Inject the >=1200px desktop layout, themes and toggle.
+
+    The dark stylesheet ships disabled; the head init script enables it
+    before first paint when the reader previously chose dark, so there
+    is no light flash. The toggle button lives in the nav but is
+    display:none below 1200px, keeping the phone layout untouched.
+    """
+    if soup.find(id="tac-desktop-css") is not None:
+        return False
+    head = soup.head
+    body = soup.body
+    if head is None or body is None:
+        raise ValueError("desktop layout needs <head> and <body> elements")
+    if soup.html is not None and not soup.html.get("data-tac-theme"):
+        soup.html["data-tac-theme"] = "light"
+    light_style = soup.new_tag("style", id="tac-desktop-css")
+    light_style.string = MUSE_DESKTOP_CSS
+    head.append(light_style)
+    dark_style = soup.new_tag("style", id="tac-desktop-dark-css")
+    dark_style["disabled"] = ""
+    dark_style.string = MUSE_DESKTOP_DARK_CSS
+    head.append(dark_style)
+    fragment = BeautifulSoup(MUSE_DESKTOP_THEME_INIT, "html.parser")
+    for node in list(fragment.contents):
+        head.append(node.extract())
+    nav = soup.select_one("nav.nav")
+    if nav is not None and soup.find(id="tac-theme-toggle") is None:
+        button = soup.new_tag("button", id="tac-theme-toggle", type="button")
+        button["aria-label"] = "切換為深色主題"
+        button["aria-pressed"] = "false"
+        button.string = "◐ 深色"
+        nav.append(button)
+    script = soup.new_tag("script", id="tac-desktop-js")
+    script.string = MUSE_DESKTOP_JS
+    body.append(script)
     return True
 
 
@@ -4105,6 +5128,7 @@ def main():
     apply_dated_title_fix(soup)
     apply_nav_position_fix(soup)
     apply_sparklines(soup, data)
+    apply_desktop_layout(soup)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
     if report_meta is None or report_meta.get("content") != report_iso:
