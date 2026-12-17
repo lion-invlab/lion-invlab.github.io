@@ -169,6 +169,11 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
         "report_date": report_date,
         "target_trading_date": target_trading_date,
         "items": items,
+        "fedwatch": {
+            "name": "Investing.com Fed Rate Monitor",
+            "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+            "required_fields": ["target_meeting", "current_target_range", "probabilities", "updated_at_tw", "web_reader_ref", "web_line_start", "web_line_end"],
+        },
         "rejected_items": [],
         "repair_round": 0,
         "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"],
