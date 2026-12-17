@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from run_state import transition_state, validate_state
+from run_stage4 import validate_editorial_min
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE_ARTIFACTS = {
@@ -191,26 +192,37 @@ def accept_stage2(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
 
 
 def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict]:
-    """Accept Stage 4 editorial work by Run identity after Stage 3 completes."""
-    artifact = run_dir / STAGE_ARTIFACTS["STAGE_4"]
-    content = read_json(artifact)
-    expected = {
-        "run_id": context["run_id"],
-        "report_date": context["report_date"],
-        "trading_date": context["trading_date"],
-    }
-    for key, value in expected.items():
-        if not value or content.get(key) != value:
-            raise ValueError(f"Stage 4 editorial artifact {key} does not match the active Run")
-    artifact_sha = digest(artifact)
-    state = _transition_to_submitted(state, "STAGE_4", context, artifact_sha, artifact, None)
-    return state, {
-        "stage": "STAGE_4",
-        "status": "SUBMITTED",
-        "artifact_path": str(artifact.relative_to(ROOT)),
-        "artifact_sha256": artifact_sha,
-    }
-
+    """Accept only the strict five-field editorial-min and add program-owned bindings."""
+    artifact=run_dir/STAGE_ARTIFACTS["STAGE_4"]
+    payload=read_json(artifact)
+    bundle_path=run_dir/"stage4-research-bundle.json"
+    if bundle_path.is_symlink() or not bundle_path.is_file():
+        raise ValueError("Stage 4 frozen research digest is missing")
+    bundle=read_json(bundle_path)
+    min_doc=payload.get("editorial_min") if "editorial_min" in payload else payload
+    normalized,errors=validate_editorial_min(min_doc,bundle)
+    if errors:
+        task_path=run_dir/"task-stage4.json"
+        previous=read_json(task_path) if task_path.is_file() and not task_path.is_symlink() else {}
+        round_no=int(previous.get("repair_round",0))+1
+        task={"run_id":context["run_id"],"report_date":context["report_date"],
+              "repair_round":round_no,"max_repair_rounds":3,"status":"REPAIR_REQUIRED",
+              "rejected_items":errors}
+        task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        raise ValueError("Stage 4 editorial-min rejected; all errors written to task-stage4.json: "+json.dumps(errors,ensure_ascii=False))
+    summary_path=run_dir/"stage2-run-summary.json"
+    receipt_path=run_dir/"stage4-research-bundle-receipt.json"
+    summary=read_json(summary_path); receipt=read_json(receipt_path)
+    envelope={"run_id":context["run_id"],"report_date":context["report_date"],
+              "trading_date":context["trading_date"],
+              "market_snapshot_sha256":summary["market_snapshot_sha256"],
+              "research_bundle_sha256":receipt["bundle_sha256"],
+              "editorial_min":normalized}
+    artifact.write_text(json.dumps(envelope,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    artifact_sha=digest(artifact)
+    state=_transition_to_submitted(state,"STAGE_4",context,artifact_sha,artifact,None)
+    return state,{"stage":"STAGE_4","status":"SUBMITTED","artifact_path":str(artifact.relative_to(ROOT)),
+                  "artifact_sha256":artifact_sha}
 
 def accept_stage_submission(run_dir: str | Path, stage: str) -> dict:
     if stage not in STAGE_ARTIFACTS:
