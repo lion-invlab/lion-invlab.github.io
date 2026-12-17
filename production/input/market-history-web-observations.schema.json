@@ -21,7 +21,12 @@
       "items": {
         "type": "object",
         "required": [
-          "id"
+          "id",
+          "close",
+          "change_pct",
+          "row_date",
+          "row_text",
+          "source_url"
         ],
         "properties": {
           "id": {
@@ -55,12 +60,9 @@
             "type": "string",
             "format": "uri",
             "pattern": "^https://"
-          },
-          "captured_at": {
-            "type": "string"
           }
         },
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     "fedwatch_min": {
