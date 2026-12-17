@@ -3289,6 +3289,26 @@ def main():
                     if not isinstance(point_text, NavigableString):
                         raise ValueError(f"core observation point {point_index} mother text slot missing")
                     point_text.replace_with(text_value)
+            elif isinstance(data.get("editorial_absence"), dict) and data["editorial_absence"].get("status") == "ABSENT_DEADLINE":
+                # Keep every mother-owned weekday slot populated, but replace all
+                # stale example labels/text with explicit absence markers.
+                absence_text = str(data["editorial_absence"].get("display_text") or "").strip()
+                if not absence_text:
+                    raise ValueError("Stage 4 absence core observation is missing its explicit display marker")
+                main_text.replace_with(core_text)
+                bold_slots = callout.find_all("b", recursive=False)
+                if len(bold_slots) != 5:
+                    raise ValueError(f"weekday absence core observation requires five mother-owned label slots; found {len(bold_slots)}")
+                for point_node in bold_slots[1:]:
+                    point_node.string = "分析缺席："
+                    point_text = point_node.next_sibling
+                    if getattr(point_text, "name", None) == "br":
+                        point_text = point_text.next_sibling
+                    while isinstance(point_text, NavigableString) and not str(point_text).strip():
+                        point_text = point_text.next_sibling
+                    if not isinstance(point_text, NavigableString):
+                        raise ValueError("weekday absence core observation mother text slot missing")
+                    point_text.replace_with(absence_text)
             else:
                 # Backward-compatible single text slot for older weekday fixtures.
                 extra = str(data["core_observation"].get("details", "")).strip()
@@ -3303,10 +3323,12 @@ def main():
             first_heading = detail_nodes[0].find("b", recursive=False)
             if first_heading is None:
                 raise ValueError("core observation disclosure heading slot missing")
-            first_heading.string = "本次核心觀察依據："
+            absence_payload = data.get("editorial_absence") if isinstance(data.get("editorial_absence"), dict) else {}
+            absence_mode = absence_payload.get("status") == "ABSENT_DEADLINE"
+            first_heading.string = "缺席原因：" if absence_mode else "本次核心觀察依據："
             first_bolds = detail_nodes[0].find_all("b", recursive=False)
             if len(first_bolds) > 1:
-                first_bolds[1].string = "其他補充："
+                first_bolds[1].string = "交付說明：" if absence_mode else "其他補充："
             first_texts = [
                 child for child in detail_nodes[0].contents
                 if isinstance(child, NavigableString) and str(child).strip()
@@ -3314,7 +3336,13 @@ def main():
             if not first_texts:
                 raise ValueError("core observation disclosure primary text slot missing")
             detail_text = str(data["core_observation"].get("details", "")).strip()
-            first_texts[0].replace_with(detail_text or "本次未提供額外補充內容。")
+            if absence_mode:
+                absence_text = str(absence_payload.get("display_text") or "").strip()
+                if not absence_text:
+                    raise ValueError("Stage 4 absence Monday core observation is missing its explicit display marker")
+                first_texts[0].replace_with(absence_text)
+            else:
+                first_texts[0].replace_with(detail_text or "本次未提供額外補充內容。")
             for extra_index, extra_text in enumerate(first_texts[1:]):
                 extra_text.replace_with(
                     "其餘補充資料已整併於上方。" if extra_index == 0
@@ -3326,7 +3354,7 @@ def main():
             ]
             if not second_texts:
                 raise ValueError("core observation disclosure secondary text slot missing")
-            second_texts[0].replace_with("本次未提供其他獨立補充；請以本報告資料日期與來源註記為準。")
+            second_texts[0].replace_with(absence_text if absence_mode else "本次未提供其他獨立補充；請以本報告資料日期與來源註記為準。")
             for extra_text in second_texts[1:]:
                 extra_text.replace_with("")
     else:
