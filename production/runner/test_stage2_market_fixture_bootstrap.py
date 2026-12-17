@@ -76,6 +76,27 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
 
+    def test_task_uses_cnn_official_designated_url_and_keeps_backups_ordered(self):
+        data = fixture()
+        source = data["risk"]["fear_greed"]["source"]
+        source["url"] = "https://fgscore.com/en/markets/sp500"
+        source["approved_primary_urls"] = [
+            "https://edition.cnn.com/markets/fear-and-greed",
+            "https://www.cnn.com/markets/fear-and-greed",
+        ]
+        source["approved_backup_urls"] = [
+            "https://fgscore.com/en/markets/sp500",
+            "https://staging.fcontext.com/en/fear-and-greed",
+        ]
+        task = build_task_stage2(blank_fixture(data))
+        item = next(row for row in task["items"] if row["id"] == "risk:fear_greed")
+        self.assertEqual(item["url"], "https://edition.cnn.com/markets/fear-and-greed")
+        self.assertEqual(item["approved_backup_urls"], [
+            "https://www.cnn.com/markets/fear-and-greed",
+            "https://fgscore.com/en/markets/sp500",
+            "https://staging.fcontext.com/en/fear-and-greed",
+        ])
+
     def test_minimal_observations_isolate_item_errors_and_derive_metadata(self):
         blank = blank_fixture(fixture())
         task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
