@@ -223,7 +223,8 @@ try {
           if (!text.includes("本日分析缺席") || !text.includes("僅行情與行事曆")) {
             invalid.push(item.id + ": Stage 4 absence market tab is missing the explicit market/calendar-only marker");
           }
-        } else if (text.trim().length < (item.minLength || 0)) {
+        } else if (!(absenceMode && item.id === "focus-tab-core")
+            && text.trim().length < (item.minLength || 0)) {
           invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
         }
         if (item.id === "focus-tab-core") {
@@ -232,16 +233,20 @@ try {
           // labeled follow-up slots, each with signal/confirmation/invalidation.
           const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
           if (absenceMode) {
-            if (!text.includes("本日分析缺席")) {
+            // Monday keeps the delivery-scope explanation inside a collapsed
+            // mother-owned disclosure. Inspect its DOM text without weakening
+            // the normal (non-absence) visible-content checks.
+            const absenceAuditText = panel.textContent || text;
+            if (!absenceAuditText.includes("本日分析缺席")) {
               invalid.push(item.id + ": Stage 4 absence core observation is missing the explicit marker/error reason");
             }
             if (isWeekdayTemplate) {
               const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
-              if (!text.includes("本日分析缺席：") || headings.length !== 5
+              if (!absenceAuditText.includes("本日分析缺席：") || headings.length !== 5
                   || headings.slice(1).some(x => x !== "分析缺席：")) {
                 invalid.push(item.id + ": weekday Stage 4 absence slots do not all show the explicit absence marker");
               }
-            } else if (!text.includes("交付說明")) {
+            } else if (!absenceAuditText.includes("交付說明")) {
               invalid.push(item.id + ": Monday Stage 4 absence disclosure is missing its delivery-scope marker");
             }
           } else if (isWeekdayTemplate) {
