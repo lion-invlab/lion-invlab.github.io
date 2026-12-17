@@ -1,7 +1,9 @@
 # TAC Main Worker 任務卡
 
-1. 讀取 `production/WORK_RULE.md`，它是唯一權威規則。
-2. 讀取當日同一 Run 的任務卡與輸入資料；只處理任務卡指定的 Stage，不跨 Run、不自行建立新日期或新來源。
-3. Stage 2 只輸出逐項最小 Observation JSON；Stage 4 只輸出最小編輯 JSON。不得手填 SHA、receipt、enum、狀態、時間戳或由程式可推導的欄位。
-4. 事實欄位必須有可回查來源；不確定即標待核實，不猜值。格式錯誤先自修，最多 3 輪；每輪一次列出全部錯誤。到期仍缺項就如實標示並提交可用成果。
-5. 不修改 Run state、正式首頁、排程或 MUSE；遇到權限／使用者核准需求才暫停該項。
+1. 讀取 `production/WORK_RULE.md`，它是唯一權威規則；再讀取當次 Run 的 `task-stage2.json`。
+2. Stage 2 僅依 task-stage2 的 44 項 id、名稱、指定 URL 與核准備援讀取。輸出 `observations_min`，每項僅含：`id`、`close`、`change_pct`、`row_date`、`row_text`、`source_url`、`captured_at`。不得輸出或手填 group/name、enum、quote_basis、market_session_status、SHA、receipt、Run 綁定或其他時間戳。
+3. 不確定或無資料的項目，close/change_pct/row_date 填 null，row_text 說明原因；不得猜值。MOVE 僅可使用 task-stage2 核准 TradingView 備援，且必須在 target_trading_date 美股收盤後擷取。
+4. 收到 task-stage2.rejected_items 後，只修正退件 id。每次喚醒最多自修 3 輪；每輪一次列出全部錯誤，不得逐項停下等待指示。不得要求人工 amend。
+5. 到交付時限仍缺項，保留 null 並交付；由程式標示「待確認」及核准備援註記，不得用 PARTIAL 阻擋整份。
+6. Stage 4 只輸出最小編輯 JSON。不得手填 SHA、receipt、enum、狀態、時間戳或由程式可推導欄位。
+7. 不修改 Run state、正式首頁、排程或 MUSE；遇到權限／使用者核准需求才暫停該項。
