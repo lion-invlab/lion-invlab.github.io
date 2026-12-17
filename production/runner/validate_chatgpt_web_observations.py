@@ -469,7 +469,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             normalized_row_text = f"{target_date} | {row_text}"
         observed_date = row_date if valid else None
         obs = {
-            "group": group, "name": name, "source_url": source_url or spec.get("url"),
+            "group": group, "name": name, "source_url": source_url if valid else spec.get("url"),
             "target_date": target_date, "observed_date": observed_date,
             "page_title": ("ICE BofAML U.S. Bond Market Option Volatility Estimate Index — TradingView" if is_move_backup else str(source.get("name") or name)),
             "instrument_identity": str(source.get("instrument_identity") or source.get("name") or name),
@@ -482,8 +482,8 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             "captured_at_utc": now_text, "finished_at_utc": now_text,
             "web_reader_ref": "PROGRAM_DERIVED_MINIMAL_OBSERVATION",
             "web_line_start": 0, "web_line_end": 0,
-            "source_type": source_type, "source_role": "BACKUP_1" if source_url != spec.get("url") else "PRIMARY",
-            "evidence_source_url": source_url or spec.get("url"),
+            "source_type": source_type, "source_role": "BACKUP_1" if valid and source_url != spec.get("url") else "PRIMARY",
+            "evidence_source_url": (source_url if valid else spec.get("url")),
             "source_page_fetched": bool(valid),
             "instrument_identity_status": "VERIFIED" if valid else "NOT_INDEPENDENTLY_VERIFIED",
             "field_mapping_status": "VERIFIED" if valid else "PENDING_FIELD_HEADER_MAPPING",
