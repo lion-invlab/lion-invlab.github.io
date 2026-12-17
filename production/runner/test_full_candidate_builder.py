@@ -251,8 +251,8 @@ sentiment = absence_soup.select_one("#sentiment")
 if sentiment is None or absence_marker not in sentiment.get_text(" ", strip=True):
     raise SystemExit("Stage 4 absence fixture: sentiment area missing absence marker")
 core = absence_soup.select_one(".today-focus .focus-panel.focus-core .callout")
-if core is None or "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" not in core.get_text(" ", strip=True):
-    raise SystemExit("Stage 4 absence fixture: core observation does not retain absence reason")
+if core is None or absence_marker not in core.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: core observation does not retain absence marker")
 core_labels = [node.get_text(" ", strip=True) for node in core.find_all("b", recursive=False)]
 if core_labels != ["本日分析缺席："] + ["分析缺席："] * 4:
     raise SystemExit(f"Stage 4 absence fixture: weekday core slots were left stale or blank: {core_labels}")
