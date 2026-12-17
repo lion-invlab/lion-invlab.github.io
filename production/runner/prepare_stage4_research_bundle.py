@@ -91,7 +91,7 @@ def _candidate_news(data, run_dir):
         ident=str(item.get("id") or hashlib.sha256((title+"|"+link).encode()).hexdigest()[:12])
         if ident in seen: continue
         seen.add(ident); result.append({"id":ident,"title":title,"source":publisher,"date":published,"link":link})
-        if len(result)>=30: break
+        if len(result)>=15: break
     return result
 
 def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
