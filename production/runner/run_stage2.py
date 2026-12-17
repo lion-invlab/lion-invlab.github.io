@@ -187,8 +187,12 @@ def main():
     deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
     now_utc=datetime.now(timezone.utc)
     retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline
-    task["retry_status"]=("AUTO_RETRY_REQUIRED" if retry_open else
-                          "DEADLINE_DELIVER_WITH_NOTES" if item_errors else "CLEAR")
+    task["retry_status"]=(
+        "AUTO_RETRY_REQUIRED" if retry_open else
+        "DEADLINE_DELIVER_WITH_NOTES" if item_errors and now_utc >= deadline else
+        "REPAIR_LIMIT_DELIVER_WITH_NOTES" if item_errors else
+        "CLEAR"
+    )
     task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     internal_bundle=run_dir/"market-history-web-observations-normalized.json"
     internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
