@@ -146,6 +146,7 @@ def assemble_editorial_min(min_doc:dict,bundle:dict,data:dict)->dict:
                          "status":"confirmed_development","finding":points[i%5]["inference"],
                          "sources":[item["url"]]})
     cutoff=bundle["news_window"]["cutoff_taipei"]
+    earnings_cutoff=bundle["earnings"]["cutoff_taipei"]
     quick=min_doc["quick_read"]
     core_points=[{"label":p["event"],"text":f"事件：{p['event']}；推論：{p['inference']}；應對：{p['response']}"} for p in points]
     return {"summary_title":"昨日盤勢定性與應對","summary":min_doc["summary"],
@@ -161,7 +162,7 @@ def assemble_editorial_min(min_doc:dict,bundle:dict,data:dict)->dict:
         "points":[{"label":f"觀察{i+1}","text":v} for i,v in enumerate(quick)]},
       "key_levels":[],"sentiment":data.get("sentiment") or "審慎",
       "market_sentiment":data.get("market_sentiment") or data.get("sentiment") or "審慎",
-      "news_cutoff_taipei":cutoff,"report_cutoff_taipei":cutoff,
+      "news_cutoff_taipei":cutoff,"report_cutoff_taipei":earnings_cutoff,
       "news_window_taipei":bundle["news_window"]["start_taipei"]+" 至 "+cutoff,
       "earnings_judgment":min_doc["earnings_judgment"],
       "warning_note":"","quality_note":""}
