@@ -30,6 +30,39 @@ def run(cmd:list[str])->dict:
             except json.JSONDecodeError: pass
         return {"stdout":proc.stdout.strip()}
 
+def collect_schema_repair_errors(payload:dict,schema:dict)->tuple[dict,list]:
+    """Collect every schema violation as row-scoped or bundle-scoped repair data."""
+    import jsonschema
+    by_id={}
+    bundle_errors=[]
+    errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(payload),
+                  key=lambda e:[str(x) for x in e.absolute_path])
+    rows=(payload.get("observations_min") or []) if isinstance(payload,dict) else []
+    for error in errors:
+        path=list(error.absolute_path)
+        message=f"Schema: {'.'.join(str(x) for x in path) or '<root>'}: {error.message}"
+        if len(path)>=2 and path[0]=="observations_min" and isinstance(path[1],int):
+            index=path[1]
+            row=rows[index] if index<len(rows) else None
+            row_id=str(row.get("id") or "<missing-id>") if isinstance(row,dict) else "<invalid-row>"
+            by_id.setdefault(row_id,[]).append(message)
+        else:
+            bundle_errors.append(message)
+    return by_id,bundle_errors
+
+
+def merge_stage2_repair_errors(item_errors:list,schema_errors_by_id:dict,schema_bundle_errors:list)->list:
+    """Unify schema and factual failures into one deterministic repair list."""
+    merged={}
+    for item_error in item_errors:
+        merged.setdefault(item_error["id"],[]).extend(item_error.get("errors") or [])
+    for row_id,row_errors in schema_errors_by_id.items():
+        merged.setdefault(row_id,[]).extend(row_errors)
+    if schema_bundle_errors:
+        merged.setdefault("<bundle>",[]).extend(schema_bundle_errors)
+    return [{"id":row_id,"errors":list(dict.fromkeys(messages))} for row_id,messages in merged.items()]
+
+
 def validate_fedwatch_observation(payload:dict,context:dict)->dict:
     """Validate the independent FedWatch snapshot without blocking the 44 market rows."""
     if not isinstance(payload,dict):
@@ -171,32 +204,11 @@ def main():
     schema_errors_by_id={}
     schema_bundle_errors=[]
     if schema_path.is_file():
-        import jsonschema
         schema=load(schema_path)
-        schema_errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
-                             key=lambda e: [str(x) for x in e.absolute_path])
-        for error in schema_errors:
-            path=list(error.absolute_path)
-            message=f"Schema: {'.'.join(str(x) for x in path) or '<root>'}: {error.message}"
-            if len(path)>=2 and path[0]=="observations_min" and isinstance(path[1],int):
-                rows=web_payload.get("observations_min") or []
-                row_id=str(rows[path[1]].get("id") or "<missing-id>") if path[1]<len(rows) and isinstance(rows[path[1]],dict) else "<invalid-row>"
-                schema_errors_by_id.setdefault(row_id,[]).append(message)
-            else:
-                schema_bundle_errors.append(message)
+        schema_errors_by_id,schema_bundle_errors=collect_schema_repair_errors(web_payload,schema)
     from validate_chatgpt_web_observations import normalize_minimal_bundle
     internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
-    # Schema and factual defects share one item-level repair queue. Schema
-    # diagnostics are retained, not raised as a separate fatal path.
-    merged_errors={}
-    for item_error in item_errors:
-        merged_errors.setdefault(item_error["id"],[]).extend(item_error.get("errors") or [])
-    for row_id,row_errors in schema_errors_by_id.items():
-        merged_errors.setdefault(row_id,[]).extend(row_errors)
-    if schema_bundle_errors:
-        merged_errors.setdefault("<bundle>",[]).extend(schema_bundle_errors)
-    item_errors=[{"id":row_id,"errors":list(dict.fromkeys(messages))}
-                 for row_id,messages in merged_errors.items()]
+    item_errors=merge_stage2_repair_errors(item_errors,schema_errors_by_id,schema_bundle_errors)
     task["rejected_items"]=item_errors
     task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
     deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
