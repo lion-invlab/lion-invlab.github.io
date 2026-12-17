@@ -169,19 +169,35 @@ def main():
     # Validate only the minimal model contract. Report schema errors together;
     # factual errors are isolated per item by the normalizer.
     schema_path=ROOT/"production/input/market-history-web-observations.schema.json"
+    schema_errors_by_id={}
+    schema_bundle_errors=[]
     if schema_path.is_file():
         import jsonschema
         schema=load(schema_path)
-        errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
-                      key=lambda e: [str(x) for x in e.path])
-        if errors:
-            lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors]
-            task["rejected_items"]=[{"id":"<bundle>","errors":lines}]
-            task["repair_round"]=min(int(task.get("repair_round",0))+1,3)
-            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-            raise SystemExit("Stage 2 minimal Observation format errors (all listed):\n" + "\n".join(lines))
+        schema_errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
+                             key=lambda e: [str(x) for x in e.absolute_path])
+        for error in schema_errors:
+            path=list(error.absolute_path)
+            message=f"Schema: {'.'.join(str(x) for x in path) or '<root>'}: {error.message}"
+            if len(path)>=2 and path[0]=="observations_min" and isinstance(path[1],int):
+                rows=web_payload.get("observations_min") or []
+                row_id=str(rows[path[1]].get("id") or "<missing-id>") if path[1]<len(rows) and isinstance(rows[path[1]],dict) else "<invalid-row>"
+                schema_errors_by_id.setdefault(row_id,[]).append(message)
+            else:
+                schema_bundle_errors.append(message)
     from validate_chatgpt_web_observations import normalize_minimal_bundle
     internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
+    # Schema and factual defects share one item-level repair queue. Schema
+    # diagnostics are retained, not raised as a separate fatal path.
+    merged_errors={}
+    for item_error in item_errors:
+        merged_errors.setdefault(item_error["id"],[]).extend(item_error.get("errors") or [])
+    for row_id,row_errors in schema_errors_by_id.items():
+        merged_errors.setdefault(row_id,[]).extend(row_errors)
+    if schema_bundle_errors:
+        merged_errors.setdefault("<bundle>",[]).extend(schema_bundle_errors)
+    item_errors=[{"id":row_id,"errors":list(dict.fromkeys(messages))}
+                 for row_id,messages in merged_errors.items()]
     task["rejected_items"]=item_errors
     task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
     deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
