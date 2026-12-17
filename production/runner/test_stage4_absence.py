@@ -108,6 +108,20 @@ class Stage4AbsenceDeadlineTests(unittest.TestCase):
                 prepare_stage4_absence(run_dir, now="2026-12-18T06:44:59+08:00")
             self.assertFalse((run_dir / "stage4-absence-receipt.json").exists())
 
+    def test_recovers_when_receipt_was_written_before_state_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
+            build_absent_run(run_dir)
+            receipt_path = run_dir / "stage4-absence-receipt.json"
+            receipt_path.write_text(json.dumps(RECEIPT, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            original = receipt_path.read_bytes()
+            recovered = prepare_stage4_absence(run_dir, now="2026-12-18T06:46:00+08:00")
+            state = json.loads((run_dir / "run-state.json").read_text(encoding="utf-8"))
+            self.assertEqual(recovered, RECEIPT)
+            self.assertEqual(state["stages"]["STAGE_4"]["status"], "SKIPPED")
+            self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
+            self.assertEqual(receipt_path.read_bytes(), original)
+
     def test_deadline_absence_preserves_failure_history_and_unlocks_stage5(self):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
