@@ -197,6 +197,8 @@ absence_fixture.write_text(absence_json, encoding="utf-8")
 if absence_fixture.is_symlink() or json.loads(absence_fixture.read_text(encoding="utf-8")) != absence_data:
     raise SystemExit("Stage 4 absence candidate fixture was not written as one exact JSON document")
 absence_output = OUT / "2026-11-20-absence-candidate.html"
+absence_receipt_file = OUT / "2026-11-20-absence-receipt.json"
+absence_receipt_file.write_text(json.dumps(absence_receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 absence_master_sha = manifest["templates"]["weekdays"]["blob_sha"]
 subprocess.run([
     sys.executable,
@@ -282,6 +284,8 @@ monday_absence_data["review_ready_blockers"] = []
 monday_absence_fixture = FIXTURES / "report-data-2026-11-23-absence-candidate.json"
 monday_absence_fixture.write_text(json.dumps(monday_absence_data, ensure_ascii=False, indent=2), encoding="utf-8")
 monday_absence_output = OUT / "2026-11-23-absence-candidate.html"
+monday_absence_receipt_file = OUT / "2026-11-23-absence-receipt.json"
+monday_absence_receipt_file.write_text(json.dumps(monday_absence_receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 monday_absence_master_sha = manifest["templates"]["monday"]["blob_sha"]
 subprocess.run([
     sys.executable,
