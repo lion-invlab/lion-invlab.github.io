@@ -184,6 +184,7 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
             "name": "Investing.com Fed Rate Monitor",
             "url": "https://www.investing.com/central-banks/fed-rate-monitor",
             "required_fields": ["target_meeting", "current_target_range", "probabilities", "updated_at_tw", "web_reader_ref", "web_line_start", "web_line_end"],
+            "unavailable_reason_field": "reason",
         },
         "rejected_items": [],
         "repair_round": 0,
