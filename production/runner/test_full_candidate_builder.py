@@ -291,6 +291,12 @@ monday_absence_data = json.loads((ROOT / "production/testdata/report-data-2026-1
 monday_absence_data["run_id"] = monday_absence_run_id
 monday_absence_data["report_date"] = monday_absence_report_date
 monday_absence_data["trading_date"] = monday_absence_trading_date
+# The fixture's review-only impact overrides must carry the matching event
+# source URL; otherwise the Builder correctly rejects the projection.
+monday_events = {event.get("id"): event for event in monday_absence_data.get("calendar", {}).get("events", [])}
+for override in monday_absence_data.get("calendar_impact_overrides", []):
+    event = monday_events.get(override.get("event_id"), {})
+    override["source"] = event.get("source_url")
 apply_stage4_absence_payload(monday_absence_data, monday_absence_receipt, monday_absence_context)
 monday_absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 monday_absence_data["earnings_health"] = {}
