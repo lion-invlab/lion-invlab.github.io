@@ -73,7 +73,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(schema["required"]), {"observations_min"})
+        self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
         self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
@@ -136,6 +136,7 @@ class BootstrapTests(unittest.TestCase):
         rows[4]["observation_record_sha256"] = "model-must-not-author-this"
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
+            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
@@ -150,7 +151,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["trading_date"], context["trading_date"])
         self.assertEqual(normalized["fedwatch"]["status"], "VERIFIED")
         self.assertEqual({item["id"] for item in errors}, {
-            task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"], task["items"][4]["id"]
+            task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"]
         })
         without_fedwatch, missing_fedwatch_errors = normalize_minimal_bundle({
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
@@ -161,7 +162,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][0]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
-        self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 40)
+        self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 41)
         self.assertEqual(normalized["observations"][4]["market_session_status"], "CLOSED")
         self.assertEqual(normalized["observations"][4]["quote_basis"], "DATED_HISTORICAL_ROW")
         self.assertNotIn("observation_record_sha256", normalized["observations"][4])
@@ -521,21 +522,21 @@ class BootstrapTests(unittest.TestCase):
         first = valid_rows()
         first[0]["row_date"] = "2026-11-24"
         first[1]["close"] = None
-        first[2]["quote_basis"] = "HISTORICAL_DAILY_CLOSE"
-        first[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
+        first[2]["source_url"] = "https://unapproved.example/quote"
+        first[3]["row_text"] = ""
         normalized1, errors1 = submit(first)
         self.assertEqual({e["id"] for e in errors1}, {task["items"][0]["id"],task["items"][1]["id"],task["items"][2]["id"],task["items"][3]["id"]})
         self.assertTrue(any("row_date" in msg for e in errors1 for msg in e["errors"]))
         self.assertTrue(any("close 缺失" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("quote_basis" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("market_session_status" in msg for e in errors1 for msg in e["errors"]))
-        self.assertEqual(normalize_observation_enums({"market_session_status":"NON_SESSION_AFTER_US_CLOSE"})["market_session_status"],"NON_SESSION")
+        self.assertTrue(any("source_url" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("row_text 缺失" in msg for e in errors1 for msg in e["errors"]))
         task["rejected_items"] = errors1
         task["repair_round"] = 1
         second = valid_rows()
-        second[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
+        second[2]["source_url"] = "https://unapproved.example/quote"
+        second[3]["row_text"] = ""
         normalized2, errors2 = submit(second)
-        self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
+        self.assertEqual([e["id"] for e in errors2], [task["items"][2]["id"], task["items"][3]["id"]])
         task["rejected_items"] = errors2
         task["repair_round"] = 2
         third = valid_rows()
