@@ -517,21 +517,37 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             "source_url": source_url or spec.get("url"),
             "captured_at": now_text,
         })
-    fedwatch = bundle.get("fedwatch")
-    if not isinstance(fedwatch, dict):
-        fedwatch = {
-            "status": "TOOL_READ_FAILURE", "source_name": FEDWATCH_SOURCE_NAME if "FEDWATCH_SOURCE_NAME" in globals() else "Investing.com Fed Rate Monitor",
-            "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
-            "report_date": context.get("report_date"), "trading_date": context.get("trading_date"),
-            "captured_at_utc": now_text, "probabilities": [], "reason": "本次最小 44 項 Observation 未提供獨立 FedWatch 資料",
-            "target_meeting": None, "current_target_range": None, "updated_at_tw": None,
-            "web_reader_ref": None, "web_line_start": None, "web_line_end": None,
-        }
-    else:
-        fedwatch = dict(fedwatch)
-        fedwatch.setdefault("report_date", context.get("report_date"))
-        fedwatch.setdefault("trading_date", context.get("trading_date"))
-        fedwatch.setdefault("captured_at_utc", now_text)
+    fedwatch_min = bundle.get("fedwatch_min") or {}
+    if not isinstance(fedwatch_min, dict):
+        fedwatch_min = {}
+    fw_probabilities = fedwatch_min.get("probabilities")
+    fw_required = (
+        "target_meeting", "current_target_range", "updated_at_tw",
+        "web_reader_ref", "web_line_start", "web_line_end",
+    )
+    fw_verified = (
+        isinstance(fw_probabilities, list) and bool(fw_probabilities)
+        and all(isinstance(fedwatch_min.get(key), str) and str(fedwatch_min.get(key)).strip()
+                for key in fw_required[:4])
+        and isinstance(fedwatch_min.get("web_line_start"), int)
+        and isinstance(fedwatch_min.get("web_line_end"), int)
+    )
+    fedwatch = {
+        "status": "VERIFIED" if fw_verified else "TOOL_READ_FAILURE",
+        "source_name": "Investing.com Fed Rate Monitor",
+        "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+        "report_date": context.get("report_date"),
+        "trading_date": context.get("trading_date"),
+        "captured_at_utc": now_text,
+        "target_meeting": fedwatch_min.get("target_meeting") if fw_verified else None,
+        "current_target_range": fedwatch_min.get("current_target_range") if fw_verified else None,
+        "updated_at_tw": fedwatch_min.get("updated_at_tw") if fw_verified else None,
+        "probabilities": fw_probabilities if fw_verified else [],
+        "web_reader_ref": fedwatch_min.get("web_reader_ref") if fw_verified else None,
+        "web_line_start": fedwatch_min.get("web_line_start") if fw_verified else None,
+        "web_line_end": fedwatch_min.get("web_line_end") if fw_verified else None,
+        "reason": None if fw_verified else str(fedwatch_min.get("reason") or "FedWatch 欄位／來源證據未完整提供"),
+    }
     return {
         "schema_version": "1.0", "report_date": context.get("report_date"),
         "trading_date": context.get("trading_date"), "captured_at_utc": now_text,
