@@ -262,7 +262,7 @@ assert "FAILED persisted in run-state" in watchdog_source
 assert "DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45" in workflow
 assert "DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45" in workflow
 assert "DELIVERY_DEADLINE_EXCEEDED_" in workflow
-assert workflow.count("UNFINISHED_RUN_MUST_BE_RECOVERED") == 2
+assert workflow.count("UNFINISHED_RUN_MUST_BE_RECOVERED") == 1
 
 assert workflow.count("DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}") == 2
 
