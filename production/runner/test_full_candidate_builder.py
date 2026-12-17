@@ -183,6 +183,9 @@ absence_receipt = {
 }
 absence_data = json.loads((ROOT / "production/testdata/report-data-2026-11-20.json").read_text(encoding="utf-8"))
 apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
+# Mirror the Stage 5-only one-line title normalization; never pass the raw
+# editorial separator title into the Builder's constrained H1 slot.
+absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 absence_data["review_ready_blockers"] = []
 absence_fixture = FIXTURES / "report-data-2026-11-20-absence-candidate.json"
 absence_fixture.write_text(json.dumps(absence_data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
