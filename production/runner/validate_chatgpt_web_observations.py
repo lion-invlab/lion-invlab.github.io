@@ -547,6 +547,8 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         and isinstance(fedwatch_min.get("web_line_start"), int)
         and isinstance(fedwatch_min.get("web_line_end"), int)
     )
+    if not fw_verified:
+        errors.append({"id": "fedwatch", "errors": [str(fedwatch_min.get("reason") or "FedWatch 來源／機率／引用資料不完整")]})
     fedwatch = {
         "status": "VERIFIED" if fw_verified else "TOOL_READ_FAILURE",
         "source_name": "Investing.com Fed Rate Monitor",
