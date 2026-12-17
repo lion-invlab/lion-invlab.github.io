@@ -253,7 +253,7 @@ def main():
         output_files.append(ledger_path)
     summary={
       "schema_version":"1.0","stage":"STAGE_2_MARKET","market_snapshot_sha256":market_snapshot_sha256,
-      "status":"PASS" if receipt.get("status")=="PASS" else "PARTIAL",
+      "status":receipt.get("status"),
       "run_id":context["run_id"],"stage1_fixture_sha256":stage1_fixture_sha256,
       "stage_wr_loaded":wr_loaded,
       "fedwatch_status":fedwatch_observation["status"],
@@ -276,7 +276,7 @@ def main():
     summary_path=run_dir/"stage2-run-summary.json"
     summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     state=load(state_path)
-    stage2_status="PASS" if summary["status"]=="PASS" else "PARTIAL"
+    stage2_status=summary["status"]
     state=transition_state(state,stage="STAGE_2",expected_version=state["state_version"],expected_status="SUBMITTED",new_status=stage2_status,
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=web_bundle_sha256,output_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
@@ -286,7 +286,7 @@ def main():
     summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
     summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False,indent=2))
-    if summary["status"] not in ("PASS","PARTIAL"):
+    if summary["status"] not in ("PASS","DELIVERED_WITH_NOTES"):
         raise SystemExit("Stage 2 did not produce a valid handoff")
 
 if __name__=="__main__": main()
