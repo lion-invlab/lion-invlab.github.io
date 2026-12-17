@@ -3091,7 +3091,7 @@ def main():
                 if card is None: raise ValueError("Frozen Monday retrospective earnings prototype could not be parsed")
                 day, clock = dateparts(x.get("date", ""))
                 if not x.get("time_known", False): clock = "時間未確認"
-                fields = [(".earnings-us-date", day), (".earnings-tw-date", ("盤前" if x.get("session")=="before_market" else "盤後" if x.get("session")=="after_market" else "時段待核實")+"；"+clock), (".earnings-company-name", x.get("company","")), (".earnings-company-sub", str(x.get("ticker",""))+"｜"+str(x.get("industry","")), (".earnings-stars", startext(x))]
+                fields = [(".earnings-us-date", day), (".earnings-tw-date", ("盤前" if x.get("session")=="before_market" else "盤後" if x.get("session")=="after_market" else "時段待核實")+"；"+clock), (".earnings-company-name", x.get("company","")), (".earnings-company-sub", str(x.get("ticker",""))+"｜"+str(x.get("industry",""))), (".earnings-stars", startext(x))]
                 for sel, val in fields:
                     node = card.select_one(sel)
                     if node: set_text(node, val)
