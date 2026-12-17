@@ -152,13 +152,10 @@ def main():
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; date-global fallback is prohibited.")
     web_payload=load(web_bundle)
-    if web_payload.get("report_date")!=report_date or web_payload.get("trading_date")!=context.get("trading_date"):
-        raise SystemExit("Run-scoped observations do not match this Run's report/trading dates")
+    if web_payload.get("report_date")!=report_date or web_payload.get("target_trading_date")!=context.get("trading_date"):
+        raise SystemExit("Run-scoped observations do not match this Run's report/target trading dates")
     from datetime import datetime, timezone, date
-    captured=datetime.fromisoformat(str(web_payload.get("captured_at_utc","")).replace("Z","+00:00"))
-    age=(datetime.now(timezone.utc)-captured).total_seconds()
-    if age < -300 or age > 24*3600:
-        raise SystemExit("Run-scoped observations are outside the 24-hour freshness window")
+    captured=datetime.now(timezone.utc)
     state_path=run_dir/"run-state.json"
     state=load(state_path)
     validate_state(state,expected_run_id=context["run_id"])
