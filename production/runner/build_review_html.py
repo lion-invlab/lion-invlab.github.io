@@ -2486,8 +2486,12 @@ def main():
         banner = soup.new_tag("div")
         banner["class"] = ["editorial-absence-banner"]
         banner["role"] = "alert"
-        banner["style"] = "display:block!important;font-weight:800;padding:9px 12px;margin-top:6px;border:2px solid #b91c1c;border-radius:8px;"
-        banner.string = str(absence["display_text"])
+        banner["style"] = "display:block!important;font-weight:800;padding:9px 12px;margin-top:6px;border:2px solid #b91c1c;border-radius:8px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;"
+        banner.string = (
+            str(absence["display_text"]) + " 缺席原因：" +
+            str(absence.get("error_code") or "ERROR_CODE_MISSING") + "｜" +
+            str(absence.get("reason") or "原因待核實")
+        )
         warning.append(banner)
     for node in soup.select(".tac-side-foot"):
         text_nodes = [child for child in node.contents if isinstance(child, str) and child.strip()]
