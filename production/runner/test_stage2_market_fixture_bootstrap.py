@@ -75,7 +75,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(schema["required"]), {"observations_min"})
+        self.assertEqual(set(schema["required"]), {"observations_min", "fedwatch_min"})
         self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
