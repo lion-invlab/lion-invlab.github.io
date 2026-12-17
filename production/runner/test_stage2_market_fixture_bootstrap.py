@@ -136,7 +136,6 @@ class BootstrapTests(unittest.TestCase):
         rows[4]["observation_record_sha256"] = "model-must-not-author-this"
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
-            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
@@ -147,6 +146,9 @@ class BootstrapTests(unittest.TestCase):
             },
         }, blank, task, context)
         self.assertEqual(len(normalized["observations"]), 44)
+        self.assertEqual(normalized["report_date"], context["report_date"])
+        self.assertEqual(normalized["trading_date"], context["trading_date"])
+        self.assertEqual(normalized["fedwatch"]["status"], "VERIFIED")
         self.assertEqual({item["id"] for item in errors}, {
             task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"], task["items"][4]["id"]
         })
