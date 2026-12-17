@@ -20,7 +20,7 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
             {"id":"n14","title":"T14","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/14"},
             {"id":"n15","title":"T15","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/15"},
             {"id":"bad-domain","title":"Bad","source":"Unknown","date":"2026-12-17","link":"https://example.com/news"},
-            {"id":"n16","title":"Duplicate T1","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/1"}
+            {"id":"n16","title":"Duplicate T1","source":"Reuters","date":"2026-12-17","link":"https://www.cnyes.com/news/1"}
         ],"earnings":{"current_week":[{"id":"e1"}],"previous_week":[]}}
         self.valid={"summary":"  昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。  ",
           "quick_read":[" 一句一 ","一句二","一句三","一句四","一句五"],
