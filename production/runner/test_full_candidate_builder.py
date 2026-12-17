@@ -227,6 +227,12 @@ if banner is None or absence_marker not in banner.get_text(" ", strip=True):
     raise SystemExit("Stage 4 absence fixture: prominent top warning missing exact marker")
 if absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True):
     raise SystemExit("Stage 4 absence fixture: top warning missing error_code")
+if absence_data["editorial_absence"]["reason"] not in banner.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: top warning missing exact absence reason")
+summary_points = absence_data.get("summary_points") or []
+summary_point_texts = [str(item.get("text") or "").strip() for item in summary_points]
+if len(summary_point_texts) != 3 or any(not text or absence_marker not in text for text in summary_point_texts) or len(set(summary_point_texts)) != 3:
+    raise SystemExit("Stage 4 absence fixture: summary must contain three distinct, explicit absence paragraphs")
 for selector in ("#news-scan", "#sp500-earnings-health"):
     node = absence_soup.select_one(selector)
     if node is None or not node.has_attr("hidden"):
