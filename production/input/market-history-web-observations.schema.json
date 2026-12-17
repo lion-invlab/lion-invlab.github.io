@@ -29,7 +29,15 @@
           "source_url": {},
           "captured_at": {}
         },
-        "additionalProperties": true
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "close",
+          "change_pct",
+          "row_date",
+          "row_text",
+          "source_url"
+        ]
       }
     },
     "fedwatch_min": {
