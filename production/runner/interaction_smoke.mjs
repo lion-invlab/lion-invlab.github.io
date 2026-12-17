@@ -120,7 +120,7 @@ try {
   if (JSON.stringify(navTargets) !== JSON.stringify(templateNavTargets)) {
     throw new Error("rendered navigation anchors differ from the approved mother template");
   }
-  const earningsNav = nav.filter({ hasText: "本週財報行事曆" });
+  const earningsNav = nav.locator('a[href="#earnings"]');
   if (await earningsNav.count() !== 1) throw new Error("財報行事曆 navigation anchor missing");
   await earningsNav.evaluate(el => el.click());
   if (await page.evaluate(() => location.hash) !== "#earnings") {
@@ -215,8 +215,9 @@ try {
   let focusLinks = [];
   let headlineLinks = [];
   if (absenceMode) {
-    for (const selector of ["#news-scan", "#earnings"]) {
-      if (!(await page.locator(selector).isHidden())) {
+    for (const selector of ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"]) {
+      const target = page.locator(selector);
+      if (await target.count() > 0 && !(await target.isHidden())) {
         throw new Error("Stage 4 absence mode must hide " + selector);
       }
     }
