@@ -77,6 +77,9 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
         return {**base, "reason": "outside watchdog window"}
     found = find_active_run(repo_root, report_date)
     if found is None:
+        if now_taipei.time() >= DELIVERY_DEADLINE:
+            return {**base, "action": "alert",
+                    "reason": "DELIVERY_DEADLINE_EXCEEDED: no Run exists for today's report date; refusing to start a late empty Run"}
         return {**base, "action": "dispatch_new",
                 "reason": "no Run exists for today's report date after the Stage 1 backup time"}
     run_dir, state = found
