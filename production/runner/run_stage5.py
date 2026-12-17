@@ -39,8 +39,8 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }"""
     return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
-    speaker_pattern_old='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
-    speaker_pattern_new='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
+    speaker_pattern_old='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
+    speaker_pattern_new='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
     return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
     source_policy_old="""          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
             && source.includes("federal reserve");
