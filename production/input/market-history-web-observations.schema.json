@@ -20,45 +20,14 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "id"
-        ],
         "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "close": {
-            "type": [
-              "number",
-              "string",
-              "null"
-            ]
-          },
-          "change_pct": {
-            "type": [
-              "number",
-              "string",
-              "null"
-            ]
-          },
-          "row_date": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "row_text": {
-            "type": "string"
-          },
-          "source_url": {
-            "type": "string",
-            "format": "uri",
-            "pattern": "^https://"
-          },
-          "captured_at": {
-            "type": "string"
-          }
+          "id": {},
+          "close": {},
+          "change_pct": {},
+          "row_date": {},
+          "row_text": {},
+          "source_url": {},
+          "captured_at": {}
         },
         "additionalProperties": true
       }
