@@ -239,3 +239,11 @@ assert 'f.write(f"mode={mode}\\n")' in _dispatcher
 assert 'f.write(f"run_id={run_id}\\n")' in _dispatcher
 # Guard against literal backslash-n values being written as a single output.
 assert 'mode="recover"' in _dispatcher or "mode=recover" in _dispatcher or '"recover"' in _dispatcher
+
+# Phase 4 recovery/idempotency contracts.
+assert "UNFINISHED_RUN_MUST_BE_RECOVERED" in workflow
+assert "__RESUME_EXISTING__" in workflow
+assert "if requested != expected:" in Path(".github/workflows/tac-chatgpt-launch-dispatcher.yml").read_text(encoding="utf-8")
+assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage3.py").read_text(encoding="utf-8")
+assert "test_20261217_multiple_attempts_reuse_same_run_and_keep_both_failures" in Path("production/runner/test_pipeline_recovery.py").read_text(encoding="utf-8")

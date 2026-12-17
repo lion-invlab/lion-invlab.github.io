@@ -494,6 +494,12 @@ jobs:
                   if len(stateful)!=1:
                       raise SystemExit(f"Explicit rerun requires exactly one stateful prior Run; found {len(stateful)}.")
                   prior=stateful[0]
+                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
+                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
+                  if prior_state.get("overall_status")=="RUNNING" or any(
+                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
+                  ):
+                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
               supersedes=prior.name
           print(supersedes)
           PY
