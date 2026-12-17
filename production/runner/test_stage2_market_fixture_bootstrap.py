@@ -76,7 +76,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
-        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
+        self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
         self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
 
     def test_monday_task_deadline_uses_report_date_cutoff(self):
@@ -126,6 +126,9 @@ class BootstrapTests(unittest.TestCase):
         rows[1]["source_url"] = "https://unapproved.example/quote"
         rows[2]["close"] = None
         rows[3]["source_url"] = "  " + rows[3]["source_url"] + "  "
+        rows[3]["row_date"] = "Nov 25, 2026"
+        rows[3]["close"] = "1,000.00"
+        rows[3]["change_pct"] = "+0.50%"
         rows[3]["row_text"] = "  " + rows[3]["row_text"] + "  "
         rows[4]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
         rows[4]["quote_basis"] = "MODEL_AUTHORED_LEGACY_VALUE"
@@ -164,6 +167,9 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("observation_record_sha256", normalized["observations_min"][4])
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
+        self.assertEqual(normalized["observations_min"][3]["row_date"], "2026-11-25")
+        self.assertEqual(normalized["observations_min"][3]["close"], "1000.00")
+        self.assertEqual(normalized["observations_min"][3]["change_pct"], "0.50")
         self.assertEqual(normalized["observations"][3]["observed_row_text"], "2026-11-25 | close and daily change from the dated source row")
         self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"} for row in rows[:4]))
         self.assertEqual(len(errors), 3)
@@ -210,7 +216,7 @@ class BootstrapTests(unittest.TestCase):
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
-                "updated_at_tw": "2026-11-26 05:00", "probabilities": [
+                "updated_at_tw": "2026-12-17 05:00", "probabilities": [
                     {"outcome": "hold", "rate_range": "3.50%-3.75%", "probability": 100}
                 ],
                 "web_reader_ref": "test-web-ref", "web_line_start": 1, "web_line_end": 5
