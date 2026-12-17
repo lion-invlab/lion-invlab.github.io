@@ -1462,7 +1462,9 @@ function build(){
   if(state)return;
   state=newState();
   try{buildInner();}catch(err){
-    /* Never break the report for a desktop-layout fault: roll back. */
+    /* Never break the report for a desktop-layout fault: roll back, but
+       expose the exact cause to the isolated visual QA receipt. */
+    window.__tacdDesktopLayoutError=String(err&&(err.stack||err.message)||err);
     if(window.console)console.warn('tac desktop layout skipped:',err);
     teardown();
   }
