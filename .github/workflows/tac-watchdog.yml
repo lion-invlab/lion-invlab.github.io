@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 concurrency:
@@ -50,13 +50,34 @@ jobs:
               echo "::error::TAC watchdog: $REASON (run $RUN_ID, report $REPORT_DATE)"
               exit 1
               ;;
-            dispatch_new|dispatch_recover|dispatch_continue)
+            deadline_fail|dispatch_new|dispatch_recover|dispatch_continue)
               ACTIVE="$(gh run list --repo lion-invlab/lion-invlab.github.io \
                 --workflow tac-production.yml --limit 20 \
                 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')"
               if [ "$ACTIVE" != "0" ]; then
                 echo "Production workflow already active ($ACTIVE); skipping dispatch this tick."
                 exit 0
+              fi
+              if [ "$ACTION" = "deadline_fail" ]; then
+                RUN_DIR="production/runs/$RUN_ID"
+                if [ ! -s "$RUN_DIR/run-state.json" ]; then
+                  echo "::error::Deadline failure cannot be persisted: missing $RUN_DIR/run-state.json"
+                  exit 1
+                fi
+                python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" --error-code "DELIVERY_DEADLINE_EXCEEDED_WATCHDOG"
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git add -- "$RUN_DIR/run-state.json"
+                if ! git diff --cached --quiet; then
+                  git commit -m "chore(tac): persist 06:45 delivery deadline failure $RUN_ID"
+                  for attempt in 1 2 3 4 5; do
+                    if git push origin HEAD:main; then break; fi
+                    git fetch origin main
+                    git rebase origin/main
+                  done
+                fi
+                echo "::error::TAC delivery deadline exceeded; FAILED state persisted for $RUN_ID"
+                exit 1
               fi
               case "$ACTION" in
                 dispatch_new) MODE=new ;;

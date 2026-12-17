@@ -272,3 +272,7 @@ assert "supersedes=prior.name" in workflow
 assert workflow.count('RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"') == 1
 
 assert '"action": "deadline_fail"' in Path("production/runner/watchdog.py").read_text(encoding="utf-8")
+
+assert "deadline_fail|dispatch_new|dispatch_recover|dispatch_continue)" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
+assert "contents: write" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
+assert "DELIVERY_DEADLINE_EXCEEDED_WATCHDOG" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
