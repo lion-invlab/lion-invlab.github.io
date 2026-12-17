@@ -155,9 +155,9 @@ class FailurePersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir = make_run(Path(tmp))
             result = record_failure(run_dir, "WORKFLOW_JOB_FAILED_TEST")
-            self.assertEqual(result["status"], "DEFERRED")
+            self.assertEqual(result["status"], "FAILED")
             state = json.loads((run_dir / "run-state.json").read_text())
-            self.assertEqual(state["stages"]["STAGE_2"]["status"], "DEFERRED")
+            self.assertEqual(state["stages"]["STAGE_2"]["status"], "FAILED")
             self.assertEqual(state["stages"]["STAGE_2"]["error_code"],
                              "WORKFLOW_JOB_FAILED_TEST")
 
@@ -228,6 +228,37 @@ class WatchdogTests(unittest.TestCase):
                 after={(run_dir/name).read_bytes() for name in ("stage2-market-snapshot-receipt.json","stage2-run-summary.json")}
                 self.assertEqual(result["status"],"NOOP_ALREADY_COMPLETE")
                 self.assertEqual(before,after)
+
+    def test_0645_deadline_dispatches_delivery_when_stage4_is_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir=make_run(Path(tmp))
+            state=json.loads((run_dir/"run-state.json").read_text())
+            state["stages"]["STAGE_2"]["status"]="DELIVERED_WITH_NOTES"
+            state["stages"]["STAGE_3"]["status"]="PASS"
+            state["stages"]["STAGE_4"]["status"]="PASS"
+            (run_dir/"run-state.json").write_text(json.dumps(state),encoding="utf-8")
+            result=decide(Path(tmp),self.at("06:45"))
+            self.assertEqual(result["action"],"dispatch_continue")
+            self.assertIn("06:45 delivery deadline",result["reason"])
+
+    def test_0645_deadline_alerts_with_missing_items_when_stage4_is_not_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir=make_run(Path(tmp))
+            result=decide(Path(tmp),self.at("06:45"))
+            self.assertEqual(result["action"],"alert")
+            self.assertIn("DELIVERY_DEADLINE_EXCEEDED",result["reason"])
+            self.assertIn("STAGE_4",result["reason"])
+
+    def test_watchdog_detects_failed_stage_before_recovery_shortcuts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir=make_run(Path(tmp))
+            state=json.loads((run_dir/"run-state.json").read_text())
+            state["stages"]["STAGE_2"]["status"]="FAILED"
+            (run_dir/"run-state.json").write_text(json.dumps(state),encoding="utf-8")
+            (run_dir/"market-history-web-observations.json").write_text("{}",encoding="utf-8")
+            result=decide(Path(tmp),self.at("06:00"))
+            self.assertEqual(result["action"],"alert")
+            self.assertIn("FAILED persisted",result["reason"])
 
     def test_no_run_dispatches_new(self):
         with tempfile.TemporaryDirectory() as tmp:

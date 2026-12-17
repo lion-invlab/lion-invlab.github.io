@@ -28,7 +28,8 @@ from zoneinfo import ZoneInfo
 TAIPEI = ZoneInfo("Asia/Taipei")
 WINDOW_START = time(5, 20)
 WINDOW_END = time(7, 40)
-WORKER_ALERT_AFTER = time(5, 40)
+WORKER_ALERT_AFTER = time(6, 45)
+DELIVERY_DEADLINE = time(6, 45)
 
 
 def expected_report_date(today: date) -> date | None:
@@ -81,8 +82,19 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
     run_dir, state = found
     base["run_id"] = run_dir.name
     stages = {k: v["status"] for k, v in state["stages"].items()}
-    if stages["STAGE_6"] == "PASS":
+    if stages["STAGE_6"] in ("PASS", "DELIVERED_WITH_NOTES"):
         return {**base, "reason": "already delivered"}
+    if any(s == "FAILED" for s in stages.values()):
+        return {**base, "action": "alert",
+                "reason": f"FAILED persisted in run-state; watchdog detected terminal failure: {stages}"}
+    if now_taipei.time() >= DELIVERY_DEADLINE:
+        missing = [f"{name}={status}" for name, status in stages.items()
+                   if status not in ("PASS", "DELIVERED_WITH_NOTES")]
+        if stages["STAGE_4"] == "PASS":
+            return {**base, "action": "dispatch_continue",
+                    "reason": f"06:45 delivery deadline reached; deliver current Run data and disclose unresolved items: {missing}"}
+        return {**base, "action": "alert",
+                "reason": f"DELIVERY_DEADLINE_EXCEEDED: Stage 4 is not PASS; cannot safely build review HTML; missing items={missing}"}
     observation = (run_dir / "market-history-web-observations.json").is_file()
     editorial = (run_dir / "stage4-editorial-content.json").is_file()
     if stages["STAGE_4"] == "PASS":
@@ -97,9 +109,7 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
     if stages["STAGE_2"] in ("PASS", "DELIVERED_WITH_NOTES") and stages["STAGE_3"] != "PASS":
         return {**base, "action": "dispatch_recover",
                 "reason": "Stage 2 frozen but Stage 3 not PASS"}
-    if any(s == "FAILED" for s in stages.values()):
-        return {**base, "action": "alert",
-                "reason": f"stage FAILED with no recoverable artifact: {stages}"}
+
     if now_taipei.time() >= WORKER_ALERT_AFTER:
         waiting = "Stage 4 editorial" if stages["STAGE_3"] == "PASS" else "Stage 2 Observation"
         return {**base, "action": "alert",

@@ -252,3 +252,9 @@ assert "UNFINISHED_RUN_MUST_BE_RECOVERED" in workflow
 assert "__RESUME_EXISTING__" in workflow
 assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage5.py").read_text(encoding="utf-8")
 assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage6.py").read_text(encoding="utf-8")
+
+# Deadline and failure handling contracts.
+watchdog_source = Path("production/runner/watchdog.py").read_text(encoding="utf-8")
+assert "DELIVERY_DEADLINE = time(6, 45)" in watchdog_source
+assert "DELIVERY_DEADLINE_EXCEEDED" in watchdog_source
+assert "FAILED persisted in run-state" in watchdog_source

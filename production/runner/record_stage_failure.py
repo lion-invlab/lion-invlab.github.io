@@ -64,8 +64,6 @@ def record_failure(run_dir: Path, error_code: str, stage: str | None = None) -> 
                 state, stage=stage, expected_version=state["state_version"],
                 expected_status="NOT_STARTED", new_status="READY")
             current = "READY"
-        if current == "DEFERRED" and state["stages"][stage].get("error_code") == error_code:
-            return {"status": "NOOP", "reason": f"{stage} already DEFERRED", "run_id": run_dir.name}
         if current == "DEFERRED":
             state = transition_state(
                 state, stage=stage, expected_version=state["state_version"],
@@ -73,9 +71,9 @@ def record_failure(run_dir: Path, error_code: str, stage: str | None = None) -> 
             current = "READY"
         state = transition_state(
             state, stage=stage, expected_version=state["state_version"],
-            expected_status="READY", new_status="DEFERRED", error_code=error_code,
+            expected_status="READY", new_status="FAILED", error_code=error_code,
             reason=f"Workflow job failed: {error_code}")
-        new_status = "DEFERRED"
+        new_status = "FAILED"
     elif current in ("SUBMITTED", "RUNNING"):
         state = transition_state(
             state, stage=stage, expected_version=state["state_version"],
