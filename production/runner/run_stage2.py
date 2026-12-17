@@ -259,7 +259,8 @@ def main():
         output_files.append(ledger_path)
     summary={
       "schema_version":"1.0","stage":"STAGE_2_MARKET","market_snapshot_sha256":market_snapshot_sha256,
-      "status":receipt.get("status"),
+      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),
+      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
       "run_id":context["run_id"],"stage1_fixture_sha256":stage1_fixture_sha256,
       "stage_wr_loaded":wr_loaded,
       "fedwatch_status":fedwatch_observation["status"],
