@@ -3708,6 +3708,52 @@ POLITICAL_DOMAINS = (
     "us_policy", "us_china", "geopolitics", "trade_sanctions",
     "major_economies", "energy_resources",
 )
+# MUSE-branch structured deep-analysis layout (speed-read + collapsible event
+# cards). The mother template owns the five layers; this only changes how the
+# Builder renders validated structured input inside those layers. Plain
+# paragraph input (no structured data) renders exactly as before, and the
+# mother template / manifest are untouched.
+ANALYSIS_GROUP_LABELS = (
+    "事件", "推論", "應對", "先做什麼", "分批加碼條件", "重新防禦條件", "失效條件", "情境",
+)
+# Direction tags are only ever rendered on 事件 items, and only when the
+# structured input supplies one. Values are display label -> CSS class.
+ANALYSIS_EVENT_TAGS = {"利空": "bad", "觀望": "watch"}
+ANALYSIS_TAKEAWAY_LABELS = {
+    "political": "政治",
+    "policy_industry": "政策",
+    "macro": "宏觀",
+    "markets": "市場",
+    "strategy": "策略",
+}
+# Layout CSS for the structured deep-analysis rendering. Scoped to muse-*
+# classes only; the existing .event class (another section) is not touched.
+# Appended to the last <style> element, only when structured rendering is used.
+MUSE_ANALYSIS_LAYOUT_CSS = """
+.muse-speed{margin:14px 0 16px;padding:12px 14px;border:1px solid var(--line,#e5e5e0);border-left:4px solid var(--red,#b42332);border-radius:10px;background:#fff}
+.muse-speed h3{margin:0 0 6px;font-size:14px}
+.muse-speed ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.muse-speed li{margin:4px 0}
+.muse-speed li b{color:var(--red,#b42332)}
+.muse-speed .muse-speed-note{margin:8px 0 0;font-size:12px;color:var(--muted,#888)}
+details.muse-layer{margin-bottom:12px;border:1px solid var(--line,#e5e5e0);border-radius:12px;background:#fff;overflow:hidden}
+details.muse-layer summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+details.muse-layer summary::-webkit-details-marker{display:none}
+details.muse-layer summary::after{content:"＋ 展開";align-self:flex-end;font-size:12px;color:var(--muted,#888);font-weight:700}
+details.muse-layer[open ] summary::after{content:"－ 收起"}
+details.muse-layer summary .muse-t{font-size:16px;font-weight:800}
+details.muse-layer summary .muse-take{font-size:13px;color:#555}
+#market-analysis details.muse-layer .muse-body{padding:0 16px 16px;border-top:1px dashed var(--line,#e5e5e0)}
+#market-analysis details.muse-layer .muse-body h4{margin:14px 0 8px;font-size:14px;color:var(--red,#b42332)}
+#market-analysis .muse-event{margin:0 0 10px;padding:10px 12px;background:#fafafa;border-left:3px solid var(--red,#b42332);border-radius:6px;font-size:14px;line-height:1.7}
+#market-analysis .muse-event>b{display:block;font-size:14px;margin-bottom:2px}
+#market-analysis .muse-event p{margin:0}
+#market-analysis .muse-plain{font-size:14px;line-height:1.7;margin:0 0 10px}
+.muse-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:1px}
+.muse-tag.bad{background:#fdecea;color:#b3122e}
+.muse-tag.watch{background:#fff4d6;color:#8a6d00}
+"""
+
 POLITICAL_CLASSIFICATIONS = {
     "formally_effective", "announced_not_implemented", "political_statement",
     "market_expectation", "unverified",
@@ -3716,6 +3762,179 @@ POLITICAL_CLASSIFICATIONS = {
 
 def validate_political_scan(data):
     """Validate dated political findings and explicit base/risk/severe scenario coverage."""
+    absence = data.get("editorial_absence")
+    scan = data.get("political_scan")
+    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        if not all(str(absence.get(key) or "").strip() for key in ("run_id","report_date","trading_date","error_code","reason","display_text")):
+            raise ValueError("Stage 4 absence marker is missing Run identity, error_code or reason")
+        if not isinstance(scan, dict) or scan.get("status") != "ABSENT_DEADLINE" or scan.get("domains_checked") != [] or scan.get("findings") != []:
+            raise ValueError("Stage 4 absence political scan must be explicitly absent, not reported as a completed scan")
+        return {"status":"ABSENT_DEADLINE","checked_at":str(scan.get("checked_at") or ""),
+            "domains_checked":[],"finding_count":0,"event_status_classifications":[],
+            "policy_transmission_completeness":0,"scenario_analysis_coverage":0,
+            "scenario_analysis_status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "no_material_change_note":str(absence["reason"])}
+    if not isinstance(scan, dict):
+        raise ValueError("Fixture is missing required political_scan evidence object")
+    checked_at = str(scan.get("checked_at") or "").strip()
+    if not checked_at:
+        raise ValueError("political_scan.checked_at is required")
+    domains = scan.get("domains_checked")
+    if not isinstance(domains, list) or domains != list(POLITICAL_DOMAINS):
+        raise ValueError("political_scan.domains_checked must contain all six scan domains")
+    findings = scan.get("findings")
+    if not isinstance(findings, list):
+        raise ValueError("political_scan.findings must be a list")
+    classifications = []
+    for index, finding in enumerate(findings):
+        if not isinstance(finding, dict) or not str(finding.get("title") or "").strip():
+            raise ValueError(f"political_scan.findings[{index}] requires a title")
+        if finding.get("domain") not in POLITICAL_DOMAINS:
+            raise ValueError(f"political_scan.findings[{index}] has an unknown domain")
+        classification = str(finding.get("classification") or "").strip()
+        if not classification:
+            raise ValueError(f"political_scan.findings[{index}] requires an explicit classification")
+        classifications.append(classification)
+        if not str(finding.get("source_url") or "").startswith(("https://", "http://")):
+            raise ValueError(f"political_scan.findings[{index}] requires a source URL")
+        if not str(finding.get("published_at") or "").strip() or not str(finding.get("checked_at") or "").strip():
+            raise ValueError(f"political_scan.findings[{index}] requires publication and check timestamps")
+        if not str(finding.get("transmission") or "").strip():
+            raise ValueError(f"political_scan.findings[{index}] requires a transmission explanation")
+    if not findings and not str(scan.get("no_material_change_note") or "").strip():
+        raise ValueError("empty political_scan.findings requires no_material_change_note")
+    strategy = ((data.get("market_analysis") or {}).get("strategy") or {})
+    strategy_paragraphs = strategy.get("paragraphs") or []
+    required_scenarios = ("基準情境", "風險情境", "嚴重情境")
+    scenarios_covered = [
+        label for label in required_scenarios
+        if any(label in str(paragraph) for paragraph in strategy_paragraphs)
+    ]
+    scenario_coverage = len(scenarios_covered)
+    scenario_status = "PASS" if scenario_coverage == 3 else ("PARTIAL" if scenario_coverage else "NOT_TESTED")
+    return {
+        "status": "PASS",
+        "checked_at": checked_at,
+        "domains_checked": list(domains),
+        "finding_count": len(findings),
+        "event_status_classifications": classifications,
+        "policy_transmission_completeness": len(findings),
+        "scenario_analysis_coverage": scenario_coverage,
+        "scenario_analysis_status": scenario_status,
+        "scenario_labels_covered": scenarios_covered,
+        "no_material_change_note": str(scan.get("no_material_change_note") or ""),
+    }
+
+def validate_market_analysis_layout(data, expected_keys):
+    """Validate the optional MUSE structured deep-analysis layout input.
+
+    Contract (written by whoever produces editorial.json; passed through by the
+    adapter into builder-input.json):
+    - data["market_analysis_structured"]: optional dict, layer key -> list of
+      groups. Each group: {"group": one of ANALYSIS_GROUP_LABELS, "items": [
+      {"sub": heading text WITHOUT the ▪️ bullet, or null for a plain
+      paragraph, "text": non-empty text, "tag": "利空" | "觀望" | null}]}.
+      Tags are accepted only on 事件 items. Subheadings are editorial
+      judgments supplied by the input, never parsed out of paragraph text.
+    - data["market_analysis_takeaways"]: optional list of
+      {"layer": key, "takeaway": one-sentence conclusion, "label": short label}.
+      The speed-read strip renders only when all five layers have one.
+    Absent keys mean plain paragraph rendering, exactly as before. Returns
+    (structured, takeaways) as validated dicts keyed by layer; empty when
+    the corresponding input is absent.
+    """
+    structured = {}
+    raw_structured = data.get("market_analysis_structured")
+    if raw_structured is not None:
+        if not isinstance(raw_structured, dict):
+            raise ValueError("market_analysis_structured must be an object keyed by layer")
+        for key, groups in raw_structured.items():
+            if key not in expected_keys:
+                raise ValueError(f"market_analysis_structured has unknown layer: {key}")
+            if not isinstance(groups, list) or not groups:
+                raise ValueError(f"market_analysis_structured.{key} must be a non-empty list of groups")
+            clean_groups = []
+            for g_index, group in enumerate(groups):
+                if not isinstance(group, dict):
+                    raise ValueError(f"market_analysis_structured.{key}[{g_index}] must be an object")
+                label = group.get("group")
+                if label not in ANALYSIS_GROUP_LABELS:
+                    raise ValueError(f"market_analysis_structured.{key}[{g_index}] has unknown group: {label!r}")
+                items = group.get("items")
+                if not isinstance(items, list) or not items:
+                    raise ValueError(f"market_analysis_structured.{key}[{g_index}] items must be a non-empty list")
+                clean_items = []
+                for i_index, item in enumerate(items):
+                    if not isinstance(item, dict):
+                        raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] must be an object")
+                    text = str(item.get("text") or "").strip()
+                    if not text:
+                        raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] requires non-empty text")
+                    sub = item.get("sub")
+                    if sub is not None:
+                        sub = str(sub).strip()
+                        if not sub:
+                            raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] has an empty subheading")
+                        if sub.startswith("▪"):
+                            raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] sub must not include the ▪️ bullet")
+                    tag = item.get("tag")
+                    if tag is not None:
+                        if label != "事件":
+                            raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] tag is only allowed on 事件 items")
+                        if tag not in ANALYSIS_EVENT_TAGS:
+                            raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] has unknown tag: {tag!r}")
+                    clean_items.append({"sub": sub, "text": text, "tag": tag})
+                clean_groups.append({"group": label, "items": clean_items})
+            structured[key] = clean_groups
+
+    takeaways = {}
+    raw_takeaways = data.get("market_analysis_takeaways")
+    if raw_takeaways is not None:
+        if not isinstance(raw_takeaways, list):
+            raise ValueError("market_analysis_takeaways must be a list")
+        for index, entry in enumerate(raw_takeaways):
+            if not isinstance(entry, dict):
+                raise ValueError(f"market_analysis_takeaways[{index}] must be an object")
+            key = entry.get("layer")
+            if key not in expected_keys:
+                raise ValueError(f"market_analysis_takeaways[{index}] has unknown layer: {key}")
+            if key in takeaways:
+                raise ValueError(f"market_analysis_takeaways has a duplicate layer: {key}")
+            text = str(entry.get("takeaway") or "").strip()
+            if not text:
+                raise ValueError(f"market_analysis_takeaways[{index}] requires a non-empty takeaway")
+            label = str(entry.get("label") or "").strip() or ANALYSIS_TAKEAWAY_LABELS[key]
+            takeaways[key] = {"label": label, "takeaway": text}
+    return structured, takeaways
+
+def populate_market_analysis_preserving_dom(soup, data, manifest):
+    """Populate five mother-owned analysis nodes; validate evidence but never render citations."""
+    contract = manifest.get("analysis_slots", {}).get("market_analysis")
+    if not isinstance(contract, dict) or contract.get("required") is not True:
+        raise ValueError("Manifest has no required market_analysis slot contract")
+    container = unique(soup, contract.get("container_selector", ""), "five-layer market analysis container")
+    parent = unique(soup, contract.get("parent_selector", ""), "market analysis parent")
+    if container.parent is not parent:
+        raise ValueError("market analysis container is not a direct child of its approved parent")
+    sentiment = unique(soup, "#sentiment", "market sentiment")
+    if container.find_next(id="sentiment") is not sentiment:
+        raise ValueError("market analysis must appear before the existing sentiment section")
+    title = unique(container, contract.get("title_selector", ""), "market analysis title")
+    if title.get_text(" ", strip=True) != "市場深度解析":
+        raise ValueError("market analysis mother title changed unexpectedly")
+
+    layers = contract.get("layers")
+    if not isinstance(layers, list) or len(layers) != len(ANALYSIS_LAYER_KEYS):
+        raise ValueError("Manifest must define exactly five ordered market analysis layers")
+    actual_layer_nodes = container.select(":scope > .market-analysis-layer")
+    expected_keys = [key for key, _ in ANALYSIS_LAYER_KEYS]
+    actual_keys = [node.get("data-analysis-layer") for node in actual_layer_nodes]
+    if actual_keys != expected_keys:
+        raise ValueError(f"market analysis mother layer order mismatch: {actual_keys}")
+
+    political_scan_receipt = validate_political_scan(data)
+    # Optional structured layout input (validated before any DOM mutation).
+    # Absent keys mean plain paragraph rendering, exactly as before.
     absence = data.get("editorial_absence")
     scan = data.get("political_scan")
     if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
@@ -3839,6 +4058,9 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         return {"container_selector":contract["container_selector"],"layer_order":expected_keys,
             "layers":receipt,"political_scan":political_scan_receipt,"visible_sources":False,
             "source_evidence_retained_in_receipt":False,"editorial_absence":"ABSENT_DEADLINE"}
+
+    structured, takeaways = validate_market_analysis_layout(data, expected_keys)
+    analysis = data.get("market_analysis")
     if not isinstance(analysis, dict):
         raise ValueError("Fixture is missing required market_analysis five-layer object")
     if set(analysis) != set(expected_keys):
@@ -3860,6 +4082,9 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         heading = section.find(["h2", "h3", "h4"], recursive=False)
         if heading is None or heading.get_text(" ", strip=True) != expected_title:
             raise ValueError(f"market analysis heading changed unexpectedly for {key}")
+        heading_id = heading.get("id")
+        if not heading_id:
+            raise ValueError(f"market analysis heading is missing its id for {key}")
 
         payload = analysis[key]
         if not isinstance(payload, dict):
@@ -3898,25 +4123,108 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
                 "published_at": published_at or None,
                 "checked_at": checked_at or None,
             })
-        prepared.append((key, expected_title, content, clean_paragraphs, evidence))
+        prepared.append((key, expected_title, section, heading_id, content, clean_paragraphs, evidence))
 
     receipt = []
-    for key, expected_title, content, paragraphs, evidence in prepared:
-        # Only the existing text-content node is cleared and repopulated. Sources
-        # remain in the internal receipt/provenance and are intentionally invisible.
-        content.clear()
-        for paragraph in paragraphs:
-            p = BeautifulSoup("", "html.parser").new_tag("p")
-            p.string = paragraph
-            content.append(p)
+    structured_used = False
+    for key, expected_title, section, heading_id, content, paragraphs, evidence in prepared:
+        groups = structured.get(key)
+        if groups:
+            # Structured layout: replace the layer <section> with a collapsible
+            # <details>. All five layers render collapsed by default (no open
+            # attribute on any of them); the reader opens the ones they want.
+            structured_used = True
+            details = soup.new_tag("details")
+            details["class"] = ["market-analysis-layer", "muse-layer"]
+            details["data-analysis-layer"] = key
+            details["aria-labelledby"] = heading_id
+            summary = soup.new_tag("summary")
+            title_span = soup.new_tag("span", attrs={"class": "muse-t", "id": heading_id})
+            title_span.string = expected_title
+            summary.append(title_span)
+            takeaway = takeaways.get(key)
+            if takeaway is not None:
+                take_span = soup.new_tag("span", attrs={"class": "muse-take"})
+                take_span.string = takeaway["takeaway"]
+                summary.append(take_span)
+            details.append(summary)
+            classes = list(content.get("class") or [])
+            if "muse-body" not in classes:
+                classes.append("muse-body")
+            content["class"] = classes
+            content.clear()
+            for group in groups:
+                heading4 = soup.new_tag("h4")
+                heading4.string = group["group"]
+                content.append(heading4)
+                for item in group["items"]:
+                    if item["sub"] is not None:
+                        card = soup.new_tag("div", attrs={"class": "muse-event"})
+                        bold = soup.new_tag("b")
+                        bold.string = "▪️" + item["sub"]
+                        if item["tag"] is not None:
+                            bold.append(" ")
+                            tag_span = soup.new_tag("span", attrs={"class": f"muse-tag {ANALYSIS_EVENT_TAGS[item['tag']]}"})
+                            tag_span.string = item["tag"]
+                            bold.append(tag_span)
+                        card.append(bold)
+                        text_p = soup.new_tag("p")
+                        text_p.string = item["text"]
+                        card.append(text_p)
+                        content.append(card)
+                    else:
+                        plain = soup.new_tag("p", attrs={"class": "muse-plain"})
+                        plain.string = item["text"]
+                        content.append(plain)
+            details.append(content)
+            section.replace_with(details)
+            # Receipt text stays the concatenated layer paragraphs, identical to
+            # the plain rendering, so provenance keeps working unchanged.
+            receipt_text = " ".join(paragraphs)
+        else:
+            # Only the existing text-content node is cleared and repopulated. Sources
+            # remain in the internal receipt/provenance and are intentionally invisible.
+            content.clear()
+            for paragraph in paragraphs:
+                p = BeautifulSoup("", "html.parser").new_tag("p")
+                p.string = paragraph
+                content.append(p)
+            receipt_text = content.get_text(" ", strip=True)
         receipt.append({
             "key": key,
             "title": expected_title,
             "paragraph_count": len(paragraphs),
             "source_count": len(evidence),
             "sources": evidence,
-            "text": content.get_text(" ", strip=True),
+            "text": receipt_text,
         })
+
+    # Speed-read strip: only when every layer has a takeaway.
+    if structured_used and len(takeaways) == len(expected_keys):
+        strip = soup.new_tag("div", attrs={"class": "muse-speed"})
+        strip_heading = soup.new_tag("h3")
+        strip_heading.string = "⏱ 五句速讀"
+        strip.append(strip_heading)
+        ordered = soup.new_tag("ol")
+        for key in expected_keys:
+            item = soup.new_tag("li")
+            bold = soup.new_tag("b")
+            bold.string = takeaways[key]["label"] + "："
+            item.append(bold)
+            item.append(takeaways[key]["takeaway"])
+            ordered.append(item)
+        strip.append(ordered)
+        note = soup.new_tag("p", attrs={"class": "muse-speed-note"})
+        note.string = "點開每一個標題，看該點的事件、推論與應對。"
+        strip.append(note)
+        title.insert_after(strip)
+
+    # Layout CSS: only when structured rendering was used for at least one layer.
+    if structured_used:
+        styles = soup.find_all("style")
+        if not styles:
+            raise ValueError("structured market analysis layout needs a <style> element to append to")
+        styles[-1].append(MUSE_ANALYSIS_LAYOUT_CSS)
 
     return {
         "container_selector": contract["container_selector"],
@@ -3925,7 +4233,10 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         "political_scan": political_scan_receipt,
         "visible_sources": False,
         "source_evidence_retained_in_receipt": True,
+        "structured_layout": structured_used,
+        "takeaway_count": len(takeaways),
     }
+
 
 def update_market_sentiment_interpretation_preserving_dom(sentiment_section, sentiment_text):
     """Update the existing final sentiment card's text slot without rebuilding its wrapper."""
