@@ -106,7 +106,7 @@ def initial_run_state(context: dict, stage1_receipt: dict, stage1_receipt_sha256
 
 def _derive(state: dict) -> None:
     stages = state["stages"]
-    passed = [s for s in STAGES if stages[s]["status"] == "PASS"]
+    passed = [s for s in STAGES if stages[s]["status"] in {"PASS", "DELIVERED_WITH_NOTES"}]
     state["last_passed_stage"] = passed[-1] if passed else None
     active = [s for s in STAGES if stages[s]["status"] in ACTIVE_STAGE]
     failed = [s for s in STAGES if stages[s]["status"] == "FAILED"]
