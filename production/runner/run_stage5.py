@@ -843,7 +843,7 @@ def main():
         run_dir/"qa-stage2-market-receipt.log")
     if not audit.is_file():raise SystemExit("Stage 5 market QA did not create market-snapshot-audit.json")
     stage2_doc=json.loads(stage2.read_text(encoding="utf-8"))
-    if stage2_doc.get("status") not in ("PASS","PARTIAL") or stage2_doc.get("run_id")!=context["run_id"]:
+    if stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PARTIAL") or stage2_doc.get("run_id")!=context["run_id"]:
         raise SystemExit("Stage 5 full Stage 2 QA receipt is not bound to this Run")
     stage2_summary_doc=json.loads(stage2_summary.read_text(encoding="utf-8"))
     stage3_doc=json.loads(stage3.read_text(encoding="utf-8"))
