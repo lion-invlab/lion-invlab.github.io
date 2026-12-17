@@ -369,6 +369,8 @@ def main():
         "previous_close_target_date": None,
         "source_timestamp_utc": None,
         "raw_response_sha256": None,
+        "source_role": "BACKUP_1",
+        "evidence_source_url": cnn_source["url"],
     })
     backup_manifest = build_manifest(cnn_data, "2026-11-23", backup_observations)
     backup_row = next(r for r in backup_manifest["rows"] if r["group"] == "risk" and r["name"] == "fear_greed")
