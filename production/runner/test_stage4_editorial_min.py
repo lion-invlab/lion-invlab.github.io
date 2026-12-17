@@ -1,5 +1,7 @@
+import json
 import unittest
-from run_stage4 import validate_editorial_min
+from pathlib import Path
+from run_stage4 import validate_editorial_min, assemble_editorial_min
 
 class Stage4EditorialMinRepairTests(unittest.TestCase):
     def setUp(self):
@@ -55,6 +57,35 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
             "headlines":["n16","n6","n7","n8","n9","n10","n11","n12","n13","n14"]}
         _,errors=validate_editorial_min(payload,self.bundle)
         self.assertTrue(any("duplicate underlying event" in " ".join(e["errors"]) for e in errors))
+
+
+    def test_program_assembles_locked_titles_dates_links_and_point_labels(self):
+        bundle=dict(self.bundle)
+        bundle["news_window"]={"start_taipei":"2026-12-16 12:00","cutoff_taipei":"2026-12-17 05:25"}
+        bundle["earnings"]={"current_week":[{"id":"e1"}],"previous_week":[],"cutoff_taipei":"2026-12-17 05:25"}
+        normalized,errors=validate_editorial_min(self.valid,bundle)
+        self.assertEqual(errors,[])
+        assembled=assemble_editorial_min(normalized,bundle,{"sentiment":"審慎"})
+        self.assertEqual(assembled["summary_title"],"昨日盤勢定性與應對")
+        self.assertEqual(assembled["focus_news"][0]["title"],"T1")
+        self.assertEqual(assembled["focus_news"][0]["published_at"],"2026-12-17")
+        self.assertEqual(assembled["focus_news"][0]["url"],"https://www.cnyes.com/news/1")
+        self.assertEqual(assembled["focus_news"][0]["checked_at"],"2026-12-17 05:25")
+        self.assertEqual(assembled["summary_points"][0]["label"],"速讀1")
+        self.assertEqual(assembled["core_observation"]["points"][0]["label"],"事件0")
+        self.assertEqual(assembled["observation"]["points"][0]["label"],"觀察1")
+
+    def test_editorial_min_schema_locks_every_object_and_exact_news_counts(self):
+        schema_path=Path(__file__).resolve().parents[1]/"input"/"stage4-editorial-min.schema.json"
+        schema=json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertFalse(schema["additionalProperties"])
+        self.assertFalse(schema["properties"]["key_points"]["items"]["additionalProperties"])
+        self.assertFalse(schema["properties"]["news_selection"]["additionalProperties"])
+        self.assertFalse(schema["properties"]["earnings_judgment"]["items"]["additionalProperties"])
+        focus=schema["properties"]["news_selection"]["properties"]["focus_news"]
+        headlines=schema["properties"]["news_selection"]["properties"]["headlines"]
+        self.assertEqual((focus["minItems"],focus["maxItems"]),(5,5))
+        self.assertEqual((headlines["minItems"],headlines["maxItems"]),(10,10))
 
     def test_unknown_candidate_id_is_item_level_fact_error(self):
         payload=dict(self.valid)
