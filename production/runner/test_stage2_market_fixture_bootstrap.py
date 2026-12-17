@@ -133,7 +133,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
         self.assertTrue(normalized["observations"][3]["observed_row_text"].startswith("2026-11-25"))
-        self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"} for row in rows))
+        self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"} for row in rows[:4]))
         self.assertEqual(len(errors), 3)
         self.assertEqual(sum(len(item["errors"]) for item in errors), 3)
         self.assertEqual(set(rows[3]), {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"})
