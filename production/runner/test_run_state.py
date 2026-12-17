@@ -42,6 +42,16 @@ class RunStateTests(unittest.TestCase):
                      output_sha256="d" * 64)
         self.assertEqual(state["stages"]["STAGE_3"]["status"], "READY")
 
+    def test_stage2_delivered_with_notes_unlocks_stage3_without_partial(self):
+        state = step(self.state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
+        state = step(state, "STAGE_2", "SUBMITTED", "DELIVERED_WITH_NOTES",
+                     receipt_path="stage2-receipt.json", output_sha256="d" * 64)
+        self.assertEqual(state["stages"]["STAGE_2"]["status"], "DELIVERED_WITH_NOTES")
+        self.assertEqual(state["stages"]["STAGE_3"]["status"], "READY")
+        self.assertNotEqual(state["overall_status"], "PARTIAL")
+
     def test_stage3_pass_unlocks_stage4(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
