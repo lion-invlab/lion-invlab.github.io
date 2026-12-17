@@ -79,7 +79,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("quote_basis", schema)
         self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]),
                          {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
-        self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
+        self.assertFalse(schema["properties"]["observations_min"]["items"]["additionalProperties"])
         self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["properties"])
 
     def test_monday_task_deadline_uses_report_date_cutoff(self):
@@ -152,7 +152,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["trading_date"], context["trading_date"])
         self.assertEqual(normalized["fedwatch"]["status"], "VERIFIED")
         self.assertEqual({item["id"] for item in errors}, {
-            task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"]
+            task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"], task["items"][4]["id"]
         })
         without_fedwatch, missing_fedwatch_errors = normalize_minimal_bundle({
             "observations_min": rows,
@@ -162,7 +162,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][0]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
-        self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 41)
+        self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 40)
         self.assertEqual(normalized["observations"][4]["market_session_status"], "CLOSED")
         self.assertEqual(normalized["observations"][4]["quote_basis"], "DATED_HISTORICAL_ROW")
         self.assertNotIn("observation_record_sha256", normalized["observations"][4])
@@ -178,8 +178,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations_min"][3]["change_pct"], "0.50")
         self.assertEqual(normalized["observations"][3]["observed_row_text"], "2026-11-25 | close and daily change from the dated source row")
         self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url"} for row in rows[:4]))
-        self.assertEqual(len(errors), 3)
-        self.assertEqual(sum(len(item["errors"]) for item in errors), 3)
+        self.assertEqual(len(errors), 4)
+        self.assertEqual(sum(len(item["errors"]) for item in errors), 7)
         self.assertEqual(set(rows[3]), {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertNotIn("stage2_wr_sha256", normalized)
         self.assertNotIn("observation_record_sha256", normalized["observations_min"][3])

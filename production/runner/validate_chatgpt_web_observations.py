@@ -428,6 +428,10 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         if raw is None:
             row_errors.append("缺少此項 Observation")
             raw = {}
+        allowed_model_fields = {"id", "close", "change_pct", "row_date", "row_text", "source_url"}
+        unexpected_fields = sorted(set(raw) - allowed_model_fields)
+        if unexpected_fields:
+            row_errors.append("不允許的舊格式／程式管理欄位：" + ", ".join(unexpected_fields))
         source_url = str(raw.get("source_url") or "").strip()
         allowed_urls = {spec.get("url"), *(spec.get("approved_backup_urls") or [])}
         if source_url not in allowed_urls:
