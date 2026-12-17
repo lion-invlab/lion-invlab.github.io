@@ -332,8 +332,8 @@ monday_earnings_calendar = monday_absence_soup.select_one("#earnings")
 if monday_earnings_calendar is None or monday_earnings_calendar.has_attr("hidden"):
     raise SystemExit("Monday Stage 4 absence fixture: current earnings calendar must remain visible")
 monday_previous_earnings = monday_absence_soup.select_one("#last-week-earnings")
-if monday_previous_earnings is None or not monday_previous_earnings.has_attr("hidden"):
-    raise SystemExit("Monday Stage 4 absence fixture: previous-week earnings review must be hidden")
+if monday_previous_earnings is None or monday_previous_earnings.has_attr("hidden"):
+    raise SystemExit("Monday Stage 4 absence fixture: previous-week earnings calendar must remain visible")
 for selector in ("#global-markets", "#calendar", "#last-week-calendar", "#market-analysis"):
     node = monday_absence_soup.select_one(selector)
     if node is None or node.has_attr("hidden"):
