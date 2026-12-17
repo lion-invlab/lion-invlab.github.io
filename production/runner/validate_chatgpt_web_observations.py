@@ -456,8 +456,11 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             errors.append({"id": row_id, "errors": row_errors})
         valid = not row_errors
         method = "CNN_OFFICIAL_CURRENT_DASHBOARD" if group == "risk" and name == "fear_greed" and source_url in (source.get("approved_primary_urls") or []) else "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+        is_fg_backup = group == "risk" and name == "fear_greed" and source_url in (source.get("approved_backup_urls") or [])
         source_type = "TRADINGVIEW_HISTORICAL_PAGE" if is_move_backup else (
-            "CNN_OFFICIAL_CURRENT_DASHBOARD" if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else "INVESTING_HISTORICAL_PAGE"
+            "CNN_OFFICIAL_CURRENT_DASHBOARD" if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
+            "FGSCORE_CURRENT_DASHBOARD" if is_fg_backup and "fgscore.com" in source_url else
+            "FINANCIAL_CONTEXT_CNN_TRACKER" if is_fg_backup else "INVESTING_HISTORICAL_PAGE"
         )
         value_field, change_field = (
             ("Current Score", "Current Band") if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
