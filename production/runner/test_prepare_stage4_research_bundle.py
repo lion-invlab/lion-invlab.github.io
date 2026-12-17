@@ -78,4 +78,18 @@ class Stage4ResearchDigestTests(unittest.TestCase):
             self.assertLessEqual(size,50000)
 
 
+
+    def test_20261217_real_run_digest_size(self):
+        repo_root=Path(__file__).resolve().parents[2]
+        run=repo_root/"production/runs/TAC-2026-12-17-49904974589"
+        if not run.is_dir():
+            self.skipTest("12/17 frozen reference Run is not present in this checkout")
+        bundle=build_bundle(run,repo_root)
+        size=len(json.dumps(bundle,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
+        print(f"STAGE4_20261217_REAL_RUN_DIGEST_BYTES={size}")
+        self.assertLessEqual(size,50000)
+        self.assertEqual(len(bundle["candidate_news"]),15)
+        self.assertEqual(bundle["run_binding"]["report_date"],"2026-12-17")
+
+
 if __name__=="__main__": unittest.main(verbosity=2)
