@@ -385,6 +385,22 @@ def determine_stage5_status(stage2_doc:dict, fixture_doc:dict, *, stage4_absent:
     return "PASS"
 
 
+def validate_stage4_absence_sentiment(sentiment_text:str, absence_receipt:dict)->dict:
+    """Keep the sentiment slot explicit without duplicating internal error metadata into its prose."""
+    if ("本日分析缺席" not in str(sentiment_text or "")
+            or not str(absence_receipt.get("error_code") or "").strip()
+            or not str(absence_receipt.get("absence_reason") or "").strip()):
+        raise ValueError("Stage 4 absence must retain the visible marker and receipt error_code/reason")
+    return {"status":"ABSENT_DEADLINE","reason":absence_receipt["absence_reason"]}
+
+
+def absence_region_market_comment(label:str, values:list, pct_text)->str:
+    """Render only same-Run verified market changes; missing regions remain explicitly pending."""
+    if values:
+        return f"{label}已核實行情：" + pct_text(values) + "。本日分析缺席，不提供市場解讀。"
+    return f"{label}行情資料待確認；本日分析缺席，不提供市場解讀。"
+
+
 def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
     """Disclose an already verified CNN Fear & Greed backup in Stage 5's rendered text."""
     record=((fixture_doc.get("risk") or {}).get("fear_greed") or {})
@@ -953,9 +969,10 @@ def main():
         sentiment_adapter={"status":"APPLIED","source":"market_analysis.markets",
             "reason":"Expanded the short Stage 4 sentiment headline into an evidence-backed synthesis using only existing Stage 4 market observations; the substantive/distinct QA threshold remains unchanged."}
     if stage4_absent:
-        if "本日分析缺席" not in sentiment_text or stage4_doc.get("error_code") not in sentiment_text:
-            raise SystemExit("Stage 5 absence mode must not generate a market-sentiment interpretation")
-        sentiment_adapter={"status":"ABSENT_DEADLINE","reason":stage4_doc.get("absence_reason")}
+        try:
+            sentiment_adapter=validate_stage4_absence_sentiment(sentiment_text,stage4_doc)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     elif len(sentiment_text)<80 or sentiment_text in summary_texts:
         raise SystemExit("Stage 5 editorial QA requires a substantive, distinct market-sentiment interpretation")
     # Normalize only the Stage 5 Builder copy. The upstream editorial payload may
@@ -1107,16 +1124,16 @@ def main():
         if len(values)<minimum:
             raise SystemExit("Stage 5 cannot populate regional market observation: insufficient same-date VERIFIED index rows")
         return values
-    us_values=verified_region_changes(regional_specs,4)
-    asia_values=verified_region_changes(asia_specs,6)
-    europe_values=verified_region_changes(europe_specs,3)
+    us_values=verified_region_changes(regional_specs,0 if stage4_absent else 4)
+    asia_values=verified_region_changes(asia_specs,0 if stage4_absent else 6)
+    europe_values=verified_region_changes(europe_specs,0 if stage4_absent else 3)
     def pct_text(values):
         return "、".join(f"{label} {value:+.2f}%" for label,value in values)
     if stage4_absent:
         builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
-            "美股行情數據：" + pct_text(us_values) + "。本日分析缺席，不提供市場解讀。",
-            "亞股行情數據：" + pct_text(asia_values) + "。本日分析缺席，不提供市場解讀。",
-            "歐股行情數據：" + pct_text(europe_values) + "。本日分析缺席，不提供市場解讀。"
+            absence_region_market_comment("美股",us_values,pct_text),
+            absence_region_market_comment("亞股",asia_values,pct_text),
+            absence_region_market_comment("歐股",europe_values,pct_text)
         ]
     else:
         builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
