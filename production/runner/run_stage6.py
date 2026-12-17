@@ -59,12 +59,26 @@ def validate_stage5_handoff(stage5:dict, qa_doc:dict, render_doc:dict, context:d
             or render_doc.get("output",{}).get("sha256")!=html_sha256
             or render_doc.get("builder_blob_sha")!=stage5.get("builder_blob_sha")):
         raise ValueError("Stage 5 render manifest identity/HTML/Builder binding mismatch")
-    binding=stage4_doc.get("editorial_run_binding") or {}
-    if (stage4_sha256!=stage5.get("stage4_receipt_sha256")
-            or binding.get("run_id")!=context.get("run_id")
-            or binding.get("market_snapshot_sha256")!=stage5.get("market_snapshot_sha256")
-            or binding.get("research_bundle_sha256")!=stage5.get("research_bundle_sha256")):
-        raise ValueError("Stage 5 editorial evidence does not match Stage 4 receipt")
+    if stage4_doc.get("status")=="SKIPPED_DEADLINE":
+        if (stage4_sha256!=stage5.get("stage4_receipt_sha256")
+                or stage4_doc.get("run_id")!=context.get("run_id")
+                or stage4_doc.get("report_date")!=context.get("report_date")
+                or stage4_doc.get("trading_date")!=context.get("trading_date")
+                or stage4_doc.get("error_code")!="DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT"
+                or not stage4_doc.get("absence_reason")
+                or stage5.get("editorial_content_status")!="ABSENT_DEADLINE"
+                or stage5.get("research_bundle_sha256") is not None
+                or stage4_doc.get("status")!="SKIPPED_DEADLINE"):
+            raise ValueError("Stage 5 absence evidence does not match the exact Stage 4 deadline receipt")
+        if stage4_doc.get("market_data_source")!="Same-Run Stage 2 frozen market snapshot" or stage4_doc.get("calendar_source")!="Same-Run Stage 3 calendar receipt":
+            raise ValueError("Stage 4 absence receipt does not bind the same-Run market and calendar inputs")
+    else:
+        binding=stage4_doc.get("editorial_run_binding") or {}
+        if (stage4_sha256!=stage5.get("stage4_receipt_sha256")
+                or binding.get("run_id")!=context.get("run_id")
+                or binding.get("market_snapshot_sha256")!=stage5.get("market_snapshot_sha256")
+                or binding.get("research_bundle_sha256")!=stage5.get("research_bundle_sha256")):
+            raise ValueError("Stage 5 editorial evidence does not match Stage 4 receipt")
 
 def validate_existing_preview_triplet(worktree:Path, report_path:str, qa_path:str, delivery_path:str, context:dict)->bool:
     """Allow replacement only when all existing preview files prove the exact same delivered Run."""
@@ -157,7 +171,7 @@ def main():
     stage5=json.loads((run_dir/"stage5-render-qa-receipt.json").read_text(encoding="utf-8"))
     report_date=context["report_date"]
     html=run_dir/"review.html";qa=run_dir/"qa-sidecar.json"
-    render_path=run_dir/"render-manifest.json";stage4_path=run_dir/"stage4-analysis-receipt.json"
+    render_path=run_dir/"render-manifest.json";stage4_path=run_dir/("stage4-absence-receipt.json" if state["stages"]["STAGE_4"]["status"]=="SKIPPED" else "stage4-analysis-receipt.json")
     if not html.is_file() or not qa.is_file() or not render_path.is_file() or not stage4_path.is_file():
         raise SystemExit("Stage 5 HTML, QA, render manifest or Stage 4 receipt missing")
     html_raw=html.read_bytes();qa_source_raw=qa.read_bytes();qa_doc=json.loads(qa_source_raw)
