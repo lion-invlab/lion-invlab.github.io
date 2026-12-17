@@ -35,7 +35,7 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
     fixture["focus_news"]=[]
     fixture["headlines"]=[]
     fixture["special_focus"]=None
-    absence_only_note="本日分析缺席；僅列示行情數據，不提供市場解讀。"
+    absence_only_note=marker+" 盤面分析缺席；僅保留市場行情，不提供方向判斷或投資結論。"
     fixture["market_comments"]={
         "global_markets":[absence_only_note,absence_only_note,absence_only_note],
         "sectors":absence_only_note,"bonds":absence_only_note,"fx":absence_only_note,
