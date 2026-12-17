@@ -279,7 +279,8 @@ def build_handoff_receipt(args):
     verified=int(manifest.get("verified_count") or 0)
     pending=int(manifest.get("pending_count") or len(pending_rows))
     closed=int(manifest.get("closed_count") or 0)
-    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")\n    status="DELIVERED_WITH_NOTES" if pending>0 or fedwatch_status!="VERIFIED" else "PASS"
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")
+    status="DELIVERED_WITH_NOTES" if pending>0 or fedwatch_status!="VERIFIED" else "PASS"
     paths={"fixture":args.data,"manifest":args.manifest,"observations":args.observations}
     hashes={key:sha_file(value) for key,value in paths.items()}
     run_id=str(args.run_id or "LOCAL")
@@ -327,7 +328,8 @@ def build_receipt(args):
     branch=str(args.branch or os.environ.get("GITHUB_REF_NAME") or "main")
     batch_seed="|".join([args.report_date,data["trading_date"],run_id,commit,*[hashes[k] for k in ("fixture","audit","manifest","observations")]])
     batch_id=hashlib.sha256(batch_seed.encode()).hexdigest()[:24]
-    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")\n    status="DELIVERED_WITH_NOTES" if counts["pending_count"] or fedwatch_status!="VERIFIED" else "PASS"
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")
+    status="DELIVERED_WITH_NOTES" if counts["pending_count"] or fedwatch_status!="VERIFIED" else "PASS"
     return {
         "schema_version":"1.0","receipt_type":"TAC_STAGE2_MARKET_SNAPSHOT",
         "status":status,"freeze_point":"STAGE2_MARKET_SNAPSHOT_LOCKED",
