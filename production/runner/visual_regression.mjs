@@ -722,7 +722,7 @@ try {
       const x = a.sections[selector], y = b.sections[selector];
       if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
       if (!x) continue;
-      if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health" || (templateKey === "monday" && selector === "#last-week-earnings"))) {
+      if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health")) {
         continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
       }
       const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
