@@ -192,13 +192,16 @@ apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
 absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 absence_data["review_ready_blockers"] = []
 absence_fixture = FIXTURES / "report-data-2026-11-20-absence-candidate.json"
-absence_fixture.write_text(json.dumps(absence_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+absence_json = json.dumps(absence_data, ensure_ascii=False, indent=2) + "\n"
+absence_fixture.write_text(absence_json, encoding="utf-8")
+if absence_fixture.is_symlink() or json.loads(absence_fixture.read_text(encoding="utf-8")) != absence_data:
+    raise SystemExit("Stage 4 absence candidate fixture was not written as one exact JSON document")
 absence_output = OUT / "2026-11-20-absence-candidate.html"
 absence_master_sha = manifest["templates"]["weekdays"]["blob_sha"]
 subprocess.run([
     sys.executable,
     str(RUNNER / "build_review_html.py"),
-    "--data", str(absence_fixture.relative_to(ROOT)),
+    "--data", str(absence_fixture.resolve()),
     "--output", str(absence_output.relative_to(ROOT)),
     "--expected-master-sha", absence_master_sha,
     "--candidate-test-output",
