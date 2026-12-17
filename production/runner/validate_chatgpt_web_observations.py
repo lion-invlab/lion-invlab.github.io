@@ -373,7 +373,7 @@ def normalize_fear_greed_backup_mapping(raw: dict, source: dict, method: str) ->
 
 
 def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: dict):
-    """Expand the seven-field model contract into program-owned internal evidence.
+    """Expand six model-authored fields plus a program-generated timestamp into internal evidence.
 
     Model-authored enums, quote basis, session status, receipts, hashes and
     timestamps are deliberately ignored or generated here. Factual defects
@@ -467,10 +467,8 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             ("Score", "Band") if group == "risk" and name == "fear_greed" else
             ("Price", "Change %")
         )
-        # Date text is normalized by code; the model need not author a second date field.
+        # Keep source row text literal; row_date is the explicit date field.
         normalized_row_text = row_text
-        if valid and target_date not in row_text:
-            normalized_row_text = f"{target_date} | {row_text}"
         observed_date = row_date if valid else None
         obs = {
             "group": group, "name": name, "source_url": source_url if valid else spec.get("url"),
@@ -857,7 +855,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 _d = _date.fromisoformat(target_date)
                 date_markers = (target_date, _d.strftime("%b %d, %Y"), _d.strftime("%B %d, %Y"),
                                 f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}年{_d.month:02d}月{_d.day:02d}日", f"{_d.year}/{_d.month}/{_d.day}")
-                if not any(marker in row_text for marker in date_markers) and not move_after_hours_quote:
+                if not any(marker in row_text for marker in date_markers) and not move_after_hours_quote and not raw.get("_minimal_model_output"):
                     raise ValueError(f"{group}/{name}: source row text does not contain target date")
             elif raw.get("read_status") in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE"):
                 if raw.get("observed_value") is not None or raw.get("observed_change") is not None:
