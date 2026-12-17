@@ -405,6 +405,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         by_id[row_id] = row
     source_map = expected_sources(fixture)
     normalized = []
+    minimal_rows = []
     for row_id, spec in expected.items():
         group, name = row_id.split(":", 1)
         source = source_map[(group, name)]
@@ -506,6 +507,15 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
                 },
             })
         normalized.append(obs)
+        minimal_rows.append({
+            "id": row_id,
+            "close": close if valid else None,
+            "change_pct": change if valid else None,
+            "row_date": row_date if valid else None,
+            "row_text": normalized_row_text or "本項待確認",
+            "source_url": source_url or spec.get("url"),
+            "captured_at": now_text,
+        })
     fedwatch = bundle.get("fedwatch")
     if not isinstance(fedwatch, dict):
         fedwatch = {
@@ -524,7 +534,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
     return {
         "schema_version": "1.0", "report_date": context.get("report_date"),
         "trading_date": context.get("trading_date"), "captured_at_utc": now_text,
-        "run_id": context.get("run_id"), "observations": normalized, "fedwatch": fedwatch,
+        "run_id": context.get("run_id"), "observations": normalized, "observations_min": minimal_rows, "fedwatch": fedwatch,
     }, errors
 
 def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
