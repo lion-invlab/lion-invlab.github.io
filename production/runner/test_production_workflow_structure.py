@@ -60,7 +60,7 @@ assert "Wait for exact Run-scoped Stage 2 worker handoff" in stage2
 # the dependent checkpoint must refresh main and inspect the exact Run state
 # before deciding whether to wait or take over the handoff.
 assert stage2.index("Refresh main after Stage 1 handoff") < stage2.index("Inspect authoritative Run state before resuming")
-assert "if: \${{ always() && needs['stage1-create-run'].result == 'success' }}" in stage2
+assert "if: ${{ always() && needs['stage1-create-run'].result == 'success' }}" in stage2
 assert 'git merge --ff-only origin/main' in stage2
 assert 'validate_state(state,expected_run_id=context["run_id"])' in stage2
 assert 'stage2_status=state["stages"]["STAGE_2"]["status"]' in stage2
