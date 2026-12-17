@@ -695,23 +695,6 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
                 for key, label, sentence in zip(keys, takeaway_labels, quick_texts)
             ]
 
-    core_points = (editorial_doc.get("core_observation") or {}).get("points") or []
-    if isinstance(core_points, list) and len(core_points) == 5:
-        structured = {}
-        for key, point in zip(keys, core_points):
-            point_text = str(point.get("text") or "").strip() if isinstance(point, dict) else ""
-            match = re.fullmatch(r"事件：(.*?)；推論：(.*?)；應對：(.*)", point_text)
-            if not match or not all(part.strip() for part in match.groups()):
-                structured = {}
-                break
-            event_text, inference_text, response_text = (part.strip() for part in match.groups())
-            structured[key] = [
-                {"group": "事件", "items": [{"sub": None, "text": event_text, "tag": None}]},
-                {"group": "推論", "items": [{"sub": None, "text": inference_text, "tag": None}]},
-                {"group": "應對", "items": [{"sub": None, "text": response_text, "tag": None}]},
-            ]
-        if len(structured) == 5:
-            fixture_doc["market_analysis_structured"] = structured
 
     scan = editorial_doc.get("political_scan") or {}
     domains = ("us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources")
