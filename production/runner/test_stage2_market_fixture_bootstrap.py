@@ -524,6 +524,23 @@ class BootstrapTests(unittest.TestCase):
         self.assertFalse(retry_open)
         self.assertEqual(status, "REPAIR_LIMIT_DELIVER_WITH_NOTES")
 
+    def test_stage2_retry_decision_caps_three_rounds_and_delivers_at_deadline(self):
+        from datetime import datetime, timedelta, timezone
+        from run_stage2 import stage2_retry_decision
+        errors = [{"id": "global_markets:sox", "errors": ["close 缺失"]}]
+        deadline = datetime(2026, 12, 17, 22, 45, tzinfo=timezone.utc)
+        before_deadline = deadline - timedelta(minutes=1)
+        self.assertEqual(stage2_retry_decision(errors, 1, deadline, before_deadline),
+                         (True, "AUTO_RETRY_REQUIRED"))
+        self.assertEqual(stage2_retry_decision(errors, 2, deadline, before_deadline),
+                         (True, "AUTO_RETRY_REQUIRED"))
+        self.assertEqual(stage2_retry_decision(errors, 3, deadline, before_deadline),
+                         (False, "REPAIR_LIMIT_DELIVER_WITH_NOTES"))
+        self.assertEqual(stage2_retry_decision(errors, 2, deadline, deadline),
+                         (False, "DEADLINE_DELIVER_WITH_NOTES"))
+        self.assertEqual(stage2_retry_decision([], 0, deadline, before_deadline),
+                         (False, "CLEAR"))
+
     def test_three_round_minimal_repair_simulation_unifies_all_errors(self):
         from validate_chatgpt_web_observations import normalize_observation_enums
         from run_stage2 import validate_fedwatch_observation, collect_schema_repair_errors, merge_stage2_repair_errors
