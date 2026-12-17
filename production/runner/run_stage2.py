@@ -193,7 +193,7 @@ def main():
         cnn_observation.write_text(json.dumps({
             "schema_version":"1.0", "run_id":context["run_id"],
             "report_date":report_date, "trading_date":context["trading_date"],
-            "captured_at_utc":load(web_bundle)["captured_at_utc"], "observations":[]
+            "captured_at_utc":web_payload["captured_at_utc"], "observations":[]
         },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     run([sys.executable,str(RUNNER/"validate_chatgpt_web_observations.py"),
         "--data",str(fixture_path.relative_to(ROOT)),"--report-date",report_date,
