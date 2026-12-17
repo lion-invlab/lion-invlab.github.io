@@ -57,26 +57,39 @@ def prepare_stage4_absence(run_dir:Path, *, now:str|None=None)->dict:
     stage3_receipt=run_dir/"stage3-calendar-receipt.json"
     if not stage3_receipt.is_file():
         raise ValueError("Stage 4 absence fallback is missing the same-Run Stage 3 calendar receipt")
-    absence_reason="Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline."
-    latest_error=next((item for item in reversed(prior_errors) if item.get("error_code")),None)
-    if latest_error:
-        absence_reason += f" 前次錯誤 {latest_error.get('error_code')}：{latest_error.get('reason') or '未提供原因'}"
-    receipt={
-        "schema_version":"1.0","status":"SKIPPED_DEADLINE",
-        "run_id":context["run_id"],"report_date":context["report_date"],
-        "trading_date":context["trading_date"],"deadline":"06:45 Asia/Taipei",
-        "declared_at_taipei":taipei.isoformat(),
-        "error_code":DEADLINE_CODE,
-        "absence_reason":absence_reason,
-        "prior_stage4_errors":prior_errors,
-        "market_data_source":"Same-Run Stage 2 frozen market snapshot",
-        "calendar_source":"Same-Run Stage 3 calendar receipt",
-        "editorial_content":"ABSENT; no previous report, prior-day copy, or synthetic analysis may be used."
-    }
     receipt_path=run_dir/"stage4-absence-receipt.json"
     if receipt_path.exists():
-        raise ValueError("Stage 4 absence receipt already exists but state is not SKIPPED; refusing overwrite")
-    receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        # Recover safely if the immutable receipt was written but the following
+        # run-state atomic write was interrupted. Never rewrite the receipt.
+        receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+        expected_identity={
+            "status":"SKIPPED_DEADLINE","run_id":context["run_id"],
+            "report_date":context["report_date"],"trading_date":context["trading_date"],
+            "deadline":"06:45 Asia/Taipei","error_code":DEADLINE_CODE,
+            "market_data_source":"Same-Run Stage 2 frozen market snapshot",
+            "calendar_source":"Same-Run Stage 3 calendar receipt",
+        }
+        mismatches=[key for key,value in expected_identity.items() if receipt.get(key)!=value]
+        if mismatches or not str(receipt.get("absence_reason") or "").strip():
+            raise ValueError("Existing Stage 4 absence receipt is not valid for this exact Run: "+", ".join(mismatches))
+    else:
+        absence_reason="Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline."
+        latest_error=next((item for item in reversed(prior_errors) if item.get("error_code")),None)
+        if latest_error:
+            absence_reason += f" 前次錯誤 {latest_error.get('error_code')}：{latest_error.get('reason') or '未提供原因'}"
+        receipt={
+            "schema_version":"1.0","status":"SKIPPED_DEADLINE",
+            "run_id":context["run_id"],"report_date":context["report_date"],
+            "trading_date":context["trading_date"],"deadline":"06:45 Asia/Taipei",
+            "declared_at_taipei":taipei.isoformat(),
+            "error_code":DEADLINE_CODE,
+            "absence_reason":absence_reason,
+            "prior_stage4_errors":prior_errors,
+            "market_data_source":"Same-Run Stage 2 frozen market snapshot",
+            "calendar_source":"Same-Run Stage 3 calendar receipt",
+            "editorial_content":"ABSENT; no previous report, prior-day copy, or synthetic analysis may be used."
+        }
+        receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt_sha=_sha(receipt_path)
     state=transition_state(state,stage="STAGE_4",expected_version=state["state_version"],
         expected_status=stage4["status"],new_status="SKIPPED",now=timestamp,
