@@ -132,7 +132,7 @@ class BootstrapTests(unittest.TestCase):
         rows[4]["observation_record_sha256"] = "model-must-not-author-this"
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
-            "report_date": "2026-12-17", "target_trading_date": "2026-12-16",
+            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
@@ -206,7 +206,7 @@ class BootstrapTests(unittest.TestCase):
             rows.append(row)
         context = {"run_id": "TAC-2026-12-17-MOVE", "report_date": "2026-12-17", "trading_date": "2026-12-16"}
         normalized, errors = normalize_minimal_bundle({
-            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
+            "report_date": "2026-12-17", "target_trading_date": "2026-12-16",
             "observations_min": rows,
             "fedwatch_min": {
                 "target_meeting": "2026-12-16", "current_target_range": "3.50%-3.75%",
