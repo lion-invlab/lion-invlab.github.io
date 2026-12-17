@@ -42,26 +42,26 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     speaker_pattern_old='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
     speaker_pattern_new='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
     return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
-    source_policy_old="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");"""
-    source_policy_new="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialOecd = (host === "oecd.org" || host.endsWith(".oecd.org"))
-        && source.includes("oecd");
-      const officialOns = (host === "ons.gov.uk" || host.endsWith(".ons.gov.uk"))
-        && (source.includes("office for national statistics") || source.includes("ons"));
-      const officialZew = (host === "zew.de" || host.endsWith(".zew.de"))
-        && source.includes("zew");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");"""
-    source_return_old="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
-        || focusTaiwanCna || marketWatchOriginal;"""
-    source_return_new="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialOecd || officialOns || officialZew
-        || officialReleaseSyndication || reutersSyndication || focusTaiwanCna || marketWatchOriginal;"""
+    source_policy_old="""          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");"""
+    source_policy_new="""          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialOecd = (host === "oecd.org" || host.endsWith(".oecd.org"))
+            && source.includes("oecd");
+          const officialOns = (host === "ons.gov.uk" || host.endsWith(".ons.gov.uk"))
+            && (source.includes("office for national statistics") || source.includes("ons"));
+          const officialZew = (host === "zew.de" || host.endsWith(".zew.de"))
+            && source.includes("zew");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");"""
+    source_return_old="""          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+            || focusTaiwanCna || marketWatchOriginal;"""
+    source_return_new="""          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialOecd || officialOns || officialZew
+            || officialReleaseSyndication || reutersSyndication || focusTaiwanCna || marketWatchOriginal;"""
     if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1 or source.count(speaker_pattern_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
