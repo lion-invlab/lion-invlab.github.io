@@ -163,8 +163,9 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 40)
-        self.assertEqual(normalized["observations"][4]["market_session_status"], "CLOSED")
-        self.assertEqual(normalized["observations"][4]["quote_basis"], "DATED_HISTORICAL_ROW")
+        self.assertEqual(normalized["observations"][4]["read_status"], "TOOL_READ_FAILURE")
+        self.assertNotIn("market_session_status", normalized["observations"][4])
+        self.assertNotIn("quote_basis", normalized["observations"][4])
         self.assertNotIn("observation_record_sha256", normalized["observations"][4])
         self.assertNotIn("market_session_status", normalized["observations_min"][4])
         self.assertNotIn("quote_basis", normalized["observations_min"][4])
@@ -206,7 +207,7 @@ class BootstrapTests(unittest.TestCase):
                 "id": spec["id"], "close": "100.00", "change_pct": "+0.50",
                 "row_date": "2026-12-16",
                 "row_text": "2026-12-16 | dated historical row",
-                "source_url": spec["url"], "captured_at": "2000-01-01T00:00:00Z",
+                "source_url": spec["url"],
             }
             if spec["id"] == "risk:move":
                 row.update({
