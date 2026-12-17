@@ -12,7 +12,7 @@ authoritative state file:
 - SUBMITTED/RUNNING stage (artifact arrived but processing failed) -> FAILED
   with an error_code; a corrected artifact can be re-accepted through the
   recovery path in accept_stage_submission.py.
-- PASS/PARTIAL stages are never rewound.
+- PASS/DELIVERED_WITH_NOTES stages are never rewound.
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def detect_failed_stage(run_dir: Path, state: dict) -> str | None:
     """First stage that is neither complete nor backed by its receipt."""
     for stage in ORDER:
         status = state["stages"][stage]["status"]
-        if status in ("PASS", "PARTIAL"):
+        if status in ("PASS", "DELIVERED_WITH_NOTES"):
             continue
         return stage
     return None
@@ -56,7 +56,7 @@ def record_failure(run_dir: Path, error_code: str, stage: str | None = None) -> 
     if stage is None:
         return {"status": "NOOP", "reason": "all stages complete", "run_id": run_dir.name}
     current = state["stages"][stage]["status"]
-    if current in ("PASS", "PARTIAL"):
+    if current in ("PASS", "DELIVERED_WITH_NOTES"):
         return {"status": "NOOP", "reason": f"{stage} already {current}", "run_id": run_dir.name}
     if current in ("READY", "DEFERRED", "NOT_STARTED"):
         if current == "NOT_STARTED":
@@ -73,12 +73,14 @@ def record_failure(run_dir: Path, error_code: str, stage: str | None = None) -> 
             current = "READY"
         state = transition_state(
             state, stage=stage, expected_version=state["state_version"],
-            expected_status="READY", new_status="DEFERRED", error_code=error_code)
+            expected_status="READY", new_status="DEFERRED", error_code=error_code,
+            reason=f"Workflow job failed: {error_code}")
         new_status = "DEFERRED"
     elif current in ("SUBMITTED", "RUNNING"):
         state = transition_state(
             state, stage=stage, expected_version=state["state_version"],
-            expected_status=current, new_status="FAILED", error_code=error_code)
+            expected_status=current, new_status="FAILED", error_code=error_code,
+            reason=f"Workflow job failed: {error_code}")
         new_status = "FAILED"
     elif current == "FAILED":
         return {"status": "NOOP", "reason": f"{stage} already FAILED", "run_id": run_dir.name}

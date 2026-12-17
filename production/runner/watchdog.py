@@ -91,10 +91,10 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
     if editorial and stages["STAGE_3"] == "PASS":
         return {**base, "action": "dispatch_recover",
                 "reason": "editorial artifact present but Stage 4 not PASS"}
-    if observation and stages["STAGE_2"] not in ("PASS", "PARTIAL"):
+    if observation and stages["STAGE_2"] not in ("PASS", "DELIVERED_WITH_NOTES"):
         return {**base, "action": "dispatch_recover",
                 "reason": f"Observation present but Stage 2 is {stages['STAGE_2']}"}
-    if stages["STAGE_2"] in ("PASS", "PARTIAL") and stages["STAGE_3"] != "PASS":
+    if stages["STAGE_2"] in ("PASS", "DELIVERED_WITH_NOTES") and stages["STAGE_3"] != "PASS":
         return {**base, "action": "dispatch_recover",
                 "reason": "Stage 2 frozen but Stage 3 not PASS"}
     if any(s == "FAILED" for s in stages.values()):
