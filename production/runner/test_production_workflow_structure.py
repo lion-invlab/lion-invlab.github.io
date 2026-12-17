@@ -104,7 +104,7 @@ print("PASS: Stage 1 exits after Run handoff; Stage 2/3 and Stage 4/6 are downst
 # Stage 2 close waiting must be bound to this Run's trading_date, not the
 # current New York time-of-day (which made late recoveries wait another day).
 assert 'wait_for_trading_date_close.py "$RUN_DIR/run-context.json"' in stage2
-assert "date +%H%M" not in stage2
+assert "TZ=Asia/Taipei date +%H%M" in stage2
 assert "Wait for this Run's trading_date close" in stage2
 
 # Recovery must exclude any Run superseded by a later Run for the same report date.
@@ -262,6 +262,7 @@ assert "FAILED persisted in run-state" in watchdog_source
 assert "DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45" in workflow
 assert "DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45" in workflow
 assert "DELIVERY_DEADLINE_EXCEEDED_" in workflow
+assert workflow.count("UNFINISHED_RUN_MUST_BE_RECOVERED") == 2
 
 assert workflow.count("DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}") == 2
 
