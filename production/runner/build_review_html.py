@@ -2716,7 +2716,7 @@ def main():
         if "資料時間" in span.get_text() or "官方截圖" in span.get_text() or "Investing.com" in span.get_text():
             set_text(span,f"Fed Rate Monitor｜{ts}")
     # Replace stale mother-template disclaimer with the actual verified snapshot state.
-    snapshot_note = f"Investing.com Fed Rate Monitor｜目標會議 {data['fedwatch'].get('target_meeting','待核實')}｜更新時間 {ts}。" + ((" " + fedwatch_layout_note) if fedwatch_layout_note else "")
+    snapshot_note = f"Investing.com Fed Rate Monitor｜目標會議 {data['fedwatch'].get('target_meeting','待確認')}｜更新時間 {ts}。" + ((" " + fedwatch_layout_note) if fedwatch_layout_note else "")
     snapshot_detail = fed.select_one("details")
     if snapshot_detail:
         detail_body = snapshot_detail.select_one("div")
@@ -3051,7 +3051,7 @@ def main():
                 fed_source.append(source_link(url,label)); fed_source.append("｜")
             target_meeting = str(data.get("fedwatch", {}).get("target_meeting") or "下一次FOMC")
             meeting_label = target_meeting[5:].replace("-", "/") if len(target_meeting) >= 10 else target_meeting
-            snapshot_note = f"{meeting_label}會議機率資料更新：{data.get('fedwatch',{}).get('updated_at_tw','時間待核實')}；採頁面公布值，非自行估算。"
+            snapshot_note = f"{meeting_label}會議機率資料更新：{data.get('fedwatch',{}).get('updated_at_tw','時間待確認')}；採頁面公布值，非自行估算。"
             fed_source.append(snapshot_note)
         # FedWatch card text, legend, split-bar state and aria-label are rendered once above.
         # Do not overwrite the normalized, validated distribution in a legacy second pass.
