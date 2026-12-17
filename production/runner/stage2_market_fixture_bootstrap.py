@@ -187,8 +187,9 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
         },
         "rejected_items": [],
         "repair_round": 0,
-        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"],
+        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
         "model_authored_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
+        "program_generated_fields": ["captured_at"],
     }
 
 def _get_observation_map(payload, data):
