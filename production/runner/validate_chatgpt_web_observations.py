@@ -402,9 +402,15 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
     expected = {}
     for item in task.get("items") or []:
         expected[item["id"]] = item
-    supplied = bundle.get("observations_min") or []
-    by_id = {}
     errors = []
+    if not isinstance(bundle, dict):
+        errors.append({"id":"<bundle>","errors":["Observation bundle root 必須是物件"]})
+        bundle = {}
+    supplied = bundle.get("observations_min") or []
+    if not isinstance(supplied, list):
+        errors.append({"id":"<bundle>","errors":["observations_min 必須是陣列"]})
+        supplied = []
+    by_id = {}
     for row in supplied:
         if not isinstance(row, dict):
             errors.append({"id":"<invalid-row>","errors":["Observation 必須是物件"]})
