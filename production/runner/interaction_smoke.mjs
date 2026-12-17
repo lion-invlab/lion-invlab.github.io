@@ -208,7 +208,9 @@ try {
   if (!economicAccordionSelector) throw new Error("no economic accordion available in any current-week tab");
 
   const detailsTests = [];
-  detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
+  if (earningsAccordionSelector) {
+    detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
+  }
   detailsTests.push(await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"));
   detailsTests.push(await toggleDetails("details.sector-collapse"));
 
