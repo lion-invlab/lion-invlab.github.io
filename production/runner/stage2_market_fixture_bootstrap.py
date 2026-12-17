@@ -156,11 +156,16 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
     _assert_universe(data)
     items = []
     for group, name, item, source in _rows(data):
+        primary_urls = list(source.get("approved_primary_urls") or [source["url"]])
+        designated_url = primary_urls[0]
+        approved_backups = list(dict.fromkeys(
+            primary_urls[1:] + list(source.get("approved_backup_urls") or [])
+        ))
         items.append({
             "id": f"{group}:{name}",
             "name": name,
-            "url": source["url"],
-            "approved_backup_urls": list(source.get("approved_backup_urls") or []),
+            "url": designated_url,
+            "approved_backup_urls": approved_backups,
         })
     if len(items) != 44:
         raise ValueError(f"task-stage2 must contain exactly 44 items, got {len(items)}")
