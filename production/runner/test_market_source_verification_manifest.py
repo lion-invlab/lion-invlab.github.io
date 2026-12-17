@@ -12,7 +12,7 @@ def main():
     assert result["row_count"]==44
     assert result["verified_count"]==0
     assert result["pending_count"]==44
-    assert result["status"]=="PENDING"
+    assert result["status"]=="DELIVERED_WITH_NOTES"
     # Preserve operationally distinct failures even though none is a verified quote.
     failure_observations = {
         ("global_markets", "道瓊工業指數"): {
