@@ -115,6 +115,8 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
             if ident in seen: errors.append({"item_id":str(ident),"errors":["duplicate earnings ID"]})
             seen.add(ident)
             if ident in earnings_ids and isinstance(judgment,str) and judgment: rows.append({"id":ident,"judgment":judgment})
+        for missing_id in sorted(earnings_ids-seen):
+            errors.append({"item_id":missing_id,"errors":["earnings judgment missing for frozen earnings item"]})
         out["earnings_judgment"]=rows
     return out,errors
 
