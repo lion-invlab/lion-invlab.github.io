@@ -12,7 +12,7 @@ from pathlib import Path
 from decimal import Decimal
 
 from build_market_source_verification_manifest import IDENTITY_ALIASES, build_manifest
-from validate_chatgpt_web_observations import main as validator_main, validate_bundle
+from validate_chatgpt_web_observations import main as validator_main, validate_bundle, is_move_after_hours_quote, normalize_observation_enums
 from stage2_market_fixture_bootstrap import blank_fixture, populate_fixture
 from validate_chatgpt_web_observations import persist_fixture
 from stage2_screenshot_inputs import apply_screenshot_values_to_fixture, load_screenshot_bundle
@@ -118,6 +118,24 @@ def make_bundle(data):
 
 
 def main():
+    # 2026-12-16 MOVE regression: enum aliases normalize in code, and a delayed
+    # retry remains valid when its program capture time is after target-date US close.
+    move_alias = {
+        "source_url": "https://www.tradingview.com/symbols/ICE-MOVE/",
+        "source_type": "TRADINGVIEW_HISTORICAL_PAGE",
+        "read_status": "PAGE_CONTENT_READ_SUCCESS",
+        "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
+        "market_session_status": "NON_SESSION_AFTER_US_CLOSE",
+        "target_date": "2026-12-16", "observed_date": None,
+        "observed_value": "98.12", "observed_change": "-1.2",
+        "observed_value_field": "Price", "observed_change_field": "Change %",
+        "captured_at_utc": "2026-12-17T21:30:00Z",
+    }
+    normalize_observation_enums(move_alias)
+    assert move_alias["market_session_status"] == "NON_SESSION"
+    assert move_alias["market_session_status_raw"] == "NON_SESSION_AFTER_US_CLOSE"
+    assert is_move_after_hours_quote(move_alias, "risk", "move")
+
     # Diagnostic mode must never persist the blanked or screenshot-enriched working Fixture.
     with tempfile.TemporaryDirectory() as tmp:
         diagnostic_path = Path(tmp) / "fixture.json"
