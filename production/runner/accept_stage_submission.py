@@ -229,7 +229,7 @@ def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
               "market_snapshot_sha256":summary["market_snapshot_sha256"],
               "research_bundle_sha256":receipt["bundle_sha256"],
               "editorial_min":normalized}
-    artifact.write_text(json.dumps(envelope,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    artifact.write_text(json.dumps(envelope,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     task_path=run_dir/"task-stage4.json"
     if task_path.is_file() and not task_path.is_symlink():
         task=read_json(task_path)
