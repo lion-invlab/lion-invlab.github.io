@@ -569,6 +569,42 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         group, name = key
         source = expected[key]
         raw = normalize_observation_enums(dict(by_key[key]))
+        if raw.get("_minimal_model_output") and raw.get("read_status") == "TOOL_READ_FAILURE":
+            raw.update({
+                "source_url": source.get("url"),
+                "target_date": data.get("trading_date"),
+                "observed_date": None,
+                "observed_value": None,
+                "observed_change": None,
+                "page_title": str(source.get("name") or name),
+                "instrument_identity": str(source.get("instrument_identity") or source.get("name") or name),
+                "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+                "read_status": "TOOL_READ_FAILURE",
+                "source_type": "INVESTING_HISTORICAL_PAGE",
+                "source_role": "PRIMARY",
+                "evidence_source_url": source.get("url"),
+                "source_page_fetched": False,
+                "instrument_identity_status": "NOT_INDEPENDENTLY_VERIFIED",
+                "field_mapping_status": "PENDING_FIELD_HEADER_MAPPING",
+                "observed_value_field": "",
+                "observed_change_field": "",
+                "observed_headers": [],
+                "observed_row_text": str(raw.get("observed_row_text") or "本項待確認"),
+                "captured_at_utc": captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "finished_at_utc": captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "finished_at_tw": captured.astimezone(timezone(timedelta(hours=8))).isoformat(),
+                "provenance": "CURRENT_MINIMAL_MODEL_OBSERVATION",
+                "prior_observation_reused": False,
+                "status": "OBSERVED_PENDING_VALIDATION",
+                "field_evidence": {},
+                "attempt_count": 1,
+                "verification_round": 1,
+            })
+            raw["observation_record_sha256"] = hashlib.sha256(
+                json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            normalized.append(raw)
+            continue
         method = raw.get("read_method")
         # Normalize the provider's canonical Score/Band columns before applying
         # the generic field-label allowlist; otherwise an adjacent page column
