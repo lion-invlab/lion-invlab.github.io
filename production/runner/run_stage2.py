@@ -131,6 +131,15 @@ def main():
     if context.get("run_id")!=run_dir.name:
         raise SystemExit("Run ID does not match run directory")
     report_date=context["report_date"]
+    from stage2_market_fixture_bootstrap import build_task_stage2
+    task_path=run_dir/"task-stage2.json"
+    task=build_task_stage2(load(stage1_fixture_path), report_date, context["trading_date"])
+    if task_path.is_file():
+        previous_task=load(task_path)
+        if previous_task.get("report_date")==report_date and previous_task.get("target_trading_date")==context["trading_date"]:
+            task["rejected_items"]=previous_task.get("rejected_items", [])
+            task["repair_round"]=min(int(previous_task.get("repair_round", 0)), 3)
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     observations_path=run_dir/"market-history-browser-observations.json"
     audit_path=run_dir/"market-snapshot-audit.json"
     manifest_path=run_dir/"market-source-verification-manifest.json"
@@ -160,10 +169,8 @@ def main():
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; Stage 2 is blocked.")
     web_payload=load(web_bundle)
-    # Enforce the Observation JSON schema (2026-12-16 repair): vocabulary
-    # drift between worker, schema and validator previously went undetected
-    # until a value hit an exact-match check mid-production. Report every
-    # violation at once so one repair pass fixes the whole bundle.
+    # Validate only the minimal model contract. Report schema errors together;
+    # factual errors are isolated per item by the normalizer.
     schema_path=ROOT/"production/input/market-history-web-observations.schema.json"
     if schema_path.is_file():
         import jsonschema
@@ -171,9 +178,19 @@ def main():
         errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
                       key=lambda e: [str(x) for x in e.path])
         if errors:
-            lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors[:50]]
-            raise SystemExit("Stage 2 Observation schema validation failed "
-                             f"({len(errors)} violation(s)):\n" + "\n".join(lines))
+            lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors]
+            task["rejected_items"]=[{"id":"<bundle>","errors":lines}]
+            task["repair_round"]=min(int(task.get("repair_round",0))+1,3)
+            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            raise SystemExit("Stage 2 minimal Observation format errors (all listed):\\n" + "\\n".join(lines))
+    from validate_chatgpt_web_observations import normalize_minimal_bundle
+    internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
+    task["rejected_items"]=item_errors
+    task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    internal_bundle=run_dir/"market-history-web-observations-normalized.json"
+    internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    web_payload=internal_payload
     fedwatch_observation=validate_fedwatch_observation(web_payload.get("fedwatch"),context)
     if not cnn_observation.is_file():
         cnn_observation.write_text(json.dumps({
@@ -183,7 +200,7 @@ def main():
         },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     run([sys.executable,str(RUNNER/"validate_chatgpt_web_observations.py"),
         "--data",str(fixture_path.relative_to(ROOT)),"--report-date",report_date,
-        "--input",str(web_bundle.relative_to(ROOT)),
+        "--input",str(internal_bundle.relative_to(ROOT)),
         "--cnn-observation",str(cnn_observation.relative_to(ROOT)),
         "--output",str(observations_path.relative_to(ROOT))])
     input_mode="RUN_SCOPED_BROWSER_OBSERVATIONS"
@@ -248,7 +265,7 @@ def main():
       "report_date":report_date,"trading_date":context["trading_date"],
       "input_mode":input_mode,"concurrency":args.concurrency,"timeout_ms":args.timeout_ms,"elapsed_seconds":elapsed,
       "stage2_handoff":handoff,
-      "web_observation_bundle_sha256":hashlib.sha256(web_bundle.read_bytes()).hexdigest(),
+      "web_observation_bundle_sha256":hashlib.sha256(web_bundle.read_bytes()).hexdigest(),\n      "task_stage2_path":str(task_path.relative_to(ROOT)),"item_errors":item_errors,
       "cnn_observation_sha256":hashlib.sha256(cnn_observation.read_bytes()).hexdigest() if cnn_observation.is_file() else None,
       "historical_page_read_count":observations.get("historical_page_read_count"),
       "screenshot_only_count":observations.get("screenshot_only_count"),
