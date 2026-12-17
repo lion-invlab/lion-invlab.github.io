@@ -1,5 +1,5 @@
 # TAC Main Worker 任務卡
-1. 讀 `production/WORK_RULE.md`，只處理同一 Run。Stage 2 僅回六欄及 fedwatch_min，程序欄位由程式生成。
+1. 讀 `production/WORK_RULE.md`，只處理同一 Run。
 2. Stage 4 讀 stage4-work-instructions、stage4-research-bundle、task-stage4；digest 凍結行情／行事曆／財報。
 3. 僅輸出 editorial-min 五欄：summary（≤400字、昨日主因、先定性再基調應對）；quick_read（五句）；key_points（五卡 event／inference／response）；news_selection（focus 5 IDs、headlines 10 IDs）；earnings_judgment（財報 ID／判讀）。
 4. 新聞只選候選 ID；鉅亨網／Investing.com 優先，重大國際事件 Reuters／AP；同事件去重。不得輸入 URL、日期、標題或舊欄位。
