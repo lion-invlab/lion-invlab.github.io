@@ -147,11 +147,23 @@ try {
         };
         const rowBox = box(row), label = box(children[0]), price = box(children[1]), change = box(children[2]);
         if (!(rowBox.width > 0 && label.width > 0 && price.width > 0 && change.width > 0)) invalid.push(`row ${index + 1}: zero-sized child`);
-        if (label.right > price.left + 1 || price.right > change.left + 1) invalid.push(`row ${index + 1}: label/price/change overlap`);
-        if (label.left < rowBox.left - 1 || change.right > rowBox.right + 1) invalid.push(`row ${index + 1}: child exceeds row bounds`);
-        // Energy quote alignment is measured by visual cell centers, not text top edges.
+        // Energy quote alignment is measured by actual grid geometry.
         const centerY = box => (box.top + box.bottom) / 2;
-        if (Math.abs(centerY(label) - centerY(price)) > 3 || Math.abs(centerY(price) - centerY(change)) > 3) invalid.push(`row ${index + 1}: quote columns are vertically misaligned`);
+        if (label.left < rowBox.left - 1 || price.left < rowBox.left - 1
+            || change.left < rowBox.left - 1 || price.right > rowBox.right + 1
+            || change.right > rowBox.right + 1) invalid.push(`row ${index + 1}: quote child exceeds row bounds`);
+        if (innerWidth >= 1200) {
+          // MUSE desktop uses four horizontal columns: name / optional sparkline / close / change.
+          if (label.right > price.left + 1 || price.right > change.left + 1) invalid.push(`row ${index + 1}: desktop label/price/change overlap`);
+          if (Math.abs(centerY(label) - centerY(price)) > 3 || Math.abs(centerY(price) - centerY(change)) > 3) invalid.push(`row ${index + 1}: desktop quote columns are vertically misaligned`);
+        } else {
+          // Tablet/mobile keep the mother row shell: name spans two rows, with
+          // close above the outlined change capsule in the right-hand column.
+          if (label.right > price.left + 1 || label.right > change.left + 1) invalid.push(`row ${index + 1}: label overlaps the stacked quote column`);
+          if (price.bottom > change.top + 1) invalid.push(`row ${index + 1}: stacked close/change values overlap vertically`);
+          if (Math.abs(price.right - change.right) > 2) invalid.push(`row ${index + 1}: stacked close/change right edges are misaligned`);
+          if (Math.abs(centerY(label) - (centerY(price) + centerY(change)) / 2) > 4) invalid.push(`row ${index + 1}: label is not vertically centered beside the stacked quote values`);
+        }
         return { index, text:row.innerText, row:rowBox, label, price, change };
       });
       const gridDisplay = rows.map(row => getComputedStyle(row).display);
