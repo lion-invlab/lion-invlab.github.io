@@ -2300,12 +2300,12 @@ def main():
             for node in box.select(".newsitem"):
                 node.decompose()
             box["data-editorial-absence"] = "true"
-        for section_id in ("earnings", "last-week-earnings", "sp500-earnings-health"):
+        for section_id in ("sp500-earnings-health",):
             node = soup.select_one(f"#{section_id}")
             if node is not None:
                 node["hidden"] = "hidden"
                 node["style"] = (str(node.get("style") or "") + ";display:none!important").strip(";")
-        for link in soup.select('a[href="#news-scan"], a[href="#earnings"], a[href="#last-week-earnings"], a[href="#sp500-earnings-health"]'):
+        for link in soup.select('a[href="#news-scan"], a[href="#sp500-earnings-health"]'):
             link["hidden"] = "hidden"
             link["aria-hidden"] = "true"
     else:

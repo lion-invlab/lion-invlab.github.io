@@ -215,7 +215,7 @@ try {
   let focusLinks = [];
   let headlineLinks = [];
   if (absenceMode) {
-    for (const selector of ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"]) {
+    for (const selector of ["#news-scan", "#sp500-earnings-health"]) {
       const target = page.locator(selector);
       if (await target.count() > 0 && !(await target.isHidden())) {
         throw new Error("Stage 4 absence mode must hide " + selector);
