@@ -505,6 +505,21 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(item["source"]["market_calendar_evidence"]["status"],"CLOSED")
 
 
+    def test_stage2_deadline_delivers_with_notes_without_a_fourth_repair(self):
+        from datetime import datetime, timezone, timedelta
+        from run_stage2 import stage2_retry_decision
+        deadline = datetime(2026, 12, 17, 22, 45, tzinfo=timezone.utc)
+        errors = [{"id":"fx:usd","errors":["close 缺失"]}]
+        retry_open, status = stage2_retry_decision(errors, 2, deadline, deadline)
+        self.assertFalse(retry_open)
+        self.assertEqual(status, "DEADLINE_DELIVER_WITH_NOTES")
+        retry_open, status = stage2_retry_decision(errors, 1, deadline, deadline - timedelta(seconds=1))
+        self.assertTrue(retry_open)
+        self.assertEqual(status, "AUTO_RETRY_REQUIRED")
+        retry_open, status = stage2_retry_decision(errors, 3, deadline, deadline - timedelta(seconds=1))
+        self.assertFalse(retry_open)
+        self.assertEqual(status, "REPAIR_LIMIT_DELIVER_WITH_NOTES")
+
     def test_three_round_minimal_repair_simulation_unifies_all_errors(self):
         from validate_chatgpt_web_observations import normalize_observation_enums
         from run_stage2 import validate_fedwatch_observation, collect_schema_repair_errors, merge_stage2_repair_errors
