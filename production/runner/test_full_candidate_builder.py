@@ -160,6 +160,88 @@ for report_date, template_key, source_name in cases:
     ], cwd=ROOT, env=test_env, check=True)
     outputs.append(str(output_path.relative_to(ROOT)))
 
+
+# Explicit 06:45 Stage 4 absence fixture: exercise the real Builder and prove
+# that the downgraded review remains market/calendar-only with no stale copy.
+from stage4_absence import apply_stage4_absence_payload
+absence_report_date = "2026-11-20"
+absence_trading_date = "2026-11-19"
+absence_run_id = "TAC-2026-11-20-ABSENCE-FIXTURE"
+absence_context = {
+    "run_id": absence_run_id,
+    "report_date": absence_report_date,
+    "trading_date": absence_trading_date,
+}
+absence_receipt = {
+    "schema_version": "1.0",
+    "status": "SKIPPED_DEADLINE",
+    "error_code": "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",
+    "absence_reason": "Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline.",
+    "deadline": "06:45 Asia/Taipei",
+    "declared_at_taipei": "2026-11-20T06:45:00+08:00",
+    **absence_context,
+}
+absence_data = json.loads((ROOT / "production/testdata/report-data-2026-11-20.json").read_text(encoding="utf-8"))
+apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
+absence_data["review_ready_blockers"] = []
+absence_fixture = FIXTURES / "report-data-2026-11-20-absence-candidate.json"
+absence_fixture.write_text(json.dumps(absence_data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+absence_output = OUT / "2026-11-20-absence-candidate.html"
+absence_master_sha = manifest["templates"]["weekdays"]["blob_sha"]
+subprocess.run([
+    sys.executable,
+    str(RUNNER / "build_review_html.py"),
+    "--data", str(absence_fixture.relative_to(ROOT)),
+    "--output", str(absence_output.relative_to(ROOT)),
+    "--expected-master-sha", absence_master_sha,
+    "--candidate-test-output",
+], cwd=ROOT, env=test_env, check=True)
+absence_html = absence_output.read_text(encoding="utf-8")
+absence_soup = BeautifulSoup(absence_html, "html.parser")
+absence_marker = absence_data["editorial_absence"]["display_text"]
+if absence_soup.html.get("data-editorial-absence") != "ABSENT_DEADLINE":
+    raise SystemExit("Stage 4 absence fixture: root absence-mode marker missing")
+banner = absence_soup.select_one(".top-warning .editorial-absence-banner")
+if banner is None or absence_marker not in banner.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: prominent top warning missing exact marker")
+if absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: top warning missing error_code")
+for selector in ("#news-scan", "#earnings", "#sp500-earnings-health"):
+    node = absence_soup.select_one(selector)
+    if node is None or not node.has_attr("hidden"):
+        raise SystemExit(f"Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+for selector in ("#global-markets", "#calendar", "#market-analysis"):
+    node = absence_soup.select_one(selector)
+    if node is None or node.has_attr("hidden"):
+        raise SystemExit(f"Stage 4 absence fixture: market/calendar section missing or hidden: {selector}")
+for key in ("political", "policy_industry", "macro", "markets", "strategy"):
+    node = absence_soup.select_one(f'#market-analysis [data-analysis-layer="{key}"] [data-analysis-content="{key}"]')
+    if node is None or absence_marker not in node.get_text(" ", strip=True):
+        raise SystemExit(f"Stage 4 absence fixture: analysis layer {key} is blank or lacks absence marker")
+    if node.select("a, .market-analysis-sources, .source"):
+        raise SystemExit(f"Stage 4 absence fixture: analysis layer {key} contains stale source copy")
+summary_card = absence_soup.select_one("#overview > section.grid.two > article.card.bluf")
+if summary_card is None or absence_marker not in summary_card.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: summary card missing absence marker")
+sentiment = absence_soup.select_one("#sentiment")
+if sentiment is None or absence_marker not in sentiment.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: sentiment area missing absence marker")
+core = absence_soup.select_one("#view .focus-panel.focus-core .callout")
+if core is None or "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" not in core.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: core observation does not retain absence reason")
+if core.get_text(" ", strip=True).count("分析缺席：") != 4:
+    raise SystemExit("Stage 4 absence fixture: weekday core slots were left stale or blank")
+absence_provenance_comment = next(
+    (str(x) for x in absence_soup.find_all(string=lambda x: isinstance(x, Comment) and "TAC_BUILD_PROVENANCE" in str(x))),
+    None,
+)
+if not absence_provenance_comment:
+    raise SystemExit("Stage 4 absence fixture: Builder provenance missing")
+absence_match = re.search(r"TAC_BUILD_PROVENANCE\\s+(\\{.*\\})", absence_provenance_comment, re.S)
+if not absence_match or json.loads(absence_match.group(1)).get("review_ready") is not True:
+    raise SystemExit("Stage 4 absence fixture: valid downgraded candidate did not pass Builder readiness")
+outputs.append(str(absence_output.relative_to(ROOT)))
+
 print(json.dumps({
     "status": "PASS",
     "mode": "candidate-validation-only",
