@@ -685,6 +685,15 @@ body{padding-top:var(--tac-fixed-header-h,0px)!important}
 
 def apply_unify_consistency(soup):
     """Pin desktop top nav, corner-card fund notice, prefill history date."""
+    # Toolbar links open in the same window (owner 2026-12-17): the
+    # mother template opens 專題報導 in a new window; strip target from
+    # every toolbar link so navigation stays in place.
+    aside = soup.select_one("#tac-side-tools")
+    if aside is not None:
+        for link in aside.select("a[target]"):
+            del link["target"]
+            if link.has_attr("rel"):
+                del link["rel"]
     if soup.find(id="tac-unify-fix") is not None:
         return False
     body = soup.body
