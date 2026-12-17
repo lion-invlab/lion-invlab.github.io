@@ -211,8 +211,13 @@ def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
         task_path=run_dir/"task-stage4.json"
         previous=read_json(task_path) if task_path.is_file() and not task_path.is_symlink() else {}
         round_no=int(previous.get("repair_round",0))+1
-        task={"run_id":context["run_id"],"report_date":context["report_date"],
-              "repair_round":round_no,"max_repair_rounds":3,"status":"REPAIR_REQUIRED",
+        retry_open=round_no<3
+        task={"schema_version":"1.0","run_id":context["run_id"],"report_date":context["report_date"],
+              "repair_round":round_no,"max_repair_rounds":3,
+              "status":"REPAIR_REQUIRED" if retry_open else "REPAIR_EXHAUSTED",
+              "retry_status":"AUTO_RETRY_REQUIRED" if retry_open else "THREE_ROUND_LIMIT_REACHED",
+              "preserve_valid_sections":True,
+              "repair_instruction":"只修正 rejected_items 指定項目並保留其他合格內容；格式問題先正規化，事實錯誤只退該項。本輪所有錯誤已一次列全，不需人工 amend。",
               "rejected_items":errors}
         task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         raise ValueError("Stage 4 editorial-min rejected; all errors written to task-stage4.json: "+json.dumps(errors,ensure_ascii=False))

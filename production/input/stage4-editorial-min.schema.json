@@ -66,14 +66,20 @@
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true
         },
         "headlines": {
           "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true
         }
       }
     },

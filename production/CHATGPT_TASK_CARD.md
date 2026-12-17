@@ -1,12 +1,29 @@
 # TAC Main Worker 任務卡
-1. 讀 `production/WORK_RULE.md`，只處理同一 Run。
-2. Stage 4 讀 stage4-work-instructions、stage4-research-bundle、task-stage4；digest 凍結行情／行事曆／財報。
-3. 僅輸出 editorial-min 五欄：summary（≤400字、昨日主因、先定性再基調應對）；quick_read（五句）；key_points（五卡 event／inference／response）；news_selection（focus 5 IDs、headlines 10 IDs）；earnings_judgment（財報 ID／判讀）。
-4. 新聞只選候選 ID；鉅亨網／Investing.com 優先，重大國際事件 Reuters／AP；同事件去重。不得輸入 URL、日期、標題或舊欄位。
-5. 財報按台北報告日＋05:25 分三頁；已公布卡不留白，缺實際值或截點邊緣標「實際值待確認」。格式先正規化，事實錯誤只退該項，錯誤同輪列全寫回 task-stage4，最多三輪。
-6. 不改 state、首頁、排程、builder-approval、MUSE；不合併 PR。
 
-## 範例
+1. 讀 `production/WORK_RULE.md`，只處理同一 Run。Stage 4 讀 work-instructions、research-bundle digest、task-stage4。
+2. Digest ≤50KB，只含凍結行情摘要、行事曆、財報、Fed 官員行程（含媒體訪談）及候選新聞 id／標題／來源／日期／連結。
+3. 僅輸出 editorial_min 五欄：summary、quick_read、key_points、news_selection、earnings_judgment。Schema 全層 additionalProperties=false；不得混入舊欄位。
+4. summary ≤400 字，明講昨日主因；先定性盤勢再給基調與條件應對，不贅述漲跌幅。quick_read 恰五句；key_points 恰五卡，每卡 event／inference／response。
+5. 新聞只選 digest 候選 ID：focus 5、headlines 10；鉅亨網／Investing.com 優先，重大國際事件 Reuters／AP；同事件去重。模型不得輸入標題字串、日期、URL、鎖定標題或點數格式。
+6. 財報依台北報告日＋05:25 截點對應「今日公布／即將公布／已公布」三頁；EPS、Revenue 分開判讀。已公布卡不得留白，實際值未確認或截點邊緣標「實際值待確認」。
+7. 格式先正規化；事實錯誤只退該項；所有錯誤同輪列全寫回 task-stage4。收到退件只修 rejected_items、保留合格內容，最多三輪自修，不需人工 amend。日期、標題、連結、點數與版面由程式組裝。
+
+## 黃金範例
+僅示範欄位與寫作密度；ID 必須取自當次 digest。
 ```json
-{"summary":"昨日科技反彈但廣度不足，主因是權值回補；基調審慎，待小型股確認再提高曝險。","quick_read":["科技領漲但廣度不足。","殖利率牽動估值。","美元走強壓抑非美資產。","能源消息增加波動。","等待通膨與Fed訊號。"],"key_points":[{"event":"科技反彈","inference":"權值回補未證明廣度修復。","response":"觀察小型股。"},{"event":"利率上行","inference":"折現率升高壓縮評價。","response":"短端續升則降曝險。"},{"event":"美元走強","inference":"非美金融條件收緊。","response":"追蹤匯率背離。"},{"event":"能源波動","inference":"供給衝擊遇上需求降速。","response":"核對庫存運輸。"},{"event":"政策數據","inference":"通膨黏性限制寬鬆。","response":"核對官方數據。"}],"news_selection":{"focus_news":["ID1","ID2","ID3","ID4","ID5"],"headlines":["ID6","ID7","ID8","ID9","ID10","ID11","ID12","ID13","ID14","ID15"]},"earnings_judgment":[{"id":"E1","judgment":"實際值待確認。"}]}
+{
+  "summary": "昨日美股呈現權值股領漲、廣度未同步改善的結構性反彈，主因是大型科技股回補，而非風險偏好全面回升。基調審慎；若等權指數與小型股跟進才提高曝險，若殖利率續升且廣度轉弱則控制部位。",
+  "quick_read": ["權值股反彈但市場廣度仍待確認。", "長天期殖利率牽動成長股估值。", "美元走勢反映全球金融條件變化。", "能源供給消息可能放大通膨波動。", "聯準會官員談話與數據將影響利率定價。"],
+  "key_points": [
+    {"event":"大型科技股回補","inference":"指數上漲集中於權值股，尚非全面風險偏好改善。","response":"追蹤等權標普與羅素2000是否跟進。"},
+    {"event":"美債殖利率變化","inference":"實質利率上行提高長久期資產折現率。","response":"若實質利率續升且成長股轉弱，降低估值敏感部位。"},
+    {"event":"美元走勢","inference":"美元轉強可能收緊非美市場金融條件。","response":"觀察美元與新興市場資金流是否同步惡化。"},
+    {"event":"能源供給風險","inference":"供給中斷預期可能推升通膨風險溢酬。","response":"交叉檢查庫存、運輸與現貨價格。"},
+    {"event":"聯準會政策訊號","inference":"官員談話若改變利率路徑定價，將傳導至美元與估值。","response":"以正式聲明及公開行程交叉確認。"}
+  ],
+  "news_selection": {"focus_news":["候選ID1","候選ID2","候選ID3","候選ID4","候選ID5"],"headlines":["候選ID6","候選ID7","候選ID8","候選ID9","候選ID10","候選ID11","候選ID12","候選ID13","候選ID14","候選ID15"]},
+  "earnings_judgment": [{"id":"財報清單ID","judgment":"EPS 與營收分別核對實際值及共識；截點邊緣或未確認時標「實際值待確認」。"}]
+}
 ```
+
+8. 不改 state、首頁、正式排程、builder-approval、MUSE、Chart3；不合併 PR。
