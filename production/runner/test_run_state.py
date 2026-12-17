@@ -135,7 +135,7 @@ class RunStateTests(unittest.TestCase):
         self.assertEqual(state["overall_status"], "RUNNING")
         state = step(state, "STAGE_6", "RUNNING", "PASS",
                      receipt_path="stage6-delivery-receipt.json", output_sha256="3" * 64)
-        self.assertEqual(state["overall_status"], "DELIVERED_WITH_NOTES")
+        self.assertEqual(state["overall_status"], "DELIVERED")
         self.assertEqual(state["last_passed_stage"], "STAGE_6")
 
     def test_rejects_stale_state_version(self):
