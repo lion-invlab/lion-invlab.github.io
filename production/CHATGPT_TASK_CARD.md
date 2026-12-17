@@ -26,4 +26,9 @@
 }
 ```
 
-8. 不改 state、首頁、正式排程、builder-approval、MUSE、Chart3；不合併 PR。
+8. Run 整體狀態只有 RUNNING（進行中）、DELIVERED（完成）、
+   DELIVERED_WITH_NOTES（附註完成）、FAILED（失敗）。備援來源或缺項以
+   DELIVERED_WITH_NOTES 加 reason 記錄，不使用 PARTIAL。
+9. 每次 stage 狀態轉換 append 到 attempt_history；error_code/reason 不得因重試、
+   READY 或 RUNNING 而清除。成功後仍保留所有失敗事件。
+10. 不改首頁、正式排程、builder-approval、MUSE、Chart3；不合併 PR。

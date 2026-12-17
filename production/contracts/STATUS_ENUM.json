@@ -1,1 +1,79 @@
-已作廢，見 production/WORK_RULE.md。
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAC Run status contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "RUNNING",
+        "DELIVERED",
+        "DELIVERED_WITH_NOTES",
+        "FAILED"
+      ]
+    },
+    "stage_status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "READY",
+        "RUNNING",
+        "SUBMITTED",
+        "PASS",
+        "DEFERRED",
+        "DELIVERED_WITH_NOTES",
+        "FAILED",
+        "SKIPPED"
+      ]
+    },
+    "attempt_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt",
+          "at",
+          "from_status",
+          "to_status",
+          "error_code",
+          "reason"
+        ],
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "from_status": {
+            "type": "string"
+          },
+          "to_status": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "overall_status",
+    "stage_status",
+    "attempt_history"
+  ]
+}

@@ -82,7 +82,7 @@ class RunStateTests(unittest.TestCase):
                      receipt_path="stage4-analysis-receipt.json", output_sha256="1" * 64)
         self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
 
-    def test_stage5_partial_unlocks_stage6_preview_delivery_and_keeps_run_partial(self):
+    def test_stage5_notes_unlocks_stage6_delivery_and_keeps_run_notes(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
         state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
@@ -196,6 +196,30 @@ class RunStateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Illegal stage transition"):
             transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
                 expected_status="DELIVERED_WITH_NOTES", new_status="READY", recovery=True)
+
+    def test_two_failures_then_success_preserves_both_failure_records(self):
+        state = step(self.state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-1", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "FAILED", error_code="ATTEMPT_1_FAILED", reason="first failure")
+        state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+            expected_status="FAILED", new_status="READY", recovery=True)
+        state = step(state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-2", lease_expires_at="2026-11-28T00:30:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "FAILED", error_code="ATTEMPT_2_FAILED", reason="second failure")
+        state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+            expected_status="FAILED", new_status="READY", recovery=True)
+        state = step(state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-3", lease_expires_at="2026-11-28T00:45:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "PASS",
+                     receipt_path="stage2-receipt.json", output_sha256="f" * 64)
+        item = state["stages"]["STAGE_2"]
+        failures = [event for event in item["attempt_history"] if event["to_status"] == "FAILED"]
+        self.assertEqual([event["error_code"] for event in failures],
+                         ["ATTEMPT_1_FAILED", "ATTEMPT_2_FAILED"])
+        self.assertEqual([event["reason"] for event in failures],
+                         ["first failure", "second failure"])
+        self.assertEqual(item["error_code"], "ATTEMPT_2_FAILED")
+        self.assertEqual(item["status"], "PASS")
 
     def test_rejects_more_than_one_running_stage(self):
         state = dict(self.state)
