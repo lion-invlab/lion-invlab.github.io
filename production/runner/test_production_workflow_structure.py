@@ -213,6 +213,11 @@ if __name__ == "__main__":
 
 # 2026-12-16 pipeline recovery repair structure checks
 assert "seq 1 150" in workflow, "Stage 2 Observation wait must be 75 minutes"
+assert "for round in 1 2 3" in stage2
+assert "REPAIR_REQUIRED" in stage2
+assert "deadline_at_utc" in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert "AUTO_RETRY_REQUIRED" in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert "task-stage2.json" in stage2
 assert "seq 1 120" in workflow, "Stage 4 editorial wait must be 60 minutes"
 assert workflow.count("Persist job failure into run-state") == 2
 assert "record_stage_failure.py" in workflow
