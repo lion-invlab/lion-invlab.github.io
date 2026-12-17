@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "status": "DELIVERED_AND_PUBLICLY_VERIFIED",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "report_date": "2026-12-17",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-17-49904974589",
+      "baseline_commit_sha": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d",
+      "approved_paths": [
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "to": "94d964ee124665255e947552ffc634b682cb6bf4"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-17",
+        "evidence": "The owner explicitly approved adding a Stage 2-only compatibility record for exact Run TAC-2026-12-17-49904974589, limited to the validator blob transition listed above. The 2026-12-16 entry and all of its SHA pins remain unchanged; no source policy, quote validation, QA threshold, schedule, or homepage publication is waived."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d"
+  },
+  "payload_commit_sha": "43d14025c55c4e088ae38f0e71fdbc92260dbadc",
+  "pages_deployment_commit_sha": "43d14025c55c4e088ae38f0e71fdbc92260dbadc",
+  "final_receipt_commit_sha": "f8cba9fedd6f9fe90246f20b02dc8ae3d3c78945",
+  "pages_workflow_run_id": 49937196457,
+  "pages_workflow_conclusion": "success",
+  "preview_url": "https://lion-invlab.github.io/preview/main/2026-12-17-review.html",
+  "public_http_status": 200,
+  "public_html_sha256": "862b9f0e4ec408253abb1dd898a643c7cc976c1b32048c16e0fbd88e332d3e89",
+  "remote_readback": "PASS",
+  "three_file_allowlist": "PASS",
+  "protected_paths_unchanged": "PASS",
+  "html_sha256": "862b9f0e4ec408253abb1dd898a643c7cc976c1b32048c16e0fbd88e332d3e89",
+  "qa_sha256": "00d54d47ac9206e34fd929e72db08abea5d3cee809b4b4b6e945bf20dc1dd48c",
+  "delivery_receipt_sha256": "bed138fdf0e8bb9141e441b8d3a289ceb8aa2de3efa9698011b7fb6e0650ad5e",
+  "delivered_at_utc": "2026-12-17T00:02:48.147042+00:00",
+  "overall_status": "PARTIAL"
+}
