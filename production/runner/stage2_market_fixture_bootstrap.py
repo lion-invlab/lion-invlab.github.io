@@ -234,7 +234,12 @@ def populate_fixture(data, payload):
             and obs.get("source_role") in ("BACKUP_1", "BACKUP_2", "BACKUP", "SECONDARY")
             and obs.get("evidence_source_url") == observed_source_url
         )
-        if observed_source_url != src.get("url") and not is_move_tradingview_backup and not is_approved_backup:
+        is_approved_official_alternate = (
+            observed_source_url in (src.get("approved_primary_urls") or [])
+            and obs.get("source_role") == "PRIMARY"
+            and obs.get("evidence_source_url") == observed_source_url
+        )
+        if observed_source_url != src.get("url") and not is_move_tradingview_backup and not is_approved_backup and not is_approved_official_alternate:
             raise ValueError(f"{group}/{name}: observation source URL mismatch")
         target_date=obs.get("target_date")
         try:
