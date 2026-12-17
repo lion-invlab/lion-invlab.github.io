@@ -207,6 +207,15 @@ def main():
     bundle_path=run_dir/"stage4-research-bundle.json"
     bundle=read_json(bundle_path)
     bundle_sha256=sha(bundle_path)
+    stage2_summary=read_json(run_dir/"stage2-run-summary.json")
+    bundle_receipt=read_json(run_dir/"stage4-research-bundle-receipt.json")
+    for key in ("run_id","report_date","trading_date"):
+        if envelope.get(key)!=context.get(key):
+            raise SystemExit(f"Stage 4 envelope {key} does not match the active Run")
+    if envelope.get("market_snapshot_sha256")!=stage2_summary.get("market_snapshot_sha256"):
+        raise SystemExit("Stage 4 envelope market snapshot SHA does not match Stage 2")
+    if envelope.get("research_bundle_sha256")!=bundle_receipt.get("bundle_sha256") or bundle_receipt.get("bundle_sha256")!=bundle_sha256:
+        raise SystemExit("Stage 4 envelope research digest SHA does not match the frozen digest receipt")
     editorial_min=envelope.get("editorial_min")
     normalized_min,editorial_errors=validate_editorial_min(editorial_min,bundle)
     if editorial_errors:
