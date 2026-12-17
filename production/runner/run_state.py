@@ -18,20 +18,20 @@ SCHEMA_VERSION = "1.0"
 STAGES = ("STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6")
 STAGE_STATUS = {
     "NOT_STARTED", "READY", "RUNNING", "SUBMITTED", "PASS",
-    "DEFERRED", "PARTIAL", "FAILED", "SKIPPED",
+    "DEFERRED", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED",
 }
 OVERALL_STATUS = {
     "RUNNING", "PARTIAL", "FAILED", "REVIEW_READY", "AWAITING_APPROVAL", "PUBLISHED",
 }
-TERMINAL_STAGE = {"PASS", "PARTIAL", "FAILED", "SKIPPED"}
+TERMINAL_STAGE = {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED"}
 ACTIVE_STAGE = {"READY", "RUNNING", "SUBMITTED", "DEFERRED"}
 
 _ALLOWED = {
     "NOT_STARTED": {"READY", "SKIPPED"},
     "READY": {"RUNNING", "DEFERRED", "SKIPPED"},
     "DEFERRED": {"READY", "RUNNING", "SKIPPED"},
-    "RUNNING": {"SUBMITTED", "PASS", "PARTIAL", "FAILED", "DEFERRED"},
-    "SUBMITTED": {"PASS", "PARTIAL", "FAILED"},
+    "RUNNING": {"SUBMITTED", "PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED"},
+    "SUBMITTED": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED"},
     "FAILED": set(),
     "PARTIAL": set(),
     "PASS": set(),
@@ -109,7 +109,7 @@ def _derive(state: dict) -> None:
     failed = [s for s in STAGES if stages[s]["status"] == "FAILED"]
     state["current_stage"] = active[0] if active else (failed[0] if failed else None)
     if stages["STAGE_6"]["status"] == "PASS":
-        if stages["STAGE_2"]["status"] not in {"PASS", "PARTIAL"} or stages["STAGE_5"]["status"] not in {"PASS", "PARTIAL"}:
+        if stages["STAGE_2"]["status"] not in {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"} or stages["STAGE_5"]["status"] not in {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}:
             raise ValueError("Stage 6 delivery requires Stage 2 and Stage 5 PASS or PARTIAL")
         state["overall_status"] = ("PARTIAL" if stages["STAGE_2"]["status"] == "PARTIAL" or stages["STAGE_5"]["status"] == "PARTIAL" else "AWAITING_APPROVAL")
     elif any(stages[s]["status"] == "FAILED" for s in STAGES):
@@ -183,9 +183,9 @@ def transition_state(
         raise ValueError("Only ChatGPT-owned Stage 2 and Stage 4 may enter SUBMITTED")
     if new_status == "PARTIAL" and stage not in {"STAGE_2", "STAGE_5"}:
         raise ValueError("PARTIAL is only valid for Stage 2 market capture or Stage 5 QA")
-    if new_status == "PASS" and not receipt_path and stage != "STAGE_1":
+    if new_status in {"PASS", "DELIVERED_WITH_NOTES"} and not receipt_path and stage != "STAGE_1":
         raise ValueError(f"{stage} PASS requires a receipt_path")
-    if new_status == "SUBMITTED" and not output_sha256:
+    if new_status == "DELIVERED_WITH_NOTES" and stage != "STAGE_2":\n        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market delivery")\n    if new_status == "SUBMITTED" and not output_sha256:
         raise ValueError(f"{stage} SUBMITTED requires output_sha256")
     if new_status == "RUNNING" and not lease_owner:
         raise ValueError(f"{stage} RUNNING requires lease_owner")
@@ -212,7 +212,7 @@ def transition_state(
         target["lease_owner"] = lease_owner
         target["lease_expires_at"] = lease_expires_at
         target["error_code"] = None
-    elif new_status in {"SUBMITTED", "PASS", "PARTIAL", "FAILED", "DEFERRED", "SKIPPED"}:
+    elif new_status in {"SUBMITTED", "PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED", "SKIPPED"}:
         target["completed_at"] = timestamp if new_status in TERMINAL_STAGE or new_status == "SUBMITTED" else None
         target["lease_owner"] = None
         target["lease_expires_at"] = None
@@ -246,18 +246,18 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
     stages = state.get("stages")
     if not isinstance(stages, dict) or set(stages) != set(STAGES):
         raise ValueError("run-state must contain exactly six canonical stages")
-    if stages["STAGE_1"]["status"] != "PASS":
+    if stages["STAGE_2"]["status"] == "DELIVERED_WITH_NOTES" and "DELIVERED_WITH_NOTES" not in STAGE_STATUS:\n        raise ValueError("Stage 2 delivery status is invalid")\n    if stages["STAGE_1"]["status"] != "PASS":
         raise ValueError("Stage 1 must remain PASS for every initialized Run")
     if sum(1 for s in STAGES if stages[s]["status"] == "RUNNING") > 1:
         raise ValueError("Only one stage may be RUNNING for a Run at a time")
-    partial_stages = [s for s in STAGES if stages[s]["status"] == "PARTIAL"]
+    partial_stages = [s for s in STAGES if stages[s]["status"] == "PARTIAL"]\n    if stages["STAGE_2"]["status"] == "DELIVERED_WITH_NOTES" and not stages["STAGE_2"].get("receipt_path"):\n        raise ValueError("Stage 2 DELIVERED_WITH_NOTES requires a receipt path")
     if any(s not in {"STAGE_2", "STAGE_5"} for s in partial_stages):
         raise ValueError("Only Stage 2 and Stage 5 may be PARTIAL")
     dependencies = {
-        "STAGE_3": {"STAGE_2": {"PASS", "PARTIAL"}},
+        "STAGE_3": {"STAGE_2": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}},
         "STAGE_4": {"STAGE_3": {"PASS"}},
-        "STAGE_5": {"STAGE_2": {"PASS"}, "STAGE_4": {"PASS"}},
-        "STAGE_6": {"STAGE_2": {"PASS", "PARTIAL"}, "STAGE_5": {"PASS", "PARTIAL"}},
+        "STAGE_5": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_4": {"PASS"}},
+        "STAGE_6": {"STAGE_2": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}, "STAGE_5": {"PASS", "PARTIAL"}},
     }
     for downstream, requirements in dependencies.items():
         downstream_status = stages[downstream]["status"]
@@ -278,7 +278,7 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
             running.append(stage)
             if not item.get("lease_owner") or not item.get("lease_expires_at"):
                 raise ValueError(f"{stage} RUNNING requires a lease owner and expiry")
-        if item["status"] == "PASS" and stage != "STAGE_1" and not item.get("receipt_path"):
+        if item["status"] in {"PASS", "DELIVERED_WITH_NOTES"} and stage != "STAGE_1" and not item.get("receipt_path"):
             raise ValueError(f"{stage} PASS requires a receipt path")
     if len(running) > 1:
         raise ValueError("Only one stage may be RUNNING for a Run at a time")
