@@ -93,7 +93,7 @@ def validate_inputs(data,audit,manifest,observations,report_date):
     declared_market_counts=manifest.get("market_status_counts")
     if declared_market_counts is not None and declared_market_counts!=market_status_counts:
         raise ValueError("manifest market_data_status counts disagree with its rows")
-    if manifest.get("status") not in ("PASS","PARTIAL","PENDING"): raise ValueError("manifest status is invalid")
+    if manifest.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PARTIAL","PENDING"): raise ValueError("manifest status is invalid")
     if manifest.get("prior_observation_reused_count")!=0: raise ValueError("manifest reused a prior observation")
     if manifest.get("observation_record_hash_missing_count")!=0: raise ValueError("manifest contains missing observation record hashes")
     if manifest.get("displayed_values_reconciled") is not (pending==0 and verified+closed==44):
