@@ -3,6 +3,7 @@
 # 2026-11-26 candidate regression: validates the unapproved Builder SHA in isolation only.
 from __future__ import annotations
 import json
+import re
 import os
 import subprocess
 import sys
