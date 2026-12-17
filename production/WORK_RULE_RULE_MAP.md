@@ -20,19 +20,26 @@
 | `STAGE_6_DELIVERY.md`、`PUBLISH_CONTRACT.md` | Preview 交付與正式發布分離、正式發布需使用者核准 → §6、§7 | 移除將審核版交付或 Pages 成功等同正式發布的說法。 |
 | `HANDOFF_CONTRACT.md`、`RUN_CONTRACT.md`、`STATUS_ENUM.json` | 同一 Run、錯誤保留、缺項可繼續、終態語意 → §7 | 舊 PARTIAL→SKIPPED 與「PARTIAL 不交付」衝突已刪；最終交付採 DELIVERED／DELIVERED_WITH_NOTES／FAILED。 |
 | `HTML_BUILDER_CONTRACT.md`、`QA_CONTRACT.md` | Builder 只更新核准槽位、必要 QA 不得虛報 → §6、§7 | 移除重複或無助品質的額外 Gate；程式實際契約以程式與測試為準。 |
-| `CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md`、`CHATGPT_AUTOMATION_CUTOVER.md`、`STAGE2_README.md`、`STAGE4_README.md` | 只保留「讀唯一規則、讀當日任務卡、輸出最小 JSON、最多 3 輪自修」→ 新任務卡 | 舊 prompt 內的規則重述、SHA 手填、重複流程說明與衝突欄位要求全部作廢。 |
+| `CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md`、`CHATGPT_AUTOMATION_CUTOVER.md`、`STAGE2_README.md`、`STAGE4_README.md` | 只保留「讀唯一規則、讀當日任務卡、輸出最小 JSON、最多 3 輪自修」→ 新任務卡 | 舊 prompt 的規則重述、SHA 手填及衝突欄位要求作廢；其引用的 `production/input/report-content.schema.json` 在 Main 不存在，故移除該引用，不假造 schema。實際存在的 Stage 2 schemas 仍按用途使用。 |
 | `PHASE0_INVENTORY.md`、重建稽核／計畫及 SIM baseline | 僅供歷史追溯，不作執行規則 | 歷史盤點、舊計畫與技術基準不再作為現行規則；未經引用掃描不得刪除。 |
+| 舊 Prompt／Stage 文件中的手填 SHA、八組跨階段 SHA gate、PARTIAL→SKIPPED、缺失 schema 引用及過時排程／檔名 | 不再要求模型手填；必要 SHA／狀態由程式生成，缺項以 DELIVERED_WITH_NOTES 表示 → §1、§7 | 手填 SHA 與重複交接 Gate 增加模型負擔且與程式產生證據衝突；PARTIAL→SKIPPED 會錯誤跳過可交付審核版；不存在的 schema 不能作為驗收依據；過時排程／檔名改以現行 schedule.json 與實際路徑為準。 |
 
 ## 明確保留的專案要求
-- 44 項來源政策與截圖優先、MOVE TradingView 備援、CNN 優先序、FedWatch 主來源：§3。
+- 44 項來源政策與截圖優先、SOX／VIX／Nikkei 固定頁、11 ETF 僅顯示漲跌幅、逐列交易日、首輪鎖定及最多 5 次讀取、MOVE TradingView 備援、CNN 優先序、FedWatch 主來源：§3。
 - 新聞來源、原始發布時間及去重：§5。
 - 400 字總結、昨日主因、先定性後基調、五句速讀及五層解析：§5。
 - 財報三分頁、台北報告日及 05:25 截點、已公布卡不留白：§4。
 - Fed 官員行程含媒體訪談：§2。
-- 美股休市照常出刊並標示休市；Monday 版型與休市分開判斷：§3、§6。
+- 美股休市照常出刊並標示休市；CFD 不推翻官方休市；Monday 版型與休市分開判斷：§3、§6。
 - 44 項及 CNN 官方連結：§3。
 - 「多空分水嶺」、盈餘健康度隱藏但保留 DOM 槽位、正式發布須使用者核准：§6。
 
 ## Builder 階段待定的視覺矩陣前置查證
 
 已檢查 Main 的 `production/templates/monday-mother-template.html` 與 `weekday-mother-template.html`：兩份母版均有手機版 media queries，但未找到 `data-theme`、`theme-dark`、`dark-mode`、`prefers-color-scheme` 或 `data-bs-theme` 深色主題選擇器。故目前不能宣稱手機深色主題存在；Builder 階段定版矩陣時，只有在確認實際深色主題實作後才納入該維度。Monday 週一版型與美股休市仍是兩個獨立條件。
+
+## Box 停用證據與刪除決策
+
+本次掃描仍在 `production/runner/validate_chatgpt_web_observations.py`、`production/runner/tests/test_box_44_integration.py`、`production/runner/tests/test_box_browser_evidence.py` 找到 Box 實作／測試引用。因此目前沒有「Box 已停用且無程式／workflow 引用」的充分證據；兩個 Box 測試與相關程式全部保留，未刪除。待另行證明正式 workflow 無呼叫且程式無依賴後再評估刪除。
+
+- 過時排程、舊 prompt 檔名及已不存在的 schema 引用均移除；正式排程仍以既有 `production/config/schedule.json` 為準，本階段未修改排程：§1、§2。

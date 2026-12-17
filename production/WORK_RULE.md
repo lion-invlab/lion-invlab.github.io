@@ -19,11 +19,11 @@
 ## 3. Stage 2｜44 項行情與 FedWatch
 - 固定 44 項依核准母版欄位：全球市場 17（含 SOX）、S&P 500 十一大產業 ETF 11、公債殖利率 3、外匯 6、能源與貴金屬 4、風險指標 3（VIX、MOVE、CNN Fear & Greed）。FedWatch 獨立，不計入 44。不得增刪或重複計數。
 - 使用者提供且能辨識商品、日期及數值的截圖優先於全部 44 項網頁讀取；已提供欄位直接採用、不重抓、不覆蓋，缺欄才補讀。截圖證據不得冒稱瀏覽器直讀。
-- 其餘欄位直接開啟指定 Investing.com 商品 Historical Data 頁並讀取實際日期列；搜尋摘要、第三方 API、Yahoo 或其他未核准來源不得取代主來源。不得繞過 Cloudflare、登入或其他存取限制。最多同時讀取 4 個不同歷史頁。
-- MOVE 專屬例外：有效使用者截圖優先；否則 Investing.com MOVE Historical Data 為主來源。若主頁不可讀或目標日期列尚未出現，可直接使用 TradingView ICE:MOVE（https://www.tradingview.com/symbols/ICE-MOVE/）備援，不必完成五次重讀。必須標示 TradingView 為實際來源；非盤中最新值只有在已完成交易時段才可視為最近收盤，記錄 NON_SESSION 與擷取時間。不得把盤中值當收盤；SIFMA 確認全天休市時不得用舊值冒充。
-- CNN Fear & Greed 順序：CNN Business 官方儀表板當前分數及 Last updated → CNN graphdata endpoint → FGScore 的 CNN Provider Index → Financial Context CNN Tracker。Previous close 不得冒充當前分數；不得採第三方自行估算分數。
-- FedWatch 主來源為 Investing.com Fed Rate Monitor（https://www.investing.com/central-banks/fed-rate-monitor），當次讀取並記錄台灣時間、目標會議、現行利率區間及各目標區間機率；CME FedWatch 僅作方法與交叉核對，不得將 Investing.com 資料稱為 CME 官方數據。
-- 核對標的、資料日期、時區、收盤／結算／盤中、現貨／期貨、合約月份、單位及來源。各市場依各自官方交易日曆判定休市；美股與美國公債分開判定。美股休市仍照常產出早報，相關美股欄位標示休市，不得以舊值冒充當日行情。休市與資料缺值不可混淆。
+- 其餘欄位直接讀取核准 Investing.com Historical Data 頁的實際日期列；不得以搜尋摘要、第三方 API 或未核准來源取代，也不得繞過 Cloudflare／登入限制。最多同時讀 4 頁；首次合格值即鎖定，只重讀未解決項，每項最多 5 次，後輪差異不得覆寫鎖定值，除非證明原辨識錯或來源正式更正。
+- 特殊標的與顯示：SOX 主來源 Investing.com HK（https://hk.investing.com/indices/phlx-semiconductor-historical-data），Yahoo ^SOX 僅備援／交叉核對；VIX 主來源 Investing.com HK（https://hk.investing.com/indices/volatility-s-p-500），Cboe 作官方交叉核對、Yahoo ^VIX 作備援；Nikkei 225 僅用 Investing.com 固定歷史頁（https://www.investing.com/indices/japan-ni225-historical-data），不得改用其他頁面或 API。11 大產業 ETF 只呈現各 ETF 當日漲跌幅並依幅度排序。44 項標的、URL、selector 以核准母版及 Manifest 為準，不得自行增刪或猜測。
+- MOVE 專屬例外：截圖優先；否則 Investing.com MOVE Historical Data。主頁不可讀或無目標日期列時，可直接改用 TradingView ICE:MOVE（https://www.tradingview.com/symbols/ICE-MOVE/），不必完成五次重讀；必須標明實際來源、NON_SESSION 與擷取時間，不得用盤中值當收盤；SIFMA 確認全天休市不得用舊值冒充。CNN Fear & Greed 順序：CNN Business 官方儀表板當前分數及 Last updated → CNN graphdata endpoint → FGScore CNN Provider Index → Financial Context CNN Tracker。Previous close 不得冒充當前分數，不採第三方估算。
+- FedWatch 主來源為 Investing.com Fed Rate Monitor（https://www.investing.com/central-banks/fed-rate-monitor）；記錄台灣時間、會議、現行區間及各目標區間機率。現行區間先以最近 FOMC 官方聲明核對；同區間為 hold、高／低一碼為 hike／cut，機率合計須為 100%。CME 僅作方法／交叉核對，不得將 Investing.com 數據稱為 CME 官方數據。
+- 每項依自身市場日曆採最近完成時段，target_date 可不同，不得強制共用 trading_date。核對標的、日期／時區、報價口徑及單位。CFD 僅在正常交易日且 Manifest 指定時作平台參考，不等於現貨成交；官方休市即標休市。美股休市仍出刊並標示，美股與美債分開判定；不得用舊值或 repo collector／fragment／快照作正式報價。
 - 所有 44 項及 FedWatch 均須有值或明確狀態。44 項名稱／代碼連結依核准母版既有 URL；CNN Fear & Greed 固定連結 CNN 官方頁並同頁開啟。其他行情連結依母版既有開啟方式，不得自行改網址或編造連結。
 
 ## 4. Stage 3｜行事曆與財報
