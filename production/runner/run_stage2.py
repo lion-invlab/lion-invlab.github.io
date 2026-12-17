@@ -63,6 +63,18 @@ def merge_stage2_repair_errors(item_errors:list,schema_errors_by_id:dict,schema_
     return [{"id":row_id,"errors":list(dict.fromkeys(messages))} for row_id,messages in merged.items()]
 
 
+def stage2_retry_decision(item_errors:list,repair_round:int,deadline,now_utc)->tuple[bool,str]:
+    """Return the bounded repair state without turning deadline gaps into a fatal run."""
+    retry_open=bool(item_errors) and repair_round < 3 and now_utc < deadline
+    retry_status=(
+        "AUTO_RETRY_REQUIRED" if retry_open else
+        "DEADLINE_DELIVER_WITH_NOTES" if item_errors and now_utc >= deadline else
+        "REPAIR_LIMIT_DELIVER_WITH_NOTES" if item_errors else
+        "CLEAR"
+    )
+    return retry_open,retry_status
+
+
 def validate_fedwatch_observation(payload:dict,context:dict)->dict:
     """Validate the independent FedWatch snapshot without blocking the 44 market rows."""
     if not isinstance(payload,dict):
@@ -212,13 +224,7 @@ def main():
     task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
     deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
     now_utc=datetime.now(timezone.utc)
-    retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline
-    task["retry_status"]=(
-        "AUTO_RETRY_REQUIRED" if retry_open else
-        "DEADLINE_DELIVER_WITH_NOTES" if item_errors and now_utc >= deadline else
-        "REPAIR_LIMIT_DELIVER_WITH_NOTES" if item_errors else
-        "CLEAR"
-    )
+    retry_open,task["retry_status"]=stage2_retry_decision(item_errors,task["repair_round"],deadline,now_utc)
     task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     internal_bundle=run_dir/"market-history-web-observations-normalized.json"
     internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
