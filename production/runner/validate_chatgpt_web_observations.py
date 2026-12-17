@@ -441,6 +441,8 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         row_text = str(raw.get("row_text") or "").strip()
         if not row_text:
             row_errors.append("row_text 缺失")
+        if is_move_backup and row_date is None and target_date not in row_text:
+            row_errors.append("MOVE 無日期列時，row_text 必須明示 target_trading_date")
         if is_move_backup:
             eastern = now.astimezone(ZoneInfo("America/New_York"))
             try:
