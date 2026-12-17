@@ -123,7 +123,7 @@ def validate_market_snapshot(data: dict, report_date: str) -> dict:
                          f"sectors/{name}: quote_type must be ETF_daily_close")
                 _require(source.get("change_display") == value,
                          f"sectors/{name}: source change {source.get('change_display')!r} != display {value!r}")
-                if value == "待核實":
+                if value == "待確認":
                     _require(str(source.get("verification_status", "")).upper() not in ("VERIFIED", "BACKUP_VERIFIED"),
                              f"sectors/{name}: pending display cannot retain verified source status")
                 elif value == "休市":
@@ -151,7 +151,7 @@ def validate_market_snapshot(data: dict, report_date: str) -> dict:
                 if group == "global_markets":
                     quote_type = str(source.get("quote_type", "")).lower()
                     if "cfd" in quote_type:
-                        if display != "待核實" or item.get("change_display") != "待核實":
+                        if display != "待確認" or item.get("change_display") != "待確認":
                             _require(_screenshot_page_fields_complete(source, source.get("data_date")),
                                      f"global_markets/{name}: CFD reference must be suppressed unless date-matched screenshot/page fields are complete")
 
@@ -160,9 +160,9 @@ def validate_market_snapshot(data: dict, report_date: str) -> dict:
                              f"{group}/{name}: commodity quote_type must be investing_historical_close")
                     _require(source.get("url") == item.get("instrument_url"),
                              f"{group}/{name}: source.url and instrument_url must match")
-                    pending_display = display == "待核實" or item.get("change_display") == "待核實"
+                    pending_display = display == "待確認" or item.get("change_display") == "待確認"
                     if pending_display:
-                        _require(display == "待核實" and item.get("change_display") == "待核實",
+                        _require(display == "待確認" and item.get("change_display") == "待確認",
                                  f"{group}/{name}: pending commodity must suppress both close and change")
                         _require(str(source.get("verification_status", "")).upper() not in ("VERIFIED", "BACKUP_VERIFIED"),
                                  f"{group}/{name}: pending display cannot retain verified source status")
