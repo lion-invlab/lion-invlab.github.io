@@ -89,7 +89,7 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
         "source_sha256":sha(source_path),
         "adapter_path":str(output.relative_to(ROOT)),
         "adapter_sha256":sha(output),
-        "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "pending_state":"Require 待確認 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
         "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
         "source_policy_extension":"Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
         "calendar_agenda_policy_extension":"Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
