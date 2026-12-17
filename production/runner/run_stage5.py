@@ -978,33 +978,42 @@ def main():
                 builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
         except ValueError as exc:
             raise SystemExit(str(exc))
-    builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
     editorial_earnings_note=""
     current_earnings_health=builder_fixture_doc.get("earnings_health")
-    if not isinstance(current_earnings_health,dict):
-        editorial_earnings_note=str(current_earnings_health or "").strip()
-    stage1_fixture_path=run_dir/"stage1-fixture.json"
-    if not stage1_fixture_path.is_file():
-        raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
-    stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
-    pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
-    required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
-        "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation",
-        "mag7_eps_growth","other_493_eps_growth","source_url")
-    try:
-        merged_earnings_health,builder_earnings_health_adapter=merge_pinned_earnings_health_fields(
-            current_earnings_health if isinstance(current_earnings_health,dict) else None,
-            pinned_earnings_health,required_earnings_health)
-    except ValueError as exc:
-        raise SystemExit("Stage 5 FactSet earnings-health normalization failed: "+str(exc))
-    builder_earnings_health_adapter.update({
-        "source_path":str(stage1_fixture_path.relative_to(ROOT)),
-        "editorial_note_preserved":bool(editorial_earnings_note),
-        "reason":"Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot."
-    })
-    builder_fixture_doc["earnings_health"]=merged_earnings_health
-    if editorial_earnings_note:
-        builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
+    if not stage4_absent:
+        if not isinstance(current_earnings_health,dict):
+            editorial_earnings_note=str(current_earnings_health or "").strip()
+        stage1_fixture_path=run_dir/"stage1-fixture.json"
+        if not stage1_fixture_path.is_file():
+            raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
+        stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
+        pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
+        required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
+            "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation",
+            "mag7_eps_growth","other_493_eps_growth","source_url")
+        try:
+            merged_earnings_health,builder_earnings_health_adapter=merge_pinned_earnings_health_fields(
+                current_earnings_health if isinstance(current_earnings_health,dict) else None,
+                pinned_earnings_health,required_earnings_health)
+        except ValueError as exc:
+            raise SystemExit("Stage 5 FactSet earnings-health normalization failed: "+str(exc))
+        builder_earnings_health_adapter.update({
+            "source_path":str(stage1_fixture_path.relative_to(ROOT)),
+            "editorial_note_preserved":bool(editorial_earnings_note),
+            "reason":"Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot."
+        })
+        builder_fixture_doc["earnings_health"]=merged_earnings_health
+        if editorial_earnings_note:
+            builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
+    else:
+        # The downgraded preview is strictly market/calendar-only. The earnings
+        # health panel is hidden, so its optional FactSet snapshot cannot block delivery.
+        builder_fixture_doc["earnings_health"]={}
+        builder_fixture_doc.pop("earnings_health_note",None)
+        builder_earnings_health_adapter={
+            "status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "reason":"Stage 4 was absent at the 06:45 deadline; the earnings-health panel is suppressed in the market/calendar-only review."
+        }
     builder_key_levels_adapter={"status":"NOT_REQUIRED"}
     raw_key_levels=builder_fixture_doc.get("key_levels")
     if isinstance(raw_key_levels,list):
