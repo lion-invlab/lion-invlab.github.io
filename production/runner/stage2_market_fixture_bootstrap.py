@@ -449,8 +449,7 @@ def main():
         payload["bundle_sha256"]=hashlib.sha256(observation_path.read_bytes()).hexdigest()
         result=populate_fixture(source,payload)
     path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+    path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     summary=result.get("stage2_market_bootstrap",{})
     print(json.dumps({"output":str(path),"status":summary.get("status", "TASK_READY" if args.mode=="task" else None),"item_count":len(result.get("items", [])) if args.mode=="task" else 44,"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
 
