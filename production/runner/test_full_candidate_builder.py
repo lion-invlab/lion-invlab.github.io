@@ -237,7 +237,7 @@ absence_provenance_comment = next(
 )
 if not absence_provenance_comment:
     raise SystemExit("Stage 4 absence fixture: Builder provenance missing")
-absence_match = re.search(r"TAC_BUILD_PROVENANCE\\s+(\\{.*\\})", absence_provenance_comment, re.S)
+absence_match = re.search(r"TAC_BUILD_PROVENANCE\s+(\{.*\})", absence_provenance_comment, re.S)
 if not absence_match or json.loads(absence_match.group(1)).get("review_ready") is not True:
     raise SystemExit("Stage 4 absence fixture: valid downgraded candidate did not pass Builder readiness")
 outputs.append(str(absence_output.relative_to(ROOT)))
