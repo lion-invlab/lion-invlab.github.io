@@ -382,5 +382,8 @@
   },
   "governance_artifacts": [
     "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md"
-  ]
+  ],
+  "authoritative_work_rule": "production/WORK_RULE.md",
+  "rule_traceability_map": "production/WORK_RULE_RULE_MAP.md",
+  "chatgpt_task_card": "production/CHATGPT_TASK_CARD.md"
 }

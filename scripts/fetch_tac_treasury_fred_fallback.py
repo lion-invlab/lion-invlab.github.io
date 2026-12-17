@@ -75,7 +75,7 @@ def build_fragment(rows: dict[str, dict[str, float | None]], trading_date: date,
                 "instrument": instrument,
             },
             "fallback_used": True,
-            "fallback_reason": "U.S. Treasury primary daily par-yield feed unavailable or missing requested observation; FRED DGS fallback used per TAC_WORK_RULES.md.",
+            "fallback_reason": "U.S. Treasury primary daily par-yield feed unavailable or missing requested observation; FRED DGS fallback used per production/WORK_RULE.md.",
             "notes": notes,
         }
     return {

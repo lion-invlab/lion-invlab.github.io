@@ -1171,8 +1171,8 @@ def main():
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
-      "master_wr_blob_sha":git_blob("production/MASTER_WR.md"),
-      "qa_contract_blob_sha":git_blob("production/contracts/MOTHER_TEMPLATE_QA.md"),
+      "master_wr_blob_sha":git_blob("production/WORK_RULE.md"),
+      "qa_contract_blob_sha":git_blob("production/WORK_RULE.md"),
       "input_sha256":{p.name:sha(p) for p in (fixture,builder_fixture,audit,manifest,observations,stage2_handoff,stage2,stage2_summary,stage3,stage4)},
       "output":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
       "visual_report_sha256":sha(visual_report),"interaction_report_sha256":sha(interaction_json)

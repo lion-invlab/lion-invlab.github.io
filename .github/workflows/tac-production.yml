@@ -10,6 +10,9 @@ on:
     branches: [main]
     paths:
       - "production/MASTER_WR.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
+      - "production/CHATGPT_TASK_CARD.md"
       - "production/runner/**"
       - "production/stages/**"
       - "production/contracts/**"
@@ -24,6 +27,9 @@ on:
       # Push events validate Main code and contracts only; production delivery is one scheduled / recover workflow run.
       # Run-scoped Stage artifacts are consumed by the active capture and delivery jobs, not push triggers.
       - "production/MASTER_WR.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
+      - "production/CHATGPT_TASK_CARD.md"
       - "production/runner/**"
       - "production/stages/**"
       - "production/contracts/**"
@@ -772,7 +778,7 @@ jobs:
           stage2=json.loads((run/"stage2-market-snapshot-receipt.json").read_text())
           summary=json.loads((run/"stage2-run-summary.json").read_text())
           stage3=json.loads((run/"stage3-calendar-receipt.json").read_text())
-          wr_path=Path("production/stages/STAGE_4_NEWS_ANALYSIS.md")
+          wr_path=Path("production/WORK_RULE.md")
           wr_bytes=wr_path.read_bytes()
           wr_text=wr_bytes.decode("utf-8")
           receipt={"schema_version":"1.0","status":"AWAITING_EDITORIAL_INPUT",

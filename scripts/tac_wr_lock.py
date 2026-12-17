@@ -13,18 +13,19 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+WR_PATH = "production/WORK_RULE.md"
 VERSION_RE = re.compile(r"^版本：([0-9]+\.[0-9]+)", re.MULTILINE)
 
 
 def parse_wr_version(content: str) -> str:
     match = VERSION_RE.search(content)
     if not match:
-        raise ValueError("TAC_WORK_RULES.md has no valid leading version declaration")
+        raise ValueError("WORK_RULE.md has no valid leading version declaration")
     return match.group(1)
 
 
 def load_local_wr_version() -> str:
-    return parse_wr_version((ROOT / "TAC_WORK_RULES.md").read_text(encoding="utf-8"))
+    return parse_wr_version((ROOT / WR_PATH).read_text(encoding="utf-8"))
 
 
 def resolve_git_lock(ref: str) -> dict:
@@ -33,15 +34,16 @@ def resolve_git_lock(ref: str) -> dict:
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout.strip()
     content = subprocess.run(
-        ["git", "show", f"{ref}:TAC_WORK_RULES.md"],
+        ["git", "show", f"{ref}:{WR_PATH}"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout
     blob = subprocess.run(
-        ["git", "rev-parse", f"{ref}:TAC_WORK_RULES.md"],
+        ["git", "rev-parse", f"{ref}:{WR_PATH}"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout.strip()
     return {
         "schema_version": 1,
+        "wr_path": WR_PATH,
         "wr_version": parse_wr_version(content),
         "wr_commit_sha": commit,
         "wr_blob_sha": blob,
@@ -86,7 +88,7 @@ def main() -> int:
         print(f"WR_SOURCE_REF={lock['source_ref']}")
         return 0
     except Exception as exc:
-        print(f"FAIL: cannot resolve authoritative TAC_WORK_RULES.md: {exc}", file=sys.stderr)
+        print(f"FAIL: cannot resolve authoritative WORK_RULE.md: {exc}", file=sys.stderr)
         return 2
 
 

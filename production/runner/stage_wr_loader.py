@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load the complete Stage Work Rules before executing that Stage."""
+"""Load the single authoritative WORK_RULE before executing a Stage."""
 from __future__ import annotations
 import hashlib
 import subprocess
@@ -8,12 +8,12 @@ from governance_compatibility import verify_governance_compatibility
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE_WR_PATHS = {
-    "STAGE_1": "production/stages/STAGE_1_CONTEXT.md",
-    "STAGE_2": "production/stages/STAGE_2_MARKET.md",
-    "STAGE_3": "production/stages/STAGE_3_CALENDAR.md",
-    "STAGE_4": "production/stages/STAGE_4_NEWS_ANALYSIS.md",
-    "STAGE_5": "production/stages/STAGE_5_RENDER_QA.md",
-    "STAGE_6": "production/stages/STAGE_6_DELIVERY.md",
+    "STAGE_1": "production/WORK_RULE.md",
+    "STAGE_2": "production/WORK_RULE.md",
+    "STAGE_3": "production/WORK_RULE.md",
+    "STAGE_4": "production/WORK_RULE.md",
+    "STAGE_5": "production/WORK_RULE.md",
+    "STAGE_6": "production/WORK_RULE.md",
 }
 
 def _git_blob(ref: str, path: str) -> str:

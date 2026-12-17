@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = Path("母版專區/mother-template-manifest.json")
-RULES_PATH = Path("TAC_WORK_RULES.md")
+RULES_PATH = Path("production/WORK_RULE.md")
 
 # Independent trust anchor: the Manifest remains the sole registry, while these
 # pinned values prevent a silent simultaneous edit of the Manifest and masters.
@@ -116,7 +116,7 @@ def main() -> int:
         fail(f"manifest JSON 無法解析：{exc}")
 
     if not (ROOT / RULES_PATH).is_file():
-        fail("唯一正式規則檔不存在：TAC_WORK_RULES.md")
+        fail("唯一正式規則檔不存在：production/WORK_RULE.md")
 
     kind = "monday" if report_date.weekday() == 0 else "weekdays"
     template = manifest.get("templates", {}).get(kind)

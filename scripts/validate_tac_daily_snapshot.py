@@ -47,6 +47,7 @@ def validate_snapshot_wr_provenance(data: dict, allow_historical: bool) -> None:
     if missing:
         raise ValueError("snapshot WR provenance is incomplete: " + ", ".join(missing))
 
+    wr_path = meta.get("wr_path") or "TAC_WORK_RULES.md"  # legacy snapshots retain their original root WR path
     commit_sha = meta["wr_commit_sha"]
     blob_sha = meta["wr_blob_sha"]
     content_sha256 = meta["wr_content_sha256"]
@@ -70,11 +71,11 @@ def validate_snapshot_wr_provenance(data: dict, allow_historical: bool) -> None:
 
     try:
         committed_content = subprocess.run(
-            ["git", "show", f"{commit_sha}:TAC_WORK_RULES.md"],
+            ["git", "show", f"{commit_sha}:{wr_path}"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         ).stdout
         committed_blob = subprocess.run(
-            ["git", "rev-parse", f"{commit_sha}:TAC_WORK_RULES.md"],
+            ["git", "rev-parse", f"{commit_sha}:{wr_path}"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         ).stdout.strip()
     except subprocess.CalledProcessError as exc:
@@ -89,7 +90,7 @@ def validate_snapshot_wr_provenance(data: dict, allow_historical: bool) -> None:
             f"snapshot wr_version {meta['wr_version']} does not match recorded commit version {actual_version}"
         )
     if committed_blob != blob_sha:
-        raise ValueError("snapshot wr_blob_sha does not match TAC_WORK_RULES.md at wr_commit_sha")
+        raise ValueError("snapshot wr_blob_sha does not match the recorded WR path at wr_commit_sha")
     if actual_content_sha256 != content_sha256:
         raise ValueError("snapshot wr_content_sha256 does not match TAC_WORK_RULES.md at wr_commit_sha")
 
@@ -107,10 +108,12 @@ def sample_snapshot(schema):
             "generated_at": "2026-10-31T11:00:00+08:00",
             "timezone": "Asia/Taipei",
             "wr_version": lock["wr_version"],
+            "wr_path": lock.get("wr_path", "production/WORK_RULE.md"),
         },
     }
     if "wr_commit_sha" in lock:
         snapshot["meta"].update({
+            "wr_path": lock.get("wr_path", "production/WORK_RULE.md"),
             "wr_commit_sha": lock["wr_commit_sha"],
             "wr_blob_sha": lock["wr_blob_sha"],
             "wr_content_sha256": lock["wr_content_sha256"],

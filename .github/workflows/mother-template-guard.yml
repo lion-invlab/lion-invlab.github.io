@@ -6,6 +6,9 @@ on:
     paths:
       - "母版專區/**"
       - "TAC_WORK_RULES.md"
+      - "production/CHATGPT_TASK_CARD.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
       - "scripts/validate_mother_template.py"
       - ".github/workflows/mother-template-guard.yml"
   workflow_dispatch:
@@ -18,6 +21,9 @@ on:
     paths:
       - "母版專區/**"
       - "TAC_WORK_RULES.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
+      - "production/CHATGPT_TASK_CARD.md"
       - "scripts/validate_mother_template.py"
       - ".github/workflows/mother-template-guard.yml"
 

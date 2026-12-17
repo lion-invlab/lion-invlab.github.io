@@ -12,8 +12,8 @@ from earnings_judgment import render_status, consensus_evidence_label, apply_jud
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "production/config/mother-template-manifest.json"
-QA_CONTRACT = ROOT / "production/contracts/MOTHER_TEMPLATE_QA.md"
-ACTIVE_RULES = ROOT / "production/MASTER_WR.md"
+QA_CONTRACT = ROOT / "production/WORK_RULE.md"
+ACTIVE_RULES = ROOT / "production/WORK_RULE.md"
 CANDIDATE_RULES = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
 STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward."
 

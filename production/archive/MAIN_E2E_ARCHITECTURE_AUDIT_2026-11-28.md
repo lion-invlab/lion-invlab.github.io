@@ -1,3 +1,7 @@
+> 已作廢／歷史文件；Main 唯一權威規則見 `production/WORK_RULE.md`。本檔僅供歷史追溯，不得作為現行執行規則。
+
+---
+
 # TAC Main E2E Architecture — Read-only Audit (2026-11-28)
 
 ## 1. Scope and safety

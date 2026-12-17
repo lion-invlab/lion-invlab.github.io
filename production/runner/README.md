@@ -1,6 +1,6 @@
 # Main production runner
 
-This directory contains main-native Stage 1–6 execution modules ported from the approved SIM-1.4 technical baseline. Simulation remains read-only; production runtime checks out main only. See `PORT_MANIFEST.json` for source provenance and current readiness.
+This directory contains main-native Stage 1–6 execution modules ported from the approved SIM-1.4 technical baseline. Simulation remains read-only; production runtime checks out main only. Read `production/WORK_RULE.md` for the only operative rules. `PORT_MANIFEST.json` records technical source provenance and current readiness; it is not a rules source.
 
 ## Current main-native workflow
 

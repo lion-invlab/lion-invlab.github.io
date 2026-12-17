@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "production" / "runner"))
 from build_review_html import validate_political_scan
 MANIFEST_PATH = ROOT / "production/config/mother-template-manifest.json"
 BUILDER_PATH = ROOT / "production/runner/build_review_html.py"
-QA_CONTRACT_PATH = ROOT / "production/contracts/MOTHER_TEMPLATE_QA.md"
-ACTIVE_RULES_PATH = ROOT / "production/MASTER_WR.md"
+QA_CONTRACT_PATH = ROOT / "production/WORK_RULE.md"
+ACTIVE_RULES_PATH = ROOT / "production/WORK_RULE.md"
 CANDIDATE_RULES_PATH = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
 
 
@@ -140,8 +140,8 @@ def main():
     # Verify the exact rules and QA assets used by the immutable build commit.
     asset_specs = {
         "manifest": ("manifest_path", "manifest_blob_sha", "production/config/mother-template-manifest.json"),
-        "qa_contract": ("qa_contract_path", "qa_contract_blob_sha", "production/contracts/MOTHER_TEMPLATE_QA.md"),
-        "active_rules": ("active_rules_path", "active_rules_blob_sha", "production/MASTER_WR.md"),
+        "qa_contract": ("qa_contract_path", "qa_contract_blob_sha", "production/WORK_RULE.md"),
+        "active_rules": ("active_rules_path", "active_rules_blob_sha", "production/WORK_RULE.md"),
         "candidate_rules": ("candidate_rules_path", "candidate_rules_blob_sha", "production/reference/SIM-1.4_SOURCE_BASELINE.md"),
     }
     asset_bytes = {}

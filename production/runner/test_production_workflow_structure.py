@@ -6,6 +6,7 @@ workflow = Path(".github/workflows/tac-production.yml").read_text(encoding="utf-
 assert "  stage1-create-run:" in workflow
 assert "  stage2-and-stage3:" in workflow
 assert "  build-and-deliver:" in workflow
+assert "production/WORK_RULE.md" in workflow
 assert "options: [new, validate, recover, rerun, amend, continue]" in workflow
 assert "run_id:" in workflow
 assert "options: [STAGE_2, STAGE_4]" in workflow
