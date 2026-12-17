@@ -500,6 +500,62 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(item["source"]["verification_status"],"CLOSED")
         self.assertEqual(item["source"]["market_calendar_evidence"]["status"],"CLOSED")
 
+
+    def test_three_round_minimal_repair_simulation_unifies_all_errors(self):
+        from validate_chatgpt_web_observations import normalize_observation_enums
+        from run_stage2 import validate_fedwatch_observation
+        blank = blank_fixture(fixture())
+        task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
+        context = {"run_id":"TAC-2026-11-26-REPAIR-SIM","report_date":"2026-11-26","trading_date":"2026-11-25"}
+        fedwatch = {"target_meeting":"2026-12-16","current_target_range":"3.50%-3.75%",
+            "updated_at_tw":"2026-11-26 05:00","probabilities":[{"outcome":"hold","rate_range":"3.50%-3.75%","probability":100}],
+            "web_reader_ref":"fixture-ref","web_line_start":1,"web_line_end":5}
+        def valid_rows():
+            return [{"id":spec["id"],"close":"15" if spec["id"]=="risk:fear_greed" else "100.00",
+                "change_pct":"Fear" if spec["id"]=="risk:fear_greed" else "+0.50",
+                "row_date":"2026-11-25","row_text":"2026-11-25 | verified close row","source_url":spec["url"]}
+                for spec in task["items"]]
+        def submit(rows):
+            return normalize_minimal_bundle({"report_date":"2026-11-26","target_trading_date":"2026-11-25",
+                "observations_min":rows,"fedwatch_min":fedwatch},blank,task,context)
+        first = valid_rows()
+        first[0]["row_date"] = "2026-11-24"
+        first[1]["close"] = None
+        first[2]["quote_basis"] = "HISTORICAL_DAILY_CLOSE"
+        first[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
+        normalized1, errors1 = submit(first)
+        self.assertEqual({e["id"] for e in errors1}, {task["items"][0]["id"],task["items"][1]["id"],task["items"][2]["id"],task["items"][3]["id"]})
+        self.assertTrue(any("row_date" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("close 缺失" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("quote_basis" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("market_session_status" in msg for e in errors1 for msg in e["errors"]))
+        self.assertEqual(normalize_observation_enums({"market_session_status":"NON_SESSION_AFTER_US_CLOSE"})["market_session_status"],"NON_SESSION")
+        task["rejected_items"] = errors1
+        task["repair_round"] = 1
+        second = valid_rows()
+        second[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
+        normalized2, errors2 = submit(second)
+        self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
+        task["rejected_items"] = errors2
+        task["repair_round"] = 2
+        third = valid_rows()
+        normalized3, errors3 = submit(third)
+        self.assertEqual(errors3, [])
+        self.assertEqual(len(normalized3["observations"]),44)
+        self.assertTrue(all(row["captured_at_utc"] for row in normalized3["observations"]))
+        self.assertTrue(all(row["quote_basis"] in ("DATED_HISTORICAL_ROW","HISTORICAL_DAILY_CLOSE","PROVIDER_DAILY_SENTIMENT_READING") for row in normalized3["observations"]))
+        self.assertTrue(all(row["market_session_status"] in ("CLOSED","AS_OF_DATE") for row in normalized3["observations"]))
+        self.assertNotIn("observation_record_sha256", normalized3)
+        self.assertNotIn("stage2_wr_sha256", normalized3)
+        fw_payload = {"status":"VERIFIED","source_name":"Investing.com Fed Rate Monitor",
+            "source_url":"https://www.investing.com/central-banks/fed-rate-monitor","report_date":"2026-11-26",
+            "trading_date":"2026-11-25","captured_at_utc":"2026-11-26T05:00:00Z",
+            "target_meeting":"2026-12-16","current_target_range":"3.50%-3.75%","updated_at_tw":"2026-11-26 05:00",
+            "probabilities":fedwatch["probabilities"],"web_reader_ref":"fixture-ref","web_line_start":1,"web_line_end":5}
+        generated_receipt = validate_fedwatch_observation(fw_payload,context)
+        self.assertEqual(len(generated_receipt["observation_sha256"]),64)
+        self.assertEqual(task["repair_round"],2)
+
  # Regression: metals labels are parsed from the observed row text, including its row key.
  # 11/27 Main capture trigger after closure manifest alignment.
 if __name__=="__main__":
