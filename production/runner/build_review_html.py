@@ -1120,6 +1120,8 @@ nav.nav a{flex:none}
 .tacd-ticker{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #tac-theme-toggle{flex:none;margin-left:auto}
 .tacd-ticker+#tac-theme-toggle{margin-left:14px}
+html body main.wrap .tacd-dash article.bluf .title,
+html body main.wrap .tacd-dash #sentiment .title{font-size:26px!important;line-height:1.25!important}
 }
 """
 
