@@ -263,7 +263,7 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
     dependencies = {
         "STAGE_3": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}},
         "STAGE_4": {"STAGE_3": {"PASS"}},
-        "STAGE_5": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_4": {"PASS"}},
+        "STAGE_5": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_4": {"PASS", "SKIPPED"}},
         "STAGE_6": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_5": {"PASS", "DELIVERED_WITH_NOTES"}},
     }
     for downstream, requirements in dependencies.items():

@@ -25,6 +25,7 @@ from validate_chatgpt_web_observations import (  # noqa: E402
     validate_bundle,
 )
 from watchdog import decide  # noqa: E402
+from prepare_stage4_absence import prepare_stage4_absence  # noqa: E402
 
 TAIPEI = ZoneInfo("Asia/Taipei")
 
