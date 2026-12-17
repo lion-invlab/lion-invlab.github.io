@@ -132,6 +132,7 @@ class BootstrapTests(unittest.TestCase):
         rows[3]["close"] = "1,000.00"
         rows[3]["change_pct"] = "+0.50%"
         rows[3]["row_text"] = "  " + rows[3]["row_text"] + "  "
+        rows[4]["captured_at"] = "2000-01-01T00:00:00Z"
         rows[4]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
         rows[4]["quote_basis"] = "MODEL_AUTHORED_LEGACY_VALUE"
         rows[4]["observation_record_sha256"] = "model-must-not-author-this"
@@ -168,6 +169,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("market_session_status", normalized["observations_min"][4])
         self.assertNotIn("quote_basis", normalized["observations_min"][4])
         self.assertNotIn("observation_record_sha256", normalized["observations_min"][4])
+        self.assertEqual(set(normalized["observations_min"][4]), {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"})
+        self.assertNotEqual(normalized["observations_min"][4]["captured_at"], "2000-01-01T00:00:00Z")
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
         self.assertEqual(normalized["observations_min"][3]["row_date"], "2026-11-25")
