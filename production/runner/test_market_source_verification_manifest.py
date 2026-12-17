@@ -272,7 +272,7 @@ def main():
     assert close_price_manifest["verified_count"] == 44
     assert close_price_manifest["pending_count"] == 0
 
-    # One closed exchange plus 43 verified quotes is PARTIAL, never PASS.
+    # One closed exchange plus 43 verified quotes is fully accounted and PASS.
     partial_data = copy.deepcopy(closed_data)
     partial_data["global_markets"]["日經225"]["display"] = "-"
     partial_data["global_markets"]["日經225"]["change_display"] = "休市"
