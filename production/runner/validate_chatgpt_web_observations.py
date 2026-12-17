@@ -372,6 +372,22 @@ def normalize_fear_greed_backup_mapping(raw: dict, source: dict, method: str) ->
 
 
 
+def _normalize_minimal_row_date(value):
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return _date_cls.fromisoformat(text[:10]).isoformat()
+    except ValueError:
+        pass
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%Y/%m/%d", "%d %b %Y"):
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return text
+
+
 def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: dict):
     """Expand six model-authored fields plus a program-generated timestamp into internal evidence.
 
@@ -418,7 +434,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         if source_url not in allowed_urls:
             row_errors.append("source_url 不在核准主來源／備援白名單")
         target_date = str(task.get("target_trading_date") or "")
-        row_date = str(raw.get("row_date") or "").strip() or None
+        row_date = _normalize_minimal_row_date(raw.get("row_date"))
         is_move_backup = group == "risk" and name == "move" and source_url == TRADINGVIEW_MOVE_URL
         if row_date != target_date and not (is_move_backup and row_date is None):
             row_errors.append(f"row_date 必須等於 target_trading_date {target_date}")
@@ -427,17 +443,21 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         if close is None or str(close).strip() == "":
             row_errors.append("close 缺失")
         else:
-            try:
-                _decimal_value(close)
-            except Exception:
+            parsed_close = _decimal_value(close)
+            if parsed_close is None:
                 row_errors.append("close 不是有效數值")
+            else:
+                close = format(parsed_close, "f")
         if change is None or str(change).strip() == "":
             row_errors.append("change_pct 缺失")
-        elif not (group == "risk" and name == "fear_greed"):
-            try:
-                _decimal_value(change)
-            except Exception:
+        elif group == "risk" and name == "fear_greed":
+            change = str(change).strip()
+        else:
+            parsed_change = _decimal_value(change)
+            if parsed_change is None:
                 row_errors.append("change_pct 不是有效數值")
+            else:
+                change = format(parsed_change, "f")
         row_text = str(raw.get("row_text") or "").strip()
         if not row_text:
             row_errors.append("row_text 缺失")
