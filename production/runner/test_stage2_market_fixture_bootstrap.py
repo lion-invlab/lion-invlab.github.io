@@ -83,6 +83,13 @@ class BootstrapTests(unittest.TestCase):
                          {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertFalse(schema["properties"]["observations_min"]["items"]["additionalProperties"])
         self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["properties"])
+        fedwatch_schema = schema["properties"]["fedwatch_min"]
+        self.assertFalse(fedwatch_schema["additionalProperties"])
+        self.assertEqual(set(fedwatch_schema["properties"]), {
+            "target_meeting", "current_target_range", "updated_at_tw", "probabilities",
+            "web_reader_ref", "web_line_start", "web_line_end", "reason"
+        })
+        self.assertFalse(fedwatch_schema["properties"]["probabilities"]["items"]["additionalProperties"])
 
     def test_monday_task_deadline_uses_report_date_cutoff(self):
         data = fixture()
