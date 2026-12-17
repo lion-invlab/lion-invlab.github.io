@@ -1599,7 +1599,7 @@ dash.appendChild(L);dash.appendChild(R);
     'tac-global-panel-2':'歐洲','tac-assets-panel-0':'標普 11 大產業 ETF',
     'tac-assets-panel-1':'美國公債殖利率','tac-assets-panel-2':'匯率',
     'tac-assets-panel-3':'能源','tac-assets-panel-4':'貴金屬'};
-  $('#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel')
+  $$('#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel')
   .forEach(function(panel){
     var card=$('article.card',panel);if(!card)return;
     var rows=$$('.row, .sector-row',card);
