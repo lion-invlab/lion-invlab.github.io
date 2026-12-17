@@ -86,7 +86,7 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
                     errors.append({"item_id":str(ident),"errors":[f"{group} ID is not in the frozen candidate list"]}); continue
                 link=str(candidate.get("link") or "")
                 host=(urlparse(link).hostname or "").lower()
-                approved=("cnyes.com","investing.com","reuters.com","apnews.com","cnbc.com","wsj.com","ft.com","bbc.com","nytimes.com","theguardian.com","sec.gov","nyse.com","nasdaq.com","boj.or.jp","bankofengland.co.uk","statcan.gc.ca","meti.go.jp")
+                approved=("cnyes.com","investing.com","reuters.com","apnews.com","cnbc.com","wsj.com","ft.com","bbc.com","nytimes.com","theguardian.com","sec.gov","nyse.com","nasdaq.com","boj.or.jp","bankofengland.co.uk","statcan.gc.ca","meti.go.jp","marketscreener.com","riksbank.se")
                 publisher=str(candidate.get("source") or "").casefold()
                 official=(host.endswith(".gov") or host.endswith(".gov.cn") or host.endswith(".gov.uk") or host.endswith(".gov.tw") or host.endswith(".europa.eu") or host.endswith(".go.jp"))
                 company_ir=("investor relations" in publisher or "company ir" in publisher)
@@ -98,6 +98,16 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
                 errors.append({"item_id":group,"errors":[f"requires exactly {expected_count} candidate IDs"]})
         overlap=set(selected.get("focus_news",[])) & set(selected.get("headlines",[]))
         if overlap: errors.append({"item_id":"news_selection","errors":["same event selected in both sections: "+", ".join(sorted(overlap))]})
+        event_keys={}
+        for group in ("focus_news","headlines"):
+            for ident in selected.get(group,[]):
+                item=candidates[ident]
+                url=str(item.get("link") or "").split("#",1)[0].split("?",1)[0].rstrip("/").casefold()
+                title=" ".join(str(item.get("title") or "").casefold().split())
+                signature=url or title
+                if signature in event_keys:
+                    errors.append({"item_id":"news_selection","errors":[f"duplicate underlying event across {event_keys[signature]} and {group}: {ident}"]})
+                else: event_keys[signature]=group
         out["news_selection"]=selected
     earnings_rows=bundle.get("earnings",{}).get("current_week",[])+bundle.get("earnings",{}).get("previous_week",[])
     earnings_ids={str(x.get("id")) for x in earnings_rows if isinstance(x,dict) and x.get("id")}
