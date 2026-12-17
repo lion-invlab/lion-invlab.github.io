@@ -290,7 +290,7 @@ try {
       failures.push(`${v.name}: FedWatch must preserve the mother template's 2-card / 2-segment / 2-legend structure`);
     } else if (fedStructure.labels.some(x => !x) || fedStructure.values.some(x => !x)) {
       failures.push(`${v.name}: FedWatch card labels or probability values are empty`);
-    } else if (fedStructure.values.some(x => x.includes("待核實"))) {
+    } else if (fedStructure.values.some(x => /待確認|待核實/.test(x))) {
       const fullPanelText = await reportPage.locator("#fed").innerText().catch(() => "");
       if (!fedStructure.barHidden || !fullPanelText.includes("完整分布")) failures.push(`${v.name}: unsupported FedWatch scenarios must fail closed and preserve full distribution in the snapshot disclosure`);
     } else {
