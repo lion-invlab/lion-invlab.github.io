@@ -399,17 +399,21 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
     from zoneinfo import ZoneInfo
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
+    bundle_errors = []
     if bundle.get("report_date") != context.get("report_date"):
-        raise ValueError("minimal Observation report_date does not match Run")
+        bundle_errors.append("report_date 不符合本 Run")
     if bundle.get("target_trading_date") != context.get("trading_date"):
-        raise ValueError("minimal Observation target_trading_date does not match Run")
+        bundle_errors.append("target_trading_date 不符合本 Run")
     expected = {}
     for item in task.get("items") or []:
         expected[item["id"]] = item
     supplied = bundle.get("observations_min") or []
     by_id = {}
-    errors = []
+    errors = ([{"id":"<bundle>","errors":bundle_errors}] if bundle_errors else [])
     for row in supplied:
+        if not isinstance(row, dict):
+            errors.append({"id":"<invalid-row>","errors":["Observation 必須是物件"]})
+            continue
         row_id = str(row.get("id") or "").strip()
         if row_id not in expected:
             errors.append({"id": row_id or "<missing-id>", "errors": ["id 不在 task-stage2 白名單"]})
