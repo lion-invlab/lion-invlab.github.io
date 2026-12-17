@@ -226,11 +226,18 @@ try {
           // labeled follow-up slots, each with signal/confirmation/invalidation.
           const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
           if (absenceMode) {
-            const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
-            if (!text.includes("本日分析缺席：") || !text.includes("DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT")
-                || !text.includes("缺席原因") || headings.length !== 5
-                || headings.slice(1).some(x => x !== "分析缺席：")) {
-              invalid.push(item.id + ": Stage 4 absence core-observation slots do not all show the explicit absence marker");
+            if (!text.includes("本日分析缺席") || !text.includes("DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT")
+                || !text.includes("缺席原因")) {
+              invalid.push(item.id + ": Stage 4 absence core observation is missing the explicit marker/error reason");
+            }
+            if (isWeekdayTemplate) {
+              const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
+              if (!text.includes("本日分析缺席：") || headings.length !== 5
+                  || headings.slice(1).some(x => x !== "分析缺席：")) {
+                invalid.push(item.id + ": weekday Stage 4 absence slots do not all show the explicit absence marker");
+              }
+            } else if (!text.includes("交付說明")) {
+              invalid.push(item.id + ": Monday Stage 4 absence disclosure is missing its delivery-scope marker");
             }
           } else if (isWeekdayTemplate) {
             const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
