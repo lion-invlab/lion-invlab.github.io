@@ -545,7 +545,7 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
         "observation_record_hash_missing_count": observation_hash_missing_count,
         "raw_response_sha256_saved_count": raw_response_saved_count,
         "rows": rows,
-        "warning": f"本次來源欄位觀察：{verified_count} 項已核實、{closed_count} 項休市、{pending_count} 項待核實；其中 {screenshot_row_count} 項含使用者截圖欄位（{screenshot_field_count} 欄），{historical_page_only_row_count} 項完全由歷史頁核實；舊 Fixture 觀察紀錄不納入驗證。",
+        "warning": f"本次來源欄位觀察：{verified_count} 項已核實、{closed_count} 項休市、{pending_count} 項待確認；其中 {screenshot_row_count} 項含使用者截圖欄位（{screenshot_field_count} 欄），{historical_page_only_row_count} 項完全由歷史頁核實；舊 Fixture 觀察紀錄不納入驗證。",
     }
 
 
