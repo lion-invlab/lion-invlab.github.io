@@ -129,12 +129,10 @@ class AcceptStageSubmissionTests(unittest.TestCase):
     def test_stage4_corrected_submission_can_be_reaccepted_before_processing(self):
         mark_stage2_and_stage3_pass(self.run)
         artifact = self.run / "stage4-editorial-content.json"
-        payload = {"run_id": self.context["run_id"],
-                   "report_date": self.context["report_date"],
-                   "trading_date": self.context["trading_date"]}
+        payload = editorial_min_payload()
         put(artifact, payload)
         acceptor.accept_stage_submission(self.run, "STAGE_4")
-        payload["revision"] = 2
+        payload["summary"] += "修訂。"
         put(artifact, payload)
         result = acceptor.accept_stage_submission(self.run, "STAGE_4")
         state = json.loads((self.run / "run-state.json").read_text(encoding="utf-8"))
