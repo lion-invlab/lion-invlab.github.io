@@ -57,6 +57,8 @@ assert "needs['stage1-create-run'].outputs.run_dir" in stage2 or "needs.stage1-c
 assert "timeout-minutes: 120" in stage2  # 2026-12-16 repair: 75-min Stage 2 wait window
 assert "Wait for exact Run-scoped Stage 2 worker handoff" in stage2
 assert "task-stage2.json" in stage1
+assert 'git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json" "$RUN_DIR/task-stage2.json"' in stage1
+assert 'test "${#STAGED[@]}" -eq 6' in stage1
 assert "build_task_stage2" in Path("production/runner/create_run_fixture.py").read_text(encoding="utf-8")
 assert "stage2_status != 'DELIVERED_WITH_NOTES'" in stage2
 assert "DELIVERED_WITH_NOTES" in Path("production/runner/run_stage3.py").read_text(encoding="utf-8")
