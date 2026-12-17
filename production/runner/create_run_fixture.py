@@ -155,7 +155,7 @@ def write_run_files(output:Path,run_id:str,result:dict,repo_root:Path=ROOT)->dic
     working_fixture_path.write_text(fixture_text,encoding="utf-8")
     task = build_task_stage2(data, context["report_date"], context["trading_date"])
     task_path = output/"task-stage2.json"
-    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt={"status":"PASS","run_id":run_id,"report_date":context["report_date"],"trading_date":context["trading_date"],
              "fixture_path":rel(stage1_fixture_path),"working_fixture_path":rel(working_fixture_path),
              "fixture_sha256":sha256(stage1_fixture_path),"run_context_sha256":sha256(context_path),
@@ -209,7 +209,7 @@ def main():
         if not task_path.is_file():
             stage1_data=json.loads((output/"stage1-fixture.json").read_text(encoding="utf-8"))
             task=build_task_stage2(stage1_data,existing_context["report_date"],existing_context["trading_date"])
-            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         existing_receipt=json.loads((output/"stage1-receipt.json").read_text(encoding="utf-8"))
         print(json.dumps({**existing_receipt,"resume_existing_run":True,"run_state_version":existing_state["state_version"]},ensure_ascii=False,indent=2))
         return
