@@ -577,6 +577,11 @@ class BootstrapTests(unittest.TestCase):
         first[1]["close"] = None
         first[2]["quote_basis"] = "HISTORICAL_DAILY_CLOSE"  # legacy field must be rejected
         first[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"  # legacy enum field must be rejected
+        first[4]["source_url"] = "  " + first[4]["source_url"] + "  "
+        first[4]["row_date"] = "Nov 25, 2026"
+        first[4]["close"] = "1,000.00"
+        first[4]["change_pct"] = "+0.50%"
+        first[4]["row_text"] = "  " + first[4]["row_text"] + "  "
         normalized1, errors1 = submit(first)
         self.assertEqual({e["id"] for e in errors1}, {task["items"][0]["id"],task["items"][1]["id"],task["items"][2]["id"],task["items"][3]["id"]})
         self.assertTrue(any("row_date" in msg for e in errors1 for msg in e["errors"]))
@@ -585,6 +590,10 @@ class BootstrapTests(unittest.TestCase):
         self.assertTrue(any("market_session_status" in msg for e in errors1 for msg in e["errors"]))
         self.assertNotIn("market_session_status", normalized1["observations_min"][3])
         self.assertNotIn("quote_basis", normalized1["observations_min"][2])
+        self.assertEqual(normalized1["observations_min"][4]["source_url"], task["items"][4]["url"])
+        self.assertEqual(normalized1["observations_min"][4]["row_date"], "2026-11-25")
+        self.assertEqual(normalized1["observations_min"][4]["close"], "1000.00")
+        self.assertEqual(normalized1["observations_min"][4]["change_pct"], "0.50")
         self.assertEqual(normalize_observation_enums({"market_session_status":"NON_SESSION_AFTER_US_CLOSE"})["market_session_status"],"NON_SESSION")
         task["rejected_items"] = errors1
         task["repair_round"] = 1
