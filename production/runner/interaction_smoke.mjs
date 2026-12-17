@@ -242,6 +242,13 @@ try {
     detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
   }
   detailsTests.push(await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"));
+
+  // The desktop MUSE layout intentionally opens sector disclosures and hides
+  // their summaries in favor of a two-column heatmap. Test the original
+  // accordion interaction after the responsive layout tears down on mobile.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.locator(".tacd-dash").waitFor({ state: "detached", timeout: 5000 });
+  await page.locator("details.sector-collapse > summary").first().waitFor({ state: "visible", timeout: 5000 });
   detailsTests.push(await toggleDetails("details.sector-collapse"));
 
   let focusLinks = [];
