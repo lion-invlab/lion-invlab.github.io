@@ -4109,8 +4109,9 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
             "text": receipt_text,
         })
 
-    # Speed-read strip: only when every layer has a takeaway.
-    if structured_used and len(takeaways) == len(expected_keys):
+    # Speed-read strip: render the five authored Stage 4 quick-read sentences
+    # even when the five analysis layers remain in their mother-owned plain layout.
+    if len(takeaways) == len(expected_keys):
         strip = soup.new_tag("div", attrs={"class": "muse-speed"})
         strip_heading = soup.new_tag("h3")
         strip_heading.string = "⏱ 五句速讀"
@@ -4129,8 +4130,8 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         strip.append(note)
         title.insert_after(strip)
 
-    # Layout CSS: only when structured rendering was used for at least one layer.
-    if structured_used:
+    # Layout CSS is needed for either structured layer cards or the speed-read strip.
+    if structured_used or len(takeaways) == len(expected_keys):
         styles = soup.find_all("style")
         if not styles:
             raise ValueError("structured market analysis layout needs a <style> element to append to")
