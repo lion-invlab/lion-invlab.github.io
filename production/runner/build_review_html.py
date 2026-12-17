@@ -196,6 +196,17 @@ def populate_fedwatch_two_slots(fed, data):
     return None
 
 
+MUSE_FED_AGENDA_LAYOUT_CSS = """
+#fed .fc-fomc-weekly-event,
+html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:176px minmax(0,1fr)!important}
+@media(max-width:640px){
+  #fed .fc-fomc-weekly-event,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event{grid-template-columns:minmax(0,1fr)!important;row-gap:3px!important}
+  #fed .fc-fomc-weekly-event-date,
+  html body .fed-compact-preview .fed-live-panel.fed-live-fomc .fc-fomc .fc-fomc-weekly-event-date{white-space:normal!important}
+}
+"""
+
 def populate_fed_weekly_agenda(soup, data):
     """Fill only the pre-existing Fed agenda slots; never rebuild its outer DOM."""
     box = soup.select_one("#fed .fc-fomc-weekly-events")
@@ -267,7 +278,1968 @@ def populate_fed_weekly_agenda(soup, data):
     missing = [name for name in rendered_names if name and name not in rendered_text]
     if missing:
         raise ValueError("Fed weekly agenda omitted verified events: " + "; ".join(missing))
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("Fed weekly agenda layout fix needs a <style> element to append to")
+    if "MUSE_FED_AGENDA_LAYOUT_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_FED_AGENDA_LAYOUT_CSS */" + MUSE_FED_AGENDA_LAYOUT_CSS)
     return len(records)
+
+
+# Intraday sparkline shapes (user-approved 2026-12-16 layout): optional input
+# field "sparklines" = {group: {item_key: {"points": [...], "prev_close": n,
+# "invert": bool}}}, keyed exactly like the quote groups (global_markets /
+# sectors / bonds / fx / energy / metals). Shapes come from Yahoo Finance
+# delayed intraday series; closing values remain Investing.com. Sentiment
+# items (VIX / MOVE / fear-greed) never get a chart. Without the field no
+# charts render; the change-% outline box (below) still always shows.
+MUSE_SPARKLINE_CSS = """
+.row.spark-row{display:grid!important;grid-template-columns:minmax(130px,42%) 90px 1fr!important;grid-template-areas:"n s p" "n s c"!important;align-items:center;column-gap:18px!important}
+.row.spark-row>*:nth-child(1){grid-area:n}
+.row.spark-row>*:nth-child(2){grid-area:s;justify-self:start}
+.row.spark-row>*:nth-child(3){grid-area:p;text-align:right}
+.row.spark-row>*:nth-child(4){grid-area:c;text-align:right}
+.sector-row.spark-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 90px 1fr!important;align-items:center;column-gap:18px!important}
+.sector-row.spark-sector>*:last-child{justify-self:end}
+.spark{display:flex;align-items:center}
+@media(max-width:700px){
+  .row.spark-row{grid-template-columns:minmax(118px,40%) 60px 1fr!important;column-gap:14px!important}
+  .sector-row.spark-sector{grid-template-columns:auto minmax(100px,36%) 60px 1fr!important;column-gap:14px!important}
+  .spark svg{width:60px;height:24px}
+}
+@media(min-width:1024px){
+  body .row.spark-row{grid-template-columns:270px 320px 180px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .row.spark-row:hover{background:#faf7f5}
+  body .row.spark-row .spark svg{width:320px!important;height:46px!important}
+  body .sector-row.spark-sector{grid-template-columns:auto 250px 320px 140px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .sector-row.spark-sector:hover{background:#faf7f5}
+  body .sector-row.spark-sector .spark svg{width:320px!important;height:46px!important}
+}
+"""
+
+# 2026-12-17 owner decision: no sparkline footnote is rendered on the page.
+
+
+def _sparkline_svg(soup, entry, up):
+    points = [float(p) for p in entry.get("points", [])]
+    prev = entry.get("prev_close")
+    if len(points) < 2 or prev is None:
+        return None
+    prev = float(prev)
+    if entry.get("invert"):
+        points = [-p for p in points]
+        prev = -prev
+    if len(points) > 90:
+        step = len(points) // 90 + 1
+        points = points[::step]
+    width, height = 90, 28
+    low = min(min(points), prev)
+    high = max(max(points), prev)
+    span = (high - low) or 1
+    x = lambda i: 2 + i * (width - 4) / (len(points) - 1)
+    y = lambda v: 3 + (high - v) / span * (height - 6)
+    line = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(points))
+    color = "#d32f2f" if up else "#1a8f4a"
+    span_node = soup.new_tag("span")
+    span_node["class"] = ["spark"]
+    svg = soup.new_tag("svg", width=str(width), height=str(height),
+                       viewBox=f"0 0 {width} {height}")
+    svg["preserveAspectRatio"] = "none"
+    svg["aria-hidden"] = "true"
+    baseline = soup.new_tag("line", x1="0", x2=str(width),
+                            y1=f"{y(prev):.1f}", y2=f"{y(prev):.1f}",
+                            stroke="#bbb")
+    baseline["stroke-dasharray"] = "3 3"
+    polyline = soup.new_tag("polyline", points=line, fill="none",
+                            stroke=color)
+    polyline["stroke-width"] = "1.6"
+    svg.append(baseline)
+    svg.append(polyline)
+    span_node.append(svg)
+    return span_node
+
+
+def _row_is_up(row):
+    change = row.select("span.r")
+    node = change[-1] if change else None
+    classes = node.get("class", []) if node else []
+    if "up" in classes:
+        return True
+    if "down" in classes:
+        return False
+    text = node.get_text(strip=True) if node else ""
+    return not text.startswith(("-", "−", "－"))
+
+
+# Change-% outline box (user-approved 2026-12-16, decoupled from sparklines
+# the same day): the 41 quote rows always show the box, whether or not an
+# intraday shape was fetched. Sentiment items never get a box. This CSS is
+# injected before MUSE_SPARKLINE_CSS so sparkline rows override the column
+# layout while keeping the box on the change span itself.
+MUSE_PCT_BOX_CSS = """
+.row.pct-box-row{display:grid!important;grid-template-columns:minmax(130px,42%) 1fr!important;grid-template-areas:"n p" "n c"!important;align-items:center;column-gap:18px!important}
+.row.pct-box-row>*:nth-child(1){grid-area:n}
+.row.pct-box-row>*:nth-child(2){grid-area:p;text-align:right}
+.row.pct-box-row>*:nth-child(3){grid-area:c;text-align:right}
+.sector-row.pct-box-sector{display:grid!important;grid-template-columns:auto minmax(110px,38%) 1fr!important;align-items:center;column-gap:18px!important}
+.sector-row.pct-box-sector>*:last-child{justify-self:end}
+.row>span.r.pct-box,.sector-row>span.r.pct-box{justify-self:end;width:fit-content;max-width:fit-content;margin-left:auto;border:1.5px solid currentColor;border-radius:8px;padding:2px 8px;margin-top:3px;font-weight:600}
+.row>span.r.pct-box{font-size:0.82em}
+.sector-row>span.r.pct-box{font-size:1em}
+@media(max-width:700px){
+  .row.pct-box-row{grid-template-columns:minmax(118px,40%) 1fr!important;column-gap:14px!important}
+  .sector-row.pct-box-sector{grid-template-columns:auto minmax(100px,36%) 1fr!important;column-gap:14px!important}
+}
+"""
+
+PCT_BOX_CONTAINERS = ("#global-markets", "#bonds", "#fx",
+                      "#tac-assets-panel-3", "#tac-assets-panel-4")
+
+
+def apply_pct_boxes(soup):
+    """Always outline the change-% on the 41 quote rows (not sentiment)."""
+    boxed = 0
+    for selector in PCT_BOX_CONTAINERS:
+        container = soup.select_one(selector)
+        if container is None:
+            raise ValueError(f"pct-box container missing: {selector}")
+        for row in container.select(".row"):
+            changes = row.select("span.r")
+            if len(changes) < 2:
+                continue
+            row["class"] = list(row.get("class", [])) + ["pct-box-row"]
+            changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
+            boxed += 1
+    panel = soup.select_one("#tac-assets-panel-0")
+    if panel is None:
+        raise ValueError("pct-box sector panel missing")
+    for row in panel.select(".sector-row"):
+        changes = row.select("span.r")
+        if not changes:
+            continue
+        row["class"] = list(row.get("class", [])) + ["pct-box-sector"]
+        changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
+        boxed += 1
+    if boxed == 0:
+        raise ValueError("pct-box found no quote rows")
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("pct-box layout needs a <style> element to append to")
+    if "MUSE_PCT_BOX_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_PCT_BOX_CSS */" + MUSE_PCT_BOX_CSS)
+    return boxed
+
+
+def apply_sparklines(soup, data):
+    """Inject optional intraday sparkline shapes next to quote rows.
+
+    Runs after every value/link gate, so it cannot disturb verified quotes.
+    Returns the number of charts rendered; 0 when no sparklines supplied.
+    """
+    sparklines = data.get("sparklines")
+    if not sparklines:
+        return 0
+    if not isinstance(sparklines, dict):
+        raise ValueError("sparklines must be an object keyed by quote group")
+    containers = {
+        "global_markets": "#global-markets",
+        "bonds": "#bonds",
+        "fx": "#fx",
+        "energy": "#tac-assets-panel-3",
+        "metals": "#tac-assets-panel-4",
+    }
+    rendered = 0
+    for group, entries in sparklines.items():
+        if group.startswith("_"):
+            continue
+        if group == "sectors":
+            panel = soup.select_one("#tac-assets-panel-0")
+            if panel is None:
+                raise ValueError("sparkline sector panel missing")
+            for ticker, entry in entries.items():
+                rows = [r for r in panel.select(".sector-row")
+                        if re.search(rf"\b{re.escape(ticker)}\b",
+                                     r.get_text(" ", strip=True))]
+                if len(rows) != 1:
+                    raise ValueError(f"sparkline sector row {ticker!r} count={len(rows)}")
+                node = _sparkline_svg(soup, entry, _row_is_up(rows[0]))
+                if node is None:
+                    continue
+                rows[0]["class"] = list(rows[0].get("class", [])) + ["spark-sector"]
+                rows[0].select_one("span.r").insert_before(node)
+                rendered += 1
+            continue
+        if group not in containers:
+            raise ValueError(f"unknown sparkline group {group!r}")
+        container = soup.select_one(containers[group])
+        if container is None:
+            raise ValueError(f"sparkline container missing: {group}")
+        for label, entry in entries.items():
+            # Visible label may be the display_name (contract code moved to
+            # the source disclosure), e.g. 黃金期貨 GC renders as 黃金期貨.
+            record = data.get(group, {}).get(label, {})
+            candidates = [label, record.get("display_name")]
+            rows = []
+            for candidate in candidates:
+                if not candidate:
+                    continue
+                normalized = "".join(str(candidate).split())
+                rows = [r for r in container.select(".row")
+                        if normalized in "".join(r.get_text(" ", strip=True).split())]
+                if rows:
+                    break
+            if len(rows) != 1:
+                raise ValueError(f"sparkline row {group}/{label!r} count={len(rows)}")
+            node = _sparkline_svg(soup, entry, _row_is_up(rows[0]))
+            if node is None:
+                continue
+            rows[0]["class"] = list(rows[0].get("class", [])) + ["spark-row"]
+            rows[0].select_one("span.r").insert_before(node)
+            rendered += 1
+    if rendered == 0:
+        raise ValueError("sparklines supplied but no chart rendered; check item keys")
+    styles = soup.find_all("style")
+    if not styles:
+        raise ValueError("sparkline layout needs a <style> element to append to")
+    if "MUSE_SPARKLINE_CSS" not in str(styles[-1]):
+        styles[-1].append("\n/* MUSE_SPARKLINE_CSS */" + MUSE_SPARKLINE_CSS)
+    return rendered
+
+
+MUSE_DATED_TITLE_CSS = """
+<style id="tac-dated-title-fix">
+/* 帶日期區塊標題修正（2026-12-17）：日期縮小且不換行，
+   避免「今日觀察重點｜2026/12/17（四）」星期掉到下一行。 */
+.title .tac-title-date{font-size:.76em;white-space:nowrap}
+.today-focus-title{white-space:nowrap}
+</style>
+"""
+
+
+def apply_dated_title_fix(soup):
+    """Shrink dates inside section titles so the title stays on one line.
+
+    Owner decision 2026-12-17: in 今日觀察重點｜2026/12/17（四） the weekday
+    wrapped to a second line on phones because the date rendered at full
+    title size. Wrap any full date (with optional weekday) that sits
+    directly in a .title heading in .tac-title-date (0.76em, nowrap).
+    Dates already inside <small> (calendar / earnings-health titles) are
+    already small and nowrap, so they are left untouched.
+    """
+    if soup.find(id="tac-dated-title-fix") is not None:
+        return 0
+    date_pattern = re.compile(
+        r"20\d{2}[/-]\d{2}[/-]\d{2}(?:（[一二三四五六日]）)?"
+    )
+    wrapped = 0
+    for title in soup.select(".title"):
+        text_nodes = [
+            node for node in title.find_all(string=True)
+            if not any(parent.name == "small" for parent in node.parents
+                       if parent is not title)
+            and date_pattern.search(str(node))
+        ]
+        for node in text_nodes:
+            parts = date_pattern.split(str(node))
+            dates = date_pattern.findall(str(node))
+            replacement = []
+            for index, part in enumerate(parts):
+                if part:
+                    replacement.append(NavigableString(part))
+                if index < len(dates):
+                    span = soup.new_tag("span")
+                    span["class"] = ["tac-title-date"]
+                    span.string = dates[index]
+                    replacement.append(span)
+                    wrapped += 1
+            node.replace_with(*replacement)
+    if wrapped:
+        body = soup.body
+        if body is None:
+            raise ValueError("dated title fix needs a <body> element")
+        fragment = BeautifulSoup(MUSE_DATED_TITLE_CSS, "html.parser")
+        for node in list(fragment.contents):
+            body.append(node.extract())
+    return wrapped
+
+
+MUSE_NAV_POSITION_FIX = """
+<style id="tac-nav-position-fix">
+/* 置頂導覽定位修正（2026-12-17）：偏移依 .top 實際高度動態量測，
+   取代母版 tac-anchor-offset-fix 的寫死值（桌機 0／手機 48px，
+   漏算標題列，且未涵蓋 #overview 與 #sentiment）。 */
+:root{--tac-header-h:92px}
+/* 桌機置頂強化（2026-12-17）：.top 明確 sticky 覆寫，html/body 只用
+   overflow-x:clip（hidden 會建立捲動容器使 sticky 失效）。 */
+html,body{overflow-x:clip!important}
+.top{position:sticky!important;top:0!important;z-index:1000!important}
+main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
+</style>
+<script id="tac-nav-position-fix-js">
+(function(){
+  var top=document.querySelector('.top');
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  if(!top||!links.length)return;
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  var observer=null;
+  function setActive(id){
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+  }
+  function measure(){
+    var h=top.offsetHeight;
+    document.documentElement.style.setProperty('--tac-header-h',h+'px');
+    if(observer)observer.disconnect();
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(function(entries){
+        if(window.scrollY<50){if(targets.length)setActive(targets[0].id);return;}
+        entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+      },{rootMargin:'-'+(h+12)+'px 0px -60% 0px',threshold:0});
+      targets.forEach(function(t){observer.observe(t);});
+    }
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});
+  });
+  measure();
+  var timer=null;
+  window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(measure,120);});
+  function jumpToHash(){
+    if(!location.hash)return;
+    var el=document.getElementById(location.hash.slice(1));
+    if(el){measure();el.scrollIntoView();}
+  }
+  window.addEventListener('load',function(){measure();jumpToHash();});
+  window.addEventListener('hashchange',jumpToHash);
+})();
+</script>
+"""
+
+
+# Consistency unification (owner-approved 2026-12-17): desktop top nav
+# (incl. theme toggle) stays pinned, fund-countdown notice becomes a
+# bottom-right corner card instead of a centre modal covering the
+# dashboard, and the sidebar history date picker is prefilled with
+# today like every other page. Desktop-only (>=1200px); mobile layout
+# untouched. Static toolbar pages carry the matching navy sidebar.
+MUSE_UNIFY_FIX = """
+<style id="tac-unify-fix">
+@media (min-width:1200px){
+header.top{position:fixed!important;left:208px!important;right:0!important;top:0!important;z-index:1000!important}
+body{padding-top:var(--tac-fixed-header-h,0px)!important}
+#tac-side-tools .tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
+#tac-fund-notice{inset:auto!important;right:18px!important;bottom:18px!important;left:auto!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;display:block!important;z-index:100500}
+#tac-fund-notice[hidden]{display:none!important}
+#tac-fund-notice{right:14px!important;bottom:14px!important}
+#tac-fund-notice .tfn-dialog{width:min(300px,calc(100vw - 28px))!important;max-height:44dvh!important;border-radius:12px!important;box-shadow:0 10px 32px rgba(11,31,58,.28)!important;overflow:auto!important}
+/* Residual fix 2026-12-17: compact corner card, must not cover news text */
+#tac-fund-notice .tfn-head{padding:9px 12px!important}
+#tac-fund-notice .tfn-head h2{font-size:15px!important}
+#tac-fund-notice .tfn-x{padding:2px 9px!important;font-size:16px!important}
+#tac-fund-notice .tfn-body{padding:9px!important}
+#tac-fund-notice .tfn-card{padding:9px 10px!important;border-radius:10px!important}
+#tac-fund-notice .tfn-title{font-size:14px!important;margin-bottom:8px!important}
+#tac-fund-notice .tfn-subtitle{font-size:12px!important;margin-bottom:6px!important}
+#tac-fund-notice .tfn-list{gap:6px!important}
+#tac-fund-notice .tfn-item{grid-template-columns:10px 52px minmax(0,1fr) auto!important;gap:6px!important;padding:6px 8px!important;border-radius:8px!important}
+#tac-fund-notice .tfn-date{font-size:13px!important}
+#tac-fund-notice .tfn-name{font-size:12px!important}
+#tac-fund-notice .tfn-days{font-size:11px!important}
+#tac-fund-notice .tfn-foot{padding:8px 12px!important}
+#tac-fund-notice .tfn-ack{font-size:13px!important}
+#tac-fund-notice .tfn-ack input{width:17px!important;height:17px!important}
+}
+@media print{header.top{position:static!important}body{padding-top:0!important}}
+/* Toolbar buttons/scroll fix (owner report 2026-12-17 12:04): the navy
+   sidebar unification changed text colour but not the original white
+   .tac-side-link background (white buttons, unreadable), and the
+   permanent sidebar had no vertical scroll so the history picker was
+   clipped on short screens. Static toolbar pages carry the same rules. */
+@media (min-width:1100px){
+#tac-side-tools{height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin}
+#tac-side-tools>*{flex-shrink:0!important}
+#tac-side-tools a.tac-side-link{background:transparent!important;color:#d7e0ec!important}
+#tac-side-tools a.tac-side-link:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#tac-side-tools a.tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.06)!important}
+#tac-side-tools .tac-history-mini button{background:rgba(255,255,255,.14)!important;color:#fff!important}
+#tac-side-tools .tac-history-mini button.primary{background:#b8202f!important;color:#fff!important}
+}
+</style>
+<script id="tac-unify-fix-js">
+(function(){
+  var mq=window.matchMedia('(min-width:1200px)');
+  var header=document.querySelector('header.top');
+  function measure(){
+    if(!header||!mq.matches)return;
+    if(window.scrollY>140&&document.documentElement.style.getPropertyValue('--tac-fixed-header-h'))return;
+    var h=header.offsetHeight;
+    document.documentElement.style.setProperty('--tac-fixed-header-h',h+'px');
+    document.documentElement.style.setProperty('--tac-header-h',h+'px');
+  }
+  measure();
+  window.addEventListener('load',measure);
+  var t=null;
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(measure,120);});
+  var dateInput=document.getElementById('tacHistoryDate');
+  if(dateInput&&!dateInput.value){
+    var n=new Date();
+    dateInput.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  }
+  var notice=document.getElementById('tac-fund-notice');
+  if(notice&&mq.matches){
+    var key='tac-fund-notice-dismissed';
+    var today=new Date().toDateString();
+    var dismissed=false;
+    try{dismissed=window.localStorage.getItem(key)===today;}catch(e){}
+    document.addEventListener('DOMContentLoaded',function(){
+      document.body.style.overflow='';
+      if(dismissed)notice.hidden=true;
+    });
+    var remember=function(){try{window.localStorage.setItem(key,today);}catch(e){}};
+    var closeBtn=document.getElementById('tfn-close');
+    var ack=document.getElementById('tfn-ack');
+    if(closeBtn)closeBtn.addEventListener('click',remember);
+    if(ack)ack.addEventListener('change',function(){if(this.checked)remember();});
+  }
+})();
+</script>
+"""
+
+
+def apply_unify_consistency(soup):
+    """Pin desktop top nav, corner-card fund notice, prefill history date."""
+    # Toolbar links open in the same window (owner 2026-12-17): the
+    # mother template opens 專題報導 in a new window; strip target from
+    # every toolbar link so navigation stays in place.
+    aside = soup.select_one("#tac-side-tools")
+    if aside is not None:
+        for link in aside.select("a[target]"):
+            del link["target"]
+            if link.has_attr("rel"):
+                del link["rel"]
+    if soup.find(id="tac-unify-fix") is not None:
+        return False
+    body = soup.body
+    if body is None:
+        raise ValueError("unify consistency fix needs a <body> element")
+    fragment = BeautifulSoup(MUSE_UNIFY_FIX, "html.parser")
+    for node in list(fragment.contents):
+        body.append(node.extract())
+    return True
+
+
+def apply_toolbar_home_link(soup):
+    """Add 早報首頁 as the first toolbar item (owner decision 2026-12-17).
+
+    The mother template toolbar lists the tool pages but no way back to
+    the report homepage; copies of the toolbar on other pages inherit
+    the gap. Insert the home link right after the QUICK ACCESS caption
+    (relative href: the review lives under preview/main/, the homepage
+    and history copies are adjusted at publish time). Idempotent.
+    """
+    aside = soup.select_one("#tac-side-tools")
+    if aside is None:
+        return 0
+    # Toolbar unification (owner 2026-12-17): current-page highlight uses
+    # the canonical red active style shared by every page's toolbar, and
+    # the history date picker must not ship the mother template's stale
+    # hardcoded date (the page script defaults it to today when empty).
+    if soup.find(id="tac-toolbar-unify") is None and soup.body is not None:
+        style = soup.new_tag("style", id="tac-toolbar-unify")
+        style.string = (".tac-side-link.active{background:#b8202f!important;"
+                        "border-color:#b8202f!important;color:#fff!important}"
+                        ".tac-side-link.active .tac-side-icon{"
+                        "background:rgba(255,255,255,.22)!important}")
+        soup.body.append(style)
+    date_input = aside.select_one("#tacHistoryDate")
+    if date_input is not None and date_input.has_attr("value"):
+        del date_input["value"]
+    for link in aside.select("a.tac-side-link"):
+        if "早報首頁" in link.get_text():
+            classes = link.get("class") or []
+            if "active" not in classes:
+                link["class"] = classes + ["active"]
+                link["aria-current"] = "page"
+            return 0
+    caption = aside.select_one(".tac-side-caption")
+    if caption is None:
+        return 0
+    anchor = soup.new_tag("a")
+    anchor["class"] = ["tac-side-link", "active"]
+    anchor["aria-current"] = "page"
+    anchor["href"] = "../../index.html"
+    icon = soup.new_tag("span")
+    icon["class"] = ["tac-side-icon"]
+    icon.string = "📰"
+    label = soup.new_tag("span")
+    label.string = "早報首頁"
+    anchor.append(icon)
+    anchor.append(label)
+    caption.insert_after(anchor)
+    return 1
+
+
+def apply_nav_position_fix(soup):
+    """Sticky-nav anchor offset + scrollspy (owner decision 2026-12-17).
+
+    The mother template's tac-anchor-offset-fix hardcodes scroll-margin
+    0 (desktop) / 48px (mobile), which misses the title row of the sticky
+    .top header (real height ~92px desktop / ~110px mobile) and does not
+    cover #overview (the <main> itself) or #sentiment (an <article>), so
+    anchor jumps land with the section title hidden under the header.
+    There is also no scrollspy: the nav highlight is hardcoded to 總結.
+    This injects a dynamic measurement of .top into --tac-header-h, a
+    scroll-margin covering main[id]/section/article anchors, and an
+    IntersectionObserver scrollspy. Review and release pages differ in
+    header height (review badge), so the height must be measured, never
+    hardcoded.
+    """
+    if soup.find(id="tac-nav-position-fix") is not None:
+        return False
+    # #fed-watch alias (2026-12-17): the Fed section id is #fed, so external
+    # #fed-watch links landed nowhere. Insert an alias anchor at its top.
+    fed = soup.find(id="fed")
+    if fed is not None and soup.find(id="fed-watch") is None:
+        alias = soup.new_tag("span", id="fed-watch")
+        fed.insert(0, alias)
+    body = soup.body
+    if body is None:
+        raise ValueError("nav position fix needs a <body> element")
+    fragment = BeautifulSoup(MUSE_NAV_POSITION_FIX, "html.parser")
+    for node in list(fragment.contents):
+        body.append(node.extract())
+    return True
+
+
+
+# Desktop professional layout + light/dark themes (owner-approved
+# 2026-12-17: "兩版都做，加深淺切換鈕"). At >=1200px the page is
+# restructured in the browser into a decision dashboard (summary +
+# five-sentence read + watchlist | sentiment / FedWatch bar;
+# key-level ladder card removed 2026-12-17 by owner decision), two-column market tables with breadth lines, an 11-sector
+# heatmap, two-column news, deep-analysis TOC and three-column earnings
+# cards, in Microsoft JhengHei-first typography. Two colour themes
+# (light morning-report default, dark terminal) share the one layout;
+# the toggle persists the reader choice in localStorage. Below 1200px
+# nothing changes: the restructure is fully reversible on resize and
+# the dark stylesheet is media-scoped to desktop widths. Every added
+# component is derived from the rendered page data; missing data
+# (FedWatch pending, no key levels, holiday closes) skips that
+# component instead of inventing values.
+
+
+MUSE_DESKTOP_CSS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17) — >=1200px only, mobile untouched. Light theme variables; dark theme overrides in tac-desktop-dark-css. */
+@media (min-width:1200px){
+:root{--p-navy:#0b1f3a;--p-navy2:#132e52;--p-gold:#c9a227;--p-gold-d:#9a7b14;
+--p-ink:#17202b;--p-mut:#5b6b7c;--p-line:#dde3ea;--p-bg:#edf0f4;
+--p-up:#b03a2e;--p-down:#1a7f4b;--p-up-bg:#fbeeec;--p-down-bg:#e8f5ee;
+--p-sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--p-bg)!important;color:var(--p-ink)!important;font-family:var(--p-sans)!important}
+body *{font-family:var(--p-sans)!important}
+h1,h2{font-weight:800!important}
+h3,h4{font-weight:700!important}
+*{font-variant-numeric:tabular-nums}
+
+/* sidebar integrated into navy system */
+#tac-side-tools{background:var(--p-navy)!important;border-right:3px solid var(--p-gold)!important;color:#d7e0ec!important}
+#tac-side-tools *{color:#d7e0ec!important;border-color:rgba(255,255,255,.14)!important}
+#tac-side-tools a:hover,#tac-side-tools button:hover{background:rgba(255,255,255,.08)!important}
+
+/* masthead */
+header.top{background:linear-gradient(180deg,#0d2444,var(--p-navy))!important;color:#fff!important;
+border-bottom:3px solid var(--p-gold)!important;box-shadow:0 2px 14px rgba(11,31,58,.25)!important;z-index:50!important}
+.topin{max-width:1440px!important;margin:auto!important;padding:16px 32px 4px!important;
+display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:24px!important;
+transition:all .25s ease;overflow:hidden}
+.logo{font-family:var(--p-sans)!important;font-size:27px!important;font-weight:800!important;letter-spacing:.01em;color:#fff!important;white-space:nowrap}
+.logo i{color:var(--p-gold)!important;font-style:normal!important}
+.logo .report-date{font-size:16px!important;color:#b9c6d8!important;font-weight:400}
+.status{font-size:12px!important;color:#9fb0c6!important;text-align:right!important;line-height:1.6!important}
+.tacd-meta{display:flex;gap:8px;flex-wrap:wrap;padding:8px 32px 10px;max-width:1440px;margin:auto;transition:all .25s ease;overflow:hidden}
+.tacd-meta span{font-size:11.5px;letter-spacing:.06em;color:#d7e0ec;border:1px solid rgba(255,255,255,.28);
+border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tacd-meta span b{color:var(--p-gold);font-weight:600}
+body.tacd-scrolled .topin,body.tacd-scrolled .tacd-meta{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0}
+nav.nav{max-width:1440px!important;margin:auto!important;padding:0 32px!important;gap:2px!important;
+border-top:1px solid rgba(255,255,255,.14)!important;align-items:center!important;overflow:visible!important}
+nav.nav a{color:#c8d4e4!important;font-size:13px!important;padding:10px 9px!important;border-bottom:2px solid transparent!important;
+background:transparent!important;border-radius:0!important;text-decoration:none!important;white-space:nowrap}
+nav.nav a:hover{color:#fff!important}
+nav.nav a.active{color:#fff!important;border-bottom-color:var(--p-gold)!important;font-weight:700!important}
+.tacd-ticker{margin-left:auto;font-size:12px;color:#9fb0c6;white-space:nowrap;padding-left:18px}
+.tacd-ticker b{color:#e8eef6;font-weight:600}
+.tacd-ticker .u{color:#ff9a8a}.tacd-ticker .d{color:#6fd598}
+.tacd-ticker i{font-style:normal;color:rgba(255,255,255,.25);margin:0 8px}
+
+/* layout */
+main.wrap{max-width:1440px!important;margin:auto!important;padding:24px 32px 52px!important}
+main.wrap>section,main.wrap>article{margin-bottom:22px!important}
+.card{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px!important;
+box-shadow:0 1px 3px rgba(11,31,58,.05)!important;padding:22px 26px!important}
+section[id],article[id]{scroll-margin-top:64px}
+.tacd-eyebrow{font-size:11px!important;font-weight:700!important;letter-spacing:.22em!important;color:#a8841a!important;margin:0 0 4px;text-transform:uppercase}
+h2,.tac-section-heading h2{font-family:var(--p-sans)!important;font-size:23px!important;font-weight:800!important;color:var(--p-navy)!important;
+letter-spacing:.01em;margin:0 0 14px!important}
+.title{font-size:12px!important;font-weight:700!important;letter-spacing:.18em!important;color:var(--p-gold-d)!important;margin-bottom:10px!important}
+
+/* dashboard */
+.tacd-dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(350px,1fr);gap:20px;align-items:start;margin-bottom:22px}
+.tacd-dash-l,.tacd-dash-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.tacd-dash .card{margin:0!important}
+article.bluf{border-top:4px solid var(--p-navy)!important}
+article.bluf h1{font-family:var(--p-sans)!important;font-size:34px!important;font-weight:800!important;line-height:1.35!important;
+color:var(--p-navy)!important;margin:2px 0 14px!important;letter-spacing:0}
+article.bluf p{font-size:16px!important;line-height:1.9!important;color:#26313f!important;margin:0!important}
+article.bluf p b{display:inline-block;background:#eef2f8;color:var(--p-navy);font-size:13px;
+padding:1px 9px;border-radius:3px;margin-right:4px;letter-spacing:.08em}
+.muse-speed{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px;padding:20px 26px;
+box-shadow:0 1px 3px rgba(11,31,58,.05)}
+.muse-speed h3{font-family:var(--p-sans)!important;font-size:18px!important;font-weight:700!important;letter-spacing:.01em;color:var(--p-navy)!important;margin:0 0 8px!important}
+.muse-speed ol{list-style:none!important;counter-reset:sp;margin:0!important;padding:0!important}
+.muse-speed li{counter-increment:sp;position:relative;padding:9px 0 9px 40px!important;
+border-bottom:1px solid #edf0f4;font-size:15px!important;line-height:1.65!important}
+.muse-speed li:last-child{border-bottom:0}
+.muse-speed li::before{content:counter(sp);position:absolute;left:0;top:9px;width:26px;height:26px;
+border-radius:50%;background:var(--p-navy);color:var(--p-gold);font-size:13px;font-weight:700;
+display:flex;align-items:center;justify-content:center}
+.muse-speed li b{color:var(--p-navy)}
+.muse-speed-note{font-size:12.5px!important;color:var(--p-mut)!important;margin:10px 0 0!important}
+.tacd-watch p{font-size:14.5px;line-height:1.85;color:#26313f;margin:0}
+.tacd-watch a{font-size:13px;color:var(--p-navy2);font-weight:600;text-decoration:none}
+.tacd-watch a:hover{text-decoration:underline}
+
+/* sentiment rail */
+#sentiment{padding:20px 22px!important}
+#sentiment .title{color:var(--p-gold-d)!important}
+#sentiment .sent{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px 18px!important}
+#sentiment .sbox{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important;
+padding:14px 16px!important;box-shadow:none!important}
+#sentiment .sbox .label,#sentiment .fg6-title{font-size:13px!important;color:var(--p-mut)!important;letter-spacing:.05em}
+#sentiment .sbox strong{font-size:30px!important;color:var(--p-navy)!important;line-height:1.2!important}
+#sentiment .sbox .down{color:var(--p-down)!important;font-weight:700}
+#sentiment .sbox .up{color:var(--p-up)!important;font-weight:700}
+#sentiment .cnn-fg-preview{grid-column:1/-1}
+#sentiment .sbox:last-child{grid-column:1/-1}
+#sentiment a{color:var(--p-navy2)!important;text-decoration:none!important}
+#sentiment a:hover{text-decoration:underline!important}
+
+html body main.wrap #sentiment.card{background:#fff!important;background-image:none!important;color:var(--p-ink)!important;border:1px solid var(--p-line)!important}
+html body main.wrap #sentiment.card .sent>.sbox,html body main.wrap #sentiment.card .sent>section.sbox{background:#f7f9fc!important;background-image:none!important;border:1px solid var(--p-line)!important;color:var(--p-ink)!important;box-shadow:none!important}
+body #sentiment .sbox .label,body #sentiment .fg6-title,body #sentiment .fg6-labels{color:var(--p-mut)!important}
+body #sentiment .sbox strong,body #sentiment .fg6-score-main{color:var(--p-navy)!important}
+body #sentiment .fg6-outof{color:var(--p-mut)!important}
+html body #sentiment .sent>.sbox:last-child{display:block!important;flex-direction:column!important}
+body #sentiment .sbox:last-child>div{width:auto!important;max-width:none!important}
+#tac-side-tools input{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+/* fedwatch card */
+.tacd-fed .tacd-fed-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:12px 0 8px}
+.tacd-fed .tacd-fed-bar div{display:flex;align-items:center;justify-content:center;color:#fff;
+font-size:13px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;
+padding:0 4px;box-sizing:border-box}
+.tacd-fed .hike{background:var(--p-up)}.tacd-fed .hold{background:#7d8ea3}
+.tacd-fed .tacd-fed-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--p-mut)}
+.tacd-fed .tacd-fed-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
+
+/* market tables */
+#global-markets,#industry-bonds-fx-commodities{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#global-markets .tac-tab-nav,#industry-bonds-fx-commodities .tac-tab-nav{display:none!important}
+#global-markets .tac-tab-panel,#industry-bonds-fx-commodities .tac-tab-panel{display:block!important}
+.tacd-mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.tacd-mkt-grid>.tac-tab-panel{min-width:0}
+.tacd-mkt-grid article.card{padding:18px 22px 12px!important;margin:0!important}
+.tacd-panel-title{font-family:var(--p-sans);font-size:18px;font-weight:700;letter-spacing:.01em;color:var(--p-navy);
+display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.tacd-panel-title small{font-family:var(--p-sans);font-size:11.5px;color:var(--p-mut);font-weight:400;letter-spacing:.04em}
+.tacd-breadth{font-size:12.5px;color:var(--p-mut);padding:6px 0 2px}
+.tacd-breadth .u{color:var(--p-up);font-weight:700}.tacd-breadth .d{color:var(--p-down);font-weight:700}
+.tab-panel-meta{font-size:11.5px!important;color:#8a97a8!important;padding:0 0 8px!important;text-align:left!important}
+.tacd-thead{display:grid;grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px;padding-left:10px;padding-right:10px;gap:10px;
+font-size:11px;letter-spacing:.14em;color:#8a97a8;padding:8px 10px 7px;
+border-bottom:2px solid var(--p-navy);text-transform:uppercase}
+.tacd-thead span:nth-child(3),.tacd-thead span:nth-child(4){text-align:right}
+html body .tacd-mkt-grid .row,html body .tacd-mkt-grid .sector-row{display:grid!important;
+grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important;grid-template-areas:none!important;grid-template-rows:auto!important;
+gap:10px!important;align-items:center!important;padding:7px 10px!important;
+border-bottom:1px solid #edf0f4!important;background:transparent!important;border-radius:0!important}
+.row:hover,.sector-row:hover{background:#f4f7fb!important}
+html body .tacd-mkt-grid .row>*,html body .tacd-mkt-grid .sector-row>*{grid-area:auto!important}
+.row b,.sector-label b{font-size:14px!important;font-weight:600!important}
+.row a,.sector-row a{color:var(--p-navy2)!important;text-decoration:none!important}
+.row a:hover,.sector-row a:hover{text-decoration:underline!important}
+html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{display:block!important;width:118px!important;max-width:118px!important;overflow:hidden!important}
+html body .tacd-mkt-grid .row .spark svg,html body .tacd-mkt-grid .sector-row .spark svg{width:118px!important;max-width:118px!important;height:30px!important;display:block!important}
+.row .r{font-size:15px!important;font-weight:600!important;color:var(--p-ink)!important;text-align:right!important}
+.pct-box{display:inline-block!important;justify-self:end;text-align:center!important;min-width:72px;
+padding:3px 0!important;border-radius:999px!important;border:0!important;font-size:13.5px!important;font-weight:700!important}
+.pct-box.up{background:var(--p-up-bg)!important;color:var(--p-up)!important}
+.pct-box.down{background:var(--p-down-bg)!important;color:var(--p-down)!important}
+.sector-row .rank{display:none!important}
+.sector-label small{display:block;font-size:11px;color:#8a97a8}
+.sector-row{grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important}
+.sector-row .r,.sector-row .pct-box-sector{grid-column:4}
+details.sector-collapse>summary{display:none!important}
+.sector-list{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px}
+
+/* heatmap */
+.tacd-heat{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
+.tacd-heat a{display:flex;flex-direction:column;justify-content:center;gap:1px;height:76px;
+padding:10px 12px;border-radius:5px;text-decoration:none!important}
+.tacd-heat .hn{font-size:13.5px;font-weight:700}
+.tacd-heat .ht{font-size:10.5px;letter-spacing:.12em;opacity:.75}
+.tacd-heat .hp{font-size:19px;font-weight:800;line-height:1.15}
+.tacd-heat-note{font-size:11.5px;color:#8a97a8;margin:-8px 0 12px}
+
+/* news */
+#news-scan{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#news-scan .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px;overflow:visible!important}
+#news-scan .tac-tab-nav label{font-size:13.5px;padding:7px 16px;border:1px solid var(--p-line);
+border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer;transform:none!important}
+#news-scan article.card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;padding:8px 30px 18px!important}
+#news-scan .newsitem{min-width:0;overflow-wrap:break-word}
+#news-scan .tab-panel-meta{grid-column:1/-1;padding-top:14px!important}
+.newsitem{padding:18px 0 14px!important;border-bottom:1px solid #edf0f4!important;background:transparent!important}
+.newsitem.tacd-news-first{grid-column:1/-1}
+.newsitem h3{font-family:var(--p-sans)!important;font-size:16.5px!important;font-weight:700!important;line-height:1.5!important;letter-spacing:.01em;
+color:var(--p-navy)!important;margin:0 0 8px!important}
+.newsitem.tacd-news-first h3{font-size:23px!important;font-weight:800!important}
+.newsitem p{font-size:14px!important;line-height:1.8!important;color:#3a4656!important;margin:0 0 10px!important}
+.newsitem.tacd-news-first p{font-size:15px!important;max-width:920px}
+.newsmeta,.newsmeta a{font-size:12px!important;color:#8a97a8!important;text-decoration:none!important}
+.newsmeta a:hover{text-decoration:underline!important}
+
+/* deep analysis */
+#market-analysis{padding:24px 30px!important}
+.tacd-analysis-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:38px;align-items:start}
+.tacd-toc{position:sticky;top:70px;border-left:2px solid var(--p-line);padding-left:0}
+.tacd-toc button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+font-family:var(--p-sans);font-size:13.5px;line-height:1.55;color:var(--p-mut);
+padding:9px 0 9px 16px;margin-left:-2px;border-left:2px solid transparent}
+.tacd-toc button:hover{color:var(--p-navy)}
+.tacd-toc button.on{color:var(--p-navy);font-weight:700;border-left-color:var(--p-gold)}
+.tacd-analysis-body{max-width:820px}
+details.muse-layer{border:0!important;border-bottom:1px solid var(--p-line)!important;border-radius:0!important;
+background:transparent!important;padding:4px 0!important}
+details.muse-layer summary{cursor:pointer;padding:14px 2px!important;list-style:none}
+details.muse-layer summary::-webkit-details-marker{display:none}
+.muse-t{font-family:var(--p-sans)!important;font-size:18.5px!important;font-weight:700!important;color:var(--p-navy)!important}
+.muse-take{display:block;font-size:13.5px!important;color:var(--p-mut)!important;margin-top:3px}
+.muse-body{max-width:720px;padding:2px 2px 18px!important}
+.muse-body h4{font-size:12px!important;letter-spacing:.18em!important;color:var(--p-gold-d)!important;margin:16px 0 8px!important}
+.muse-event{border-left:3px solid var(--p-gold)!important;background:#f7f9fc!important;
+border-radius:0 5px 5px 0;padding:11px 16px!important;margin-bottom:9px!important}
+.muse-event b{font-size:14.5px;color:var(--p-navy)}
+.muse-event p{font-size:14px!important;line-height:1.8!important;color:#3a4656!important;margin:4px 0 0!important}
+
+/* calendar / earnings / fed / view */
+#calendar,#earnings,#fed,#view{padding:24px 30px!important}
+#calendar .tac-tab-nav,#earnings .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px}
+#calendar .tac-tab-nav label,#earnings .tac-tab-nav label{font-size:13.5px;padding:7px 16px;
+border:1px solid var(--p-line);border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer}
+.econ-event{border-bottom:1px solid #edf0f4!important;padding:10px 8px!important;background:transparent!important}
+.econ-event:hover{background:#f4f7fb!important}
+.econ-name{font-size:14.5px!important;font-weight:600!important;color:var(--p-navy)!important}
+.econ-date,.econ-time,.econ-country{font-size:12.5px!important;color:var(--p-mut)!important}
+.earnings-results-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
+.earnings-actual-card{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important;padding:16px 18px!important}
+.tacd-acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.earnings-accordion{background:#fff!important;border:1px solid var(--p-line)!important;border-radius:6px!important}
+.earnings-company-name{font-family:var(--p-sans)!important;font-weight:700!important;letter-spacing:.01em;color:var(--p-navy)!important}
+#fed .fed-live-panel{background:#f7f9fc!important;border:1px solid var(--p-line)!important;border-radius:6px!important}
+#view .focus-panel{font-size:15px;line-height:1.85}
+footer.footer{background:var(--p-navy)!important;color:#9fb0c6!important;font-size:12px!important;
+padding:20px 32px!important}
+}
+@media print{
+header.top nav,#tac-side-tools,#tac-fund-notice,.tacd-toc{display:none!important}
+body{background:#fff!important}
+.card{box-shadow:none!important;border:0!important}
+main.wrap{max-width:none!important}
+}
+
+@media (min-width:1200px){
+html body .tacd-mkt-grid .sector-row{border:0!important;border-bottom:1px solid #edf0f4!important;margin:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+html body .tacd-mkt-grid .sector-list{gap:0 36px!important}
+.tacd-ticker{font-size:11.5px}
+}
+@media (min-width:1200px){
+html body main.wrap #sentiment.card .sent .sbox .label,
+html body main.wrap #sentiment.card .sent .sbox .label-en,
+html body main.wrap #sentiment.card .sent .sbox .label-zh,
+html body main.wrap #sentiment.card .sent .fg6-title,
+html body main.wrap #sentiment.card .sent .fg6-title a{color:var(--p-mut)!important}
+html body main.wrap #sentiment.card .sent .fg6-score-main{color:var(--p-navy)!important}
+html body main.wrap #sentiment.card .sent .sbox:last-child div{color:#26313f!important}
+html body main.wrap #sentiment.card .sent .sbox .source,
+html body main.wrap #sentiment.card .sent .sbox summary{color:var(--p-mut)!important}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important}
+#tac-side-tools .tac-history-mini input{background:#fff!important;color:#17202b!important}
+}
+@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk3{display:none}}
+@media (min-width:1200px){
+}
+@media (min-width:1200px){
+html body main.wrap #calendar h2,html body main.wrap #earnings h2{color:var(--p-navy)!important}
+.tacd-econ-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+body .tacd-econ-grid .econ-event{margin:0!important;border:1px solid var(--p-line)!important;border-radius:6px!important;padding:14px 18px!important;background:#fbfcfe!important}
+}
+@media (min-width:1200px){
+html body main.wrap #calendar .econ-event-list{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 18px}
+html body main.wrap #calendar .econ-event{margin:0!important}
+html body main.wrap #calendar .card>.title,html body main.wrap #earnings .card>.title{
+font-family:var(--p-sans)!important;font-size:23px!important;font-weight:800!important;letter-spacing:.01em!important;color:var(--p-navy)!important}
+html body main.wrap #calendar .card>.title small,html body main.wrap #earnings .card>.title small{
+font-family:var(--p-sans)!important;font-size:12px!important;color:var(--p-mut)!important;letter-spacing:.05em!important}
+}
+@media (min-width:1200px){
+html body .tacd-mkt-grid .row .pct-box,html body .tacd-mkt-grid .sector-row .pct-box{grid-column:4!important;grid-row:1!important}
+html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{grid-column:2!important;grid-row:1!important}
+}
+
+@media (min-width:1200px){
+/* theme toggle (desktop only) */
+#tac-theme-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding:5px 13px;
+border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#d7e0ec;
+font-family:var(--p-sans);font-size:12.5px;font-weight:700;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+#tac-theme-toggle:hover{border-color:var(--p-gold);color:#fff}
+article.bluf .title{color:var(--p-up)!important}
+#news-scan .tac-tab-nav label.tacd-tab-on,#calendar .tac-tab-nav label.tacd-tab-on,
+#earnings .tac-tab-nav label.tacd-tab-on{background:var(--p-navy)!important;color:#fff!important;border-color:var(--p-navy)!important}
+.tacd-fed .seg-cut{background:#2b6f9e}
+.tacd-fed .seg-hold{background:#7d8ea3}
+.tacd-fed .seg-hike{background:var(--p-up)}
+}
+@media (max-width:1199px){#tac-theme-toggle{display:none!important}}
+@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk2{display:none}}
+@media (min-width:1200px) and (max-width:1319px){.tacd-ticker{display:none}}
+@media (min-width:1200px) and (max-width:1499px){nav.nav a{padding:10px 7px!important}}
+@media print{#tac-theme-toggle{display:none!important}}
+@media (min-width:1200px){
+.tacd-fed-meet{font-size:18px;font-weight:700;color:var(--p-navy)}
+}
+@media (min-width:1200px){
+nav.nav{display:flex!important}
+nav.nav a{flex:none}
+.tacd-ticker{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tac-theme-toggle{flex:none;margin-left:auto}
+.tacd-ticker+#tac-theme-toggle{margin-left:14px}
+}
+"""
+
+MUSE_DESKTOP_DARK_CSS = r"""/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1200px only. */
+@media (min-width:1200px){
+:root{
+--p-panel:#121b2a;--p-panel2:#0e1624;--p-panel3:#18263c;
+--p-navy:#e6edf7;            /* headings / strong text on dark */
+--p-navy2:#a9c6ea;           /* links */
+--p-gold:#d9b84a;--p-gold-d:#d9b84a;
+--p-ink:#dbe5f2;--p-mut:#93a7c2;--p-line:#22314a;--p-bg:#0a0f1a;
+--p-up:#ff7a6b;--p-down:#35c98a;
+--p-up-bg:rgba(255,96,80,.15);--p-down-bg:rgba(53,201,138,.14);
+}
+html{background:#0a0f1a}
+body{background:radial-gradient(1200px 600px at 70% -10%,#101c30 0%,var(--p-bg) 55%)!important;color:var(--p-ink)!important}
+::selection{background:rgba(217,184,74,.35);color:#fff}
+
+/* sidebar + masthead merge into terminal chrome */
+#tac-side-tools{background:#0c1322!important;border-right:2px solid var(--p-gold)!important}
+header.top{background:linear-gradient(180deg,#0f1c31,#0a1220)!important;
+border-bottom:2px solid var(--p-gold)!important;box-shadow:0 4px 22px rgba(0,0,0,.55)!important}
+.tacd-ticker .u{color:#ff8f80}.tacd-ticker .d{color:#4ade9e}
+#tac-side-tools input,#tac-side-tools .tac-history-mini input{background:#16233a!important;color:#e6edf7!important;
+border:1px solid #2b3d5c!important;color-scheme:dark}
+#tac-side-tools .tac-history-mini{background:rgba(255,255,255,.04)!important;border:1px solid #22314a!important}
+
+/* panels */
+.card{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;
+box-shadow:0 6px 24px rgba(0,0,0,.35)!important;color:var(--p-ink)!important}
+.tacd-eyebrow{color:var(--p-gold)!important}
+.title{color:var(--p-gold)!important}
+
+/* dashboard */
+article.bluf{border-top:3px solid var(--p-gold)!important}
+article.bluf p{color:#c9d6e8!important}
+article.bluf p b{background:#1b2a42!important;color:#f0d98c!important}
+.muse-speed{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;
+box-shadow:0 6px 24px rgba(0,0,0,.35)!important;color:var(--p-ink)}
+.muse-speed li{border-bottom:1px solid #1c2940!important;color:#c9d6e8}
+.muse-speed li::before{background:#1b2a42!important;color:var(--p-gold)!important;border:1px solid #2b3d5c}
+.muse-speed li b{color:#fff}
+.tacd-watch p{color:#c9d6e8}
+.tacd-watch a{color:var(--p-navy2)}
+
+/* sentiment rail */
+html body main#overview.wrap #sentiment.card{background:var(--p-panel)!important;border:1px solid var(--p-line)!important;color:var(--p-ink)!important}
+html body main#overview.wrap #sentiment.card .sent>.sbox,
+html body main#overview.wrap #sentiment.card .sent>section.sbox{background:var(--p-panel2)!important;
+border:1px solid var(--p-line)!important;color:var(--p-ink)!important}
+body #sentiment .sbox strong,body #sentiment .fg6-score-main,
+html body main#overview.wrap #sentiment.card .sent .fg6-score-main{color:#fff!important}
+html body main#overview.wrap #sentiment.card .sent .sbox:last-child div{color:#c9d6e8!important}
+#sentiment a{color:var(--p-navy2)!important}
+
+/* fedwatch */
+.tacd-fed .hike{background:#c93b31}.tacd-fed .hold{background:#46586e}
+
+/* market tables */
+.tacd-thead{color:#7e93b1;border-bottom:2px solid #3a4f6e}
+body .tacd-mkt-grid .row,body .tacd-mkt-grid .sector-row{border-bottom:1px solid #1a2740!important}
+body .tacd-mkt-grid .sector-row{border-bottom:1px solid #1a2740!important}
+.row:hover,.sector-row:hover{background:#16233a!important}
+.row b,.sector-label b{color:#e6edf7}
+.row a,.sector-row a{color:#dce7f5!important}
+.row a:hover,.sector-row a:hover{color:var(--p-gold)!important;text-decoration:none!important}
+.row .r{color:#e6edf7!important}
+.sector-label small{color:#7e93b1}
+.tab-panel-meta{color:#7e93b1!important}
+.tacd-heat-note{color:#7e93b1}
+.tacd-heat a{border:1px solid rgba(255,255,255,.08)}
+/* sparklines on dark */
+.spark svg [stroke="#d32f2f"]{stroke:#ff7a6b}
+.spark svg [stroke="#1a8f4a"]{stroke:#35c98a}
+.spark svg [stroke="#bbb"]{stroke:#54677f}
+
+/* tab pills (news / calendar / earnings) */
+#news-scan .tac-tab-nav label,#calendar .tac-tab-nav label,#earnings .tac-tab-nav label{
+background:var(--p-panel)!important;border:1px solid var(--p-line)!important;color:var(--p-mut)!important}
+#news-scan .tac-tab-nav input:checked+label,#calendar .tac-tab-nav input:checked+label,
+#earnings .tac-tab-nav input:checked+label{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+
+/* news */
+.newsitem{border-bottom:1px solid #1c2940!important}
+.newsitem p{color:#b9c9de!important}
+.newsmeta,.newsmeta a{color:#7e93b1!important}
+
+/* deep analysis */
+.tacd-toc{border-left:2px solid var(--p-line)}
+.tacd-toc button{color:var(--p-mut)}
+.tacd-toc button:hover{color:#fff}
+.tacd-toc button.on{color:#fff;border-left-color:var(--p-gold)}
+details.muse-layer{border-bottom:1px solid var(--p-line)!important}
+.muse-take{color:var(--p-mut)!important}
+.muse-body h4{color:var(--p-gold)!important}
+.muse-event{background:var(--p-panel2)!important;border-left:3px solid var(--p-gold)!important}
+.muse-event b{color:#fff}
+.muse-event p{color:#b9c9de!important}
+.muse-body p,.muse-body li{color:#b9c9de}
+
+/* calendar / earnings / fed / view */
+.econ-event{border-bottom:1px solid #1c2940!important}
+.econ-event:hover{background:#16233a!important}
+body .tacd-econ-grid .econ-event{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap #calendar .econ-event{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+.earnings-actual-card{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+.earnings-accordion{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+#fed .fed-live-panel{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+footer.footer{background:#0c1322!important;color:#7e93b1!important;border-top:1px solid var(--p-line)}
+}
+
+/* ---- source-page inner surfaces (high specificity, dark terminal) ---- */
+@media (min-width:1200px){
+html body main#overview.wrap a{color:var(--p-navy2)}
+html body main#overview.wrap a:hover{color:var(--p-gold)}
+html body main#overview.wrap .tacd-heat a{color:#fff}
+html body main#overview.wrap p{color:#b9c9de}
+html body main#overview.wrap .tacd-eyebrow{color:var(--p-gold)!important}
+html body main#overview.wrap .title{color:var(--p-gold)!important}
+html body main#overview.wrap .title small{color:var(--p-mut)!important}
+html body main#overview.wrap article.bluf h1{color:#fff!important}
+html body main#overview.wrap article.bluf p{color:#c9d6e8!important}
+html body main#overview.wrap article.bluf p b{background:#1b2a42!important;color:#f0d98c!important}
+html body main#overview.wrap h2,html body main#overview.wrap h3,html body main#overview.wrap h4{color:#e6edf7!important}
+html body main#overview.wrap strong{color:#e6edf7}
+html body main#overview.wrap .tacd-fed-note,html body main#overview.wrap .tacd-heat-note,html body main#overview.wrap .muse-speed-note{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-company-name{color:#fff!important}
+html body main#overview.wrap .econ-name{color:#e6edf7!important}
+html body main#overview.wrap .econ-value{color:#dbe5f2!important}
+html body main#overview.wrap .earnings-detail-field,
+html body main#overview.wrap #earnings .calendar-status-group:nth-child(3) .earnings-detail-field.wide{
+background:var(--p-panel3)!important;border:1px solid var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .earnings-detail-field label{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-detail-value{color:#dbe5f2!important}
+html body main#overview.wrap .econ-event .econ-field{background:var(--p-panel3)!important;border:1px solid var(--p-line)}
+html body main#overview.wrap .econ-event .econ-field label{color:var(--p-mut)!important}
+html body main#overview.wrap .market-reason{background:var(--p-panel2)!important;color:#b9c9de!important;border-left-color:#c93b31!important}
+html body main#overview.wrap .market-reason b{color:#ff8f80!important}
+html body main#overview.wrap .earnings-results-grid{background:transparent!important}
+html body main#overview.wrap .earnings-actual-status.beat{background:rgba(53,201,138,.16)!important;color:#4ade9e!important}
+html body main#overview.wrap .earnings-actual-status.miss{background:rgba(217,184,74,.16)!important;color:#f0d98c!important}
+html body main#overview.wrap .earnings-actual-status.pending{background:#1b2a42!important;color:#a9c6ea!important}
+html body main#overview.wrap summary{background:transparent!important;color:#e6edf7}
+html body main#overview.wrap .earnings-accordion>summary{background:var(--p-panel2)!important}
+html body main#overview.wrap .tac-tab-nav,html body main#overview.wrap .week-econ-tab-labels,
+html body main#overview.wrap .week-earnings-tab-labels,html body main#overview.wrap .fed-live-tab-labels,
+html body main#overview.wrap .focus-tab-labels{background:var(--p-panel2)!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap .tac-tab-nav label,html body main#overview.wrap .week-econ-tab-labels label,
+html body main#overview.wrap .week-earnings-tab-labels label,html body main#overview.wrap .fed-live-tab-labels label,
+html body main#overview.wrap .focus-tab-labels label{background:transparent!important;color:var(--p-mut)!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .calendar-status-heading{background:#1b2a42!important;color:#dbe5f2!important;border:1px solid var(--p-line)!important}
+html body main#overview.wrap details.audit-details{background:transparent!important}
+html body main#overview.wrap .fc-split-wrap{background:transparent!important}
+html body main#overview.wrap .fc-prob.fc-hold{background:rgba(47,111,158,.18)!important;border:1px solid #2b4a68!important;border-top:4px solid #4a90c4!important}
+html body main#overview.wrap .fc-prob.fc-hike{background:rgba(201,59,49,.16)!important;border:1px solid #5c2e2a!important;border-top:4px solid #d64541!important}
+html body main#overview.wrap .fc-prob .fc-prob-label,html body main#overview.wrap .fc-prob .fc-range{color:var(--p-mut)!important}
+html body main#overview.wrap .fc-prob.fc-hold strong{color:#8fc3ec!important}
+html body main#overview.wrap .fc-prob.fc-hike strong{color:#ff9a8a!important}
+html body main#overview.wrap .key,html body main#overview.wrap .callout{background:var(--p-panel2)!important;color:#c9d6e8!important;border:1px solid var(--p-line)}
+html body main#overview.wrap .key b,html body main#overview.wrap .callout b{color:#fff!important}
+html body main#overview.wrap .muse-tag.bad{background:rgba(255,96,80,.16)!important;color:#ff9a8a!important}
+html body main#overview.wrap .muse-tag.watch{background:rgba(217,184,74,.16)!important;color:#f0d98c!important}
+html body main#overview.wrap table{background:transparent!important;color:#dbe5f2}
+html body main#overview.wrap th{background:var(--p-panel3)!important;color:#a9c6ea!important;border-color:var(--p-line)!important}
+html body main#overview.wrap td{background:transparent!important;color:#dbe5f2!important;border-color:var(--p-line)!important}
+html body main#overview.wrap li{color:#b9c9de}
+html body main#overview.wrap .muse-speed li{color:#c9d6e8}
+}
+
+/* checked tab labels (class added by tacd-dark.js) */
+@media (min-width:1200px){
+html body main#overview.wrap label.tacd-tab-on{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+}
+
+@media (min-width:1200px){
+html body main#overview.wrap p{color:#b9c9de!important}
+html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
+html body main#overview.wrap :is(#news-scan,#calendar,#earnings,#fed,#view) label.tacd-tab-on,
+html body main#overview.wrap section label.tacd-tab-on{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+html body main#overview.wrap #fed .fc-split-head span,
+html body main#overview.wrap #fed .fc-split-legend,
+html body main#overview.wrap #fed .fc-fomc-weekly-events-title{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-split-legend b,
+html body main#overview.wrap #fed .fc-fomc b,
+html body main#overview.wrap #fed .fc-fomc-weekly-event-name{color:#e6edf7!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event-date{color:#ff9a8a!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event{border-color:var(--p-line)!important;background:transparent!important}
+}
+
+@media (min-width:1200px){
+#tac-theme-toggle{border-color:#3a4f6e;color:#dbe5f2}
+#tac-theme-toggle:hover{border-color:var(--p-gold);color:#fff}
+html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
+.tacd-fed .seg-cut{background:#2f6f9e}
+.tacd-fed .seg-hold{background:#46586e}
+.tacd-fed .seg-hike{background:#c93b31}
+}
+@media (min-width:1200px){
+.tacd-fed-meet{color:#fff}
+}
+/* ---- dark surface completion (owner screenshot 2026-12-17 16:18):
+   Fed FOMC/statement/press cards and every remaining light surface go
+   dark panel + light text; light theme untouched (this sheet only
+   applies when the dark theme toggle enables it). ---- */
+@media (min-width:1200px){
+html body main#overview.wrap #fed .fc-fomc>div,
+html body main#overview.wrap #fed .fc-fomc-meeting,
+html body main#overview.wrap #fed .fc-fomc-press,
+html body main#overview.wrap #fed .fc-fomc-observation{
+background:var(--p-panel3)!important;border:1px solid var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap #fed .fc-fomc>div span{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-fomc>div b{color:#fff!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-events{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap #fed .fc-pill,
+html body main#overview.wrap #fed .fc-current-rate{
+background:var(--p-panel3)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .calendar-status-empty,
+html body main#overview.wrap .earnings-note,
+html body main#overview.wrap .earnings-reaction,
+html body main#overview.wrap .tac-tabset,
+html body main#overview.wrap .vol-dashboard-link,
+html body main#overview.wrap .fund-date-row,
+html body main#overview.wrap #overview .chip,
+html body main#overview.wrap .chip{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+html body main#overview.wrap .earnings-reaction.up,
+html body main#overview.wrap .earnings-double,
+html body main#overview.wrap .earnings-badge.published{
+background:rgba(53,201,138,.14)!important;border-color:#1f4d38!important;color:#4ade9e!important}
+html body main#overview.wrap .earnings-reaction.down,
+html body main#overview.wrap .earnings-weak,
+html body main#overview.wrap .earnings-badge.today{
+background:rgba(255,96,80,.14)!important;border-color:#5c2e2a!important;color:#ff9a8a!important}
+html body main#overview.wrap .earnings-mixed{
+background:rgba(217,184,74,.14)!important;border-color:#54471c!important;color:#f0d98c!important}
+html body main#overview.wrap .earnings-reaction.wait,
+html body main#overview.wrap .earnings-wait,
+html body main#overview.wrap .earnings-badge.upcoming{
+background:#1b2a42!important;border-color:#2b3d5c!important;color:#a9c6ea!important}
+html body main#overview.wrap .event-table th{
+background:var(--p-panel3)!important;color:#a9c6ea!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .event-table tbody tr,
+html body main#overview.wrap .event-table td{
+background:transparent!important;color:#dbe5f2!important;border-color:var(--p-line)!important}
+html body main#overview.wrap details.calendar-collapse,
+html body main#overview.wrap details.last-week-calendar-collapse,
+html body main#overview.wrap details.last-week-earnings-collapse,
+html body main#overview.wrap .sector-collapse{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important}
+html body main#overview.wrap details.calendar-collapse>summary,
+html body main#overview.wrap details.last-week-calendar-collapse>summary,
+html body main#overview.wrap details.last-week-earnings-collapse>summary,
+html body main#overview.wrap .sector-collapse>summary,
+html body main#overview.wrap #industry-bonds-fx-commodities .sector-collapse>summary{
+background:var(--p-panel3)!important;color:#e6edf7!important;border-color:var(--p-line)!important}
+html body main#overview.wrap .earnings-accordion-details{
+background:transparent!important;color:#dbe5f2!important}
+html body main#overview.wrap #sp500-earnings-health div[style]{
+background:var(--p-panel2)!important;border-color:var(--p-line)!important;color:#dbe5f2!important}
+.history-panel,.history-nav{background:#0e1624!important;color:#dbe5f2!important;border-color:#22314a!important}
+.history-field input,.history-btn.secondary,.history-btn.latest{
+background:#16233a!important;color:#e6edf7!important;border-color:#2b3d5c!important;color-scheme:dark}
+#tac-fund-notice .tfn-dialog,#tac-fund-notice .tfn-head,#tac-fund-notice .tfn-card,
+#tac-fund-notice .tfn-item,#tac-fund-notice .tfn-foot,#tac-fund-notice .tfn-x{
+background:#121b2a!important;color:#dbe5f2!important;border-color:#22314a!important}
+#tac-fund-notice .tfn-dialog *{color:#dbe5f2!important}
+#tac-fund-notice .tfn-dialog a{color:#a9c6ea!important}
+.tac-tools-hint,body #tac-tools-hint.tac-tools-hint{
+background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
+.tac-toolbar-bubble-preview{background:#16233a!important;color:#e6edf7!important}
+.tac-toolbar-bubble-preview:after,.tac-toolbar-bubble-preview:before{background:#16233a!important}
+#tac-side-tools .tac-side-link,#tac-side-tools .tac-side-icon,#tac-side-tools .tac-side-close,
+#tac-side-tools .tac-side-open{background:transparent!important;color:#d7e0ec!important}
+}
+"""
+
+MUSE_DESKTOP_JS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17).
+   Restructures the report DOM only at >=1200px; fully reversible when the
+   viewport crosses back below 1200px (matchMedia listener, no reload).
+   Every added element is derived from the page's own rendered data;
+   missing data simply skips that component. Mobile DOM is untouched. */
+(function(){
+'use strict';
+var MQ=window.matchMedia('(min-width:1200px)');
+var $=function(s,r){return (r||document).querySelector(s)};
+var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var state=null;
+
+function newState(){return{moves:[],created:[],classes:[],styles:[],listeners:[],opens:[],heatTiles:[]};}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(html!=null)e.innerHTML=html;state.created.push(e);return e;}
+function move(node,parent,before){
+  state.moves.push({node:node,parent:node.parentNode,next:node.nextSibling});
+  if(before)parent.insertBefore(node,before);else parent.appendChild(node);}
+function addClass(node,cls){if(node&&!node.classList.contains(cls)){
+  node.classList.add(cls);state.classes.push({node:node,cls:cls});}}
+function setStyle(node,prop,val){if(!node)return;
+  state.styles.push({node:node,prop:prop,old:node.style.getPropertyValue(prop),
+    prio:node.style.getPropertyPriority(prop)});
+  node.style.setProperty(prop,val);}
+function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);
+  state.listeners.push({target:target,type:type,fn:fn,opts:opts});}
+function pctOf(node){var p=$('.pct-box',node);if(!p)return null;
+  var v=parseFloat(p.textContent);return isNaN(v)?null:v;}
+function nameOf(node){var a=$('a',node);return a?a.textContent.trim():'';}
+function findRow(name){return $('.row').filter(function(r){
+  return nameOf(r).indexOf(name)>=0})[0];}
+function priceOf(row){var ps=$('.r',row).filter(function(x){
+  return !x.classList.contains('pct-box')});return ps[0]||null;}
+function isDark(){return document.documentElement.getAttribute('data-tac-theme')==='dark';}
+function paintHeat(){
+  var tiles=state?state.heatTiles:[];
+  var vals=tiles.map(function(t){return t.p});
+  var max=Math.max.apply(null,vals.map(function(v){return Math.abs(v)}).concat([0.01]));
+  tiles.forEach(function(t){
+    var k=Math.min(1,Math.abs(t.p)/max),alpha,bg,fg;
+    if(isDark()){
+      alpha=(0.30+0.58*k).toFixed(2);
+      bg=t.p>=0?'rgba(201,59,49,'+alpha+')':'rgba(24,140,88,'+alpha+')';
+      fg='#ffffff';
+    }else{
+      alpha=(0.14+0.72*k).toFixed(2);
+      bg=t.p>=0?'rgba(176,58,46,'+alpha+')':'rgba(26,127,75,'+alpha+')';
+      fg=k>0.38?'#fff':(t.p>=0?'#7c241a':'#0f5132');
+    }
+    t.a.style.background=bg;t.a.style.color=fg;});
+}
+window.__tacdPaintHeat=paintHeat;
+function paintTitles(){
+  var dark=isDark();
+  var st=$('#sentiment .title');
+  if(st)st.style.setProperty('color',dark?'#d9b84a':'#9a7b14','important');
+  var bt=$('article.bluf .title');
+  if(bt)bt.style.setProperty('color',dark?'#d9b84a':'#b42332','important');
+}
+window.__tacdPaintTitles=paintTitles;
+
+function build(){
+  if(state)return;
+  state=newState();
+  try{buildInner();}catch(err){
+    /* Never break the report for a desktop-layout fault: roll back. */
+    if(window.console)console.warn('tac desktop layout skipped:',err);
+    teardown();
+  }
+}
+function buildInner(){
+  /* ---- masthead meta pills + ticker (derived from page status/rows) ---- */
+  var header=$('header.top'),nav=$('nav.nav');
+  var statusEl=$('.status');
+  var statusText=statusEl?statusEl.textContent.replace(/\s+/g,' '):'';
+  var baseline=(statusText.match(/行情資料基準\s*(\d{4}-\d{2}-\d{2})/)||[])[1];
+  var monday=statusText.indexOf('週一')>=0;
+  if(header&&nav){
+    var pills=[];
+    if(baseline)pills.push('<span>行情基準 <b>'+baseline+'</b></span>');
+    pills.push(monday?'<span>週一版 <b>上週收盤</b></span>'
+                     :'<span>資料截點 <b>05:25</b> 台北時間</span>');
+    var spxRow=findRow('標普500指數');
+    if(spxRow){
+      var closed=spxRow.textContent.indexOf('休市')>=0;
+      pills.push('<span>美股 <b>'+(closed?'休市':'已收盤')+'</b></span>');
+    }
+    pills.push('<span>電腦版 <b>DESKTOP</b></span>');
+    var meta=el('div','tacd-meta',pills.join(''));
+    header.insertBefore(meta,nav);
+    var picks=[['SPX','標普500指數'],['SOX','費城半導體'],['DXY','美元指數']];
+    var parts=['<b>收盤</b>'];
+    picks.forEach(function(p){var r=findRow(p[1]);if(!r)return;
+      var price=priceOf(r),pc=$('.pct-box',r);
+      if(!price||!pc||isNaN(parseFloat(price.textContent.replace(/,/g,''))))return;
+      var cls=pc.classList.contains('up')?'u':'d';
+      parts.push('<span class="tk'+parts.length+'">'+p[0]+' <b>'+
+        price.textContent.trim()+'</b> <span class="'+cls+'">'+
+        pc.textContent.trim()+'</span></span>');});
+    if(parts.length>1){
+      var tick=el('span','tacd-ticker',parts.join('<i>|</i>'));
+      var toggle=document.getElementById('tac-theme-toggle');
+      if(toggle)nav.insertBefore(tick,toggle);else nav.appendChild(tick);
+    }
+    var onScroll=function(){
+      document.body.classList.toggle('tacd-scrolled',window.scrollY>140);};
+    listen(window,'scroll',onScroll,{passive:true});onScroll();
+  }
+
+  /* ---- section eyebrows ---- */
+  var eyebrows={'market-analysis':'DEEP DIVE','news-scan':'NEWS SCAN',
+    'global-markets':'GLOBAL MARKETS',
+    'industry-bonds-fx-commodities':'SECTORS · BONDS · FX · COMMODITIES',
+    'calendar':'ECONOMIC CALENDAR','earnings':'EARNINGS',
+    'fed':'FEDERAL RESERVE','view':"TODAY'S WATCHLIST"};
+  Object.keys(eyebrows).forEach(function(id){
+    var s=document.getElementById(id);if(!s)return;
+    var eb=el('p','tacd-eyebrow',eyebrows[id]);
+    var head=$('.tac-section-heading',s)||$('h2',s);
+    if(head&&head.parentNode===s)s.insertBefore(eb,head);
+    else if(head)head.parentNode.insertBefore(eb,head);
+    else s.insertBefore(eb,s.firstChild);});
+
+  /* ---- decision dashboard ---- */
+  var main=$('main.wrap');
+  var bluf=$('article.bluf'),speed=$('.muse-speed'),sentiment=$('#sentiment');
+  var view=document.getElementById('view');
+  if(main&&bluf&&sentiment){
+    var dash=el('section','tacd-dash');
+    dash.setAttribute('aria-label','今日決策儀表板');
+    var L=el('div','tacd-dash-l'),R=el('div','tacd-dash-r');
+    L.appendChild(el('p','tacd-eyebrow','MORNING BRIEF · 今日決策儀表板'));
+    move(bluf,L);
+    if(speed)move(speed,L);
+    if(view){
+      var cand=$('p,div,li',view).filter(function(n){
+        return n.textContent.indexOf('可驗證訊號')>=0&&n.textContent.length<600;})
+        .sort(function(a,b){return a.textContent.length-b.textContent.length})[0];
+      if(cand){
+        var txt=cand.textContent.replace(/\s+/g,' ').trim()
+          .replace(/^盤面觀察重點\s*｜\s*/,'');
+        var watch=el('article','card tacd-watch',
+          '<div class="title">今日觀察重點 · WATCHLIST</div><p></p>'+
+          '<p style="margin-top:10px"><a href="#view">完整關鍵價位與核心觀察 ↓</a></p>');
+        $('p',watch).textContent=txt;L.appendChild(watch);
+      }
+    }
+    move(sentiment,R);
+    /* FedWatch card parsed from the rendered #fed probability cards;
+       pending （待核實） or unparsable data skips the card entirely. */
+    var fed=document.getElementById('fed');
+    if(fed){
+      var entries=$('.fc-prob',fed).map(function(card){
+        var labelEl=$('.fc-prob-label span:not(.fc-dot)',card)||$('.fc-prob-label',card);
+        var strong=$('strong',card),range=$('.fc-range',card);
+        return{label:labelEl?labelEl.textContent.trim():'',
+          prob:strong?parseFloat(strong.textContent):NaN,
+          range:range?range.textContent.trim():''};})
+        .filter(function(e){return e.label&&!isNaN(e.prob)});
+      var total=entries.reduce(function(s,e){return s+e.prob},0);
+      if(entries.length>=2&&Math.abs(total-100)<=1){
+        var ft=fed.textContent.replace(/\s+/g,' ');
+        var meet=(ft.match(/目標會議\s*([\d-]+)/)||[])[1]||'';
+        var segClass=function(label){
+          return label.indexOf('升息')>=0?'seg-hike':
+                 label.indexOf('降息')>=0?'seg-cut':'seg-hold';};
+        /* Small segments cannot fit label+percent (16.5% segment
+           clipped 2026-12-17): >=25% full label, 10-25% percent
+           only, <10% empty; legend carries label, range and %. */
+        var bar=entries.map(function(e){
+          var txt=e.prob>=25?e.label+' '+e.prob.toFixed(1)+'%':
+                  e.prob>=10?e.prob.toFixed(1)+'%':'';
+          return '<div class="'+segClass(e.label)+'" style="width:'+e.prob+'%">'+
+            txt+'</div>';}).join('');
+        var legend=entries.map(function(e){
+          return '<span>'+e.label+(e.range?' · '+e.range:'')+
+            ' · '+e.prob.toFixed(1)+'%</span>';}).join('');
+        var barLabel=entries.map(function(e){
+          return e.label+' '+e.prob.toFixed(1)+'%';}).join('；');
+        var fc=el('article','card tacd-fed',
+          '<div class="title">FEDWATCH · 下一次會議機率</div>'+
+          '<div class="tacd-fed-meet">'+(meet?meet+' FOMC':'FOMC')+'</div>'+
+          '<div class="tacd-fed-bar" role="img" aria-label="'+barLabel+'">'+bar+'</div>'+
+          '<div class="tacd-fed-legend">'+legend+'</div>'+
+          '<p class="tacd-fed-note">機率與區間取自下方 Fed 限時動態區的核實資料。</p>');
+        R.appendChild(fc);
+      }
+    }
+    /* Key-level ladder card removed 2026-12-17 (user decision). */
+dash.appendChild(L);dash.appendChild(R);
+    main.insertBefore(dash,main.firstChild);
+    $('main.wrap > section.grid').forEach(function(s){
+      if(!s.textContent.trim())setStyle(s,'display','none');});
+  }
+
+  /* ---- market panels: titles, breadth, table heads, grids ---- */
+  var panelTitles={'tac-global-panel-0':'美國','tac-global-panel-1':'亞洲',
+    'tac-global-panel-2':'歐洲','tac-assets-panel-0':'標普 11 大產業 ETF',
+    'tac-assets-panel-1':'美國公債殖利率','tac-assets-panel-2':'匯率',
+    'tac-assets-panel-3':'能源','tac-assets-panel-4':'貴金屬'};
+  $('#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel')
+  .forEach(function(panel){
+    var card=$('article.card',panel);if(!card)return;
+    var rows=$('.row, .sector-row',card);
+    var title=panelTitles[panel.id];
+    if(title){
+      var metaEl=$('.tab-panel-meta',card);
+      var date=metaEl?(metaEl.textContent.match(/\d{4}-\d{2}-\d{2}/)||[])[0]:null;
+      var pt=el('div','tacd-panel-title','<span>'+title+'</span>'+
+        (date?'<small>'+date+' 收盤</small>':''));
+      card.insertBefore(pt,card.firstChild);
+    }
+    var scored=rows.map(function(r){return{n:nameOf(r),p:pctOf(r)}})
+      .filter(function(x){return x.p!==null});
+    if(scored.length>=2){
+      var up=scored.filter(function(x){return x.p>0}).length;
+      var dn=scored.filter(function(x){return x.p<0}).length;
+      var flat=scored.length-up-dn;
+      var best=scored.slice().sort(function(a,b){return b.p-a.p})[0];
+      var worst=scored.slice().sort(function(a,b){return a.p-b.p})[0];
+      var fmt=function(v){return (v>0?'+':'')+v.toFixed(2)+'%'};
+      var br=el('div','tacd-breadth',
+        '廣度：<span class="u">漲 '+up+'</span> · <span class="d">跌 '+dn+'</span>'+
+        (flat?' · 平 '+flat:'')+
+        '　最強 '+best.n+' <span class="'+(best.p>=0?'u':'d')+'">'+fmt(best.p)+'</span>'+
+        '　最弱 '+worst.n+' <span class="'+(worst.p>=0?'u':'d')+'">'+fmt(worst.p)+'</span>');
+      var meta=$('.tab-panel-meta',card);
+      if(meta)meta.parentNode.insertBefore(br,meta.nextSibling);
+      else card.appendChild(br);
+    }
+    if(panel.id==='tac-assets-panel-0')return;
+    if(rows.length){
+      var thead=el('div','tacd-thead',
+        '<span>商品</span><span>走勢</span><span>收盤</span><span>漲跌</span>');
+      var host=rows[0].parentNode;
+      if(host.classList.contains('sector-list'))host.parentNode.insertBefore(thead,host);
+      else host.insertBefore(thead,rows[0]);
+    }
+  });
+  ['global-markets','industry-bonds-fx-commodities'].forEach(function(id){
+    var sec=document.getElementById(id);if(!sec)return;
+    var panels=$('.tac-tab-panel',sec);if(!panels.length)return;
+    var grid=el('div','tacd-mkt-grid');
+    sec.insertBefore(grid,panels[0]);
+    panels.forEach(function(p){move(p,grid)});
+    if(id==='industry-bonds-fx-commodities'&&panels[0])
+      setStyle(panels[0],'grid-column','1 / -1');
+    if(id==='global-markets'&&panels[0])
+      setStyle(panels[0],'grid-row','span 2');
+  });
+  $('details.sector-collapse').forEach(function(d){
+    state.opens.push({node:d,open:d.open});d.open=true;});
+
+  /* ---- sector heatmap (skipped when too few verified sectors) ---- */
+  var sectorRows=$('.sector-row');
+  if(sectorRows.length){
+    var data=sectorRows.map(function(r){
+      var a=$('.sector-label a',r),small=$('.sector-label small',r);
+      var tick=small?(small.textContent.match(/[A-Z]{3,4}/)||[''])[0]:'';
+      return{n:a?a.textContent.trim():'',t:tick,p:pctOf(r),href:a?a.href:'#'};})
+      .filter(function(x){return x.p!==null&&x.n});
+    if(data.length>=3){
+      var heat=el('div','tacd-heat');
+      data.forEach(function(x){
+        var a=el('a','','<span class="hn">'+x.n+'</span><span class="ht">'+x.t+
+          '</span><span class="hp">'+(x.p>0?'+':'')+x.p.toFixed(2)+'%</span>');
+        a.href=x.href;a.target='_blank';a.rel='noopener';
+        heat.appendChild(a);
+        state.heatTiles.push({a:a,p:x.p});});
+      var card=sectorRows[0].closest('article.card');
+      var brEl=$('.tacd-breadth',card);
+      if(brEl)brEl.parentNode.insertBefore(heat,brEl.nextSibling);
+      else card.appendChild(heat);
+      var note=el('p','tacd-heat-note',
+        '類股熱力圖：色塊深淺＝單日漲跌幅（紅漲綠跌），點按開啟 Investing.com 報價頁；下方為完整明細。');
+      heat.parentNode.insertBefore(note,heat.nextSibling);
+      paintHeat();
+    }
+  }
+
+  /* ---- deep analysis TOC ---- */
+  var analysis=document.getElementById('market-analysis');
+  if(analysis){
+    var layers=$('details.muse-layer',analysis);
+    if(layers.length){
+      var grid2=el('div','tacd-analysis-grid');
+      var toc=el('aside','tacd-toc');
+      var body=el('div','tacd-analysis-body');
+      layers[0].parentNode.insertBefore(grid2,layers[0]);
+      layers.forEach(function(d,i){
+        var t=$('.muse-t',d);
+        var btn=el('button','',t?t.textContent.trim():'第 '+(i+1)+' 點');
+        btn.type='button';
+        btn.addEventListener('click',function(){
+          d.open=true;
+          $('button',toc).forEach(function(b){b.classList.remove('on')});
+          btn.classList.add('on');
+          d.scrollIntoView({behavior:'smooth',block:'start'});});
+        toc.appendChild(btn);move(d,body);});
+      grid2.appendChild(toc);grid2.appendChild(body);
+    }
+  }
+
+  /* ---- news first item / calendar grid / earnings accordion grid ---- */
+  $('#news-scan article.card').forEach(function(a){
+    var f=$('.newsitem',a);if(f)addClass(f,'tacd-news-first');});
+  $('#calendar .tac-tab-panel').forEach(function(panel){
+    var evs=$('.econ-event',panel);if(evs.length<2)return;
+    var wrap=el('div','tacd-econ-grid');
+    evs[0].parentNode.insertBefore(wrap,evs[0]);
+    evs.forEach(function(e){move(e,wrap)});});
+  var accs=$('.earnings-accordion');
+  if(accs.length){
+    var groups=[];
+    accs.forEach(function(a){
+      var g=groups.filter(function(x){return x.p===a.parentNode})[0];
+      if(!g){g={p:a.parentNode,items:[]};groups.push(g);}
+      g.items.push(a);});
+    groups.forEach(function(g){
+      if(g.items.length<2)return;
+      var wrap=el('div','tacd-acc-grid');
+      g.p.insertBefore(wrap,g.items[0]);
+      g.items.forEach(function(a){move(a,wrap)});});
+  }
+
+  state.titleStyles=$('#sentiment .title, article.bluf .title').map(function(n){
+    return{node:n,style:n.getAttribute('style')};});
+  paintTitles();
+
+  /* ---- active tab label marking (both themes) ---- */
+  var markTabs=function(){
+    $('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+    $('input[type="radio"]:checked').forEach(function(i){
+      if(!i.id)return;
+      var l=document.querySelector('label[for="'+i.id+'"]');
+      if(l)l.classList.add('tacd-tab-on');});};
+  markTabs();
+  listen(document,'change',markTabs);
+
+  /* Restructure changed section positions: let the sticky-nav script
+     re-measure, and keep the page-top highlight on 總結. */
+  window.dispatchEvent(new Event('resize'));
+  if(window.scrollY<50){
+    $('nav.nav a[href^="#"]').forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#overview');});
+  }
+}
+
+function teardown(){
+  if(!state)return;
+  var s=state;state=null;
+  s.listeners.forEach(function(l){
+    l.target.removeEventListener(l.type,l.fn,l.opts);});
+  s.opens.forEach(function(o){o.node.open=o.open;});
+  (s.titleStyles||[]).forEach(function(t){
+    if(t.style)t.node.setAttribute('style',t.style);
+    else t.node.removeAttribute('style');});
+  s.styles.slice().reverse().forEach(function(st){
+    if(st.old)st.node.style.setProperty(st.prop,st.old,st.prio);
+    else st.node.style.removeProperty(st.prop);});
+  s.classes.forEach(function(c){c.node.classList.remove(c.cls);});
+  $('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+  s.moves.slice().reverse().forEach(function(m){
+    if(!m.parent)return;
+    if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.node,m.next);
+    else m.parent.appendChild(m.node);});
+  s.created.slice().reverse().forEach(function(e){
+    if(e.parentNode)e.parentNode.removeChild(e);});
+  document.body.classList.remove('tacd-scrolled');
+  window.dispatchEvent(new Event('resize'));
+}
+
+function sync(){if(MQ.matches)build();else teardown();}
+if(MQ.addEventListener)MQ.addEventListener('change',sync);
+else if(MQ.addListener)MQ.addListener(sync);
+sync();
+})();
+
+/* ---- light/dark theme toggle (desktop only via CSS; choice persisted) ---- */
+(function(){
+'use strict';
+var KEY='tac-desktop-theme';
+var btn=document.getElementById('tac-theme-toggle');
+var darkCss=document.getElementById('tac-desktop-dark-css');
+function current(){
+  return document.documentElement.getAttribute('data-tac-theme')==='dark'
+    ?'dark':'light';}
+function apply(theme,save){
+  document.documentElement.setAttribute('data-tac-theme',theme);
+  if(darkCss)darkCss.disabled=(theme!=='dark');
+  if(btn){
+    btn.textContent=theme==='dark'?'☀ 淺色':'◐ 深色';
+    btn.setAttribute('aria-pressed',theme==='dark'?'true':'false');
+    btn.setAttribute('aria-label',
+      theme==='dark'?'切換為淺色主題':'切換為深色主題');
+  }
+  if(save){try{localStorage.setItem(KEY,theme);}catch(e){}}
+  if(window.__tacdPaintHeat)window.__tacdPaintHeat();
+  if(window.__tacdPaintTitles&&document.querySelector('.tacd-dash'))window.__tacdPaintTitles();
+}
+apply(current(),false);
+if(btn)btn.addEventListener('click',function(){
+  apply(current()==='dark'?'light':'dark',true);});
+window.addEventListener('beforeprint',function(){
+  if(darkCss)darkCss.disabled=true;});
+window.addEventListener('afterprint',function(){
+  if(darkCss)darkCss.disabled=(current()!=='dark');});
+})();
+"""
+
+MUSE_DESKTOP_THEME_INIT = """<script id="tac-desktop-theme-init">
+(function(){try{
+  if(localStorage.getItem('tac-desktop-theme')==='dark'){
+    document.documentElement.setAttribute('data-tac-theme','dark');
+    var s=document.getElementById('tac-desktop-dark-css');
+    if(s)s.disabled=false;
+  }
+}catch(e){}})();
+</script>
+"""
+
+
+def apply_desktop_layout(soup):
+    """Inject the >=1200px desktop layout, themes and toggle.
+
+    The dark stylesheet ships disabled; the head init script enables it
+    before first paint when the reader previously chose dark, so there
+    is no light flash. The toggle button lives in the nav but is
+    display:none below 1200px, keeping the phone layout untouched.
+    """
+    if soup.find(id="tac-desktop-css") is not None:
+        return False
+    head = soup.head
+    body = soup.body
+    if head is None or body is None:
+        raise ValueError("desktop layout needs <head> and <body> elements")
+    if soup.html is not None and not soup.html.get("data-tac-theme"):
+        soup.html["data-tac-theme"] = "light"
+    light_style = soup.new_tag("style", id="tac-desktop-css")
+    light_style.string = MUSE_DESKTOP_CSS
+    head.append(light_style)
+    dark_style = soup.new_tag("style", id="tac-desktop-dark-css")
+    dark_style["disabled"] = ""
+    dark_style.string = MUSE_DESKTOP_DARK_CSS
+    head.append(dark_style)
+    fragment = BeautifulSoup(MUSE_DESKTOP_THEME_INIT, "html.parser")
+    for node in list(fragment.contents):
+        head.append(node.extract())
+    nav = soup.select_one("nav.nav")
+    if nav is not None and soup.find(id="tac-theme-toggle") is None:
+        button = soup.new_tag("button", id="tac-theme-toggle", type="button")
+        button["aria-label"] = "切換為深色主題"
+        button["aria-pressed"] = "false"
+        button.string = "◐ 深色"
+        nav.append(button)
+    script = soup.new_tag("script", id="tac-desktop-js")
+    script.string = MUSE_DESKTOP_JS
+    body.append(script)
+    return True
+
+
+# Seasonal accent themes (owner-approved 2026-12-17: Christmas v3
+# refined prototype). A theme is a pure accent layer keyed to the
+# REPORT date (not the build date, so a Monday edition produced on
+# Saturday follows its report date): inside the window the masthead
+# bokeh, glass-bauble garland, line-SVG icons, season pill, sidebar
+# tree, eyebrow snowflakes and summary-card foil line are injected;
+# outside the window nothing is injected and the output is identical
+# to the non-seasonal build. Body text, tables, heatmap and the
+# red-up/green-down semantics are never touched.
+#
+# Window forms (either or both may be used):
+#   "annual_windows": [((start_month, start_day), (end_month, end_day))]
+#       repeats every year; a window whose start is after its end
+#       wraps across New Year, e.g. ((12, 28), (1, 3)).
+#   "date_ranges": [("YYYY-MM-DD", "YYYY-MM-DD")]
+#       explicit inclusive ranges, for lunar festivals whose dates
+#       move each year; enter verified future years only.
+#
+# Future festivals (Lunar New Year red/gold lanterns, Mid-Autumn
+# deep-blue/gold moon) reuse this mechanism with their own CSS/JS
+# accent strings, but stay DISABLED until a prototype is approved:
+# do not enable a theme whose visuals the owner has not seen, and do
+# not guess lunar dates. Example shape (commented, not active):
+#   {"key": "lunar-new-year", "label": "春節",
+#    "date_ranges": [("<verified-start>", "<verified-end>")],
+#    "css": MUSE_SEASONAL_LUNAR_NEW_YEAR_CSS,
+#    "js": MUSE_SEASONAL_LUNAR_NEW_YEAR_JS},
+
+
+MUSE_SEASONAL_CHRISTMAS_CSS = r"""/* TAC seasonal accent layer v3 — Christmas, refined (2026-12-17)
+   Boutique-finance Christmas: hand-drawn inline SVG line icons (no emoji),
+   glass-bauble garland, bokeh masthead, deep pine / burgundy / champagne gold.
+   Palette: pine #1E4634 · burgundy #7A1F2B · champagne #C9A44C · cream #F3E9CF
+   Body text, tables, heatmap, up/down colors untouched. Static, no animation. */
+
+/* --- masthead: soft bokeh orbs + sparse pinpoints (header only) --- */
+header.top{position:sticky;overflow:visible}
+header.top::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,rgba(234,217,164,.16) 0,rgba(234,217,164,.05) 42%,transparent 68%),
+    radial-gradient(circle,rgba(201,164,76,.13) 0,rgba(201,164,76,.04) 45%,transparent 70%),
+    radial-gradient(circle,rgba(243,233,207,.10) 0,transparent 65%),
+    radial-gradient(circle,rgba(122,31,43,.20) 0,transparent 68%),
+    radial-gradient(circle,rgba(46,107,79,.22) 0,transparent 68%),
+    radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(234,217,164,.8) .9px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.5) .8px,transparent 1.5px);
+  background-size:150px 150px,110px 110px,190px 190px,130px 130px,170px 170px,
+                  311px 173px,419px 211px,263px 149px;
+  background-position:6% -70px,38% -46px,64% -92px,84% -58px,22% -80px,
+                      40px 18px,150px 44px,90px 66px;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,
+                    repeat,repeat,repeat}
+html[data-tac-theme="dark"] header.top::before{opacity:1}
+header.top>*{position:relative;z-index:1}
+
+/* fine-line snowflake SVGs scattered on the masthead (injected by JS) */
+.season-flake{position:absolute;z-index:0;pointer-events:none;line-height:0;user-select:none;
+  color:rgba(243,233,207,.75)}
+.season-flake.gold{color:rgba(201,164,76,.85)}
+.season-flake svg{display:block}
+
+/* --- garland: pine-needle band + glass baubles with brass sockets --- */
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:26px;z-index:6;pointer-events:none;
+  background-image:
+    /* specular highlights on each bauble */
+    radial-gradient(circle at 20px 15px,rgba(255,255,255,.95) 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 64px 15px,rgba(255,252,240,.95) 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 108px 15px,rgba(255,255,255,.9) 0 1.2px,transparent 2.2px),
+    /* brass sockets */
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    /* glass bauble bodies: burgundy / champagne / pine */
+    radial-gradient(circle at 22px 18px,#b04a58 0,#7A1F2B 3.6px,#47101a 5.2px,transparent 5.9px),
+    radial-gradient(circle at 66px 18px,#eed9a0 0,#C9A44C 3.6px,#7d5f24 5.2px,transparent 5.9px),
+    radial-gradient(circle at 110px 18px,#4d8a68 0,#1E4634 3.6px,#0e271c 5.2px,transparent 5.9px),
+    /* soft halos */
+    radial-gradient(circle at 22px 18px,rgba(122,31,43,.30) 0,transparent 10px),
+    radial-gradient(circle at 66px 18px,rgba(201,164,76,.30) 0,transparent 10px),
+    radial-gradient(circle at 110px 18px,rgba(30,70,52,.34) 0,transparent 10px),
+    /* pine-needle texture band */
+    repeating-linear-gradient(102deg,rgba(30,70,52,.95) 0 2px,rgba(62,116,86,.9) 2px 3px,transparent 3px 6px),
+    repeating-linear-gradient(78deg,rgba(20,48,36,.9) 0 2px,transparent 2px 6px),
+    /* branch stem + gold hairline */
+    linear-gradient(180deg,transparent 5px,#143024 5px,#143024 7px,transparent 7px),
+    linear-gradient(90deg,#7A1F2B,#C9A44C 50%,#1E4634);
+  background-size:132px 26px,132px 26px,132px 26px,
+                  4px 5px,4px 5px,4px 5px,
+                  132px 26px,132px 26px,132px 26px,
+                  132px 26px,132px 26px,132px 26px,
+                  100% 8px,100% 8px,100% 26px,100% 2px;
+  background-position:0 0,0 0,0 0,
+                      20px 8px,64px 8px,108px 8px,
+                      0 0,0 0,0 0,0 0,0 0,0 0,
+                      0 2px,0 2px,0 0,0 0;
+  background-repeat:repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    no-repeat,no-repeat,no-repeat,no-repeat}
+html[data-tac-theme="dark"] header.top::after{
+  filter:drop-shadow(0 3px 6px rgba(201,164,76,.28))}
+
+/* --- logo marks: gold star + line tree (inline SVG) --- */
+.season-logo-ico{display:inline-flex;align-items:center;gap:2px;margin-left:.18em;
+  vertical-align:-.08em;line-height:0}
+.season-logo-ico .ico-star{color:#E3C87E}
+.season-logo-ico .ico-tree{color:#7FB894}
+
+/* --- season pill: boutique label, deep pine + gold hairline --- */
+.tacd-meta span.season-pill{display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(201,164,76,.8)!important;border-radius:999px;
+  background:linear-gradient(180deg,#26543f,#1E4634);color:#F3E9CF!important;
+  font-weight:600;letter-spacing:.1em;padding:3px 13px 3px 10px;
+  box-shadow:inset 0 1px 0 rgba(243,233,207,.18),0 1px 6px rgba(20,48,36,.35)}
+.tacd-meta span.season-pill b{color:#E3C87E!important;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:.92em}
+.tacd-meta span.season-pill .ico-tree{color:#E3C87E;line-height:0;display:inline-flex}
+
+/* --- desktop: eyebrows, summary card, sidebar tree --- */
+@media (min-width:1200px){
+  header.top{border-bottom-color:transparent!important}
+  html[data-tac-theme] body main#overview.wrap p.tacd-eyebrow,html[data-tac-theme] body p.tacd-eyebrow{color:#7A1F2B!important;display:flex;align-items:center;gap:8px}
+  .season-eyebrow-ico{display:inline-flex;line-height:0;color:#C9A44C;flex:none}
+  html[data-tac-theme="dark"] body main#overview.wrap p.tacd-eyebrow,html[data-tac-theme="dark"] body p.tacd-eyebrow{color:#D9A05B!important}
+  article.bluf{position:relative;border-top-color:transparent!important;overflow:hidden}
+  article.bluf::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    border-radius:6px 6px 0 0;pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,#7A1F2B,#C9A44C 34%,#EAD9A4 50%,#C9A44C 66%,#1E4634)}
+  .season-bluf-mark{position:absolute;top:16px;right:22px;line-height:0;pointer-events:none;
+    color:rgba(122,31,43,.13);z-index:0}
+  html[data-tac-theme="dark"] .season-bluf-mark{color:rgba(201,164,76,.16)}
+  .season-pill-mobile{display:none!important}
+  .season-side-tree{margin-top:auto;text-align:center;padding:16px 10px 6px;pointer-events:none}
+  .season-side-tree .rule{height:1px;margin:0 18px 12px;
+    background:linear-gradient(90deg,transparent,rgba(201,164,76,.65),transparent)}
+  .season-side-tree .tree{line-height:0;color:#C9A44C;display:flex;justify-content:center}
+  .season-side-tree .greet{font-size:10px;font-weight:700;letter-spacing:.34em;text-indent:.34em;
+    color:#C9A44C;margin-top:9px;text-transform:uppercase}
+  .season-side-tree .sub{font-size:10px;letter-spacing:.22em;text-indent:.22em;
+    color:rgba(243,233,207,.55);margin-top:4px}
+}
+
+/* --- mobile: same components, smaller; layout untouched --- */
+@media (max-width:1199.98px){
+  .season-flake{display:none}
+  .season-pill-mobile{display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:2px;
+    font-size:11px;font-weight:700;letter-spacing:.12em;color:#F3E9CF;
+    border:1px solid rgba(201,164,76,.8);border-radius:999px;padding:2px 10px 2px 8px;
+    background:linear-gradient(180deg,#26543f,#1E4634);
+    box-shadow:inset 0 1px 0 rgba(243,233,207,.18);white-space:nowrap}
+  .season-pill-mobile .ico-tree{color:#E3C87E;line-height:0;display:inline-flex}
+  .season-side-tree{display:none!important}
+  .season-bluf-mark{display:none!important}
+}
+
+/* print: decorations off, label stays */
+@media print{
+  header.top::before,header.top::after,.season-flake,.season-side-tree,
+  .season-bluf-mark{display:none!important}
+}"""
+
+MUSE_SEASONAL_CHRISTMAS_JS = r"""/* TAC seasonal accent v3 — Christmas, refined: hand-drawn SVG line icons, no emoji. */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function svg(w, h, viewBox, inner) {
+    return '<svg width="' + w + '" height="' + h + '" viewBox="' + viewBox +
+      '" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" ' +
+      'stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  /* geometric tiered tree with star top + ornament dots */
+  function treeIcon(size, ornaments) {
+    var h = Math.round(size * 1.22);
+    var inner =
+      '<path d="M12 1.6l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 6.4l-1.85 1 .35-2.1L9 3.8l2.1-.3z" ' +
+        'fill="currentColor" stroke="none"/>' +
+      '<path d="M12 7.5L16.5 13H7.5z"/>' +
+      '<path d="M12 11L18.5 17.5h-13z"/>' +
+      '<path d="M12 14.8L20.5 22.5h-17z"/>' +
+      '<path d="M12 22.5v3"/>' +
+      '<path d="M8.8 26.5h6.4"/>';
+    if (ornaments) {
+      inner += '<circle cx="12" cy="11.6" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="9.6" cy="15.8" r=".85" fill="#E3C87E" stroke="none"/>' +
+        '<circle cx="14.6" cy="15.8" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="8.2" cy="20.4" r=".85" fill="#E3C87E" stroke="none"/>' +
+        '<circle cx="12" cy="19.6" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="15.9" cy="20.4" r=".85" fill="#E3C87E" stroke="none"/>';
+    }
+    return svg(size, h, '0 0 24 28', inner);
+  }
+  /* four-point star sparkle */
+  function starIcon(size) {
+    return svg(size, size, '0 0 24 24',
+      '<path d="M12 2c.7 5.2 2 8.4 4 10-2 1.6-3.3 4.8-4 10-.7-5.2-2-8.4-4-10 2-1.6 3.3-4.8 4-10z" ' +
+      'fill="currentColor" stroke="none"/>');
+  }
+  /* fine-line six-arm snowflake */
+  function snowIcon(size) {
+    var arm = '<path d="M12 2.5v19M12 5.5L9.6 3.4M12 5.5l2.4-2.1M12 18.5l-2.4 2.1M12 18.5l2.4 2.1"/>';
+    return svg(size, size, '0 0 24 24',
+      '<g>' + arm + '</g>' +
+      '<g transform="rotate(60 12 12)">' + arm + '</g>' +
+      '<g transform="rotate(120 12 12)">' + arm + '</g>' +
+      '<circle cx="12" cy="12" r="1.1"/>');
+  }
+
+  function addLogo() {
+    var logo = document.querySelector('.logo');
+    if (!logo || logo.querySelector('.season-logo-ico')) return;
+    var wrap = document.createElement('span');
+    wrap.className = 'season-logo-ico';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<span class="ico-star">' + starIcon(15) + '</span>' +
+      '<span class="ico-tree">' + treeIcon(17, false) + '</span>';
+    var i = logo.querySelector('i');
+    var anchor = i && i.nextSibling ? i.nextSibling : null;
+    logo.insertBefore(wrap, anchor);
+    var pill = document.createElement('span');
+    pill.className = 'season-pill-mobile';
+    pill.innerHTML = '<span class="ico-tree">' + treeIcon(11, false) + '</span>聖誕週';
+    logo.appendChild(pill);
+  }
+  function addFlakes() {
+    var header = document.querySelector('header.top');
+    if (!header || header.querySelector('.season-flake')) return;
+    var spots = [
+      { l: '33%', t: '12px', s: 17, g: false, o: .8, r: 12 },
+      { l: '52%', t: '40px', s: 12, g: true, o: .75, r: -8 },
+      { l: '66%', t: '9px', s: 20, g: false, o: .65, r: 24 },
+      { l: '81%', t: '38px', s: 13, g: true, o: .8, r: 6 },
+      { l: '93%', t: '12px', s: 16, g: false, o: .7, r: -16 }
+    ];
+    spots.forEach(function (p) {
+      var f = document.createElement('span');
+      f.className = 'season-flake' + (p.g ? ' gold' : '');
+      f.setAttribute('aria-hidden', 'true');
+      f.innerHTML = snowIcon(p.s);
+      f.style.left = p.l; f.style.top = p.t;
+      f.style.opacity = p.o;
+      f.style.transform = 'rotate(' + p.r + 'deg)';
+      header.appendChild(f);
+    });
+  }
+  function addPill() {
+    var meta = document.querySelector('.tacd-meta');
+    if (!meta) return false;
+    if (!meta.querySelector('.season-pill')) {
+      var s = document.createElement('span');
+      s.className = 'season-pill';
+      s.innerHTML = '<span class="ico-tree">' + treeIcon(12, false) + '</span>' +
+        '聖誕週 <b>Merry Christmas</b> · 美股聖誕休市';
+      meta.appendChild(s);
+    }
+    return true;
+  }
+  function addSideTree() {
+    var side = document.querySelector('.tac-side-tools');
+    if (!side) return false;
+    if (!side.querySelector('.season-side-tree')) {
+      var d = document.createElement('div');
+      d.className = 'season-side-tree';
+      d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<div class="rule"></div>' +
+        '<div class="tree">' + treeIcon(46, true) + '</div>' +
+        '<div class="greet">Merry Christmas</div>' +
+        '<div class="sub">聖 誕 快 樂</div>';
+      var foot = side.querySelector('.tac-side-foot');
+      if (foot) side.insertBefore(d, foot); else side.appendChild(d);
+    }
+    return true;
+  }
+  function addEyebrows() {
+    var ok = true;
+    document.querySelectorAll('p.tacd-eyebrow').forEach(function (e) {
+      if (!e.querySelector('.season-eyebrow-ico')) {
+        var s = document.createElement('span');
+        s.className = 'season-eyebrow-ico';
+        s.setAttribute('aria-hidden', 'true');
+        s.innerHTML = snowIcon(12);
+        e.insertBefore(s, e.firstChild);
+      }
+    });
+    return ok;
+  }
+  function addBlufMark() {
+    var bluf = document.querySelector('article.bluf');
+    if (!bluf) return false;
+    if (!bluf.querySelector('.season-bluf-mark')) {
+      var m = document.createElement('span');
+      m.className = 'season-bluf-mark';
+      m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = snowIcon(56);
+      bluf.appendChild(m);
+    }
+    return true;
+  }
+  function refresh() {
+    addLogo(); addFlakes();
+    addPill(); addSideTree(); addEyebrows(); addBlufMark();
+  }
+  function init() {
+    refresh();
+    var n = 0;
+    var t = setInterval(function () {
+      var ok = addPill() & addSideTree() & addEyebrows() & addBlufMark();
+      if ((ok && n > 4) || ++n > 40) clearInterval(t);
+    }, 150);
+    /* The desktop layout rebuilds its meta row when the viewport
+       crosses 1200px, which drops the season pill; re-add the accent
+       components after a resize settles. All adders are idempotent. */
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(refresh, 450);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();"""
+
+SEASONAL_THEMES = (
+    {
+        "key": "christmas",
+        "label": "聖誕週",
+        # Report dates 12/18-12/25 inclusive, every year; the 12/26
+        # edition (or the next published edition) is back to normal
+        # automatically, no manual removal.
+        "annual_windows": [((12, 18), (12, 25))],
+        "date_ranges": [],
+        "css": MUSE_SEASONAL_CHRISTMAS_CSS,
+        "js": MUSE_SEASONAL_CHRISTMAS_JS,
+    },
+)
+
+
+def _seasonal_theme_for(report_date):
+    """Return the seasonal theme active on report_date (a date), or None."""
+    md = (report_date.month, report_date.day)
+    for theme in SEASONAL_THEMES:
+        for start, end in theme.get("annual_windows", []):
+            if start <= end:
+                if start <= md <= end:
+                    return theme
+            elif md >= start or md <= end:  # window wraps across New Year
+                return theme
+        for start_iso, end_iso in theme.get("date_ranges", []):
+            if start_iso <= report_date.isoformat() <= end_iso:
+                return theme
+    return None
+
+
+def apply_seasonal_theme(soup, report_date):
+    """Inject the seasonal accent layer when report_date is in a window.
+
+    Outside every window this is a no-op and the rendered page carries
+    no seasonal class, element or attribute. The publish conversion
+    (to_release_html) intentionally keeps these components: the formal
+    edition of a seasonal report keeps its decorations.
+    """
+    theme = _seasonal_theme_for(report_date)
+    if theme is None:
+        return None
+    if soup.find(id="tac-seasonal-css") is not None:
+        return theme["key"]
+    head = soup.head
+    body = soup.body
+    if head is None or body is None:
+        raise ValueError("seasonal theme needs <head> and <body> elements")
+    if soup.html is not None:
+        soup.html["data-tac-season"] = theme["key"]
+    style = soup.new_tag("style", id="tac-seasonal-css")
+    style.string = theme["css"]
+    head.append(style)
+    script = soup.new_tag("script", id="tac-seasonal-js")
+    script.string = theme["js"]
+    body.append(script)
+    return theme["key"]
 
 
 def reject_cfd_cash_index_quotes(data):
@@ -3548,6 +5520,16 @@ def main():
             raise ValueError("no five-star previous-week economic cards rendered")
         for index, card in enumerate(previous_cards, 1):
             validate_economic_card(card, f"final previous-week card #{index}", "econ-event-toggle")
+    # Unified MUSE Builder enhancements; all added components derive from the current fixture
+    # or report date. They run after data/DOM validation and never write the formal homepage.
+    apply_pct_boxes(soup)
+    apply_dated_title_fix(soup)
+    apply_nav_position_fix(soup)
+    apply_toolbar_home_link(soup)
+    apply_sparklines(soup, data)
+    apply_desktop_layout(soup)
+    apply_seasonal_theme(soup, report_date)
+    apply_unify_consistency(soup)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
     if report_meta is None or report_meta.get("content") != report_iso:
