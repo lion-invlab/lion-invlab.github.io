@@ -2477,7 +2477,7 @@ def main():
                 sector_source.append(source_link(src["url"], "來源"))
                 sector_source.append("；")
             else:
-                sector_source.append(f"{ticker}｜待核實（缺來源或資料日期）；")
+                sector_source.append(f"{ticker}｜待確認（缺來源或資料日期）；")
     sector_list=sector_rows[0].parent
     for rank,(row,ticker,change) in enumerate(ranked, start=1):
         rank_node=unique(row,".rank",f"ETF {ticker} rank")
@@ -3288,7 +3288,7 @@ def main():
     focus_text = view.get_text(" ", strip=True)
     if "10/23" in focus_text or "2026/10/23" in focus_text:
         raise ValueError("stale 10/23 mother-template text remains in Today Focus")
-    # Unverified market rows are intentionally rendered as 待核實 by the current-run manifest.
+    # Unverified market rows are intentionally rendered as 待確認 by the current-run manifest.
     # Do not abort the entire report because a Treasury daily change is pending; the row-level
     # pending state is already enforced above and must remain visible rather than using stale data.
     for item in level_items:
@@ -3366,7 +3366,7 @@ def main():
             # compared with (or leak back into) the displayed quote.
             if record.get("qa_status") == "source_observation_pending":
                 if record.get("display") != "待確認" or record.get("change_display") != "待確認":
-                    raise ValueError(f"{panel_id}/{instrument}: pending source observation must render both quote and change as 待核實")
+                    raise ValueError(f"{panel_id}/{instrument}: pending source observation must render both quote and change as 待確認")
                 continue
             if str(record.get("display") or "").replace(",", "") != str(source.get("history_close") or "").replace(",", ""):
                 raise ValueError(f"{panel_id}/{instrument}: displayed quote differs from the captured historical close")
