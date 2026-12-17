@@ -1,0 +1,165 @@
+{
+ "report_date": "2026-12-18",
+ "trading_date": "2026-12-17",
+ "run_id": "MUSE-SIM-2026-12-18",
+ "summary_title": "晶片疑慮解除大反彈，利率油價同升",
+ "summary_points": [
+  {
+   "title": "定性",
+   "label": "定性",
+   "text": "週四主因是晶片政策疑慮解除（Lutnick 聽證、Anthropic 融資傳聞）引發跌深反彈，不是 Fed 轉鴿：升息機率升至 90.6%、油價與殖利率同升。反彈已擴散到 11 板塊，先守標普多空分水嶺 7,149.72，不追開高。"
+  },
+  {
+   "title": "台股",
+   "label": "台股",
+   "text": "央行升息半碼加房市鬆綁，金融營建情緒受惠；但美光財報優於預期盤後反跌，半導體防開高走低。台股昨收 38,267，量價跟不上先減碼。"
+  },
+  {
+   "title": "今日",
+   "label": "今日",
+   "text": "看日銀決策（預期升至 1.50%）與日本 CPI。Brent 站穩 89 美元上方、10 年期殖利率逼近 5%，兩者續升就降曝險。"
+  }
+ ],
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-18T05:00:00+08:00",
+   "source": "Reuters／Bloomberg",
+   "title": "美股晶片領漲全面反彈，輝達大漲約 12%",
+   "summary": "週四美股全面收高，科技與費半領漲、11 大板塊全漲。主因是晶片政策疑慮緩解：商務部長 Lutnick 聽證為輝達辯護、Anthropic 傳洽談 170 億美元融資採購輝達晶片，加上川習晶片表態續發酵。這是跌深反彈加疑慮解除，不是利率轉鴿：殖利率與油價同升。",
+   "url": "https://www.swissinfo.ch/eng/stocks-soar-with-confidence-in-ai-trade-restored:-markets-wrap/92556389"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-17T16:57:00+08:00",
+   "source": "中央銀行／鉅亨網",
+   "title": "台灣央行升息半碼至 2.125%，房市管制同步鬆綁",
+   "summary": "央行第 4 季理監事會一致同意升息 0.125 個百分點、結束連 10 凍，12/18 生效，理由是通膨壓力擴散、防第二輪效應；同時刪除自然人第 2 戶房貸成數上限、法人與第 3 戶以上成數上限 3 成放寬至 4 成。2026 年 GDP 預測上修至 13.50%、CPI 2.07%。利率緊、信用鬆，金融與營建情緒受惠，高估值股資金成本上升。",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-18T05:01:00+08:00",
+   "source": "Micron 公司公告",
+   "title": "美光財報雙創紀錄優於預期，盤後反跌約 4%",
+   "summary": "美光 Q1 FY2027 營收 636.1 億美元、非 GAAP EPS 39.93 美元，雙雙優於預期（W51 共識 619.2 億／38.26 美元），Q2 財測營收 680 億±15 億美元、EPS 43.50±1.00 美元再創高，毛利率約 87%。但正規盤已大漲，盤後回落約 4%：AI 記憶體需求驗證了，預期也已拉滿，台股半導體防開高走低。",
+   "url": "https://www.stockwatch.com/News/Item/U-z9898531-U!MU-20261217/U/MU"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-17T21:15:00+08:00",
+   "source": "ECB／Reuters",
+   "title": "ECB 升息 1 碼、英格蘭銀行意外按兵，路徑分歧",
+   "summary": "ECB 如預期升息 1 碼，存款利率升至 2.75%、12/23 生效，幕僚估今明年通膨均 3.1%。英格蘭銀行則以 5 比 4 意外維持 4.00%（市場原預期升息），稱最快明年 2 月再升。歐洲緊縮未同步加碼，緩和全球殖利率壓力，但能源通膨使 ECB 難以轉鴿。",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-18T03:30:00+08:00",
+   "source": "WSJ",
+   "title": "油輪攻擊擴大，Brent 漲至 89.45 美元",
+   "summary": "市場消息指伊朗 24 小時內攻擊至少 8 艘油輪，Brent 期貨週四漲 3.79% 至 89.45 美元、WTI 漲 3.45% 至 80.63 美元，荷姆茲溢價升級。油價站回 89 美元上方是通膨變數加重的訊號，也是各央行偏鷹的背景；能源股受惠，航空運輸與高估值股承壓。",
+   "url": "https://www.wsj.com/business/energy-oil/oil-extends-gains-as-middle-east-shipping-risks-threaten-resilient-gulf-flows-1f9e954c"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-17T13:30:00+08:00",
+   "source": "中央社／FTNN",
+   "title": "台股大漲 1,400 點收 38,267，台積電收 2,090 元",
+   "summary": "台股週四收漲 3.80% 至 38,267.23 點，台積電漲 3.47% 至 2,090 元，半導體權值領漲。央行下午升息半碼在收盤後公布，今日開盤要同時消化央行決策、美股大漲與美光盤後回落三股力量。",
+   "url": "https://www.ftnn.com.tw/news/605970"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-17T22:00:00+08:00",
+   "source": "Barron's",
+   "title": "Lutnick 聽證為輝達辯護，出口疑慮降溫",
+   "summary": "商務部長 Lutnick 稱輝達已依規定阻止受限晶片銷售、並取得向中國企業出售 12.7 萬顆 H200 的許可，市場最壞情境暫時排除，輝達大漲約 12%。但國會仍可能傳喚董事會，管制風險未消失。",
+   "url": "https://www.barrons.com/articles/nvidia-stock-price-lutnick-hearing-64bcc9f1"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-18T00:30:00+08:00",
+   "source": "Investor's Business Daily",
+   "title": "Anthropic 傳洽談 170 億美元融資買輝達晶片",
+   "summary": "Anthropic 據報與 Apollo、Blackstone、Goldman Sachs 洽談約 170 億美元融資採購輝達晶片，尚未定案。AI 資本支出由巨頭擴展至模型公司與私募信貸，支撐 GPU 與 HBM 需求，也要留意融資槓桿。",
+   "url": "https://www.investors.com/news/technology/nvidia-stock-commerce-secretary-decries-fake-news/"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-17T21:30:00+08:00",
+   "source": "Reuters",
+   "title": "初領失業金降至 18.1 萬人，Fed 鷹派訊號續出",
+   "summary": "初領失業金 18.1 萬人低於預期 19.5 萬人；Hammack 稱明年可能仍需升息數次，Goolsbee 在 CNBC 警告 AI 資料中心需求正把通膨轉為需求過熱。FedWatch 1 月升息機率升至 90.6%。",
+   "url": "https://www.reuters.com/business/us-weekly-jobless-claims-back-more-than-57-year-lows-2026-12-17/"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-17T21:30:00+08:00",
+   "source": "Barchart",
+   "title": "新屋開工與費城製造業轉弱，就業強、利率敏感產業弱",
+   "summary": "11 月新屋開工年率降至 119.1 萬戶、許可同為 119.1 萬戶，12 月費城聯準會製造業指數降至 2.3，均低於預期。高利率壓抑房市與製造，與就業強勁形成分化。",
+   "url": "https://www.barchart.com/story/news/9332915/stocks-surge-as-ai-optimism-lifts-chipmakers"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-17T19:38:00+08:00",
+   "source": "Accenture",
+   "title": "埃森哲財報優於預期，下季財測偏弱股價跌 3.1%",
+   "summary": "埃森哲 Q1 FY2027 EPS 4.06 美元、營收 194.4 億美元優於預期，新訂單 214.5 億美元；但 Q2 營收財測低於共識、全年 EPS 財測因匯率下修，股價收跌 3.13%。AI 顧問需求強，企業 IT 預算未全面加速。",
+   "url": "https://www.businesswire.com/news/home/20261217903480/en/Accenture-Reports-First-Quarter-Fiscal-2027-Results"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-18T05:17:00+08:00",
+   "source": "Reuters",
+   "title": "Nike 財報略低於預期，大中華營收年減 29%",
+   "summary": "Nike Q2 FY2027 營收 110.2 億美元、EPS 0.37 美元略低於預期，大中華年減 29%，重申全年營收高個位數下滑，盤後跌約 2.6%。消費轉型未見拐點，對台股鞋類代工偏空。",
+   "url": "https://www.reuters.com/business/retail-consumer/nike-misses-quarterly-revenue-estimates-china-weakness-drags-turnaround-2026-12-17/"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-17T18:58:00+08:00",
+   "source": "鉅亨網",
+   "title": "台灣列入美調查晶片出口名單，經濟部研議加嚴",
+   "summary": "美國國會要求商務部提供輝達晶片出口至台灣等 10 國紀錄，經濟部稱台美已建立管制合作、部分案件進入司法調查，將研議擴大高階晶片與伺服器管制。供應鏈合規成本可能上升，留意個股是否被點名。",
+   "url": "https://news.cnyes.com/news/id/6697035"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-17T21:30:00+08:00",
+   "source": "鉅亨網",
+   "title": "日銀決策前日圓急升，市場預期升息至 1.50%",
+   "summary": "日圓兌美元週四升值至 161.47，市場幾乎一致預期日銀今日升息 1 碼至 1.50%（共識調查，非已公布），焦點在是否暗示明年續升。日本 11 月 CPI 今日 07:30 台北公布，核心預期年增 2.6%。",
+   "url": "https://news.cnyes.com/news/id/6697264"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-17T08:30:00+08:00",
+   "source": "ABS",
+   "title": "澳洲 11 月失業率降至 4.8%，全職就業卻減少",
+   "summary": "澳洲 11 月失業率 4.8% 低於預期 4.9%，就業增加 1.79 萬人；但全職減少 4.18 萬人、兼職增加 5.97 萬人，結構偏弱。標題優於預期，澳幣週四漲 0.99%。",
+   "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026"
+  }
+ ],
+ "market_analysis": {
+  "political": "事件：▪️Lutnick 為輝達辯護｜聽證稱輝達依規定行事、取得 H200 對中許可，輝達大漲約 12%。 ▪️台灣列入晶片出口調查｜美方要求出口紀錄，經濟部研議加嚴管制。 ▪️油輪攻擊擴大｜Brent 漲至 89.45 美元，荷姆茲溢價升級。推論：▪️疑慮解除不等於管制結束｜國會仍可能傳喚董事會；油價則給通膨添柴。應對：▪️不追消息面｜晶片守線分批，Brent 站穩 89 美元上方能源與通膨曝險再評估。",
+  "policy_industry": "事件：▪️台灣央行升息半碼｜重貼現率升至 2.125%、房市管制鬆綁，GDP 預測上修至 13.50%。 ▪️美光財報創紀錄｜營收與 EPS 優於預期、Q2 財測再創高，盤後反跌約 4%。 ▪️埃森哲與 Nike 分化｜埃森哲訂單強但財測弱，Nike 大中華年減 29%。推論：▪️AI 需求驗證、預期拉滿｜好消息要看股價反應，美光盤後回落是警訊。應對：▪️台股分開看｜金融營建受惠政策，半導體防開高走低。",
+  "macro": "事件：▪️初領失業金 18.1 萬人｜低於預期，Hammack 與 Goolsbee 續釋鷹派訊號。 ▪️ECB 升息、英國按兵｜ECB 存款利率 2.75%，英格蘭銀行 5 比 4 維持 4.00%。 ▪️房市製造轉弱｜新屋開工與費城製造業低於預期。推論：▪️就業強、利率敏感產業弱｜Fed 沒停手理由，1 月升息機率 90.6%。應對：▪️判讀線不變｜機率回 70% 以下才全面加碼；今日日銀若鷹派，再降曝險。",
+  "markets": "事件：▪️美股全面反彈｜11 板塊全漲，科技與費半領漲，VIX 跌至 20.39。 ▪️台股漲 3.80%、亞歐跟漲｜日經、韓股、歐股同步收高，恆生與 STI 例外。 ▪️殖利率油價同升、美元回落｜10 年期 4.994%、Brent 89.45 美元，美元指數跌至 105.715。推論：▪️反彈擴散但成本上升｜利率與油價是反彈的天花板。應對：▪️守線分批｜標普守 7,149.72、SOX 守 10,041.43 才加碼，跌回下方先停手。",
+  "strategy": "事件：▪️本週定調｜晶片疑慮解除大反彈，利率油價同升，今日日銀決策驗證。推論：▪️基準情境｜指數高檔震盪、晶片強於大盤，部位中性。 ▪️風險情境｜日銀鷹派或油價續衝，殖利率破 5% 壓估值。應對：▪️先做什麼｜不追開高，金融營建與有訂單晶片分批。 ▪️加碼條件｜升息機率回 70% 以下、標普守分水嶺、美光盤後賣壓消化，三者齊備才放大。"
+ },
+ "market_analysis_takeaways": [
+  "政治：晶片疑慮解除，油價溢價升級。",
+  "政策產業：央行升息鬆房市，美光預期拉滿。",
+  "宏觀：就業強，Fed 沒停手理由。",
+  "市場：反彈擴散，利率油價是天花板。",
+  "策略：守線分批，不追開高。"
+ ],
+ "sentiment": "恐懼貪婪指數 32（Fear，前一日 22）、VIX 20.39（-14.22%）。情緒由極度恐懼修復至恐懼，反彈有擴散；但升息機率 90.6% 與油價同升，信心還沒回來。修復條件：機率回 70% 以下、標普守多空分水嶺 7,149.72。",
+ "calendar_note": "本週（W51）重點：台灣央行已升息半碼、ECB 升息、英格蘭銀行按兵；今日日本 CPI 07:30 與日銀決策（預期升至 1.50%）。Fed 本週最後一場為 Goolsbee 12/17 CNBC 訪談，12/18–25 未查到公開行程。",
+ "observations": "44 項行情以 Investing.com Historical Data Dec 17 列直讀為準（MOVE 用 TradingView 備援、恐懼貪婪用 CNN）；正式 Run 存在但無正式審核版，自製版為準。",
+ "outlook": "今日看日銀與日本 CPI；判讀線：標普多空分水嶺 7,149.72、Brent 89 美元、10 年期 5%。"
+}
