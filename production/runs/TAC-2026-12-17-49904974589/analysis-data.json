@@ -24,14 +24,14 @@
   "focus_news": [
     {
       "title": "Fed升息預期升溫，美元升至21個月高點",
-      "source": "Reuters／Investing.com",
-      "url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
-      "published_at": "2026-12-16T13:11:00-05:00",
-      "published_at_taipei": "2026-12-17T02:11:00+08:00",
-      "source_timezone": "America/New_York (EST, UTC-5)",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/",
+      "published_at": "2026-12-16",
+      "published_at_taipei": "2026-12-16",
+      "source_timezone": "Reuters publication date; exact publication time not exposed",
       "checked_at": "2026-12-17T07:40:17+08:00",
       "category": "美國貨幣政策／外匯",
-      "summary": "Fed上週升息一碼並暗示2027年仍可能進一步緊縮，Williams與Bowman的通膨談話延續偏鷹訊號，市場對1月再升息的定價超過八成。美元指數升至2025年3月以來高點，歐元、英鎊及日圓承壓。若美國利差優勢持續擴大，美元與短端殖利率可能維持強勢，高估值股票及新興市場資產將承受折現與匯率雙重壓力。",
+      "summary": "Reuters報導美元升至21個月高點，市場消化Fed偏鷹預測與最新美國數據；Fed上週升息一碼並暗示2027年可能進一步緊縮，Williams與Bowman的談話延續偏鷹訊號。CME FedWatch當時顯示1月升息一碼機率超過八成。若美國利差優勢持續擴大，美元與短端殖利率可能維持強勢，高估值股票及新興市場資產將承受折現與匯率雙重壓力。",
       "supporting_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "verification_status": "VERIFIED",
       "importance": "HIGH"
@@ -396,8 +396,8 @@
         "title": "Fed偏鷹政策與2027年升息定價",
         "domain": "us_policy",
         "classification": "policy_guidance_and_market_pricing",
-        "source_url": "https://au.investing.com/news/economy-news/dollarholds-groundas-traders-brace-for-more-rate-rises-4836753",
-        "published_at": "2026-12-16T13:11:00-05:00",
+        "source_url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/",
+        "published_at": "2026-12-16",
         "checked_at": "2026-12-17T07:40:17+08:00",
         "transmission": "升息預期若延續，美元與美債殖利率可能維持高檔，壓抑長久期成長股估值與高槓桿企業融資能力。"
       },
