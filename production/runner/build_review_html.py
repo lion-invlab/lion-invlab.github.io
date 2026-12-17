@@ -2256,6 +2256,19 @@ def main():
     set_text(unique(bluf, "h1", "summary headline"), summary_title)
     populate_summary_points_preserving_dom(summary, data.get("summary_points"))
     summary_source_receipt = remove_visible_sources_from_summary(bluf)
+    absence = data.get("editorial_absence")
+    if isinstance(absence, dict) and absence.get("status") == "ABSENT_DEADLINE":
+        absence_text = str(absence.get("display_text") or "").strip()
+        if not absence_text or not absence.get("error_code") or not absence.get("reason"):
+            raise ValueError("Stage 4 absence requires visible text, error_code and reason")
+        warning = unique(soup, ".top-warning", "Main review top warning")
+        banner = soup.new_tag("div")
+        banner["class"] = ["editorial-absence-banner"]
+        banner["role"] = "alert"
+        banner["style"] = "display:block!important;font-weight:800;padding:9px 12px;margin-top:6px;border:2px solid #b91c1c;border-radius:8px;"
+        banner.string = absence_text
+        warning.append(banner)
+        soup.html["data-editorial-absence"] = "ABSENT_DEADLINE"
     # Fill the five independent article layers only through Manifest-approved mother slots.
     market_analysis_receipt = populate_market_analysis_preserving_dom(soup, data, manifest)
     # Market sentiment narrative: replace the dedicated final interpretation card,
