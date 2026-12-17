@@ -2089,64 +2089,51 @@ def main():
     calendar_source = load_authoritative_calendar(data["report_date"], expected_commit=(data.get("run_metadata") or {}).get("main_commit_sha"))
     data.update(project_calendar_data(calendar_source))
     apply_last_week_economic_overrides(data)
+    apply_last_week_earnings_actuals(data)
     apply_calendar_impact_overrides(data)
-    if absence_mode:
-        # This mode intentionally publishes only market and economic-calendar
-        # content. Keep authoritative calendar provenance, but do not run or
-        # require earnings consensus/actual/reaction overlays for hidden sections.
-        data.setdefault("earnings", {})["events"]=[]
-        data.setdefault("last_week_earnings", {})["events"]=[]
-        data["earnings_consensus_projection_status"]={
-            "status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
-            "reason":"Stage 4 was absent at 06:45; earnings panels are suppressed in the market/calendar-only review."
-        }
-        report_layer_actuals_applied=False
-        report_layer_status_applied=False
-    else:
-        apply_last_week_earnings_actuals(data)
-        # Recalculate released cards in both the current week and Monday's prior-week section.
-        # Numeric consensus/actual pairs are sufficient; PIT and basis metadata remain disclosures.
+    # Recalculate released cards in both the current week and Monday's prior-week section.
+    # Numeric consensus/actual pairs are sufficient; PIT and basis metadata remain disclosures.
+    recalculate_released_earnings(
+        data, data.get("report_cutoff_taipei") or data["report_date"]
+    )
+    if args.earnings_consensus_projection:
+        consensus_projection=json.loads(Path(args.earnings_consensus_projection).read_text(encoding="utf-8"))
+        apply_consensus_projection(data, consensus_projection, calendar_source)
+        # Apply pre-release estimates first, then recalculate already-released cards.
         recalculate_released_earnings(
             data, data.get("report_cutoff_taipei") or data["report_date"]
         )
-        if args.earnings_consensus_projection:
-            consensus_projection=json.loads(Path(args.earnings_consensus_projection).read_text(encoding="utf-8"))
-            apply_consensus_projection(data, consensus_projection, calendar_source)
-            # Apply pre-release estimates first, then recalculate already-released cards.
-            recalculate_released_earnings(
-                data, data.get("report_cutoff_taipei") or data["report_date"]
-            )
-        elif data.get("report_date") == "2026-11-16":
-            data["earnings_consensus_projection_status"] = {
-                "status": "not_available",
-                "source": "main_calendar_only",
-                "reason": (
-                    "The authoritative main W47 calendar contains no accepted EPS/revenue "
-                    "consensus values. Per SIM-1.3, upcoming earnings cards must display "
-                    "預期資料尚未取得. Do not read simulation-branch calendar snapshots or infer estimates."
-                ),
-            }
-        report_layer_actuals_applied = apply_report_layer_earnings_actuals(data)
-        if report_layer_actuals_applied:
-            recalculate_released_earnings(
-                data, data.get("report_cutoff_taipei") or data["report_date"]
-            )
-        report_layer_status_applied = apply_report_layer_earnings_status(data)
-        if args.price_reactions:
-            reaction_doc=json.loads(Path(args.price_reactions).read_text(encoding="utf-8"))
-            reaction_calendar_side = "previous" if datetime.fromisoformat(data["report_date"]).weekday() == 0 else "current"
-            if (reaction_doc.get("main_commit_sha") != calendar_source["main_commit_sha"]
-                    or reaction_doc.get("calendar_blob_sha") != calendar_source[reaction_calendar_side]["blob_sha"]
-                    or reaction_doc.get("calendar_side", reaction_calendar_side) != reaction_calendar_side):
-                raise ValueError("earnings price reaction snapshot does not match the authoritative report-week calendar SHA")
-            reaction_map=reaction_doc.get("reactions",{})
-            reaction_target = "last_week_earnings" if reaction_calendar_side == "previous" else "earnings"
-            for event in data.get(reaction_target,{}).get("events",[]):
-                reaction=reaction_map.get(event.get("id"))
-                if reaction:
-                    event["price_reaction"]=reaction.get("display")
-                    event["price_reaction_source"]=reaction.get("source")
-                    event["price_reaction_source_url"]=reaction.get("source_url")
+    elif data.get("report_date") == "2026-11-16":
+        data["earnings_consensus_projection_status"] = {
+            "status": "not_available",
+            "source": "main_calendar_only",
+            "reason": (
+                "The authoritative main W47 calendar contains no accepted EPS/revenue "
+                "consensus values. Per SIM-1.3, upcoming earnings cards must display "
+                "預期資料尚未取得. Do not read simulation-branch calendar snapshots or infer estimates."
+            ),
+        }
+    report_layer_actuals_applied = apply_report_layer_earnings_actuals(data)
+    if report_layer_actuals_applied:
+        recalculate_released_earnings(
+            data, data.get("report_cutoff_taipei") or data["report_date"]
+        )
+    report_layer_status_applied = apply_report_layer_earnings_status(data)
+    if args.price_reactions:
+        reaction_doc=json.loads(Path(args.price_reactions).read_text(encoding="utf-8"))
+        reaction_calendar_side = "previous" if datetime.fromisoformat(data["report_date"]).weekday() == 0 else "current"
+        if (reaction_doc.get("main_commit_sha") != calendar_source["main_commit_sha"]
+                or reaction_doc.get("calendar_blob_sha") != calendar_source[reaction_calendar_side]["blob_sha"]
+                or reaction_doc.get("calendar_side", reaction_calendar_side) != reaction_calendar_side):
+            raise ValueError("earnings price reaction snapshot does not match the authoritative report-week calendar SHA")
+        reaction_map=reaction_doc.get("reactions",{})
+        reaction_target = "last_week_earnings" if reaction_calendar_side == "previous" else "earnings"
+        for event in data.get(reaction_target,{}).get("events",[]):
+            reaction=reaction_map.get(event.get("id"))
+            if reaction:
+                event["price_reaction"]=reaction.get("display")
+                event["price_reaction_source"]=reaction.get("source")
+                event["price_reaction_source_url"]=reaction.get("source_url")
     is_live_key_levels = False
     if args.key_levels_live:
         live=json.loads(Path(args.key_levels_live).read_text(encoding="utf-8"))
@@ -2301,22 +2288,14 @@ def main():
             for node in box.select(".newsitem"):
                 node.decompose()
             box["data-editorial-absence"] = "true"
-        for section_id in ("sp500-earnings-health",):
-            node = soup.select_one(f"#{section_id}")
-            if node is not None:
-                node["hidden"] = "hidden"
-                node["style"] = (str(node.get("style") or "") + ";display:none!important").strip(";")
+        health_panel = soup.select_one("#sp500-earnings-health")
+        if health_panel is not None:
+            # Preserve the style-locked mother-owned component; native hidden
+            # attribute suppresses it without changing its approved DOM/style shape.
+            health_panel["hidden"] = "hidden"
         for link in soup.select('a[href="#news-scan"], a[href="#sp500-earnings-health"]'):
             link["hidden"] = "hidden"
             link["aria-hidden"] = "true"
-        if monday:
-            previous_earnings = soup.select_one("#last-week-earnings")
-            if previous_earnings is not None:
-                previous_earnings["hidden"] = "hidden"
-                previous_earnings["style"] = (str(previous_earnings.get("style") or "") + ";display:none!important").strip(";")
-            for link in soup.select('a[href="#last-week-earnings"]'):
-                link["hidden"] = "hidden"
-                link["aria-hidden"] = "true"
     else:
         # Rebuild every news card's complete data-bearing fields from the current JSON.
         # Never retain mother-template source URLs, publication timestamps or report-window labels.
@@ -2907,7 +2886,7 @@ def main():
     validate_calendar_group_order(panels,"economic calendar")
     earn=unique(soup,"#earnings","earnings calendar")
     earnings=data.get("earnings",{}).get("events",[])
-    if not earnings and not absence_mode: raise ValueError("current-week earnings calendar data missing")
+    if not earnings: raise ValueError("current-week earnings calendar data missing")
     title=earn.select_one(".title small")
     if title: set_text(title,"%s～%s｜%s｜資料截點 %s 台灣時間" % (data["earnings"]["week_start"],data["earnings"]["week_end"],data["earnings"]["week_id"],report_cutoff))
     ep=unique(earn,".week-earnings-panels","earnings panels")
@@ -3083,41 +3062,40 @@ def main():
         if lw_summary: set_text(lw_summary, f"展開上週經濟行事曆（{lw_range}）")
         lw_heading=lw.select_one(".calendar-status-heading.published")
         if lw_heading: set_text(lw_heading, "上週已公布｜全球五顆星重要經濟事件")
-        if not absence_mode:
-            le = unique(soup, "#last-week-earnings", "last-week earnings")
-            le_title = le.select_one(".title small")
-            if le_title: set_text(le_title, f"{last_earn.get('week_start','')}～{last_earn.get('week_end','')}｜{last_earn.get('week_id','')}｜上週五星財報")
-            le_details = unique(le, "details.last-week-earnings-collapse", "last-week earnings collapse")
-            le_list = unique(le_details, ".earnings-accordion-list", "last-week earnings list")
-            le_template = le_list.select_one("details.earnings-accordion")
-            if le_template is None: raise ValueError("Monday mother last-week earnings card template missing")
-            le_template_html = str(le_template)  # freeze before removing the original card from the live list
-            for old_card in le_list.find_all("details", class_="earnings-accordion", recursive=False):
-                old_card.decompose()
-            for x in last_earn.get("events", []):
-                if int(x.get("stars") or 0) < 5 or x.get("status") != "released": continue
-                card = BeautifulSoup(le_template_html, "html.parser").find("details", class_="earnings-accordion")
-                if card is None: raise ValueError("Frozen Monday retrospective earnings prototype could not be parsed")
-                day, clock = dateparts(x.get("date", ""))
-                if not x.get("time_known", False): clock = "時間未確認"
-                fields = [(".earnings-us-date", day), (".earnings-tw-date", ("盤前" if x.get("session")=="before_market" else "盤後" if x.get("session")=="after_market" else "時段待核實")+"；"+clock), (".earnings-company-name", x.get("company","")), (".earnings-company-sub", str(x.get("ticker",""))+"｜"+str(x.get("industry",""))), (".earnings-stars", startext(x))]
-                for sel, val in fields:
-                    node = card.select_one(sel)
-                    if node: set_text(node, val)
-                details = card.select_one(".earnings-accordion-details")
-                if details:
-                    grid = details.select_one(".earnings-results-grid")
-                    update_actual_results_grid(grid, x)
-                    update_published_earnings_detail_fields(details, x, clock)
-                le_list.append(card)
-            if not le_list.select("details.earnings-accordion"): raise ValueError("W45 has no verified five-star published earnings")
-            le_range=f"{last_earn.get('week_start','')[5:7]}/{last_earn.get('week_start','')[8:10]}～{last_earn.get('week_end','')[5:7]}/{last_earn.get('week_end','')[8:10]}"
-            le_summary=le_details.select_one("summary")
-            if le_summary: set_text(le_summary, f"展開上週財報行事曆（{le_range}）")
-            le_heading=le.select_one(".calendar-status-heading.published")
-            if le_heading: set_text(le_heading, "上週已公布｜五星財報，依公布日期排序")
-            le_source=le.select_one(".source")
-            if le_source: set_text(le_source, f"排序依美國公司實際公布日期（{le_range.replace('～','→')}）；台灣時間另列。僅納入重要性五星的已公布代表性公司，非所有市場財報完整清單。EPS 及營收採 GAAP／非 GAAP 時已註明口徑；未能核實的欄位明確標示待核。")
+        le = unique(soup, "#last-week-earnings", "last-week earnings")
+        le_title = le.select_one(".title small")
+        if le_title: set_text(le_title, f"{last_earn.get('week_start','')}～{last_earn.get('week_end','')}｜{last_earn.get('week_id','')}｜上週五星財報")
+        le_details = unique(le, "details.last-week-earnings-collapse", "last-week earnings collapse")
+        le_list = unique(le_details, ".earnings-accordion-list", "last-week earnings list")
+        le_template = le_list.select_one("details.earnings-accordion")
+        if le_template is None: raise ValueError("Monday mother last-week earnings card template missing")
+        le_template_html = str(le_template)  # freeze before removing the original card from the live list
+        for old_card in le_list.find_all("details", class_="earnings-accordion", recursive=False):
+            old_card.decompose()
+        for x in last_earn.get("events", []):
+            if int(x.get("stars") or 0) < 5 or x.get("status") != "released": continue
+            card = BeautifulSoup(le_template_html, "html.parser").find("details", class_="earnings-accordion")
+            if card is None: raise ValueError("Frozen Monday retrospective earnings prototype could not be parsed")
+            day, clock = dateparts(x.get("date", ""))
+            if not x.get("time_known", False): clock = "時間未確認"
+            fields = [(".earnings-us-date", day), (".earnings-tw-date", ("盤前" if x.get("session")=="before_market" else "盤後" if x.get("session")=="after_market" else "時段待核實")+"；"+clock), (".earnings-company-name", x.get("company","")), (".earnings-company-sub", str(x.get("ticker",""))+"｜"+str(x.get("industry",""))), (".earnings-stars", startext(x))]
+            for sel, val in fields:
+                node = card.select_one(sel)
+                if node: set_text(node, val)
+            details = card.select_one(".earnings-accordion-details")
+            if details:
+                grid = details.select_one(".earnings-results-grid")
+                update_actual_results_grid(grid, x)
+                update_published_earnings_detail_fields(details, x, clock)
+            le_list.append(card)
+        if not le_list.select("details.earnings-accordion"): raise ValueError("W45 has no verified five-star published earnings")
+        le_range=f"{last_earn.get('week_start','')[5:7]}/{last_earn.get('week_start','')[8:10]}～{last_earn.get('week_end','')[5:7]}/{last_earn.get('week_end','')[8:10]}"
+        le_summary=le_details.select_one("summary")
+        if le_summary: set_text(le_summary, f"展開上週財報行事曆（{le_range}）")
+        le_heading=le.select_one(".calendar-status-heading.published")
+        if le_heading: set_text(le_heading, "上週已公布｜五星財報，依公布日期排序")
+        le_source=le.select_one(".source")
+        if le_source: set_text(le_source, f"排序依美國公司實際公布日期（{le_range.replace('～','→')}）；台灣時間另列。僅納入重要性五星的已公布代表性公司，非所有市場財報完整清單。EPS 及營收採 GAAP／非 GAAP 時已註明口徑；未能核實的欄位明確標示待核。")
 
 
     # Remove stale mother-template dates from news, CNN, FactSet and FedWatch panels.
