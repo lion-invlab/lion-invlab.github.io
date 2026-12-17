@@ -3,7 +3,8 @@
   "title": "TAC Stage 2 minimal model observations",
   "type": "object",
   "required": [
-    "observations_min"
+    "observations_min",
+    "fedwatch_min"
   ],
   "properties": {
     "observations_min": {
@@ -105,7 +106,25 @@
           "type": "string"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "target_meeting",
+            "current_target_range",
+            "updated_at_tw",
+            "probabilities",
+            "web_reader_ref",
+            "web_line_start",
+            "web_line_end"
+          ]
+        },
+        {
+          "required": [
+            "reason"
+          ]
+        }
+      ]
     }
   },
   "additionalProperties": false
