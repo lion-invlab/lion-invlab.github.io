@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "status": "PAGES_DEPLOY_PENDING",
+  "report_date": "2026-12-17",
+  "run_id": "TAC-2026-12-17-49904974589",
+  "stage5_status": "PARTIAL",
+  "source": {
+    "repository": "lion-invlab/lion-invlab.github.io",
+    "branch": "main",
+    "run_path": "production/runs/TAC-2026-12-17-49904974589/review.html",
+    "workflow_run_id": "49904974589",
+    "workflow_run_attempt": "1",
+    "trigger_commit_sha": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d"
+  },
+  "targets": {
+    "html": "preview/main/2026-12-17-review.html",
+    "qa": "preview/main/2026-12-17-review.qa.json",
+    "delivery_receipt": "preview/main/2026-12-17-review.delivery.json"
+  },
+  "html": {
+    "sha256": "862b9f0e4ec408253abb1dd898a643c7cc976c1b32048c16e0fbd88e332d3e89",
+    "git_blob_sha": "0f2f69342f5a70f8a157c65bc28eafd217e69c5c"
+  },
+  "qa": {
+    "sha256": "2d91bf4fd22e9b1200e8563d1646c0d209aa4cfc4dbaae47f22d137e1d4649ee",
+    "source_qa_sha256": "d7048584dba5126690e5594ed1f2a039f0baf77fc852f030ea29ce73c83788a7"
+  },
+  "builder_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+  "stage_wr_loaded": {
+    "status": "PASS",
+    "stage": "STAGE_6",
+    "wr_path": "production/stages/STAGE_6_DELIVERY.md",
+    "wr_loaded": true,
+    "wr_read_mode": "FULL_UTF8_FILE_READ",
+    "wr_bytes_read": 3953,
+    "rules_text_loaded": true,
+    "wr_sha256": "3af988f202122da2a2beecf99132210aa300a82078184090feecb69f0e90bbc3",
+    "governance_compatibility": {
+      "status": "APPROVED_COMPATIBLE_SUCCESSOR",
+      "run_id": "TAC-2026-12-17-49904974589",
+      "baseline_commit_sha": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d",
+      "approved_paths": [
+        "production/runner/validate_chatgpt_web_observations.py"
+      ],
+      "mismatches": {
+        "production/runner/validate_chatgpt_web_observations.py": {
+          "from": "67d2a39de1eabe87877cd50c222357425a4195ed",
+          "to": "94d964ee124665255e947552ffc634b682cb6bf4"
+        }
+      },
+      "approval": {
+        "status": "APPROVED",
+        "approved_by_owner": true,
+        "approved_at": "2026-12-17",
+        "evidence": "The owner explicitly approved adding a Stage 2-only compatibility record for exact Run TAC-2026-12-17-49904974589, limited to the validator blob transition listed above. The 2026-12-16 entry and all of its SHA pins remain unchanged; no source policy, quote validation, QA threshold, schedule, or homepage publication is waived."
+      }
+    },
+    "wr_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_git_blob_sha": "3814b35bc249888a79b1cb1477994dd7f4c4ee49",
+    "stage1_pinned_commit": "72fc1ae2b51def9a963fb26f7ddaa4863eba1d2d"
+  },
+  "stage5_receipt_sha256": "ea5bf197d5d92ae541c08bf0f9a52fb6d490256e8342eb61d5cb93bd4260ceba",
+  "protected_paths_unchanged": true,
+  "protected_paths": [
+    "index.html",
+    "data/calendar/weeks",
+    "production/templates/monday-mother-template.html",
+    "production/templates/weekday-mother-template.html",
+    "production/config/mother-template-manifest.json",
+    "data/calendar/weeks"
+  ],
+  "formal_homepage_modified": false,
+  "history_archive_modified": false,
+  "payload_commit_sha": "PENDING",
+  "pages_deployment_commit_sha": "PENDING",
+  "pages_workflow_run_id": null,
+  "pages_workflow_conclusion": null,
+  "public_url_verified": false
+}
