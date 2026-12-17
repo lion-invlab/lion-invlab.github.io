@@ -250,13 +250,26 @@ class WatchdogTests(unittest.TestCase):
             self.assertEqual(result["action"],"dispatch_recover")
             self.assertIn("existing Stage 4 content",result["reason"])
 
-    def test_0645_deadline_alerts_with_missing_items_when_stage4_is_not_ready(self):
+    def test_0645_deadline_dispatches_absence_only_when_market_and_calendar_are_ready(self):
         with tempfile.TemporaryDirectory() as tmp:
-            run_dir=make_run(Path(tmp))
+            run_dir=make_run(Path(tmp),stages={"STAGE_2":"PASS","STAGE_3":"PASS","STAGE_4":"READY"})
+            state=json.loads((run_dir/"run-state.json").read_text())
+            state["stages"]["STAGE_2"]["receipt_path"]=f"production/runs/{run_dir.name}/stage2-market-snapshot-qa.json"
+            state["stages"]["STAGE_3"]["receipt_path"]=f"production/runs/{run_dir.name}/stage3-calendar-receipt.json"
+            (run_dir/"run-state.json").write_text(json.dumps(state),encoding="utf-8")
+            (run_dir/"stage2-market-snapshot-qa.json").write_text("{}",encoding="utf-8")
+            (run_dir/"stage3-calendar-receipt.json").write_text("{}",encoding="utf-8")
             result=decide(Path(tmp),self.at("06:45"))
             self.assertEqual(result["action"],"dispatch_continue")
             self.assertIn("Stage 4 absent",result["reason"])
             self.assertIn("STAGE_4",result["reason"])
+
+    def test_0645_deadline_fails_closed_when_market_or_calendar_is_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(Path(tmp))
+            result=decide(Path(tmp),self.at("06:45"))
+            self.assertEqual(result["action"],"deadline_fail")
+            self.assertIn("Stage 2 market data or Stage 3 calendar is missing",result["reason"])
 
     def test_watchdog_detects_failed_stage_before_recovery_shortcuts(self):
         with tempfile.TemporaryDirectory() as tmp:
