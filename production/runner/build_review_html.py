@@ -638,7 +638,24 @@ body{padding-top:var(--tac-fixed-header-h,0px)!important}
 #tac-side-tools .tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
 #tac-fund-notice{inset:auto!important;right:18px!important;bottom:18px!important;left:auto!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;display:block!important;z-index:100500}
 #tac-fund-notice[hidden]{display:none!important}
-#tac-fund-notice .tfn-dialog{width:min(380px,calc(100vw - 36px))!important;max-height:62dvh!important;border-radius:14px!important;box-shadow:0 14px 44px rgba(11,31,58,.30)!important}
+#tac-fund-notice{right:14px!important;bottom:14px!important}
+#tac-fund-notice .tfn-dialog{width:min(300px,calc(100vw - 28px))!important;max-height:44dvh!important;border-radius:12px!important;box-shadow:0 10px 32px rgba(11,31,58,.28)!important;overflow:auto!important}
+/* Residual fix 2026-12-17: compact corner card, must not cover news text */
+#tac-fund-notice .tfn-head{padding:9px 12px!important}
+#tac-fund-notice .tfn-head h2{font-size:15px!important}
+#tac-fund-notice .tfn-x{padding:2px 9px!important;font-size:16px!important}
+#tac-fund-notice .tfn-body{padding:9px!important}
+#tac-fund-notice .tfn-card{padding:9px 10px!important;border-radius:10px!important}
+#tac-fund-notice .tfn-title{font-size:14px!important;margin-bottom:8px!important}
+#tac-fund-notice .tfn-subtitle{font-size:12px!important;margin-bottom:6px!important}
+#tac-fund-notice .tfn-list{gap:6px!important}
+#tac-fund-notice .tfn-item{grid-template-columns:10px 52px minmax(0,1fr) auto!important;gap:6px!important;padding:6px 8px!important;border-radius:8px!important}
+#tac-fund-notice .tfn-date{font-size:13px!important}
+#tac-fund-notice .tfn-name{font-size:12px!important}
+#tac-fund-notice .tfn-days{font-size:11px!important}
+#tac-fund-notice .tfn-foot{padding:8px 12px!important}
+#tac-fund-notice .tfn-ack{font-size:13px!important}
+#tac-fund-notice .tfn-ack input{width:17px!important;height:17px!important}
 }
 @media print{header.top{position:static!important}body{padding-top:0!important}}
 /* Toolbar buttons/scroll fix (owner report 2026-12-17 12:04): the navy
