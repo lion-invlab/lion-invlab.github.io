@@ -150,7 +150,7 @@ def assemble_editorial_min(min_doc:dict,bundle:dict,data:dict)->dict:
     core_points=[{"label":p["event"],"text":f"事件：{p['event']}；推論：{p['inference']}；應對：{p['response']}"} for p in points]
     return {"summary_title":"昨日盤勢定性與應對","summary":min_doc["summary"],
       "summary_points":[{"label":f"速讀{i+1}","text":v} for i,v in enumerate(quick)],
-      "focus_news":focus,"headlines":headlines,"market_analysis":market_analysis,
+      "focus_news":focus,"headlines":headlines,"news_selection":min_doc["news_selection"],"market_analysis":market_analysis,
       "political_scan":{"domains_checked":list(domains),
         "domains":[{"domain":d,"note":domain_notes[d]} for d in domains],
         "checked_at":cutoff,"findings":findings,
