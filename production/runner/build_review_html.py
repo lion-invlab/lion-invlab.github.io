@@ -624,6 +624,38 @@ main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
 """
 
 
+def apply_toolbar_home_link(soup):
+    """Add 早報首頁 as the first toolbar item (owner decision 2026-12-17).
+
+    The mother template toolbar lists the tool pages but no way back to
+    the report homepage; copies of the toolbar on other pages inherit
+    the gap. Insert the home link right after the QUICK ACCESS caption
+    (relative href: the review lives under preview/main/, the homepage
+    and history copies are adjusted at publish time). Idempotent.
+    """
+    aside = soup.select_one("#tac-side-tools")
+    if aside is None:
+        return 0
+    for link in aside.select("a.tac-side-link"):
+        if "早報首頁" in link.get_text():
+            return 0
+    caption = aside.select_one(".tac-side-caption")
+    if caption is None:
+        return 0
+    anchor = soup.new_tag("a")
+    anchor["class"] = ["tac-side-link"]
+    anchor["href"] = "../../index.html"
+    icon = soup.new_tag("span")
+    icon["class"] = ["tac-side-icon"]
+    icon.string = "📰"
+    label = soup.new_tag("span")
+    label.string = "早報首頁"
+    anchor.append(icon)
+    anchor.append(label)
+    caption.insert_after(anchor)
+    return 1
+
+
 def apply_nav_position_fix(soup):
     """Sticky-nav anchor offset + scrollspy (owner decision 2026-12-17).
 
@@ -2075,6 +2107,9 @@ def to_release_html(html):
     html = html.replace('；本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。', '。')
     html = html.replace('審核版｜行情資料基準', '正式版｜行情資料基準')
     html = html.replace('審核版', '正式版')  # comments/metadata residue
+    # Toolbar home link: review sits in preview/main/, homepage at root.
+    html = html.replace('href="../../index.html"><span class="tac-side-icon">📰</span>',
+                        'href="index.html"><span class="tac-side-icon">📰</span>')
     return html
 
 def reject_cfd_cash_index_quotes(data):
@@ -5506,6 +5541,7 @@ def main():
     apply_pct_boxes(soup)
     apply_dated_title_fix(soup)
     apply_nav_position_fix(soup)
+    apply_toolbar_home_link(soup)
     apply_sparklines(soup, data)
     apply_desktop_layout(soup)
     apply_seasonal_theme(soup, report_date)
