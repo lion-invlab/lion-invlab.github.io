@@ -231,6 +231,8 @@ def main():
     market_analysis=editorial["market_analysis"]
     political_scan=editorial["political_scan"]
     before=market_snapshot_digest(data)
+    if before!=stage2_summary.get("market_snapshot_sha256") or before!=bundle.get("market_snapshot_sha256"):
+        raise SystemExit("Stage 4 frozen market snapshot no longer matches the Stage 2 / digest SHA")
     summary_points=editorial.get("summary_points") or []
     focus_news=editorial.get("focus_news") or []
     headlines=editorial.get("headlines") or []
@@ -262,6 +264,8 @@ def main():
     if "pending_items" in editorial:
         data["pending_items"]=editorial["pending_items"]
     after=market_snapshot_digest(data)
+    if after!=before:
+        raise SystemExit("Stage 4 editorial assembly changed frozen market data")
     # Preserve the before/after result for Stage 5; Stage 4 does not run a QA gate.
     fixture_path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     analysis={
