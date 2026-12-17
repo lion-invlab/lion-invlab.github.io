@@ -59,6 +59,9 @@ assert "Wait for exact Run-scoped Stage 2 worker handoff" in stage2
 assert "task-stage2.json" in stage1
 assert "build_task_stage2" in Path("production/runner/create_run_fixture.py").read_text(encoding="utf-8")
 assert "stage2_status != 'DELIVERED_WITH_NOTES'" in stage2
+assert "DELIVERED_WITH_NOTES" in Path("production/runner/run_stage3.py").read_text(encoding="utf-8")
+assert "DELIVERED_WITH_NOTES" in Path("production/runner/run_stage4.py").read_text(encoding="utf-8")
+assert "DELIVERED_WITH_NOTES" in Path("production/runner/run_stage5.py").read_text(encoding="utf-8")
 assert "market-history-web-observations.json" in stage2
 assert "accept_stage_submission.py --run-dir \"$RUN_DIR\" --stage STAGE_2" in stage2
 
