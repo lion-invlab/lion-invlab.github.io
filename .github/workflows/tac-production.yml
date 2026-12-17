@@ -413,8 +413,6 @@ jobs:
               raise SystemExit("Invalid report_date; expected YYYY-MM-DD.")
           matches=[]
           for context_path in Path("production/runs").glob("TAC-*/run-context.json"):
-              # Legacy Run directories may contain a directory with this reserved name.
-              # Only actual files are authoritative Run contexts.
               if not context_path.is_file():
                   continue
               context=json.loads(context_path.read_text(encoding="utf-8"))
@@ -435,8 +433,6 @@ jobs:
                   validate_state(json.loads(state_path.read_text(encoding="utf-8")),expected_run_id=stable_id)
                   print("__RESUME_EXISTING__")
                   sys.exit(0)
-              # A later Run explicitly supersedes its predecessor. Superseded
-              # Runs remain immutable evidence and must never be selected for recovery.
               superseded_ids=set()
               for run_dir in matches:
                   context=json.loads((run_dir/"run-context.json").read_text(encoding="utf-8"))
@@ -452,9 +448,6 @@ jobs:
               if mode not in ("new","recover","rerun"):
                   raise SystemExit(f"A stateful Run already exists for {target}; choose new, recover, or rerun explicitly.")
               if mode == "new":
-                  # A new production attempt always receives a fresh workflow-scoped Run ID.
-                  # Preserve the latest active prior Run as immutable evidence; Stage 1
-                  # creates a blank-first fixture and never copies its market/calendar/news data.
                   if len(stateful)>1:
                       raise SystemExit(f"New Run requires at most one unsuperseded prior Run; found {len(stateful)}.")
                   prior=stateful[0]
@@ -464,6 +457,7 @@ jobs:
                       stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
                   ):
                       raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
+                  supersedes=prior.name
               elif mode == "recover":
                   eligible=[]
                   for candidate in stateful:
@@ -472,28 +466,26 @@ jobs:
                       if state.get("overall_status") not in ("RUNNING","FAILED"):
                           continue
                       stages=state.get("stages") or {}
-                      if stages.get("STAGE_5",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES") or stages.get("STAGE_6",{}).get("status")=="PASS":
+                      if stages.get("STAGE_5",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES") or stages.get("STAGE_6",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES"):
                           continue
                       preview=[Path("preview")/f"{target}-review.html",Path("preview")/f"{target}-review.qa.json",Path("preview")/f"{target}-review.delivery.json"]
-                      if any(path.exists() for path in preview):
+                      delivered_files=[Path("preview/main")/f"{target}-review.html",Path("preview/main")/f"{target}-review.qa.json",Path("preview/main")/f"{target}-review.delivery.json"]
+                      if any(path.exists() for path in preview+delivered_files):
                           continue
                       eligible.append(candidate)
                   if len(eligible)!=1:
                       raise SystemExit(f"Recovery requires exactly one valid unfinished Run with run-state; found {len(eligible)}.")
                   prior=eligible[0]
-                  delivered_files=[
-                      Path("preview/main")/f"{target}-review.html",
-                      Path("preview/main")/f"{target}-review.qa.json",
-                      Path("preview/main")/f"{target}-review.delivery.json"
-                  ]
                   if ((prior/"stage5-render-qa-receipt.json").exists()
-                      or (prior/"stage6-delivery-receipt.json").exists()
-                      or any(path.exists() for path in delivered_files)):
-                      raise SystemExit(f"Prior Run {prior.name} has Stage 5/6 or Preview evidence; recover is prohibited.")
+                      or (prior/"stage6-delivery-receipt.json").exists()):
+                      raise SystemExit(f"Prior Run {prior.name} has Stage 5/6 evidence; recover is prohibited.")
+                  supersedes=prior.name
               else:
                   if len(stateful)!=1:
                       raise SystemExit(f"Explicit rerun requires exactly one stateful prior Run; found {len(stateful)}.")
-                           print(supersedes)
+                  prior=stateful[0]
+                  supersedes=prior.name
+          print(supersedes)
           PY
           )"
           RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"
@@ -502,18 +494,6 @@ jobs:
             SUPERSEDES_RUN_ID=""
             RESUME_EXISTING=true
           fi
-          if [ "$DISPATCH_MODE" = "recover" ] && [ -n "$SUPERSEDES_RUN_ID" ]; then
-            RUN_ID="$SUPERSEDES_RUN_ID"
-            RESUME_EXISTING=true
-            SUPERSEDES_RUN_ID=""
-          fi
-          RUN_DIR="production/runs/$RUN_ID"
-          echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
-          print(supersedes)
-          PY
-          )"
-          RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"
-          RESUME_EXISTING=false
           if [ "$DISPATCH_MODE" = "recover" ] && [ -n "$SUPERSEDES_RUN_ID" ]; then
             RUN_ID="$SUPERSEDES_RUN_ID"
             RESUME_EXISTING=true

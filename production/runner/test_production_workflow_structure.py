@@ -264,3 +264,8 @@ assert "DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45" 
 assert "DELIVERY_DEADLINE_EXCEEDED_" in workflow
 
 assert workflow.count("DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}") == 2
+
+# Stage 1 shell/Python handoff must have exactly one complete supersedes resolver.
+assert workflow.count("print(supersedes)") == 1
+assert "supersedes=prior.name" in workflow
+assert workflow.count('RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"') == 1
