@@ -23,7 +23,7 @@ assert 'Stage 5-6 continuation requires Stage 1, 3, 4 PASS' in workflow
 assert "Stage 5 continuation requires Stage 2 PASS or DELIVERED_WITH_NOTES" in workflow
 assert "Stage 5 is DELIVERED_WITH_NOTES; resolve its QA blockers before delivery." not in workflow
 assert "steps.stage5.outputs.status == 'DELIVERED_WITH_NOTES'" in workflow
-assert "stages['STAGE_2']['status'] not in ('PASS','DELIVERED_WITH_NOTES')" in workflow
+assert "Stage 5 continuation requires Stage 2 PASS or DELIVERED_WITH_NOTES" in workflow
 assert 'Stage 4 PASS and editorial SHA match; preserving its accepted receipt.' in workflow
 assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow

@@ -7,8 +7,8 @@ neither a watchdog nor a human could tell the pipeline had died. This script
 is called from `if: failure()` workflow steps and records the failure in the
 authoritative state file:
 
-- READY/DEFERRED stage (worker artifact never arrived) -> DEFERRED with an
-  error_code, so a later checkpoint submission can still be accepted.
+- READY/DEFERRED stage (worker artifact never arrived) -> FAILED with an
+  error_code and reason; explicit recovery is required before resubmission.
 - SUBMITTED/RUNNING stage (artifact arrived but processing failed) -> FAILED
   with an error_code; a corrected artifact can be re-accepted through the
   recovery path in accept_stage_submission.py.
