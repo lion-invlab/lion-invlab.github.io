@@ -146,6 +146,34 @@ def blank_fixture(source, apply_screenshots=True):
         "report_date":data["report_date"],"trading_date":data["trading_date"]}
     return data
 
+
+def build_task_stage2(data, report_date=None, target_trading_date=None):
+    """Build the per-Run model task from the approved 44-row fixture catalogue."""
+    report_date = report_date or data.get("report_date")
+    target_trading_date = target_trading_date or data.get("trading_date")
+    if report_date != data.get("report_date") or target_trading_date != data.get("trading_date"):
+        raise ValueError("task-stage2 dates must match the Run fixture")
+    _assert_universe(data)
+    items = []
+    for group, name, item, source in _rows(data):
+        items.append({
+            "id": f"{group}:{name}",
+            "name": name,
+            "url": source["url"],
+            "approved_backup_urls": list(source.get("approved_backup_urls") or []),
+        })
+    if len(items) != 44:
+        raise ValueError(f"task-stage2 must contain exactly 44 items, got {len(items)}")
+    return {
+        "schema_version": "1.0",
+        "report_date": report_date,
+        "target_trading_date": target_trading_date,
+        "items": items,
+        "rejected_items": [],
+        "repair_round": 0,
+        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"],
+    }
+
 def _get_observation_map(payload, data):
     if payload.get("report_date") != data.get("report_date") or payload.get("trading_date") != data.get("trading_date"):
         raise ValueError("Observation report/trading date does not match blank market input")
@@ -388,10 +416,12 @@ def main():
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest="mode",required=True)
     b=sub.add_parser("blank"); b.add_argument("--data",required=True); b.add_argument("--output",required=True)
+    t=sub.add_parser("task"); t.add_argument("--data",required=True); t.add_argument("--output",required=True); t.add_argument("--report-date"); t.add_argument("--target-trading-date")
     a=sub.add_parser("apply"); a.add_argument("--data",required=True); a.add_argument("--observations",required=True); a.add_argument("--output",required=True)
     args=p.parse_args()
     source=json.loads(Path(args.data).read_text(encoding="utf-8"))
     if args.mode=="blank": result=blank_fixture(source)
+    elif args.mode=="task": result=build_task_stage2(source,args.report_date,args.target_trading_date)
     else:
         observation_path=Path(args.observations)
         payload=json.loads(observation_path.read_text(encoding="utf-8"))
@@ -400,6 +430,6 @@ def main():
     path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     summary=result.get("stage2_market_bootstrap",{})
-    print(json.dumps({"output":str(path),"status":summary.get("status"),"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
+    print(json.dumps({"output":str(path),"status":summary.get("status", "TASK_READY" if args.mode=="task" else None),"item_count":len(result.get("items", [])) if args.mode=="task" else 44,"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
 
 if __name__=="__main__": main()
