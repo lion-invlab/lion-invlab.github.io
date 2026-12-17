@@ -322,7 +322,9 @@ monday_absence_marker = monday_absence_data["editorial_absence"]["display_text"]
 banner = monday_absence_soup.select_one(".top-warning .editorial-absence-banner")
 if monday_absence_soup.html.get("data-editorial-absence") != "ABSENT_DEADLINE" or banner is None:
     raise SystemExit("Monday Stage 4 absence fixture: root mode or prominent warning missing")
-if monday_absence_marker not in banner.get_text(" ", strip=True) or monday_absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True):
+if (monday_absence_marker not in banner.get_text(" ", strip=True)
+        or monday_absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True)
+        or monday_absence_data["editorial_absence"]["reason"] not in banner.get_text(" ", strip=True)):
     raise SystemExit("Monday Stage 4 absence fixture: top warning missing exact marker/error_code")
 for selector in ("#news-scan", "#sp500-earnings-health"):
     node = monday_absence_soup.select_one(selector)
