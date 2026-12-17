@@ -626,8 +626,45 @@ try {
         path: path.join(resolvedOutput, `${v.name}-economic-card-report.png`)
       });
     }
-    if (economicStyleDifferences.length) {
+    if (v.width < 1200 && economicStyleDifferences.length) {
       failures.push(v.name + ": 經濟卡片與核准母版樣式不一致：" + economicStyleDifferences.join("; "));
+    } else if (v.width >= 1200) {
+      // The MUSE desktop layer intentionally changes the desktop composition;
+      // component content/geometry is still tested below, but mother parity is
+      // only a valid baseline for tablet and mobile where the MUSE layer is off.
+      snapshots[v.name].economic_card_mother_parity.comparison = "SKIPPED_INTENTIONAL_MUSE_DESKTOP_LAYOUT";
+    }
+    if (v.width >= 1200) {
+      const desktopLayoutAudit = await reportPage.evaluate(() => {
+        const dashboard = document.querySelector(".tacd-dash");
+        const themeToggle = document.querySelector("#tac-theme-toggle");
+        const marketGrid = document.querySelector("#global-markets .tacd-mkt-grid");
+        const assetsGrid = document.querySelector("#industry-bonds-fx-commodities .tacd-mkt-grid");
+        const panels = [...document.querySelectorAll(
+          "#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel"
+        )];
+        const hiddenPanels = panels.filter(panel => getComputedStyle(panel).display === "none").length;
+        const speedRead = document.querySelector(".muse-speed");
+        return {
+          dashboard: !!dashboard,
+          theme_toggle: !!themeToggle,
+          market_grid: !!marketGrid,
+          assets_grid: !!assetsGrid,
+          panel_count: panels.length,
+          hidden_panels: hiddenPanels,
+          speed_read_in_dashboard: !speedRead || !!dashboard?.contains(speedRead),
+          document_width: document.documentElement.scrollWidth,
+          viewport_width: innerWidth
+        };
+      });
+      snapshots[v.name].muse_desktop_layout = desktopLayoutAudit;
+      if (!desktopLayoutAudit.dashboard || !desktopLayoutAudit.theme_toggle
+          || !desktopLayoutAudit.market_grid || !desktopLayoutAudit.assets_grid
+          || desktopLayoutAudit.panel_count < 8 || desktopLayoutAudit.hidden_panels > 0
+          || !desktopLayoutAudit.speed_read_in_dashboard
+          || desktopLayoutAudit.document_width > desktopLayoutAudit.viewport_width + 2) {
+        failures.push(v.name + ": MUSE desktop layout QA FAIL: " + JSON.stringify(desktopLayoutAudit));
+      }
     }
 
     // Economic cards must be measured while their details and calendar status groups
@@ -740,24 +777,26 @@ try {
 
     if (a.documentWidth > v.width + 2) failures.push(`${v.name}: 母版本身橫向溢出 ${a.documentWidth}px`);
     if (b.documentWidth > v.width + 2) failures.push(`${v.name}: 審核版橫向溢出 ${b.documentWidth}px`);
-    for (const selector of selectors) {
-      const x = a.sections[selector], y = b.sections[selector];
-      if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
-      if (!x) continue;
-      if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health")) {
-        continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
-      }
-      const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
-      // Calendar parent-grid gap is content/state-dependent when status groups and
-      // disclosures are expanded for component QA. Its child economic/earnings cards
-      // have dedicated responsive geometry assertions above; comparing this shorthand
-      // against the empty mother shell creates a false failure without a card-layout defect.
-      if (!["#calendar", "#last-week-earnings"].includes(selector)) compareKeys.push("gap");
-      for (const key of compareKeys) {
-        if (x[key] !== y[key]) failures.push(`${v.name}: ${selector} ${key} 不同`);
-      }
-      if (Math.abs(x.x-y.x)>2 || Math.abs(x.width-y.width)>2) {
-        failures.push(`${v.name}: ${selector} 幾何差異 master=${x.x}/${x.width} report=${y.x}/${y.width}`);
+    if (v.width < 1200) {
+      for (const selector of selectors) {
+        const x = a.sections[selector], y = b.sections[selector];
+        if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
+        if (!x) continue;
+        if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health")) {
+          continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
+        }
+        const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
+        // Calendar parent-grid gap is content/state-dependent when status groups and
+        // disclosures are expanded for component QA. Its child economic/earnings cards
+        // have dedicated responsive geometry assertions above; comparing this shorthand
+        // against the empty mother shell creates a false failure without a card-layout defect.
+        if (!["#calendar", "#last-week-earnings"].includes(selector)) compareKeys.push("gap");
+        for (const key of compareKeys) {
+          if (x[key] !== y[key]) failures.push(`${v.name}: ${selector} ${key} 不同`);
+        }
+        if (Math.abs(x.x-y.x)>2 || Math.abs(x.width-y.width)>2) {
+          failures.push(`${v.name}: ${selector} 幾何差異 master=${x.x}/${x.width} report=${y.x}/${y.width}`);
+        }
       }
     }
     await masterPage.close(); await reportPage.close();
