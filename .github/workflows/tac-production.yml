@@ -703,7 +703,7 @@ jobs:
             git merge --ff-only origin/main
           fi
       - name: Stage 2 — validate and freeze 44 market indicators
-        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' }}
+        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
         run: |
           set -euo pipefail
           python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
