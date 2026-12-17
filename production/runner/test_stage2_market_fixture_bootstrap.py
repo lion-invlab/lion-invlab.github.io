@@ -99,8 +99,9 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
+        self.assertEqual(set(rows[3]), {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"})
         self.assertNotIn("stage2_wr_sha256", normalized)
-        self.assertNotIn("observation_record_sha256", normalized["observations"][3])
+        self.assertNotIn("observation_record_sha256", normalized["observations_min"][3])
         self.assertNotIn("market_session_status", rows[3])
         self.assertNotIn("quote_basis", rows[3])
 
