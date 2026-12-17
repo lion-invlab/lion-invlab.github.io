@@ -433,7 +433,7 @@ jobs:
                   if not state_path.is_file():
                       raise SystemExit(f"Existing same-workflow Run {same.name} has no authoritative run-state; refusing overwrite.")
                   validate_state(json.loads(state_path.read_text(encoding="utf-8")),expected_run_id=stable_id)
-                  print("")
+                  print("__RESUME_EXISTING__")
                   sys.exit(0)
               # A later Run explicitly supersedes its predecessor. Superseded
               # Runs remain immutable evidence and must never be selected for recovery.
@@ -458,12 +458,18 @@ jobs:
                   if len(stateful)>1:
                       raise SystemExit(f"New Run requires at most one unsuperseded prior Run; found {len(stateful)}.")
                   prior=stateful[0]
+                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
+                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
+                  if prior_state.get("overall_status")=="RUNNING" or any(
+                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
+                  ):
+                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
               elif mode == "recover":
                   eligible=[]
                   for candidate in stateful:
                       state=json.loads((candidate/"run-state.json").read_text(encoding="utf-8"))
                       validate_state(state,expected_run_id=candidate.name)
-                      if state.get("overall_status") not in ("RUNNING","DELIVERED_WITH_NOTES","FAILED"):
+                      if state.get("overall_status") not in ("RUNNING","FAILED"):
                           continue
                       stages=state.get("stages") or {}
                       if stages.get("STAGE_5",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES") or stages.get("STAGE_6",{}).get("status")=="PASS":
@@ -488,6 +494,30 @@ jobs:
                   if len(stateful)!=1:
                       raise SystemExit(f"Explicit rerun requires exactly one stateful prior Run; found {len(stateful)}.")
                   prior=stateful[0]
+              supersedes=prior.name
+          print(supersedes)
+          PY
+          )"
+          RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"
+          RESUME_EXISTING=false
+          if [ "$SUPERSEDES_RUN_ID" = "__RESUME_EXISTING__" ]; then
+            SUPERSEDES_RUN_ID=""
+            RESUME_EXISTING=true
+          fi
+          if [ "$DISPATCH_MODE" = "recover" ] && [ -n "$SUPERSEDES_RUN_ID" ]; then
+            RUN_ID="$SUPERSEDES_RUN_ID"
+            RESUME_EXISTING=true
+            SUPERSEDES_RUN_ID=""
+          fi
+          RUN_DIR="production/runs/$RUN_ID"
+          echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
+ prior=stateful[0]
+                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
+                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
+                  if prior_state.get("overall_status")=="RUNNING" or any(
+                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
+                  ):
+                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
               supersedes=prior.name
           print(supersedes)
           PY
