@@ -679,6 +679,40 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         normalized[key] = {"paragraphs": paragraphs, "sources": sources}
     fixture_doc["market_analysis"] = normalized
 
+    # Preserve Stage 4's five authored quick-read sentences and five
+    # event/inference/response points for the unified MUSE Builder. These are
+    # exact Stage 4 fields; no new editorial copy or source evidence is created.
+    quick_read = editorial_doc.get("summary_points") or editorial_doc.get("quick_read") or []
+    if isinstance(quick_read, list) and len(quick_read) == 5:
+        quick_texts = [
+            str(item.get("text") or "").strip() if isinstance(item, dict) else str(item).strip()
+            for item in quick_read
+        ]
+        if all(quick_texts):
+            takeaway_labels = ("政治", "政策", "宏觀", "市場", "策略")
+            fixture_doc["market_analysis_takeaways"] = [
+                {"layer": key, "label": label, "takeaway": sentence}
+                for key, label, sentence in zip(keys, takeaway_labels, quick_texts)
+            ]
+
+    core_points = (editorial_doc.get("core_observation") or {}).get("points") or []
+    if isinstance(core_points, list) and len(core_points) == 5:
+        structured = {}
+        for key, point in zip(keys, core_points):
+            point_text = str(point.get("text") or "").strip() if isinstance(point, dict) else ""
+            match = re.fullmatch(r"事件：(.*?)；推論：(.*?)；應對：(.*)", point_text)
+            if not match or not all(part.strip() for part in match.groups()):
+                structured = {}
+                break
+            event_text, inference_text, response_text = (part.strip() for part in match.groups())
+            structured[key] = [
+                {"group": "事件", "items": [{"sub": None, "text": event_text, "tag": None}]},
+                {"group": "推論", "items": [{"sub": None, "text": inference_text, "tag": None}]},
+                {"group": "應對", "items": [{"sub": None, "text": response_text, "tag": None}]},
+            ]
+        if len(structured) == 5:
+            fixture_doc["market_analysis_structured"] = structured
+
     scan = editorial_doc.get("political_scan") or {}
     domains = ("us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources")
     declared_domains = scan.get("domains_checked")
@@ -776,6 +810,11 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
     return {
         "status": "APPLIED", "layer_count": 5,
         "source_count_by_layer": {key: len(value["sources"]) for key, value in normalized.items()},
+        "builder_layout": {
+            "quick_read_count": len(fixture_doc.get("market_analysis_takeaways") or []),
+            "structured_layer_count": len(fixture_doc.get("market_analysis_structured") or {}),
+            "source": "Stage 4 summary_points and core_observation.points; exact authored text only",
+        },
         "political_domains_checked": 6, "political_findings": len(findings),
         "scenario_labels": list(scenario_labels),
         "screenshot_evidence": {
