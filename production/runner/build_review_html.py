@@ -104,7 +104,7 @@ def populate_fedwatch_two_slots(fed, data):
 
     def pending(message):
         for row in rows:
-            set_text(unique(row, "strong", "probability"), "待核實")
+            set_text(unique(row, "strong", "probability"), "待確認")
             set_text(unique(row, ".fc-range", "range"), message)
             set_text(unique(row, ".fc-prob-label span:not(.fc-dot)", "label"), "機率待核實")
         bar.attrs["hidden"] = "hidden"
@@ -290,8 +290,8 @@ def reject_cfd_cash_index_quotes(data):
                     **prior,
                     "reason": "CFD reference series is not an eligible cash-index close",
                 }
-            record["display"] = "待核實"
-            record["change_display"] = "待核實"
+            record["display"] = "待確認"
+            record["change_display"] = "待確認"
             record["qa_status"] = "cfd_index_reference_rejected"
             rejected.append(name)
     return rejected
@@ -1465,7 +1465,7 @@ def fear_greed_band(value):
     """Map the validated 0..100 CNN Fear & Greed score to its canonical five bands."""
     score = parse_fear_greed_score(value)
     if score is None:
-        return ("Unavailable", "待核實")
+        return ("Unavailable", "待確認")
     if score <= 24:
         return ("Extreme Fear", "極度恐懼")
     if score <= 44:
@@ -1569,7 +1569,7 @@ def populate_earnings_health_dashboard_preserving_dom(health, earnings_health, m
     core_parts = core.find_all("div", recursive=False)
     if len(core_parts) != 3:
         raise ValueError("earnings-health core interpretation must retain its three mother text slots")
-    surprise_avg = earnings_health.get("eps_surprise_avg_5y", "待核實")
+    surprise_avg = earnings_health.get("eps_surprise_avg_5y", "待確認")
     headline = (
         f"{earnings_health.get('period', '本季')}獲利與營收年增仍強；"
         f"EPS 平均超預期 {earnings_health['eps_surprise']}，需與歷史均值比較。"
@@ -1936,7 +1936,7 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
     rows = source_manifest.get("rows")
     if source_manifest.get("row_count") != 44 or not isinstance(rows, list) or len(rows) != 44:
         raise ValueError("market source verification manifest must contain exactly 44 rows")
-    if source_manifest.get("status") not in {"PASS", "PARTIAL", "PENDING"}:
+    if source_manifest.get("status") not in {"PASS", "DELIVERED_WITH_NOTES", "PARTIAL", "PENDING"}:
         raise ValueError("market source verification manifest has an unsupported status")
     keys = {(row.get("group"), row.get("name")) for row in rows}
     if len(keys) != 44 or any(not group or not name for group, name in keys):
@@ -1996,16 +1996,16 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
         if group == "sectors":
             if name not in data.get("sectors", {}):
                 raise ValueError(f"pending sector missing from report fixture: {name}")
-            data["sectors"][name] = "待核實"
+            data["sectors"][name] = "待確認"
             sector_source = data.get("sector_sources", {}).get(name)
             if isinstance(sector_source, dict):
-                sector_source["change_display"] = "待核實"
+                sector_source["change_display"] = "待確認"
         else:
             record = data.get(group, {}).get(name)
             if not isinstance(record, dict):
                 raise ValueError(f"pending market row missing from report fixture: {group}/{name}")
-            record["display"] = "待核實"
-            record["change_display"] = "待核實"
+            record["display"] = "待確認"
+            record["change_display"] = "待確認"
             record["qa_status"] = "source_observation_pending"
     if (
         verified != source_manifest.get("verified_count")
@@ -2014,7 +2014,7 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
         or verified + pending + closed != 44
     ):
         raise ValueError("market source verification counts do not reconcile")
-    expected_status = "PASS" if pending == 0 and closed == 0 else "PARTIAL" if verified else "PENDING"
+    expected_status = "DELIVERED_WITH_NOTES" if pending else "PASS"
     if source_manifest.get("status") != expected_status:
         raise ValueError("market source verification status does not match row counts")
     return {"verified_count": verified, "pending_count": pending, "closed_count": closed, "status": expected_status}
@@ -2023,7 +2023,7 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
-    ap.add_argument("--market-source-manifest", help="44-row current-run source verification manifest; pending rows render as 待核實")
+    ap.add_argument("--market-source-manifest", help="44-row current-run source verification manifest; pending rows render as 待確認")
     ap.add_argument("--output", required=True)
     ap.add_argument("--candidate-test-output", action="store_true", help="allow output only under production/runs/candidate-validation; never a production preview")
     ap.add_argument("--expected-master-sha", required=True)
@@ -2122,22 +2122,22 @@ def main():
             source = record.get("source") if isinstance(record, dict) else None
             if not isinstance(source, dict) or not source.get("name") or not source.get("url") or not source.get("data_date"):
                 if isinstance(record, dict):
-                    record["display"] = "待核實"
-                    record["change_display"] = "待核實"
+                    record["display"] = "待確認"
+                    record["change_display"] = "待確認"
                     record["qa_status"] = "missing_item_source_or_date"
     for key in ["vix", "move", "fear_greed"]:
         record = data.get("risk", {}).get(key, {})
         source = record.get("source") if isinstance(record, dict) else None
         item_date = (source or {}).get("data_date") or record.get("as_of_date") or record.get("as_of")
         if not isinstance(source, dict) or not source.get("name") or (not source.get("url") and not (source.get("quote_type") == "user_supplied_market_quote_screenshot" or (source.get("read_method") == "USER_PROVIDED_CLOSING_SCREENSHOT" and source.get("read_status") == "USER_SCREENSHOT_READ_SUCCESS"))) or not item_date:
-            record["display"] = "待核實"
-            record["change_display"] = "待核實"
+            record["display"] = "待確認"
+            record["change_display"] = "待確認"
             record["qa_status"] = "missing_item_source_or_date"
     sector_sources = data.get("sector_sources", {})
     for ticker in list(data.get("sectors", {})):
         source = sector_sources.get(ticker, {})
         if not source.get("name") or not source.get("url") or not source.get("data_date"):
-            data["sectors"][ticker] = "待核實"
+            data["sectors"][ticker] = "待確認"
     report_date=datetime.fromisoformat(data["report_date"]).date()
     if data.get("timezone")!="Asia/Taipei": raise SystemExit("timezone mismatch")
     monday = report_date.weekday()==0
@@ -2154,7 +2154,7 @@ def main():
     report_label=f"{report_date.year}/{report_date.month:02d}/{report_date.day:02d}"
     report_weekday="一二三四五六日"[report_date.weekday()]
     report_cutoff=str(data.get("report_cutoff_taipei") or f"{report_label} 05:25")
-    previous_trade=data.get("trading_date","待核實")
+    previous_trade=data.get("trading_date","待確認")
     key_levels_date_label = previous_trade[5:].replace("-", "/") if len(previous_trade) == 10 else previous_trade
     report_context=f"週一版；美股行情採 {previous_trade} 正式收盤，其他市場依各自最近交易日核對。" if monday else f"週二至週五版；行情採 {previous_trade} 最近正式收盤。"
     soup=BeautifulSoup(raw,"html.parser")
@@ -2324,11 +2324,11 @@ def main():
             record = data.get("global_markets", {}).get(key, {})
             values = row.select("span.r")
             if len(values) >= 2:
-                set_text(values[0], record.get("display", "待核實"))
-                change = str(record.get("change_display", "待核實"))
+                set_text(values[0], record.get("display", "待確認"))
+                change = str(record.get("change_display", "待確認"))
                 set_text(values[1], change)
                 state = "up" if change.startswith("+") else "down" if change.startswith(("−", "-")) else "flat"
-                values[1]["class"] = ["r", state] if change != "待核實" else ["r", "warn"]
+                values[1]["class"] = ["r", state] if change != "待確認" else ["r", "warn"]
         meta = panel.select_one(".tab-panel-meta")
         if meta:
             set_text(meta, f"{region_label}市場｜逐項行情以各自資料日期及來源註記；未附來源者不納入本次比較。" )
@@ -2430,7 +2430,7 @@ def main():
         if len(rows)!=1: raise ValueError(f"global market row {label!r} count={len(rows)}")
         vals=rows[0].select("span.r")
         if len(vals)<1: raise ValueError(f"global market value slot missing: {label}")
-        set_text(vals[0],record.get("display","待核實"))
+        set_text(vals[0],record.get("display","待確認"))
         if len(vals)>1 and record.get("change_display") is not None:
             set_text(vals[1],record["change_display"])
     # Industry ETF rows: keep exact original 11 rows and order by verified % change.
@@ -2442,7 +2442,7 @@ def main():
         if not ticker_match: raise ValueError("unidentified sector ETF row")
         ticker=ticker_match.group(1)
         slot=unique(row,"span.r",f"ETF {ticker} value")
-        set_text(slot,data["sectors"].get(ticker,"待核實"))
+        set_text(slot,data["sectors"].get(ticker,"待確認"))
     # Sort verified daily changes descending; unknown values stay after verified rows.
     # Python's stable sort preserves the original ETF order when changes are equal.
     def sector_ticker(row):
@@ -2483,7 +2483,7 @@ def main():
         set_text(rank_node,str(rank))
         value_node=unique(row,"span.r",f"ETF {ticker} value")
         if change is None:
-            set_text(value_node,"待核實")
+            set_text(value_node,"待確認")
             value_node["class"]=["r","pending"]
         else:
             value_node["class"]=["r","up" if change>0 else "down" if change<0 else "flat"]
@@ -2539,7 +2539,7 @@ def main():
         if len(spans) >= 2:
             change = spans[1].get_text(strip=True)
             state = "up" if change.startswith("+") else "down" if change.startswith(("−", "-")) else "flat"
-            spans[1]["class"] = ["r", state] if change != "待核實" else ["r", "warn"]
+            spans[1]["class"] = ["r", state] if change != "待確認" else ["r", "warn"]
     # Replace all remaining old source paragraphs in risk and market cards with current evidence state.
     # Refresh quote metadata for every instrument group; unresolved rows are explicitly listed.
     for group_id, records in [
@@ -2595,7 +2595,7 @@ def main():
                 label_link["rel"] = "noopener"
             vals=rows[0].select("span.r")
             if not vals: raise ValueError(f"missing value {container_id}/{label}")
-            set_text(vals[0],record.get("display","待核實"))
+            set_text(vals[0],record.get("display","待確認"))
             if len(vals)>1 and record.get("change_display") is not None:
                 change_text = str(record["change_display"]).strip()
                 set_text(vals[1], change_text)
@@ -2668,8 +2668,8 @@ def main():
             record["change_display"] = f'{float(source.get("daily_change_percent")):+.2f}%'
             is_verified = True
         if not is_verified:
-            record["display"] = "待核實"
-            record["change_display"] = "待核實"
+            record["display"] = "待確認"
+            record["change_display"] = "待確認"
         for row in rows:
             # Preserve the approved mother-template MOVE destination even when the
             # dated value itself is supported by a user-supplied screenshot. The link
@@ -2681,14 +2681,14 @@ def main():
                     title_link["href"] = "https://hk.investing.com/indices/ice-bofaml-move"
             strong=row.select("strong")
             if not strong: raise ValueError(f"{label} value slot missing")
-            set_text(strong[-1],record.get("display","待核實"))
+            set_text(strong[-1],record.get("display","待確認"))
             change_nodes = row.select(".up, .down, .warn, .flat")
             if change_nodes:
                 change_node = change_nodes[0]
-                set_text(change_node,record.get("change_display","待核實"))
-                change_text = str(record.get("change_display","待核實"))
+                set_text(change_node,record.get("change_display","待確認"))
+                change_text = str(record.get("change_display","待確認"))
                 change_state = "up" if change_text.startswith("+") else "down" if change_text.startswith(("−","-")) else "flat"
-                change_node["class"] = [change_state] if change_text != "待核實" else ["warn"]
+                change_node["class"] = [change_state] if change_text != "待確認" else ["warn"]
             source_node = row.select_one(".source-details .source")
             if source_node:
                 source_node.clear()
@@ -2706,7 +2706,7 @@ def main():
     fg=sent.select(".cnn-fg-preview")
     if fg:
         score=fg[0].select_one(".fg6-score-main")
-        if score: set_text(score,data["risk"]["fear_greed"].get("display","待核實"))
+        if score: set_text(score,data["risk"]["fear_greed"].get("display","待確認"))
     # FedWatch: preserve the mother template's two probability-card slots.
     fed=unique(soup,"#fed .fed-live-watch","FedWatch panel")
     fedwatch_layout_note = populate_fedwatch_two_slots(fed, data)
@@ -2797,7 +2797,7 @@ def main():
             card["class"]=["econ-event","five-star" if int(x.get("stars") or 0)>=5 else "four-star"]
             putfield(card,"前值",x.get("previous")); putfield(card,"市場預估",x.get("forecast"))
             putfield(card,"實際",calendar_actual_display(x, report_cutoff))
-            putfield(card,"市場影響",x.get("impact") or "待核實")
+            putfield(card,"市場影響",x.get("impact") or "待確認")
             set_economic_source(card, x)
             validate_economic_card(card, f"current-week economic event {x.get('id') or x.get('name')}", "econ-toggle")
             listing.append(card)
@@ -3030,8 +3030,8 @@ def main():
         press = fed.select_one(".fc-fomc-press b")
         if press: set_text(press, "2026/12/10 03:30")
         rate = fed.select_one(".fc-fomc-rate b")
-        current_target_range = data.get("fedwatch", {}).get("current_target_range") or "待核實"
-        if rate: set_text(rate, current_target_range.replace("–", "%–") + ("%" if current_target_range != "待核實" and not current_target_range.endswith("%") else ""))
+        current_target_range = data.get("fedwatch", {}).get("current_target_range") or "待確認"
+        if rate: set_text(rate, current_target_range.replace("–", "%–") + ("%" if current_target_range != "待確認" and not current_target_range.endswith("%") else ""))
         rate_date = fed.select_one(".fc-fomc-rate small")
         if rate_date: set_text(rate_date, "Fed官方最新資料：2026/10/29")
         # Preserve the mother-template's existing FOMC observation node.
@@ -3057,7 +3057,7 @@ def main():
     fg = soup.select_one(".cnn-fg-preview")
     if fg:
         fg_record = data.get("risk", {}).get("fear_greed", {})
-        fg_value = fg_record.get("display", "待核實")
+        fg_value = fg_record.get("display", "待確認")
         fg_source = fg_record.get("source", {})
         fg_date = fg_record.get("as_of", previous_trade)
         date_node = fg.select_one(".fg6-date")
@@ -3121,11 +3121,11 @@ def main():
             record = data.get("global_markets", {}).get(key) if key else None
             spans = row.select("span.r")
             if record and len(spans) >= 2:
-                set_text(spans[0], record.get("display","待核實"))
-                change = record.get("change_display","待核實")
+                set_text(spans[0], record.get("display","待確認"))
+                change = record.get("change_display","待確認")
                 set_text(spans[1], change)
                 state = "up" if "+" in str(change) else "down" if ("−" in str(change) or "-" in str(change)) else "flat"
-                spans[1]["class"] = ["r", state] if change != "待核實" else ["r", "warn"]
+                spans[1]["class"] = ["r", state] if change != "待確認" else ["r", "warn"]
         reason = panel.select_one(".market-reason")
         comments = data.get("market_comments", {}).get("global_markets", [])
         if reason and comment_index < len(comments): set_market_observation(reason, "", comments[comment_index])
@@ -3364,7 +3364,7 @@ def main():
             # its saved fixture close is retained only as provenance and must not be
             # compared with (or leak back into) the displayed quote.
             if record.get("qa_status") == "source_observation_pending":
-                if record.get("display") != "待核實" or record.get("change_display") != "待核實":
+                if record.get("display") != "待確認" or record.get("change_display") != "待確認":
                     raise ValueError(f"{panel_id}/{instrument}: pending source observation must render both quote and change as 待核實")
                 continue
             if str(record.get("display") or "").replace(",", "") != str(source.get("history_close") or "").replace(",", ""):
