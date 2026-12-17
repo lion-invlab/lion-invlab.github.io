@@ -158,6 +158,15 @@ jobs:
             echo "Playwright Chromium restored from cache."
           fi
 
+      - name: Set up Node for absence fixture browser QA
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Node Playwright for absence fixture browser QA
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
       - name: Compile main production modules
         env:
           PYTHONPATH: production/runner
