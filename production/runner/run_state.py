@@ -18,20 +18,20 @@ SCHEMA_VERSION = "1.0"
 STAGES = ("STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6")
 STAGE_STATUS = {
     "NOT_STARTED", "READY", "RUNNING", "SUBMITTED", "PASS",
-    "DEFERRED", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED",
+    "DEFERRED", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED",
 }
 OVERALL_STATUS = {
     "RUNNING", "DELIVERED_WITH_NOTES", "FAILED", "RUNNING", "DELIVERED", "DELIVERED",
 }
-TERMINAL_STAGE = {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED"}
+TERMINAL_STAGE = {"PASS", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED"}
 ACTIVE_STAGE = {"READY", "RUNNING", "SUBMITTED", "DEFERRED"}
 
 _ALLOWED = {
     "NOT_STARTED": {"READY", "SKIPPED"},
     "READY": {"RUNNING", "DEFERRED", "SKIPPED"},
     "DEFERRED": {"READY", "RUNNING", "SKIPPED"},
-    "RUNNING": {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED"},
-    "SUBMITTED": {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED"},
+    "RUNNING": {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED"},
+    "SUBMITTED": {"PASS", "DELIVERED_WITH_NOTES", "FAILED"},
     "FAILED": set(),
     "DELIVERED_WITH_NOTES": set(),
     "PASS": set(),
@@ -131,7 +131,7 @@ def _make_next_ready(state: dict, stage: str, status: str) -> None:
         "STAGE_5": "STAGE_6",
     }
     next_stage = next_map.get(stage)
-    if next_stage and status in {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES"}:
+    if next_stage and status in {"PASS", "DELIVERED_WITH_NOTES"}:
         if state["stages"][next_stage]["status"] == "NOT_STARTED":
             state["stages"][next_stage]["status"] = "READY"
 
@@ -156,7 +156,7 @@ def transition_state(
     """Return a new state if and only if version/status and transition are valid.
 
     Persistence must be compare-and-swap against the previously read blob SHA.
-    Recovery from FAILED/DELIVERED_WITH_NOTES is explicit and never rewinds a PASS stage.
+    Recovery from FAILED is explicit and never rewinds a PASS stage.
     """
     validate_state(current)
     if stage not in STAGES:
@@ -181,8 +181,6 @@ def transition_state(
         raise ValueError(f"Illegal stage transition: {stage} {expected_status} -> {new_status}")
     if new_status == "SUBMITTED" and stage not in {"STAGE_2", "STAGE_4"}:
         raise ValueError("Only ChatGPT-owned Stage 2 and Stage 4 may enter SUBMITTED")
-    if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5"}:
-        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture or Stage 5 QA")
     if new_status in {"PASS", "DELIVERED_WITH_NOTES"} and not receipt_path and stage != "STAGE_1":
         raise ValueError(f"{stage} PASS requires a receipt_path")
     if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5"}:
@@ -214,8 +212,7 @@ def transition_state(
         target["completed_at"] = None
         target["lease_owner"] = lease_owner
         target["lease_expires_at"] = lease_expires_at
-        target["error_code"] = None
-    elif new_status in {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED", "SKIPPED"}:
+    elif new_status in {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED", "SKIPPED"}:
         target["completed_at"] = timestamp if new_status in TERMINAL_STAGE or new_status == "SUBMITTED" else None
         target["lease_owner"] = None
         target["lease_expires_at"] = None
