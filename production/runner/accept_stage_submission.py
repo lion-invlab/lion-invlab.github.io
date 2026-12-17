@@ -219,6 +219,12 @@ def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
               "research_bundle_sha256":receipt["bundle_sha256"],
               "editorial_min":normalized}
     artifact.write_text(json.dumps(envelope,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    task_path=run_dir/"task-stage4.json"
+    if task_path.is_file() and not task_path.is_symlink():
+        task=read_json(task_path)
+        task.update({"status":"ACCEPTED","accepted_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
+                     "rejected_items":[]})
+        task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     artifact_sha=digest(artifact)
     state=_transition_to_submitted(state,"STAGE_4",context,artifact_sha,artifact,None)
     return state,{"stage":"STAGE_4","status":"SUBMITTED","artifact_path":str(artifact.relative_to(ROOT)),

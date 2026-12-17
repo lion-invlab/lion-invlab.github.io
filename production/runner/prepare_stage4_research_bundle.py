@@ -69,6 +69,17 @@ def _candidate_news(data, run_dir):
     source=read_optional(run_dir/"stage4-news-candidates.json",{})
     raw=source.get("items",[]) if isinstance(source,dict) else []
     if not raw: raw=(data.get("focus_news") or [])+(data.get("headlines") or [])
+    if not raw:
+        for filename in ("calendar.json","earnings.json"):
+            doc=read_optional(run_dir/filename,{})
+            for event in doc.get("events",[]) if isinstance(doc,dict) else []:
+                if not isinstance(event,dict): continue
+                title=event.get("name") or event.get("company")
+                link=event.get("source_url") or (event.get("source") or {}).get("url")
+                source=event.get("source_name") or (event.get("source") or {}).get("name")
+                published=event.get("event_date") or event.get("date")
+                if title and link and source and published:
+                    raw.append({"id":event.get("id"),"title":title,"source":source,"date":published,"link":link})
     result=[]; seen=set()
     for item in raw:
         if not isinstance(item,dict): continue

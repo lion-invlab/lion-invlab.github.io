@@ -219,6 +219,7 @@ def main():
     sentiment=editorial.get("sentiment") or ""
     market_analysis=editorial.get("market_analysis") or {}
     political_scan=editorial.get("political_scan") or {}
+    data["earnings_judgment"]=editorial.get("earnings_judgment",[])
     data.update({
       "summary_title":editorial.get("summary_title",""),
       "summary_points":summary_points,
@@ -247,6 +248,7 @@ def main():
       "core_observation":data.get("core_observation"),"observation":data.get("observation"),
       "key_levels":data.get("key_levels"),"market_comments":data.get("market_comments"),
       "earnings_health":data.get("earnings_health"),
+      "earnings_judgment":data.get("earnings_judgment"),
       "news_cutoff_taipei":data.get("news_cutoff_taipei"),
       "news_window_taipei":data.get("news_window_taipei")
     }
@@ -257,6 +259,8 @@ def main():
       "run_id":context["run_id"],"report_date":context["report_date"],"trading_date":context["trading_date"],
       "news_counts":{"focus_news":len(focus_news),"headlines":len(headlines)},
       "publication_timestamp_normalizations":timestamp_repairs,"summary_points":len(summary_points),
+      "model_authored_field_count":1+5+15+2+len(editorial["news_selection"]["focus_news"])+len(editorial["news_selection"]["headlines"])+2*len(editorial["earnings_judgment"]),
+      "model_authored_field_groups":["summary","quick_read[5]","key_points[5x3]","news_selection IDs","earnings_judgment ID+judgment"],
       "analysis_layers":list(LAYERS),"political_domains":list(DOMAINS),
       "market_snapshot_sha256_before":before,"market_snapshot_sha256_after":after,
       "market_snapshot_unchanged":True,
