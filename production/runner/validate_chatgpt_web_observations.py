@@ -486,7 +486,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             "captured_at_utc": now_text, "finished_at_utc": now_text,
             "web_reader_ref": "PROGRAM_DERIVED_MINIMAL_OBSERVATION",
             "web_line_start": 0, "web_line_end": 0,
-            "source_type": source_type, "source_role": "BACKUP_1" if valid and source_url != spec.get("url") else "PRIMARY",
+            "source_type": source_type, "source_role": "PRIMARY" if source_url in (source.get("approved_primary_urls") or [spec.get("url")]) else "BACKUP_1",
             "evidence_source_url": (source_url if valid else spec.get("url")),
             "source_page_fetched": bool(valid),
             "instrument_identity_status": "VERIFIED" if valid else "NOT_INDEPENDENTLY_VERIFIED",
