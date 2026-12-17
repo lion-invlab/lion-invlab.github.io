@@ -189,7 +189,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][3]["quote_basis"], "DATED_HISTORICAL_ROW")
         self.assertEqual(normalized["observations"][3]["market_session_status"], "CLOSED")
         self.assertEqual(normalized["observations"][3]["observed_date_basis"], "HISTORICAL_TABLE_ROW_DATE")
-        self.assertNotEqual(normalized["observations"][4]["quote_basis"], "MODEL_AUTHORED_LEGACY_VALUE")
+        self.assertNotIn("quote_basis", normalized["observations"][4])
         self.assertNotEqual(normalized["observations"][4].get("observation_record_sha256"), "model-must-not-author-this")
         self.assertNotIn("market_session_status", rows[3])
         self.assertNotIn("quote_basis", rows[3])
