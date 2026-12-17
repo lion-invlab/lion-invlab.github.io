@@ -34,13 +34,13 @@
 - 05:25 後發現的修正只記當次 Run／審核版，交下一次 04:35 writer 更新週 JSON；Stage 3 不回寫。
 
 ## 5. Stage 4｜新聞與市場分析
-- 研究包為 ≤50 KB digest，只含凍結行情摘要、行事曆、財報清單、Fed 官員公開行程（含媒體訪談）、候選新聞（id／標題／來源／日期／連結）；不得封裝原始觀察、完整 Manifest、稽核或收據。
-- 模型只輸出 editorial-min：summary、quick_read 五句、key_points 五卡（event／inference／response）、news_selection（focus_news 5 IDs、headlines 10 IDs）、earnings_judgment（財報 ID／判讀）。Schema 根層與巢狀物件均 additionalProperties=false；舊欄位一律退件。Run 綁定、SHA、時間戳、標題、日期、URL、點數標籤與版面欄位由程式組裝。
-- summary ≤400 字，明講昨日主因，先定性盤勢再給基調與條件式應對，不贅述漲跌幅；quick_read 恰五句；五大點分卡說明事件、推論、應對。
-- 新聞優先鉅亨網、Investing.com；重大國際事件可採 Reuters／AP。焦點 5 則、頭條 10 則，同事件跨區去重；只可選 digest 候選 ID，不得自填連結。
-- 財報依台北報告日及 05:25 截點分「今日公布／即將公布／已公布」；已公布卡不得空白，實際值未核實或截點邊緣標「實際值待確認」。EPS／Revenue 分開判讀，不相容口徑不得判 Beat／Miss／Inline。
-- 政治掃描涵蓋美國、美中、中東／俄烏／台海／朝鮮半島、關稅制裁、主要經濟體及能源；區分已生效、宣布未實施、表態、預期與未核實。FedWatch 先核對最近 FOMC 聲明現行區間，再判定 hold／hike／cut；總結與策略須一致。
-- 格式先正規化；事實錯誤只退該項；所有 schema／事實錯誤同輪列全寫回 task-stage4，最多三輪自修，不要求人工 amend。
+- 研究包為 ≤50 KB digest，只含凍結行情、行事曆、財報、Fed 官員行程（含媒體訪談）及候選新聞（id／標題／來源／日期／連結）；不含原始觀察、完整 Manifest、稽核、收據。
+- 模型只輸出 editorial-min：summary、quick_read 五句、key_points 五卡（event／inference／response）、news_selection（focus 5 IDs／headlines 10 IDs）、earnings_judgment（財報 ID／判讀）。Schema 根層及巢狀物件 additionalProperties=false；舊欄位退件。Run 綁定、SHA、時間、標題、日期、URL、點數及版面由程式生成。
+- summary ≤400 字，明講昨日主因，先定性再給基調與條件應對，不贅述漲跌幅；五句速讀、五卡深度解析。
+- 新聞優先鉅亨網／Investing.com，重大國際事件可用 Reuters／AP；焦點與頭條同事件去重，只選 digest 候選 ID。
+- 財報依台北報告日＋05:25 分「今日公布／即將公布／已公布」；已公布卡不留白，實際值未核實或截點邊緣標「實際值待確認」；EPS／Revenue 分開判讀。
+- 政治掃描涵蓋美國、美中、中東／俄烏／台海／朝鮮半島、關稅制裁、主要經濟體及能源；區分生效、宣布未實施、表態、預期、未核實。FedWatch 依最近 FOMC 聲明核對現行區間並判定 hold／hike／cut。
+- 格式先正規化、事實錯誤只退該項；所有錯誤同輪列全寫回 task-stage4，最多三輪，不要求人工 amend。
 
 ## 6. Stage 5–6｜Builder、審核版與發布
 - 只使用 Main 唯一 Builder 與核准雙母版；保留 sparkline、漲跌邊框、桌面／手機版、Light／Dark（若母版實際支援）、五句速讀、互動、週一上週區塊及原有版面。週一版型與美股休市是不同條件，不得混為一談。
