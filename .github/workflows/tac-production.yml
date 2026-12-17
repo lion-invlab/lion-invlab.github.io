@@ -19,7 +19,6 @@ on:
       - "production/config/**"
       - "production/templates/**"
       - "production/input/*.schema.json"
-      - "production/input/STAGE4_README.md"
       - ".github/workflows/tac-production.yml"
   push:
     branches: [main, "refactor/**"]
@@ -36,7 +35,6 @@ on:
       - "production/config/**"
       - "production/templates/**"
       - "production/input/*.schema.json"
-      - "production/input/STAGE4_README.md"
       - ".github/workflows/tac-production.yml"
   workflow_dispatch:
     inputs:
