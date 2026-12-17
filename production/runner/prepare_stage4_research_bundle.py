@@ -141,10 +141,10 @@ def main():
     raw=(json.dumps(bundle,ensure_ascii=False,separators=(",",":"))+"\n").encode("utf-8")
     if len(raw)>50000: raise SystemExit(f"Stage 4 digest exceeds 50 KB: {len(raw)} bytes")
     output.write_bytes(raw)
-    receipt={"status":"PASS","run_id":bundle["run_id"],"report_date":bundle["report_date"],
-             "trading_date":bundle["trading_date"],
+    receipt={"status":"PASS","run_id":bundle["run_binding"]["run_id"],"report_date":bundle["run_binding"]["report_date"],
+             "trading_date":bundle["run_binding"]["trading_date"],
              "market_snapshot_sha256":bundle["market_snapshot_sha256"],
-             "input_count":len(bundle["input_refs"]),"bundle_path":str(output.relative_to(ROOT)),
+             "bundle_path":str(output.relative_to(ROOT)),
              "bundle_sha256":sha(output),"size_bytes":output.stat().st_size,
              "market_rows":bundle["frozen_market_summary"]["row_count"],
              "unresolved_market_rows":len(bundle["frozen_market_summary"]["unresolved_rows"]),
