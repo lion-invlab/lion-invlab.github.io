@@ -278,11 +278,10 @@ def populate_fed_weekly_agenda(soup, data):
     missing = [name for name in rendered_names if name and name not in rendered_text]
     if missing:
         raise ValueError("Fed weekly agenda omitted verified events: " + "; ".join(missing))
-    styles = soup.find_all("style")
-    if not styles:
-        raise ValueError("Fed weekly agenda layout fix needs a <style> element to append to")
-    if "MUSE_FED_AGENDA_LAYOUT_CSS" not in str(styles[-1]):
-        styles[-1].append("\n/* MUSE_FED_AGENDA_LAYOUT_CSS */" + MUSE_FED_AGENDA_LAYOUT_CSS)
+    if soup.find(id="tac-fed-agenda-layout-css") is None:
+        style = soup.new_tag("style", id="tac-fed-agenda-layout-css")
+        style.string = "/* MUSE_FED_AGENDA_LAYOUT_CSS */\n" + MUSE_FED_AGENDA_LAYOUT_CSS
+        (soup.head or soup.body).append(style)
     return len(records)
 
 
@@ -422,11 +421,10 @@ def apply_pct_boxes(soup):
         boxed += 1
     if boxed == 0:
         raise ValueError("pct-box found no quote rows")
-    styles = soup.find_all("style")
-    if not styles:
-        raise ValueError("pct-box layout needs a <style> element to append to")
-    if "MUSE_PCT_BOX_CSS" not in str(styles[-1]):
-        styles[-1].append("\n/* MUSE_PCT_BOX_CSS */" + MUSE_PCT_BOX_CSS)
+    if soup.find(id="tac-pct-box-css") is None:
+        style = soup.new_tag("style", id="tac-pct-box-css")
+        style.string = "/* MUSE_PCT_BOX_CSS */\n" + MUSE_PCT_BOX_CSS
+        (soup.head or soup.body).append(style)
     return boxed
 
 
@@ -498,11 +496,10 @@ def apply_sparklines(soup, data):
             rendered += 1
     if rendered == 0:
         raise ValueError("sparklines supplied but no chart rendered; check item keys")
-    styles = soup.find_all("style")
-    if not styles:
-        raise ValueError("sparkline layout needs a <style> element to append to")
-    if "MUSE_SPARKLINE_CSS" not in str(styles[-1]):
-        styles[-1].append("\n/* MUSE_SPARKLINE_CSS */" + MUSE_SPARKLINE_CSS)
+    if soup.find(id="tac-sparkline-css") is None:
+        style = soup.new_tag("style", id="tac-sparkline-css")
+        style.string = "/* MUSE_SPARKLINE_CSS */\n" + MUSE_SPARKLINE_CSS
+        (soup.head or soup.body).append(style)
     return rendered
 
 
@@ -4130,12 +4127,12 @@ def populate_market_analysis_preserving_dom(soup, data, manifest):
         strip.append(note)
         title.insert_after(strip)
 
-    # Layout CSS is needed for either structured layer cards or the speed-read strip.
+    # Layout CSS is a Builder-owned node; keep every mother-owned stylesheet byte-for-byte intact.
     if structured_used or len(takeaways) == len(expected_keys):
-        styles = soup.find_all("style")
-        if not styles:
-            raise ValueError("structured market analysis layout needs a <style> element to append to")
-        styles[-1].append(MUSE_ANALYSIS_LAYOUT_CSS)
+        if soup.find(id="tac-market-analysis-layout-css") is None:
+            style = soup.new_tag("style", id="tac-market-analysis-layout-css")
+            style.string = MUSE_ANALYSIS_LAYOUT_CSS
+            (soup.head or soup.body).append(style)
 
     return {
         "container_selector": contract["container_selector"],
