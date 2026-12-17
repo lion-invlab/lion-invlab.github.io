@@ -346,7 +346,16 @@ try {
         });
       }
     }
-    const earningsAudit = await reportPage.evaluate(() => {
+    const earningsAudit = await reportPage.evaluate((absenceMode) => {
+      if (absenceMode) {
+        const hiddenSelectors = ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"];
+        const invalid = hiddenSelectors.filter(selector => {
+          const node = document.querySelector(selector);
+          return node && !(node.hidden || getComputedStyle(node).display === "none" || getComputedStyle(node).visibility === "hidden");
+        }).map(selector => selector + " must be hidden in Stage 4 absence mode");
+        return { mode: "stage4-absence", count: 0, invalid, columns: null, pairedGeometry: null,
+          viewport_inner_width: innerWidth, diagnostic_sample: null, visible_result_grids: 0 };
+      }
       const groups = [...document.querySelectorAll("#earnings .calendar-status-group")];
       const mondayRetrospective = document.querySelector("#last-week-earnings .calendar-status-group");
       const weekdayPublishedCandidate = groups.find(group => group.querySelector(".calendar-status-heading.published"));
@@ -501,7 +510,7 @@ try {
         } : null,
         visible_result_grids: measured.length
       };
-    });
+    }, absenceMode);
     snapshots[v.name].earnings_component = earningsAudit;
     // Save a focused, unobscured screenshot of the actual published cards after
     // activating the published tab and expanding the cards for visual review.
@@ -705,7 +714,11 @@ try {
       failures.push(v.name + ": 經濟行事曆元件 QA FAIL：" + (economicAudit.invalid.join("; ") || "no economic cards"));
     }
 
-    if (earningsAudit.count === 0 || earningsAudit.invalid.length) {
+    if (absenceMode) {
+      if (earningsAudit.invalid.length) {
+        failures.push(v.name + ": Stage 4 absence visibility QA FAIL：" + earningsAudit.invalid.join("; "));
+      }
+    } else if (earningsAudit.count === 0 || earningsAudit.invalid.length) {
       failures.push(v.name + ": 已公布財報元件 QA FAIL：" + (earningsAudit.invalid.join("; ") || "no published cards"));
     }
 
@@ -715,6 +728,9 @@ try {
       const x = a.sections[selector], y = b.sections[selector];
       if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
       if (!x) continue;
+      if (absenceMode && ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"].includes(selector)) {
+        continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
+      }
       const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
       // Calendar parent-grid gap is content/state-dependent when status groups and
       // disclosures are expanded for component QA. Its child economic/earnings cards
