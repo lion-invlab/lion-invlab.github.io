@@ -528,26 +528,26 @@ class BootstrapTests(unittest.TestCase):
         first = valid_rows()
         schema_item = schema["properties"]["observations_min"]["items"]
         self.assertFalse(schema_item["additionalProperties"])
+        self.assertFalse(schema["additionalProperties"])
         first[0]["row_date"] = "2026-11-24"
         first[1]["close"] = None
-        first[2]["source_url"] = "https://unapproved.example/quote"
-        first[3]["row_text"] = ""
+        first[2]["quote_basis"] = "HISTORICAL_DAILY_CLOSE"  # legacy field must be rejected
+        first[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"  # legacy enum field must be rejected
         normalized1, errors1 = submit(first)
         self.assertEqual({e["id"] for e in errors1}, {task["items"][0]["id"],task["items"][1]["id"],task["items"][2]["id"],task["items"][3]["id"]})
         self.assertTrue(any("row_date" in msg for e in errors1 for msg in e["errors"]))
         self.assertTrue(any("close 缺失" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("source_url" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("row_text 缺失" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("quote_basis" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("market_session_status" in msg for e in errors1 for msg in e["errors"]))
         self.assertNotIn("market_session_status", normalized1["observations_min"][3])
-        self.assertNotIn("quote_basis", normalized1["observations_min"][3])
+        self.assertNotIn("quote_basis", normalized1["observations_min"][2])
         self.assertEqual(normalize_observation_enums({"market_session_status":"NON_SESSION_AFTER_US_CLOSE"})["market_session_status"],"NON_SESSION")
         task["rejected_items"] = errors1
         task["repair_round"] = 1
         second = valid_rows()
-        second[2]["source_url"] = "https://unapproved.example/quote"
-        second[3]["row_text"] = ""
+        second[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
         normalized2, errors2 = submit(second)
-        self.assertEqual([e["id"] for e in errors2], [task["items"][2]["id"], task["items"][3]["id"]])
+        self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
         task["rejected_items"] = errors2
         task["repair_round"] = 2
         third = valid_rows()
