@@ -113,7 +113,7 @@ def prepare_amendment(run_dir: str | Path, stage: str, reason: str) -> dict:
         raise ValueError("A delivered Run is immutable; create a new Run instead of amending it")
 
     current = state["stages"][stage]["status"]
-    if current not in {"PASS", "PARTIAL", "FAILED", "SUBMITTED"}:
+    if current not in {"PASS", "DELIVERED_WITH_NOTES", "FAILED", "SUBMITTED"}:
         raise ValueError(f"{stage} is not in an amendable state: {current}")
     if stage == "STAGE_4" and state["stages"]["STAGE_3"]["status"] != "PASS":
         raise ValueError("Stage 4 amendment requires Stage 3 PASS")

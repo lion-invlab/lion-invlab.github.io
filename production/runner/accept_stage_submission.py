@@ -88,7 +88,7 @@ def _transition_to_submitted(state: dict, stage: str, context: dict,
             current = "READY"
         else:
             raise ValueError(f"{stage} already SUBMITTED with a different artifact SHA and is not safely recoverable")
-    if current in {"PASS", "PARTIAL"}:
+    if current in {"PASS", "DELIVERED_WITH_NOTES"}:
         # Runners replace output_sha256 with their receipt SHA on completion;
         # input_sha256 remains the accepted ChatGPT artifact SHA.
         if state["stages"][stage].get("input_sha256") == artifact_sha:

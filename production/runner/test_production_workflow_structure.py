@@ -22,8 +22,8 @@ assert "AMEND_STAGE: ${{ inputs.amend_stage || github.event.inputs.amend_stage |
 assert 'Stage 5-6 continuation requires Stage 1, 3, 4 PASS' in workflow
 assert "Stage 5 continuation requires Stage 2 PASS or DELIVERED_WITH_NOTES" in workflow
 assert "Stage 5 is PARTIAL; resolve its QA blockers before delivery." not in workflow
-assert "steps.stage5.outputs.status == 'PARTIAL'" in workflow
-assert "stages['STAGE_2']['status'] not in ('PASS','PARTIAL','DELIVERED_WITH_NOTES')" in workflow
+assert "steps.stage5.outputs.status == 'DELIVERED_WITH_NOTES'" in workflow
+assert "stages['STAGE_2']['status'] not in ('PASS','DELIVERED_WITH_NOTES')" in workflow
 assert 'Stage 4 PASS and editorial SHA match; preserving its accepted receipt.' in workflow
 assert 'STAGE4_STATUS' in workflow
 assert 'Cannot continue while a stage is RUNNING.' in workflow
@@ -247,3 +247,8 @@ assert "if requested != expected:" in Path(".github/workflows/tac-chatgpt-launch
 assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
 assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage3.py").read_text(encoding="utf-8")
 assert "test_20261217_multiple_attempts_reuse_same_run_and_keep_both_failures" in Path("production/runner/test_pipeline_recovery.py").read_text(encoding="utf-8")
+
+assert "UNFINISHED_RUN_MUST_BE_RECOVERED" in workflow
+assert "__RESUME_EXISTING__" in workflow
+assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage5.py").read_text(encoding="utf-8")
+assert "NOOP_ALREADY_COMPLETE" in Path("production/runner/run_stage6.py").read_text(encoding="utf-8")

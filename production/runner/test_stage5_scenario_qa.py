@@ -4,10 +4,10 @@ from run_stage5 import evaluate_scenario_qa, determine_stage5_status
 
 class Stage5ScenarioQATests(unittest.TestCase):
     def test_verified_inputs_can_be_review_ready(self):
-        self.assertEqual(determine_stage5_status({"status":"PASS","pending_rows":[]},{"pending_items":[]}),"REVIEW_READY")
+        self.assertEqual(determine_stage5_status({"status":"PASS","pending_rows":[]},{"pending_items":[]}),"PASS")
 
     def test_partial_market_rows_cannot_be_review_ready(self):
-        self.assertEqual(determine_stage5_status({"status":"PARTIAL","pending_rows":[{"name":"VIX"}]},{"pending_items":[]}),"PARTIAL")
+        self.assertEqual(determine_stage5_status({"status":"DELIVERED_WITH_NOTES","pending_rows":[{"name":"VIX"}]},{"pending_items":[]}),"DELIVERED_WITH_NOTES")
 
     def test_pending_editorial_items_cannot_be_review_ready(self):
         self.assertEqual(determine_stage5_status({"status":"PASS","pending_rows":[]},{"pending_items":["consensus unresolved"]}),"PARTIAL")

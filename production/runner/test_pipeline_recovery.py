@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_stage_failure import record_failure  # noqa: E402
+from run_stage2 import completed_stage2_handoff  # noqa: E402
 from run_state import transition_state  # noqa: E402
 from validate_chatgpt_web_observations import (  # noqa: E402
     is_move_after_hours_quote,
@@ -212,6 +213,21 @@ class WatchdogTests(unittest.TestCase):
             self.assertEqual([e["error_code"] for e in failures],["DEC17_ATTEMPT_1","DEC17_ATTEMPT_2"])
             self.assertEqual(result["run_id"],run_id)
             self.assertEqual(result["action"],"dispatch_continue")
+
+    def test_completed_stage2_wake_is_a_verified_noop_and_preserves_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir=Path(tmp)
+            run_id="TAC-2026-12-17-49904974589"
+            for status in ("PASS","DELIVERED_WITH_NOTES"):
+                receipt={"run_id":run_id,"status":status}
+                summary={"run_id":run_id,"status":status}
+                (run_dir/"stage2-market-snapshot-receipt.json").write_text(json.dumps(receipt),encoding="utf-8")
+                (run_dir/"stage2-run-summary.json").write_text(json.dumps(summary),encoding="utf-8")
+                before={(run_dir/name).read_bytes() for name in ("stage2-market-snapshot-receipt.json","stage2-run-summary.json")}
+                result=completed_stage2_handoff(run_dir,{"run_id":run_id,"stages":{"STAGE_2":{"status":status}}})
+                after={(run_dir/name).read_bytes() for name in ("stage2-market-snapshot-receipt.json","stage2-run-summary.json")}
+                self.assertEqual(result["status"],"NOOP_ALREADY_COMPLETE")
+                self.assertEqual(before,after)
 
     def test_no_run_dispatches_new(self):
         with tempfile.TemporaryDirectory() as tmp:

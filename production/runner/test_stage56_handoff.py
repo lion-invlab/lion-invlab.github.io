@@ -19,7 +19,7 @@ def editorial():
             "research_bundle_sha256":"b"*64}
 
 def stage5():
-    return {"status":"REVIEW_READY","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],
+    return {"status":"PASS","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],
             "trading_date":CONTEXT["trading_date"],"html_sha256":"c"*64,"qa_sidecar_sha256":"d"*64,
             "render_manifest_sha256":"e"*64,"builder_blob_sha":"f"*40,
             "stage4_receipt_sha256":"1"*64,"research_bundle_sha256":"b"*64,
@@ -56,7 +56,7 @@ class Stage56HandoffTests(unittest.TestCase):
 
     def test_stage6_accepts_exact_stage5_and_stage4_evidence(self):
         s5=stage5()
-        qa={"status":"REVIEW_READY","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
+        qa={"status":"PASS","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
         render={"run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"],
                 "output":{"sha256":"c"*64},"builder_blob_sha":"f"*40}
         s4=stage4()
@@ -64,15 +64,15 @@ class Stage56HandoffTests(unittest.TestCase):
 
     def test_stage6_accepts_partial_stage5_for_preview_review(self):
         s5=stage5()
-        s5["status"]="PARTIAL"
-        qa={"status":"PARTIAL","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
+        s5["status"]="DELIVERED_WITH_NOTES"
+        qa={"status":"DELIVERED_WITH_NOTES","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
         render={"run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"],
                 "output":{"sha256":"c"*64},"builder_blob_sha":"f"*40}
         validate_stage5_handoff(s5,qa,render,CONTEXT,"c"*64,"e"*64,stage4(),"1"*64)
 
     def test_stage6_rejects_cross_run_qa(self):
         s5=stage5()
-        qa={"status":"REVIEW_READY","run_id":"OTHER-RUN","report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
+        qa={"status":"PASS","run_id":"OTHER-RUN","report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
         render={"run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"],
                 "output":{"sha256":"c"*64},"builder_blob_sha":"f"*40}
         with self.assertRaisesRegex(ValueError,"QA sidecar"):
@@ -80,7 +80,7 @@ class Stage56HandoffTests(unittest.TestCase):
 
     def test_stage6_rejects_render_builder_sha_mismatch(self):
         s5=stage5()
-        qa={"status":"REVIEW_READY","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
+        qa={"status":"PASS","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}
         render={"run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"],
                 "output":{"sha256":"c"*64},"builder_blob_sha":"0"*40}
         with self.assertRaisesRegex(ValueError,"render manifest"):
