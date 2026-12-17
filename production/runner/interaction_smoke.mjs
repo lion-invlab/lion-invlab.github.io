@@ -179,15 +179,17 @@ try {
   const earningsGroups = page.locator("#earnings .week-earnings-panels > .calendar-status-group");
   const earningsTabIds = ["week-earnings-today", "week-earnings-upcoming", "week-earnings-published"];
   let earningsAccordionSelector = null;
-  for (let i = 0; i < await earningsGroups.count(); i++) {
-    const group = earningsGroups.nth(i);
-    if (await group.locator("details.earnings-accordion").count() > 0) {
-      await page.locator(`#earnings label[for="${earningsTabIds[i]}"]`).click();
-      earningsAccordionSelector = `#earnings .week-earnings-panels > .calendar-status-group:nth-child(${i + 1}) details.earnings-accordion`;
-      break;
+  if (!absenceMode) {
+    for (let i = 0; i < await earningsGroups.count(); i++) {
+      const group = earningsGroups.nth(i);
+      if (await group.locator("details.earnings-accordion").count() > 0) {
+        await page.locator(`#earnings label[for="${earningsTabIds[i]}"]`).click();
+        earningsAccordionSelector = `#earnings .week-earnings-panels > .calendar-status-group:nth-child(${i + 1}) details.earnings-accordion`;
+        break;
+      }
     }
+    if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
   }
-  if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
 
   // Select a non-empty economic-calendar tab before testing its accordion.
   // The default "today" tab can legitimately contain zero events while
@@ -205,21 +207,28 @@ try {
   }
   if (!economicAccordionSelector) throw new Error("no economic accordion available in any current-week tab");
 
-  const detailsTests = [
-    await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"),
-    await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"),
-    await toggleDetails("details.sector-collapse")
-  ];
+  const detailsTests = [];
+  if (!absenceMode) detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
+  detailsTests.push(await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"));
+  detailsTests.push(await toggleDetails("details.sector-collapse"));
 
+  let focusLinks = [];
+  let headlineLinks = [];
   if (absenceMode) {
-    if (!(await page.locator("#news-scan").isHidden())) {
-      throw new Error("Stage 4 absence mode must hide the entire news-scan section");
+    for (const selector of ["#news-scan", "#earnings"]) {
+      if (!(await page.locator(selector).isHidden())) {
+        throw new Error("Stage 4 absence mode must hide " + selector);
+      }
     }
     if (!(await page.locator(".top-warning .editorial-absence-banner").isVisible())) {
       throw new Error("Stage 4 absence mode must show the prominent top warning");
     }
+    const absenceText = await page.locator(".top-warning .editorial-absence-banner").innerText();
+    if (!absenceText.includes(editorial.error_code) || !absenceText.includes(editorial.absence_reason)) {
+      throw new Error("Stage 4 absence banner must retain exact error_code and reason");
+    }
   } else {
-      const focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
+      focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
         nodes => nodes.map(a => a.href)
       );
       if (focusLinks.length !== 5) throw new Error(`expected 5 focus news links, got ${focusLinks.length}`);
@@ -269,7 +278,7 @@ try {
         throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
       }
     
-      const headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
+      headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
         nodes => nodes.map(a => a.href)
       );
       if (headlineLinks.length !== 10) throw new Error(`expected 10 market headline links, got ${headlineLinks.length}`);
