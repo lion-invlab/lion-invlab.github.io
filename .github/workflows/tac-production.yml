@@ -688,7 +688,8 @@ jobs:
           test "$FOUND" = true || { echo "::error::Stage 2 worker did not publish the exact Run-scoped observation bundle within 75 minutes."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$RUN_DIR/run-state.json"
+          git add -- "$RUN_DIR/run-state.json" "$CONTENT_FILE"
+          if [ -f "$RUN_DIR/task-stage4.json" ]; then git add -- "$RUN_DIR/task-stage4.json"; fi
           if [ -d "$RUN_DIR/stage4-revisions" ]; then
             git add -- "$RUN_DIR/stage4-revisions"
           fi
@@ -1017,6 +1018,7 @@ jobs:
           CONTENT_FILE="$RUN_DIR/stage4-editorial-content.json"
           test -s "$RUN_DIR/run-context.json"
           READY=false
+          REJECTED_SHA=""
           # 2026-12-16 recovery: idempotent editorial worker wakes have a 60-minute acceptance window.
           for attempt in $(seq 1 120); do
             git fetch origin main
@@ -1030,6 +1032,7 @@ jobs:
           PY
           )
               CONTENT_SHA="$(sha256sum "$CONTENT_FILE" | awk '{print $1}')"
+              if [ "$REJECTED_SHA" = "$CONTENT_SHA" ]; then sleep 30; continue; fi
               if [ "$STAGE4_STATUS" != "PASS" ] || [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                 if [ "$STAGE4_STATUS" = "PASS" ] && [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                   echo "Stage 4 editorial SHA changed after PASS; using the approved same-Run amendment path."
@@ -1058,7 +1061,28 @@ jobs:
           os.replace(temp,path)
           PY
                 fi
-                python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
+                if ! python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4; then
+                  REJECTED_SHA="$CONTENT_SHA"
+                  test -s "$RUN_DIR/task-stage4.json"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- "$RUN_DIR/task-stage4.json"
+                  git commit -m "chore(tac): publish complete Stage 4 repair list $RUN_ID"
+                  git fetch origin main
+                  git rebase origin/main
+                  PUSHED=false
+                  for attempt in 1 2 3 4 5; do
+                    if git push origin HEAD:main; then PUSHED=true; break; fi
+                    git fetch origin main
+                    git rebase origin/main
+                  done
+                  test "$PUSHED" = true
+                  git fetch origin main
+                  git merge --ff-only origin/main
+                  ROUND="$(python -c 'import json,os; print(json.load(open(os.environ["RUN_DIR"]+"/task-stage4.json"))["repair_round"])')"
+                  if [ "$ROUND" -ge 3 ]; then echo "::error::Stage 4 reached the three-round repair cap."; exit 1; fi
+                  continue
+                fi
               else
                 echo "Stage 4 PASS and editorial SHA match; preserving its accepted receipt."
               fi

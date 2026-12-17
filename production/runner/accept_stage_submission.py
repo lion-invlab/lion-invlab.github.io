@@ -208,7 +208,7 @@ def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
         task={"run_id":context["run_id"],"report_date":context["report_date"],
               "repair_round":round_no,"max_repair_rounds":3,"status":"REPAIR_REQUIRED",
               "rejected_items":errors}
-        task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         raise ValueError("Stage 4 editorial-min rejected; all errors written to task-stage4.json: "+json.dumps(errors,ensure_ascii=False))
     summary_path=run_dir/"stage2-run-summary.json"
     receipt_path=run_dir/"stage4-research-bundle-receipt.json"
