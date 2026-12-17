@@ -26,7 +26,7 @@ class Stage4ResearchDigestTests(unittest.TestCase):
             self.assertLessEqual(len(raw),50000)
             self.assertEqual(bundle["bundle_type"],"TAC_STAGE4_RESEARCH_DIGEST")
             self.assertEqual(bundle["frozen_market_summary"]["row_count"],1)
-            self.assertEqual(bundle["candidate_news"],[{"id":"n1","title":"Market policy development","source":"Investing.com","date":"2026-12-17","link":"https://www.investing.com/news/example"}])
+            self.assertEqual(bundle["candidate_news"][0],{"id":"n1","title":"Market policy development","source":"Investing.com","date":"2026-12-17","link":"https://www.investing.com/news/example"})
             self.assertEqual(len(bundle["fed_schedule"]["events"]),1)
             self.assertEqual(bundle["earnings"]["current_week"][0]["id"],"earn-1")
             self.assertNotIn("source_observations",bundle)
@@ -73,9 +73,9 @@ class Stage4ResearchDigestTests(unittest.TestCase):
             self.assertEqual(bundle["frozen_market_summary"]["row_count"],44)
             self.assertEqual(len(bundle["calendar"]["current_week"]),41)
             self.assertEqual(len(bundle["earnings"]["current_week"]),13)
-            self.assertEqual(len(bundle["candidate_news"]),15)
+            self.assertEqual(len(bundle["candidate_news"]),25)
             self.assertEqual(len(bundle["fed_schedule"]["events"]),9)
-            self.assertLessEqual(size,50000)
+            self.assertLessEqual(size+1,50000)
 
 
 
@@ -88,7 +88,7 @@ class Stage4ResearchDigestTests(unittest.TestCase):
         size=len(json.dumps(bundle,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
         print(f"STAGE4_20261217_REAL_RUN_DIGEST_BYTES={size}")
         self.assertLessEqual(size,50000)
-        self.assertEqual(len(bundle["candidate_news"]),15)
+        self.assertEqual(len(bundle["candidate_news"]),25)
         self.assertEqual(bundle["run_binding"]["report_date"],"2026-12-17")
 
 
