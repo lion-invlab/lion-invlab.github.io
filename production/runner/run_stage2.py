@@ -145,15 +145,16 @@ def main():
     manifest_path=run_dir/"market-source-verification-manifest.json"
     receipt_path=run_dir/"stage2-market-snapshot-receipt.json"
     started=time.monotonic()
-    # Import the observation only after Stage 1 is committed. The shared
-    # report/trading anchors bind the Run; each row carries its own actual
-    # market-session target_date and the worker supplies Stage 1 SHA bindings.
+    # Import the minimal observation only after Stage 1 is committed.
+    # Run dates and Stage 1 SHA bindings are generated from task/context.
     web_bundle=run_dir/"market-history-web-observations.json"
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; date-global fallback is prohibited.")
     web_payload=load(web_bundle)
-    if web_payload.get("report_date")!=report_date or web_payload.get("target_trading_date")!=context.get("trading_date"):
-        raise SystemExit("Run-scoped observations do not match this Run's report/target trading dates")
+    if ("report_date" in web_payload and web_payload.get("report_date") != report_date) or (
+        "target_trading_date" in web_payload and web_payload.get("target_trading_date") != context.get("trading_date")
+    ):
+        raise SystemExit("Explicit observation date does not match this Run's task-stage2 dates")
     from datetime import datetime, timezone, date
     captured=datetime.now(timezone.utc)
     state_path=run_dir/"run-state.json"
