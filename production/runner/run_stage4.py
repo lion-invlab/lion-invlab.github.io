@@ -198,7 +198,7 @@ def main():
     state=read_json(state_path)
     validate_state(state,expected_run_id=context["run_id"])
     stage2_status=state["stages"]["STAGE_2"]["status"]
-    if stage2_status not in ("PASS","PARTIAL","DELIVERED_WITH_NOTES") or state["stages"]["STAGE_3"]["status"]!="PASS" or state["stages"]["STAGE_4"]["status"]!="SUBMITTED":
+    if stage2_status not in ("PASS","DELIVERED_WITH_NOTES") or state["stages"]["STAGE_3"]["status"]!="PASS" or state["stages"]["STAGE_4"]["status"]!="SUBMITTED":
         raise SystemExit("Stage 4 requires completed Stage 2/3 work and a submitted editorial artifact for this Run")
     fixture_path=run_dir/"report-data.json"
     content_path=Path(args.content) if args.content else run_dir/"stage4-editorial-content.json"

@@ -41,11 +41,11 @@ def gh(args:list[str],env:dict)->dict:
 def validate_stage5_handoff(stage5:dict, qa_doc:dict, render_doc:dict, context:dict,
                             html_sha256:str, render_sha256:str, stage4_doc:dict,
                             stage4_sha256:str)->None:
-    expected_qa_status = "REVIEW_READY" if stage5.get("status") == "REVIEW_READY" else "PARTIAL"
-    if (stage5.get("status") not in {"REVIEW_READY", "PARTIAL"} or stage5.get("run_id")!=context.get("run_id")
+    expected_qa_status = stage5.get("status")
+    if (stage5.get("status") not in {"PASS", "DELIVERED_WITH_NOTES"} or stage5.get("run_id")!=context.get("run_id")
             or stage5.get("report_date")!=context.get("report_date")
             or stage5.get("trading_date")!=context.get("trading_date")):
-        raise ValueError("Stage 6 requires same-Run Stage 5 REVIEW_READY or PARTIAL with exact dates")
+        raise ValueError("Stage 6 requires same-Run Stage 5 PASS or DELIVERED_WITH_NOTES with exact dates")
     if (qa_doc.get("status")!=expected_qa_status or qa_doc.get("run_id")!=context.get("run_id")
             or qa_doc.get("report_date")!=context.get("report_date")
             or qa_doc.get("trading_date")!=context.get("trading_date")):
@@ -93,7 +93,7 @@ def validate_existing_preview_triplet(worktree:Path, report_path:str, qa_path:st
     if (delivery_doc.get("formal_homepage_modified") is not False
             or delivery_doc.get("history_archive_modified") is not False):
         raise SystemExit("existing preview receipt does not prove protected paths unchanged; refusing replacement")
-    if (qa_doc.get("status") not in {"REVIEW_READY", "PARTIAL"} or qa_doc.get("run_id")!=expected_run
+    if (qa_doc.get("status") not in {"PASS", "DELIVERED_WITH_NOTES"} or qa_doc.get("run_id")!=expected_run
             or qa_doc.get("report_date")!=expected_date):
         raise SystemExit("existing QA sidecar is not bound to the same Run/date; refusing replacement")
     qa_delivery=qa_doc.get("delivery") or {}
@@ -130,8 +130,19 @@ def main():
     state_path=run_dir/"run-state.json"
     state=json.loads(state_path.read_text(encoding="utf-8"))
     validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_5"]["status"] not in {"PASS", "PARTIAL"}:
-        raise SystemExit("Stage 6 requires Stage 5 PASS or PARTIAL in the authoritative Run state")
+    if state["stages"]["STAGE_6"]["status"] in {"PASS","DELIVERED_WITH_NOTES"}:
+        receipt_path=run_dir/"stage6-delivery-receipt.json"
+        if not receipt_path.is_file():
+            raise SystemExit("Stage 6 is complete but its committed delivery receipt is missing")
+        receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+        if receipt.get("run_id")!=context["run_id"] or receipt.get("status")!="DELIVERED_AND_PUBLICLY_VERIFIED":
+            raise SystemExit("Stage 6 committed delivery receipt does not match the exact Run")
+        print(json.dumps({"status":"NOOP_ALREADY_COMPLETE","run_id":context["run_id"],
+                          "overall_status":receipt.get("overall_status"),"receipt_path":str(receipt_path.relative_to(ROOT)),
+                          "receipt_sha256":sha(receipt_path)},ensure_ascii=False,indent=2))
+        return
+    if state["stages"]["STAGE_5"]["status"] not in {"PASS", "DELIVERED_WITH_NOTES"}:
+        raise SystemExit("Stage 6 requires Stage 5 PASS or DELIVERED_WITH_NOTES in the authoritative Run state")
     if state["stages"]["STAGE_6"]["status"] in {"FAILED", "SKIPPED"}:
         state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status=state["stages"]["STAGE_6"]["status"],new_status="READY",recovery=True)
     elif state["stages"]["STAGE_6"]["status"]=="DEFERRED":
@@ -294,11 +305,11 @@ def main():
             "html_sha256":sha(html_raw),"qa_sha256":sha(qa_final),
             "delivery_receipt_sha256":sha((worktree/delivery_path).read_bytes()),
             "delivered_at_utc":datetime.now(timezone.utc).isoformat()}
-        final_receipt["overall_status"]=("PARTIAL" if stage5.get("status")=="PARTIAL" or state["stages"]["STAGE_2"]["status"]=="PARTIAL" else "AWAITING_APPROVAL")
+        final_receipt["overall_status"]=("DELIVERED_WITH_NOTES" if stage5.get("status")=="DELIVERED_WITH_NOTES" or state["stages"]["STAGE_2"]["status"]=="DELIVERED_WITH_NOTES" else "DELIVERED")
         final_receipt_path=run_dir/"stage6-delivery-receipt.json"
         write_json(final_receipt_path,final_receipt)
         state=json.loads(state_path.read_text(encoding="utf-8"))
-        state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="RUNNING",new_status="PASS",
+        state=transition_state(state,stage="STAGE_6",expected_version=state["state_version"],expected_status="RUNNING",new_status=("DELIVERED_WITH_NOTES" if final_receipt["overall_status"]=="DELIVERED_WITH_NOTES" else "PASS"),
             now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),input_sha256=hashlib.sha256((run_dir/"stage5-render-qa-receipt.json").read_bytes()).hexdigest(),
             output_sha256=sha(final_receipt_path.read_bytes()),receipt_path=str(final_receipt_path.relative_to(ROOT)))
         write_state_atomic(state_path,state)

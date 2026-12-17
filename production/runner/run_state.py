@@ -111,11 +111,11 @@ def _derive(state: dict) -> None:
     active = [s for s in STAGES if stages[s]["status"] in ACTIVE_STAGE]
     failed = [s for s in STAGES if stages[s]["status"] == "FAILED"]
     state["current_stage"] = active[0] if active else (failed[0] if failed else None)
-    if stages["STAGE_6"]["status"] == "PASS":
+    if stages["STAGE_6"]["status"] in {"PASS", "DELIVERED_WITH_NOTES"}:
         accepted = {"PASS", "DELIVERED_WITH_NOTES"}
         if stages["STAGE_2"]["status"] not in accepted or stages["STAGE_5"]["status"] not in accepted:
             raise ValueError("Stage 6 delivery requires Stage 2 and Stage 5 PASS or DELIVERED_WITH_NOTES")
-        has_notes = any(stages[s]["status"] == "DELIVERED_WITH_NOTES" for s in ("STAGE_2", "STAGE_5"))
+        has_notes = any(stages[s]["status"] == "DELIVERED_WITH_NOTES" for s in ("STAGE_2", "STAGE_5", "STAGE_6"))
         state["overall_status"] = "DELIVERED_WITH_NOTES" if has_notes else "DELIVERED"
     elif any(stages[s]["status"] == "FAILED" for s in STAGES):
         state["overall_status"] = "FAILED"
@@ -183,7 +183,7 @@ def transition_state(
         raise ValueError("Only ChatGPT-owned Stage 2 and Stage 4 may enter SUBMITTED")
     if new_status in {"PASS", "DELIVERED_WITH_NOTES"} and not receipt_path and stage != "STAGE_1":
         raise ValueError(f"{stage} PASS requires a receipt_path")
-    if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5"}:
+    if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5", "STAGE_6"}:
         raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture or Stage 5 QA")
     if new_status == "SUBMITTED" and not output_sha256:
         raise ValueError(f"{stage} SUBMITTED requires output_sha256")

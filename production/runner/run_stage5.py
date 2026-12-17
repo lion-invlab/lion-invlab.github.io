@@ -374,12 +374,12 @@ def merge_pinned_earnings_health_fields(current:dict|None, pinned:dict, required
 
 
 def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
-    """Never promote unresolved market/editorial inputs to REVIEW_READY."""
+    """Never promote unresolved market/editorial inputs to PASS."""
     pending_rows=stage2_doc.get("pending_rows") or []
     pending_items=fixture_doc.get("pending_items") or []
     if stage2_doc.get("status")!="PASS" or pending_rows or pending_items:
-        return "PARTIAL"
-    return "REVIEW_READY"
+        return "DELIVERED_WITH_NOTES"
+    return "PASS"
 
 
 def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
@@ -787,6 +787,17 @@ def main():
     validate_state(state,expected_run_id=context["run_id"])
     if state["stages"]["STAGE_4"]["status"]!="PASS":
         raise SystemExit("Stage 5 requires Stage 4 PASS in the authoritative Run state")
+    if state["stages"]["STAGE_5"]["status"] in {"PASS","DELIVERED_WITH_NOTES"}:
+        receipt_path=run_dir/"stage5-render-qa-receipt.json"
+        if not receipt_path.is_file():
+            raise SystemExit("Stage 5 is complete but its committed receipt is missing")
+        receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+        if receipt.get("run_id")!=context["run_id"] or receipt.get("status")!=state["stages"]["STAGE_5"]["status"]:
+            raise SystemExit("Stage 5 committed receipt does not match the exact Run state")
+        print(json.dumps({"status":"NOOP_ALREADY_COMPLETE","run_id":context["run_id"],
+                          "stage5_status":receipt["status"],"receipt_path":str(receipt_path.relative_to(ROOT)),
+                          "receipt_sha256":sha(receipt_path)},ensure_ascii=False,indent=2))
+        return
     if state["stages"]["STAGE_5"]["status"]=="FAILED":
         state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="FAILED",new_status="READY",recovery=True)
     elif state["stages"]["STAGE_5"]["status"]=="DEFERRED":
@@ -843,7 +854,7 @@ def main():
         run_dir/"qa-stage2-market-receipt.log")
     if not audit.is_file():raise SystemExit("Stage 5 market QA did not create market-snapshot-audit.json")
     stage2_doc=json.loads(stage2.read_text(encoding="utf-8"))
-    if stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PARTIAL") or stage2_doc.get("run_id")!=context["run_id"]:
+    if stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or stage2_doc.get("run_id")!=context["run_id"]:
         raise SystemExit("Stage 5 full Stage 2 QA receipt is not bound to this Run")
     stage2_summary_doc=json.loads(stage2_summary.read_text(encoding="utf-8"))
     stage3_doc=json.loads(stage3.read_text(encoding="utf-8"))
@@ -852,7 +863,7 @@ def main():
     editorial_doc=json.loads(editorial_path.read_text(encoding="utf-8"))
     research_bundle_path=run_dir/"stage4-research-bundle.json"
     actual_bundle_sha=sha(research_bundle_path)
-    if stage2_doc.get("run_id")!=context["run_id"] or stage2_doc.get("status") not in ("PASS","PARTIAL") or stage2_doc.get("workflow_run_id")!=str(context.get("workflow_run_id")):
+    if stage2_doc.get("run_id")!=context["run_id"] or stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or stage2_doc.get("workflow_run_id")!=str(context.get("workflow_run_id")):
         raise SystemExit("Stage 2 receipt status/run identity mismatch")
     if stage3_doc.get("status")!="PASS" or stage3_doc.get("run_id")!=context["run_id"] or stage3_doc.get("main_commit_sha")!=context["main_commit_sha"]:
         raise SystemExit("Stage 3 receipt status/run/pinned commit mismatch")
@@ -1087,7 +1098,7 @@ def main():
     if not match:raise SystemExit("Builder provenance is missing or malformed")
     provenance=json.loads(match.group(1))
     if provenance.get("review_ready") is not True:
-        raise SystemExit("Builder has not approved REVIEW_READY: "+json.dumps(provenance.get("review_ready_blockers",[]),ensure_ascii=False))
+        raise SystemExit("Builder has not approved the Stage 5 render candidate: "+json.dumps(provenance.get("review_ready_blockers",[]),ensure_ascii=False))
     builder_analysis_receipt=provenance.get("market_analysis_slot_receipt") or {}
     builder_scan_receipt=builder_analysis_receipt.get("political_scan") or {}
     builder_scenario_coverage=builder_scan_receipt.get("scenario_analysis_coverage")
@@ -1180,11 +1191,11 @@ def main():
     render_path=run_dir/"render-manifest.json"
     render_path.write_text(json.dumps(render_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     stage5_status=determine_stage5_status(stage2_doc,fixture_doc)
-    if visual_content_findings:stage5_status="PARTIAL"
+    if visual_content_findings:stage5_status="DELIVERED_WITH_NOTES"
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
-        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
+        "data_content":{"status":stage2_doc.get("status","DELIVERED_WITH_NOTES"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
         "visual_interaction":{"status":"PARTIAL" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction,"interaction_smoke_adapter":interaction_smoke_adapter},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
@@ -1205,7 +1216,7 @@ def main():
     receipt_path=run_dir/"stage5-render-qa-receipt.json"
     receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     state=json.loads(state_path.read_text(encoding="utf-8"))
-    state_status="PASS" if stage5_status=="REVIEW_READY" else "PARTIAL"
+    state_status=stage5_status
     state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="RUNNING",new_status=state_status,
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=hashlib.sha256((sha(stage4)+sha(stage2)+sha(fixture)).encode()).hexdigest(),
