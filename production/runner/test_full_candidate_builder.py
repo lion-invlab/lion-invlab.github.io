@@ -183,6 +183,9 @@ absence_receipt = {
     **absence_context,
 }
 absence_data = json.loads((ROOT / "production/testdata/report-data-2026-11-20.json").read_text(encoding="utf-8"))
+absence_data["run_id"] = absence_run_id
+absence_data["report_date"] = absence_report_date
+absence_data["trading_date"] = absence_trading_date
 apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
 # Mirror the Stage 5-only one-line title normalization; never pass the raw
 # editorial separator title into the Builder's constrained H1 slot.
