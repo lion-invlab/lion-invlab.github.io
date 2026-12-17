@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import copy
 import unittest
-from stage2_market_fixture_bootstrap import blank_fixture, populate_fixture
+from stage2_market_fixture_bootstrap import blank_fixture, populate_fixture, build_task_stage2
+from validate_chatgpt_web_observations import normalize_minimal_bundle
 
 def fixture():
     data={"report_date":"2026-11-26","trading_date":"2026-11-25","timezone":"Asia/Taipei"}
@@ -54,6 +55,53 @@ def observation_rows(data, pending=None):
     return rows
 
 class BootstrapTests(unittest.TestCase):
+    def test_task_stage2_contains_exact_44_approved_catalogue_rows(self):
+        blank = blank_fixture(fixture())
+        task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
+        self.assertEqual(task["report_date"], "2026-11-26")
+        self.assertEqual(task["target_trading_date"], "2026-11-25")
+        self.assertEqual(len(task["items"]), 44)
+        self.assertEqual(len({row["id"] for row in task["items"]}), 44)
+        self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
+        self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
+
+    def test_minimal_observations_isolate_item_errors_and_derive_metadata(self):
+        blank = blank_fixture(fixture())
+        task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
+        rows = []
+        for spec in task["items"]:
+            is_fg = spec["id"] == "risk:fear_greed"
+            rows.append({
+                "id": spec["id"],
+                "close": "15" if is_fg else "100.00",
+                "change_pct": "Fear" if is_fg else "+0.50",
+                "row_date": "2026-11-25",
+                "row_text": "2026-11-25 | close and daily change from the dated source row",
+                "source_url": spec["url"],
+                "captured_at": "2000-01-01T00:00:00Z",
+            })
+        rows[0]["row_date"] = "2026-11-24"
+        rows[1]["source_url"] = "https://unapproved.example/quote"
+        rows[2]["close"] = None
+        context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
+        normalized, errors = normalize_minimal_bundle({
+            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
+            "observations_min": rows,
+        }, blank, task, context)
+        self.assertEqual(len(normalized["observations"]), 44)
+        self.assertEqual({item["id"] for item in errors}, {
+            task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"]
+        })
+        self.assertEqual(normalized["observations"][0]["read_status"], "TOOL_READ_FAILURE")
+        self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
+        self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
+        self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
+        self.assertNotIn("stage2_wr_sha256", normalized)
+        self.assertNotIn("observation_record_sha256", normalized["observations"][3])
+        self.assertNotIn("market_session_status", rows[3])
+        self.assertNotIn("quote_basis", rows[3])
+
+
     def test_blank_removes_all_previous_market_values(self):
         original=fixture()
         original["risk"]["move"]["source"].update({
