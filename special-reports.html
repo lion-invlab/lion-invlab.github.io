@@ -29,17 +29,14 @@ main{max-width:1180px;margin:0 auto;padding:30px 34px 60px}.breadcrumb{font-size
 </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar" aria-label="TAC 工具欄">
- <div style="display:flex;align-items:center;gap:8px"><div class="brand" style="flex:1">TAC 工具欄</div><button class="close" onclick="toggleTools(false)" aria-label="關閉">×</button></div>
- <div class="caption">QUICK ACCESS</div>
- <a class="tool" href="index.html"><span class="ico">📰</span><span>早報首頁</span></a>
- <a class="tool" href="https://lion-invlab.github.io/volatility.html"><span class="ico">📊</span><span>美股個股波動率</span></a>
- <a class="tool" href="https://lion-invlab.github.io/fund-dividend.html"><span class="ico">💰</span><span>Q4 精選基金</span></a>
- <a class="tool" href="https://lion-invlab.github.io/interactive-charts/"><span class="ico">🧭</span><span>互動式圖表</span></a>
-<a class="tool active" href="#special-index" onclick="showSpecial(event)"><span class="ico">📖</span><span>專題報導</span></a>
- <a class="tool" href="https://lion-invlab.github.io/#tac-history-shortcut"><span class="ico">📚</span><span>歷史早報</span></a>
- <div class="foot">TAC 投資早報<br>研究專題索引與歷史查詢</div>
-</aside>
+<aside class="sidebar" id="sidebar" aria-label="TAC 工具欄"> <div style="display:flex;align-items:center;gap:8px"><div class="brand" style="flex:1">TAC 工具欄</div><button class="close" onclick="toggleTools(false)" aria-label="關閉">×</button></div> <div class="caption">QUICK ACCESS</div> <a class="tool" href="index.html"><span class="ico">📰</span><span>早報首頁</span></a> <a class="tool" href="https://lion-invlab.github.io/volatility.html"><span class="ico">📊</span><span>美股個股波動率</span></a> <a class="tool" href="https://lion-invlab.github.io/fund-dividend.html"><span class="ico">💰</span><span>Q4 精選基金</span></a> <a class="tool active" aria-current="page" href="#special-index" onclick="showSpecial(event)"><span class="ico">📖</span><span>專題報導</span></a> <a class="tool" href="https://lion-invlab.github.io/interactive-charts/"><span class="ico">📈</span><span>互動式圖表</span></a> <a class="tool" href="#tac-history-shortcut" id="tac-history-shortcut"><span class="ico">📚</span><span>歷史早報</span></a> <div class="tac-history-mini">
+<label for="tacHistoryDate">選擇歷史早報日期</label>
+<input id="tacHistoryDate" type="date"/>
+<button onclick="tacHistoryShift(-1)" type="button">‹ 前一天</button>
+<button onclick="tacHistoryShift(1)" type="button">後一天 ›</button>
+<button class="primary" onclick="tacOpenHistory()" type="button">開啟歷史早報</button>
+</div>
+ <div class="foot">TAC 投資早報</div> </aside>
 <div class="backdrop" onclick="toggleTools(false)"></div>
 <button class="mobile-trigger" onclick="toggleTools(true)">☰ <span style="margin-left:7px">工具欄</span></button>
 <main id="special-index">
@@ -139,5 +136,18 @@ function filterArticles(){const q=document.getElementById('q').value.trim().toLo
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleTools(false)});
 filterArticles();
 </script>
-</body>
+<style id="tac-toolbar-unify">
+.sidebar{z-index:10000!important;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.tool.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
+.tool.active .ico{background:rgba(255,255,255,.22)!important}
+.tac-history-mini{border:1px solid #e6e9ed;border-radius:10px;padding:10px;background:#fbfcfd}
+.tac-history-mini label{display:block;font-size:11px;font-weight:850;color:#5b6470;margin-bottom:7px}
+.tac-history-mini input{width:100%;box-sizing:border-box;height:38px;border:1px solid #dfe3e8;border-radius:7px;padding:0 8px;background:#fff;font-size:14px}
+.tac-history-mini button{width:100%;margin-top:7px;min-height:37px;border:0;border-radius:7px;padding:8px;background:#202630;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.tac-history-mini button.primary{background:#b8202f}
+</style><script id="tac-toolbar-unify-script">
+function tacHistoryShift(days){const el=document.getElementById('tacHistoryDate');if(!el||!el.value)return;const d=new Date(el.value+'T12:00:00');d.setDate(d.getDate()+days);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tacOpenHistory(){const el=document.getElementById('tacHistoryDate');if(!el||!el.value)return;window.location.href='history/index_'+el.value+'.html';}
+document.addEventListener('DOMContentLoaded',function(){const el=document.getElementById('tacHistoryDate');if(el&&!el.value){const d=new Date();el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}const a=document.getElementById('tac-history-shortcut');if(a)a.addEventListener('click',function(e){e.preventDefault();document.getElementById('tacHistoryDate').focus();});});
+</script></body>
 </html>

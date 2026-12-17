@@ -292,5 +292,48 @@ async function init(){
 }
 init();
 </script>
-</body>
+<style id="tac-toolbar-sidebar">
+/* TAC 統一常駐工具欄：圖表子頁 ≥1400px 常駐（版心 1160-1240，避免擠壓圖表），以下保留頁首小導覽 */
+.tac-side-tools{display:none}
+@media(min-width:1400px){
+ body{padding-left:208px}
+ .tac-side-tools{position:fixed;z-index:10000;left:0;top:0;bottom:0;width:208px;box-sizing:border-box;padding:22px 14px;background:#fff;border-right:1px solid #e2e5e9;box-shadow:5px 0 18px rgba(22,28,36,.045);display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+ .tac-side-brand{font-weight:950;font-size:17px;color:#b8202f;padding:4px 8px 18px;border-bottom:1px solid #eceef1;margin-bottom:8px}
+ .tac-side-caption{font-size:10px;font-weight:800;color:#8a929d;letter-spacing:1.1px;padding:4px 9px}
+ .tac-side-link{display:flex;align-items:center;gap:10px;padding:12px 11px;border-radius:9px;text-decoration:none!important;color:#38414c!important;font-size:13px;font-weight:800;border:1px solid transparent}
+ .tac-side-link:hover{background:#fff4f4;border-color:#f0d4d7;color:#a92332!important}
+ .tac-side-link.active{background:#b8202f;border-color:#b8202f;color:#fff!important}
+ .tac-side-link.active .tac-side-icon{background:rgba(255,255,255,.22)}
+ .tac-side-icon{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;background:#f0f2f5;font-size:15px;flex-shrink:0}
+ .tac-history-mini{border:1px solid #e6e9ed;border-radius:10px;padding:10px;background:#fbfcfd}
+ .tac-history-mini label{display:block;font-size:11px;font-weight:850;color:#5b6470;margin-bottom:7px}
+ .tac-history-mini input{width:100%;box-sizing:border-box;height:38px;border:1px solid #dfe3e8;border-radius:7px;padding:0 8px;background:#fff;font-size:14px}
+ .tac-history-mini button{width:100%;margin-top:7px;min-height:37px;border:0;border-radius:7px;padding:8px;background:#202630;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+ .tac-history-mini button.primary{background:#b8202f}
+ .tac-side-foot{margin-top:auto;font-size:10px;line-height:1.7;color:#98a0aa;padding:10px 8px;border-top:1px solid #eceef1}
+}
+</style>
+<aside aria-label="TAC 工具欄" class="tac-side-tools" id="tac-side-tools">
+<div class="tac-side-brand">TAC 工具欄</div>
+<div class="tac-side-caption">QUICK ACCESS</div>
+<a class="tac-side-link" href="../../index.html"><span class="tac-side-icon">📰</span><span>早報首頁</span></a>
+<a class="tac-side-link" href="../../volatility.html"><span class="tac-side-icon">📊</span><span>美股個股波動率</span></a>
+<a class="tac-side-link" href="../../fund-dividend.html"><span class="tac-side-icon">💰</span><span>Q4 精選基金</span></a>
+<a class="tac-side-link" href="../../special-reports.html" rel="noopener" target="_blank"><span class="tac-side-icon">📖</span><span>專題報導</span></a>
+<a class="tac-side-link active" href="../../interactive-charts/" aria-current="page"><span class="tac-side-icon">📈</span><span>互動式圖表</span></a>
+<a class="tac-side-link" href="#tac-history-shortcut" id="tac-history-shortcut"><span class="tac-side-icon">📚</span><span>歷史早報</span></a>
+<div class="tac-history-mini">
+<label for="tacHistoryDate">選擇歷史早報日期</label>
+<input id="tacHistoryDate" type="date"/>
+<button onclick="tacHistoryShift(-1)" type="button">‹ 前一天</button>
+<button onclick="tacHistoryShift(1)" type="button">後一天 ›</button>
+<button class="primary" onclick="tacOpenHistory()" type="button">開啟歷史早報</button>
+</div>
+<div class="tac-side-foot">TAC 投資早報</div>
+</aside>
+<script id="tac-toolbar-sidebar-script">
+function tacHistoryShift(days){const el=document.getElementById('tacHistoryDate');if(!el||!el.value)return;const d=new Date(el.value+'T12:00:00');d.setDate(d.getDate()+days);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tacOpenHistory(){const el=document.getElementById('tacHistoryDate');if(!el||!el.value)return;window.location.href='../../history/index_'+el.value+'.html';}
+document.addEventListener('DOMContentLoaded',function(){const el=document.getElementById('tacHistoryDate');if(el&&!el.value){const d=new Date();el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}const a=document.getElementById('tac-history-shortcut');if(a)a.addEventListener('click',function(e){e.preventDefault();document.getElementById('tacHistoryDate').focus();});});
+</script></body>
 </html>
