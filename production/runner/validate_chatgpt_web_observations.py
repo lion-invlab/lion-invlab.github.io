@@ -50,9 +50,8 @@ def normalize_observation_enums(raw: dict) -> dict:
 def _move_capture_is_after_us_close(raw: dict) -> bool:
     """Fact-check the non-session claim instead of trusting the label.
 
-    The capture must fall on the target session date in America/New_York at
-    or after the 16:00 ET close. A label that says NON_SESSION while the
-    capture timestamp is inside the session is rejected.
+    Capture must occur after the target date reaches 16:00 ET in America/New_York.
+    A later calendar-date retry is valid; an in-session timestamp is rejected.
     """
     try:
         target = _date_cls.fromisoformat(str(raw.get("target_date")))
