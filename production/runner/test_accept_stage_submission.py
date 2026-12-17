@@ -102,7 +102,7 @@ class AcceptStageSubmissionTests(unittest.TestCase):
                    "trading_date":self.context["trading_date"]}
         put(artifact, payload)
         acceptor.accept_stage_submission(self.run, "STAGE_2")
-        payload["summary"] += "修訂。"
+        payload["revision"] = 2
         put(artifact, payload)
         result = acceptor.accept_stage_submission(self.run, "STAGE_2")
         state = json.loads((self.run / "run-state.json").read_text(encoding="utf-8"))
