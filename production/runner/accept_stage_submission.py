@@ -199,6 +199,12 @@ def accept_stage4(run_dir: Path, context: dict, state: dict) -> tuple[dict, dict
     if bundle_path.is_symlink() or not bundle_path.is_file():
         raise ValueError("Stage 4 frozen research digest is missing")
     bundle=read_json(bundle_path)
+    if "editorial_min" in payload:
+        envelope_allowed={"run_id","report_date","trading_date","market_snapshot_sha256","research_bundle_sha256","editorial_min"}
+        extra=set(payload)-envelope_allowed
+        if extra: raise ValueError("Stage 4 envelope contains unexpected fields: "+", ".join(sorted(extra)))
+        for key,value in (("run_id",context["run_id"]),("report_date",context["report_date"]),("trading_date",context["trading_date"])):
+            if key in payload and payload[key]!=value: raise ValueError(f"Stage 4 {key} does not match the active Run")
     min_doc=payload.get("editorial_min") if "editorial_min" in payload else payload
     normalized,errors=validate_editorial_min(min_doc,bundle)
     if errors:
