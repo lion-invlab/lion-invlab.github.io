@@ -75,7 +75,7 @@ class BootstrapTests(unittest.TestCase):
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
         self.assertNotIn("stage2_wr_sha256", schema)
-        self.assertNotIn("quote_basis", schema)
+        self.assertNotIn("quote_basis", schema)\n        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id"})\n        self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
 
     def test_task_uses_cnn_official_designated_url_and_keeps_backups_ordered(self):
         data = fixture()
@@ -117,7 +117,7 @@ class BootstrapTests(unittest.TestCase):
         rows[1]["source_url"] = "https://unapproved.example/quote"
         rows[2]["close"] = None
         rows[3]["source_url"] = "  " + rows[3]["source_url"] + "  "
-        rows[3]["row_text"] = "  " + rows[3]["row_text"] + "  "
+        rows[3]["row_text"] = "  " + rows[3]["row_text"] + "  "\n        rows[4]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"\n        rows[4]["quote_basis"] = "MODEL_AUTHORED_LEGACY_VALUE"\n        rows[4]["observation_record_sha256"] = "model-must-not-author-this"
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
@@ -129,7 +129,7 @@ class BootstrapTests(unittest.TestCase):
         })
         self.assertEqual(normalized["observations"][0]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
-        self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
+        self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")\n        self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 41)\n        self.assertNotIn("market_session_status", normalized["observations"][4])\n        self.assertNotIn("quote_basis", normalized["observations"][4])\n        self.assertNotIn("observation_record_sha256", normalized["observations"][4])
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
         self.assertTrue(normalized["observations"][3]["observed_row_text"].startswith("2026-11-25"))
