@@ -665,6 +665,7 @@ try {
           panel_count: panels.length,
           hidden_panels: hiddenPanels,
           speed_read_in_dashboard: !speedRead || !!dashboard?.contains(speedRead),
+          layout_error: window.__tacdDesktopLayoutError || null,
           document_width: document.documentElement.scrollWidth,
           viewport_width: innerWidth
         };
@@ -673,7 +674,7 @@ try {
       if (!desktopLayoutAudit.dashboard || !desktopLayoutAudit.theme_toggle
           || !desktopLayoutAudit.market_grid || !desktopLayoutAudit.assets_grid
           || desktopLayoutAudit.panel_count < 8 || desktopLayoutAudit.hidden_panels > 0
-          || !desktopLayoutAudit.speed_read_in_dashboard
+          || !desktopLayoutAudit.speed_read_in_dashboard || desktopLayoutAudit.layout_error
           || desktopLayoutAudit.document_width > desktopLayoutAudit.viewport_width + 2) {
         failures.push(v.name + ": MUSE desktop layout QA FAIL: " + JSON.stringify(desktopLayoutAudit));
       }
