@@ -239,6 +239,7 @@ jobs:
             test_stage56_handoff \
             test_stage5_editorial_adapter \
             test_stage5_scenario_qa \
+            test_stage4_absence \
             test_build_stage2_receipt \
             test_validate_market_snapshot
           python production/runner/test_validate_market_snapshot.py
