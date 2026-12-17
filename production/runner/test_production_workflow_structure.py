@@ -205,7 +205,7 @@ assert "record_stage_failure.py" in workflow
 _watchdog = Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
 assert "production/runner/watchdog.py" in _watchdog
 _dispatcher = Path(".github/workflows/tac-chatgpt-launch-dispatcher.yml").read_text(encoding="utf-8")
-assert "Stale commands never create Runs" in _dispatcher
+assert "Ignored: comment is not an exact supported command." in _dispatcher
 assert 'f.write(f"mode={mode}\\n")' in _dispatcher
 assert 'f.write(f"run_id={run_id}\\n")' in _dispatcher
 # Guard against literal backslash-n values being written as a single output.
