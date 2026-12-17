@@ -925,9 +925,10 @@ body #sentiment .sbox:last-child>div{width:auto!important;max-width:none!importa
 /* fedwatch + ladder cards */
 .tacd-fed .tacd-fed-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:12px 0 8px}
 .tacd-fed .tacd-fed-bar div{display:flex;align-items:center;justify-content:center;color:#fff;
-font-size:13px;font-weight:700;white-space:nowrap}
+font-size:13px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;
+padding:0 4px;box-sizing:border-box}
 .tacd-fed .hike{background:var(--p-up)}.tacd-fed .hold{background:#7d8ea3}
-.tacd-fed .tacd-fed-legend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--p-mut)}
+.tacd-fed .tacd-fed-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--p-mut)}
 .tacd-fed .tacd-fed-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
 .tacd-ladder .tacd-lad-head{display:flex;justify-content:space-between;align-items:baseline}
 .tacd-ladder .tacd-lad-close{font-size:13px;color:var(--p-mut)}
@@ -1508,15 +1509,23 @@ function buildInner(){
         var segClass=function(label){
           return label.indexOf('升息')>=0?'seg-hike':
                  label.indexOf('降息')>=0?'seg-cut':'seg-hold';};
+        /* Small segments cannot fit label+percent (16.5% segment
+           clipped 2026-12-17): >=25% full label, 10-25% percent
+           only, <10% empty; legend carries label, range and %. */
         var bar=entries.map(function(e){
+          var txt=e.prob>=25?e.label+' '+e.prob.toFixed(1)+'%':
+                  e.prob>=10?e.prob.toFixed(1)+'%':'';
           return '<div class="'+segClass(e.label)+'" style="width:'+e.prob+'%">'+
-            e.label+' '+e.prob.toFixed(1)+'%</div>';}).join('');
+            txt+'</div>';}).join('');
         var legend=entries.map(function(e){
-          return '<span>'+e.label+(e.range?' · '+e.range:'')+'</span>';}).join('');
+          return '<span>'+e.label+(e.range?' · '+e.range:'')+
+            ' · '+e.prob.toFixed(1)+'%</span>';}).join('');
+        var barLabel=entries.map(function(e){
+          return e.label+' '+e.prob.toFixed(1)+'%';}).join('；');
         var fc=el('article','card tacd-fed',
           '<div class="title">FEDWATCH · 下一次會議機率</div>'+
           '<div class="tacd-fed-meet">'+(meet?meet+' FOMC':'FOMC')+'</div>'+
-          '<div class="tacd-fed-bar">'+bar+'</div>'+
+          '<div class="tacd-fed-bar" role="img" aria-label="'+barLabel+'">'+bar+'</div>'+
           '<div class="tacd-fed-legend">'+legend+'</div>'+
           '<p class="tacd-fed-note">機率與區間取自下方 Fed 限時動態區的核實資料。</p>');
         R.appendChild(fc);
