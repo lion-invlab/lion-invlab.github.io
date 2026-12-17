@@ -28,7 +28,7 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
         {"label":"市場情緒","text":"本日市場情緒分析缺席；不引用舊文、不推測市場情緒。原因："+error_code+"｜"+reason},
         {"label":"投資策略","text":"本日投資策略分析缺席；不提供買賣建議或深度解析。原因："+error_code+"｜"+reason}
     ]
-    fixture["sentiment"]="本日市場情緒分析缺席。原因："+error_code+"｜"+reason
+    fixture["sentiment"]=marker+" 本日市場情緒分析缺席；不引用舊文、不推測市場情緒。"
     fixture["market_analysis"]={
         key:{"paragraphs":[marker],"sources":[]} for key in ANALYSIS_LAYERS
     }
