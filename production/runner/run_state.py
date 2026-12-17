@@ -297,6 +297,6 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
         raise ValueError("run-state current_stage is invalid")
     if state.get("last_passed_stage") not in set(STAGES) | {None}:
         raise ValueError("run-state last_passed_stage is invalid")
-    expected_passed = [s for s in STAGES if stages[s]["status"] == "PASS"]
+    expected_passed = [s for s in STAGES if stages[s]["status"] in {"PASS", "DELIVERED_WITH_NOTES"}]
     if state.get("last_passed_stage") != (expected_passed[-1] if expected_passed else None):
         raise ValueError("run-state last_passed_stage does not match stage receipts")
