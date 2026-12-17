@@ -139,6 +139,12 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual({item["id"] for item in errors}, {
             task["items"][0]["id"], task["items"][1]["id"], task["items"][2]["id"]
         })
+        without_fedwatch, missing_fedwatch_errors = normalize_minimal_bundle({
+            "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
+            "observations_min": rows,
+        }, blank, task, context)
+        self.assertIn("fedwatch", {item["id"] for item in missing_fedwatch_errors})
+        self.assertEqual(without_fedwatch["fedwatch"]["status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][0]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
