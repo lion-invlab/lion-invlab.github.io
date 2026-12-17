@@ -3345,8 +3345,10 @@ def main():
                 first_texts[0].replace_with(detail_text or "本次未提供額外補充內容。")
             for extra_index, extra_text in enumerate(first_texts[1:]):
                 extra_text.replace_with(
-                    "其餘補充資料已整併於上方。" if extra_index == 0
-                    else "本段其他說明已整併於上方。"
+                    absence_text if absence_mode else (
+                        "其餘補充資料已整併於上方。" if extra_index == 0
+                        else "本段其他說明已整併於上方。"
+                    )
                 )
             second_texts = [
                 child for child in detail_nodes[1].contents
@@ -3356,7 +3358,7 @@ def main():
                 raise ValueError("core observation disclosure secondary text slot missing")
             second_texts[0].replace_with(absence_text if absence_mode else "本次未提供其他獨立補充；請以本報告資料日期與來源註記為準。")
             for extra_text in second_texts[1:]:
-                extra_text.replace_with("")
+                extra_text.replace_with(absence_text if absence_mode else "")
     else:
         raise ValueError("core_observation data missing; refusing to retain stale mother-template core text")
     # Fail closed if any Today Focus tab is stale, missing, or only partially assembled.
