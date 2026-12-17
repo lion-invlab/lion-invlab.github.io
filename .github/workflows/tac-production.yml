@@ -551,13 +551,13 @@ jobs:
           git merge --ff-only origin/main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json"
+          git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json" "$RUN_DIR/task-stage2.json"
           if git diff --cached --quiet; then
             echo "Stage 1 Run already exists and is unchanged; no duplicate handoff commit."
             exit 0
           fi
           mapfile -t STAGED < <(git diff --cached --name-only)
-          test "${#STAGED[@]}" -eq 5
+          test "${#STAGED[@]}" -eq 6
           for path in "${STAGED[@]}"; do
             [[ "$path" == "$RUN_DIR/"* ]] || { echo "Unexpected Stage 1 path: $path" >&2; exit 1; }
           done
