@@ -236,6 +236,7 @@ jobs:
           python -m unittest -v \
             test_builder_output_guard \
             test_builder_calendar_panel_preservation \
+            test_builder_calendar_time_precision \
             test_earnings_card_dom_preservation \
             test_earnings_health_dom_preservation \
             test_earnings_judgment_engine \
