@@ -279,7 +279,7 @@ def build_handoff_receipt(args):
     verified=int(manifest.get("verified_count") or 0)
     pending=int(manifest.get("pending_count") or len(pending_rows))
     closed=int(manifest.get("closed_count") or 0)
-    status="PARTIAL" if pending>0 else "PASS"
+    status="DELIVERED_WITH_NOTES" if pending>0 else "PASS"
     paths={"fixture":args.data,"manifest":args.manifest,"observations":args.observations}
     hashes={key:sha_file(value) for key,value in paths.items()}
     run_id=str(args.run_id or "LOCAL")
@@ -327,7 +327,7 @@ def build_receipt(args):
     branch=str(args.branch or os.environ.get("GITHUB_REF_NAME") or "main")
     batch_seed="|".join([args.report_date,data["trading_date"],run_id,commit,*[hashes[k] for k in ("fixture","audit","manifest","observations")]])
     batch_id=hashlib.sha256(batch_seed.encode()).hexdigest()[:24]
-    status="PARTIAL" if counts["pending_count"] else "PASS"
+    status="DELIVERED_WITH_NOTES" if counts["pending_count"] else "PASS"
     return {
         "schema_version":"1.0","receipt_type":"TAC_STAGE2_MARKET_SNAPSHOT",
         "status":status,"freeze_point":"STAGE2_MARKET_SNAPSHOT_LOCKED",
@@ -347,7 +347,7 @@ def build_receipt(args):
         "historical_page_only_row_count":manifest.get("historical_page_only_row_count",0),
         "input_files":{key:{"path":paths[key],"sha256":hashes[key]} for key in paths},
         "pending_rows":counts["pending_rows"],"rows":counts["row_receipts"],
-        "warning":"PARTIAL means pending rows remain explicitly unresolved. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or REVIEW_READY approval."
+        "warning":"DELIVERED_WITH_NOTES means pending rows remain explicitly unresolved and are marked 待確認. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or REVIEW_READY approval."
     }
 
 def main():
