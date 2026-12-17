@@ -18,22 +18,22 @@ SCHEMA_VERSION = "1.0"
 STAGES = ("STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6")
 STAGE_STATUS = {
     "NOT_STARTED", "READY", "RUNNING", "SUBMITTED", "PASS",
-    "DEFERRED", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED",
+    "DEFERRED", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED",
 }
 OVERALL_STATUS = {
-    "RUNNING", "PARTIAL", "FAILED", "REVIEW_READY", "AWAITING_APPROVAL", "PUBLISHED",
+    "RUNNING", "DELIVERED_WITH_NOTES", "FAILED", "RUNNING", "DELIVERED", "DELIVERED",
 }
-TERMINAL_STAGE = {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED"}
+TERMINAL_STAGE = {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "SKIPPED"}
 ACTIVE_STAGE = {"READY", "RUNNING", "SUBMITTED", "DEFERRED"}
 
 _ALLOWED = {
     "NOT_STARTED": {"READY", "SKIPPED"},
     "READY": {"RUNNING", "DEFERRED", "SKIPPED"},
     "DEFERRED": {"READY", "RUNNING", "SKIPPED"},
-    "RUNNING": {"SUBMITTED", "PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED"},
-    "SUBMITTED": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED"},
+    "RUNNING": {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED"},
+    "SUBMITTED": {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED"},
     "FAILED": set(),
-    "PARTIAL": set(),
+    "DELIVERED_WITH_NOTES": set(),
     "PASS": set(),
     "DELIVERED_WITH_NOTES": set(),
     "SKIPPED": set(),
@@ -54,6 +54,8 @@ def _empty_stage(status: str = "NOT_STARTED") -> dict:
         "output_sha256": None,
         "receipt_path": None,
         "error_code": None,
+        "reason": None,
+        "attempt_history": [],
         "lease_owner": None,
         "lease_expires_at": None,
     }
@@ -110,17 +112,13 @@ def _derive(state: dict) -> None:
     failed = [s for s in STAGES if stages[s]["status"] == "FAILED"]
     state["current_stage"] = active[0] if active else (failed[0] if failed else None)
     if stages["STAGE_6"]["status"] == "PASS":
-        if stages["STAGE_2"]["status"] not in {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"} or stages["STAGE_5"]["status"] not in {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}:
-            raise ValueError("Stage 6 delivery requires Stage 2 and Stage 5 PASS or PARTIAL")
-        state["overall_status"] = ("PARTIAL" if stages["STAGE_2"]["status"] == "PARTIAL" or stages["STAGE_5"]["status"] == "PARTIAL" else "AWAITING_APPROVAL")
+        accepted = {"PASS", "DELIVERED_WITH_NOTES"}
+        if stages["STAGE_2"]["status"] not in accepted or stages["STAGE_5"]["status"] not in accepted:
+            raise ValueError("Stage 6 delivery requires Stage 2 and Stage 5 PASS or DELIVERED_WITH_NOTES")
+        has_notes = any(stages[s]["status"] == "DELIVERED_WITH_NOTES" for s in ("STAGE_2", "STAGE_5"))
+        state["overall_status"] = "DELIVERED_WITH_NOTES" if has_notes else "DELIVERED"
     elif any(stages[s]["status"] == "FAILED" for s in STAGES):
         state["overall_status"] = "FAILED"
-    elif any(stages[s]["status"] == "PARTIAL" for s in STAGES):
-        state["overall_status"] = "PARTIAL"
-    elif stages["STAGE_6"]["status"] == "RUNNING":
-        state["overall_status"] = "RUNNING"
-    elif stages["STAGE_5"]["status"] == "PASS":
-        state["overall_status"] = "REVIEW_READY"
     else:
         state["overall_status"] = "RUNNING"
 
@@ -133,7 +131,7 @@ def _make_next_ready(state: dict, stage: str, status: str) -> None:
         "STAGE_5": "STAGE_6",
     }
     next_stage = next_map.get(stage)
-    if next_stage and status in {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}:
+    if next_stage and status in {"PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES"}:
         if state["stages"][next_stage]["status"] == "NOT_STARTED":
             state["stages"][next_stage]["status"] = "READY"
 
@@ -153,11 +151,12 @@ def transition_state(
     lease_owner: str | None = None,
     lease_expires_at: str | None = None,
     recovery: bool = False,
+    reason: str | None = None,
 ) -> dict:
     """Return a new state if and only if version/status and transition are valid.
 
     Persistence must be compare-and-swap against the previously read blob SHA.
-    Recovery from FAILED/PARTIAL is explicit and never rewinds a PASS stage.
+    Recovery from FAILED/DELIVERED_WITH_NOTES is explicit and never rewinds a PASS stage.
     """
     validate_state(current)
     if stage not in STAGES:
@@ -182,12 +181,12 @@ def transition_state(
         raise ValueError(f"Illegal stage transition: {stage} {expected_status} -> {new_status}")
     if new_status == "SUBMITTED" and stage not in {"STAGE_2", "STAGE_4"}:
         raise ValueError("Only ChatGPT-owned Stage 2 and Stage 4 may enter SUBMITTED")
-    if new_status == "PARTIAL" and stage not in {"STAGE_2", "STAGE_5"}:
-        raise ValueError("PARTIAL is only valid for Stage 2 market capture or Stage 5 QA")
+    if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5"}:
+        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture or Stage 5 QA")
     if new_status in {"PASS", "DELIVERED_WITH_NOTES"} and not receipt_path and stage != "STAGE_1":
         raise ValueError(f"{stage} PASS requires a receipt_path")
-    if new_status == "DELIVERED_WITH_NOTES" and stage != "STAGE_2":
-        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market delivery")
+    if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5"}:
+        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture or Stage 5 QA")
     if new_status == "SUBMITTED" and not output_sha256:
         raise ValueError(f"{stage} SUBMITTED requires output_sha256")
     if new_status == "RUNNING" and not lease_owner:
@@ -197,6 +196,8 @@ def transition_state(
 
     result = copy.deepcopy(current)
     target = result["stages"][stage]
+    target.setdefault("attempt_history", [])
+    previous_status = expected_status
     timestamp = now or utc_now()
     target["status"] = new_status
     if new_status == "READY":
@@ -205,7 +206,6 @@ def transition_state(
         target["input_sha256"] = None
         target["output_sha256"] = None
         target["receipt_path"] = None
-        target["error_code"] = None
         target["lease_owner"] = None
         target["lease_expires_at"] = None
     elif new_status == "RUNNING":
@@ -215,11 +215,19 @@ def transition_state(
         target["lease_owner"] = lease_owner
         target["lease_expires_at"] = lease_expires_at
         target["error_code"] = None
-    elif new_status in {"SUBMITTED", "PASS", "PARTIAL", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED", "SKIPPED"}:
+    elif new_status in {"SUBMITTED", "PASS", "DELIVERED_WITH_NOTES", "DELIVERED_WITH_NOTES", "FAILED", "DEFERRED", "SKIPPED"}:
         target["completed_at"] = timestamp if new_status in TERMINAL_STAGE or new_status == "SUBMITTED" else None
         target["lease_owner"] = None
         target["lease_expires_at"] = None
-        target["error_code"] = error_code
+        if error_code is not None:
+            target["error_code"] = error_code
+        if reason is not None:
+            target["reason"] = reason
+    target["attempt_history"].append({
+        "attempt": target["attempt"], "at": timestamp,
+        "from_status": previous_status, "to_status": new_status,
+        "error_code": error_code, "reason": reason,
+    })
     if input_sha256 is not None:
         target["input_sha256"] = input_sha256
     if output_sha256 is not None:
@@ -253,24 +261,20 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
         raise ValueError("Stage 1 must remain PASS for every initialized Run")
     if sum(1 for s in STAGES if stages[s]["status"] == "RUNNING") > 1:
         raise ValueError("Only one stage may be RUNNING for a Run at a time")
-    partial_stages = [s for s in STAGES if stages[s]["status"] == "PARTIAL"]
     if stages["STAGE_2"]["status"] == "DELIVERED_WITH_NOTES" and not stages["STAGE_2"].get("receipt_path"):
         raise ValueError("Stage 2 DELIVERED_WITH_NOTES requires a receipt path")
-    if any(s not in {"STAGE_2", "STAGE_5"} for s in partial_stages):
-        raise ValueError("Only Stage 2 and Stage 5 may be PARTIAL")
     dependencies = {
-        "STAGE_3": {"STAGE_2": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}},
+        "STAGE_3": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}},
         "STAGE_4": {"STAGE_3": {"PASS"}},
         "STAGE_5": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_4": {"PASS"}},
-        "STAGE_6": {"STAGE_2": {"PASS", "PARTIAL", "DELIVERED_WITH_NOTES"}, "STAGE_5": {"PASS", "PARTIAL"}},
+        "STAGE_6": {"STAGE_2": {"PASS", "DELIVERED_WITH_NOTES"}, "STAGE_5": {"PASS", "DELIVERED_WITH_NOTES"}},
     }
     for downstream, requirements in dependencies.items():
         downstream_status = stages[downstream]["status"]
         if downstream_status != "NOT_STARTED":
             for upstream, allowed_statuses in requirements.items():
                 upstream_status = stages[upstream]["status"]
-                stage5_partial = downstream == "STAGE_5" and downstream_status in {"READY", "RUNNING", "DEFERRED", "PARTIAL", "FAILED"} and upstream == "STAGE_2" and upstream_status == "PARTIAL"
-                if upstream_status not in allowed_statuses and not stage5_partial:
+                if upstream_status not in allowed_statuses:
                     raise ValueError(f"{downstream} cannot advance before {upstream} reaches {sorted(allowed_statuses)}")
     running = []
     for stage in STAGES:
@@ -285,6 +289,11 @@ def validate_state(state: dict, expected_run_id: str | None = None) -> None:
                 raise ValueError(f"{stage} RUNNING requires a lease owner and expiry")
         if item["status"] in {"PASS", "DELIVERED_WITH_NOTES"} and stage != "STAGE_1" and not item.get("receipt_path"):
             raise ValueError(f"{stage} PASS requires a receipt path")
+        history = item.get("attempt_history", [])
+        if not isinstance(history, list):
+            raise ValueError(f"{stage} attempt_history must be an append-only list")
+        if any(not isinstance(event, dict) or not event.get("at") or not event.get("to_status") for event in history):
+            raise ValueError(f"{stage} attempt_history contains an invalid event")
     if len(running) > 1:
         raise ValueError("Only one stage may be RUNNING for a Run at a time")
     if state.get("current_stage") not in set(STAGES) | {None}:
