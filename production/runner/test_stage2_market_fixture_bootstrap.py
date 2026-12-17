@@ -77,7 +77,10 @@ class BootstrapTests(unittest.TestCase):
         self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
-        self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
+        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]),
+                         {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
+        self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
+        self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["required"])
         self.assertFalse(schema["properties"]["observations_min"]["items"]["additionalProperties"])
         self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id", "close", "change_pct", "row_date", "row_text", "source_url"})
         self.assertNotIn("captured_at", schema["properties"]["observations_min"]["items"]["properties"])
