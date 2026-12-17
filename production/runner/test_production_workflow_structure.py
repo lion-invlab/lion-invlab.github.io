@@ -66,6 +66,15 @@ assert 'validate_state(state,expected_run_id=context["run_id"])' in stage2
 assert 'state[\'stages\'][\'STAGE_2\'][\'status\']' in stage2
 assert "task-stage2.json" in stage1
 
+# Stage 2 minimization: bounded same-wake repair, complete item list, deadline delivery.
+assert "for round in 1 2 3" in stage2
+assert 'status" != "REPAIR_REQUIRED"' in stage2
+assert 'task-stage2.json' in stage2
+assert 'DEADLINE_DELIVER_WITH_NOTES' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert 'retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert "DELIVERED_WITH_NOTES" in stage2
+assert "timeout-minutes: 100" in stage2
+
 assert "task-stage2.json" in stage1
 assert 'git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json" "$RUN_DIR/task-stage2.json"' in stage1
 assert 'test "${#STAGED[@]}" -eq 6' in stage1
