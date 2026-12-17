@@ -242,7 +242,7 @@ def validate_inputs(data,audit,manifest,observations,report_date):
                 if src.get("close_value") is not None or src.get("score_value") is not None:
                     raise ValueError(f"{group}/{name}: pending row retained an old numeric value")
                 display=data["sectors"][name] if group=="sectors" else item.get("display")
-                if display!="待核實": raise ValueError(f"{group}/{name}: pending row does not display 待核實")
+                if display!="待確認": raise ValueError(f"{group}/{name}: pending row does not display 待確認")
             pending_rows.append({"group":group,"name":name,"status":status,"read_status":obs.get("read_status")})
         row_receipts.append({
             "group":group,"name":name,"status":status,
