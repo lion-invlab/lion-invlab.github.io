@@ -246,7 +246,7 @@ class WatchdogTests(unittest.TestCase):
             run_dir=make_run(Path(tmp))
             (run_dir/"stage4-editorial-content.json").write_text("{}",encoding="utf-8")
             result=decide(Path(tmp),self.at("06:45"))
-            self.assertEqual(result["action"],"dispatch_continue")
+            self.assertEqual(result["action"],"dispatch_recover")
             self.assertIn("existing Stage 4 content",result["reason"])
 
     def test_0645_deadline_alerts_with_missing_items_when_stage4_is_not_ready(self):
