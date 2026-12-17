@@ -679,9 +679,9 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         normalized[key] = {"paragraphs": paragraphs, "sources": sources}
     fixture_doc["market_analysis"] = normalized
 
-    # Preserve Stage 4's five authored quick-read sentences and five
-    # event/inference/response points for the unified MUSE Builder. These are
-    # exact Stage 4 fields; no new editorial copy or source evidence is created.
+    # Preserve Stage 4's five authored quick-read sentences for the unified
+    # MUSE Builder. The five-layer article itself remains the existing
+    # evidence-backed mother-owned paragraph content; no copy is invented.
     quick_read = editorial_doc.get("summary_points") or editorial_doc.get("quick_read") or []
     if isinstance(quick_read, list) and len(quick_read) == 5:
         quick_texts = [
@@ -796,7 +796,7 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         "builder_layout": {
             "quick_read_count": len(fixture_doc.get("market_analysis_takeaways") or []),
             "structured_layer_count": len(fixture_doc.get("market_analysis_structured") or {}),
-            "source": "Stage 4 summary_points and core_observation.points; exact authored text only",
+            "source": "Stage 4 summary_points; exact authored text only",
         },
         "political_domains_checked": 6, "political_findings": len(findings),
         "scenario_labels": list(scenario_labels),
