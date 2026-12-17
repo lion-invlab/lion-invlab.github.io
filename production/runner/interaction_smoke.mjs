@@ -49,9 +49,22 @@ try {
     const scoreNode = card.querySelector(".fg6-score");
     const scale = card.querySelector(".fg6-scale-wrap");
     const marker = card.querySelector(".fg6-marker");
-    if (!scoreNode || !scale || !marker) throw new Error("CNN Fear & Greed score, scale, or marker missing");
-    const score = Number.parseFloat(scoreNode.textContent.trim());
+    const statusNode = card.querySelector(".fg6-status");
+    if (!scoreNode || !scale || !marker || !statusNode) throw new Error("CNN Fear & Greed score, scale, marker, or status missing");
+    const displayedText = scoreNode.textContent.trim();
+    const score = Number.parseFloat(displayedText);
     if (!Number.isFinite(score) || score < 0 || score > 100) {
+      const markerHidden = getComputedStyle(marker).display === "none"
+        && marker.getAttribute("aria-hidden") === "true"
+        && !marker.hasAttribute("data-score")
+        && !marker.hasAttribute("aria-label");
+      const statusText = statusNode.textContent || "";
+      if (!displayedText.includes("待確認") || !markerHidden || !statusText.includes("待確認")) {
+        throw new Error("CNN Fear & Greed unavailable state must show 待確認 and hide the unbound marker");
+      }
+      return { status: "PENDING", displayed_text: displayedText, marker_hidden: true };
+    }
+    if (score < 0 || score > 100) {
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }
     const inlineLeft = Number.parseFloat(marker.style.getPropertyValue("left"));
@@ -87,9 +100,11 @@ try {
     return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };
   });
   // Restore the generated score-bound position after synthetic coordinate tests.
-  await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
-    marker.style.setProperty("left", `${score}%`, "important");
-  }, await page.locator(".cnn-fg-preview .fg6-score").textContent().then(t => Number.parseFloat(t.trim())));
+  if (fearGreedMarkerTest.status !== "PENDING") {
+    await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
+      marker.style.setProperty("left", `${score}%`, "important");
+    }, await page.locator(".cnn-fg-preview .fg6-score").textContent().then(t => Number.parseFloat(t.trim())));
+  }
 
   // Navigation is locked to the approved mother. Monday and weekday mothers
   // have different anchor counts; compare the output against the selected mother.
