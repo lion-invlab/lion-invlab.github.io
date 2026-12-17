@@ -260,7 +260,8 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             } if status=="CLOSED" else None),
         })
     if len(row_receipts)!=44: raise ValueError("receipt row register is incomplete")
-    return {"verified_count":verified,"pending_count":pending,"closed_count":closed,"fedwatch_status":fedwatch_status,"fedwatch_status":fedwatch_status,
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE").upper()
+    return {"verified_count":verified,"pending_count":pending,"closed_count":closed,"fedwatch_status":fedwatch_status,
             "market_status_counts":market_status_counts,
             "row_receipts":row_receipts,"pending_rows":pending_rows}
 
