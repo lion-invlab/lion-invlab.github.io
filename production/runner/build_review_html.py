@@ -434,9 +434,9 @@ def calendar_actual_display(item, report_cutoff):
         return "已延期；改期資訊待核實"
     if state == "pending_verification":
         return (
-            "公告已發布；實際值待核實"
+            "公告已發布；實際值待確認"
             if has_release_status_evidence(item)
-            else "公布狀態待核實"
+            else "公布狀態待確認"
         )
     if item.get("status") == "pending_verification":
         return "公布狀態待核實"
@@ -1171,7 +1171,7 @@ def apply_report_layer_earnings_status(data):
         target["report_layer_status_only"] = True
         target["report_layer_status_source"] = source
         target["report_layer_status_note"] = overlay.get("note") or (
-            "公告時間已過，第三方報導指出結果已發布；發行公司官方實際值尚待核實，" 
+            "公告時間已過，第三方報導指出結果已發布；發行公司官方實際值待確認，" 
             "因此不填入實際EPS／營收，也不作優於／低於預期判斷。"
         )
         applied += 1
@@ -1369,7 +1369,7 @@ def earnings_commentary(item):
                 "公告已發布；發行公司官方實際值尚待核實，因此不填入實際 EPS／營收，也不作優於／低於預期判斷。"
             )
         else:
-            note = "預定時間已過，但尚無可核實的發布證據；實際值及優於／低於預期判斷均待核實。"
+            note = "預定時間已過，但尚無可核實的發布證據；實際值及優於／低於預期判斷待確認。"
         kept.append(note)
     elif item.get("status") == "pending_verification":
         kept.append("公布狀態待核實；在取得可核實發布證據前，不填入實際值或作優於／低於預期判斷。")
