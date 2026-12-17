@@ -51,3 +51,11 @@
 - Run／任務資料須保持同一報告日與 Run 身分；每項嘗試 append-only 保留錯誤碼與原因。模型格式錯誤先正規化，事實錯誤只退該項並列出全部錯誤；最多 3 輪自我修復。到期缺項標待核實，仍交付可用成果。
 - 最終交付結果只用 DELIVERED、DELIVERED_WITH_NOTES、FAILED；PARTIAL 缺項以 notes 說明，不得把可交付審核版跳過。
 - 任何正式首頁、排程、正式流程切換或移除 MUSE 備援，均須使用者另行明確核准。MUSE 分支唯讀；不得推送、合併、刪除或改寫。Box 不作為當前正式行情擷取工具；既有程式與測試未經證據確認不得刪除。
+
+
+### Stage 4 最小化補充契約（Phase 3）
+- 研究包改為 digest，硬上限 50 KB；只含凍結行情摘要、行事曆、財報清單、Fed 官員公開行程（含媒體訪談）及候選新聞。候選新聞每則保留 id、標題、來源、日期、連結；不封裝完整原始觀察、Manifest、稽核與收據。
+- editorial-min 僅含 summary、五句 quick_read、五張 key_points（event／inference／response）、news_selection（候選 ID）、earnings_judgment。根層及巢狀物件 additionalProperties=false。標題、URL、日期、Run 綁定、時間戳、點數標籤及版面欄位由程式組裝。
+- 總結最多 400 字，明講昨日主因，先定性再給基調與條件式應對，不贅述漲跌幅；五句速讀；深度解析分卡。新聞優先鉅亨網、Investing.com，重大國際事件採 Reuters／AP；同事件去重。
+- 財報三頁依台北報告日及 05:25 Asia/Taipei 分類；已公布卡不得留白，截點邊緣或實際值未可核實時標「實際值待確認」；EPS／Revenue 分開判讀。
+- 格式先正規化，事實錯誤只退該項；schema 與事實錯誤一次列全寫回 Run 任務卡，最多三輪自修，不要求人工 amend。
