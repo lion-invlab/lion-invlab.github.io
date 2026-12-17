@@ -57,7 +57,55 @@
     },
     "fedwatch_min": {
       "type": "object",
-      "additionalProperties": true
+      "properties": {
+        "target_meeting": {
+          "type": "string"
+        },
+        "current_target_range": {
+          "type": "string"
+        },
+        "updated_at_tw": {
+          "type": "string"
+        },
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "outcome",
+              "rate_range",
+              "probability"
+            ],
+            "properties": {
+              "outcome": {
+                "type": "string"
+              },
+              "rate_range": {
+                "type": "string"
+              },
+              "probability": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "web_reader_ref": {
+          "type": "string"
+        },
+        "web_line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "web_line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
