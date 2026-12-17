@@ -139,7 +139,7 @@ def main():
         if previous_task.get("report_date")==report_date and previous_task.get("target_trading_date")==context["trading_date"]:
             task["rejected_items"]=previous_task.get("rejected_items", [])
             task["repair_round"]=min(int(previous_task.get("repair_round", 0)), 3)
-    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     observations_path=run_dir/"market-history-browser-observations.json"
     audit_path=run_dir/"market-snapshot-audit.json"
     manifest_path=run_dir/"market-source-verification-manifest.json"
@@ -178,8 +178,8 @@ def main():
             lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors]
             task["rejected_items"]=[{"id":"<bundle>","errors":lines}]
             task["repair_round"]=min(int(task.get("repair_round",0))+1,3)
-            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
-            raise SystemExit("Stage 2 minimal Observation format errors (all listed):\\n" + "\\n".join(lines))
+            task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            raise SystemExit("Stage 2 minimal Observation format errors (all listed):\n" + "\n".join(lines))
     from validate_chatgpt_web_observations import normalize_minimal_bundle
     internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
     task["rejected_items"]=item_errors
@@ -189,9 +189,9 @@ def main():
     retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline
     task["retry_status"]=("AUTO_RETRY_REQUIRED" if retry_open else
                           "DEADLINE_DELIVER_WITH_NOTES" if item_errors else "CLEAR")
-    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     internal_bundle=run_dir/"market-history-web-observations-normalized.json"
-    internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     web_payload=internal_payload
     fedwatch_observation=validate_fedwatch_observation(web_payload.get("fedwatch"),context)
     if not cnn_observation.is_file():
@@ -285,7 +285,7 @@ def main():
     if summary["status"] == "REPAIR_REQUIRED":
         summary["run_state"]={"state_version":state["state_version"],"stage2_status":state["stages"]["STAGE_2"]["status"],"next_stage":state["current_stage"]}
         summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
-        summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(json.dumps(summary,ensure_ascii=False,indent=2))
         return
     stage2_status=summary["status"]
@@ -293,10 +293,10 @@ def main():
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=web_bundle_sha256,output_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
         receipt_path=str(receipt_path.relative_to(ROOT)))
-    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     summary["run_state"]={"state_version":state["state_version"],"stage2_status":state["stages"]["STAGE_2"]["status"],"next_stage":state["current_stage"]}
     summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
-    summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     if summary["status"] not in ("PASS","DELIVERED_WITH_NOTES"):
         raise SystemExit("Stage 2 did not produce a valid handoff")
