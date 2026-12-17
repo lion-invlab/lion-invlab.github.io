@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Regression tests for the 2026-12-16 pipeline recovery repair.
+"""Regression tests for the 2026-12-15 Stage 1 handoff and 2026-12-16 MOVE repair.
 
 Covers the two real failures:
-- 2026-12-16: Stage 1 late, Stage 2 worker gone, failure never persisted.
+- 2026-12-15: Stage 1 late after checkpoint takeover; Stage 2 recovery must resume.
 - 2026-12-16: MOVE non-session enum alias rejected by exact-match validator.
 """
 import inspect
@@ -47,7 +47,7 @@ def move_row(**overrides):
 
 
 def make_run(root: Path, run_id="TAC-2026-12-16-49647276645",
-             report_date="2026-12-16", stages=None, files=()):
+             report_date="2026-12-16", trading_date="2026-12-16", stages=None, files=()):
     run_dir = root / "production" / "runs" / run_id
     run_dir.mkdir(parents=True)
     stage_names = ("STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6")
@@ -57,7 +57,7 @@ def make_run(root: Path, run_id="TAC-2026-12-16-49647276645",
     state = {
         "schema_version": "1.0", "state_version": 1, "run_id": run_id,
         "report_date": report_date, "production_date": report_date,
-        "trading_date": "2026-12-16", "main_commit_sha": "0" * 40,
+        "trading_date": trading_date, "main_commit_sha": "0" * 40,
         "workflow_run_id": "49647276645",
         "created_at": "2026-12-16T21:06:04Z", "updated_at": "2026-12-16T21:06:04Z",
         "current_stage": "STAGE_2", "last_passed_stage": "STAGE_1",
@@ -168,8 +168,19 @@ class FailurePersistenceTests(unittest.TestCase):
 
 
 class WatchdogTests(unittest.TestCase):
-    def at(self, hhmm):
-        return datetime.fromisoformat(f"2026-12-16T{hhmm}:00").replace(tzinfo=TAIPEI)
+    def at(self, hhmm, day="2026-12-16"):
+        return datetime.fromisoformat(f"{day}T{hhmm}:00").replace(tzinfo=TAIPEI)
+
+    def test_20261215_stage1_late_after_checkpoint_takeover_recovers_stage2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_run(
+                Path(tmp), run_id="TAC-2026-12-15-48654773506",
+                report_date="2026-12-15", trading_date="2026-12-14",
+                stages={"STAGE_2": "SUBMITTED"},
+                files=("market-history-web-observations.json",),
+            )
+            result = decide(Path(tmp), self.at("05:30", day="2026-12-15"))
+            self.assertEqual(result["action"], "dispatch_recover")
 
     def test_no_run_dispatches_new(self):
         with tempfile.TemporaryDirectory() as tmp:
