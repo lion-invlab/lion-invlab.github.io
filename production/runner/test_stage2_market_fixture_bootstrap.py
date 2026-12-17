@@ -76,7 +76,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
-        self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]), {"id"})
+        self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
         self.assertTrue(schema["properties"]["observations_min"]["items"]["additionalProperties"])
 
     def test_monday_task_deadline_uses_saturday_production_date(self):
