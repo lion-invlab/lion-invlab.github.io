@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import copy
+import json
 import unittest
+from pathlib import Path
 from stage2_market_fixture_bootstrap import blank_fixture, populate_fixture, build_task_stage2
 from validate_chatgpt_web_observations import normalize_minimal_bundle
 
