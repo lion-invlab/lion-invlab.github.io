@@ -73,7 +73,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
+        self.assertEqual(set(schema["required"]), {"observations_min"})
+        self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
         self.assertNotIn("required", schema["properties"]["observations_min"]["items"])
@@ -504,7 +505,7 @@ class BootstrapTests(unittest.TestCase):
 
     def test_three_round_minimal_repair_simulation_unifies_all_errors(self):
         from validate_chatgpt_web_observations import normalize_observation_enums
-        from run_stage2 import validate_fedwatch_observation
+        from run_stage2 import validate_fedwatch_observation, collect_schema_repair_errors, merge_stage2_repair_errors
         blank = blank_fixture(fixture())
         task = build_task_stage2(blank, "2026-11-26", "2026-11-25")
         context = {"run_id":"TAC-2026-11-26-REPAIR-SIM","report_date":"2026-11-26","trading_date":"2026-11-25"}
@@ -516,27 +517,30 @@ class BootstrapTests(unittest.TestCase):
                 "change_pct":"Fear" if spec["id"]=="risk:fear_greed" else "+0.50",
                 "row_date":"2026-11-25","row_text":"2026-11-25 | verified close row","source_url":spec["url"]}
                 for spec in task["items"]]
+        schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
         def submit(rows):
-            return normalize_minimal_bundle({"report_date":"2026-11-26","target_trading_date":"2026-11-25",
-                "observations_min":rows,"fedwatch_min":fedwatch},blank,task,context)
+            payload = {"observations_min":rows,"fedwatch_min":fedwatch}
+            schema_by_id, schema_bundle_errors = collect_schema_repair_errors(payload,schema)
+            normalized, fact_errors = normalize_minimal_bundle(payload,blank,task,context)
+            return normalized, merge_stage2_repair_errors(fact_errors,schema_by_id,schema_bundle_errors)
         first = valid_rows()
         first[0]["row_date"] = "2026-11-24"
         first[1]["close"] = None
-        first[2]["source_url"] = "https://unapproved.example/quote"
-        first[3]["row_text"] = ""
+        first[2]["quote_basis"] = "HISTORICAL_DAILY_CLOSE"
+        first[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
         normalized1, errors1 = submit(first)
         self.assertEqual({e["id"] for e in errors1}, {task["items"][0]["id"],task["items"][1]["id"],task["items"][2]["id"],task["items"][3]["id"]})
         self.assertTrue(any("row_date" in msg for e in errors1 for msg in e["errors"]))
         self.assertTrue(any("close 缺失" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("source_url" in msg for e in errors1 for msg in e["errors"]))
-        self.assertTrue(any("row_text 缺失" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("quote_basis" in msg for e in errors1 for msg in e["errors"]))
+        self.assertTrue(any("market_session_status" in msg for e in errors1 for msg in e["errors"]))
+        self.assertEqual(normalize_observation_enums({"market_session_status":"NON_SESSION_AFTER_US_CLOSE"})["market_session_status"],"NON_SESSION")
         task["rejected_items"] = errors1
         task["repair_round"] = 1
         second = valid_rows()
-        second[2]["source_url"] = "https://unapproved.example/quote"
-        second[3]["row_text"] = ""
+        second[3]["market_session_status"] = "NON_SESSION_AFTER_US_CLOSE"
         normalized2, errors2 = submit(second)
-        self.assertEqual([e["id"] for e in errors2], [task["items"][2]["id"], task["items"][3]["id"]])
+        self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
         task["rejected_items"] = errors2
         task["repair_round"] = 2
         third = valid_rows()
