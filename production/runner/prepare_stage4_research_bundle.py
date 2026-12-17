@@ -111,12 +111,13 @@ def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     unresolved_compact=[{"group":r.get("group"),"name":r.get("name"),"status":r.get("verification_status","MISSING")} for r in compact_rows if r.get("verification_status") not in ("VERIFIED","BACKUP_VERIFIED")]
     cal=read_optional(run_dir/"calendar.json",{}); prior_cal=read_optional(run_dir/"last-week-calendar.json",{})
     earn=read_optional(run_dir/"earnings.json",{}); prior_earn=read_optional(run_dir/"last-week-earnings.json",{})
-    cf=("id","date","event_date","region","name","stars","time_known","status","previous","forecast","actual","impact","source_url","source_name")
-    ef=("id","date","event_date","company","ticker","industry","stars","session","time_type","time_known","status","reporting_period","eps_actual_display","eps_estimate_display","eps_comparison_status","eps_comparison_reason","revenue_actual_display","revenue_estimate_display","revenue_comparison_status","revenue_comparison_reason","source_url","source_name")
+    cf=("id","date","event_date","region","name","stars","time_known","status","previous","forecast","actual","source_name")
+    ef=("id","date","event_date","company","ticker","industry","stars","session","time_type","time_known","status","reporting_period","eps_actual_display","eps_estimate_display","eps_comparison_status","eps_comparison_reason","revenue_actual_display","revenue_estimate_display","revenue_comparison_status","revenue_comparison_reason","source_name")
     ce=_project_events(cal,cf,100); pce=_project_events(prior_cal,cf,40)
     ee=_project_events(earn,ef,80); pee=_project_events(prior_earn,ef,40)
     terms=("fed","federal reserve","fomc","powell","聯準會","聯儲","鮑爾","央行官員","媒體訪談","訪談","interview")
-    fed=[{k:_compact(e.get(k),120 if k=="impact" else 160) for k in ("id","date","event_date","name","source_url","source_name") if e.get(k) is not None} for e in ce+pce if any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
+    raw_calendar=(cal.get("events",[]) if isinstance(cal,dict) else [])+(prior_cal.get("events",[]) if isinstance(prior_cal,dict) else [])
+    fed=[{k:_compact(e.get(k),120 if k=="impact" else 160) for k in ("id","date","event_date","name","source_url","source_name","impact") if e.get(k) is not None} for e in raw_calendar if isinstance(e,dict) and any(t.casefold() in " ".join(str(e.get(k,"")) for k in ("name","region","impact","source_name")).casefold() for t in terms)]
     production_date=date.fromisoformat(context.get("production_date") or (report_date-timedelta(days=2) if report_date.weekday()==0 else report_date).isoformat())
     start_day=report_date-timedelta(days=3 if report_date.weekday()==0 else 1)
     start_tw=datetime.combine(start_day,time(12,0)).isoformat(timespec="minutes")
