@@ -47,9 +47,7 @@
             "type": "string"
           },
           "source_url": {
-            "type": "string",
-            "format": "uri",
-            "pattern": "^https://"
+            "type": "string"
           }
         },
         "additionalProperties": true
