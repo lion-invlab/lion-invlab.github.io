@@ -3,11 +3,40 @@ from pathlib import Path
 from stage4_absence import apply_stage4_absence_payload
 from prepare_stage4_absence import prepare_stage4_absence
 from run_state import initial_run_state, transition_state
+from run_stage5 import validate_stage4_absence_sentiment, absence_region_market_comment
 
 CONTEXT={"run_id":"TAC-2026-12-18-TEST","report_date":"2026-12-18","trading_date":"2026-12-17"}
 RECEIPT={"status":"SKIPPED_DEADLINE","error_code":"DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",
  "absence_reason":"Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline.",
  "declared_at_taipei":"2026-12-18T06:45:00+08:00",**CONTEXT}
+
+class Stage4AbsenceStage5CompatibilityTests(unittest.TestCase):
+    def test_absence_sentiment_needs_marker_and_receipt_metadata_not_error_code_in_prose(self):
+        result = validate_stage4_absence_sentiment(
+            "本日分析缺席，僅行情與行事曆。本日市場情緒分析缺席。",
+            RECEIPT,
+        )
+        self.assertEqual(result["status"], "ABSENT_DEADLINE")
+        self.assertEqual(result["reason"], RECEIPT["absence_reason"])
+        with self.assertRaisesRegex(ValueError, "visible marker"):
+            validate_stage4_absence_sentiment("市場情緒資料待確認。", RECEIPT)
+        with self.assertRaisesRegex(ValueError, "error_code/reason"):
+            validate_stage4_absence_sentiment(
+                "本日分析缺席，僅行情與行事曆。",
+                {**RECEIPT, "error_code": "", "absence_reason": ""},
+            )
+
+    def test_absence_region_comment_never_requires_minimum_verified_rows(self):
+        formatter = lambda rows: "、".join(f"{name} {value:+.2f}%" for name, value in rows)
+        self.assertEqual(
+            absence_region_market_comment("美股", [], formatter),
+            "美股行情資料待確認；本日分析缺席，不提供市場解讀。",
+        )
+        self.assertEqual(
+            absence_region_market_comment("亞股", [("Nikkei", 1.25)], formatter),
+            "亞股已核實行情：Nikkei +1.25%。本日分析缺席，不提供市場解讀。",
+        )
+
 
 class Stage4AbsencePayloadTests(unittest.TestCase):
     def test_populates_explicit_absence_without_any_analysis_or_news(self):
