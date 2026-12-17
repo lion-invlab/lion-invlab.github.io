@@ -1678,6 +1678,385 @@ def apply_desktop_layout(soup):
     return True
 
 
+# Seasonal accent themes (owner-approved 2026-12-17: Christmas v3
+# refined prototype). A theme is a pure accent layer keyed to the
+# REPORT date (not the build date, so a Monday edition produced on
+# Saturday follows its report date): inside the window the masthead
+# bokeh, glass-bauble garland, line-SVG icons, season pill, sidebar
+# tree, eyebrow snowflakes and summary-card foil line are injected;
+# outside the window nothing is injected and the output is identical
+# to the non-seasonal build. Body text, tables, heatmap and the
+# red-up/green-down semantics are never touched.
+#
+# Window forms (either or both may be used):
+#   "annual_windows": [((start_month, start_day), (end_month, end_day))]
+#       repeats every year; a window whose start is after its end
+#       wraps across New Year, e.g. ((12, 28), (1, 3)).
+#   "date_ranges": [("YYYY-MM-DD", "YYYY-MM-DD")]
+#       explicit inclusive ranges, for lunar festivals whose dates
+#       move each year; enter verified future years only.
+#
+# Future festivals (Lunar New Year red/gold lanterns, Mid-Autumn
+# deep-blue/gold moon) reuse this mechanism with their own CSS/JS
+# accent strings, but stay DISABLED until a prototype is approved:
+# do not enable a theme whose visuals the owner has not seen, and do
+# not guess lunar dates. Example shape (commented, not active):
+#   {"key": "lunar-new-year", "label": "春節",
+#    "date_ranges": [("<verified-start>", "<verified-end>")],
+#    "css": MUSE_SEASONAL_LUNAR_NEW_YEAR_CSS,
+#    "js": MUSE_SEASONAL_LUNAR_NEW_YEAR_JS},
+MUSE_SEASONAL_CHRISTMAS_CSS = r"""/* TAC seasonal accent layer v3 — Christmas, refined (2026-12-17)
+   Boutique-finance Christmas: hand-drawn inline SVG line icons (no emoji),
+   glass-bauble garland, bokeh masthead, deep pine / burgundy / champagne gold.
+   Palette: pine #1E4634 · burgundy #7A1F2B · champagne #C9A44C · cream #F3E9CF
+   Body text, tables, heatmap, up/down colors untouched. Static, no animation. */
+
+/* --- masthead: soft bokeh orbs + sparse pinpoints (header only) --- */
+header.top{position:sticky;overflow:visible}
+header.top::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,rgba(234,217,164,.16) 0,rgba(234,217,164,.05) 42%,transparent 68%),
+    radial-gradient(circle,rgba(201,164,76,.13) 0,rgba(201,164,76,.04) 45%,transparent 70%),
+    radial-gradient(circle,rgba(243,233,207,.10) 0,transparent 65%),
+    radial-gradient(circle,rgba(122,31,43,.20) 0,transparent 68%),
+    radial-gradient(circle,rgba(46,107,79,.22) 0,transparent 68%),
+    radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(234,217,164,.8) .9px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.5) .8px,transparent 1.5px);
+  background-size:150px 150px,110px 110px,190px 190px,130px 130px,170px 170px,
+                  311px 173px,419px 211px,263px 149px;
+  background-position:6% -70px,38% -46px,64% -92px,84% -58px,22% -80px,
+                      40px 18px,150px 44px,90px 66px;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,
+                    repeat,repeat,repeat}
+html[data-tac-theme="dark"] header.top::before{opacity:1}
+header.top>*{position:relative;z-index:1}
+
+/* fine-line snowflake SVGs scattered on the masthead (injected by JS) */
+.season-flake{position:absolute;z-index:0;pointer-events:none;line-height:0;user-select:none;
+  color:rgba(243,233,207,.75)}
+.season-flake.gold{color:rgba(201,164,76,.85)}
+.season-flake svg{display:block}
+
+/* --- garland: pine-needle band + glass baubles with brass sockets --- */
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:26px;z-index:6;pointer-events:none;
+  background-image:
+    /* specular highlights on each bauble */
+    radial-gradient(circle at 20px 15px,rgba(255,255,255,.95) 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 64px 15px,rgba(255,252,240,.95) 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 108px 15px,rgba(255,255,255,.9) 0 1.2px,transparent 2.2px),
+    /* brass sockets */
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    linear-gradient(180deg,#e3c87e,#8a6d2f),
+    /* glass bauble bodies: burgundy / champagne / pine */
+    radial-gradient(circle at 22px 18px,#b04a58 0,#7A1F2B 3.6px,#47101a 5.2px,transparent 5.9px),
+    radial-gradient(circle at 66px 18px,#eed9a0 0,#C9A44C 3.6px,#7d5f24 5.2px,transparent 5.9px),
+    radial-gradient(circle at 110px 18px,#4d8a68 0,#1E4634 3.6px,#0e271c 5.2px,transparent 5.9px),
+    /* soft halos */
+    radial-gradient(circle at 22px 18px,rgba(122,31,43,.30) 0,transparent 10px),
+    radial-gradient(circle at 66px 18px,rgba(201,164,76,.30) 0,transparent 10px),
+    radial-gradient(circle at 110px 18px,rgba(30,70,52,.34) 0,transparent 10px),
+    /* pine-needle texture band */
+    repeating-linear-gradient(102deg,rgba(30,70,52,.95) 0 2px,rgba(62,116,86,.9) 2px 3px,transparent 3px 6px),
+    repeating-linear-gradient(78deg,rgba(20,48,36,.9) 0 2px,transparent 2px 6px),
+    /* branch stem + gold hairline */
+    linear-gradient(180deg,transparent 5px,#143024 5px,#143024 7px,transparent 7px),
+    linear-gradient(90deg,#7A1F2B,#C9A44C 50%,#1E4634);
+  background-size:132px 26px,132px 26px,132px 26px,
+                  4px 5px,4px 5px,4px 5px,
+                  132px 26px,132px 26px,132px 26px,
+                  132px 26px,132px 26px,132px 26px,
+                  100% 8px,100% 8px,100% 26px,100% 2px;
+  background-position:0 0,0 0,0 0,
+                      20px 8px,64px 8px,108px 8px,
+                      0 0,0 0,0 0,0 0,0 0,0 0,
+                      0 2px,0 2px,0 0,0 0;
+  background-repeat:repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    repeat-x,repeat-x,repeat-x,
+                    no-repeat,no-repeat,no-repeat,no-repeat}
+html[data-tac-theme="dark"] header.top::after{
+  filter:drop-shadow(0 3px 6px rgba(201,164,76,.28))}
+
+/* --- logo marks: gold star + line tree (inline SVG) --- */
+.season-logo-ico{display:inline-flex;align-items:center;gap:2px;margin-left:.18em;
+  vertical-align:-.08em;line-height:0}
+.season-logo-ico .ico-star{color:#E3C87E}
+.season-logo-ico .ico-tree{color:#7FB894}
+
+/* --- season pill: boutique label, deep pine + gold hairline --- */
+.tacd-meta span.season-pill{display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(201,164,76,.8)!important;border-radius:999px;
+  background:linear-gradient(180deg,#26543f,#1E4634);color:#F3E9CF!important;
+  font-weight:600;letter-spacing:.1em;padding:3px 13px 3px 10px;
+  box-shadow:inset 0 1px 0 rgba(243,233,207,.18),0 1px 6px rgba(20,48,36,.35)}
+.tacd-meta span.season-pill b{color:#E3C87E!important;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:.92em}
+.tacd-meta span.season-pill .ico-tree{color:#E3C87E;line-height:0;display:inline-flex}
+
+/* --- desktop: eyebrows, summary card, sidebar tree --- */
+@media (min-width:1200px){
+  header.top{border-bottom-color:transparent!important}
+  html[data-tac-theme] body main#overview.wrap p.tacd-eyebrow,html[data-tac-theme] body p.tacd-eyebrow{color:#7A1F2B!important;display:flex;align-items:center;gap:8px}
+  .season-eyebrow-ico{display:inline-flex;line-height:0;color:#C9A44C;flex:none}
+  html[data-tac-theme="dark"] body main#overview.wrap p.tacd-eyebrow,html[data-tac-theme="dark"] body p.tacd-eyebrow{color:#D9A05B!important}
+  article.bluf{position:relative;border-top-color:transparent!important;overflow:hidden}
+  article.bluf::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    border-radius:6px 6px 0 0;pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,#7A1F2B,#C9A44C 34%,#EAD9A4 50%,#C9A44C 66%,#1E4634)}
+  .season-bluf-mark{position:absolute;top:16px;right:22px;line-height:0;pointer-events:none;
+    color:rgba(122,31,43,.13);z-index:0}
+  html[data-tac-theme="dark"] .season-bluf-mark{color:rgba(201,164,76,.16)}
+  .season-pill-mobile{display:none!important}
+  .season-side-tree{margin-top:auto;text-align:center;padding:16px 10px 6px;pointer-events:none}
+  .season-side-tree .rule{height:1px;margin:0 18px 12px;
+    background:linear-gradient(90deg,transparent,rgba(201,164,76,.65),transparent)}
+  .season-side-tree .tree{line-height:0;color:#C9A44C;display:flex;justify-content:center}
+  .season-side-tree .greet{font-size:10px;font-weight:700;letter-spacing:.34em;text-indent:.34em;
+    color:#C9A44C;margin-top:9px;text-transform:uppercase}
+  .season-side-tree .sub{font-size:10px;letter-spacing:.22em;text-indent:.22em;
+    color:rgba(243,233,207,.55);margin-top:4px}
+}
+
+/* --- mobile: same components, smaller; layout untouched --- */
+@media (max-width:1199.98px){
+  .season-flake{display:none}
+  .season-pill-mobile{display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:2px;
+    font-size:11px;font-weight:700;letter-spacing:.12em;color:#F3E9CF;
+    border:1px solid rgba(201,164,76,.8);border-radius:999px;padding:2px 10px 2px 8px;
+    background:linear-gradient(180deg,#26543f,#1E4634);
+    box-shadow:inset 0 1px 0 rgba(243,233,207,.18);white-space:nowrap}
+  .season-pill-mobile .ico-tree{color:#E3C87E;line-height:0;display:inline-flex}
+  .season-side-tree{display:none!important}
+  .season-bluf-mark{display:none!important}
+}
+
+/* print: decorations off, label stays */
+@media print{
+  header.top::before,header.top::after,.season-flake,.season-side-tree,
+  .season-bluf-mark{display:none!important}
+}"""
+
+MUSE_SEASONAL_CHRISTMAS_JS = r"""/* TAC seasonal accent v3 — Christmas, refined: hand-drawn SVG line icons, no emoji. */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function svg(w, h, viewBox, inner) {
+    return '<svg width="' + w + '" height="' + h + '" viewBox="' + viewBox +
+      '" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" ' +
+      'stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  /* geometric tiered tree with star top + ornament dots */
+  function treeIcon(size, ornaments) {
+    var h = Math.round(size * 1.22);
+    var inner =
+      '<path d="M12 1.6l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 6.4l-1.85 1 .35-2.1L9 3.8l2.1-.3z" ' +
+        'fill="currentColor" stroke="none"/>' +
+      '<path d="M12 7.5L16.5 13H7.5z"/>' +
+      '<path d="M12 11L18.5 17.5h-13z"/>' +
+      '<path d="M12 14.8L20.5 22.5h-17z"/>' +
+      '<path d="M12 22.5v3"/>' +
+      '<path d="M8.8 26.5h6.4"/>';
+    if (ornaments) {
+      inner += '<circle cx="12" cy="11.6" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="9.6" cy="15.8" r=".85" fill="#E3C87E" stroke="none"/>' +
+        '<circle cx="14.6" cy="15.8" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="8.2" cy="20.4" r=".85" fill="#E3C87E" stroke="none"/>' +
+        '<circle cx="12" cy="19.6" r=".85" fill="#B04A58" stroke="none"/>' +
+        '<circle cx="15.9" cy="20.4" r=".85" fill="#E3C87E" stroke="none"/>';
+    }
+    return svg(size, h, '0 0 24 28', inner);
+  }
+  /* four-point star sparkle */
+  function starIcon(size) {
+    return svg(size, size, '0 0 24 24',
+      '<path d="M12 2c.7 5.2 2 8.4 4 10-2 1.6-3.3 4.8-4 10-.7-5.2-2-8.4-4-10 2-1.6 3.3-4.8 4-10z" ' +
+      'fill="currentColor" stroke="none"/>');
+  }
+  /* fine-line six-arm snowflake */
+  function snowIcon(size) {
+    var arm = '<path d="M12 2.5v19M12 5.5L9.6 3.4M12 5.5l2.4-2.1M12 18.5l-2.4 2.1M12 18.5l2.4 2.1"/>';
+    return svg(size, size, '0 0 24 24',
+      '<g>' + arm + '</g>' +
+      '<g transform="rotate(60 12 12)">' + arm + '</g>' +
+      '<g transform="rotate(120 12 12)">' + arm + '</g>' +
+      '<circle cx="12" cy="12" r="1.1"/>');
+  }
+
+  function addLogo() {
+    var logo = document.querySelector('.logo');
+    if (!logo || logo.querySelector('.season-logo-ico')) return;
+    var wrap = document.createElement('span');
+    wrap.className = 'season-logo-ico';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<span class="ico-star">' + starIcon(15) + '</span>' +
+      '<span class="ico-tree">' + treeIcon(17, false) + '</span>';
+    var i = logo.querySelector('i');
+    var anchor = i && i.nextSibling ? i.nextSibling : null;
+    logo.insertBefore(wrap, anchor);
+    var pill = document.createElement('span');
+    pill.className = 'season-pill-mobile';
+    pill.innerHTML = '<span class="ico-tree">' + treeIcon(11, false) + '</span>聖誕週';
+    logo.appendChild(pill);
+  }
+  function addFlakes() {
+    var header = document.querySelector('header.top');
+    if (!header || header.querySelector('.season-flake')) return;
+    var spots = [
+      { l: '33%', t: '12px', s: 17, g: false, o: .8, r: 12 },
+      { l: '52%', t: '40px', s: 12, g: true, o: .75, r: -8 },
+      { l: '66%', t: '9px', s: 20, g: false, o: .65, r: 24 },
+      { l: '81%', t: '38px', s: 13, g: true, o: .8, r: 6 },
+      { l: '93%', t: '12px', s: 16, g: false, o: .7, r: -16 }
+    ];
+    spots.forEach(function (p) {
+      var f = document.createElement('span');
+      f.className = 'season-flake' + (p.g ? ' gold' : '');
+      f.setAttribute('aria-hidden', 'true');
+      f.innerHTML = snowIcon(p.s);
+      f.style.left = p.l; f.style.top = p.t;
+      f.style.opacity = p.o;
+      f.style.transform = 'rotate(' + p.r + 'deg)';
+      header.appendChild(f);
+    });
+  }
+  function addPill() {
+    var meta = document.querySelector('.tacd-meta');
+    if (!meta) return false;
+    if (!meta.querySelector('.season-pill')) {
+      var s = document.createElement('span');
+      s.className = 'season-pill';
+      s.innerHTML = '<span class="ico-tree">' + treeIcon(12, false) + '</span>' +
+        '聖誕週 <b>Merry Christmas</b> · 美股聖誕休市';
+      meta.appendChild(s);
+    }
+    return true;
+  }
+  function addSideTree() {
+    var side = document.querySelector('.tac-side-tools');
+    if (!side) return false;
+    if (!side.querySelector('.season-side-tree')) {
+      var d = document.createElement('div');
+      d.className = 'season-side-tree';
+      d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<div class="rule"></div>' +
+        '<div class="tree">' + treeIcon(46, true) + '</div>' +
+        '<div class="greet">Merry Christmas</div>' +
+        '<div class="sub">聖 誕 快 樂</div>';
+      var foot = side.querySelector('.tac-side-foot');
+      if (foot) side.insertBefore(d, foot); else side.appendChild(d);
+    }
+    return true;
+  }
+  function addEyebrows() {
+    var ok = true;
+    document.querySelectorAll('p.tacd-eyebrow').forEach(function (e) {
+      if (!e.querySelector('.season-eyebrow-ico')) {
+        var s = document.createElement('span');
+        s.className = 'season-eyebrow-ico';
+        s.setAttribute('aria-hidden', 'true');
+        s.innerHTML = snowIcon(12);
+        e.insertBefore(s, e.firstChild);
+      }
+    });
+    return ok;
+  }
+  function addBlufMark() {
+    var bluf = document.querySelector('article.bluf');
+    if (!bluf) return false;
+    if (!bluf.querySelector('.season-bluf-mark')) {
+      var m = document.createElement('span');
+      m.className = 'season-bluf-mark';
+      m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = snowIcon(56);
+      bluf.appendChild(m);
+    }
+    return true;
+  }
+  function refresh() {
+    addLogo(); addFlakes();
+    addPill(); addSideTree(); addEyebrows(); addBlufMark();
+  }
+  function init() {
+    refresh();
+    var n = 0;
+    var t = setInterval(function () {
+      var ok = addPill() & addSideTree() & addEyebrows() & addBlufMark();
+      if ((ok && n > 4) || ++n > 40) clearInterval(t);
+    }, 150);
+    /* The desktop layout rebuilds its meta row when the viewport
+       crosses 1200px, which drops the season pill; re-add the accent
+       components after a resize settles. All adders are idempotent. */
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(refresh, 450);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();"""
+
+SEASONAL_THEMES = (
+    {
+        "key": "christmas",
+        "label": "聖誕週",
+        # Report dates 12/18-12/25 inclusive, every year; the 12/26
+        # edition (or the next published edition) is back to normal
+        # automatically, no manual removal.
+        "annual_windows": [((12, 18), (12, 25))],
+        "date_ranges": [],
+        "css": MUSE_SEASONAL_CHRISTMAS_CSS,
+        "js": MUSE_SEASONAL_CHRISTMAS_JS,
+    },
+)
+
+
+def _seasonal_theme_for(report_date):
+    """Return the seasonal theme active on report_date (a date), or None."""
+    md = (report_date.month, report_date.day)
+    for theme in SEASONAL_THEMES:
+        for start, end in theme.get("annual_windows", []):
+            if start <= end:
+                if start <= md <= end:
+                    return theme
+            elif md >= start or md <= end:  # window wraps across New Year
+                return theme
+        for start_iso, end_iso in theme.get("date_ranges", []):
+            if start_iso <= report_date.isoformat() <= end_iso:
+                return theme
+    return None
+
+
+def apply_seasonal_theme(soup, report_date):
+    """Inject the seasonal accent layer when report_date is in a window.
+
+    Outside every window this is a no-op and the rendered page carries
+    no seasonal class, element or attribute. The publish conversion
+    (to_release_html) intentionally keeps these components: the formal
+    edition of a seasonal report keeps its decorations.
+    """
+    theme = _seasonal_theme_for(report_date)
+    if theme is None:
+        return None
+    if soup.find(id="tac-seasonal-css") is not None:
+        return theme["key"]
+    head = soup.head
+    body = soup.body
+    if head is None or body is None:
+        raise ValueError("seasonal theme needs <head> and <body> elements")
+    if soup.html is not None:
+        soup.html["data-tac-season"] = theme["key"]
+    style = soup.new_tag("style", id="tac-seasonal-css")
+    style.string = theme["css"]
+    head.append(style)
+    script = soup.new_tag("script", id="tac-seasonal-js")
+    script.string = theme["js"]
+    body.append(script)
+    return theme["key"]
+
+
 def to_release_html(html):
     """Convert an approved review page to the formal homepage version.
 
@@ -5129,6 +5508,7 @@ def main():
     apply_nav_position_fix(soup)
     apply_sparklines(soup, data)
     apply_desktop_layout(soup)
+    apply_seasonal_theme(soup, report_date)
     # Embed immutable source identities into the exact HTML that will be QA'd and delivered.
     report_meta = soup.select_one('meta[name="report-date"]')
     if report_meta is None or report_meta.get("content") != report_iso:
