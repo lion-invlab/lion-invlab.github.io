@@ -636,14 +636,33 @@ def apply_toolbar_home_link(soup):
     aside = soup.select_one("#tac-side-tools")
     if aside is None:
         return 0
+    # Toolbar unification (owner 2026-12-17): current-page highlight uses
+    # the canonical red active style shared by every page's toolbar, and
+    # the history date picker must not ship the mother template's stale
+    # hardcoded date (the page script defaults it to today when empty).
+    if soup.find(id="tac-toolbar-unify") is None and soup.body is not None:
+        style = soup.new_tag("style", id="tac-toolbar-unify")
+        style.string = (".tac-side-link.active{background:#b8202f!important;"
+                        "border-color:#b8202f!important;color:#fff!important}"
+                        ".tac-side-link.active .tac-side-icon{"
+                        "background:rgba(255,255,255,.22)!important}")
+        soup.body.append(style)
+    date_input = aside.select_one("#tacHistoryDate")
+    if date_input is not None and date_input.has_attr("value"):
+        del date_input["value"]
     for link in aside.select("a.tac-side-link"):
         if "早報首頁" in link.get_text():
+            classes = link.get("class") or []
+            if "active" not in classes:
+                link["class"] = classes + ["active"]
+                link["aria-current"] = "page"
             return 0
     caption = aside.select_one(".tac-side-caption")
     if caption is None:
         return 0
     anchor = soup.new_tag("a")
-    anchor["class"] = ["tac-side-link"]
+    anchor["class"] = ["tac-side-link", "active"]
+    anchor["aria-current"] = "page"
     anchor["href"] = "../../index.html"
     icon = soup.new_tag("span")
     icon["class"] = ["tac-side-icon"]
