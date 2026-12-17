@@ -932,7 +932,8 @@ def main():
         # Apply verified backup disclosures after editorial normalization so the
         # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
         stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
-    fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if not stage4_absent:
+        fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # Builder receives a Stage 5-only copy; Stage 1-4 source fixture remains immutable.
     builder_fixture=run_dir/"stage5-builder-data.json"
     builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
