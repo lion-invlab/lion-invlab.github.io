@@ -34,6 +34,13 @@ def apply_stage4_absence_payload(fixture:dict, receipt:dict, context:dict)->dict
     }
     fixture["focus_news"]=[]
     fixture["headlines"]=[]
+    fixture["special_focus"]=None
+    absence_only_note="本日分析缺席；僅列示行情數據，不提供市場解讀。"
+    fixture["market_comments"]={
+        "global_markets":[absence_only_note,absence_only_note,absence_only_note],
+        "sectors":absence_only_note,"bonds":absence_only_note,"fx":absence_only_note,
+        "energy":absence_only_note,"metals":absence_only_note
+    }
     fixture["political_scan"]={
         "status":"ABSENT_DEADLINE","checked_at":receipt.get("declared_at_taipei"),
         "domains_checked":[],"findings":[],"no_material_change_note":"",

@@ -57,13 +57,17 @@ def prepare_stage4_absence(run_dir:Path, *, now:str|None=None)->dict:
     stage3_receipt=run_dir/"stage3-calendar-receipt.json"
     if not stage3_receipt.is_file():
         raise ValueError("Stage 4 absence fallback is missing the same-Run Stage 3 calendar receipt")
+    absence_reason="Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline."
+    if prior_errors:
+        latest=prior_errors[-1]
+        absence_reason += f" 前次錯誤 {latest.get('error_code') or 'UNKNOWN'}：{latest.get('reason') or '未提供原因'}"
     receipt={
         "schema_version":"1.0","status":"SKIPPED_DEADLINE",
         "run_id":context["run_id"],"report_date":context["report_date"],
         "trading_date":context["trading_date"],"deadline":"06:45 Asia/Taipei",
         "declared_at_taipei":taipei.isoformat(),
         "error_code":DEADLINE_CODE,
-        "absence_reason":"Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline.",
+        "absence_reason":absence_reason,
         "prior_stage4_errors":prior_errors,
         "market_data_source":"Same-Run Stage 2 frozen market snapshot",
         "calendar_source":"Same-Run Stage 3 calendar receipt",
