@@ -67,7 +67,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: tac-main-production-${{ github.ref }}
+  # PR/push validation runs are isolated per commit so a newer pending
+  # validation cannot replace the acceptance run for the preceding SHA.
+  # Scheduled/manual production runs retain the serialized production group.
+  group: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && format('tac-main-validation-{0}-{1}', github.ref, github.sha) || format('tac-main-production-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
