@@ -355,7 +355,8 @@ try {
     }
     const earningsAudit = await reportPage.evaluate((absenceMode) => {
       if (absenceMode) {
-        const hiddenSelectors = ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"];
+        const hiddenSelectors = ["#news-scan", "#sp500-earnings-health"];
+        if (templateKey === "monday") hiddenSelectors.push("#last-week-earnings");
         const invalid = hiddenSelectors.filter(selector => {
           const node = document.querySelector(selector);
           return node && !(node.hidden || getComputedStyle(node).display === "none" || getComputedStyle(node).visibility === "hidden");
@@ -735,7 +736,7 @@ try {
       const x = a.sections[selector], y = b.sections[selector];
       if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
       if (!x) continue;
-      if (absenceMode && ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"].includes(selector)) {
+      if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health" || (templateKey === "monday" && selector === "#last-week-earnings"))) {
         continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
       }
       const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];

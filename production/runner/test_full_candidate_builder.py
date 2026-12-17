@@ -231,6 +231,9 @@ for selector in ("#news-scan", "#sp500-earnings-health"):
     node = absence_soup.select_one(selector)
     if node is None or not node.has_attr("hidden"):
         raise SystemExit(f"Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+earnings_calendar = absence_soup.select_one("#earnings")
+if earnings_calendar is None or earnings_calendar.has_attr("hidden"):
+    raise SystemExit("Stage 4 absence fixture: current earnings calendar must remain visible")
 for selector in ("#global-markets", "#calendar", "#market-analysis"):
     node = absence_soup.select_one(selector)
     if node is None or node.has_attr("hidden"):
@@ -319,6 +322,12 @@ for selector in ("#news-scan", "#sp500-earnings-health"):
     node = monday_absence_soup.select_one(selector)
     if node is None or not node.has_attr("hidden"):
         raise SystemExit(f"Monday Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+monday_earnings_calendar = monday_absence_soup.select_one("#earnings")
+if monday_earnings_calendar is None or monday_earnings_calendar.has_attr("hidden"):
+    raise SystemExit("Monday Stage 4 absence fixture: current earnings calendar must remain visible")
+monday_previous_earnings = monday_absence_soup.select_one("#last-week-earnings")
+if monday_previous_earnings is None or not monday_previous_earnings.has_attr("hidden"):
+    raise SystemExit("Monday Stage 4 absence fixture: previous-week earnings review must be hidden")
 for selector in ("#global-markets", "#calendar", "#last-week-calendar", "#market-analysis"):
     node = monday_absence_soup.select_one(selector)
     if node is None or node.has_attr("hidden"):

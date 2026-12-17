@@ -2308,6 +2308,14 @@ def main():
         for link in soup.select('a[href="#news-scan"], a[href="#sp500-earnings-health"]'):
             link["hidden"] = "hidden"
             link["aria-hidden"] = "true"
+        if monday:
+            previous_earnings = soup.select_one("#last-week-earnings")
+            if previous_earnings is not None:
+                previous_earnings["hidden"] = "hidden"
+                previous_earnings["style"] = (str(previous_earnings.get("style") or "") + ";display:none!important").strip(";")
+            for link in soup.select('a[href="#last-week-earnings"]'):
+                link["hidden"] = "hidden"
+                link["aria-hidden"] = "true"
     else:
         # Rebuild every news card's complete data-bearing fields from the current JSON.
         # Never retain mother-template source URLs, publication timestamps or report-window labels.

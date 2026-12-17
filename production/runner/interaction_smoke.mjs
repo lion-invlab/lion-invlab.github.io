@@ -221,6 +221,9 @@ try {
         throw new Error("Stage 4 absence mode must hide " + selector);
       }
     }
+    if (await page.locator("#last-week-earnings").count() && !(await page.locator("#last-week-earnings").isHidden())) {
+      throw new Error("Monday Stage 4 absence mode must hide the previous-week earnings review");
+    }
     if (!(await page.locator(".top-warning .editorial-absence-banner").isVisible())) {
       throw new Error("Stage 4 absence mode must show the prominent top warning");
     }
