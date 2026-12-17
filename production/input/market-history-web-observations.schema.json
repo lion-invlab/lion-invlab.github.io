@@ -52,7 +52,7 @@
             "pattern": "^https://"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": true
       }
     },
     "fedwatch_min": {
