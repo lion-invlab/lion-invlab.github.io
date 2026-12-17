@@ -6,7 +6,7 @@
 5. 財報按台北報告日＋05:25 分三頁；已公布卡不留白，缺實際值或截點邊緣標「實際值待確認」。格式先正規化，事實錯誤只退該項，錯誤同輪列全寫回 task-stage4，最多三輪。
 6. 不改 state、首頁、排程、builder-approval、MUSE；不合併 PR。
 
-## 黃金範例
+## 範例
 ```json
 {"summary":"昨日科技反彈但廣度不足，主因是權值回補；基調審慎，待小型股確認再提高曝險。","quick_read":["科技領漲但廣度不足。","殖利率牽動估值。","美元走強壓抑非美資產。","能源消息增加波動。","等待通膨與Fed訊號。"],"key_points":[{"event":"科技反彈","inference":"權值回補未證明廣度修復。","response":"觀察小型股。"},{"event":"利率上行","inference":"折現率升高壓縮評價。","response":"短端續升則降曝險。"},{"event":"美元走強","inference":"非美金融條件收緊。","response":"追蹤匯率背離。"},{"event":"能源波動","inference":"供給衝擊遇上需求降速。","response":"核對庫存運輸。"},{"event":"政策數據","inference":"通膨黏性限制寬鬆。","response":"核對官方數據。"}],"news_selection":{"focus_news":["ID1","ID2","ID3","ID4","ID5"],"headlines":["ID6","ID7","ID8","ID9","ID10","ID11","ID12","ID13","ID14","ID15"]},"earnings_judgment":[{"id":"E1","judgment":"實際值待確認。"}]}
 ```
