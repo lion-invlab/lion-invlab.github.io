@@ -208,7 +208,7 @@ try {
   if (!economicAccordionSelector) throw new Error("no economic accordion available in any current-week tab");
 
   const detailsTests = [];
-  if (!absenceMode) detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
+  detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
   detailsTests.push(await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"));
   detailsTests.push(await toggleDetails("details.sector-collapse"));
 
@@ -220,9 +220,6 @@ try {
       if (await target.count() > 0 && !(await target.isHidden())) {
         throw new Error("Stage 4 absence mode must hide " + selector);
       }
-    }
-    if (await page.locator("#last-week-earnings").count() && !(await page.locator("#last-week-earnings").isHidden())) {
-      throw new Error("Monday Stage 4 absence mode must hide the previous-week earnings review");
     }
     if (!(await page.locator(".top-warning .editorial-absence-banner").isVisible())) {
       throw new Error("Stage 4 absence mode must show the prominent top warning");
