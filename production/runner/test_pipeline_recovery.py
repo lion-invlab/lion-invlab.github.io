@@ -245,7 +245,7 @@ class WatchdogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir=make_run(Path(tmp))
             result=decide(Path(tmp),self.at("06:45"))
-            self.assertEqual(result["action"],"alert")
+            self.assertEqual(result["action"],"deadline_fail")
             self.assertIn("DELIVERY_DEADLINE_EXCEEDED",result["reason"])
             self.assertIn("STAGE_4",result["reason"])
 
@@ -282,7 +282,7 @@ class WatchdogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             make_run(Path(tmp))
             result = decide(Path(tmp), self.at("06:45"))
-            self.assertEqual(result["action"], "alert")
+            self.assertEqual(result["action"], "deadline_fail")
 
     def test_delivered_is_none(self):
         with tempfile.TemporaryDirectory() as tmp:

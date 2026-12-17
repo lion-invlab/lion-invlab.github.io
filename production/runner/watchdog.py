@@ -96,8 +96,8 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
         if stages["STAGE_4"] == "PASS":
             return {**base, "action": "dispatch_continue",
                     "reason": f"06:45 delivery deadline reached; deliver current Run data and disclose unresolved items: {missing}"}
-        return {**base, "action": "alert",
-                "reason": f"DELIVERY_DEADLINE_EXCEEDED: Stage 4 is not PASS; cannot safely build review HTML; missing items={missing}"}
+        return {**base, "action": "deadline_fail",
+                "reason": f"DELIVERY_DEADLINE_EXCEEDED: Stage 4 is not PASS; safely building review HTML is blocked; missing items={missing}"}
     observation = (run_dir / "market-history-web-observations.json").is_file()
     editorial = (run_dir / "stage4-editorial-content.json").is_file()
     if stages["STAGE_4"] == "PASS":

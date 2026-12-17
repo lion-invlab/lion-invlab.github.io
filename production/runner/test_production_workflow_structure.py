@@ -270,3 +270,5 @@ assert workflow.count("DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.r
 assert workflow.count("print(supersedes)") == 1
 assert "supersedes=prior.name" in workflow
 assert workflow.count('RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"') == 1
+
+assert '"action": "deadline_fail"' in Path("production/runner/watchdog.py").read_text(encoding="utf-8")
