@@ -254,8 +254,8 @@ class WatchdogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir=make_run(Path(tmp))
             result=decide(Path(tmp),self.at("06:45"))
-            self.assertEqual(result["action"],"deadline_fail")
-            self.assertIn("DELIVERY_DEADLINE_EXCEEDED",result["reason"])
+            self.assertEqual(result["action"],"dispatch_continue")
+            self.assertIn("Stage 4 absent",result["reason"])
             self.assertIn("STAGE_4",result["reason"])
 
     def test_watchdog_detects_failed_stage_before_recovery_shortcuts(self):

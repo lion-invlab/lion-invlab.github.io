@@ -276,3 +276,6 @@ assert '"action": "deadline_fail"' in Path("production/runner/watchdog.py").read
 assert "deadline_fail|dispatch_new|dispatch_recover|dispatch_continue)" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
 assert "contents: write" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
 assert "DELIVERY_DEADLINE_EXCEEDED_WATCHDOG" in Path(".github/workflows/tac-watchdog.yml").read_text(encoding="utf-8")
+
+assert "prepare_stage4_absence.py --run-dir" in Path(".github/workflows/tac-production.yml").read_text(encoding="utf-8")
+assert "stage4_status != 'SKIPPED'" in Path(".github/workflows/tac-production.yml").read_text(encoding="utf-8")

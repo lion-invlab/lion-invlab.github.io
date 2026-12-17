@@ -87,9 +87,18 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
     stages = {k: v["status"] for k, v in state["stages"].items()}
     if stages["STAGE_6"] in ("PASS", "DELIVERED_WITH_NOTES"):
         return {**base, "reason": "already delivered"}
-    if any(s == "FAILED" for s in stages.values()):
-        return {**base, "action": "alert",
-                "reason": f"FAILED persisted in run-state; watchdog detected terminal failure: {stages}"}
+    failed_stages = [name for name, status in stages.items() if status == "FAILED"]
+    if failed_stages:
+        deadline_fallback = (
+            now_taipei.time() >= DELIVERY_DEADLINE
+            and failed_stages == ["STAGE_4"]
+            and stages["STAGE_2"] in ("PASS", "DELIVERED_WITH_NOTES")
+            and stages["STAGE_3"] == "PASS"
+            and not (run_dir / "stage4-editorial-content.json").is_file()
+        )
+        if not deadline_fallback:
+            return {**base, "action": "alert",
+                    "reason": f"FAILED persisted in run-state; watchdog detected terminal failure: {stages}"}
     if now_taipei.time() >= DELIVERY_DEADLINE:
         missing = [f"{name}={status}" for name, status in stages.items()
                    if status not in ("PASS", "DELIVERED_WITH_NOTES")]
@@ -100,8 +109,11 @@ def decide(repo_root: Path, now_taipei: datetime) -> dict:
         if stage4_content_exists:
             return {**base, "action": "dispatch_recover",
                     "reason": f"06:45 delivery deadline reached; recover existing Stage 4 content and disclose unresolved items: {missing}"}
+        if stages["STAGE_2"] in ("PASS", "DELIVERED_WITH_NOTES") and stages["STAGE_3"] == "PASS":
+            return {**base, "action": "dispatch_continue",
+                    "reason": f"06:45 deadline: Stage 4 absent; create explicit absence receipt and deliver market/calendar-only review with notes: {missing}"}
         return {**base, "action": "deadline_fail",
-                "reason": f"DELIVERY_DEADLINE_EXCEEDED: Stage 4 is not PASS; safely building review HTML is blocked; missing items={missing}"}
+                "reason": f"DELIVERY_DEADLINE_EXCEEDED: Stage 2 market data or Stage 3 calendar is missing; cannot deliver market/calendar-only review: {missing}"}
     observation = (run_dir / "market-history-web-observations.json").is_file()
     editorial = (run_dir / "stage4-editorial-content.json").is_file()
     if stages["STAGE_4"] == "PASS":
