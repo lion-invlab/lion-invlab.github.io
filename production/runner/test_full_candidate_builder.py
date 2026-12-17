@@ -162,6 +162,13 @@ for report_date, template_key, source_name in cases:
     outputs.append(str(output_path.relative_to(ROOT)))
 
 
+# Preserve normal Builder outputs before reusing their guarded date-candidate.html names.
+for normal_date in ("2026-11-20", "2026-11-23"):
+    normal_source = OUT / f"{normal_date}-candidate.html"
+    normal_copy = FIXTURES / f"{normal_date}-normal-candidate.html"
+    normal_copy.write_bytes(normal_source.read_bytes())
+    outputs.append(str(normal_copy.relative_to(ROOT)))
+
 # Explicit 06:45 Stage 4 absence fixture: exercise the real Builder and prove
 # that the downgraded review remains market/calendar-only with no stale copy.
 from stage4_absence import apply_stage4_absence_payload
@@ -198,7 +205,7 @@ absence_json = json.dumps(absence_data, ensure_ascii=False, indent=2) + "\n"
 absence_fixture.write_text(absence_json, encoding="utf-8")
 if absence_fixture.is_symlink() or json.loads(absence_fixture.read_text(encoding="utf-8")) != absence_data:
     raise SystemExit("Stage 4 absence candidate fixture was not written as one exact JSON document")
-absence_output = OUT / "2026-11-20-absence-candidate.html"
+absence_output = OUT / "2026-11-20-candidate.html"
 absence_receipt_file = OUT / "2026-11-20-absence-receipt.json"
 absence_receipt_file.write_text(json.dumps(absence_receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 absence_master_sha = manifest["templates"]["weekdays"]["blob_sha"]
@@ -287,7 +294,7 @@ monday_absence_data.pop("earnings_health_note", None)
 monday_absence_data["review_ready_blockers"] = []
 monday_absence_fixture = FIXTURES / "report-data-2026-11-23-absence-candidate.json"
 monday_absence_fixture.write_text(json.dumps(monday_absence_data, ensure_ascii=False, indent=2), encoding="utf-8")
-monday_absence_output = OUT / "2026-11-23-absence-candidate.html"
+monday_absence_output = OUT / "2026-11-23-candidate.html"
 monday_absence_receipt_file = OUT / "2026-11-23-absence-receipt.json"
 monday_absence_receipt_file.write_text(json.dumps(monday_absence_receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 monday_absence_master_sha = manifest["templates"]["monday"]["blob_sha"]
