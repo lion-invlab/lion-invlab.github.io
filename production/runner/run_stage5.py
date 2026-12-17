@@ -374,8 +374,10 @@ def merge_pinned_earnings_health_fields(current:dict|None, pinned:dict, required
     }
 
 
-def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
-    """Never promote unresolved market/editorial inputs to PASS."""
+def determine_stage5_status(stage2_doc:dict, fixture_doc:dict, *, stage4_absent:bool=False)->str:
+    """Never promote unresolved inputs or an absent Stage 4 to PASS."""
+    if stage4_absent:
+        return "DELIVERED_WITH_NOTES"
     pending_rows=stage2_doc.get("pending_rows") or []
     pending_items=fixture_doc.get("pending_items") or []
     if stage2_doc.get("status")!="PASS" or pending_rows or pending_items:
@@ -1254,7 +1256,7 @@ def main():
     }
     render_path=run_dir/"render-manifest.json"
     render_path.write_text(json.dumps(render_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    stage5_status="DELIVERED_WITH_NOTES" if stage4_absent else determine_stage5_status(stage2_doc,fixture_doc)
+    stage5_status=determine_stage5_status(stage2_doc,fixture_doc,stage4_absent=stage4_absent)
     if visual_content_findings:stage5_status="DELIVERED_WITH_NOTES"
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
