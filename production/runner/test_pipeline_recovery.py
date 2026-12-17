@@ -241,6 +241,14 @@ class WatchdogTests(unittest.TestCase):
             self.assertEqual(result["action"],"dispatch_continue")
             self.assertIn("06:45 delivery deadline",result["reason"])
 
+    def test_0645_deadline_uses_existing_stage4_content_even_before_stage4_state_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir=make_run(Path(tmp))
+            (run_dir/"stage4-editorial-content.json").write_text("{}",encoding="utf-8")
+            result=decide(Path(tmp),self.at("06:45"))
+            self.assertEqual(result["action"],"dispatch_continue")
+            self.assertIn("existing Stage 4 content",result["reason"])
+
     def test_0645_deadline_alerts_with_missing_items_when_stage4_is_not_ready(self):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir=make_run(Path(tmp))

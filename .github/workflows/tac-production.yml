@@ -682,17 +682,17 @@ jobs:
           # 2026-12-16 recovery: idempotent worker wakes have a 75-minute acceptance window.
           # 2026-12-16 recovery follow-up: dispatcher output contract is validated in the same PR.
           for attempt in $(seq 1 150); do
-            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
-            if [ "$NOW_TAIPEI" -ge 645 ]; then
-              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45 Asia/Taipei."
-              exit 1
-            fi
             git fetch origin main
             git merge --ff-only origin/main
             if git cat-file -e "HEAD:$OBSERVATION_PATH" 2>/dev/null; then
               python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_2
               FOUND=true
               break
+            fi
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45 Asia/Taipei."
+              exit 1
             fi
             sleep 30
           done
@@ -726,8 +726,11 @@ jobs:
           for round in 1 2 3; do
             NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
             if [ "$NOW_TAIPEI" -ge 645 ]; then
-              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 validation/repair exceeded 06:45 Asia/Taipei."
-              exit 1
+              STAGE2_STATUS="$(jq -r '.stages.STAGE_2.status' "$RUN_DIR/run-state.json")"
+              if [ "$STAGE2_STATUS" != "SUBMITTED" ]; then
+                echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 input was not submitted by 06:45 Asia/Taipei."
+                exit 1
+              fi
             fi
             python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
             test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
@@ -1042,13 +1045,13 @@ jobs:
           REJECTED_SHA=""
           # 2026-12-16 recovery: idempotent editorial worker wakes have a 60-minute acceptance window.
           for attempt in $(seq 1 120); do
+            git fetch origin main
+            git merge --ff-only origin/main
             NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
-            if [ "$NOW_TAIPEI" -ge 645 ]; then
+            if [ "$NOW_TAIPEI" -ge 645 ] && [ ! -s "$CONTENT_FILE" ]; then
               echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 4 editorial handoff missing at 06:45 Asia/Taipei."
               exit 1
             fi
-            git fetch origin main
-            git merge --ff-only origin/main
             if [ -s "$CONTENT_FILE" ]; then
               read -r STAGE4_STATUS ACCEPTED_SHA < <(python - "$RUN_DIR/run-state.json" <<'PY'
           import json,sys
