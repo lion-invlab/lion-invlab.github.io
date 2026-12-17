@@ -24,7 +24,7 @@
 - FedWatch 主來源 Investing.com Fed Rate Monitor（https://www.investing.com/central-banks/fed-rate-monitor）；記錄台灣時間、會議、現行區間、各目標區間機率。現行區間以最近 FOMC 聲明核對；同區間 hold、高／低一碼 hike／cut，機率合計 100%。CME 僅作方法／交叉核對，不得把 Investing.com 數據稱為 CME 官方數據。
 - FedWatch 獨立以 `fedwatch_min` 回報會議、區間、機率、來源更新時間及引用行；status、來源綁定、Run 日期、擷取時間、SHA 由程式生成。
 - 各項依自身市場日曆取最近完成時段，target_date 可異於 trading_date；核對標的、日期／時區、口徑、單位。CFD 僅在正常交易日且 Manifest 指定時作平台參考，不等於現貨；官方休市標休市。美股休市仍出刊，美股／美債分判；舊值及 repo collector／fragment／快照不得作正式報價。
-- 既有 `stage2_market_fixture_bootstrap.py`／`run_stage2.py` 產生 `task-stage2.json`，含 report_date、target_trading_date、44 項 id／名稱／指定 URL／核准備援。模型只回報六欄：`id`、`close`、`change_pct`、`row_date`、`row_text`、`source_url`；程式生成 `captured_at`，最終每項七欄。模型不得填 group/name、enum、quote_basis、market_session_status、SHA、receipt、Run 綁定或其他時間戳。
+- 既有 `stage2_market_fixture_bootstrap.py`／`run_stage2.py` 產生 `task-stage2.json`，含 report_date、target_trading_date、44 項 id／名稱／指定 URL／核准備援。模型 JSON 根層只輸出 `observations_min`、`fedwatch_min`；report_date、target_trading_date、Run 綁定由程式依 task/context 生成。每項模型只回報六欄：`id`、`close`、`change_pct`、`row_date`、`row_text`、`source_url`；程式生成 `captured_at`，最終每項七欄。模型不得填 group/name、enum、quote_basis、market_session_status、SHA、receipt、Run 綁定或其他時間戳。
 - 日期錯誤、價格缺失／非數值、來源不在白名單只退該項；格式由程式正規化，一次列全退件。退件寫回 task-stage2；每次喚醒最多自修 3 輪。台灣時間 06:45 到期仍缺項標「待確認」照常交付，備援逐項註記，不用 PARTIAL 阻擋整份。MOVE 備援須保留盤後事實驗證；enum 差異由程式正規化，不得整批退件。
 - 44 項名稱／代碼連結依核准母版既有 URL；CNN Fear & Greed 固定連結 CNN 官方頁並同頁開啟。其餘行情連結沿用母版，不得改網址或編造。
 
