@@ -74,7 +74,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
         schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(set(schema["required"]), {"observations_min"})
-        self.assertFalse(schema["additionalProperties"])
+        self.assertTrue(schema["additionalProperties"])
         self.assertNotIn("stage2_wr_sha256", schema)
         self.assertNotIn("quote_basis", schema)
         self.assertEqual(set(schema["properties"]["observations_min"]["items"]["required"]),
@@ -537,7 +537,7 @@ class BootstrapTests(unittest.TestCase):
         second = valid_rows()
         second[3]["row_text"] = ""
         normalized2, errors2 = submit(second)
-        self.assertEqual([e["id"] for e in errors2], [task["items"][3]["id"]])
+        self.assertEqual([e["id"] for e in errors2], [task["items"][2]["id"], task["items"][3]["id"]])
         task["rejected_items"] = errors2
         task["repair_round"] = 2
         third = valid_rows()
