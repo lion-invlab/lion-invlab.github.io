@@ -355,7 +355,7 @@ try {
     }
     const earningsAudit = await reportPage.evaluate((absenceMode) => {
       if (absenceMode) {
-        const hiddenSelectors = ["#news-scan", "#sp500-earnings-health"];
+        const hiddenSelectors = ["#news-scan", "#earnings", "#last-week-earnings", "#sp500-earnings-health"];
         const invalid = hiddenSelectors.filter(selector => {
           const node = document.querySelector(selector);
           return node && !(node.hidden || getComputedStyle(node).display === "none" || getComputedStyle(node).visibility === "hidden");
