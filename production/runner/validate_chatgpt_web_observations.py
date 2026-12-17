@@ -445,7 +445,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
             eastern = now.astimezone(ZoneInfo("America/New_York"))
             try:
                 target_day = _date_cls.fromisoformat(target_date)
-                after_close = eastern.date() == target_day and eastern.time() >= _time_cls(16, 0)
+                after_close = eastern.date() > target_day or (eastern.date() == target_day and eastern.time() >= _time_cls(16, 0))
             except ValueError:
                 after_close = False
             if not after_close:
