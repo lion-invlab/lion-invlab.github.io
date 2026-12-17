@@ -108,6 +108,23 @@ class Stage4AbsenceDeadlineTests(unittest.TestCase):
                 prepare_stage4_absence(run_dir, now="2026-12-18T06:44:59+08:00")
             self.assertFalse((run_dir / "stage4-absence-receipt.json").exists())
 
+    def test_does_not_supersede_an_active_stage4_lease(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
+            build_absent_run(run_dir, failed_stage4=False)
+            state_path = run_dir / "run-state.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state = transition_state(
+                state, stage="STAGE_4", expected_version=state["state_version"],
+                expected_status="READY", new_status="RUNNING",
+                now="2026-12-18T06:40:00+08:00", lease_owner="active-stage4-worker",
+                lease_expires_at="2026-12-18T07:10:00+08:00",
+            )
+            state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "active or completed state: RUNNING"):
+                prepare_stage4_absence(run_dir, now="2026-12-18T06:45:00+08:00")
+            self.assertFalse((run_dir / "stage4-absence-receipt.json").exists())
+
     def test_recovers_when_receipt_was_written_before_state_commit(self):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
