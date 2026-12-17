@@ -86,7 +86,7 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
                     errors.append({"item_id":str(ident),"errors":[f"{group} ID is not in the frozen candidate list"]}); continue
                 link=str(candidate.get("link") or "")
                 host=(urlparse(link).hostname or "").lower()
-                approved=("cnyes.com","investing.com","reuters.com","apnews.com","cnbc.com","wsj.com","ft.com","bbc.com","nytimes.com","theguardian.com","sec.gov","nyse.com","nasdaq.com","boj.or.jp","bankofengland.co.uk","statcan.gc.ca","meti.go.jp","marketscreener.com","riksbank.se")
+                approved=("cnyes.com","investing.com","reuters.com","apnews.com","cnbc.com","wsj.com","ft.com","bbc.com","nytimes.com","theguardian.com","sec.gov","nyse.com","nasdaq.com","boj.or.jp","bankofengland.co.uk","statcan.gc.ca","meti.go.jp","marketscreener.com","riksbank.se","stlouisfed.org","newyorkfed.org","zew.de","bi.go.id")
                 publisher=str(candidate.get("source") or "").casefold()
                 official=(host.endswith(".gov") or host.endswith(".gov.cn") or host.endswith(".gov.uk") or host.endswith(".gov.tw") or host.endswith(".europa.eu") or host.endswith(".go.jp"))
                 company_ir=("investor relations" in publisher or "company ir" in publisher)
