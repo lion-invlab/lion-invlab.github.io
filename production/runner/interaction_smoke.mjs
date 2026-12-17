@@ -343,7 +343,7 @@ try {
   // Validate the agenda against this Run's authoritative current-week calendar.
   // Do not hard-code a prior week's speaker/date: a genuinely empty current week
   // must render the approved empty state rather than replaying stale events.
-  const htmlReportDate = path.basename(htmlPath).match(/(\\d{4}-\\d{2}-\\d{2})/)?.[1];
+  const htmlReportDate = path.basename(htmlPath).match(/(\d{4}-\d{2}-\d{2})/)?.[1];
   const datedCalendarPath = htmlReportDate
     ? path.join(path.dirname(htmlPath), `calendar-${htmlReportDate}.json`)
     : null;
