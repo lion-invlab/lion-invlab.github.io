@@ -233,6 +233,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(move["market_session_status"], "NON_SESSION")
         self.assertEqual(move["quote_basis"], "LATEST_NON_SESSION_QUOTE_AS_CLOSE")
         self.assertEqual(move["source_role"], "BACKUP_1")
+        self.assertTrue(normalized["observations_min"][0]["captured_at"])
         self.assertNotIn("market_session_status", next(row for row in rows if row["id"] == "risk:move"))
         self.assertNotIn("quote_basis", next(row for row in rows if row["id"] == "risk:move"))
 
