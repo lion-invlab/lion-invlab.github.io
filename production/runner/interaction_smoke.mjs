@@ -120,7 +120,7 @@ try {
   if (JSON.stringify(navTargets) !== JSON.stringify(templateNavTargets)) {
     throw new Error("rendered navigation anchors differ from the approved mother template");
   }
-  const earningsNav = nav.locator('a[href="#earnings"]');
+  const earningsNav = page.locator('nav.nav a[href="#earnings"]');
   if (await earningsNav.count() !== 1) throw new Error("財報行事曆 navigation anchor missing");
   await earningsNav.evaluate(el => el.click());
   if (await page.evaluate(() => location.hash) !== "#earnings") {
