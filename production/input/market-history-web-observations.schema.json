@@ -26,10 +26,17 @@
           "change_pct": {},
           "row_date": {},
           "row_text": {},
-          "source_url": {},
-          "captured_at": {}
+          "source_url": {}
         },
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "close",
+          "change_pct",
+          "row_date",
+          "row_text",
+          "source_url"
+        ]
       }
     },
     "fedwatch_min": {
