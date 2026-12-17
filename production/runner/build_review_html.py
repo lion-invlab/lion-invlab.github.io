@@ -1283,15 +1283,16 @@ def apply_calendar_impact_overrides(data):
         if target is None:
             raise ValueError(f"calendar impact override event not found: {event_id}")
         current = str(target.get("impact") or "").strip()
-        if not re.match(r"^https?://", current, re.I):
-            raise ValueError(f"calendar impact override refused: source field is not a URL for {event_id}")
-        # In the authoritative W48 schema the source URL was mistakenly placed
-        # in impact_judgment while source is a plain-text source name. Preserve
-        # that URL as source_url before replacing the corrupted impact field.
+        current_is_url = bool(re.match(r"^https?://", current, re.I))
+        # Accept either the legacy malformed record (URL in impact) or an
+        # already-normalized record with a valid source_url. This makes the
+        # report-layer correction idempotent without accepting missing provenance.
         existing_source_url = str(target.get("source_url") or "").strip()
         if existing_source_url and not existing_source_url.startswith("https://"):
             raise ValueError(f"calendar impact override found an invalid existing source_url: {event_id}")
-        if not existing_source_url:
+        if not current_is_url and not existing_source_url.startswith("https://"):
+            raise ValueError(f"calendar impact override refused: neither impact nor source_url is a verifiable URL for {event_id}")
+        if not existing_source_url and current_is_url:
             target["source_url"] = current
         if not target.get("source_name") and isinstance(target.get("source"), str):
             target["source_name"] = target["source"]
