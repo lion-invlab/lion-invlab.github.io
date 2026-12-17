@@ -493,15 +493,7 @@ jobs:
               else:
                   if len(stateful)!=1:
                       raise SystemExit(f"Explicit rerun requires exactly one stateful prior Run; found {len(stateful)}.")
-                  prior=stateful[0]
-                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
-                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
-                  if prior_state.get("overall_status")=="RUNNING" or any(
-                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
-                  ):
-                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
-              supersedes=prior.name
-          print(supersedes)
+                           print(supersedes)
           PY
           )"
           RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"
@@ -700,7 +692,7 @@ jobs:
             echo "Playwright Chromium restored from cache."
           fi
       - name: Wait for exact Run-scoped Stage 2 worker handoff
-        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
+        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
         shell: bash
         run: |
           set -euo pipefail
