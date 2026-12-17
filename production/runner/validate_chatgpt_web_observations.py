@@ -28,7 +28,7 @@ TRADINGVIEW_MOVE_URL = "https://www.tradingview.com/symbols/ICE-MOVE/"
 # of synonymous enum values. Normalize only these known aliases, preserve the
 # raw value for audit, and let every other value fail closed. The JSON schema
 # (production/input/market-history-web-observations.schema.json) carries the
-# same alias list and is enforced in run_stage2.py before validation.
+# applies only to legacy full-observation payloads; minimal Stage 2 rows carry no model-authored enums.
 ENUM_ALIASES = {
     "market_session_status": {
         "NON_SESSION_AFTER_US_CLOSE": "NON_SESSION",
