@@ -145,8 +145,8 @@ for report_date, template_key, source_name in cases:
         # Provenance is JSON-escaped in the embedded HTML; still require the mode marker.
         raise SystemExit(f"{template_key}: output lacks candidate-validation-only provenance marker")
     rate_node = soup.select_one("#fed .fc-fomc-rate b")
-    if rate_node is None or rate_node.get_text(" ", strip=True) != "待核實":
-        raise SystemExit(f"{template_key}: SOURCE_NO_DATA null FedWatch target range must render 待核實 safely")
+    if rate_node is None or rate_node.get_text(" ", strip=True) != "待確認":
+        raise SystemExit(f"{template_key}: SOURCE_NO_DATA null FedWatch target range must render 待確認 safely")
     if "CANDIDATE_TEST_ONLY_SYNTHETIC_ANALYSIS" not in output_path.read_text(encoding="utf-8"):
         raise SystemExit(f"{template_key}: synthetic-only blocker missing; candidate output could be mistaken for production")
     mother_path = ROOT / "production" / "templates" / (
