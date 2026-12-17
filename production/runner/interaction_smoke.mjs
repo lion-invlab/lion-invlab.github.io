@@ -42,6 +42,21 @@ try {
     }
   }
 
+  // Unified MUSE desktop layout and light/dark theme are interactive at the
+  // 1440px QA viewport. The layout must build before its theme toggle is tested.
+  const desktopDashboard = page.locator(".tacd-dash");
+  await desktopDashboard.waitFor({ state: "attached", timeout: 5000 });
+  const themeToggle = page.locator("#tac-theme-toggle");
+  if (await themeToggle.count() !== 1) throw new Error("desktop light/dark theme toggle missing");
+  await themeToggle.click();
+  if (await page.locator("html").getAttribute("data-tac-theme") !== "dark") {
+    throw new Error("desktop theme toggle did not activate dark mode");
+  }
+  await themeToggle.click();
+  if (await page.locator("html").getAttribute("data-tac-theme") !== "light") {
+    throw new Error("desktop theme toggle did not restore light mode");
+  }
+
   // The CNN score and white marker must share one 0..100 coordinate system.
   // Exercise 20/40/75 in Chromium so the mother's fixed left:23%!important
   // cannot silently override the generated marker position.
