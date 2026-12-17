@@ -149,9 +149,12 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(sum(row["read_status"] == "PAGE_CONTENT_READ_SUCCESS" for row in normalized["observations"]), 41)
-        self.assertNotIn("market_session_status", normalized["observations"][4])
-        self.assertNotIn("quote_basis", normalized["observations"][4])
+        self.assertEqual(normalized["observations"][4]["market_session_status"], "CLOSED")
+        self.assertEqual(normalized["observations"][4]["quote_basis"], "DATED_HISTORICAL_ROW")
         self.assertNotIn("observation_record_sha256", normalized["observations"][4])
+        self.assertNotIn("market_session_status", normalized["observations_min"][4])
+        self.assertNotIn("quote_basis", normalized["observations_min"][4])
+        self.assertNotIn("observation_record_sha256", normalized["observations_min"][4])
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
         self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
         self.assertTrue(normalized["observations"][3]["observed_row_text"].startswith("2026-11-25"))
@@ -196,6 +199,11 @@ class BootstrapTests(unittest.TestCase):
         normalized, errors = normalize_minimal_bundle({
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
             "observations_min": rows,
+            "fedwatch_min": {
+                "target_meeting": "2026-12-16", "current_target_range": "3.75-4.00%",
+                "updated_at_tw": "2026-11-26 06:30", "probabilities": [{"range":"3.50-3.75%","probability":25}],
+                "web_reader_ref": "turn1view0", "web_line_start": 10, "web_line_end": 15,
+            },
         }, blank, task, context)
         self.assertEqual(errors, [])
         move = next(row for row in normalized["observations"] if row["group"] == "risk" and row["name"] == "move")
