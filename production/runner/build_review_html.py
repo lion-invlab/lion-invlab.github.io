@@ -1406,7 +1406,7 @@ MUSE_DESKTOP_JS = r"""/* TAC desktop professional layout (owner-approved 2026-12
 'use strict';
 var MQ=window.matchMedia('(min-width:1200px)');
 var $=function(s,r){return (r||document).querySelector(s)};
-var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var state=null;
 
 function newState(){return{moves:[],created:[],classes:[],styles:[],listeners:[],opens:[],heatTiles:[]};}
@@ -1426,9 +1426,9 @@ function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);
 function pctOf(node){var p=$('.pct-box',node);if(!p)return null;
   var v=parseFloat(p.textContent);return isNaN(v)?null:v;}
 function nameOf(node){var a=$('a',node);return a?a.textContent.trim():'';}
-function findRow(name){return $('.row').filter(function(r){
+function findRow(name){return $$('.row').filter(function(r){
   return nameOf(r).indexOf(name)>=0})[0];}
-function priceOf(row){var ps=$('.r',row).filter(function(x){
+function priceOf(row){var ps=$$('.r',row).filter(function(x){
   return !x.classList.contains('pct-box')});return ps[0]||null;}
 function isDark(){return document.documentElement.getAttribute('data-tac-theme')==='dark';}
 function paintHeat(){
@@ -1532,7 +1532,7 @@ function buildInner(){
     move(bluf,L);
     if(speed)move(speed,L);
     if(view){
-      var cand=$('p,div,li',view).filter(function(n){
+      var cand=$$('p,div,li',view).filter(function(n){
         return n.textContent.indexOf('可驗證訊號')>=0&&n.textContent.length<600;})
         .sort(function(a,b){return a.textContent.length-b.textContent.length})[0];
       if(cand){
@@ -1549,7 +1549,7 @@ function buildInner(){
        pending （待核實） or unparsable data skips the card entirely. */
     var fed=document.getElementById('fed');
     if(fed){
-      var entries=$('.fc-prob',fed).map(function(card){
+      var entries=$$('.fc-prob',fed).map(function(card){
         var labelEl=$('.fc-prob-label span:not(.fc-dot)',card)||$('.fc-prob-label',card);
         var strong=$('strong',card),range=$('.fc-range',card);
         return{label:labelEl?labelEl.textContent.trim():'',
@@ -1588,7 +1588,7 @@ function buildInner(){
     /* Key-level ladder card removed 2026-12-17 (user decision). */
 dash.appendChild(L);dash.appendChild(R);
     main.insertBefore(dash,main.firstChild);
-    $('main.wrap > section.grid').forEach(function(s){
+    $$('main.wrap > section.grid').forEach(function(s){
       if(!s.textContent.trim())setStyle(s,'display','none');});
   }
 
@@ -1600,7 +1600,7 @@ dash.appendChild(L);dash.appendChild(R);
   $('#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel')
   .forEach(function(panel){
     var card=$('article.card',panel);if(!card)return;
-    var rows=$('.row, .sector-row',card);
+    var rows=$$('.row, .sector-row',card);
     var title=panelTitles[panel.id];
     if(title){
       var metaEl=$('.tab-panel-meta',card);
@@ -1638,7 +1638,7 @@ dash.appendChild(L);dash.appendChild(R);
   });
   ['global-markets','industry-bonds-fx-commodities'].forEach(function(id){
     var sec=document.getElementById(id);if(!sec)return;
-    var panels=$('.tac-tab-panel',sec);if(!panels.length)return;
+    var panels=$$('.tac-tab-panel',sec);if(!panels.length)return;
     var grid=el('div','tacd-mkt-grid');
     sec.insertBefore(grid,panels[0]);
     panels.forEach(function(p){move(p,grid)});
@@ -1647,11 +1647,11 @@ dash.appendChild(L);dash.appendChild(R);
     if(id==='global-markets'&&panels[0])
       setStyle(panels[0],'grid-row','span 2');
   });
-  $('details.sector-collapse').forEach(function(d){
+  $$('details.sector-collapse').forEach(function(d){
     state.opens.push({node:d,open:d.open});d.open=true;});
 
   /* ---- sector heatmap (skipped when too few verified sectors) ---- */
-  var sectorRows=$('.sector-row');
+  var sectorRows=$$('.sector-row');
   if(sectorRows.length){
     var data=sectorRows.map(function(r){
       var a=$('.sector-label a',r),small=$('.sector-label small',r);
@@ -1680,7 +1680,7 @@ dash.appendChild(L);dash.appendChild(R);
   /* ---- deep analysis TOC ---- */
   var analysis=document.getElementById('market-analysis');
   if(analysis){
-    var layers=$('details.muse-layer',analysis);
+    var layers=$$('details.muse-layer',analysis);
     if(layers.length){
       var grid2=el('div','tacd-analysis-grid');
       var toc=el('aside','tacd-toc');
@@ -1692,7 +1692,7 @@ dash.appendChild(L);dash.appendChild(R);
         btn.type='button';
         btn.addEventListener('click',function(){
           d.open=true;
-          $('button',toc).forEach(function(b){b.classList.remove('on')});
+          $$('button',toc).forEach(function(b){b.classList.remove('on')});
           btn.classList.add('on');
           d.scrollIntoView({behavior:'smooth',block:'start'});});
         toc.appendChild(btn);move(d,body);});
@@ -1701,14 +1701,14 @@ dash.appendChild(L);dash.appendChild(R);
   }
 
   /* ---- news first item / calendar grid / earnings accordion grid ---- */
-  $('#news-scan article.card').forEach(function(a){
+  $$('#news-scan article.card').forEach(function(a){
     var f=$('.newsitem',a);if(f)addClass(f,'tacd-news-first');});
-  $('#calendar .tac-tab-panel').forEach(function(panel){
-    var evs=$('.econ-event',panel);if(evs.length<2)return;
+  $$('#calendar .tac-tab-panel').forEach(function(panel){
+    var evs=$$('.econ-event',panel);if(evs.length<2)return;
     var wrap=el('div','tacd-econ-grid');
     evs[0].parentNode.insertBefore(wrap,evs[0]);
     evs.forEach(function(e){move(e,wrap)});});
-  var accs=$('.earnings-accordion');
+  var accs=$$('.earnings-accordion');
   if(accs.length){
     var groups=[];
     accs.forEach(function(a){
@@ -1722,14 +1722,14 @@ dash.appendChild(L);dash.appendChild(R);
       g.items.forEach(function(a){move(a,wrap)});});
   }
 
-  state.titleStyles=$('#sentiment .title, article.bluf .title').map(function(n){
+  state.titleStyles=$$('#sentiment .title, article.bluf .title').map(function(n){
     return{node:n,style:n.getAttribute('style')};});
   paintTitles();
 
   /* ---- active tab label marking (both themes) ---- */
   var markTabs=function(){
-    $('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
-    $('input[type="radio"]:checked').forEach(function(i){
+    $$('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+    $$('input[type="radio"]:checked').forEach(function(i){
       if(!i.id)return;
       var l=document.querySelector('label[for="'+i.id+'"]');
       if(l)l.classList.add('tacd-tab-on');});};
@@ -1740,7 +1740,7 @@ dash.appendChild(L);dash.appendChild(R);
      re-measure, and keep the page-top highlight on 總結. */
   window.dispatchEvent(new Event('resize'));
   if(window.scrollY<50){
-    $('nav.nav a[href^="#"]').forEach(function(a){
+    $$('nav.nav a[href^="#"]').forEach(function(a){
       a.classList.toggle('active',a.getAttribute('href')==='#overview');});
   }
 }
@@ -1758,7 +1758,7 @@ function teardown(){
     if(st.old)st.node.style.setProperty(st.prop,st.old,st.prio);
     else st.node.style.removeProperty(st.prop);});
   s.classes.forEach(function(c){c.node.classList.remove(c.cls);});
-  $('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
+  $$('label.tacd-tab-on').forEach(function(l){l.classList.remove('tacd-tab-on')});
   s.moves.slice().reverse().forEach(function(m){
     if(!m.parent)return;
     if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.node,m.next);
