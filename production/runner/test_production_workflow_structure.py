@@ -71,7 +71,8 @@ assert "for round in 1 2 3" in stage2
 assert 'status" != "REPAIR_REQUIRED"' in stage2
 assert 'task-stage2.json' in stage2
 assert 'DEADLINE_DELIVER_WITH_NOTES' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
-assert 'retry_open=bool(item_errors) and task["repair_round"] < 3 and now_utc < deadline' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert 'retry_open=bool(item_errors) and repair_round < 3 and now_utc < deadline' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
+assert 'retry_open,task["retry_status"]=stage2_retry_decision' in Path("production/runner/run_stage2.py").read_text(encoding="utf-8")
 assert "DELIVERED_WITH_NOTES" in stage2
 assert "timeout-minutes: 100" in stage2
 
