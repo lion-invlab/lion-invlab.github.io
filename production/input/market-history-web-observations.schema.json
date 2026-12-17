@@ -3,6 +3,8 @@
   "title": "TAC Stage 2 minimal model observations",
   "type": "object",
   "required": [
+    "report_date",
+    "target_trading_date",
     "observations_min"
   ],
   "properties": {
@@ -18,23 +20,47 @@
       "type": "array",
       "items": {
         "type": "object",
-        "properties": {
-          "id": {},
-          "close": {},
-          "change_pct": {},
-          "row_date": {},
-          "row_text": {},
-          "source_url": {}
-        },
-        "additionalProperties": false,
         "required": [
-          "id",
-          "close",
-          "change_pct",
-          "row_date",
-          "row_text",
-          "source_url"
-        ]
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "close": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "change_pct": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "row_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "row_text": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "captured_at": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
       }
     },
     "fedwatch_min": {
