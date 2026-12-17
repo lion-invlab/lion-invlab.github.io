@@ -1290,8 +1290,13 @@ jobs:
           git fetch origin main || true
           git merge --ff-only origin/main || true
           if [ -s "$RUN_DIR/run-state.json" ]; then
+            ERROR_CODE="WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}"
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              ERROR_CODE="DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}"
+            fi
             python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
-              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+              --error-code "$ERROR_CODE" || true
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- "$RUN_DIR/run-state.json" || true
