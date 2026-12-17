@@ -95,6 +95,8 @@ class Stage4AbsenceDeadlineTests(unittest.TestCase):
             self.assertTrue(receipt["prior_stage4_errors"])
             self.assertEqual(receipt["prior_stage4_errors"][0]["error_code"], "STAGE4_WORKER_FAILED")
             self.assertIn("Worker failed", receipt["prior_stage4_errors"][0]["reason"])
+            self.assertIn("STAGE4_WORKER_FAILED", receipt["absence_reason"])
+            self.assertIn("Worker failed", receipt["absence_reason"])
             self.assertEqual(receipt["deadline"], "06:45 Asia/Taipei")
             self.assertEqual(receipt["declared_at_taipei"], "2026-12-18T06:45:00+08:00")
             # A repeated wake-up is idempotent and must not rewrite the immutable receipt.
