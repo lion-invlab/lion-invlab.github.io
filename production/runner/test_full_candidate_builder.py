@@ -238,6 +238,11 @@ for selector in ("#global-markets", "#calendar", "#market-analysis"):
     node = absence_soup.select_one(selector)
     if node is None or node.has_attr("hidden"):
         raise SystemExit(f"Stage 4 absence fixture: market/calendar section missing or hidden: {selector}")
+market_focus = absence_soup.select_one("#view .focus-panel.focus-market")
+if market_focus is None or absence_marker not in market_focus.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: market-focus tab is missing the explicit absence marker")
+if "市場反轉" in market_focus.get_text(" ", strip=True):
+    raise SystemExit("Stage 4 absence fixture: market-focus tab retained stale analytical copy")
 for key in ("political", "policy_industry", "macro", "markets", "strategy"):
     node = absence_soup.select_one(f'#market-analysis [data-analysis-layer="{key}"] [data-analysis-content="{key}"]')
     if node is None or absence_marker not in node.get_text(" ", strip=True):
