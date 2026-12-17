@@ -276,23 +276,23 @@ def main():
         if not rendered_market_paragraphs or not any("Fear & Greed" in p and backup_name in p and "備援" in p and fg_display in p for p in rendered_market_paragraphs):
             raise SystemExit("rendered market analysis must identify the CNN Fear & Greed backup score")
     elif fg_status in ("PENDING","TOOL_READ_FAILURE","SOURCE_NO_DATA","DATE_MISMATCH"):
-        if fg_display != "待核實":
-            raise SystemExit("pending CNN Fear & Greed observation must remain visibly 待核實")
+        if fg_display != "待確認":
+            raise SystemExit("pending CNN Fear & Greed observation must remain visibly 待確認")
         if fg_source.get("verified_at_tw") or fg_source.get("verification_status") != fg_status:
             raise SystemExit("unresolved CNN Fear & Greed source carries contradictory verification metadata")
         if fg_source.get("source_score_value") is not None or fg_source.get("backup_source_score_value") is not None:
             raise SystemExit("unresolved CNN Fear & Greed must not retain an unverified numeric score")
-        if "待核實" not in str(fixture.get("sentiment", "")) or "不沿用" not in str(fixture.get("sentiment", "")):
+        if "待確認" not in str(fixture.get("sentiment", "")) or "不沿用" not in str(fixture.get("sentiment", "")):
             raise SystemExit("pending CNN Fear & Greed sentiment must explain the unverified value and reject stale carry-forward")
-        if not market_paragraphs or not any("Fear & Greed" in str(p) and ("未能核實" in str(p) or "待核實" in str(p)) for p in market_paragraphs):
+        if not market_paragraphs or not any("Fear & Greed" in str(p) and ("未能核實" in str(p) or "待確認" in str(p)) for p in market_paragraphs):
             raise SystemExit("pending CNN Fear & Greed market analysis must explicitly disclose the unavailable current observation")
         if str(fg_marker.get("data-score", "")).strip() or "none" not in str(fg_marker.get("style", "")).lower() or fg_marker.get("aria-hidden") != "true":
             raise SystemExit("pending CNN Fear & Greed marker must be hidden rather than positioned using an unverified score")
-        if "Fear & Greed" not in sentiment_text or "待核實" not in sentiment_text:
+        if "Fear & Greed" not in sentiment_text or "待確認" not in sentiment_text:
             raise SystemExit("rendered sentiment section must disclose pending CNN Fear & Greed status")
-        if "Fear & Greed" not in core_interpretation or "待核實" not in core_interpretation:
+        if "Fear & Greed" not in core_interpretation or "待確認" not in core_interpretation:
             raise SystemExit("rendered sentiment core-interpretation card must disclose pending CNN Fear & Greed status")
-        if not rendered_market_paragraphs or not any("Fear & Greed" in p and ("未能核實" in p or "待核實" in p) for p in rendered_market_paragraphs):
+        if not rendered_market_paragraphs or not any("Fear & Greed" in p and ("未能核實" in p or "待確認" in p) for p in rendered_market_paragraphs):
             raise SystemExit("rendered market analysis must disclose pending CNN Fear & Greed status")
     else:
         raise SystemExit(f"unsupported CNN Fear & Greed verification status: {fg_status!r}")
