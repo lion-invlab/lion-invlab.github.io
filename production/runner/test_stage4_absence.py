@@ -130,11 +130,19 @@ class Stage4AbsenceDeadlineTests(unittest.TestCase):
             run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
             build_absent_run(run_dir)
             receipt_path = run_dir / "stage4-absence-receipt.json"
-            receipt_path.write_text(json.dumps(RECEIPT, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            context = json.loads((run_dir / "run-context.json").read_text(encoding="utf-8"))
+            interrupted_receipt = {
+                **RECEIPT,
+                "run_id": context["run_id"],
+                "deadline": "06:45 Asia/Taipei",
+                "market_data_source": "Same-Run Stage 2 frozen market snapshot",
+                "calendar_source": "Same-Run Stage 3 calendar receipt",
+            }
+            receipt_path.write_text(json.dumps(interrupted_receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             original = receipt_path.read_bytes()
             recovered = prepare_stage4_absence(run_dir, now="2026-12-18T06:46:00+08:00")
             state = json.loads((run_dir / "run-state.json").read_text(encoding="utf-8"))
-            self.assertEqual(recovered, RECEIPT)
+            self.assertEqual(recovered, interrupted_receipt)
             self.assertEqual(state["stages"]["STAGE_4"]["status"], "SKIPPED")
             self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
             self.assertEqual(receipt_path.read_bytes(), original)
