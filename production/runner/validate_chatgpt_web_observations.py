@@ -470,7 +470,7 @@ def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: d
         obs = {
             "group": group, "name": name, "source_url": source_url or spec.get("url"),
             "target_date": target_date, "observed_date": observed_date,
-            "page_title": str(source.get("name") or name),
+            "page_title": ("ICE BofAML U.S. Bond Market Option Volatility Estimate Index — TradingView" if is_move_backup else str(source.get("name") or name)),
             "instrument_identity": str(source.get("instrument_identity") or source.get("name") or name),
             "read_method": method, "observed_value_field": value_field,
             "observed_change_field": change_field, "observed_headers": [value_field, change_field],
