@@ -113,7 +113,7 @@ class Stage4AbsenceDeadlineTests(unittest.TestCase):
             run_dir = Path(tmp) / "TAC-2026-12-18-ABSENCE-TEST"
             build_absent_run(run_dir)
             receipt_path = run_dir / "stage4-absence-receipt.json"
-            receipt_path.write_text(json.dumps(RECEIPT, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            receipt_path.write_text(json.dumps(RECEIPT, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             original = receipt_path.read_bytes()
             recovered = prepare_stage4_absence(run_dir, now="2026-12-18T06:46:00+08:00")
             state = json.loads((run_dir / "run-state.json").read_text(encoding="utf-8"))
