@@ -2311,10 +2311,11 @@ padding:10px 12px;border-radius:5px;text-decoration:none!important}
 
 /* news */
 #news-scan{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-#news-scan .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px}
+#news-scan .tac-tab-nav{display:flex!important;gap:8px;margin-bottom:14px;overflow:visible!important}
 #news-scan .tac-tab-nav label{font-size:13.5px;padding:7px 16px;border:1px solid var(--p-line);
-border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer}
-#news-scan article.card{display:grid!important;grid-template-columns:1fr 1fr;gap:0 36px;padding:8px 30px 18px!important}
+border-radius:999px;background:#fff;color:var(--p-mut);cursor:pointer;transform:none!important}
+#news-scan article.card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;padding:8px 30px 18px!important}
+#news-scan .newsitem{min-width:0;overflow-wrap:break-word}
 #news-scan .tab-panel-meta{grid-column:1/-1;padding-top:14px!important}
 .newsitem{padding:18px 0 14px!important;border-bottom:1px solid #edf0f4!important;background:transparent!important}
 .newsitem.tacd-news-first{grid-column:1/-1}
