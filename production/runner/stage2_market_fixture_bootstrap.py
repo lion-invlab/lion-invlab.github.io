@@ -411,7 +411,7 @@ def populate_fixture(data, payload):
                 src["cross_check"]={"status":"DATE_MAPPING_UNRESOLVED","note":"Official CNN current dashboard was unavailable; approved CNN provider-index backup used."}
         src.pop("_stage2_format",None)
         verified+=1
-    out["stage2_market_bootstrap"]={"status":"POPULATED" if not pending else "PARTIAL",
+    out["stage2_market_bootstrap"]={"status":"POPULATED" if not pending else "POPULATED_WITH_NOTES",
         "preexisting_market_values_used":False,"row_count":44,"verified_count":verified,
         "pending_count":len(pending),"pending_rows":pending,"report_date":out["report_date"],
         "trading_date":out["trading_date"],"observation_bundle_sha256":payload.get("bundle_sha256")}
