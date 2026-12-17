@@ -17,6 +17,26 @@ FEDWATCH_SOURCE_NAME = "Investing.com Fed Rate Monitor"
 def load(path:Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def completed_stage2_handoff(run_dir:Path,state:dict)->dict|None:
+    """Return a verified no-op result when this Run's Stage 2 is already committed."""
+    status=state["stages"]["STAGE_2"]["status"]
+    if status not in ("PASS","DELIVERED_WITH_NOTES"):
+        return None
+    receipt_path=run_dir/"stage2-market-snapshot-receipt.json"
+    summary_path=run_dir/"stage2-run-summary.json"
+    if not receipt_path.is_file() or not summary_path.is_file():
+        raise ValueError("Completed Stage 2 state is missing its committed receipt or summary")
+    receipt=load(receipt_path)
+    summary=load(summary_path)
+    if receipt.get("run_id")!=state["run_id"] or summary.get("run_id")!=state["run_id"]:
+        raise ValueError("Completed Stage 2 evidence belongs to a different Run")
+    if receipt.get("status")!=status or summary.get("status")!=status:
+        raise ValueError("Completed Stage 2 receipt/summary status differs from run-state")
+    return {"status":"NOOP_ALREADY_COMPLETE","run_id":state["run_id"],
+            "stage2_status":status,"receipt_path":str(receipt_path),
+            "receipt_sha256":hashlib.sha256(receipt_path.read_bytes()).hexdigest()}
+
+
 def run(cmd:list[str])->dict:
     proc=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True)
     if proc.returncode:
@@ -170,11 +190,19 @@ def main():
         raise SystemExit("Stage 1 receipt Run ID does not match run-context")
     if stage1_receipt.get("report_date")!=context.get("report_date") or stage1_receipt.get("trading_date")!=context.get("trading_date"):
         raise SystemExit("Stage 1 receipt dates do not match run-context")
-    # Same-Run retries always rebuild the mutable Stage 2 working fixture from
-    # the exact blank-first Stage 1 fixture; partial prior writes are discarded.
-    fixture_path.write_bytes(stage1_fixture_path.read_bytes())
     if context.get("run_id")!=run_dir.name:
         raise SystemExit("Run ID does not match run directory")
+    state_path=run_dir/"run-state.json"
+    state=load(state_path)
+    validate_state(state,expected_run_id=context["run_id"])
+    completed=completed_stage2_handoff(run_dir,state)
+    if completed:
+        print(json.dumps(completed,ensure_ascii=False,indent=2))
+        return
+    if state["stages"]["STAGE_2"]["status"]!="SUBMITTED":
+        raise SystemExit(f"Stage 2 requires SUBMITTED input or an already-complete receipt; found {state['stages']['STAGE_2']['status']}")
+    # Only an uncommitted submitted attempt may rebuild its mutable working fixture.
+    fixture_path.write_bytes(stage1_fixture_path.read_bytes())
     report_date=context["report_date"]
     from stage2_market_fixture_bootstrap import build_task_stage2
     task_path=run_dir/"task-stage2.json"
@@ -199,11 +227,6 @@ def main():
     # Run dates and Run identity are program-owned; the model submits only observations_min and fedwatch_min.
     from datetime import datetime, timezone, date
     captured=datetime.now(timezone.utc)
-    state_path=run_dir/"run-state.json"
-    state=load(state_path)
-    validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_2"]["status"]!="SUBMITTED":
-        raise SystemExit("Stage 2 worker must submit the Run-scoped bundle before GitHub validation")
     web_bundle_sha256=hashlib.sha256(web_bundle.read_bytes()).hexdigest()
     cnn_observation=run_dir/"cnn-fear-greed-observation.json"
     if not web_bundle.is_file():
