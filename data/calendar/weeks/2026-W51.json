@@ -1345,9 +1345,7 @@
         "eps_estimate_unit": "USD/share",
         "revenue_estimate_unit": "USD_BILLION",
         "eps_actual_basis": "GAAP diluted EPS 1.58；Non-GAAP diluted EPS 2.04。",
-        "revenue_actual_basis": "Q2 FY2027 total revenue USD 22.1B。",
-        "actual_source_url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q2 FY2027 total revenue USD 22.1B。"
       },
       {
         "id": "w51-ndsn-20261215",
@@ -1459,9 +1457,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報發布：12/15 收盤後；webcast：12/16 08:30 ET（台灣 12/16 21:30）",
         "eps_actual_basis": "GAAP diluted EPS 3.22；Adjusted diluted EPS 3.52。",
-        "revenue_actual_basis": "Q4 FY2026 sales USD 848M（換算0.848B）。",
-        "actual_source_url": "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Reports-Record-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q4 FY2026 sales USD 848M（換算0.848B）。"
       },
       {
         "id": "w51-jbl-20261216",
@@ -1573,9 +1569,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報發布：12/16 開盤前；電話會議：08:30 ET（台灣 21:30）",
         "eps_actual_basis": "GAAP diluted EPS 3.88；Core Non-GAAP diluted EPS 4.96。",
-        "revenue_actual_basis": "Q1 FY2027 net revenue USD 12.5B。",
-        "actual_source_url": "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q1 FY2027 net revenue USD 12.5B。"
       },
       {
         "id": "w51-len-20261216",
@@ -1687,9 +1681,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報發布：12/16 收盤後；電話會議：12/17 11:00 ET（台灣 12/18 00:00）",
         "eps_actual_basis": "GAAP diluted EPS 0.06；排除特定投資評價損失及存貨減損後0.79，兩者口徑不同。",
-        "revenue_actual_basis": "Q4 FY2026 total revenues USD 7.6B。",
-        "actual_source_url": "https://investors.lennar.com/press-releases/2026/12-16-2026-213047809",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q4 FY2026 total revenues USD 7.6B。"
       },
       {
         "id": "w51-ttc-20261216",
@@ -1801,9 +1793,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報發布：12/16 07:30 CT（08:30 ET）；電話會議：10:00 CT",
         "eps_actual_basis": "GAAP diluted EPS 1.01；Adjusted diluted EPS 1.03。",
-        "revenue_actual_basis": "Q4 FY2026 net sales USD 1,163.5M（換算1.1635B）。",
-        "actual_source_url": "https://www.sec.gov/Archives/edgar/data/737758/000073775826000064/ttc12162026exhibit991.htm",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q4 FY2026 net sales USD 1,163.5M（換算1.1635B）。"
       },
       {
         "id": "w51-acn-20261217",
@@ -1915,9 +1905,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "電話會議：12/17 08:00 ET（台灣 21:00）；新聞稿於會前發布",
         "eps_actual_basis": "GAAP diluted EPS 4.06；公司新聞稿稱較前年度 adjusted EPS 3%高，當季實際列示GAAP 4.06。",
-        "revenue_actual_basis": "Q1 FY2027 revenue USD 19.4B。",
-        "actual_source_url": "https://newsroom.accenture.com/news/2026/accenture-reports-first-quarter-fiscal-2027-results",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q1 FY2027 revenue USD 19.4B。"
       },
       {
         "id": "w51-ctas-20261217",
@@ -2029,9 +2017,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報日：12/17；電話會議：10:00 ET（台灣 23:00）",
         "eps_actual_basis": "GAAP diluted EPS 1.36；Adjusted diluted EPS 1.41。",
-        "revenue_actual_basis": "Q2 FY2027 revenue USD 3.07B。",
-        "actual_source_url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000052/ex992026-11x30.htm",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q2 FY2027 revenue USD 3.07B。"
       },
       {
         "id": "w51-fds-20261217",
@@ -2140,9 +2126,7 @@
         "eps_estimate_unit": "USD/share",
         "revenue_estimate_unit": "USD_BILLION",
         "eps_actual_basis": "GAAP diluted EPS 4.76；Adjusted diluted EPS 5.25。",
-        "revenue_actual_basis": "Q1 FY2027 GAAP revenue USD 643.756M（換算0.643756B）。",
-        "actual_source_url": "https://www.sec.gov/Archives/edgar/data/1013237/000162828026079909/fdsq12027earningsrelease.htm",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q1 FY2027 GAAP revenue USD 643.756M（換算0.643756B）。"
       },
       {
         "id": "w51-gis-20261217",
@@ -2254,9 +2238,7 @@
         "revenue_estimate_unit": "USD_BILLION",
         "event_time": "財報於 12/17 早晨發布；webcast Q&A：08:00 CT（09:00 ET）",
         "eps_actual_basis": "GAAP diluted EPS 1.57；Adjusted diluted EPS 1.06。",
-        "revenue_actual_basis": "Q2 FY2027 net sales USD 4.7B。",
-        "actual_source_url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-Reports-Fiscal-2027-Second-quarter-Results-and-Reaffirms-Full-year-Outlook/default.aspx",
-        "actual_observed_at": "2026-12-18T04:30:19+08:00"
+        "revenue_actual_basis": "Q2 FY2027 net sales USD 4.7B。"
       },
       {
         "id": "w51-mu-20261217",
@@ -2889,7 +2871,7 @@
       "日本11月全國CPI預定12/18 07:30台灣時間發布；本輪04:30尚未到發布時間。英國11月零售銷售預定12/18 15:00台灣時間發布；加拿大10月零售銷售及美國第三季經常帳預定12/18 21:30台灣時間發布；密西根大學消費者信心終值預定12/18 23:00台灣時間發布。MU、NKE為12/17美東收盤後財報，本輪觀察時間尚未到發布時點；CCL、DRI預定12/18美東盤前公布。"
     ],
     "wr_attestations": {
-      "read_completed_at": "2026-12-17T04:33:25+08:00",
+      "read_completed_at": "2026-12-18T04:30:19+08:00",
       "main_wr": {
         "path": "TAC_WORK_RULES.md",
         "version": "5.20",
@@ -2914,6 +2896,14 @@
         "path": "production/contracts/SOURCE_POLICY.md",
         "version": "1.2",
         "blob_sha": "92bc255f640d9b6684d69c86c3ac9b8295dde317"
+      },
+      "calendar_source_guard": {
+        "path": "production/runner/calendar_source_guard.py",
+        "blob_sha": "ff829c47617ddc169782fdfb11618e4040c4669d"
+      },
+      "builder": {
+        "path": "production/runner/build_review_html.py",
+        "blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9"
       }
     }
   }
