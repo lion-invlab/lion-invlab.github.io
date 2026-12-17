@@ -526,7 +526,7 @@ class BootstrapTests(unittest.TestCase):
             return normalized, merge_stage2_repair_errors(fact_errors,schema_by_id,schema_bundle_errors)
         first = valid_rows()
         schema_item = schema["properties"]["observations_min"]["items"]
-        self.assertTrue(schema_item["additionalProperties"])
+        self.assertFalse(schema_item["additionalProperties"])
         first[0]["row_date"] = "2026-11-24"
         first[1]["close"] = None
         first[2]["source_url"] = "https://unapproved.example/quote"
