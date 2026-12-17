@@ -183,16 +183,12 @@ class GovernanceCompatibilityScopeTests(unittest.TestCase):
 
 
 
-    def test_20261216_exact_run_stage5_compatibility_is_approved(self):
+    def test_20261216_legacy_run_without_work_rule_baseline_fails_closed(self):
         run_id = "TAC-2026-12-16-49647276645"
         context_path = Path("production/runs") / run_id / "run-context.json"
         context = json.loads(context_path.read_text(encoding="utf-8"))
-        result = verify_governance_compatibility(context, Path("."))
-        self.assertEqual(result["status"], "APPROVED_COMPATIBLE_SUCCESSOR")
-        self.assertEqual(result["run_id"], run_id)
-        self.assertEqual(set(result["approved_paths"]), set(result["mismatches"]))
-        self.assertIn("production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md", ALLOWED_STAGE5_PATHS)
-        self.assertIn("production/runner/run_stage2.py", ALLOWED_STAGE5_PATHS)
+        with self.assertRaisesRegex(ValueError, "Stage 1 governance baseline is incomplete"):
+            verify_governance_compatibility(context, Path("."))
 
 if __name__ == "__main__":
     unittest.main()
