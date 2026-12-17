@@ -12,6 +12,7 @@ from builder_approval import require_approved_builder, verify_governance_snapsho
 from stage_wr_loader import load_stage_wr
 from run_state import transition_state, validate_state
 from accept_stage_submission import write_state_atomic
+from stage4_absence import apply_stage4_absence_payload
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -785,8 +786,19 @@ def main():
     state_path=run_dir/"run-state.json"
     state=json.loads(state_path.read_text(encoding="utf-8"))
     validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_4"]["status"]!="PASS":
-        raise SystemExit("Stage 5 requires Stage 4 PASS in the authoritative Run state")
+    stage4_absent = state["stages"]["STAGE_4"]["status"] == "SKIPPED"
+    if state["stages"]["STAGE_4"]["status"]!="PASS" and not stage4_absent:
+        raise SystemExit("Stage 5 requires Stage 4 PASS or the audited 06:45 SKIPPED_DEADLINE state")
+    stage4_receipt_path=run_dir/("stage4-absence-receipt.json" if stage4_absent else "stage4-analysis-receipt.json")
+    if stage4_absent:
+        absence_receipt=json.loads(stage4_receipt_path.read_text(encoding="utf-8")) if stage4_receipt_path.is_file() else {}
+        if (absence_receipt.get("status")!="SKIPPED_DEADLINE"
+                or absence_receipt.get("error_code")!="DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT"
+                or absence_receipt.get("run_id")!=context["run_id"]
+                or absence_receipt.get("report_date")!=context["report_date"]
+                or absence_receipt.get("trading_date")!=context["trading_date"]
+                or not absence_receipt.get("absence_reason")):
+            raise SystemExit("Stage 5 Stage 4 absence receipt is missing or not bound to this Run/deadline")
     if state["stages"]["STAGE_5"]["status"] in {"PASS","DELIVERED_WITH_NOTES"}:
         receipt_path=run_dir/"stage5-render-qa-receipt.json"
         if not receipt_path.is_file():
@@ -807,7 +819,7 @@ def main():
     state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="READY",new_status="RUNNING",
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),lease_owner="github-actions-stage5",
         lease_expires_at=(datetime.now(timezone.utc)+timedelta(minutes=30)).isoformat().replace("+00:00","Z"),
-        input_sha256=hashlib.sha256((run_dir/"stage4-analysis-receipt.json").read_bytes()).hexdigest())
+        input_sha256=sha(stage4_receipt_path))
     write_state_atomic(state_path,state)
     try:
         governance_snapshot=verify_governance_snapshot(context,ROOT)
@@ -827,8 +839,12 @@ def main():
     stage2=run_dir/"stage2-market-snapshot-qa.json"
     stage2_summary=run_dir/"stage2-run-summary.json"
     stage3=run_dir/"stage3-calendar-receipt.json"
-    stage4=run_dir/"stage4-analysis-receipt.json"
-    for p in (fixture,manifest,observations,stage2_handoff,stage2_summary,stage3,stage4):
+    stage4=stage4_receipt_path
+    required_inputs=[fixture,manifest,observations,stage2_handoff,stage2_summary,stage3,stage4]
+    if not stage4_absent:
+        required_inputs.append(run_dir/"stage4-editorial-content.json")
+        required_inputs.append(run_dir/"stage4-research-bundle.json")
+    for p in required_inputs:
         if not p.is_file():raise SystemExit(f"Stage 5 missing required input: {p.relative_to(ROOT)}")
     handoff_stage2_doc=json.loads(stage2_handoff.read_text(encoding="utf-8"))
     if (handoff_stage2_doc.get("qa_status")!="PENDING_STAGE5"
@@ -860,23 +876,44 @@ def main():
     stage3_doc=json.loads(stage3.read_text(encoding="utf-8"))
     stage4_doc=json.loads(stage4.read_text(encoding="utf-8"))
     editorial_path=run_dir/"stage4-editorial-content.json"
-    editorial_doc=json.loads(editorial_path.read_text(encoding="utf-8"))
     research_bundle_path=run_dir/"stage4-research-bundle.json"
-    actual_bundle_sha=sha(research_bundle_path)
+    if stage4_absent:
+        editorial_doc=stage4_doc
+        actual_bundle_sha=None
+    else:
+        editorial_doc=json.loads(editorial_path.read_text(encoding="utf-8"))
+        actual_bundle_sha=sha(research_bundle_path)
     if stage2_doc.get("run_id")!=context["run_id"] or stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or stage2_doc.get("workflow_run_id")!=str(context.get("workflow_run_id")):
         raise SystemExit("Stage 2 receipt status/run identity mismatch")
     if stage3_doc.get("status")!="PASS" or stage3_doc.get("run_id")!=context["run_id"] or stage3_doc.get("main_commit_sha")!=context["main_commit_sha"]:
         raise SystemExit("Stage 3 receipt status/run/pinned commit mismatch")
-    try:
-        editorial_binding=validate_stage4_handoff(stage4_doc,stage2_summary_doc,context,editorial_doc,actual_bundle_sha)
-    except ValueError as exc:
-        raise SystemExit(str(exc))
+    if stage4_absent:
+        if (stage4_doc.get("status")!="SKIPPED_DEADLINE"
+                or stage4_doc.get("error_code")!="DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT"
+                or stage4_doc.get("run_id")!=context["run_id"]):
+            raise SystemExit("Stage 5 absence receipt is not a valid same-Run deadline record")
+        editorial_binding={"run_id":context["run_id"],
+            "market_snapshot_sha256":stage2_summary_doc.get("market_snapshot_sha256"),
+            "research_bundle_sha256":None}
+    else:
+        try:
+            editorial_binding=validate_stage4_handoff(stage4_doc,stage2_summary_doc,context,editorial_doc,actual_bundle_sha)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
-    stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
-    # Apply verified backup disclosures after editorial normalization so the
-    # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
-    stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
+    if stage4_absent:
+        try:
+            stage5_editorial_adapter=apply_stage4_absence_payload(fixture_doc,stage4_doc,context)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+        stage5_input_compatibility={"status":"NOT_APPLIED_ABSENT_EDITORIAL",
+            "reason":"No editorial sentiment is synthesized; current market metrics remain rendered from the Stage 2 fixture."}
+    else:
+        stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
+        # Apply verified backup disclosures after editorial normalization so the
+        # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
+        stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
     fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # Builder receives a Stage 5-only copy; Stage 1-4 source fixture remains immutable.
     builder_fixture=run_dir/"stage5-builder-data.json"
