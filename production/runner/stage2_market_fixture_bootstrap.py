@@ -171,7 +171,8 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
         "items": items,
         "rejected_items": [],
         "repair_round": 0,
-        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"],\n        "model_authored_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
+        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"],
+        "model_authored_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
     }
 
 def _get_observation_map(payload, data):
@@ -433,7 +434,8 @@ def main():
         payload["bundle_sha256"]=hashlib.sha256(observation_path.read_bytes()).hexdigest()
         result=populate_fixture(source,payload)
     path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
     summary=result.get("stage2_market_bootstrap",{})
     print(json.dumps({"output":str(path),"status":summary.get("status", "TASK_READY" if args.mode=="task" else None),"item_count":len(result.get("items", [])) if args.mode=="task" else 44,"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
 
