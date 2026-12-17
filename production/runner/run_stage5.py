@@ -20,24 +20,23 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     """Create a Run-scoped smoke adapter that validates both verified and safely pending Fear & Greed states."""
     source_path=RUNNER/"interaction_smoke.mjs"
     source=source_path.read_text(encoding="utf-8")
-    score_old="""    const score = Number.parseFloat(scoreNode.textContent.trim());
+    score_old="""    const displayedText = scoreNode.textContent.trim();
+    const score = Number.parseFloat(displayedText);
     if (!Number.isFinite(score) || score < 0 || score > 100) {
-      throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
-    }"""
-    score_new="""    const scoreText = scoreNode.textContent.trim();
-    if (scoreText.startsWith("待核實")) {
-      if (marker.getAttribute("aria-hidden") !== "true"
-          || getComputedStyle(marker).display !== "none"
-          || String(marker.getAttribute("data-score") || "").trim()
-          || String(marker.style.getPropertyValue("left") || "").trim()) {
-        throw new Error("pending CNN Fear & Greed must keep its unverified marker hidden and unpositioned");
+      const markerHidden = getComputedStyle(marker).display === "none"
+        && marker.getAttribute("aria-hidden") === "true"
+        && !marker.hasAttribute("data-score")
+        && !marker.hasAttribute("aria-label");
+      const statusText = statusNode.textContent || "";
+      if (!displayedText.includes("待確認") || !markerHidden || !statusText.includes("待確認")) {
+        throw new Error("CNN Fear & Greed unavailable state must show 待確認 and hide the unbound marker");
       }
-      return { status: "PENDING", displayed_score: null, marker_hidden: true, synthetic_tests: [] };
+      return { status: "PENDING", displayed_text: displayedText, marker_hidden: true };
     }
-    const score = Number.parseFloat(scoreText);
-    if (!Number.isFinite(score) || score < 0 || score > 100) {
+    if (score < 0 || score > 100) {
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }"""
+    score_new=score_old
     return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
     speaker_pattern_old='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
     speaker_pattern_new='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
