@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "production/config/mother-template-manifest.json"
 QA_CONTRACT = ROOT / "production/WORK_RULE.md"
 ACTIVE_RULES = ROOT / "production/WORK_RULE.md"
-CANDIDATE_RULES = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
+CANDIDATE_RULES = ROOT / "production/WORK_RULE.md"
 STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward."
 
 def sha_blob(text: str) -> str:
