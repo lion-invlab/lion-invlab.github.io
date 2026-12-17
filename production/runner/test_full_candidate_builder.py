@@ -194,8 +194,11 @@ absence_data["run_id"] = absence_run_id
 absence_data["report_date"] = absence_report_date
 absence_data["trading_date"] = absence_trading_date
 apply_stage4_absence_payload(absence_data, absence_receipt, absence_context)
+absence_calendar = builder.project_calendar_data(
+    builder.load_authoritative_calendar(absence_report_date)
+)["calendar"]
 (OUT / f"calendar-{absence_report_date}.json").write_text(
-    json.dumps(absence_data["calendar"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    json.dumps(absence_calendar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 # Mirror the Stage 5-only one-line title normalization; never pass the raw
 # editorial separator title into the Builder's constrained H1 slot.
@@ -324,8 +327,11 @@ for override in monday_absence_data.get("calendar_impact_overrides", []):
     event = monday_events.get(override.get("event_id"), {})
     override["source"] = event.get("source_url")
 apply_stage4_absence_payload(monday_absence_data, monday_absence_receipt, monday_absence_context)
+monday_absence_calendar = builder.project_calendar_data(
+    builder.load_authoritative_calendar(monday_absence_report_date)
+)["calendar"]
 (OUT / f"calendar-{monday_absence_report_date}.json").write_text(
-    json.dumps(monday_absence_data["calendar"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    json.dumps(monday_absence_calendar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 monday_absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 monday_absence_data["earnings_health"] = {}
