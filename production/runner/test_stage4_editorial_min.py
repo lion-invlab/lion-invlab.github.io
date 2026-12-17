@@ -19,7 +19,8 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
             {"id":"n13","title":"T13","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/13"},
             {"id":"n14","title":"T14","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/14"},
             {"id":"n15","title":"T15","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/15"},
-            {"id":"bad-domain","title":"Bad","source":"Unknown","date":"2026-12-17","link":"https://example.com/news"}
+            {"id":"bad-domain","title":"Bad","source":"Unknown","date":"2026-12-17","link":"https://example.com/news"},
+            {"id":"n16","title":"Duplicate T1","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/1"}
         ],"earnings":{"current_week":[{"id":"e1"}],"previous_week":[]}}
         self.valid={"summary":"  昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。  ",
           "quick_read":[" 一句一 ","一句二","一句三","一句四","一句五"],
@@ -47,6 +48,14 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
         self.assertEqual(round3["summary"],"昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。")
         self.assertEqual(round3["quick_read"][0],"一句一")
         self.assertEqual(len(round3["key_points"]),5)
+
+    def test_same_underlying_event_cannot_be_selected_twice(self):
+        payload=dict(self.valid)
+        payload["news_selection"]={"focus_news":["n1","n2","n3","n4","n5"],
+            "headlines":["n16","n6","n7","n8","n9","n10","n11","n12","n13","n14"]}
+        _,errors=validate_editorial_min(payload,self.bundle)
+        self.assertTrue(any("duplicate underlying event" in " ".join(e["errors"]) for e in errors))
+
     def test_unknown_candidate_id_is_item_level_fact_error(self):
         payload=dict(self.valid)
         payload["news_selection"]={"focus_news":["missing-id","n2","n3","n4","n5"],"headlines":["n6","n7","n8","n9","n10","n11","n12","n13","n14","n15"]}
