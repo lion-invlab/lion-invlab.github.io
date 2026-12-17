@@ -356,10 +356,13 @@ def main():
         banner=soup.select_one(".top-warning .editorial-absence-banner")
         if banner is None or editorial_absence.get("display_text") not in banner.get_text(" ",strip=True):
             raise SystemExit("top review warning is missing the Stage 4 absence banner")
-        for selector in ("#news-scan","#earnings","#last-week-earnings","#sp500-earnings-health"):
+        for selector in ("#news-scan","#earnings","#sp500-earnings-health"):
             node=soup.select_one(selector)
             if node is None or not node.has_attr("hidden"):
                 raise SystemExit(f"Stage 4 absence preview must hide non-market/non-calendar section {selector}")
+        last_week_earnings=soup.select_one("#last-week-earnings")
+        if last_week_earnings is not None and not last_week_earnings.has_attr("hidden"):
+            raise SystemExit("Monday Stage 4 absence preview must hide previous-week earnings")
         if editorial_absence.get("display_text") not in summary_card.get_text(" ",strip=True):
             raise SystemExit("summary card is missing the Stage 4 absence disclosure")
 
