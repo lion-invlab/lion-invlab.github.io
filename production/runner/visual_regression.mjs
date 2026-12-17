@@ -726,12 +726,12 @@ try {
   await browser.close();
 }
 fs.writeFileSync(path.join(resolvedOutput, "visual-regression.json"), JSON.stringify({
-  status: failures.length ? "FAIL" : (contentFindings.length ? "PARTIAL" : "PASS"),
+  status: failures.length ? "FAIL" : (contentFindings.length ? "DELIVERED_WITH_NOTES" : "PASS"),
   report_date: reportDate, report_path: reportPath, master_path: masterPath,
   master_blob_sha: gitBlobSha, template: templateKey, viewports, failures,
   content_findings: contentFindings, snapshots, font_audits: fontAudits,
   gap_comparison_exceptions: ["#calendar", "#last-week-earnings"],
   gap_exception_reason: "Expanded calendar parent-grid gaps are state/content-dependent; child economic and earnings components are separately checked for responsive geometry."
 }, null, 2));
-console.log(`視覺基準比對：${failures.length ? "FAIL" : (contentFindings.length ? "PARTIAL" : "PASS")}；視窗：${viewports.map(v => v.width).join(" / ")}；母版 SHA：${gitBlobSha}`);
+console.log(`視覺基準比對：${failures.length ? "FAIL" : (contentFindings.length ? "DELIVERED_WITH_NOTES" : "PASS")}；視窗：${viewports.map(v => v.width).join(" / ")}；母版 SHA：${gitBlobSha}`);
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }

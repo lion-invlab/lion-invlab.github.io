@@ -62,7 +62,7 @@ class Stage56HandoffTests(unittest.TestCase):
         s4=stage4()
         validate_stage5_handoff(s5,qa,render,CONTEXT,"c"*64,"e"*64,s4,"1"*64)
 
-    def test_stage6_accepts_partial_stage5_for_preview_review(self):
+    def test_stage6_accepts_delivered_with_notes_stage5(self):
         s5=stage5()
         s5["status"]="DELIVERED_WITH_NOTES"
         qa={"status":"DELIVERED_WITH_NOTES","run_id":CONTEXT["run_id"],"report_date":CONTEXT["report_date"],"trading_date":CONTEXT["trading_date"]}

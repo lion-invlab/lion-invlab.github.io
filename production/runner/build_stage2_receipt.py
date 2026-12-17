@@ -93,7 +93,7 @@ def validate_inputs(data,audit,manifest,observations,report_date):
     declared_market_counts=manifest.get("market_status_counts")
     if declared_market_counts is not None and declared_market_counts!=market_status_counts:
         raise ValueError("manifest market_data_status counts disagree with its rows")
-    if manifest.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PARTIAL","PENDING"): raise ValueError("manifest status is invalid")
+    if manifest.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PENDING"): raise ValueError("manifest status is invalid")
     if manifest.get("prior_observation_reused_count")!=0: raise ValueError("manifest reused a prior observation")
     if manifest.get("observation_record_hash_missing_count")!=0: raise ValueError("manifest contains missing observation record hashes")
     if manifest.get("displayed_values_reconciled") is not (pending==0 and verified+closed==44):
@@ -350,7 +350,7 @@ def build_receipt(args):
         "historical_page_only_row_count":manifest.get("historical_page_only_row_count",0),
         "input_files":{key:{"path":paths[key],"sha256":hashes[key]} for key in paths},
         "pending_rows":counts["pending_rows"],"rows":counts["row_receipts"],
-        "warning":"DELIVERED_WITH_NOTES means market rows remain 待確認 or FedWatch evidence is unavailable. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or REVIEW_READY approval."
+        "warning":"DELIVERED_WITH_NOTES means market rows remain 待確認 or FedWatch evidence is unavailable. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or final delivery approval."
     }
 
 def main():
