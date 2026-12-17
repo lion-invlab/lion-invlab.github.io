@@ -356,7 +356,7 @@ def main():
         banner=soup.select_one(".top-warning .editorial-absence-banner")
         if banner is None or editorial_absence.get("display_text") not in banner.get_text(" ",strip=True):
             raise SystemExit("top review warning is missing the Stage 4 absence banner")
-        for selector in ("#news-scan","#earnings"):
+        for selector in ("#news-scan","#earnings","#last-week-earnings","#sp500-earnings-health"):
             node=soup.select_one(selector)
             if node is None or not node.has_attr("hidden"):
                 raise SystemExit(f"Stage 4 absence preview must hide non-market/non-calendar section {selector}")
