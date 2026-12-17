@@ -184,7 +184,7 @@ def transition_state(
     if new_status in {"PASS", "DELIVERED_WITH_NOTES"} and not receipt_path and stage != "STAGE_1":
         raise ValueError(f"{stage} PASS requires a receipt_path")
     if new_status == "DELIVERED_WITH_NOTES" and stage not in {"STAGE_2", "STAGE_5", "STAGE_6"}:
-        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture or Stage 5 QA")
+        raise ValueError("DELIVERED_WITH_NOTES is only valid for Stage 2 market capture, Stage 5 QA or Stage 6 delivery")
     if new_status == "SUBMITTED" and not output_sha256:
         raise ValueError(f"{stage} SUBMITTED requires output_sha256")
     if new_status == "RUNNING" and not lease_owner:
