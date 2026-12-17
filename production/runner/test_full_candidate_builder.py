@@ -128,6 +128,22 @@ for report_date, template_key, source_name in cases:
         raise SystemExit(f"{template_key}: five authored Stage 4 quick-read lines did not render")
     if "合成速讀句 5" not in speed_read.get_text(" ", strip=True):
         raise SystemExit(f"{template_key}: fifth quick-read sentence is missing")
+    required_builder_ids = (
+        "tac-dated-title-fix", "tac-nav-position-fix", "tac-toolbar-unify",
+        "tac-desktop-css", "tac-desktop-dark-css", "tac-desktop-theme-init",
+        "tac-desktop-js", "tac-theme-toggle", "tac-unify-fix",
+    )
+    missing_builder_ids = [ident for ident in required_builder_ids if soup.find(id=ident) is None]
+    if missing_builder_ids:
+        raise SystemExit(f"{template_key}: unified MUSE Builder components missing: {missing_builder_ids}")
+    if len(soup.select("span.r.pct-box")) < 40:
+        raise SystemExit(f"{template_key}: change-percent outline boxes missing from market quote rows")
+    if "MUSE_FED_AGENDA_LAYOUT_CSS" not in rendered_html:
+        raise SystemExit(f"{template_key}: Fed official agenda responsive layout fix missing")
+    if not any("早報首頁" in link.get_text(" ", strip=True) for link in soup.select("#tac-side-tools a.tac-side-link")):
+        raise SystemExit(f"{template_key}: unified toolbar home link missing")
+    if soup.select(".spark"):
+        raise SystemExit(f"{template_key}: Builder must not invent sparklines when no intraday series was supplied")
     actual = [
         (node.get("data-analysis-layer"), node.find(["h2", "h3", "h4"], recursive=False).get_text(" ", strip=True))
         for node in article.select(":scope > .market-analysis-layer")
