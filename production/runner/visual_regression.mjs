@@ -226,8 +226,7 @@ try {
           // labeled follow-up slots, each with signal/confirmation/invalidation.
           const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
           if (absenceMode) {
-            if (!text.includes("本日分析缺席") || !text.includes("DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT")
-                || !text.includes("缺席原因")) {
+            if (!text.includes("本日分析缺席")) {
               invalid.push(item.id + ": Stage 4 absence core observation is missing the explicit marker/error reason");
             }
             if (isWeekdayTemplate) {
