@@ -232,7 +232,8 @@ def main():
     receipt_path.write_text(json.dumps(stage2_receipt_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt=stage2_receipt_doc
     handoff={
-      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),\n      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
+      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),
+      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
       "run_id":context["run_id"],
       "report_date":report_date,
       "trading_date":context["trading_date"],
