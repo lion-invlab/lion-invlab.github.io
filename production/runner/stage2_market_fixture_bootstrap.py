@@ -171,9 +171,8 @@ def build_task_stage2(data, report_date=None, target_trading_date=None):
     if len(items) != 44:
         raise ValueError(f"task-stage2 must contain exactly 44 items, got {len(items)}")
     report_day = date.fromisoformat(report_date)
-    production_day = report_day - timedelta(days=2) if report_day.weekday() == 0 else report_day
     deadline_at_utc = datetime.combine(
-        production_day, time(6, 45), tzinfo=ZoneInfo("Asia/Taipei")
+        report_day, time(6, 45), tzinfo=ZoneInfo("Asia/Taipei")
     ).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     return {
         "schema_version": "1.0",
