@@ -30,8 +30,8 @@ def main():
     state_path=run_dir/"run-state.json"
     state=json.loads(state_path.read_text(encoding="utf-8"))
     validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_2"]["status"] not in ("PASS","PARTIAL"):
-        raise SystemExit("Stage 3 requires Stage 2 PASS/PARTIAL in the authoritative Run state")
+    if state["stages"]["STAGE_2"]["status"] not in ("PASS","PARTIAL","DELIVERED_WITH_NOTES"):
+        raise SystemExit("Stage 3 requires Stage 2 PASS or DELIVERED_WITH_NOTES in the authoritative Run state")
     if state["stages"]["STAGE_3"]["status"]=="FAILED":
         state=transition_state(state,stage="STAGE_3",expected_version=state["state_version"],expected_status="FAILED",new_status="READY",recovery=True)
     elif state["stages"]["STAGE_3"]["status"]=="DEFERRED":
