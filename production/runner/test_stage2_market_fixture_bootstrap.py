@@ -67,6 +67,10 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(len({row["id"] for row in task["items"]}), 44)
         self.assertTrue(all(row["url"].startswith("https://") for row in task["items"]))
         self.assertTrue(all("approved_backup_urls" in row for row in task["items"]))
+        schema = json.loads(Path("production/input/market-history-web-observations.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(schema["required"]), {"report_date", "target_trading_date", "observations_min"})
+        self.assertNotIn("stage2_wr_sha256", schema)
+        self.assertNotIn("quote_basis", schema)
 
     def test_minimal_observations_isolate_item_errors_and_derive_metadata(self):
         blank = blank_fixture(fixture())
@@ -86,6 +90,8 @@ class BootstrapTests(unittest.TestCase):
         rows[0]["row_date"] = "2026-11-24"
         rows[1]["source_url"] = "https://unapproved.example/quote"
         rows[2]["close"] = None
+        rows[3]["source_url"] = "  " + rows[3]["source_url"] + "  "
+        rows[3]["row_text"] = "  " + rows[3]["row_text"] + "  "
         context = {"run_id": "TAC-2026-11-26-TEST", "report_date": "2026-11-26", "trading_date": "2026-11-25"}
         normalized, errors = normalize_minimal_bundle({
             "report_date": "2026-11-26", "target_trading_date": "2026-11-25",
@@ -99,6 +105,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(normalized["observations"][1]["read_status"], "TOOL_READ_FAILURE")
         self.assertEqual(normalized["observations"][2]["read_status"], "TOOL_READ_FAILURE")
         self.assertNotEqual(normalized["observations"][3]["captured_at_utc"], "2000-01-01T00:00:00Z")
+        self.assertEqual(normalized["observations"][3]["source_url"], task["items"][3]["url"])
+        self.assertTrue(normalized["observations"][3]["observed_row_text"].startswith("2026-11-25"))
         self.assertTrue(all(set(row) == {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"} for row in rows))\n        self.assertEqual(len(errors), 3)\n        self.assertEqual(sum(len(item["errors"]) for item in errors), 3)\n        self.assertEqual(set(rows[3]), {"id", "close", "change_pct", "row_date", "row_text", "source_url", "captured_at"})
         self.assertNotIn("stage2_wr_sha256", normalized)
         self.assertNotIn("observation_record_sha256", normalized["observations_min"][3])
