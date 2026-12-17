@@ -9,6 +9,16 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
             {"id":"n3","title":"T3","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/world/3"},
             {"id":"n4","title":"T4","source":"AP","date":"2026-12-17","link":"https://apnews.com/article/4"},
             {"id":"n5","title":"T5","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/5"},
+            {"id":"n6","title":"T6","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/6"},
+            {"id":"n7","title":"T7","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/7"},
+            {"id":"n8","title":"T8","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/8"},
+            {"id":"n9","title":"T9","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/9"},
+            {"id":"n10","title":"T10","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/10"},
+            {"id":"n11","title":"T11","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/11"},
+            {"id":"n12","title":"T12","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/12"},
+            {"id":"n13","title":"T13","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/13"},
+            {"id":"n14","title":"T14","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/14"},
+            {"id":"n15","title":"T15","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/15"},
             {"id":"bad-domain","title":"Bad","source":"Unknown","date":"2026-12-17","link":"https://example.com/news"}
         ],"earnings":{"current_week":[{"id":"e1"}],"previous_week":[]}}
         self.valid={"summary":"  昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。  ",
@@ -21,7 +31,7 @@ class Stage4EditorialMinRepairTests(unittest.TestCase):
         round1["political_scan"]={"findings":[{"source_url":"model supplied binding"}]}
         round1["key_points"]=round1["key_points"][:4]
         round1["summary_title"]="模型自填鎖定標題"
-        round1["news_selection"]={"focus_news":["n1","bad-domain"],"headlines":[]}
+        round1["news_selection"]={"focus_news":["n1","bad-domain","n3","n4","n5"],"headlines":["n6","n7","n8","n9","n10","n11","n12","n13","n14","n15"]}
         _,errors1=validate_editorial_min(round1,self.bundle)
         ids={x["item_id"] for x in errors1}
         self.assertIn("political_scan",ids)

@@ -86,10 +86,16 @@ def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
                     errors.append({"item_id":str(ident),"errors":[f"{group} ID is not in the frozen candidate list"]}); continue
                 link=str(candidate.get("link") or "")
                 host=(urlparse(link).hostname or "").lower()
-                approved=("cnyes.com","investing.com","reuters.com","apnews.com")
-                if not link.startswith("https://") or not any(host==d or host.endswith("."+d) for d in approved):
+                approved=("cnyes.com","investing.com","reuters.com","apnews.com","cnbc.com","wsj.com","ft.com","bbc.com","nytimes.com","theguardian.com","sec.gov","nyse.com","nasdaq.com","boj.or.jp","bankofengland.co.uk","statcan.gc.ca","meti.go.jp")
+                publisher=str(candidate.get("source") or "").casefold()
+                official=(host.endswith(".gov") or host.endswith(".gov.cn") or host.endswith(".gov.uk") or host.endswith(".gov.tw") or host.endswith(".europa.eu") or host.endswith(".go.jp"))
+                company_ir=("investor relations" in publisher or "company ir" in publisher)
+                if not link.startswith("https://") or not (official or company_ir or any(host==d or host.endswith("."+d) for d in approved)):
                     errors.append({"item_id":str(ident),"errors":["candidate link domain is outside the approved news-source domain set"]})
             selected[group]=[x for x in vals if isinstance(x,str) and x in candidates]
+            expected_count=5 if group=="focus_news" else 10
+            if len(vals)!=expected_count:
+                errors.append({"item_id":group,"errors":[f"requires exactly {expected_count} candidate IDs"]})
         overlap=set(selected.get("focus_news",[])) & set(selected.get("headlines",[]))
         if overlap: errors.append({"item_id":"news_selection","errors":["same event selected in both sections: "+", ".join(sorted(overlap))]})
         out["news_selection"]=selected
