@@ -2251,7 +2251,7 @@ body #sentiment .fg6-outof{color:var(--p-mut)!important}
 html body #sentiment .sent>.sbox:last-child{display:block!important;flex-direction:column!important}
 body #sentiment .sbox:last-child>div{width:auto!important;max-width:none!important}
 #tac-side-tools input{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
-/* fedwatch + ladder cards */
+/* fedwatch card */
 .tacd-fed .tacd-fed-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:12px 0 8px}
 .tacd-fed .tacd-fed-bar div{display:flex;align-items:center;justify-content:center;color:#fff;
 font-size:13px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;
@@ -2259,22 +2259,6 @@ padding:0 4px;box-sizing:border-box}
 .tacd-fed .hike{background:var(--p-up)}.tacd-fed .hold{background:#7d8ea3}
 .tacd-fed .tacd-fed-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--p-mut)}
 .tacd-fed .tacd-fed-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
-.tacd-ladder .tacd-lad-head{display:flex;justify-content:space-between;align-items:baseline}
-.tacd-ladder .tacd-lad-close{font-size:13px;color:var(--p-mut)}
-.tacd-ladder .tacd-lad-close b{font-size:19px;color:var(--p-navy)}
-.tacd-lad-row{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:12px;
-padding:7px 0;border-bottom:1px solid #edf0f4;font-size:13px}
-.tacd-lad-row:last-child{border-bottom:0}
-.tacd-lad-row .lab{color:var(--p-mut);letter-spacing:.05em}
-.tacd-lad-row .val{text-align:right;font-weight:700;color:var(--p-navy);font-size:14.5px}
-.tacd-lad-track{position:relative;height:8px;background:#edf0f4;border-radius:4px}
-.tacd-lad-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#b9c6d8}
-.tacd-lad-row.mid .lab{color:var(--p-gold-d);font-weight:700}
-.tacd-lad-row.mid .tacd-lad-fill{background:var(--p-gold)}
-.tacd-lad-row.res .tacd-lad-fill{background:#d8a49c}
-.tacd-lad-row.sup .tacd-lad-fill{background:#9fc6ae}
-.tacd-lad-close-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--p-navy)}
-.tacd-lad-note{font-size:12px;color:var(--p-mut);margin:10px 0 0;line-height:1.6}
 
 /* market tables */
 #global-markets,#industry-bonds-fx-commodities{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -2411,9 +2395,6 @@ html body main.wrap #sentiment.card .sent .sbox summary{color:var(--p-mut)!impor
 }
 @media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk3{display:none}}
 @media (min-width:1200px){
-.tacd-lad-track{display:block!important}
-.tacd-lad-fill{display:block!important;max-width:none!important}
-.tacd-lad-close-mark{display:block!important}
 }
 @media (min-width:1200px){
 html body main.wrap #calendar h2,html body main.wrap #earnings h2{color:var(--p-navy)!important}
@@ -2453,7 +2434,6 @@ article.bluf .title{color:var(--p-up)!important}
 @media print{#tac-theme-toggle{display:none!important}}
 @media (min-width:1200px){
 .tacd-fed-meet{font-size:18px;font-weight:700;color:var(--p-navy)}
-.tacd-lad-title{font-size:18px;font-weight:700;color:var(--p-navy)}
 }
 @media (min-width:1200px){
 nav.nav{display:flex!important}
@@ -2514,16 +2494,8 @@ html body main#overview.wrap #sentiment.card .sent .fg6-score-main{color:#fff!im
 html body main#overview.wrap #sentiment.card .sent .sbox:last-child div{color:#c9d6e8!important}
 #sentiment a{color:var(--p-navy2)!important}
 
-/* fedwatch + ladder */
+/* fedwatch */
 .tacd-fed .hike{background:#c93b31}.tacd-fed .hold{background:#46586e}
-.tacd-lad-row{border-bottom:1px solid #1c2940}
-.tacd-lad-track{background:#1c2940}
-.tacd-lad-fill{background:#5b7ba6}
-.tacd-lad-row.res .tacd-lad-fill{background:#c97b6e}
-.tacd-lad-row.sup .tacd-lad-fill{background:#3f9e70}
-.tacd-lad-row.mid .tacd-lad-fill{background:var(--p-gold)}
-.tacd-lad-close-mark{background:#fff}
-.tacd-lad-row .val{color:#fff}
 
 /* market tables */
 .tacd-thead{color:#7e93b1;border-bottom:2px solid #3a4f6e}
@@ -2592,8 +2564,7 @@ html body main#overview.wrap article.bluf p{color:#c9d6e8!important}
 html body main#overview.wrap article.bluf p b{background:#1b2a42!important;color:#f0d98c!important}
 html body main#overview.wrap h2,html body main#overview.wrap h3,html body main#overview.wrap h4{color:#e6edf7!important}
 html body main#overview.wrap strong{color:#e6edf7}
-html body main#overview.wrap .tacd-fed-note,html body main#overview.wrap .tacd-lad-note,
-html body main#overview.wrap .tacd-heat-note,html body main#overview.wrap .muse-speed-note{color:var(--p-mut)!important}
+html body main#overview.wrap .tacd-fed-note,html body main#overview.wrap .tacd-heat-note,html body main#overview.wrap .muse-speed-note{color:var(--p-mut)!important}
 html body main#overview.wrap .earnings-company-name{color:#fff!important}
 html body main#overview.wrap .econ-name{color:#e6edf7!important}
 html body main#overview.wrap .econ-value{color:#dbe5f2!important}
@@ -2666,7 +2637,7 @@ html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
 .tacd-fed .seg-hike{background:#c93b31}
 }
 @media (min-width:1200px){
-.tacd-fed-meet,.tacd-lad-title{color:#fff}
+.tacd-fed-meet{color:#fff}
 }
 /* ---- dark surface completion (owner screenshot 2026-12-17 16:18):
    Fed FOMC/statement/press cards and every remaining light surface go
@@ -5039,38 +5010,8 @@ function buildInner(){
         R.appendChild(fc);
       }
     }
-    /* Key-level ladder parsed from #view (S&P 500); missing levels or a
-       non-numeric close (e.g. market holiday) skips the card. */
-    if(view){
-      var vt=view.textContent.replace(/\s+/g,' ');
-      var m=vt.match(/S&P 500：\s*第二支撐：([\d,]+\.\d+)｜第一支撐：([\d,]+\.\d+)｜(?:中樞|多空分水嶺)：([\d,]+\.\d+)｜第一壓力：([\d,]+\.\d+)｜第二壓力：([\d,]+\.\d+)/);
-      var spx=findRow('標普500指數');
-      var closeEl=spx?priceOf(spx):null;
-      var num=function(s){return parseFloat(String(s).replace(/,/g,''))};
-      if(m&&closeEl&&!isNaN(num(closeEl.textContent))){
-        var levels=[['第二壓力',m[5],'res'],['第一壓力',m[4],'res'],
-                    ['多空分水嶺',m[3],'mid'],['第一支撐',m[2],'sup'],
-                    ['第二支撐',m[1],'sup']];
-        var lo=num(m[1]),hi=num(m[5]),cv=num(closeEl.textContent);
-        if(hi>lo){
-          var mark=Math.max(0,Math.min(100,(cv-lo)/(hi-lo)*100)).toFixed(1);
-          var rows=levels.map(function(l){
-            var w=((num(l[1])-lo)/(hi-lo)*100).toFixed(1);
-            return '<div class="tacd-lad-row '+l[2]+'"><span class="lab">'+l[0]+
-              '</span><span class="tacd-lad-track"><span class="tacd-lad-fill" style="width:'+
-              w+'%"></span><span class="tacd-lad-close-mark" style="left:'+mark+
-              '%"></span></span><span class="val">'+l[1]+'</span></div>';}).join('');
-          var lc=el('article','card tacd-ladder',
-            '<div class="title">關鍵價位 · S&P 500</div>'+
-            '<div class="tacd-lad-head"><span class="tacd-lad-title">支撐／壓力階梯</span>'+
-            '<span class="tacd-lad-close">收盤 <b>'+closeEl.textContent.trim()+'</b></span></div>'+
-            rows+
-            '<p class="tacd-lad-note">直線為最新收盤位置；價位由原頁「今日關鍵價位」多空分水嶺公式計算，五大指數完整表見今日觀察重點區。</p>');
-          R.appendChild(lc);
-        }
-      }
-    }
-    dash.appendChild(L);dash.appendChild(R);
+    /* Key-level ladder card removed 2026-12-17 (user decision). */
+dash.appendChild(L);dash.appendChild(R);
     main.insertBefore(dash,main.firstChild);
     $$('main.wrap > section.grid').forEach(function(s){
       if(!s.textContent.trim())setStyle(s,'display','none');});
