@@ -184,8 +184,7 @@ def main():
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; date-global fallback is prohibited.")
     web_payload=load(web_bundle)
-    # Explicit Run-date mismatches are returned by normalize_minimal_bundle
-    # as bundle-level repair items; they must not bypass the shared repair queue.
+    # Run dates and Run identity are program-owned; the model submits only observations_min and fedwatch_min.
     from datetime import datetime, timezone, date
     captured=datetime.now(timezone.utc)
     state_path=run_dir/"run-state.json"
