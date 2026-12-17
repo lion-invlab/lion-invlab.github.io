@@ -2,7 +2,7 @@
 """Regression tests for the 2026-12-16 pipeline recovery repair.
 
 Covers the two real failures:
-- 2026-12-15: Stage 1 late, Stage 2 worker gone, failure never persisted.
+- 2026-12-16: Stage 1 late, Stage 2 worker gone, failure never persisted.
 - 2026-12-16: MOVE non-session enum alias rejected by exact-match validator.
 """
 import inspect
@@ -38,9 +38,9 @@ def move_row(**overrides):
         "observed_date_basis": "LATEST_NON_SESSION_QUOTE_AFTER_US_CLOSE",
         "observed_value": 92.5994, "observed_change": 5.44,
         "observed_value_field": "Price", "observed_change_field": "Change %",
-        "target_date": "2026-12-15", "observed_date": "2026-12-15",
-        "captured_at_utc": "2026-12-15T21:15:12Z",
-        "finished_at_utc": "2026-12-15T21:15:12Z",
+        "target_date": "2026-12-16", "observed_date": "2026-12-16",
+        "captured_at_utc": "2026-12-16T21:15:12Z",
+        "finished_at_utc": "2026-12-16T21:15:12Z",
     }
     row.update(overrides)
     return row
@@ -57,9 +57,9 @@ def make_run(root: Path, run_id="TAC-2026-12-16-49647276645",
     state = {
         "schema_version": "1.0", "state_version": 1, "run_id": run_id,
         "report_date": report_date, "production_date": report_date,
-        "trading_date": "2026-12-15", "main_commit_sha": "0" * 40,
+        "trading_date": "2026-12-16", "main_commit_sha": "0" * 40,
         "workflow_run_id": "49647276645",
-        "created_at": "2026-12-15T21:06:04Z", "updated_at": "2026-12-15T21:06:04Z",
+        "created_at": "2026-12-16T21:06:04Z", "updated_at": "2026-12-16T21:06:04Z",
         "current_stage": "STAGE_2", "last_passed_stage": "STAGE_1",
         "overall_status": "RUNNING",
         "stages": {name: {"status": defaults[name], "attempt": 0, "started_at": None,
@@ -138,8 +138,8 @@ class MoveEnumTests(unittest.TestCase):
         self.assertEqual(row["market_session_status_raw"], "NON_SESSION_AFTER_US_CLOSE")
 
     def test_in_session_capture_rejected_despite_label(self):
-        row = move_row(captured_at_utc="2026-12-15T18:00:00Z",
-                       finished_at_utc="2026-12-15T18:00:00Z")
+        row = move_row(captured_at_utc="2026-12-16T18:00:00Z",
+                       finished_at_utc="2026-12-16T18:00:00Z")
         self.assertFalse(is_move_after_hours_quote(row, "risk", "move"))
 
     def test_unknown_enum_not_normalized(self):
