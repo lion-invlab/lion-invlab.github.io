@@ -299,6 +299,18 @@ monday_absence_receipt = {
     **monday_absence_context,
 }
 monday_absence_data = json.loads((ROOT / "production/testdata/report-data-2026-11-23.json").read_text(encoding="utf-8"))
+# Absence mode must preserve a legitimately unavailable Stage 2 Fear & Greed
+# observation as 待確認, with the marker hidden rather than fabricated.
+monday_fg = monday_absence_data["risk"]["fear_greed"]
+monday_fg["value"] = None
+monday_fg["display"] = "待確認"
+monday_fg["change_display"] = "待確認"
+monday_fg["band"] = "待確認"
+monday_fg_source = monday_fg["source"]
+monday_fg_source["verification_status"] = "PENDING"
+monday_fg_source["note"] = "本次未取得可核實的當日讀值，保留待確認狀態。"
+for field in ("verified_at_tw", "source_score_value", "backup_source_score_value", "score_value"):
+    monday_fg_source.pop(field, None)
 monday_absence_data["run_id"] = monday_absence_run_id
 monday_absence_data["report_date"] = monday_absence_report_date
 monday_absence_data["trading_date"] = monday_absence_trading_date
