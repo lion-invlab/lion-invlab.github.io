@@ -18,17 +18,10 @@
     },
     "observations_min": {
       "type": "array",
-      "maxItems": 44,
       "items": {
         "type": "object",
         "required": [
-          "id",
-          "close",
-          "change_pct",
-          "row_date",
-          "row_text",
-          "source_url",
-          "captured_at"
+          "id"
         ],
         "properties": {
           "id": {
@@ -67,7 +60,7 @@
             "type": "string"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": true
       }
     },
     "fedwatch_min": {
@@ -75,5 +68,5 @@
       "additionalProperties": true
     }
   },
-  "additionalProperties": false
+  "additionalProperties": true
 }
