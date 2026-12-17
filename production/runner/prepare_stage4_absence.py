@@ -58,9 +58,9 @@ def prepare_stage4_absence(run_dir:Path, *, now:str|None=None)->dict:
     if not stage3_receipt.is_file():
         raise ValueError("Stage 4 absence fallback is missing the same-Run Stage 3 calendar receipt")
     absence_reason="Stage 4 editorial handoff was not submitted by the 06:45 Asia/Taipei deadline."
-    if prior_errors:
-        latest=prior_errors[-1]
-        absence_reason += f" 前次錯誤 {latest.get('error_code') or 'UNKNOWN'}：{latest.get('reason') or '未提供原因'}"
+    latest_error=next((item for item in reversed(prior_errors) if item.get("error_code")),None)
+    if latest_error:
+        absence_reason += f" 前次錯誤 {latest_error.get('error_code')}：{latest_error.get('reason') or '未提供原因'}"
     receipt={
         "schema_version":"1.0","status":"SKIPPED_DEADLINE",
         "run_id":context["run_id"],"report_date":context["report_date"],
