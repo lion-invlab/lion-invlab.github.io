@@ -174,7 +174,7 @@ class WatchdogTests(unittest.TestCase):
     def test_20261215_stage1_late_after_checkpoint_takeover_recovers_stage2(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_run(
-                Path(tmp), run_id="TAC-2026-12-15-48654773506",
+                Path(tmp), run_id="TAC-2026-12-15-00000000000",
                 report_date="2026-12-15", trading_date="2026-12-14",
                 stages={"STAGE_2": "SUBMITTED"},
                 files=("market-history-web-observations.json",),
