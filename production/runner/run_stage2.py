@@ -151,10 +151,8 @@ def main():
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; date-global fallback is prohibited.")
     web_payload=load(web_bundle)
-    if ("report_date" in web_payload and web_payload.get("report_date") != report_date) or (
-        "target_trading_date" in web_payload and web_payload.get("target_trading_date") != context.get("trading_date")
-    ):
-        raise SystemExit("Explicit observation date does not match this Run's task-stage2 dates")
+    # Explicit Run-date mismatches are returned by normalize_minimal_bundle
+    # as bundle-level repair items; they must not bypass the shared repair queue.
     from datetime import datetime, timezone, date
     captured=datetime.now(timezone.utc)
     state_path=run_dir/"run-state.json"
