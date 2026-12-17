@@ -7,7 +7,7 @@
 | `TAC_WORK_RULES.md` A1／行事曆更新政策 | 唯一 writer、04:35、週 JSON 唯一路徑、Stage 3 唯讀、從寬更新、EPS／Revenue 分開選源 → §2、§4 | 舊「單一 ChatGPT 手工早報」及禁止 Main Runner／Workflow 的條文，與 Main Pipeline 不符；PIT／raw archive／hash 作為一般共識更新 Gate，已由從寬政策取代。 |
 | `TAC_WORK_RULES.md` D／D2／D3 | 44 項組成、商品身分與交易日、主來源／備援、CNN 順序、FedWatch、休市判定、連結 → §3 | 不沿用停用 collector 作為正式報價源；不以搜尋摘要代替原始頁；不因可選 metadata 缺漏阻擋。 |
 | `TAC_WORK_RULES.md` E／新聞 | 原始發布時間、時區、原文連結、5 則焦點＋10 則熱門、避免重複 → §5 | 不以行情數字或儀表板冒充新聞；不為湊數杜撰。 |
-| `TAC_WORK_RULES.md` F／財報 | 台北報告日、05:25 截點、三分頁分類、EPS／Revenue、已公布卡及股價反應 → §4 | 不以來源網站日期或 UTC 日期直接決定台北分頁；不允許已公布卡空白。 |
+| `TAC_WORK_RULES.md` F／財報 | 台北報告日、05:25 截點、今日公布／即將公布／已公布三分頁、EPS／Revenue、已公布卡及股價反應 → §4 | 不以來源網站日期或 UTC 日期直接決定台北分頁；不允許已公布卡空白。 |
 | `TAC_WORK_RULES.md` G／總結 | 400 字內、昨日主因、先定性再給基調、避免重複行情 → §5 | 移除資料作業清單與逐項報價堆疊。 |
 | `production/MASTER_WR.md` §2–§4 | Run 日期錨點、六階段責任、44 項行情及截圖優先 → §1、§3、§7 | 移除舊版相互衝突的啟動時間／多份規則引用；不再要求模型手填 SHA、receipt、enum。 |
 | `production/MASTER_WR.md` §5–§6 | 行事曆財報、新聞、FedWatch、五層分析 → §2、§4、§5 | 移除重複的跨階段 SHA handoff Gate；必要識別及 hash 由程式生成。 |
@@ -32,3 +32,7 @@
 - 美股休市照常出刊並標示休市；Monday 版型與休市分開判斷：§3、§6。
 - 44 項及 CNN 官方連結：§3。
 - 「多空分水嶺」、盈餘健康度隱藏但保留 DOM 槽位、正式發布須使用者核准：§6。
+
+## Builder 階段待定的視覺矩陣前置查證
+
+已檢查 Main 的 `production/templates/monday-mother-template.html` 與 `weekday-mother-template.html`：兩份母版均有手機版 media queries，但未找到 `data-theme`、`theme-dark`、`dark-mode`、`prefers-color-scheme` 或 `data-bs-theme` 深色主題選擇器。故目前不能宣稱手機深色主題存在；Builder 階段定版矩陣時，只有在確認實際深色主題實作後才納入該維度。Monday 週一版型與美股休市仍是兩個獨立條件。
