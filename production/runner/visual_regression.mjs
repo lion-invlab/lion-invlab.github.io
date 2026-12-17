@@ -171,7 +171,8 @@ try {
     const a = await inspect(masterPage), b = await inspect(reportPage);
     snapshots[v.name] = { ...(snapshots[v.name] || {}), master: a, report: b };
     const summaryHeadingAudit = await reportPage.evaluate(() => {
-      const summary = document.querySelector("#overview .card.bluf > .title");
+      const summary = document.querySelector(".tacd-dash article.card.bluf > .title")
+        || document.querySelector("#overview .card.bluf > .title");
       const reference = document.querySelector("#sentiment > .title");
       if (!summary || !reference) return { valid: false, reason: "summary/sentiment section heading missing" };
       const summarySize = getComputedStyle(summary).fontSize;
@@ -186,7 +187,8 @@ try {
       const node = document.querySelector("#tac-special-focus-cpi");
       if (!node) return { exists: false };
       const rect = node.getBoundingClientRect();
-      const summary = document.querySelector("#overview > section.grid.two > article.card.bluf");
+      const summary = document.querySelector(".tacd-dash article.card.bluf")
+        || document.querySelector("#overview > section.grid.two > article.card.bluf");
       const summaryRect = summary?.getBoundingClientRect();
       const bg = getComputedStyle(node).backgroundImage;
       return { exists: true, width: Math.round(rect.width), right: Math.round(rect.right),
