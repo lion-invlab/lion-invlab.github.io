@@ -8,8 +8,13 @@ const outputPath = path.resolve(process.argv[3] || "production/runs/test-output/
 const editorialPath = path.resolve(process.argv[4] || "");
 if (!fs.existsSync(editorialPath)) throw new Error(`Stage 4 editorial source manifest not found: ${editorialPath}`);
 const editorial = JSON.parse(fs.readFileSync(editorialPath, "utf8"));
+const absenceMode = editorial.status === "SKIPPED_DEADLINE";
 const editorialFocus = editorial.focus_news;
-if (!Array.isArray(editorialFocus) || editorialFocus.length !== 5) {
+if (absenceMode) {
+  if (editorial.error_code !== "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" || !editorial.absence_reason) {
+    throw new Error("Stage 4 absence smoke requires the exact deadline error_code and reason");
+  }
+} else if (!Array.isArray(editorialFocus) || editorialFocus.length !== 5) {
   throw new Error("Stage 4 editorial source manifest must contain exactly five focus-news records");
 }
 if (!fs.existsSync(htmlPath)) throw new Error(`HTML review file not found: ${htmlPath}`);
@@ -206,62 +211,71 @@ try {
     await toggleDetails("details.sector-collapse")
   ];
 
-  const focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
-    nodes => nodes.map(a => a.href)
-  );
-  if (focusLinks.length !== 5) throw new Error(`expected 5 focus news links, got ${focusLinks.length}`);
-  if (!focusLinks.every(url => /^https:\/\//i.test(url) && !url.includes("undefined"))) {
-    throw new Error("focus news contains an invalid HTTPS source URL");
-  }
-  const allowedFocusSource = (url, record) => {
-    try {
-      const host = new URL(url).hostname.toLowerCase();
-      const source = String(record?.source || "").toLowerCase();
-      const primary = host === "hk.investing.com" || host === "www.investing.com"
-        || host === "cnyes.com" || host.endsWith(".cnyes.com")
-        || host === "reuters.com" || host.endsWith(".reuters.com")
-        || host === "apnews.com" || host.endsWith(".apnews.com");
-      const officialChina = (host === "gov.cn" || host.endsWith(".gov.cn"))
-        && source.includes("中國政府網");
-      const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
-        && source.includes("statistics canada");
-      const officialUsLabor = ((host === "bls.gov" || host.endsWith(".bls.gov"))
-        && (source.includes("bureau of labor statistics") || source.includes("bls")))
-        || ((host === "dol.gov" || host.endsWith(".dol.gov"))
-          && source.includes("u.s. department of labor"));
-      const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
-        && source.includes("institute for supply management");
-      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");
-      const reutersSyndication = source.includes("reuters") && (
-        ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
-        || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
-          && source.includes("marketscreener"))
-        || ((host === "fidelity.com" || host.endsWith(".fidelity.com"))
-          && source.includes("fidelity"))
+  if (absenceMode) {
+    if (!(await page.locator("#news-scan").isHidden())) {
+      throw new Error("Stage 4 absence mode must hide the entire news-scan section");
+    }
+    if (!(await page.locator(".top-warning .editorial-absence-banner").isVisible())) {
+      throw new Error("Stage 4 absence mode must show the prominent top warning");
+    }
+  } else {
+      const focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
+        nodes => nodes.map(a => a.href)
       );
-      const focusTaiwanCna = (host === "focustaiwan.tw" || host.endsWith(".focustaiwan.tw"))
-        && source.includes("focus taiwan") && source.includes("中央社");
-      const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
-        && source === "marketwatch";
-      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
-        || focusTaiwanCna || marketWatchOriginal;
-    } catch { return false; }
-  };
-  if (!focusLinks.every((url, index) =>
-    url === editorialFocus[index]?.url && allowedFocusSource(url, editorialFocus[index]))) {
-    throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
-  }
-
-  const headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
-    nodes => nodes.map(a => a.href)
-  );
-  if (headlineLinks.length !== 10) throw new Error(`expected 10 market headline links, got ${headlineLinks.length}`);
-  if (!headlineLinks[9].startsWith("https://") || headlineLinks[9].includes("undefined")) {
-    throw new Error("last market headline has an invalid source URL");
+      if (focusLinks.length !== 5) throw new Error(`expected 5 focus news links, got ${focusLinks.length}`);
+      if (!focusLinks.every(url => /^https:\/\//i.test(url) && !url.includes("undefined"))) {
+        throw new Error("focus news contains an invalid HTTPS source URL");
+      }
+      const allowedFocusSource = (url, record) => {
+        try {
+          const host = new URL(url).hostname.toLowerCase();
+          const source = String(record?.source || "").toLowerCase();
+          const primary = host === "hk.investing.com" || host === "www.investing.com"
+            || host === "cnyes.com" || host.endsWith(".cnyes.com")
+            || host === "reuters.com" || host.endsWith(".reuters.com")
+            || host === "apnews.com" || host.endsWith(".apnews.com");
+          const officialChina = (host === "gov.cn" || host.endsWith(".gov.cn"))
+            && source.includes("中國政府網");
+          const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
+            && source.includes("statistics canada");
+          const officialUsLabor = ((host === "bls.gov" || host.endsWith(".bls.gov"))
+            && (source.includes("bureau of labor statistics") || source.includes("bls")))
+            || ((host === "dol.gov" || host.endsWith(".dol.gov"))
+              && source.includes("u.s. department of labor"));
+          const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
+            && source.includes("institute for supply management");
+          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");
+          const reutersSyndication = source.includes("reuters") && (
+            ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
+            || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
+              && source.includes("marketscreener"))
+            || ((host === "fidelity.com" || host.endsWith(".fidelity.com"))
+              && source.includes("fidelity"))
+          );
+          const focusTaiwanCna = (host === "focustaiwan.tw" || host.endsWith(".focustaiwan.tw"))
+            && source.includes("focus taiwan") && source.includes("中央社");
+          const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
+            && source === "marketwatch";
+          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+            || focusTaiwanCna || marketWatchOriginal;
+        } catch { return false; }
+      };
+      if (!focusLinks.every((url, index) =>
+        url === editorialFocus[index]?.url && allowedFocusSource(url, editorialFocus[index]))) {
+        throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
+      }
+    
+      const headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
+        nodes => nodes.map(a => a.href)
+      );
+      if (headlineLinks.length !== 10) throw new Error(`expected 10 market headline links, got ${headlineLinks.length}`);
+      if (!headlineLinks[9].startsWith("https://") || headlineLinks[9].includes("undefined")) {
+        throw new Error("last market headline has an invalid source URL");
+      }
   }
 
   const investingLinks = await page.locator('a[href^="https://hk.investing.com/"], a[href^="https://www.investing.com/"]').count();
