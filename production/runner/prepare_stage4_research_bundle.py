@@ -66,41 +66,42 @@ def _project_events(doc, fields, limit):
             for item in values[:limit] if isinstance(item,dict)]
 
 def _candidate_news(data, run_dir):
-    source=read_optional(run_dir/"stage4-news-candidates.json",{})
-    raw=source.get("items",[]) if isinstance(source,dict) else []
-    if not raw: raw=(data.get("focus_news") or [])+(data.get("headlines") or [])
-    if not raw:
-        for filename in ("calendar.json","earnings.json"):
-            doc=read_optional(run_dir/filename,{})
-            for event in doc.get("events",[]) if isinstance(doc,dict) else []:
-                if not isinstance(event,dict): continue
-                title=event.get("name") or event.get("company")
-                link=event.get("source_url") or (event.get("source") or {}).get("url")
-                source=event.get("source_name") or (event.get("source") or {}).get("name")
-                published=event.get("event_date") or event.get("date")
-                if title and link and source and published:
-                    raw.append({"id":event.get("id"),"title":title,"source":source,"date":published,"link":link})
-    result=[]; seen=set()
-    for item in raw:
-        if not isinstance(item,dict): continue
-        title=_compact(item.get("title") or item.get("headline"),180)
+    source_doc=read_optional(run_dir/"stage4-news-candidates.json",{})
+    raw=list(source_doc.get("items",[])) if isinstance(source_doc,dict) else []
+    raw+=(data.get("focus_news") or [])+(data.get("headlines") or [])
+    result=[]; seen_ids=set(); seen_links=set(); seen_titles=set()
+    def add(item, prefix=""):
+        if not isinstance(item,dict) or len(result)>=30: return
+        title=_compact(item.get("title") or item.get("headline") or item.get("name") or item.get("company"),180)
         link=str(item.get("url") or item.get("link") or item.get("source_url") or "").strip()
         publisher=_compact(item.get("source") or item.get("source_name") or item.get("publisher"),70)
-        published=_compact(item.get("published_at") or item.get("date") or item.get("published_date"),40)
-        if not title or not publisher or not published or not link.startswith("https://"): continue
+        if not publisher and link.startswith("https://"): publisher=link.split("/")[2]
+        published=_compact(item.get("published_at") or item.get("date") or item.get("published_date") or item.get("event_date"),40)
+        if not title or not publisher or not published or not link.startswith("https://"): return
+        canonical_link=link.split("#",1)[0].split("?",1)[0].rstrip("/").casefold()
+        canonical_title=" ".join(str(title).casefold().split())
+        if canonical_link in seen_links or canonical_title in seen_titles: return
         ident=str(item.get("id") or hashlib.sha256((title+"|"+link).encode()).hexdigest()[:12])
-        if ident in seen: continue
-        seen.add(ident); result.append({"id":ident,"title":title,"source":publisher,"date":published,"link":link})
-        if len(result)>=30: break
+        if prefix and not item.get("id"): ident=prefix+ident
+        if ident in seen_ids: return
+        seen_ids.add(ident); seen_links.add(canonical_link); seen_titles.add(canonical_title)
+        result.append({"id":ident,"title":title,"source":publisher,"date":published,"link":link})
+    for item in raw: add(item)
+    if len(result)<25:
+        for filename,prefix in (("calendar.json","cal-"),("earnings.json","earn-")):
+            doc=read_optional(run_dir/filename,{})
+            for event in doc.get("events",[]) if isinstance(doc,dict) else []:
+                add(event,prefix)
+                if len(result)>=30: break
+            if len(result)>=30: break
     def priority(item):
-        source=str(item.get("source") or "").casefold()
-        link=str(item.get("link") or "").casefold()
+        source=str(item.get("source") or "").casefold(); link=str(item.get("link") or "").casefold()
         if "鉅亨" in source or "cnyes.com" in link: return 0
         if "investing.com" in source or "investing.com" in link: return 1
         if "reuters" in source or "reuters.com" in link or "ap " in source or "apnews.com" in link: return 2
         return 3
     result.sort(key=priority)
-    return result[:15]
+    return result[:25]
 
 def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     context=read_json(run_dir/"run-context.json"); data=read_json(run_dir/"report-data.json")
@@ -110,7 +111,7 @@ def build_bundle(run_dir:Path,root:Path=ROOT)->dict:
     if data.get("report_date")!=context["report_date"] or data.get("trading_date")!=context["trading_date"]:
         raise ValueError("Run dates do not match the working report data")
     rows,unresolved=market_rows(data); compact_rows=[]
-    keep=("group","name","display","change_display","verification_status","data_date","source_name","source_url")
+    keep=("group","name","display","change_display","verification_status","data_date","source_name")
     for row in rows: compact_rows.append({k:_compact(row.get(k),180) for k in keep if row.get(k) is not None})
     counts={}
     for row in compact_rows:
