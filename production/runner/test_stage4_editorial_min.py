@@ -1,0 +1,51 @@
+import unittest
+from run_stage4 import validate_editorial_min
+
+class Stage4EditorialMinRepairTests(unittest.TestCase):
+    def setUp(self):
+        self.bundle={"candidate_news":[
+            {"id":"n1","title":"T1","source":"Cnyes","date":"2026-12-17","link":"https://www.cnyes.com/news/1"},
+            {"id":"n2","title":"T2","source":"Investing.com","date":"2026-12-17","link":"https://www.investing.com/news/2"},
+            {"id":"n3","title":"T3","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/world/3"},
+            {"id":"n4","title":"T4","source":"AP","date":"2026-12-17","link":"https://apnews.com/article/4"},
+            {"id":"n5","title":"T5","source":"Reuters","date":"2026-12-17","link":"https://www.reuters.com/markets/5"},
+            {"id":"bad-domain","title":"Bad","source":"Unknown","date":"2026-12-17","link":"https://example.com/news"}
+        ],"earnings":{"current_week":[{"id":"e1"}],"previous_week":[]}}
+        self.valid={"summary":"  昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。  ",
+          "quick_read":[" 一句一 ","一句二","一句三","一句四","一句五"],
+          "key_points":[{"event":f"事件{i}","inference":f"推論{i}","response":f"應對{i}"} for i in range(5)],
+          "news_selection":{"focus_news":["n1","n2","n3","n4","n5"],"headlines":[]},
+          "earnings_judgment":[{"id":"e1","judgment":"實際值待確認"}]}
+    def test_three_round_fixture_reproduces_1217_four_rejection_classes(self):
+        round1=dict(self.valid)
+        round1["political_scan"]={"findings":[{"source_url":"model supplied binding"}]}
+        round1["key_points"]=round1["key_points"][:4]
+        round1["summary_title"]="模型自填鎖定標題"
+        round1["news_selection"]={"focus_news":["n1","bad-domain"],"headlines":[]}
+        _,errors1=validate_editorial_min(round1,self.bundle)
+        ids={x["item_id"] for x in errors1}
+        self.assertIn("political_scan",ids)
+        self.assertIn("core_observation",ids)
+        self.assertIn("summary_title",ids)
+        self.assertIn("bad-domain",ids)
+        round2=dict(self.valid)
+        round2["news_selection"]={"focus_news":["n1","bad-domain"],"headlines":[]}
+        _,errors2=validate_editorial_min(round2,self.bundle)
+        self.assertEqual({x["item_id"] for x in errors2},{"bad-domain"})
+        round3,errors3=validate_editorial_min(self.valid,self.bundle)
+        self.assertEqual(errors3,[])
+        self.assertEqual(round3["summary"],"昨日市場窄幅反彈，主因為科技股回補；基調審慎，等待市場廣度確認。")
+        self.assertEqual(round3["quick_read"][0],"一句一")
+        self.assertEqual(len(round3["key_points"]),5)
+    def test_unknown_candidate_id_is_item_level_fact_error(self):
+        payload=dict(self.valid)
+        payload["news_selection"]={"focus_news":["missing-id"],"headlines":[]}
+        _,errors=validate_editorial_min(payload,self.bundle)
+        self.assertEqual([e["item_id"] for e in errors],["missing-id"])
+    def test_strict_nested_additional_properties_and_format_normalization(self):
+        payload=dict(self.valid)
+        payload["key_points"]=[dict(x,legacy_enum="x") if i==0 else x for i,x in enumerate(payload["key_points"])]
+        _,errors=validate_editorial_min(payload,self.bundle)
+        self.assertTrue(any(e["item_id"]=="key_points[0]" for e in errors))
+
+if __name__=="__main__": unittest.main(verbosity=2)

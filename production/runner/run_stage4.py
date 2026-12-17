@@ -22,6 +22,96 @@ def market_snapshot_digest(data:dict)->str:
     groups={k:data.get(k) for k in ("global_markets","sectors","sector_sources","bonds","fx","energy","metals","risk","fedwatch")}
     return sha_bytes(json.dumps(groups,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode())
 
+def validate_editorial_min(payload:dict,bundle:dict)->tuple[dict,list[dict]]:
+    """Strict editorial-min validation; formatting is normalized before factual checks."""
+    from urllib.parse import urlparse
+    errors=[]
+    allowed={"summary","quick_read","key_points","news_selection","earnings_judgment"}
+    if not isinstance(payload,dict):
+        return {},[{"item_id":"root","errors":["editorial-min must be an object"]}]
+    for key in sorted(set(payload)-allowed):
+        errors.append({"item_id":key,"errors":["unexpected legacy field; additionalProperties=false"]})
+    for key in sorted(allowed-set(payload)):
+        errors.append({"item_id":key,"errors":["required field is missing"]})
+    clean=lambda x:" ".join(x.split()) if isinstance(x,str) else x
+    out={}
+    summary=clean(payload.get("summary"))
+    if not isinstance(summary,str) or not summary:
+        errors.append({"item_id":"summary","errors":["summary must be non-empty text"]})
+    elif len(summary)>400:
+        errors.append({"item_id":"summary","errors":["summary exceeds 400 characters"]})
+    else: out["summary"]=summary
+    quick=payload.get("quick_read")
+    if not isinstance(quick,list) or len(quick)!=5:
+        errors.append({"item_id":"quick_read","errors":["exactly five sentences required"]})
+    else:
+        q=[clean(x) for x in quick]
+        for i,x in enumerate(q):
+            if not isinstance(x,str) or not x: errors.append({"item_id":f"quick_read[{i}]","errors":["empty or non-string sentence"]})
+        if all(isinstance(x,str) and x for x in q): out["quick_read"]=q
+    points=payload.get("key_points")
+    if not isinstance(points,list) or len(points)!=5:
+        errors.append({"item_id":"core_observation","errors":["exactly five event/inference/response points required"]})
+    else:
+        p=[]
+        for i,item in enumerate(points):
+            if not isinstance(item,dict):
+                errors.append({"item_id":f"key_points[{i}]","errors":["point must be an object"]}); continue
+            extra=set(item)-{"event","inference","response"}
+            missing={"event","inference","response"}-set(item)
+            if extra: errors.append({"item_id":f"key_points[{i}]","errors":["unexpected fields: "+", ".join(sorted(extra))]})
+            if missing: errors.append({"item_id":f"key_points[{i}]","errors":["missing fields: "+", ".join(sorted(missing))]})
+            row={k:clean(item.get(k)) for k in ("event","inference","response")}
+            for k,v in row.items():
+                if not isinstance(v,str) or not v: errors.append({"item_id":f"key_points[{i}].{k}","errors":["required text is empty"]})
+            p.append(row)
+        if len(p)==5 and all(all(isinstance(v,str) and v for v in x.values()) for x in p): out["key_points"]=p
+    candidates={str(x.get("id")):x for x in bundle.get("candidate_news",[]) if isinstance(x,dict) and x.get("id")}
+    news=payload.get("news_selection")
+    if not isinstance(news,dict):
+        errors.append({"item_id":"news_selection","errors":["must be an object"]})
+    else:
+        extra=set(news)-{"focus_news","headlines"}
+        if extra: errors.append({"item_id":"news_selection","errors":["only focus_news and headlines ID lists are allowed"]})
+        selected={}
+        for group in ("focus_news","headlines"):
+            ids=news.get(group)
+            if not isinstance(ids,list):
+                errors.append({"item_id":group,"errors":["must be a list of candidate IDs"]}); continue
+            vals=[clean(x) for x in ids]
+            if len(set(vals))!=len(vals): errors.append({"item_id":group,"errors":["duplicate candidate ID"]})
+            for ident in vals:
+                candidate=candidates.get(ident)
+                if candidate is None:
+                    errors.append({"item_id":str(ident),"errors":[f"{group} ID is not in the frozen candidate list"]}); continue
+                link=str(candidate.get("link") or "")
+                host=(urlparse(link).hostname or "").lower()
+                approved=("cnyes.com","investing.com","reuters.com","apnews.com")
+                if not link.startswith("https://") or not any(host==d or host.endswith("."+d) for d in approved):
+                    errors.append({"item_id":str(ident),"errors":["candidate link domain is outside the approved news-source domain set"]})
+            selected[group]=[x for x in vals if isinstance(x,str) and x in candidates]
+        overlap=set(selected.get("focus_news",[])) & set(selected.get("headlines",[]))
+        if overlap: errors.append({"item_id":"news_selection","errors":["same event selected in both sections: "+", ".join(sorted(overlap))]})
+        out["news_selection"]=selected
+    earnings_rows=bundle.get("earnings",{}).get("current_week",[])+bundle.get("earnings",{}).get("previous_week",[])
+    earnings_ids={str(x.get("id")) for x in earnings_rows if isinstance(x,dict) and x.get("id")}
+    judgments=payload.get("earnings_judgment")
+    if not isinstance(judgments,list): errors.append({"item_id":"earnings_judgment","errors":["must be a list"]})
+    else:
+        rows=[]; seen=set()
+        for i,item in enumerate(judgments):
+            if not isinstance(item,dict):
+                errors.append({"item_id":f"earnings_judgment[{i}]","errors":["item must be an object"]}); continue
+            if set(item)-{"id","judgment"}: errors.append({"item_id":f"earnings_judgment[{i}]","errors":["unexpected fields; only id and judgment are allowed"]})
+            ident=clean(item.get("id")); judgment=clean(item.get("judgment"))
+            if ident not in earnings_ids: errors.append({"item_id":str(ident),"errors":["earnings ID is not in the frozen earnings list"]})
+            if not isinstance(judgment,str) or not judgment: errors.append({"item_id":str(ident),"errors":["judgment is empty"]})
+            if ident in seen: errors.append({"item_id":str(ident),"errors":["duplicate earnings ID"]})
+            seen.add(ident)
+            if ident in earnings_ids and isinstance(judgment,str) and judgment: rows.append({"id":ident,"judgment":judgment})
+        out["earnings_judgment"]=rows
+    return out,errors
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--run-dir",required=True)
