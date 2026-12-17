@@ -2014,7 +2014,7 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
         or verified + pending + closed != 44
     ):
         raise ValueError("market source verification counts do not reconcile")
-    expected_status = "DELIVERED_WITH_NOTES" if pending else "PASS"
+    expected_status = "DELIVERED_WITH_NOTES" if pending or int(source_manifest.get("observation_hash_missing_count", 0) or 0) > 0 else "PASS"
     # Accept legacy manifests for historical Runs, but normalize all new output.
     if source_manifest.get("status") not in {expected_status, "PARTIAL", "PENDING"}:
         raise ValueError("market source verification status does not match row counts")
