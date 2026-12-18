@@ -3,7 +3,7 @@ from pathlib import Path
 from stage4_absence import apply_stage4_absence_payload
 from prepare_stage4_absence import prepare_stage4_absence
 from run_state import initial_run_state, transition_state
-from run_stage5 import validate_stage4_absence_sentiment, absence_region_market_comment
+from run_stage5 import validate_stage4_absence_sentiment, absence_region_market_comment, determine_stage5_status
 
 CONTEXT={"run_id":"TAC-2026-12-18-TEST","report_date":"2026-12-18","trading_date":"2026-12-17"}
 RECEIPT={"status":"SKIPPED_DEADLINE","error_code":"DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT",
@@ -11,6 +11,18 @@ RECEIPT={"status":"SKIPPED_DEADLINE","error_code":"DELIVERY_DEADLINE_EXCEEDED_ST
  "declared_at_taipei":"2026-12-18T06:45:00+08:00",**CONTEXT}
 
 class Stage4AbsenceStage5CompatibilityTests(unittest.TestCase):
+    def test_absent_stage4_can_never_be_promoted_to_plain_pass(self):
+        stage2 = {"status": "PASS", "pending_rows": []}
+        fixture = {"pending_items": []}
+        self.assertEqual(
+            determine_stage5_status(stage2, fixture, stage4_absent=True),
+            "DELIVERED_WITH_NOTES",
+        )
+        self.assertEqual(
+            determine_stage5_status(stage2, fixture, stage4_absent=False),
+            "PASS",
+        )
+
     def test_absence_sentiment_needs_marker_and_receipt_metadata_not_error_code_in_prose(self):
         result = validate_stage4_absence_sentiment(
             "本日分析缺席，僅行情與行事曆。本日市場情緒分析缺席。",
