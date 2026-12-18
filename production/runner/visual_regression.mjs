@@ -136,43 +136,84 @@ try {
       const invalid = [];
       const measured = rows.map((row, index) => {
         const children = [...row.children];
-        if (children.length !== 3 || !children[0].matches("b") ||
-            !children[1].classList.contains("r") || !children[2].classList.contains("r")) {
-          invalid.push(`row ${index + 1}: expected label, price and change as three direct children`);
-          return { index, child_count: children.length };
+        const labelNode = children[0];
+        const sparkNode = row.querySelector(":scope > .spark");
+        const priceNode = row.querySelector(":scope > span.r:not(.pct-box)");
+        const changeNode = row.querySelector(":scope > span.r.pct-box");
+        const expected = sparkNode
+          ? [labelNode, sparkNode, priceNode, changeNode]
+          : [labelNode, priceNode, changeNode];
+        if (children.length !== expected.length || !labelNode?.matches("b")
+            || expected.some((node, position) => !node || children[position] !== node)) {
+          invalid.push(`row ${index + 1}: expected label, optional sparkline, close and change as ordered direct children`);
+          return { index, child_count: children.length, has_sparkline: !!sparkNode };
         }
         const box = node => {
           const r = node.getBoundingClientRect();
           return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
         };
-        const rowBox = box(row), label = box(children[0]), price = box(children[1]), change = box(children[2]);
-        if (!(rowBox.width > 0 && label.width > 0 && price.width > 0 && change.width > 0)) invalid.push(`row ${index + 1}: zero-sized child`);
-        // Energy quote alignment is measured by actual grid geometry.
-        const centerY = box => (box.top + box.bottom) / 2;
-        if (label.left < rowBox.left - 1 || price.left < rowBox.left - 1
-            || change.left < rowBox.left - 1 || price.right > rowBox.right + 1
-            || change.right > rowBox.right + 1) invalid.push(`row ${index + 1}: quote child exceeds row bounds`);
+        const rowBox = box(row), label = box(labelNode), spark = sparkNode ? box(sparkNode) : null;
+        const price = box(priceNode), change = box(changeNode);
+        if (!(rowBox.width > 0 && label.width > 0 && price.width > 0 && change.width > 0)
+            || (sparkNode && !(spark.width > 0 && spark.height > 0))) {
+          invalid.push(`row ${index + 1}: zero-sized quote or sparkline child`);
+        }
+        if (label.left < rowBox.left - 1 || label.right > rowBox.right + 1
+            || price.left < rowBox.left - 1 || price.right > rowBox.right + 1
+            || change.left < rowBox.left - 1 || change.right > rowBox.right + 1
+            || (spark && (spark.left < rowBox.left - 1 || spark.right > rowBox.right + 1))) {
+          invalid.push(`row ${index + 1}: quote child exceeds row bounds`);
+        }
+        const centerY = value => (value.top + value.bottom) / 2;
+        const stackedCenter = (centerY(price) + centerY(change)) / 2;
         if (innerWidth >= 1200) {
-          // MUSE desktop uses four horizontal columns: name / optional sparkline / close / change.
-          if (label.right > price.left + 1 || price.right > change.left + 1) invalid.push(`row ${index + 1}: desktop label/price/change overlap`);
-          if (Math.abs(centerY(label) - centerY(price)) > 3 || Math.abs(centerY(price) - centerY(change)) > 3) invalid.push(`row ${index + 1}: desktop quote columns are vertically misaligned`);
+          // Desktop: label / optional sparkline / close / change occupy stable columns.
+          if (label.right > (spark ? spark.left : price.left) + 1
+              || (spark && spark.right > price.left + 1)
+              || price.right > change.left + 1) {
+            invalid.push(`row ${index + 1}: desktop label/spark/price/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(price)) > 3
+              || Math.abs(centerY(price) - centerY(change)) > 3
+              || (spark && Math.abs(centerY(spark) - centerY(price)) > 3)) {
+            invalid.push(`row ${index + 1}: desktop quote columns are vertically misaligned`);
+          }
         } else {
-          // Tablet/mobile keep the mother row shell: name spans two rows, with
-          // close above the outlined change capsule in the right-hand column.
-          if (label.right > price.left + 1 || label.right > change.left + 1) invalid.push(`row ${index + 1}: label overlaps the stacked quote column`);
+          // Tablet/mobile: label and optional sparkline span two rows; close/change stack at right.
+          if (label.right > (spark ? spark.left : price.left) + 1
+              || (spark && spark.right > price.left + 1)) {
+            invalid.push(`row ${index + 1}: label/spark overlaps the stacked quote column`);
+          }
           if (price.bottom > change.top + 1) invalid.push(`row ${index + 1}: stacked close/change values overlap vertically`);
           if (Math.abs(price.right - change.right) > 2) invalid.push(`row ${index + 1}: stacked close/change right edges are misaligned`);
-          if (Math.abs(centerY(label) - (centerY(price) + centerY(change)) / 2) > 4) invalid.push(`row ${index + 1}: label is not vertically centered beside the stacked quote values`);
+          if (Math.abs(centerY(label) - stackedCenter) > 4
+              || (spark && Math.abs(centerY(spark) - stackedCenter) > 4)) {
+            invalid.push(`row ${index + 1}: label/spark is not vertically centered beside stacked quote values`);
+          }
         }
-        return { index, text:row.innerText, row:rowBox, label, price, change };
+        return { index, text:row.innerText, row:rowBox, label, spark, price, change };
       });
+      if (innerWidth >= 1200 && measured.length > 1 && measured.every(row => row.price && row.change)) {
+        const priceLeft = measured[0].price.left, changeLeft = measured[0].change.left;
+        measured.forEach((row, index) => {
+          if (Math.abs(row.price.left - priceLeft) > 2) invalid.push(`row ${index + 1}: desktop close column does not align across sparkline/no-sparkline rows`);
+          if (Math.abs(row.change.left - changeLeft) > 2) invalid.push(`row ${index + 1}: desktop change column does not align across rows`);
+        });
+      }
       const gridDisplay = rows.map(row => getComputedStyle(row).display);
       if (!card) invalid.push("energy card missing");
       if (rows.length !== 2) invalid.push(`expected exactly WTI and Brent rows, found ${rows.length}`);
       if (gridDisplay.some(value => value !== "grid")) invalid.push(`energy quote rows are not CSS grid: ${gridDisplay.join(",")}`);
       const text = card?.innerText || "";
       if (!text.includes("WTI 原油期貨") || !text.includes("Brent 原油期貨")) invalid.push("WTI/Brent labels missing");
-      return { visible:!!card && card.getBoundingClientRect().width > 0, rows:measured, grid_display:gridDisplay, invalid, text };
+      return {
+        visible:!!card && card.getBoundingClientRect().width > 0,
+        rows:measured,
+        grid_display:gridDisplay,
+        sparkline_rows:measured.filter(row => row.spark).length,
+        invalid,
+        text
+      };
     });
     snapshots[v.name] = snapshots[v.name] || {};
     snapshots[v.name].energy_tab = energyAudit;
