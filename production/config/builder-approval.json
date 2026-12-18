@@ -6,9 +6,12 @@
   "source_sim_builder_blob_sha": "6bf6eb2f5ae29774addf696c541c5b806953c7a3",
   "mother_manifest_path": "production/config/mother-template-manifest.json",
   "validation_evidence": {
-    "status": "PENDING_MERGE_CI",
+    "status": "PASS_MAIN_CI",
     "approved_builder_blob_sha": "329a825ebd4ed0ae37df70310baa157b09080a59",
-    "note": "Owner authorized updating this approval record to the exact Builder blob in the PR #453 merge candidate on 2026-12-18. Approval is limited to the five-day shadow run after merge CI passes; Stage 5 QA remains mandatory. This does not authorize homepage publication, replacement of Muse's preview, schedule changes, or any other Builder blob."
+    "workflow_run_id": 50195844290,
+    "head_sha": "3e94a810ae137a1bcca608c4497c149f3c478ca6",
+    "url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/50195844290",
+    "note": "Main-native production validation passed on the PR #453 merge commit for this exact Builder blob. Includes 144 deterministic tests, 80 Stage 5/Builder/absence/handoff tests, isolated candidate Builder checks, mother DOM contract checks, six-viewport Monday/weekday visual regression, and interaction smoke tests. This is code/fixture validation only; five-day shadow runtime QA remains mandatory. Chart3 preview QA is tracked separately and is not included in this pass."
   },
   "approved_by_owner": true,
   "approved_at": "2026-12-18",
