@@ -295,11 +295,23 @@ try {
         }
         return { index, text:row.innerText, row:rowBox, rank, label, spark, change };
       });
-      if (measured.length > 1 && measured.every(row => row.change)) {
-        const changeRight = measured[0].change.right;
-        measured.forEach((row, index) => {
-          if (Math.abs(row.change.right - changeRight) > 2) invalid.push(`row ${index + 1}: sector change boxes do not share a right edge`);
+      if (measured.length > 1 && measured.every(row => row.change && row.row)) {
+        // Desktop sector ETFs are intentionally rendered in two columns.
+        // Compare change-box alignment within each visual column, not across columns.
+        const columns = new Map();
+        measured.forEach(row => {
+          const columnKey = Math.round(row.row.left / 4) * 4;
+          if (!columns.has(columnKey)) columns.set(columnKey, []);
+          columns.get(columnKey).push(row);
         });
+        for (const columnRows of columns.values()) {
+          const changeRight = columnRows[0].change.right;
+          columnRows.forEach(row => {
+            if (Math.abs(row.change.right - changeRight) > 2) {
+              invalid.push("sector change boxes do not share a right edge within their column");
+            }
+          });
+        }
       }
       const gridDisplay = rows.map(row => getComputedStyle(row).display);
       if (!panel || !details?.open || panel.getBoundingClientRect().width <= 0) invalid.push("sector panel/details not visible");
