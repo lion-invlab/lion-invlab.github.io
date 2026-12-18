@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "state_version": 1,
+  "state_version": 2,
   "run_id": "TAC-2026-12-21-50388768388",
   "report_date": "2026-12-21",
   "production_date": "2026-12-19",
@@ -8,10 +8,10 @@
   "main_commit_sha": "2cf5d952423af445a599775cbdf7d0fdb5fbacd5",
   "workflow_run_id": "50388768388",
   "created_at": "2026-12-18T21:09:02.979146Z",
-  "updated_at": "2026-12-18T21:09:02.979146Z",
+  "updated_at": "2026-12-18T22:25:30.107337Z",
   "current_stage": "STAGE_2",
   "last_passed_stage": "STAGE_1",
-  "overall_status": "RUNNING",
+  "overall_status": "FAILED",
   "stages": {
     "STAGE_1": {
       "status": "PASS",
@@ -28,16 +28,25 @@
       "lease_expires_at": null
     },
     "STAGE_2": {
-      "status": "READY",
+      "status": "FAILED",
       "attempt": 0,
       "started_at": null,
-      "completed_at": null,
+      "completed_at": "2026-12-18T22:25:30.107337Z",
       "input_sha256": null,
       "output_sha256": null,
       "receipt_path": null,
-      "error_code": null,
-      "reason": null,
-      "attempt_history": [],
+      "error_code": "WORKFLOW_JOB_FAILED_stage2-and-stage3_50388768388",
+      "reason": "Workflow job failed: WORKFLOW_JOB_FAILED_stage2-and-stage3_50388768388",
+      "attempt_history": [
+        {
+          "attempt": 0,
+          "at": "2026-12-18T22:25:30.107337Z",
+          "from_status": "READY",
+          "to_status": "FAILED",
+          "error_code": "WORKFLOW_JOB_FAILED_stage2-and-stage3_50388768388",
+          "reason": "Workflow job failed: WORKFLOW_JOB_FAILED_stage2-and-stage3_50388768388"
+        }
+      ],
       "lease_owner": null,
       "lease_expires_at": null
     },
