@@ -144,6 +144,36 @@ def main():
                 dynamic.clear()
             for dynamic in right_compare.select(".muse-speed"):
                 dynamic.decompose()
+        if selector == "#sp500-earnings-health":
+            # MUSE hides this mother-owned slot when no fresh FactSet snapshot exists.
+            # Permit only the exact display:none addition, while proving the original
+            # style, DOM skeleton and every navigation anchor remain reserved.
+            hidden_state = right.get("data-earnings-health-state") == "hidden-no-data"
+            if hidden_state:
+                if not right.has_attr("hidden"):
+                    raise ValueError("earnings-health hidden-no-data state requires the hidden attribute")
+                base_style = str(left.get("style") or "").strip().rstrip(";")
+                expected_style = (base_style + ";" if base_style else "") + "display:none"
+                if str(right.get("style") or "").strip().rstrip(";") != expected_style:
+                    raise ValueError("earnings-health hidden state may only append display:none to the mother style")
+                mother_links = mother.select('a[href="#sp500-earnings-health"]')
+                report_links = report.select('a[href="#sp500-earnings-health"]')
+                if len(mother_links) != len(report_links):
+                    raise ValueError("earnings-health navigation anchor inventory changed")
+                for source_link, report_link in zip(mother_links, report_links):
+                    link_base = str(source_link.get("style") or "").strip().rstrip(";")
+                    link_expected = (link_base + ";" if link_base else "") + "display:none"
+                    if (not report_link.has_attr("hidden")
+                            or report_link.get("data-earnings-health-state") != "hidden-no-data"
+                            or str(report_link.get("style") or "").strip().rstrip(";") != link_expected):
+                        raise ValueError("earnings-health navigation must be hidden without removing its mother slot")
+                right_compare = copy.deepcopy(right)
+                if left.has_attr("style"):
+                    right_compare["style"] = left.get("style")
+                else:
+                    right_compare.attrs.pop("style", None)
+            elif right.has_attr("hidden") or right.get("data-earnings-health-state"):
+                raise ValueError("earnings-health hidden state is inconsistent with an available snapshot")
         if selector == "#tac-side-tools":
             # The unified Builder adds one explicit route back to the report homepage.
             right_compare = copy.deepcopy(right)
