@@ -243,6 +243,16 @@ absence_calendar = authoritative_calendar_fixture(absence_report_date)
 absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 absence_data["earnings_health"] = {}
 absence_data.pop("earnings_health_note", None)
+# Synthetic-only sparkline input exercises both 4-child spark rows and 3-child
+# no-spark rows in the desktop/mobile visual matrix; it is never production data.
+absence_data["sparklines"] = {
+    "energy": {
+        "WTI 原油期貨": {
+            "points": [80.0, 80.4, 80.1, 81.2],
+            "prev_close": 79.8,
+        }
+    }
+}
 absence_data["review_ready_blockers"] = []
 absence_fixture = FIXTURES / "report-data-2026-11-20-absence-candidate.json"
 absence_json = json.dumps(absence_data, ensure_ascii=False, indent=2) + "\n"
@@ -266,6 +276,10 @@ absence_soup = BeautifulSoup(absence_html, "html.parser")
 absence_marker = absence_data["editorial_absence"]["display_text"]
 if absence_soup.html.get("data-editorial-absence") != "ABSENT_DEADLINE":
     raise SystemExit("Stage 4 absence fixture: root absence-mode marker missing")
+energy_rows = absence_soup.select("#tac-assets-panel-3 .energy-card .row")
+energy_spark_rows = [row for row in energy_rows if row.find("span", class_="spark", recursive=False)]
+if len(energy_rows) != 2 or len(energy_spark_rows) != 1:
+    raise SystemExit("Stage 4 absence fixture: visual matrix must contain one sparkline row and one no-sparkline row")
 banner = absence_soup.select_one(".top-warning .editorial-absence-banner")
 if banner is None or absence_marker not in banner.get_text(" ", strip=True):
     raise SystemExit("Stage 4 absence fixture: prominent top warning missing exact marker")
@@ -379,6 +393,14 @@ monday_absence_calendar = authoritative_calendar_fixture(monday_absence_report_d
 monday_absence_data["summary_title"] = "本日分析缺席，僅行情與行事曆"
 monday_absence_data["earnings_health"] = {}
 monday_absence_data.pop("earnings_health_note", None)
+monday_absence_data["sparklines"] = {
+    "energy": {
+        "WTI 原油期貨": {
+            "points": [80.0, 80.4, 80.1, 81.2],
+            "prev_close": 79.8,
+        }
+    }
+}
 monday_absence_data["review_ready_blockers"] = []
 monday_absence_fixture = FIXTURES / "report-data-2026-11-23-absence-candidate.json"
 monday_absence_fixture.write_text(json.dumps(monday_absence_data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -400,6 +422,10 @@ monday_absence_marker = monday_absence_data["editorial_absence"]["display_text"]
 banner = monday_absence_soup.select_one(".top-warning .editorial-absence-banner")
 if monday_absence_soup.html.get("data-editorial-absence") != "ABSENT_DEADLINE" or banner is None:
     raise SystemExit("Monday Stage 4 absence fixture: root mode or prominent warning missing")
+monday_energy_rows = monday_absence_soup.select("#tac-assets-panel-3 .energy-card .row")
+monday_energy_spark_rows = [row for row in monday_energy_rows if row.find("span", class_="spark", recursive=False)]
+if len(monday_energy_rows) != 2 or len(monday_energy_spark_rows) != 1:
+    raise SystemExit("Monday Stage 4 absence fixture: visual matrix must contain one sparkline row and one no-sparkline row")
 if (monday_absence_marker not in banner.get_text(" ", strip=True)
         or monday_absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True)
         or monday_absence_data["editorial_absence"]["reason"] not in banner.get_text(" ", strip=True)):
