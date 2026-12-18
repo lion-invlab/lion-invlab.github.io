@@ -281,6 +281,13 @@ for selector in ("#news-scan", "#sp500-earnings-health"):
     node = absence_soup.select_one(selector)
     if node is None or not node.has_attr("hidden"):
         raise SystemExit(f"Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+    if selector == "#sp500-earnings-health" and node.get("data-earnings-health-state") != "hidden-no-data":
+        raise SystemExit("Stage 4 absence fixture: earnings-health mother slot was removed or hidden without the MUSE state marker")
+if any(
+    anchor.get("data-earnings-health-state") != "hidden-no-data"
+    for anchor in absence_soup.select('a[href="#sp500-earnings-health"]')
+):
+    raise SystemExit("Stage 4 absence fixture: earnings-health navigation anchor remains visible")
 earnings_calendar = absence_soup.select_one("#earnings")
 if earnings_calendar is None or earnings_calendar.has_attr("hidden"):
     raise SystemExit("Stage 4 absence fixture: current earnings calendar must remain visible")
@@ -401,6 +408,13 @@ for selector in ("#news-scan", "#sp500-earnings-health"):
     node = monday_absence_soup.select_one(selector)
     if node is None or not node.has_attr("hidden"):
         raise SystemExit(f"Monday Stage 4 absence fixture: non-market/calendar section not hidden: {selector}")
+    if selector == "#sp500-earnings-health" and node.get("data-earnings-health-state") != "hidden-no-data":
+        raise SystemExit("Monday Stage 4 absence fixture: earnings-health mother slot was removed or hidden without the MUSE state marker")
+if any(
+    anchor.get("data-earnings-health-state") != "hidden-no-data"
+    for anchor in monday_absence_soup.select('a[href="#sp500-earnings-health"]')
+):
+    raise SystemExit("Monday Stage 4 absence fixture: earnings-health navigation anchor remains visible")
 monday_earnings_calendar = monday_absence_soup.select_one("#earnings")
 if monday_earnings_calendar is None or monday_earnings_calendar.has_attr("hidden"):
     raise SystemExit("Monday Stage 4 absence fixture: current earnings calendar must remain visible")
