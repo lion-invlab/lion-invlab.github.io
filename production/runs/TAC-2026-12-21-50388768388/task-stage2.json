@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "report_date": "2026-12-21",
+  "target_trading_date": "2026-12-18",
+  "deadline_at_utc": "2026-12-20T22:45:00Z",
+  "items": [
+    {
+      "id": "global_markets:道瓊工業指數",
+      "name": "道瓊工業指數",
+      "url": "https://hk.investing.com/indices/us-30-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:標普500指數",
+      "name": "標普500指數",
+      "url": "https://www.investing.com/indices/us-spx-500-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:那斯達克綜合指數",
+      "name": "那斯達克綜合指數",
+      "url": "https://hk.investing.com/indices/nasdaq-composite-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:羅素2000指數",
+      "name": "羅素2000指數",
+      "url": "https://www.investing.com/indices/smallcap-2000-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:費城半導體指數",
+      "name": "費城半導體指數",
+      "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:日經225",
+      "name": "日經225",
+      "url": "https://www.investing.com/indices/japan-ni225-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:韓國 KOSPI",
+      "name": "韓國 KOSPI",
+      "url": "https://hk.investing.com/indices/kospi-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:台灣加權指數",
+      "name": "台灣加權指數",
+      "url": "https://hk.investing.com/indices/taiwan-weighted-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:新加坡海峽時報指數 STI",
+      "name": "新加坡海峽時報指數 STI",
+      "url": "https://hk.investing.com/indices/singapore-straits-time-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:澳洲 S&P/ASX 200",
+      "name": "澳洲 S&P/ASX 200",
+      "url": "https://hk.investing.com/indices/aus-200-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:上海綜合指數",
+      "name": "上海綜合指數",
+      "url": "https://hk.investing.com/indices/shanghai-composite-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:深證成指",
+      "name": "深證成指",
+      "url": "https://hk.investing.com/indices/szse-component-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:香港恆生指數",
+      "name": "香港恆生指數",
+      "url": "https://www.investing.com/indices/hang-sen-40-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:英國 FTSE 100",
+      "name": "英國 FTSE 100",
+      "url": "https://www.investing.com/indices/uk-100-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:德國 DAX",
+      "name": "德國 DAX",
+      "url": "https://www.investing.com/indices/germany-30-historical-data?cid=23657",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:法國 CAC 40",
+      "name": "法國 CAC 40",
+      "url": "https://hk.investing.com/indices/france-40-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "global_markets:STOXX Europe 600",
+      "name": "STOXX Europe 600",
+      "url": "https://www.investing.com/indices/stoxx-600-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "bonds:2年期美債殖利率",
+      "name": "2年期美債殖利率",
+      "url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "bonds:10年期美債殖利率",
+      "name": "10年期美債殖利率",
+      "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "bonds:30年期美債殖利率",
+      "name": "30年期美債殖利率",
+      "url": "https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:美元指數",
+      "name": "美元指數",
+      "url": "https://www.investing.com/indices/usdollar-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:美元／新台幣",
+      "name": "美元／新台幣",
+      "url": "https://hk.investing.com/currencies/usd-twd-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:歐元／美元",
+      "name": "歐元／美元",
+      "url": "https://hk.investing.com/currencies/eur-usd-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:英鎊／美元",
+      "name": "英鎊／美元",
+      "url": "https://hk.investing.com/currencies/gbp-usd-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:澳幣／美元",
+      "name": "澳幣／美元",
+      "url": "https://hk.investing.com/currencies/aud-usd-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "fx:美元／日圓",
+      "name": "美元／日圓",
+      "url": "https://www.investing.com/currencies/usd-jpy-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "energy:WTI原油期貨",
+      "name": "WTI原油期貨",
+      "url": "https://hk.investing.com/commodities/crude-oil-historical-data?cid=1178037",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "energy:Brent原油期貨",
+      "name": "Brent原油期貨",
+      "url": "https://hk.investing.com/commodities/brent-oil-historical-data?cid=1240095",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "metals:黃金期貨 GC",
+      "name": "黃金期貨 GC",
+      "url": "https://hk.investing.com/commodities/gold-historical-data?cid=1178341",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "metals:白銀期貨 SI",
+      "name": "白銀期貨 SI",
+      "url": "https://hk.investing.com/commodities/silver-historical-data?cid=1178344",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "risk:vix",
+      "name": "vix",
+      "url": "https://www.investing.com/indices/volatility-s-p-500-historical-data?cid=1096487",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "risk:move",
+      "name": "move",
+      "url": "https://www.investing.com/indices/ice-bofaml-move-historical-data",
+      "approved_backup_urls": [
+        "https://www.tradingview.com/symbols/ICE-MOVE/"
+      ]
+    },
+    {
+      "id": "risk:fear_greed",
+      "name": "fear_greed",
+      "url": "https://edition.cnn.com/markets/fear-and-greed",
+      "approved_backup_urls": [
+        "https://www.cnn.com/markets/fear-and-greed",
+        "https://fgscore.com/en/markets/sp500",
+        "https://staging.fcontext.com/en/fear-and-greed"
+      ]
+    },
+    {
+      "id": "sectors:XLP",
+      "name": "XLP",
+      "url": "https://hk.investing.com/etfs/spdr---consumer-staples-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLV",
+      "name": "XLV",
+      "url": "https://hk.investing.com/etfs/spdr---health-care-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLE",
+      "name": "XLE",
+      "url": "https://hk.investing.com/etfs/spdr-energy-select-sector-fund-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLU",
+      "name": "XLU",
+      "url": "https://hk.investing.com/etfs/spdr-select-sector---utilities-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLRE",
+      "name": "XLRE",
+      "url": "https://www.investing.com/etfs/real-estate-select-sector-spdr-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLF",
+      "name": "XLF",
+      "url": "https://hk.investing.com/etfs/financial-select-sector-spdr-fund-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLB",
+      "name": "XLB",
+      "url": "https://hk.investing.com/etfs/spdr-materials-select-sector-etf-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLC",
+      "name": "XLC",
+      "url": "https://hk.investing.com/etfs/communication-services-select-spdr-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLY",
+      "name": "XLY",
+      "url": "https://hk.investing.com/etfs/spdr-consumer-discr.-select-sector-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLI",
+      "name": "XLI",
+      "url": "https://hk.investing.com/etfs/industrial-sector-spdr-trust-historical-data",
+      "approved_backup_urls": []
+    },
+    {
+      "id": "sectors:XLK",
+      "name": "XLK",
+      "url": "https://hk.investing.com/etfs/spdr-select-sector---technology-historical-data",
+      "approved_backup_urls": []
+    }
+  ],
+  "fedwatch": {
+    "name": "Investing.com Fed Rate Monitor",
+    "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+    "required_fields": [
+      "target_meeting",
+      "current_target_range",
+      "probabilities",
+      "updated_at_tw",
+      "web_reader_ref",
+      "web_line_start",
+      "web_line_end"
+    ],
+    "unavailable_reason_field": "reason"
+  },
+  "rejected_items": [],
+  "repair_round": 0,
+  "model_output_fields": [
+    "id",
+    "close",
+    "change_pct",
+    "row_date",
+    "row_text",
+    "source_url"
+  ],
+  "model_authored_fields": [
+    "id",
+    "close",
+    "change_pct",
+    "row_date",
+    "row_text",
+    "source_url"
+  ],
+  "program_generated_fields": [
+    "captured_at"
+  ]
+}
