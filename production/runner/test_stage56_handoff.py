@@ -42,16 +42,16 @@ class Stage56HandoffTests(unittest.TestCase):
     def test_stage6_rerun_uses_separate_preview_triplet(self):
         rerun_context={**CONTEXT,"supersedes_run_id":"TAC-2026-11-27-45937649928-1"}
         self.assertEqual(allowed_paths("2026-11-27",rerun_context),[
-            "preview/main/2026-11-27-rerun-45937649928-review.html",
-            "preview/main/2026-11-27-rerun-45937649928-review.qa.json",
-            "preview/main/2026-11-27-rerun-45937649928-review.delivery.json",
+            "preview/main/2026-11-27-shadow-rerun-45937649928-review.html",
+            "preview/main/2026-11-27-shadow-rerun-45937649928-review.qa.json",
+            "preview/main/2026-11-27-shadow-rerun-45937649928-review.delivery.json",
         ])
 
     def test_stage6_normal_run_keeps_standard_preview_triplet(self):
         self.assertEqual(allowed_paths("2026-11-27",CONTEXT),[
-            "preview/main/2026-11-27-review.html",
-            "preview/main/2026-11-27-review.qa.json",
-            "preview/main/2026-11-27-review.delivery.json",
+            "preview/main/2026-11-27-shadow-45937649928-review.html",
+            "preview/main/2026-11-27-shadow-45937649928-review.qa.json",
+            "preview/main/2026-11-27-shadow-45937649928-review.delivery.json",
         ])
 
     def test_stage6_accepts_exact_stage5_and_stage4_evidence(self):
@@ -110,9 +110,9 @@ class Stage56HandoffTests(unittest.TestCase):
         validate_stage5_handoff(s5,qa,render,CONTEXT,"c"*64,"e"*64,stage4_absence,"1"*64)
         paths=allowed_paths(CONTEXT["report_date"],CONTEXT)
         self.assertEqual(paths,[
-            f"preview/main/{CONTEXT['report_date']}-review.html",
-            f"preview/main/{CONTEXT['report_date']}-review.qa.json",
-            f"preview/main/{CONTEXT['report_date']}-review.delivery.json",
+            f"preview/main/{CONTEXT['report_date']}-shadow-45937649928-review.html",
+            f"preview/main/{CONTEXT['report_date']}-shadow-45937649928-review.qa.json",
+            f"preview/main/{CONTEXT['report_date']}-shadow-45937649928-review.delivery.json",
         ])
         self.assertTrue(all(path.startswith("preview/main/") for path in paths))
         self.assertNotIn("index.html",paths)
