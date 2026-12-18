@@ -251,6 +251,12 @@ absence_data["sparklines"] = {
             "points": [80.0, 80.4, 80.1, 81.2],
             "prev_close": 79.8,
         }
+    },
+    "sectors": {
+        "XLK": {
+            "points": [100.0, 100.5, 101.0, 101.4],
+            "prev_close": 99.8,
+        }
     }
 }
 absence_data["review_ready_blockers"] = []
@@ -280,6 +286,10 @@ energy_rows = absence_soup.select("#tac-assets-panel-3 .energy-card .row")
 energy_spark_rows = [row for row in energy_rows if row.find("span", class_="spark", recursive=False)]
 if len(energy_rows) != 2 or len(energy_spark_rows) != 1:
     raise SystemExit("Stage 4 absence fixture: visual matrix must contain one sparkline row and one no-sparkline row")
+sector_rows = absence_soup.select("#tac-assets-panel-0 .sector-row")
+sector_spark_rows = [row for row in sector_rows if row.find("span", class_="spark", recursive=False)]
+if len(sector_rows) != 11 or len(sector_spark_rows) != 1:
+    raise SystemExit("Stage 4 absence fixture: sector matrix must contain 11 ETFs with one sparkline row")
 banner = absence_soup.select_one(".top-warning .editorial-absence-banner")
 if banner is None or absence_marker not in banner.get_text(" ", strip=True):
     raise SystemExit("Stage 4 absence fixture: prominent top warning missing exact marker")
@@ -426,6 +436,10 @@ monday_energy_rows = monday_absence_soup.select("#tac-assets-panel-3 .energy-car
 monday_energy_spark_rows = [row for row in monday_energy_rows if row.find("span", class_="spark", recursive=False)]
 if len(monday_energy_rows) != 2 or len(monday_energy_spark_rows) != 1:
     raise SystemExit("Monday Stage 4 absence fixture: visual matrix must contain one sparkline row and one no-sparkline row")
+monday_sector_rows = monday_absence_soup.select("#tac-assets-panel-0 .sector-row")
+monday_sector_spark_rows = [row for row in monday_sector_rows if row.find("span", class_="spark", recursive=False)]
+if len(monday_sector_rows) != 11 or len(monday_sector_spark_rows) != 1:
+    raise SystemExit("Monday Stage 4 absence fixture: sector matrix must contain 11 ETFs with one sparkline row")
 if (monday_absence_marker not in banner.get_text(" ", strip=True)
         or monday_absence_data["editorial_absence"]["error_code"] not in banner.get_text(" ", strip=True)
         or monday_absence_data["editorial_absence"]["reason"] not in banner.get_text(" ", strip=True)):
