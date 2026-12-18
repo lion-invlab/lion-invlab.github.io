@@ -34,6 +34,29 @@ class BuilderMuseUnificationTests(unittest.TestCase):
         self.assertEqual(builder.apply_sparklines(soup, {}), 0)
         self.assertIsNone(soup.select_one(".spark"))
 
+    def test_supplied_sparkline_is_inserted_as_a_fourth_market_row_child(self):
+        soup = BeautifulSoup(
+            '<html><head></head><body><div id="tac-assets-panel-3">'
+            '<div class="row pct-box-row"><b>WTI 原油期貨</b>'
+            '<span class="r">80.00</span><span class="r up pct-box">+1.00%</span></div>'
+            '</div></body></html>',
+            "html.parser",
+        )
+        data = {
+            "energy": {"WTI 原油期貨": {"display_name": "WTI 原油期貨"}},
+            "sparklines": {
+                "energy": {"WTI 原油期貨": {"points": [79.0, 80.0, 81.0], "prev_close": 78.5}}
+            },
+        }
+        self.assertEqual(builder.apply_sparklines(soup, data), 1)
+        row = soup.select_one("#tac-assets-panel-3 .row")
+        children = row.find_all(recursive=False)
+        self.assertEqual(len(children), 4)
+        self.assertEqual([child.name for child in children], ["b", "span", "span", "span"])
+        self.assertTrue(children[1].has_attr("class") and "spark" in children[1]["class"])
+        self.assertIsNotNone(children[1].select_one("svg"))
+        self.assertIn("spark-row", row.get("class", []))
+
     def test_earnings_health_slot_is_hidden_not_removed_without_snapshot(self):
         soup = BeautifulSoup(
             '<html><head></head><body><a href="#sp500-earnings-health">盈餘健康度</a>'
