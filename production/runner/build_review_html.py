@@ -1090,6 +1090,8 @@ font-family:var(--p-sans)!important;font-size:12px!important;color:var(--p-mut)!
 }
 @media (min-width:1200px){
 html body .tacd-mkt-grid .row .pct-box,html body .tacd-mkt-grid .sector-row .pct-box{grid-column:4!important;grid-row:1!important}
+/* Rows without an intraday sparkline still reserve column 2 so the close aligns with the table header. */
+html body .tacd-mkt-grid .row:not(.spark-row)>span.r:not(.pct-box){grid-column:3!important;grid-row:1!important}
 html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{grid-column:2!important;grid-row:1!important}
 }
 
@@ -3702,6 +3704,20 @@ def populate_earnings_health_dashboard_preserving_dom(health, earnings_health, m
 
 
 
+def hide_earnings_health_panel(soup, health):
+    """Hide (never remove) the earnings-health panel when no snapshot is supplied.
+
+    The mother-owned DOM slot is reserved, so it returns as soon as fresh data
+    is available again. Navigation anchors are hidden with the panel; stale
+    FactSet data is never retained merely to satisfy a freshness gate.
+    """
+    for node in [health, *soup.select('a[href="#sp500-earnings-health"]')]:
+        node["hidden"] = ""
+        style = str(node.get("style") or "").strip().rstrip(";")
+        node["style"] = (style + ";" if style else "") + "display:none"
+        node["data-earnings-health-state"] = "hidden-no-data"
+
+
 ANALYSIS_LAYER_KEYS = (
     ("political", "一、政治與地緣政治局勢"),
     ("policy_industry", "二、政策傳導與企業／產業鏈影響"),
@@ -4487,12 +4503,7 @@ def main():
             for node in box.select(".newsitem"):
                 node.decompose()
             box["data-editorial-absence"] = "true"
-        health_panel = soup.select_one("#sp500-earnings-health")
-        if health_panel is not None:
-            # Preserve the style-locked mother-owned component; native hidden
-            # attribute suppresses it without changing its approved DOM/style shape.
-            health_panel["hidden"] = "hidden"
-        for link in soup.select('a[href="#news-scan"], a[href="#sp500-earnings-health"]'):
+        for link in soup.select('a[href="#news-scan"]'):
             link["hidden"] = "hidden"
             link["aria-hidden"] = "true"
     else:
@@ -4672,7 +4683,7 @@ def main():
             set_text(node, f"{report_label}（{report_weekday}）｜{'週一審核版' if monday else '週二至週五審核版'}；行情資料基準 {previous_trade}，各指標依項目日期與來源判讀")
     review_notice = "本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。"
     scope_note = (
-        f"五項關鍵價位採 {key_levels_date_label} 同日現金指數 OHLC 人工覆核，依傳統樞紐點公式計算 S2/S1/P/R1/R2；"
+        f"五項關鍵價位採 {key_levels_date_label} 同日現金指數 OHLC 人工覆核，依傳統多空分水嶺公式計算 S2/S1/P/R1/R2；"
         f"其餘44項行情、新聞與行事曆為 {report_cutoff} 查核快照"
         if is_live_key_levels else
         "本版依同一 Run 鎖定資料與核准來源製作，並非即時行情畫面"
@@ -5306,8 +5317,12 @@ def main():
     if news_window:
         set_text(news_window, f"新聞時間窗｜{news_window_label}（台灣時間）。每則新聞均核對原始發布時間、來源時區、台灣換算時間、最後更新狀態及原文連結；未符合時間窗的資料不納入。")
     health = soup.select_one("#sp500-earnings-health")
-    if health and not absence_mode:
-        populate_earnings_health_dashboard_preserving_dom(health, data.get("earnings_health") or {}, monday, data.get("earnings") or {})
+    earnings_health_data = data.get("earnings_health") or {}
+    earnings_health_hidden = bool(absence_mode or not earnings_health_data)
+    if health and not earnings_health_hidden:
+        populate_earnings_health_dashboard_preserving_dom(health, earnings_health_data, monday, data.get("earnings") or {})
+    elif health:
+        hide_earnings_health_panel(soup, health)
     fed = soup.select_one("#fed")
     if fed:
         meeting = fed.select_one(".fc-fomc-meeting b")
@@ -5619,9 +5634,16 @@ def main():
     populate_fed_weekly_agenda(soup, data)
     # Final FactSet freshness gate: prevent a stale hard-coded earnings panel from passing QA.
     final_health = unique(soup, "#sp500-earnings-health", "S&P 500 earnings health")
-    if absence_mode:
-        if not final_health.has_attr("hidden"):
-            raise ValueError("Stage 4 absence preview must hide the earnings-health panel")
+    if earnings_health_hidden:
+        if (not final_health.has_attr("hidden")
+                or final_health.get("data-earnings-health-state") != "hidden-no-data"):
+            raise ValueError("earnings-health panel must be hidden with its mother slot reserved when no snapshot is supplied")
+        visible_health_anchors = [
+            anchor for anchor in soup.select('a[href="#sp500-earnings-health"]')
+            if anchor.get("data-earnings-health-state") != "hidden-no-data"
+        ]
+        if visible_health_anchors:
+            raise ValueError("earnings-health navigation must be hidden when no snapshot is supplied")
     else:
         health_text = final_health.get_text(" ", strip=True)
         expected_health = data.get("earnings_health", {})
