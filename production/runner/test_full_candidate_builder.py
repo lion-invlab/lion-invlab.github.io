@@ -409,6 +409,12 @@ monday_absence_data["sparklines"] = {
             "points": [80.0, 80.4, 80.1, 81.2],
             "prev_close": 79.8,
         }
+    },
+    "sectors": {
+        "XLK": {
+            "points": [100.0, 100.5, 101.0, 101.4],
+            "prev_close": 99.8,
+        }
     }
 }
 monday_absence_data["review_ready_blockers"] = []
