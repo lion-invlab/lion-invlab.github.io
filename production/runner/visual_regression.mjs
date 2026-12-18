@@ -221,6 +221,103 @@ try {
       failures.push(`${v.name}: WTI/Brent energy tab QA FAIL: ${energyAudit.invalid.join("; ") || "energy panel not visible"}`);
     }
     await reportPage.locator("#tac-assets-panel-3").screenshot({ path:path.join(resolvedOutput, `${v.name}-energy-report.png`) });
+
+    // Audit the 11-sector ETF table as well as the commodity quote table.
+    if (v.width < 1200) {
+      await masterPage.locator('label[for="tac-assets-0"]').click();
+      await reportPage.locator('label[for="tac-assets-0"]').click();
+      await Promise.all([
+        masterPage.waitForFunction(() => !!document.querySelector("#tac-assets-0")?.checked
+          && getComputedStyle(document.querySelector("#tac-assets-panel-0")).display !== "none"),
+        reportPage.waitForFunction(() => !!document.querySelector("#tac-assets-0")?.checked
+          && getComputedStyle(document.querySelector("#tac-assets-panel-0")).display !== "none")
+      ]);
+    }
+    for (const page of [masterPage, reportPage]) {
+      await page.locator("#tac-assets-panel-0 details.sector-collapse").evaluate(node => { node.open = true; });
+    }
+    const sectorAudit = await reportPage.evaluate(() => {
+      const panel = document.querySelector("#tac-assets-panel-0");
+      const details = panel?.querySelector("details.sector-collapse");
+      const rows = [...(panel?.querySelectorAll(".sector-row") || [])];
+      const invalid = [];
+      const measured = rows.map((row, index) => {
+        const children = [...row.children];
+        const rankNode = children[0];
+        const labelNode = children[1];
+        const sparkNode = row.querySelector(":scope > .spark");
+        const changeNode = row.querySelector(":scope > span.r.pct-box") || row.querySelector(":scope > span.r");
+        const expected = sparkNode
+          ? [rankNode, labelNode, sparkNode, changeNode]
+          : [rankNode, labelNode, changeNode];
+        if (children.length !== expected.length || !rankNode?.matches(".rank")
+            || !labelNode?.matches(".sector-label")
+            || expected.some((node, position) => !node || children[position] !== node)) {
+          invalid.push(`row ${index + 1}: expected rank, label, optional sparkline and change in order`);
+          return { index, child_count:children.length, has_sparkline:!!sparkNode };
+        }
+        const box = node => {
+          const r = node.getBoundingClientRect();
+          return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
+        };
+        const rowBox = box(row), rank = box(rankNode), label = box(labelNode);
+        const spark = sparkNode ? box(sparkNode) : null, change = box(changeNode);
+        if (!(rowBox.width > 0 && label.width > 0 && change.width > 0)
+            || (sparkNode && !(spark.width > 0 && spark.height > 0))) {
+          invalid.push(`row ${index + 1}: zero-sized sector label/change/sparkline`);
+        }
+        if (label.left < rowBox.left - 1 || label.right > rowBox.right + 1
+            || change.left < rowBox.left - 1 || change.right > rowBox.right + 1
+            || (spark && (spark.left < rowBox.left - 1 || spark.right > rowBox.right + 1))) {
+          invalid.push(`row ${index + 1}: sector child exceeds row bounds`);
+        }
+        const centerY = value => (value.top + value.bottom) / 2;
+        if (innerWidth >= 1200) {
+          if (getComputedStyle(rankNode).display !== "none") invalid.push(`row ${index + 1}: desktop sector rank should be hidden`);
+          if (label.right > (spark ? spark.left : change.left) + 1
+              || (spark && spark.right > change.left + 1)) {
+            invalid.push(`row ${index + 1}: desktop sector label/spark/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(change)) > 4
+              || (spark && Math.abs(centerY(spark) - centerY(change)) > 4)) {
+            invalid.push(`row ${index + 1}: desktop sector columns are vertically misaligned`);
+          }
+        } else {
+          if (getComputedStyle(rankNode).display === "none" || rank.width <= 0) invalid.push(`row ${index + 1}: mobile sector rank is hidden`);
+          if (rank.right > label.left + 1 || label.right > (spark ? spark.left : change.left) + 1
+              || (spark && spark.right > change.left + 1)) {
+            invalid.push(`row ${index + 1}: mobile rank/label/spark/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(change)) > 5
+              || (spark && Math.abs(centerY(spark) - centerY(change)) > 5)) {
+            invalid.push(`row ${index + 1}: mobile sector label/spark is not vertically centered`);
+          }
+        }
+        return { index, text:row.innerText, row:rowBox, rank, label, spark, change };
+      });
+      if (measured.length > 1 && measured.every(row => row.change)) {
+        const changeRight = measured[0].change.right;
+        measured.forEach((row, index) => {
+          if (Math.abs(row.change.right - changeRight) > 2) invalid.push(`row ${index + 1}: sector change boxes do not share a right edge`);
+        });
+      }
+      const gridDisplay = rows.map(row => getComputedStyle(row).display);
+      if (!panel || !details?.open || panel.getBoundingClientRect().width <= 0) invalid.push("sector panel/details not visible");
+      if (rows.length !== 11) invalid.push(`expected 11 sector rows, found ${rows.length}`);
+      if (gridDisplay.some(value => value !== "grid")) invalid.push(`sector rows are not CSS grid: ${gridDisplay.join(",")}`);
+      return {
+        visible:!!panel && !!details?.open && panel.getBoundingClientRect().width > 0,
+        rows:measured,
+        grid_display:gridDisplay,
+        sparkline_rows:measured.filter(row => row.spark).length,
+        invalid
+      };
+    });
+    snapshots[v.name].sector_tab = sectorAudit;
+    if (!sectorAudit.visible || sectorAudit.rows.length !== 11 || sectorAudit.sparkline_rows !== 1 || sectorAudit.invalid.length) {
+      failures.push(`${v.name}: 11-sector ETF table QA FAIL: ${sectorAudit.invalid.join("; ") || "sector panel not visible or sparkline fixture missing"}`);
+    }
+    await reportPage.locator("#tac-assets-panel-0").screenshot({ path:path.join(resolvedOutput, `${v.name}-sectors-report.png`) });
     const a = await inspect(masterPage), b = await inspect(reportPage);
     snapshots[v.name] = { ...(snapshots[v.name] || {}), master: a, report: b };
     const summaryHeadingAudit = await reportPage.evaluate(() => {
