@@ -7,6 +7,13 @@ from unittest.mock import patch
 import stage_wr_loader
 
 class StageWRLoaderTests(unittest.TestCase):
+    def test_all_stages_load_the_single_authoritative_work_rule(self):
+        self.assertEqual(set(stage_wr_loader.STAGE_WR_PATHS), {
+            "STAGE_1", "STAGE_2", "STAGE_3", "STAGE_4", "STAGE_5", "STAGE_6"
+        })
+        self.assertEqual(set(stage_wr_loader.STAGE_WR_PATHS.values()), {
+            "production/WORK_RULE.md"
+        })
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.root=Path(self.tmp.name)

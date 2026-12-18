@@ -93,7 +93,7 @@ def validate_inputs(data,audit,manifest,observations,report_date):
     declared_market_counts=manifest.get("market_status_counts")
     if declared_market_counts is not None and declared_market_counts!=market_status_counts:
         raise ValueError("manifest market_data_status counts disagree with its rows")
-    if manifest.get("status") not in ("PASS","PARTIAL","PENDING"): raise ValueError("manifest status is invalid")
+    if manifest.get("status") not in ("PASS","DELIVERED_WITH_NOTES","PENDING"): raise ValueError("manifest status is invalid")
     if manifest.get("prior_observation_reused_count")!=0: raise ValueError("manifest reused a prior observation")
     if manifest.get("observation_record_hash_missing_count")!=0: raise ValueError("manifest contains missing observation record hashes")
     if manifest.get("displayed_values_reconciled") is not (pending==0 and verified+closed==44):
@@ -242,7 +242,7 @@ def validate_inputs(data,audit,manifest,observations,report_date):
                 if src.get("close_value") is not None or src.get("score_value") is not None:
                     raise ValueError(f"{group}/{name}: pending row retained an old numeric value")
                 display=data["sectors"][name] if group=="sectors" else item.get("display")
-                if display!="待核實": raise ValueError(f"{group}/{name}: pending row does not display 待核實")
+                if display!="待確認": raise ValueError(f"{group}/{name}: pending row does not display 待確認")
             pending_rows.append({"group":group,"name":name,"status":status,"read_status":obs.get("read_status")})
         row_receipts.append({
             "group":group,"name":name,"status":status,
@@ -260,7 +260,8 @@ def validate_inputs(data,audit,manifest,observations,report_date):
             } if status=="CLOSED" else None),
         })
     if len(row_receipts)!=44: raise ValueError("receipt row register is incomplete")
-    return {"verified_count":verified,"pending_count":pending,"closed_count":closed,
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE").upper()
+    return {"verified_count":verified,"pending_count":pending,"closed_count":closed,"fedwatch_status":fedwatch_status,
             "market_status_counts":market_status_counts,
             "row_receipts":row_receipts,"pending_rows":pending_rows}
 
@@ -279,7 +280,8 @@ def build_handoff_receipt(args):
     verified=int(manifest.get("verified_count") or 0)
     pending=int(manifest.get("pending_count") or len(pending_rows))
     closed=int(manifest.get("closed_count") or 0)
-    status="PARTIAL" if pending>0 else "PASS"
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")
+    status="DELIVERED_WITH_NOTES" if pending>0 or fedwatch_status!="VERIFIED" else "PASS"
     paths={"fixture":args.data,"manifest":args.manifest,"observations":args.observations}
     hashes={key:sha_file(value) for key,value in paths.items()}
     run_id=str(args.run_id or "LOCAL")
@@ -327,7 +329,8 @@ def build_receipt(args):
     branch=str(args.branch or os.environ.get("GITHUB_REF_NAME") or "main")
     batch_seed="|".join([args.report_date,data["trading_date"],run_id,commit,*[hashes[k] for k in ("fixture","audit","manifest","observations")]])
     batch_id=hashlib.sha256(batch_seed.encode()).hexdigest()[:24]
-    status="PARTIAL" if counts["pending_count"] else "PASS"
+    fedwatch_status=str((data.get("fedwatch") or {}).get("status") or "TOOL_READ_FAILURE")
+    status="DELIVERED_WITH_NOTES" if counts["pending_count"] or fedwatch_status!="VERIFIED" else "PASS"
     return {
         "schema_version":"1.0","receipt_type":"TAC_STAGE2_MARKET_SNAPSHOT",
         "status":status,"freeze_point":"STAGE2_MARKET_SNAPSHOT_LOCKED",
@@ -336,7 +339,7 @@ def build_receipt(args):
         "commit_sha":commit,"run_id":run_id,"workflow_run_id":workflow_run_id,"batch_id":batch_id,
         "report_date":args.report_date,"trading_date":data["trading_date"],
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),
-        "row_count":44,**{k:v for k,v in counts.items() if k!="row_receipts"},
+        "row_count":44,"fedwatch_status":fedwatch_status,**{k:v for k,v in counts.items() if k!="row_receipts"},
         "manifest_status":manifest.get("status"),
         "source_pages_fetched":manifest.get("source_pages_fetched"),
         "displayed_values_reconciled":manifest.get("displayed_values_reconciled"),
@@ -347,7 +350,7 @@ def build_receipt(args):
         "historical_page_only_row_count":manifest.get("historical_page_only_row_count",0),
         "input_files":{key:{"path":paths[key],"sha256":hashes[key]} for key in paths},
         "pending_rows":counts["pending_rows"],"rows":counts["row_receipts"],
-        "warning":"PARTIAL means pending rows remain explicitly unresolved. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or REVIEW_READY approval."
+        "warning":"DELIVERED_WITH_NOTES means market rows remain 待確認 or FedWatch evidence is unavailable. This receipt freezes only the Stage 2 market snapshot; it is not a Stage 3-4 prebuild receipt or final delivery approval."
     }
 
 def main():

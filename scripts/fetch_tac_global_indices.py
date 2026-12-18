@@ -153,7 +153,7 @@ def build_fragment(trading_date: date, report_date: date, records: dict,
         "report_date": report_date.isoformat(),
         "trading_date": trading_date.isoformat(),
         "fetched_at": observed_at,
-        "source_priority": "Investing.com Hong Kong historical data pages per TAC_WORK_RULES.md §21.2",
+        "source_priority": "Investing.com Hong Kong historical data pages per production/WORK_RULE.md §3",
         "global_indices": records,
     }
 

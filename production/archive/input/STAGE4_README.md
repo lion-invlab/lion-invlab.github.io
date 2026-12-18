@@ -1,3 +1,7 @@
+> 已作廢；唯一權威規則見 `production/WORK_RULE.md`。本檔僅供歷史追溯，不得作為執行規則。
+
+---
+
 # Stage 4 editorial content handoff
 
 The main-native pipeline is a two-phase workflow. First, dispatch `tac-production.yml` with mode `capture`. It runs Stage 1–3, captures the current 44-item market snapshot, reads the pinned calendar/earnings JSON, and commits a unique Run folder under `production/runs/<run_id>/`. Its `capture-stage-receipt.json` ends in `AWAITING_EDITORIAL_INPUT`. Before the handoff, the capture workflow also creates `stage4-research-bundle.json` and its receipt from the exact Stage 1–3 Run.

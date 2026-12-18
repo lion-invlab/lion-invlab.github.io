@@ -35,7 +35,7 @@ def make_inputs():
             "observation_record_sha256":canonical_sha(record) if status=="VERIFIED" else None,
             "source_page_fetched":bool(row.get("source_page_fetched")),
             "display_value_reconciled":status=="VERIFIED"})
-    manifest={"status":"PARTIAL","report_date":"2026-11-26","trading_date":"2026-11-25",
+    manifest={"status":"DELIVERED_WITH_NOTES","report_date":"2026-11-26","trading_date":"2026-11-25",
         "verification_scope":"CURRENT_REPORT_SESSION_SOURCE_OBSERVATIONS","source_pages_fetched":True,
         "displayed_values_reconciled":False,"displayed_values_independently_reconciled":False,
         "screenshot_row_count":0,"screenshot_field_count":0,"mixed_field_row_count":0,
@@ -61,7 +61,7 @@ def main():
             manifest=str(paths["manifest"]),observations=str(paths["obs"]),output=str(Path(tmp)/"receipt.json"),
             run_id="12345",workflow_run_id="46105765414",commit_sha="a"*40,branch="main")
         receipt=build_receipt(args)
-        assert receipt["status"]=="PARTIAL"
+        assert receipt["status"]=="DELIVERED_WITH_NOTES"
         assert receipt["workflow_run_id"]=="46105765414"
         assert receipt["row_count"]==44 and receipt["verified_count"]==43 and receipt["pending_count"]==1
         assert receipt["pending_rows"][0]["name"]=="move"
@@ -137,7 +137,7 @@ def main():
     assert "--workflow-run-id" in help_result.stdout
     print("PASS: Stage 2 receipt CLI accepts and preserves the exact Stage 1 workflow_run_id")
     print("PASS: Stage 2 receipt binds 44-row blank-input fixture, audit, manifest and observation SHA")
-    print("PASS: PARTIAL status reconciles 43 verified + 1 pending")
+    print("PASS: DELIVERED_WITH_NOTES reconciles 43 verified + 1 pending")
     print("PASS: bad manifest SHA, bad observation SHA and stale pending MOVE value are rejected")
 
 if __name__=="__main__": main()

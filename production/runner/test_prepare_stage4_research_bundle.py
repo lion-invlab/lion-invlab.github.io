@@ -1,143 +1,95 @@
-import json, tempfile, unittest, hashlib
+import json, tempfile, unittest
 from pathlib import Path
-from prepare_stage4_research_bundle import build_bundle, market_digest
+from prepare_stage4_research_bundle import build_bundle
 
-class Stage4ResearchBundleTests(unittest.TestCase):
-    def test_builds_exact_run_bound_bundle_and_marks_unresolved_rows(self):
+class Stage4ResearchDigestTests(unittest.TestCase):
+    def test_digest_is_compact_and_contains_only_required_research_groups(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td); run=root/"TAC-2026-11-26-test-1"; run.mkdir()
-            context={"run_id":run.name,"report_date":"2026-11-26","trading_date":"2026-11-25",
-                     "main_commit_sha":"abc","workflow_run_id":"12345"}
-            evidence=root/"screenshots"/"sp500.png"; evidence.parent.mkdir(parents=True)
-            evidence.write_bytes(b"fake screenshot evidence")
-            evidence_sha=hashlib.sha256(evidence.read_bytes()).hexdigest()
-            sidecar_path=root/"production/input/market-screenshot-observations-2026-11-26.json"
-            sidecar_path.parent.mkdir(parents=True)
-            sidecar={"report_date":"2026-11-26","trading_date":"2026-11-25","observations":[
-                {"group":"global_markets","name":"指數0","data_date":"2026-11-25",
-                 "source_url":"https://hk.investing.com/indices/us-spx-500-historical-data",
-                 "instrument_identity":"S&P 500 cash index",
-                 "fields":{"close":{"value":"100","field_name":"Price","evidence_path":"screenshots/sp500.png",
-                                   "evidence_sha256":evidence_sha,"captured_at":"2026-11-26T05:00:00+08:00"}}}]}
-            sidecar_path.write_text(json.dumps(sidecar),encoding="utf-8")
-            context["screenshot_input"]={"present":True,"path":str(sidecar_path.relative_to(root)),
-                                         "sha256":hashlib.sha256(sidecar_path.read_bytes()).hexdigest()}
-            data={"report_date":"2026-11-26","trading_date":"2026-11-25",
-                  "global_markets":{},"sectors":{},"sector_sources":{},"bonds":{},"fx":{},
-                  "energy":{},"metals":{},"risk":{},"fedwatch":{"status":"PENDING"}}
-            groups={"global_markets":17,"bonds":3,"fx":6,"energy":2,"metals":2,"risk":3}
-            all_rows=[]
-            for group,count in groups.items():
-                for i in range(count):
-                    name=("指數"+str(i)) if group=="global_markets" else group+str(i)
-                    closed=(group=="global_markets" and i==1)
-                    verified=not (group=="risk" and i==2) and not closed
-                    state="CLOSED" if closed else "VERIFIED" if verified else "PENDING"
-                    source={"verification_status":state,
-                            "data_date":"2026-11-25","quote_type":"daily_close",
-                            "url":"https://example.com/"+group+"/"+str(i)}
-                    data[group][name]={"display":"-" if closed else "100" if verified else "待核實",
-                                       "change_display":"休市" if closed else "+1.0%" if verified else "待核實",
-                                       "source":source}
-                    all_rows.append({"group":group,"name":name,"source_url":source["url"],
-                                     "trading_date":"2026-11-25",
-                                     "status":state if closed or verified else "PENDING_CURRENT_RUN_BROWSER_OBSERVATION",
-                                     "market_data_status":state if closed or verified else "TOOL_READ_FAILURE"})
-            for i in range(11):
-                name="ETF"+str(i); verified=True
-                data["sectors"][name]="+1.0%"
-                data["sector_sources"][name]={"verification_status":"VERIFIED","data_date":"2026-11-25",
-                    "quote_type":"daily_close","url":"https://example.com/sectors/"+str(i),"change_display":"+1.0%"}
-                all_rows.append({"group":"sectors","name":name,"source_url":data["sector_sources"][name]["url"],
-                                 "trading_date":"2026-11-25","status":"VERIFIED","market_data_status":"VERIFIED"})
-            data["global_markets"]["指數0"]["source"]["instrument_identity"]="S&P 500 cash index"
+            root=Path(td); run=root/"TAC-2026-12-17-test-1"; run.mkdir()
+            context={"run_id":run.name,"report_date":"2026-12-17","trading_date":"2026-12-16","production_date":"2026-12-17"}
+            data={"report_date":"2026-12-17","trading_date":"2026-12-16",
+                  "global_markets":{"S&P 500":{"display":"100","change_display":"+1.0%","source":{"verification_status":"VERIFIED","data_date":"2026-12-16","name":"Investing.com","url":"https://www.investing.com/indices/us-spx-500"}}},
+                  "sectors":{},"sector_sources":{},"bonds":{},"fx":{},"energy":{},"metals":{},"risk":{},
+                  "fedwatch":{"status":"VERIFIED","target_meeting":"2027-01","current_target_range":"4.00-4.25%","probabilities":{"hold":10,"hike":90},"updated_at_tw":"2026-12-17 05:00"}}
             for name,doc in {
-                "run-context.json":context,"stage1-receipt.json":{"status":"PASS","run_id":run.name},
-                "report-data.json":data,
-                "stage3-calendar-receipt.json":{"status":"PASS","run_id":run.name,"report_date":"2026-11-26","main_commit_sha":"abc"},
-                "calendar-source-bundle.json":{},"calendar.json":{"events":[]},"earnings.json":{"events":[]},
-                "last-week-calendar.json":{"events":[]},"last-week-earnings.json":{"events":[]},
-                "market-history-browser-observations.json":{},"market-snapshot-audit.json":{}
-            }.items():
-                (run/name).write_text(json.dumps(doc),encoding="utf-8")
-            closure_url="https://www.nyse.com/markets/hours-calendars"
-            closure_ref="official-calendar-reader-17"
-            closure_lines={"closure_evidence_line_start":120,"closure_evidence_line_end":124}
-            manifest={"rows":[{"group":x["group"],"name":x["name"],"market_data_status":x["market_data_status"],
-                               "verification_status":x["status"],
-                               **({"evidence_status":"MARKET_CLOSED_OFFICIAL_HOLIDAY_EVIDENCE",
-                                   "browser_observation_record":{
-                                       "closure_evidence_url":closure_url,
-                                       "closure_evidence_reader_ref":closure_ref,
-                                       **closure_lines,"target_date":"2026-11-25",
-                                       "provenance":"CURRENT_CHATGPT_WEB_OPEN_OBSERVATION"}}
-                                  if x["market_data_status"]=="CLOSED" else {})} for x in all_rows]}
-            (run/"market-source-verification-manifest.json").write_text(json.dumps(manifest),encoding="utf-8")
-            counts={"VERIFIED":42,"CLOSED":1,"TOOL_READ_FAILURE":1}
-            receipt_rows=[{"group":x["group"],"name":x["name"],"status":x["status"],
-                           "market_data_status":x["market_data_status"],
-                           **({"closure_evidence":{"url":closure_url,"reader_ref":closure_ref,
-                                                   "line_start":120,"line_end":124}}
-                              if x["market_data_status"]=="CLOSED" else {})} for x in all_rows]
-            inputs={}
-            for key,filename in (("fixture","report-data.json"),("manifest","market-source-verification-manifest.json"),
-                                 ("audit","market-snapshot-audit.json"),("observations","market-history-browser-observations.json")):
-                path_obj=run/filename
-                inputs[key]={"path":str(path_obj.relative_to(root)),"sha256":hashlib.sha256(path_obj.read_bytes()).hexdigest()}
-            stage2={"status":"PARTIAL","workflow_run_id":"12345","report_date":"2026-11-26","trading_date":"2026-11-25",
-                    "market_status_counts":counts,"rows":receipt_rows,"input_files":inputs}
-            (run/"stage2-market-snapshot-receipt.json").write_text(json.dumps(stage2),encoding="utf-8")
-            stage2_summary={"run_id":run.name,"report_date":"2026-11-26","trading_date":"2026-11-25",
-                            "market_snapshot_sha256":market_digest(data),"market_status_counts":counts}
-            (run/"stage2-run-summary.json").write_text(json.dumps(stage2_summary),encoding="utf-8")
+                "run-context.json":context,"report-data.json":data,
+                "calendar.json":{"events":[{"id":"fed-1","date":"2026-12-17","name":"Fed Chair media interview","region":"美國聯準會","impact":"公開媒體訪談","source_url":"https://www.federalreserve.gov/"}]},
+                "last-week-calendar.json":{"events":[]},
+                "earnings.json":{"events":[{"id":"earn-1","date":"2026-12-17","company":"ABC","ticker":"ABC","status":"released","eps_actual_display":"US$1.20","eps_estimate_display":"US$1.00","revenue_actual_display":"US$2B","revenue_estimate_display":"US$1.9B","judgment":"Beat"}]},
+                "last-week-earnings.json":{"events":[]}
+            }.items(): (run/name).write_text(json.dumps(doc,ensure_ascii=False),encoding="utf-8")
+            (run/"stage4-news-candidates.json").write_text(json.dumps({"items":[
+                {"id":"n1","title":"Market policy development","source":"Investing.com","date":"2026-12-17","link":"https://www.investing.com/news/example"}
+            ]}),encoding="utf-8")
             bundle=build_bundle(run,root)
-            self.assertEqual(bundle["run_id"],run.name)
-            self.assertEqual(bundle["market_snapshot"]["row_count"],44)
-            self.assertEqual(len(bundle["market_snapshot"]["unresolved_rows"]),1)
-            self.assertEqual(bundle["market_snapshot_sha256"],market_digest(data))
-            self.assertEqual(bundle["market_snapshot"]["unresolved_rows"][0]["market_data_status"],"TOOL_READ_FAILURE")
-            self.assertEqual(bundle["market_snapshot"]["market_status_counts"],counts)
-            closed_row=next(row for row in bundle["market_snapshot"]["rows"]
-                            if row["group"]=="global_markets" and row["name"]=="指數1")
-            self.assertEqual(closed_row["display"],"-")
-            self.assertEqual(closed_row["change_display"],"休市")
-            self.assertEqual(closed_row["closure_evidence"],{
-                "url":closure_url,"reader_ref":closure_ref,"line_start":120,
-                "line_end":124,"target_date":"2026-11-25",
-                "provenance":"CURRENT_CHATGPT_WEB_OPEN_OBSERVATION"})
-            self.assertIn("source_observations",bundle)
-            self.assertIn("source_verification_manifest",bundle)
-            self.assertIn("market_snapshot_audit",bundle)
-            self.assertEqual(bundle["editorial_contract"]["summary_points"],3)
-            self.assertEqual(len(bundle["screenshot_evidence"]),1)
-            self.assertEqual(bundle["screenshot_evidence"][0]["sha256"],evidence_sha)
-            self.assertIn("market-screenshot-sidecar",bundle["input_refs"])
-            # Stage 4 assembles the available inputs. Cross-receipt consistency
-            # belongs to the single Stage 5 QA pass, not this bundle builder.
-            stage2_path=run/"stage2-market-snapshot-receipt.json"
-            stage2_doc=json.loads(stage2_path.read_text(encoding="utf-8"))
-            closed_receipt=next(row for row in stage2_doc["rows"]
-                                if row["group"]=="global_markets" and row["name"]=="指數1")
-            closed_receipt["closure_evidence"]["reader_ref"]="wrong-row-reader-ref"
-            stage2_path.write_text(json.dumps(stage2_doc),encoding="utf-8")
-            rebuilt=build_bundle(run,root)
-            self.assertEqual(rebuilt["run_id"],run.name)
-            self.assertEqual(rebuilt["market_snapshot"]["row_count"],44)
-    def test_carries_cross_run_stage3_receipt_to_stage5_instead_of_blocking_stage4(self):
-        with tempfile.TemporaryDirectory() as td:
-            root=Path(td); run=root/"TAC-2026-11-26-test-1"; run.mkdir()
-            data={"report_date":"2026-11-26","trading_date":"2026-11-25"}
-            context={"run_id":run.name,"report_date":"2026-11-26","trading_date":"2026-11-25","main_commit_sha":"abc","workflow_run_id":"12345"}
-            for name,doc in {
-                "run-context.json":context,"stage1-receipt.json":{"status":"PASS","run_id":run.name},"report-data.json":data,
-                "stage2-market-snapshot-receipt.json":{"status":"PASS","workflow_run_id":"12345","report_date":"2026-11-26","trading_date":"2026-11-25"},
-                "stage2-run-summary.json":{"run_id":run.name,"report_date":"2026-11-26","trading_date":"2026-11-25","market_snapshot_sha256":market_digest(data)},
-                "stage3-calendar-receipt.json":{"status":"PASS","run_id":"other","main_commit_sha":"abc"}
-            }.items():
-                (run/name).write_text(json.dumps(doc),encoding="utf-8")
-            bundle=build_bundle(run,root)
-            self.assertEqual(bundle["run_id"],run.name)
-            self.assertEqual(bundle["run_provenance"]["stage3_receipt"]["run_id"],"other")
-            self.assertIn("calendar.json",bundle["missing_inputs"])
+            raw=json.dumps(bundle,ensure_ascii=False,separators=(",",":")).encode("utf-8")
+            self.assertLessEqual(len(raw),50000)
+            self.assertEqual(bundle["bundle_type"],"TAC_STAGE4_RESEARCH_DIGEST")
+            self.assertEqual(bundle["frozen_market_summary"]["row_count"],1)
+            self.assertEqual(bundle["candidate_news"][0],{"id":"n1","title":"Market policy development","source":"Investing.com","date":"2026-12-17","link":"https://www.investing.com/news/example"})
+            self.assertEqual(len(bundle["fed_schedule"]["events"]),1)
+            self.assertEqual(bundle["earnings"]["current_week"][0]["id"],"earn-1")
+            self.assertNotIn("source_observations",bundle)
+            self.assertNotIn("source_verification_manifest",bundle)
+            self.assertNotIn("market_snapshot_audit",bundle)
+            self.assertEqual(bundle["earnings"]["cutoff"],"05:25")
 
-if __name__=="__main__":unittest.main()
+
+    def test_full_week_scale_digest_stays_under_50kb(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); run=root/"TAC-2026-12-17-scale-1"; run.mkdir()
+            context={"run_id":run.name,"report_date":"2026-12-17","trading_date":"2026-12-16","production_date":"2026-12-17"}
+            markets={}
+            for i in range(33):
+                markets[f"Index {i}"]={"display":"10,000.00","change_display":"+0.50%","source":{
+                    "verification_status":"VERIFIED","data_date":"2026-12-16","name":"Investing.com HK",
+                    "url":f"https://www.investing.com/indices/index-{i}","quote_type":"CLOSE"}}
+            sectors={f"ETF{i}":"100.00" for i in range(11)}
+            sector_sources={k:{"verification_status":"VERIFIED","data_date":"2026-12-16","name":"Investing.com",
+                "url":f"https://www.investing.com/etfs/{k}","change_display":"+0.5%"} for k in sectors}
+            data={"report_date":"2026-12-17","trading_date":"2026-12-16","global_markets":markets,"sectors":sectors,
+                  "sector_sources":sector_sources,"bonds":{},"fx":{},"energy":{},"metals":{},"risk":{},
+                  "fedwatch":{"status":"VERIFIED","target_meeting":"2027-01","current_target_range":"4.00%-4.25%",
+                              "probabilities":{"hold":0.1,"hike":0.8,"cut":0.1},"updated_at_tw":"2026-12-17 05:00"}}
+            calendar=[{"id":f"cal{i}","date":"2026-12-17T21:30:00+08:00","event_date":"2026-12-17T21:30:00+08:00",
+                "region":"美國聯準會" if i<9 else "美國","name":("Fed Chair media interview " if i<9 else "US macro event ")+str(i),
+                "stars":4,"time_known":True,"status":"upcoming","previous":"Previous value"*5,"forecast":"Forecast value"*5,
+                "actual":"Actual value"*5,"impact":"Impact details "*10,"source_name":"Reuters / official source",
+                "source_url":f"https://www.reuters.com/markets/event-{i}"} for i in range(41)]
+            earnings=[{"id":f"earn{i}","date":"2026-12-17","event_date":"2026-12-17","company":f"Company {i}",
+                "ticker":f"T{i}","industry":"Technology","stars":4,"session":"after_market","time_type":"session_only",
+                "time_known":True,"status":"upcoming","reporting_period":"Q4 FY2026","eps_actual_display":"US$1.20",
+                "eps_estimate_display":"US$1.10","eps_comparison_status":"pending","eps_comparison_reason":"pending",
+                "revenue_actual_display":"US$2.0B","revenue_estimate_display":"US$1.9B","revenue_comparison_status":"pending",
+                "revenue_comparison_reason":"pending","source_name":"Company Investor Relations"} for i in range(13)]
+            news=[{"id":f"news{i}","title":"Market news headline "*8,"source":"Reuters","published_at":"2026-12-17",
+                "url":f"https://www.reuters.com/markets/news-{i}"} for i in range(15)]
+            for name,doc in {"run-context.json":context,"report-data.json":dict(data,focus_news=news[:5],headlines=news[5:]),
+                "calendar.json":{"events":calendar},"last-week-calendar.json":{"events":[]},
+                "earnings.json":{"events":earnings},"last-week-earnings.json":{"events":[]}}.items():
+                (run/name).write_text(json.dumps(doc,ensure_ascii=False),encoding="utf-8")
+            bundle=build_bundle(run,root)
+            size=len(json.dumps(bundle,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
+            self.assertEqual(bundle["frozen_market_summary"]["row_count"],44)
+            self.assertEqual(len(bundle["calendar"]["current_week"]),41)
+            self.assertEqual(len(bundle["earnings"]["current_week"]),13)
+            self.assertEqual(len(bundle["candidate_news"]),25)
+            self.assertEqual(len(bundle["fed_schedule"]["events"]),9)
+            self.assertLessEqual(size+1,50000)
+
+
+
+    def test_20261217_real_run_digest_size(self):
+        repo_root=Path(__file__).resolve().parents[2]
+        run=repo_root/"production/runs/TAC-2026-12-17-49904974589"
+        if not run.is_dir():
+            self.skipTest("12/17 frozen reference Run is not present in this checkout")
+        bundle=build_bundle(run,repo_root)
+        size=len(json.dumps(bundle,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
+        print(f"STAGE4_20261217_REAL_RUN_DIGEST_BYTES={size}")
+        self.assertLessEqual(size,50000)
+        self.assertEqual(len(bundle["candidate_news"]),25)
+        self.assertEqual(bundle["run_binding"]["report_date"],"2026-12-17")
+
+
+if __name__=="__main__": unittest.main(verbosity=2)

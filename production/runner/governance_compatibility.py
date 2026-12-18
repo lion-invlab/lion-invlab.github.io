@@ -48,13 +48,22 @@ ALLOWED_STAGE6_PATHS = {
 }
 ALLOWED_SHARED_PATHS = {
     "production/MASTER_WR.md",
+    "production/WORK_RULE.md",
+    "production/WORK_RULE_RULE_MAP.md",
+    "production/CHATGPT_TASK_CARD.md",
 }
 ALLOWED_SHARED_CONTROL_PATHS = {
     "production/MASTER_WR.md",
+    "production/WORK_RULE.md",
+    "production/WORK_RULE_RULE_MAP.md",
+    "production/CHATGPT_TASK_CARD.md",
     ".github/workflows/tac-production.yml",
     "production/runner/test_production_workflow_structure.py",
 }
 GOVERNANCE_PATHS = (
+ "production/WORK_RULE.md",
+ "production/WORK_RULE_RULE_MAP.md",
+ "production/CHATGPT_TASK_CARD.md",
  "production/MASTER_WR.md",
  "production/CHATGPT_AUTOMATION_PROMPT_MAIN_v1.3.md",
  "production/stages/STAGE_1_CONTEXT.md",

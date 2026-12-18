@@ -23,6 +23,7 @@ MANIFEST_PATH = ROOT / "母版專區" / "mother-template-manifest.json"
 PROTECTED = {
     "index.html",
     "TAC_WORK_RULES.md",
+    "production/WORK_RULE.md",
     "母版專區/TAC_母版_週一_2026-10-28_最終定版.html",
     "母版專區/TAC_母版_週二至週五_2026-10-28_最終定版.html",
     "母版專區/mother-template-manifest.json",

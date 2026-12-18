@@ -8,8 +8,13 @@ const outputPath = path.resolve(process.argv[3] || "production/runs/test-output/
 const editorialPath = path.resolve(process.argv[4] || "");
 if (!fs.existsSync(editorialPath)) throw new Error(`Stage 4 editorial source manifest not found: ${editorialPath}`);
 const editorial = JSON.parse(fs.readFileSync(editorialPath, "utf8"));
+const absenceMode = editorial.status === "SKIPPED_DEADLINE";
 const editorialFocus = editorial.focus_news;
-if (!Array.isArray(editorialFocus) || editorialFocus.length !== 5) {
+if (absenceMode) {
+  if (editorial.error_code !== "DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT" || !editorial.absence_reason) {
+    throw new Error("Stage 4 absence smoke requires the exact deadline error_code and reason");
+  }
+} else if (!Array.isArray(editorialFocus) || editorialFocus.length !== 5) {
   throw new Error("Stage 4 editorial source manifest must contain exactly five focus-news records");
 }
 if (!fs.existsSync(htmlPath)) throw new Error(`HTML review file not found: ${htmlPath}`);
@@ -37,6 +42,21 @@ try {
     }
   }
 
+  // Unified MUSE desktop layout and light/dark theme are interactive at the
+  // 1440px QA viewport. The layout must build before its theme toggle is tested.
+  const desktopDashboard = page.locator(".tacd-dash");
+  await desktopDashboard.waitFor({ state: "attached", timeout: 5000 });
+  const themeToggle = page.locator("#tac-theme-toggle");
+  if (await themeToggle.count() !== 1) throw new Error("desktop light/dark theme toggle missing");
+  await themeToggle.click();
+  if (await page.locator("html").getAttribute("data-tac-theme") !== "dark") {
+    throw new Error("desktop theme toggle did not activate dark mode");
+  }
+  await themeToggle.click();
+  if (await page.locator("html").getAttribute("data-tac-theme") !== "light") {
+    throw new Error("desktop theme toggle did not restore light mode");
+  }
+
   // The CNN score and white marker must share one 0..100 coordinate system.
   // Exercise 20/40/75 in Chromium so the mother's fixed left:23%!important
   // cannot silently override the generated marker position.
@@ -44,9 +64,22 @@ try {
     const scoreNode = card.querySelector(".fg6-score");
     const scale = card.querySelector(".fg6-scale-wrap");
     const marker = card.querySelector(".fg6-marker");
-    if (!scoreNode || !scale || !marker) throw new Error("CNN Fear & Greed score, scale, or marker missing");
-    const score = Number.parseFloat(scoreNode.textContent.trim());
+    const statusNode = card.querySelector(".fg6-status");
+    if (!scoreNode || !scale || !marker || !statusNode) throw new Error("CNN Fear & Greed score, scale, marker, or status missing");
+    const displayedText = scoreNode.textContent.trim();
+    const score = Number.parseFloat(displayedText);
     if (!Number.isFinite(score) || score < 0 || score > 100) {
+      const markerHidden = getComputedStyle(marker).display === "none"
+        && marker.getAttribute("aria-hidden") === "true"
+        && !marker.hasAttribute("data-score")
+        && !marker.hasAttribute("aria-label");
+      const statusText = statusNode.textContent || "";
+      if (!displayedText.includes("待確認") || !markerHidden || !statusText.includes("待確認")) {
+        throw new Error("CNN Fear & Greed unavailable state must show 待確認 and hide the unbound marker");
+      }
+      return { status: "PENDING", displayed_text: displayedText, marker_hidden: true };
+    }
+    if (score < 0 || score > 100) {
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }
     const inlineLeft = Number.parseFloat(marker.style.getPropertyValue("left"));
@@ -82,9 +115,11 @@ try {
     return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };
   });
   // Restore the generated score-bound position after synthetic coordinate tests.
-  await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
-    marker.style.setProperty("left", `${score}%`, "important");
-  }, await page.locator(".cnn-fg-preview .fg6-score").textContent().then(t => Number.parseFloat(t.trim())));
+  if (fearGreedMarkerTest.status !== "PENDING") {
+    await page.locator(".cnn-fg-preview .fg6-marker").evaluate((marker, score) => {
+      marker.style.setProperty("left", `${score}%`, "important");
+    }, await page.locator(".cnn-fg-preview .fg6-score").textContent().then(t => Number.parseFloat(t.trim())));
+  }
 
   // Navigation is locked to the approved mother. Monday and weekday mothers
   // have different anchor counts; compare the output against the selected mother.
@@ -115,7 +150,7 @@ try {
   if (JSON.stringify(navTargets) !== JSON.stringify(templateNavTargets)) {
     throw new Error("rendered navigation anchors differ from the approved mother template");
   }
-  const earningsNav = nav.filter({ hasText: "本週財報行事曆" });
+  const earningsNav = page.locator('nav.nav a[href="#earnings"]');
   if (await earningsNav.count() !== 1) throw new Error("財報行事曆 navigation anchor missing");
   await earningsNav.evaluate(el => el.click());
   if (await page.evaluate(() => location.hash) !== "#earnings") {
@@ -174,15 +209,17 @@ try {
   const earningsGroups = page.locator("#earnings .week-earnings-panels > .calendar-status-group");
   const earningsTabIds = ["week-earnings-today", "week-earnings-upcoming", "week-earnings-published"];
   let earningsAccordionSelector = null;
-  for (let i = 0; i < await earningsGroups.count(); i++) {
-    const group = earningsGroups.nth(i);
-    if (await group.locator("details.earnings-accordion").count() > 0) {
-      await page.locator(`#earnings label[for="${earningsTabIds[i]}"]`).click();
-      earningsAccordionSelector = `#earnings .week-earnings-panels > .calendar-status-group:nth-child(${i + 1}) details.earnings-accordion`;
-      break;
+  if (!absenceMode) {
+    for (let i = 0; i < await earningsGroups.count(); i++) {
+      const group = earningsGroups.nth(i);
+      if (await group.locator("details.earnings-accordion").count() > 0) {
+        await page.locator(`#earnings label[for="${earningsTabIds[i]}"]`).click();
+        earningsAccordionSelector = `#earnings .week-earnings-panels > .calendar-status-group:nth-child(${i + 1}) details.earnings-accordion`;
+        break;
+      }
     }
+    if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
   }
-  if (!earningsAccordionSelector) throw new Error("no earnings accordion available in any current-week tab");
 
   // Select a non-empty economic-calendar tab before testing its accordion.
   // The default "today" tab can legitimately contain zero events while
@@ -200,68 +237,94 @@ try {
   }
   if (!economicAccordionSelector) throw new Error("no economic accordion available in any current-week tab");
 
-  const detailsTests = [
-    await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"),
-    await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"),
-    await toggleDetails("details.sector-collapse")
-  ];
-
-  const focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
-    nodes => nodes.map(a => a.href)
-  );
-  if (focusLinks.length !== 5) throw new Error(`expected 5 focus news links, got ${focusLinks.length}`);
-  if (!focusLinks.every(url => /^https:\/\//i.test(url) && !url.includes("undefined"))) {
-    throw new Error("focus news contains an invalid HTTPS source URL");
+  const detailsTests = [];
+  if (earningsAccordionSelector) {
+    detailsTests.push(await toggleDetails(earningsAccordionSelector, ".earnings-accordion-toggle"));
   }
-  const allowedFocusSource = (url, record) => {
-    try {
-      const host = new URL(url).hostname.toLowerCase();
-      const source = String(record?.source || "").toLowerCase();
-      const primary = host === "hk.investing.com" || host === "www.investing.com"
-        || host === "cnyes.com" || host.endsWith(".cnyes.com")
-        || host === "reuters.com" || host.endsWith(".reuters.com")
-        || host === "apnews.com" || host.endsWith(".apnews.com");
-      const officialChina = (host === "gov.cn" || host.endsWith(".gov.cn"))
-        && source.includes("中國政府網");
-      const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
-        && source.includes("statistics canada");
-      const officialUsLabor = ((host === "bls.gov" || host.endsWith(".bls.gov"))
-        && (source.includes("bureau of labor statistics") || source.includes("bls")))
-        || ((host === "dol.gov" || host.endsWith(".dol.gov"))
-          && source.includes("u.s. department of labor"));
-      const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
-        && source.includes("institute for supply management");
-      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");
-      const reutersSyndication = source.includes("reuters") && (
-        ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
-        || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
-          && source.includes("marketscreener"))
-        || ((host === "fidelity.com" || host.endsWith(".fidelity.com"))
-          && source.includes("fidelity"))
+  detailsTests.push(await toggleDetails(economicAccordionSelector, ".econ-toggle, .econ-event-toggle"));
+
+  // The desktop MUSE layout intentionally opens sector disclosures and hides
+  // their summaries in favor of a two-column heatmap. Test the original
+  // accordion interaction after the responsive layout tears down on mobile.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.locator(".tacd-dash").waitFor({ state: "detached", timeout: 5000 });
+  await page.locator("details.sector-collapse > summary").first().waitFor({ state: "visible", timeout: 5000 });
+  detailsTests.push(await toggleDetails("details.sector-collapse"));
+
+  let focusLinks = [];
+  let headlineLinks = [];
+  if (absenceMode) {
+    for (const selector of ["#news-scan", "#sp500-earnings-health"]) {
+      const target = page.locator(selector);
+      if (await target.count() > 0 && !(await target.isHidden())) {
+        throw new Error("Stage 4 absence mode must hide " + selector);
+      }
+    }
+    if (!(await page.locator(".top-warning .editorial-absence-banner").isVisible())) {
+      throw new Error("Stage 4 absence mode must show the prominent top warning");
+    }
+    const absenceText = await page.locator(".top-warning .editorial-absence-banner").innerText();
+    if (!absenceText.includes(editorial.error_code) || !absenceText.includes(editorial.absence_reason)) {
+      throw new Error("Stage 4 absence banner must retain exact error_code and reason");
+    }
+  } else {
+      focusLinks = await page.locator("#global-focus .newsmeta a[href]").evaluateAll(
+        nodes => nodes.map(a => a.href)
       );
-      const focusTaiwanCna = (host === "focustaiwan.tw" || host.endsWith(".focustaiwan.tw"))
-        && source.includes("focus taiwan") && source.includes("中央社");
-      const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
-        && source === "marketwatch";
-      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
-        || focusTaiwanCna || marketWatchOriginal;
-    } catch { return false; }
-  };
-  if (!focusLinks.every((url, index) =>
-    url === editorialFocus[index]?.url && allowedFocusSource(url, editorialFocus[index]))) {
-    throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
-  }
-
-  const headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
-    nodes => nodes.map(a => a.href)
-  );
-  if (headlineLinks.length !== 10) throw new Error(`expected 10 market headline links, got ${headlineLinks.length}`);
-  if (!headlineLinks[9].startsWith("https://") || headlineLinks[9].includes("undefined")) {
-    throw new Error("last market headline has an invalid source URL");
+      if (focusLinks.length !== 5) throw new Error(`expected 5 focus news links, got ${focusLinks.length}`);
+      if (!focusLinks.every(url => /^https:\/\//i.test(url) && !url.includes("undefined"))) {
+        throw new Error("focus news contains an invalid HTTPS source URL");
+      }
+      const allowedFocusSource = (url, record) => {
+        try {
+          const host = new URL(url).hostname.toLowerCase();
+          const source = String(record?.source || "").toLowerCase();
+          const primary = host === "hk.investing.com" || host === "www.investing.com"
+            || host === "cnyes.com" || host.endsWith(".cnyes.com")
+            || host === "reuters.com" || host.endsWith(".reuters.com")
+            || host === "apnews.com" || host.endsWith(".apnews.com");
+          const officialChina = (host === "gov.cn" || host.endsWith(".gov.cn"))
+            && source.includes("中國政府網");
+          const officialCanada = (host === "statcan.gc.ca" || host.endsWith(".statcan.gc.ca"))
+            && source.includes("statistics canada");
+          const officialUsLabor = ((host === "bls.gov" || host.endsWith(".bls.gov"))
+            && (source.includes("bureau of labor statistics") || source.includes("bls")))
+            || ((host === "dol.gov" || host.endsWith(".dol.gov"))
+              && source.includes("u.s. department of labor"));
+          const officialIsm = (host === "ismworld.org" || host.endsWith(".ismworld.org"))
+            && source.includes("institute for supply management");
+          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");
+          const reutersSyndication = source.includes("reuters") && (
+            ((host === "yahoo.com" || host.endsWith(".yahoo.com")) && source.includes("yahoo"))
+            || ((host === "marketscreener.com" || host.endsWith(".marketscreener.com"))
+              && source.includes("marketscreener"))
+            || ((host === "fidelity.com" || host.endsWith(".fidelity.com"))
+              && source.includes("fidelity"))
+          );
+          const focusTaiwanCna = (host === "focustaiwan.tw" || host.endsWith(".focustaiwan.tw"))
+            && source.includes("focus taiwan") && source.includes("中央社");
+          const marketWatchOriginal = (host === "marketwatch.com" || host.endsWith(".marketwatch.com"))
+            && source === "marketwatch";
+          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+            || focusTaiwanCna || marketWatchOriginal;
+        } catch { return false; }
+      };
+      if (!focusLinks.every((url, index) =>
+        url === editorialFocus[index]?.url && allowedFocusSource(url, editorialFocus[index]))) {
+        throw new Error("focus news URL does not match its Stage 4 source attribution or approved source class");
+      }
+    
+      headlineLinks = await page.locator("#headlines .newsmeta a[href]").evaluateAll(
+        nodes => nodes.map(a => a.href)
+      );
+      if (headlineLinks.length !== 10) throw new Error(`expected 10 market headline links, got ${headlineLinks.length}`);
+      if (!headlineLinks[9].startsWith("https://") || headlineLinks[9].includes("undefined")) {
+        throw new Error("last market headline has an invalid source URL");
+      }
   }
 
   const investingLinks = await page.locator('a[href^="https://hk.investing.com/"], a[href^="https://www.investing.com/"]').count();
@@ -302,7 +365,13 @@ try {
   // Validate the agenda against this Run's authoritative current-week calendar.
   // Do not hard-code a prior week's speaker/date: a genuinely empty current week
   // must render the approved empty state rather than replaying stale events.
-  const calendarPath = path.join(path.dirname(htmlPath), "calendar.json");
+  const htmlReportDate = path.basename(htmlPath).match(/(\d{4}-\d{2}-\d{2})/)?.[1];
+  const datedCalendarPath = htmlReportDate
+    ? path.join(path.dirname(htmlPath), `calendar-${htmlReportDate}.json`)
+    : null;
+  const defaultCalendarPath = path.join(path.dirname(htmlPath), "calendar.json");
+  const calendarPath = datedCalendarPath && fs.existsSync(datedCalendarPath)
+    ? datedCalendarPath : defaultCalendarPath;
   if (!fs.existsSync(calendarPath)) throw new Error("Run-scoped calendar.json missing for Fed agenda QA");
   const calendarDoc = JSON.parse(fs.readFileSync(calendarPath, "utf8"));
   const weekStart = String(calendarDoc.week_start || "").slice(0, 10);

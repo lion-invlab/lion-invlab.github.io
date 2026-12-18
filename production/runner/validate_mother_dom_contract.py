@@ -8,6 +8,45 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
 
 
+# Explicit allowlist for the MUSE presentation layer. These nodes are created
+# by the Builder after all data/DOM checks; mother-owned style/script nodes
+# remain byte-for-byte identical and every extra ID must be listed here.
+BUILDER_ADDED_NODE_TAGS = {
+    "tac-fed-agenda-layout-css": "style",
+    "tac-pct-box-css": "style",
+    "tac-nav-position-fix": "style",
+    "tac-nav-position-fix-js": "script",
+    "tac-toolbar-unify": "style",
+    "tac-unify-fix": "style",
+    "tac-unify-fix-js": "script",
+    "tac-desktop-css": "style",
+    "tac-desktop-dark-css": "style",
+    "tac-desktop-theme-init": "script",
+    "tac-theme-toggle": "button",
+    "tac-desktop-js": "script",
+    "tac-sparkline-css": "style",
+    "tac-dated-title-fix": "style",
+    "tac-market-analysis-layout-css": "style",
+    "tac-seasonal-css": "style",
+    "tac-seasonal-js": "script",
+    "fed-watch": "span",
+}
+BUILDER_REQUIRED_NODE_IDS = {
+    "tac-fed-agenda-layout-css",
+    "tac-pct-box-css",
+    "tac-nav-position-fix",
+    "tac-nav-position-fix-js",
+    "tac-toolbar-unify",
+    "tac-unify-fix",
+    "tac-unify-fix-js",
+    "tac-desktop-css",
+    "tac-desktop-dark-css",
+    "tac-desktop-theme-init",
+    "tac-theme-toggle",
+    "tac-desktop-js",
+}
+
+
 def parse(path: str):
     return BeautifulSoup(Path(path).read_text(encoding="utf-8"), "lxml")
 
@@ -44,18 +83,35 @@ def main():
     args = ap.parse_args()
     mother, report = parse(args.mother), parse(args.report)
 
-    # The page's static code and CSS are immutable during daily data assembly.
+    # Mother-owned code/CSS remains byte-for-byte immutable. Only the exact
+    # Builder-owned presentation nodes below may be added after validation.
     for tag in ("style", "script"):
         left = [(dict(x.attrs), x.get_text()) for x in mother.find_all(tag)]
-        right = [(dict(x.attrs), x.get_text()) for x in report.find_all(tag)]
+        right = [
+            (dict(x.attrs), x.get_text()) for x in report.find_all(tag)
+            if x.get("id") not in BUILDER_ADDED_NODE_TAGS
+        ]
         if left != right:
-            raise ValueError(f"{tag} nodes or contents differ from the approved mother")
-    # IDs and navigation/tab wiring are part of the fixed mother contract.
+            raise ValueError(f"mother-owned {tag} nodes or contents differ from the approved mother")
+    for ident, expected_tag in BUILDER_ADDED_NODE_TAGS.items():
+        nodes = report.find_all(id=ident)
+        if len(nodes) > 1 or (nodes and nodes[0].name != expected_tag):
+            raise ValueError(f"Builder-owned node {ident} must be at most one <{expected_tag}>")
+    missing_builder_nodes = sorted(
+        ident for ident in BUILDER_REQUIRED_NODE_IDS
+        if len(report.find_all(id=ident)) != 1
+    )
+    if missing_builder_nodes:
+        raise ValueError("unified Builder presentation nodes missing: " + ", ".join(missing_builder_nodes))
+    # IDs and navigation/tab wiring remain fixed except for the exact Builder-owned additions.
     left_ids = Counter(x.get("id") for x in mother.find_all(id=True))
-    right_ids = Counter(x.get("id") for x in report.find_all(id=True))
+    right_ids = Counter(
+        x.get("id") for x in report.find_all(id=True)
+        if x.get("id") not in BUILDER_ADDED_NODE_TAGS
+    )
     if left_ids != right_ids:
         missing, added = list((left_ids - right_ids).elements()), list((right_ids - left_ids).elements())
-        raise ValueError(f"ID inventory changed; missing={missing[:12]}, added={added[:12]}")
+        raise ValueError(f"mother ID inventory changed; missing={missing[:12]}, added={added[:12]}")
 
     stable_selectors = [
         ("#overview > section.grid.two > article.card.bluf > p", "summary paragraph"),
@@ -81,11 +137,49 @@ def main():
         include_style = selector in {"#market-analysis", "#sp500-earnings-health", "#sentiment .sent > .sbox:last-child", "#sentiment .cnn-fg-preview .fg6-score", "#view .focus-panel.focus-market .key"}
         left_compare, right_compare = left, right
         if selector == "#market-analysis":
-            # The five content nodes are dynamic; all surrounding mother-owned wrappers,
-            # headings, IDs, classes, attributes and styles must remain identical.
+            # The five content nodes and Builder-owned quick-read strip are dynamic;
+            # the five mother-owned layers and all surrounding wrappers remain fixed.
             left_compare, right_compare = copy.deepcopy(left), copy.deepcopy(right)
             for dynamic in left_compare.select(".market-analysis-content") + right_compare.select(".market-analysis-content"):
                 dynamic.clear()
+            for dynamic in right_compare.select(".muse-speed"):
+                dynamic.decompose()
+        if selector == "#sp500-earnings-health":
+            # MUSE hides this mother-owned slot when no fresh FactSet snapshot exists.
+            # Permit only the exact display:none addition, while proving the original
+            # style, DOM skeleton and every navigation anchor remain reserved.
+            hidden_state = right.get("data-earnings-health-state") == "hidden-no-data"
+            if hidden_state:
+                if not right.has_attr("hidden"):
+                    raise ValueError("earnings-health hidden-no-data state requires the hidden attribute")
+                base_style = str(left.get("style") or "").strip().rstrip(";")
+                expected_style = (base_style + ";" if base_style else "") + "display:none"
+                if str(right.get("style") or "").strip().rstrip(";") != expected_style:
+                    raise ValueError("earnings-health hidden state may only append display:none to the mother style")
+                mother_links = mother.select('a[href="#sp500-earnings-health"]')
+                report_links = report.select('a[href="#sp500-earnings-health"]')
+                if len(mother_links) != len(report_links):
+                    raise ValueError("earnings-health navigation anchor inventory changed")
+                for source_link, report_link in zip(mother_links, report_links):
+                    link_base = str(source_link.get("style") or "").strip().rstrip(";")
+                    link_expected = (link_base + ";" if link_base else "") + "display:none"
+                    if (not report_link.has_attr("hidden")
+                            or report_link.get("data-earnings-health-state") != "hidden-no-data"
+                            or str(report_link.get("style") or "").strip().rstrip(";") != link_expected):
+                        raise ValueError("earnings-health navigation must be hidden without removing its mother slot")
+                right_compare = copy.deepcopy(right)
+                if left.has_attr("style"):
+                    right_compare["style"] = left.get("style")
+                else:
+                    right_compare.attrs.pop("style", None)
+            elif right.has_attr("hidden") or right.get("data-earnings-health-state"):
+                raise ValueError("earnings-health hidden state is inconsistent with an available snapshot")
+        if selector == "#tac-side-tools":
+            # The unified Builder adds one explicit route back to the report homepage.
+            right_compare = copy.deepcopy(right)
+            for link in right_compare.select("a.tac-side-link"):
+                if "早報首頁" in link.get_text(" ", strip=True):
+                    link.decompose()
         if selector in {
             "#overview > section.grid.two > article.card.bluf > p",
             "#view .focus-panel.focus-market .key",

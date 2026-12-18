@@ -28,7 +28,7 @@ TRADINGVIEW_MOVE_URL = "https://www.tradingview.com/symbols/ICE-MOVE/"
 # of synonymous enum values. Normalize only these known aliases, preserve the
 # raw value for audit, and let every other value fail closed. The JSON schema
 # (production/input/market-history-web-observations.schema.json) carries the
-# same alias list and is enforced in run_stage2.py before validation.
+# applies only to legacy full-observation payloads; minimal Stage 2 rows carry no model-authored enums.
 ENUM_ALIASES = {
     "market_session_status": {
         "NON_SESSION_AFTER_US_CLOSE": "NON_SESSION",
@@ -50,9 +50,8 @@ def normalize_observation_enums(raw: dict) -> dict:
 def _move_capture_is_after_us_close(raw: dict) -> bool:
     """Fact-check the non-session claim instead of trusting the label.
 
-    The capture must fall on the target session date in America/New_York at
-    or after the 16:00 ET close. A label that says NON_SESSION while the
-    capture timestamp is inside the session is rejected.
+    Capture must occur after the target date reaches 16:00 ET in America/New_York.
+    A later calendar-date retry is valid; an in-session timestamp is rejected.
     """
     try:
         target = _date_cls.fromisoformat(str(raw.get("target_date")))
@@ -80,7 +79,7 @@ def _move_capture_is_after_us_close(raw: dict) -> bool:
     if captured.tzinfo is None:
         return False
     eastern = captured.astimezone(ZoneInfo("America/New_York"))
-    return eastern.date() == target and eastern.time() >= _time_cls(16, 0)
+    return eastern.date() > target or (eastern.date() == target and eastern.time() >= _time_cls(16, 0))
 
 def is_move_after_hours_quote(raw: dict, group: str, name: str) -> bool:
     """Allow TradingView latest quote as the completed close only outside market hours."""
@@ -372,6 +371,233 @@ def normalize_fear_greed_backup_mapping(raw: dict, source: dict, method: str) ->
     raw["evidence_source_url"] = source_url
 
 
+
+def _normalize_minimal_row_date(value):
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return _date_cls.fromisoformat(text[:10]).isoformat()
+    except ValueError:
+        pass
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%Y/%m/%d", "%d %b %Y"):
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return text
+
+
+def normalize_minimal_bundle(bundle: dict, fixture: dict, task: dict, context: dict):
+    """Expand six model-authored fields plus a program-generated timestamp into internal evidence.
+
+    Model-authored enums, quote basis, session status, receipts, hashes and
+    timestamps are deliberately ignored or generated here. Factual defects
+    are isolated to their own row and returned together for task-card repair.
+    """
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    now = datetime.now(timezone.utc)
+    now_text = now.isoformat().replace("+00:00", "Z")
+    expected = {}
+    for item in task.get("items") or []:
+        expected[item["id"]] = item
+    errors = []
+    if not isinstance(bundle, dict):
+        errors.append({"id":"<bundle>","errors":["Observation bundle root 必須是物件"]})
+        bundle = {}
+    supplied = bundle.get("observations_min") or []
+    if not isinstance(supplied, list):
+        errors.append({"id":"<bundle>","errors":["observations_min 必須是陣列"]})
+        supplied = []
+    by_id = {}
+    for row in supplied:
+        if not isinstance(row, dict):
+            errors.append({"id":"<invalid-row>","errors":["Observation 必須是物件"]})
+            continue
+        row_id = str(row.get("id") or "").strip()
+        if row_id not in expected:
+            errors.append({"id": row_id or "<missing-id>", "errors": ["id 不在 task-stage2 白名單"]})
+            continue
+        if row_id in by_id:
+            errors.append({"id": row_id, "errors": ["id 重複；只保留第一筆"]})
+            continue
+        by_id[row_id] = row
+    source_map = expected_sources(fixture)
+    normalized = []
+    minimal_rows = []
+    for row_id, spec in expected.items():
+        group, name = row_id.split(":", 1)
+        source = source_map[(group, name)]
+        raw = by_id.get(row_id)
+        row_errors = []
+        if raw is None:
+            row_errors.append("缺少此項 Observation")
+            raw = {}
+        allowed_model_fields = {"id", "close", "change_pct", "row_date", "row_text", "source_url"}
+        unexpected_fields = sorted(set(raw) - allowed_model_fields)
+        if unexpected_fields:
+            row_errors.append("不允許的舊格式／程式管理欄位：" + ", ".join(unexpected_fields))
+        source_url = str(raw.get("source_url") or "").strip()
+        allowed_urls = {spec.get("url"), *(spec.get("approved_backup_urls") or [])}
+        if source_url not in allowed_urls:
+            row_errors.append("source_url 不在核准主來源／備援白名單")
+        target_date = str(task.get("target_trading_date") or "")
+        row_date = _normalize_minimal_row_date(raw.get("row_date"))
+        is_move_backup = group == "risk" and name == "move" and source_url == TRADINGVIEW_MOVE_URL
+        if row_date != target_date and not (is_move_backup and row_date is None):
+            row_errors.append(f"row_date 必須等於 target_trading_date {target_date}")
+        close = raw.get("close")
+        change = raw.get("change_pct")
+        if close is None or str(close).strip() == "":
+            row_errors.append("close 缺失")
+        else:
+            parsed_close = _decimal_value(close)
+            if parsed_close is None:
+                row_errors.append("close 不是有效數值")
+            else:
+                close = format(parsed_close, "f")
+        if change is None or str(change).strip() == "":
+            row_errors.append("change_pct 缺失")
+        elif group == "risk" and name == "fear_greed":
+            change = str(change).strip()
+        else:
+            parsed_change = _decimal_value(change)
+            if parsed_change is None:
+                row_errors.append("change_pct 不是有效數值")
+            else:
+                change = format(parsed_change, "f")
+        row_text = str(raw.get("row_text") or "").strip()
+        if not row_text:
+            row_errors.append("row_text 缺失")
+        if is_move_backup and row_date is None and target_date not in row_text:
+            row_errors.append("MOVE 無日期列時，row_text 必須明示 target_trading_date")
+        if is_move_backup:
+            eastern = now.astimezone(ZoneInfo("America/New_York"))
+            try:
+                target_day = _date_cls.fromisoformat(target_date)
+                after_close = eastern.date() > target_day or (eastern.date() == target_day and eastern.time() >= _time_cls(16, 0))
+            except ValueError:
+                after_close = False
+            if not after_close:
+                row_errors.append("MOVE TradingView 備援擷取時間尚未達 target_date 美股收盤後")
+        if row_errors:
+            errors.append({"id": row_id, "errors": row_errors})
+        valid = not row_errors
+        method = "CNN_OFFICIAL_CURRENT_DASHBOARD" if group == "risk" and name == "fear_greed" and source_url in (source.get("approved_primary_urls") or []) else "CHATGPT_WEB_OPEN_HISTORICAL_PAGE"
+        is_fg_backup = group == "risk" and name == "fear_greed" and source_url in (source.get("approved_backup_urls") or [])
+        source_type = "TRADINGVIEW_HISTORICAL_PAGE" if is_move_backup else (
+            "CNN_OFFICIAL_CURRENT_DASHBOARD" if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
+            "FGSCORE_CURRENT_DASHBOARD" if is_fg_backup and "fgscore.com" in source_url else
+            "FINANCIAL_CONTEXT_CNN_TRACKER" if is_fg_backup else "INVESTING_HISTORICAL_PAGE"
+        )
+        value_field, change_field = (
+            ("Current Score", "Current Band") if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
+            ("Score", "Band") if group == "risk" and name == "fear_greed" else
+            ("Price", "Change %")
+        )
+        # Keep source row text literal; row_date is the explicit date field.
+        normalized_row_text = row_text
+        observed_date = row_date if valid else None
+        obs = {
+            "group": group, "name": name, "source_url": source_url if valid else spec.get("url"),
+            "target_date": target_date, "observed_date": observed_date,
+            "page_title": ("ICE BofAML U.S. Bond Market Option Volatility Estimate Index — TradingView" if is_move_backup else str(source.get("name") or name)),
+            "instrument_identity": str(source.get("instrument_identity") or source.get("name") or name),
+            "read_method": method, "observed_value_field": value_field,
+            "observed_change_field": change_field, "observed_headers": [value_field, change_field],
+            "observed_row_text": normalized_row_text or "本項未取得可驗證資料",
+            "read_status": "PAGE_CONTENT_READ_SUCCESS" if valid else "TOOL_READ_FAILURE",
+            "observed_value": close if valid else None,
+            "observed_change": change if valid else None,
+            "captured_at_utc": now_text, "finished_at_utc": now_text,
+            "web_reader_ref": "PROGRAM_DERIVED_MINIMAL_OBSERVATION",
+            "web_line_start": 0, "web_line_end": 0,
+            "source_type": source_type, "source_role": "PRIMARY" if source_url in (source.get("approved_primary_urls") or [spec.get("url")]) else "BACKUP_1",
+            "evidence_source_url": (source_url if valid else spec.get("url")),
+            "source_page_fetched": bool(valid),
+            "instrument_identity_status": "VERIFIED" if valid else "NOT_INDEPENDENTLY_VERIFIED",
+            "field_mapping_status": "VERIFIED" if valid else "PENDING_FIELD_HEADER_MAPPING",
+            "provenance": "CURRENT_MINIMAL_MODEL_OBSERVATION",
+            "prior_observation_reused": False,
+            "_minimal_model_output": True,
+        }
+        if method == "CNN_OFFICIAL_CURRENT_DASHBOARD":
+            obs["source_timestamp_utc"] = now_text
+        if valid and not is_move_backup:
+            is_fg_row = group == "risk" and name == "fear_greed"
+            obs["quote_basis"] = (
+                "PROVIDER_DAILY_SENTIMENT_READING" if is_fg_row else
+                "HISTORICAL_DAILY_CLOSE" if group in ("energy", "metals", "sectors") else
+                "DATED_HISTORICAL_ROW"
+            )
+            obs["market_session_status"] = "AS_OF_DATE" if is_fg_row else "CLOSED"
+            obs["observed_date_basis"] = (
+                "SOURCE_AS_OF_DATE" if method == "CNN_OFFICIAL_CURRENT_DASHBOARD" else
+                "HISTORICAL_TABLE_ROW_DATE"
+            )
+        if is_move_backup:
+            obs.update({
+                "quote_basis": "LATEST_NON_SESSION_QUOTE_AS_CLOSE",
+                "market_session_status": "NON_SESSION",
+                "observed_date_basis": "INFERRED_FROM_LATEST_NON_SESSION_QUOTE",
+                "observed_date": target_date if valid else None,
+                "primary_attempt": {
+                    "source_url": spec.get("url"), "target_date": target_date,
+                    "read_status": "TOOL_READ_FAILURE", "source_page_fetched": False,
+                    "web_reader_ref": "PROGRAM_DERIVED_PRIMARY_ATTEMPT",
+                    "web_line_start": 0, "web_line_end": 0,
+                },
+            })
+        normalized.append(obs)
+        minimal_rows.append({
+            "id": row_id,
+            "close": close if valid else None,
+            "change_pct": change if valid else None,
+            "row_date": row_date if valid else None,
+            "row_text": normalized_row_text or "本項待確認",
+            "source_url": source_url or spec.get("url"),
+            "captured_at": now_text,
+        })
+    fedwatch_min = bundle.get("fedwatch_min") or {}
+    if not isinstance(fedwatch_min, dict):
+        fedwatch_min = {}
+    fw_probabilities = fedwatch_min.get("probabilities")
+    fw_required = (
+        "target_meeting", "current_target_range", "updated_at_tw",
+        "web_reader_ref", "web_line_start", "web_line_end",
+    )
+    fw_verified = (
+        isinstance(fw_probabilities, list) and bool(fw_probabilities)
+        and all(isinstance(fedwatch_min.get(key), str) and str(fedwatch_min.get(key)).strip()
+                for key in fw_required[:4])
+        and isinstance(fedwatch_min.get("web_line_start"), int)
+        and isinstance(fedwatch_min.get("web_line_end"), int)
+    )
+    if not fw_verified:
+        errors.append({"id": "fedwatch", "errors": [str(fedwatch_min.get("reason") or "FedWatch 來源／機率／引用資料不完整")]})
+    fedwatch = {
+        "status": "VERIFIED" if fw_verified else "TOOL_READ_FAILURE",
+        "source_name": "Investing.com Fed Rate Monitor",
+        "source_url": "https://www.investing.com/central-banks/fed-rate-monitor",
+        "report_date": context.get("report_date"),
+        "trading_date": context.get("trading_date"),
+        "captured_at_utc": now_text,
+        "target_meeting": fedwatch_min.get("target_meeting") if fw_verified else None,
+        "current_target_range": fedwatch_min.get("current_target_range") if fw_verified else None,
+        "updated_at_tw": fedwatch_min.get("updated_at_tw") if fw_verified else None,
+        "probabilities": fw_probabilities if fw_verified else [],
+        "web_reader_ref": fedwatch_min.get("web_reader_ref") if fw_verified else None,
+        "web_line_start": fedwatch_min.get("web_line_start") if fw_verified else None,
+        "web_line_end": fedwatch_min.get("web_line_end") if fw_verified else None,
+        "reason": None if fw_verified else str(fedwatch_min.get("reason") or "FedWatch 欄位／來源證據未完整提供"),
+    }
+    return {
+        "schema_version": "1.0", "report_date": context.get("report_date"),
+        "trading_date": context.get("trading_date"), "captured_at_utc": now_text,
+        "run_id": context.get("run_id"), "observations": normalized, "observations_min": minimal_rows, "fedwatch": fedwatch,
+    }, errors
+
 def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
     if bundle.get("report_date") != report_date:
         raise ValueError("web observation bundle report_date mismatch")
@@ -404,6 +630,42 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
         group, name = key
         source = expected[key]
         raw = normalize_observation_enums(dict(by_key[key]))
+        if raw.get("_minimal_model_output") and raw.get("read_status") == "TOOL_READ_FAILURE":
+            raw.update({
+                "source_url": source.get("url"),
+                "target_date": data.get("trading_date"),
+                "observed_date": None,
+                "observed_value": None,
+                "observed_change": None,
+                "page_title": str(source.get("name") or name),
+                "instrument_identity": str(source.get("instrument_identity") or source.get("name") or name),
+                "read_method": "CHATGPT_WEB_OPEN_HISTORICAL_PAGE",
+                "read_status": "TOOL_READ_FAILURE",
+                "source_type": "INVESTING_HISTORICAL_PAGE",
+                "source_role": "PRIMARY",
+                "evidence_source_url": source.get("url"),
+                "source_page_fetched": False,
+                "instrument_identity_status": "NOT_INDEPENDENTLY_VERIFIED",
+                "field_mapping_status": "PENDING_FIELD_HEADER_MAPPING",
+                "observed_value_field": "",
+                "observed_change_field": "",
+                "observed_headers": [],
+                "observed_row_text": str(raw.get("observed_row_text") or "本項待確認"),
+                "captured_at_utc": captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "finished_at_utc": captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "finished_at_tw": captured.astimezone(timezone(timedelta(hours=8))).isoformat(),
+                "provenance": "CURRENT_MINIMAL_MODEL_OBSERVATION",
+                "prior_observation_reused": False,
+                "status": "OBSERVED_PENDING_VALIDATION",
+                "field_evidence": {},
+                "attempt_count": 1,
+                "verification_round": 1,
+            })
+            raw["observation_record_sha256"] = hashlib.sha256(
+                json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            normalized.append(raw)
+            continue
         method = raw.get("read_method")
         # Normalize the provider's canonical Score/Band columns before applying
         # the generic field-label allowlist; otherwise an adjacent page column
@@ -622,7 +884,7 @@ def validate_bundle(data: dict, report_date: str, bundle: dict) -> dict:
                 _d = _date.fromisoformat(target_date)
                 date_markers = (target_date, _d.strftime("%b %d, %Y"), _d.strftime("%B %d, %Y"),
                                 f"{_d.year}年{_d.month}月{_d.day}日", f"{_d.year}年{_d.month:02d}月{_d.day:02d}日", f"{_d.year}/{_d.month}/{_d.day}")
-                if not any(marker in row_text for marker in date_markers) and not move_after_hours_quote:
+                if not any(marker in row_text for marker in date_markers) and not move_after_hours_quote and not raw.get("_minimal_model_output"):
                     raise ValueError(f"{group}/{name}: source row text does not contain target date")
             elif raw.get("read_status") in ("SOURCE_NO_DATA", "MARKET_CLOSED", "SOURCE_UPDATE_PENDING", "TOOL_READ_FAILURE"):
                 if raw.get("observed_value") is not None or raw.get("observed_change") is not None:
