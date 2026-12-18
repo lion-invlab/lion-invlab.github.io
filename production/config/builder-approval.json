@@ -2,22 +2,22 @@
   "schema_version": "1.0",
   "status": "APPROVED_MAIN",
   "builder_path": "production/runner/build_review_html.py",
-  "builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+  "builder_blob_sha": "329a825ebd4ed0ae37df70310baa157b09080a59",
   "source_sim_builder_blob_sha": "6bf6eb2f5ae29774addf696c541c5b806953c7a3",
   "mother_manifest_path": "production/config/mother-template-manifest.json",
   "validation_evidence": {
-    "status": "PENDING_STAGE5_RUNTIME_QA",
-    "approved_builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
-    "note": "Owner explicitly authorized this exact Main Builder SHA for Stage 5 execution in Run TAC-2026-12-16-49647276645 only. This is not a global Stage 6 or publication approval. All Stage 5 runtime QA remains mandatory; no QA gate is waived."
+    "status": "PENDING_MERGE_CI",
+    "approved_builder_blob_sha": "329a825ebd4ed0ae37df70310baa157b09080a59",
+    "note": "Owner authorized updating this approval record to the exact Builder blob in the PR #453 merge candidate on 2026-12-18. Approval is limited to the five-day shadow run after merge CI passes; Stage 5 QA remains mandatory. This does not authorize homepage publication, replacement of Muse's preview, schedule changes, or any other Builder blob."
   },
   "approved_by_owner": true,
-  "approved_at": "2026-12-16",
+  "approved_at": "2026-12-18",
   "owner_approval_record": {
     "decision": "APPROVED",
-    "approved_builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
-    "approval_scope": "Exact Main Builder blob approved for Stage 5-only execution in Run TAC-2026-12-16-49647276645. Stage 5 QA remains mandatory. This does not authorize a different Run, Stage 6 code changes, or homepage publication.",
-    "approved_at": "2026-12-16",
-    "evidence": "The owner explicitly replied '授權' to the exact SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for the exact 2026-12-16 Run, with the stated scope limited to Stage 5 QA and Stage 6 review-preview continuation, not formal homepage publication."
+    "approved_builder_blob_sha": "329a825ebd4ed0ae37df70310baa157b09080a59",
+    "approval_scope": "Exact PR #453 merged Builder blob approved only for five-production-day shadow-run validation after merge CI passes. Muse remains the sole production publication source; this approval does not authorize homepage publication, Muse preview overwrite, or schedule changes.",
+    "approved_at": "2026-12-18",
+    "evidence": "User explicitly authorized updating builder-approval.json to the actual Builder blob SHA in the PR #453 merge candidate and prohibited approving any other unverified version."
   },
   "previous_validation_evidence": {
     "workflow_run_id": 46001434146,
@@ -26,5 +26,12 @@
     "scope": "Main validate-main-production completed successfully for the exact current Builder blob SHA 89cedbb36ec75628c813291adf1bd025c589266e. Passed production-module compilation, browser QA syntax checks, SHA-locked mother/manifest validation, Stage 2 and pre-build deterministic tests, Builder and earnings tests, Stage 5 scenario QA tests, isolated candidate Builder validation, and mother-owned DOM contract verification.",
     "url": "https://github.com/lion-invlab/lion-invlab.github.io/actions/runs/46001434146",
     "limitation": "This is Main code-validation evidence only. It does not establish a same-Run live market-data E2E or Stage 4–6 production acceptance."
+  },
+  "previous_owner_approval_record": {
+    "decision": "APPROVED",
+    "approved_builder_blob_sha": "f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9",
+    "approval_scope": "Exact Main Builder blob approved for Stage 5-only execution in Run TAC-2026-12-16-49647276645. Stage 5 QA remains mandatory. This does not authorize a different Run, Stage 6 code changes, or homepage publication.",
+    "approved_at": "2026-12-16",
+    "evidence": "The owner explicitly replied '授權' to the exact SHA f4ed3b87916cc0a6019c5fe9a55bea4aabb934a9 for the exact 2026-12-16 Run, with the stated scope limited to Stage 5 QA and Stage 6 review-preview continuation, not formal homepage publication."
   }
 }
