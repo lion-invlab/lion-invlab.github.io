@@ -34,6 +34,32 @@ class BuilderMuseUnificationTests(unittest.TestCase):
         self.assertEqual(builder.apply_sparklines(soup, {}), 0)
         self.assertIsNone(soup.select_one(".spark"))
 
+    def test_earnings_health_slot_is_hidden_not_removed_without_snapshot(self):
+        soup = BeautifulSoup(
+            '<html><head></head><body><a href="#sp500-earnings-health">盈餘健康度</a>'
+            '<section id="sp500-earnings-health"><p>stale FactSet copy</p></section></body></html>',
+            "html.parser",
+        )
+        health = soup.select_one("#sp500-earnings-health")
+        builder.hide_earnings_health_panel(soup, health)
+        self.assertIs(soup.select_one("#sp500-earnings-health"), health)
+        self.assertTrue(health.has_attr("hidden"))
+        self.assertEqual(health.get("data-earnings-health-state"), "hidden-no-data")
+        self.assertIn("display:none", health.get("style", ""))
+        anchor = soup.select_one('a[href="#sp500-earnings-health"]')
+        self.assertTrue(anchor.has_attr("hidden"))
+        self.assertEqual(anchor.get("data-earnings-health-state"), "hidden-no-data")
+
+    def test_desktop_market_rows_without_sparklines_keep_close_in_column_three(self):
+        self.assertIn(
+            '.row:not(.spark-row)>span.r:not(.pct-box){grid-column:3!important;grid-row:1!important}',
+            builder.MUSE_DESKTOP_CSS,
+        )
+
+    def test_pivot_copy_uses_muse_bull_bear_breadth_wording(self):
+        source = Path(builder.__file__).read_text(encoding="utf-8")
+        self.assertIn("傳統多空分水嶺公式", source)
+
 
 if __name__ == "__main__":
     unittest.main()
