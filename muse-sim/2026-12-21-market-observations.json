@@ -671,21 +671,23 @@
  "fedwatch": {
   "current_target_range": "4.00 - 4.25%",
   "target_meeting": "2027-01-27 01:00PM ET",
-  "future_price": 96.04,
+  "future_price": 95.835,
   "probabilities": [
    {
     "rate_range": "4.00%-4.25%",
     "outcome": "hold",
-    "probability_pct": 76.9
+    "probability_pct": 11.8,
+    "previous_day_pct": 14.2
    },
    {
     "rate_range": "4.25%-4.50%",
     "outcome": "hike",
-    "probability_pct": 23.1
+    "probability_pct": 88.2,
+    "previous_day_pct": 85.8
    }
   ],
   "source_url": "https://hk.investing.com/central-banks/fed-rate-monitor",
-  "page_updated": "Dec 18, 2026 21:39 GMT"
+  "page_updated": "2026-12-19 06:35 CST (更正後複查, HK page)"
  },
  "counts": {
   "verified": 44,
@@ -693,7 +695,7 @@
  },
  "known_conflicts": [
   "CNN prev close 43 vs 12/18 report current 32 (CNN series revised); adopted CNN current 41, prev 43",
-  "FedWatch hike prob 90.6% (12/18) -> 23.1% (12/19) sharp repricing, cause not confirmed; adopted page values",
+  "FedWatch corrected 2026-12-19: first read was a misread (sharp flip vs prior report with no matching news); rechecked Investing.com HK Fed Rate Monitor 2026-12-19 06:35 CST: hold 11.8% (prev day 14.2%), hike 88.2% (prev day 85.8%), future price 95.835, adopted per WR. CME screenshot 2026-12-19 07:02 Taipei (2027-01-27 meeting, current 400-425bp, hold 17.3%, hike to 425-450 82.7%) cross-checks direction only.",
   "Oil settlement quotes in news (Brent 89.93) vs Investing futures row 90.39; Investing adopted per WR",
   "Prev-close revisions vs 12/18 report on several items; Investing adopted"
  ]
