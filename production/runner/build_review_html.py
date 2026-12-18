@@ -5470,41 +5470,40 @@ def main():
                 extra = str(data["core_observation"].get("details", "")).strip()
                 main_text.replace_with(core_text + (("；補充：" + extra) if extra else ""))
         else:
+            # Monday mother: render every core point in the callout exactly like
+            # the weekday mother (bold label + text, <br> between points). The
+            # mother disclosure is only a supplement slot: keep it solely when
+            # real details text exists, under a reader-facing heading, and
+            # remove it otherwise. Internal placeholder wording must never
+            # reach readers, and points must never be swallowed by it.
             main_text.replace_with(core_text)
-            detail_nodes = disclosure.find_all("div", recursive=False)
-            if len(detail_nodes) != 2:
-                raise ValueError(
-                    f"core observation disclosure must retain its two mother-owned detail slots; found {len(detail_nodes)}"
-                )
-            first_heading = detail_nodes[0].find("b", recursive=False)
-            if first_heading is None:
-                raise ValueError("core observation disclosure heading slot missing")
-            first_heading.string = "本次核心觀察依據："
-            first_bolds = detail_nodes[0].find_all("b", recursive=False)
-            if len(first_bolds) > 1:
-                first_bolds[1].string = "其他補充："
-            first_texts = [
-                child for child in detail_nodes[0].contents
-                if isinstance(child, NavigableString) and str(child).strip()
-            ]
-            if not first_texts:
-                raise ValueError("core observation disclosure primary text slot missing")
+            points = data["core_observation"].get("points", []) or []
+            for point_index, point in enumerate(points):
+                label = str(point.get("label", "")).strip()
+                text_value = str(point.get("text", "")).strip()
+                if not label or not text_value:
+                    raise ValueError(f"core_observation.points[{point_index}] requires label and text")
+                label_node = soup.new_tag("b")
+                label_node.string = label + "："
+                disclosure.insert_before(soup.new_tag("br"))
+                disclosure.insert_before(label_node)
+                disclosure.insert_before(NavigableString(text_value))
             detail_text = str(data["core_observation"].get("details", "")).strip()
-            first_texts[0].replace_with(detail_text or "本次未提供額外補充內容。")
-            for extra_index, extra_text in enumerate(first_texts[1:]):
-                extra_text.replace_with(
-                    "其餘補充資料已整併於上方。" if extra_index == 0
-                    else "本段其他說明已整併於上方。"
+            if detail_text:
+                summary_node = disclosure.find("summary")
+                if summary_node is None:
+                    raise ValueError("core observation disclosure summary slot missing")
+                summary_node.clear()
+                summary_node.append("補充說明")
+                for stale_div in disclosure.find_all("div", recursive=False):
+                    stale_div.decompose()
+                detail_div = soup.new_tag(
+                    "div", attrs={"style": "padding:8px 0;line-height:1.6;color:#626a73"}
                 )
-            second_texts = [
-                child for child in detail_nodes[1].contents
-                if isinstance(child, NavigableString) and str(child).strip()
-            ]
-            if not second_texts:
-                raise ValueError("core observation disclosure secondary text slot missing")
-            second_texts[0].replace_with("本次未提供其他獨立補充；請以本報告資料日期與來源註記為準。")
-            for extra_text in second_texts[1:]:
-                extra_text.replace_with("")
+                detail_div.append(detail_text)
+                disclosure.append(detail_div)
+            else:
+                disclosure.decompose()
     else:
         raise ValueError("core_observation data missing; refusing to retain stale mother-template core text")
     # Fail closed if any Today Focus tab is stale, missing, or only partially assembled.
@@ -5529,8 +5528,15 @@ def main():
             raise ValueError("key levels must use all five Chinese labels in vertical rows")
     elif "數值待核實" not in levels_text:
         raise ValueError("pending key levels state did not assemble")
-    if data["core_observation"]["text"] not in focus_tabs["core"].get_text(" ", strip=True):
+    core_tab_text = focus_tabs["core"].get_text(" ", strip=True)
+    if data["core_observation"]["text"] not in core_tab_text:
         raise ValueError("core observation text did not assemble")
+    for point in data["core_observation"].get("points", []) or []:
+        if str(point.get("label", "")).strip() not in core_tab_text or str(point.get("text", "")).strip() not in core_tab_text:
+            raise ValueError("core observation point did not assemble: " + str(point.get("label", "")))
+    for placeholder in ("本次未提供", "失敗處理", "額外補充內容", "獨立補充"):
+        if placeholder in core_tab_text:
+            raise ValueError("internal placeholder wording leaked into core observation: " + placeholder)
     visible_focus_heading = soup.select_one(".today-focus-title")
     if visible_focus_heading and report_label not in visible_focus_heading.get_text(" ", strip=True):
         raise ValueError("today-focus heading retained a stale report date")
