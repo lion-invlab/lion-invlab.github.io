@@ -42,6 +42,16 @@ class RunStateTests(unittest.TestCase):
                      output_sha256="d" * 64)
         self.assertEqual(state["stages"]["STAGE_3"]["status"], "READY")
 
+    def test_stage2_delivered_with_notes_unlocks_stage3_without_partial(self):
+        state = step(self.state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
+        state = step(state, "STAGE_2", "SUBMITTED", "DELIVERED_WITH_NOTES",
+                     receipt_path="stage2-receipt.json", output_sha256="d" * 64)
+        self.assertEqual(state["stages"]["STAGE_2"]["status"], "DELIVERED_WITH_NOTES")
+        self.assertEqual(state["stages"]["STAGE_3"]["status"], "READY")
+        self.assertEqual(state["overall_status"], "RUNNING")
+
     def test_stage3_pass_unlocks_stage4(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
@@ -72,11 +82,11 @@ class RunStateTests(unittest.TestCase):
                      receipt_path="stage4-analysis-receipt.json", output_sha256="1" * 64)
         self.assertEqual(state["stages"]["STAGE_5"]["status"], "READY")
 
-    def test_stage5_partial_unlocks_stage6_preview_delivery_and_keeps_run_partial(self):
+    def test_stage5_notes_unlocks_stage6_delivery_and_keeps_run_notes(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
         state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
-        state = step(state, "STAGE_2", "SUBMITTED", "PARTIAL",
+        state = step(state, "STAGE_2", "SUBMITTED", "DELIVERED_WITH_NOTES",
                      receipt_path="stage2-receipt.json", output_sha256="d" * 64)
         state = step(state, "STAGE_3", "READY", "RUNNING",
                      lease_owner="github-stage3", lease_expires_at="2026-11-28T00:10:00Z")
@@ -89,18 +99,18 @@ class RunStateTests(unittest.TestCase):
                      receipt_path="stage4-receipt.json", output_sha256="1" * 64)
         state = step(state, "STAGE_5", "READY", "RUNNING",
                      lease_owner="github-stage5", lease_expires_at="2026-11-28T00:45:00Z")
-        state = step(state, "STAGE_5", "RUNNING", "PARTIAL",
+        state = step(state, "STAGE_5", "RUNNING", "DELIVERED_WITH_NOTES",
                      receipt_path="stage5-receipt.json", output_sha256="2" * 64)
-        self.assertEqual(state["overall_status"], "PARTIAL")
+        self.assertEqual(state["overall_status"], "RUNNING")
         self.assertEqual(state["stages"]["STAGE_6"]["status"], "READY")
         state = step(state, "STAGE_6", "READY", "RUNNING",
                      lease_owner="github-stage6", lease_expires_at="2026-11-28T01:00:00Z")
         state = step(state, "STAGE_6", "RUNNING", "PASS",
                      receipt_path="stage6-delivery-receipt.json", output_sha256="3" * 64)
         self.assertEqual(state["stages"]["STAGE_6"]["status"], "PASS")
-        self.assertEqual(state["overall_status"], "PARTIAL")
+        self.assertEqual(state["overall_status"], "DELIVERED_WITH_NOTES")
 
-    def test_stage6_pass_means_delivered_awaiting_approval_not_published(self):
+    def test_stage6_pass_means_delivered(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="chatgpt-stage2", lease_expires_at="2026-11-28T00:15:00Z")
         state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
@@ -119,13 +129,39 @@ class RunStateTests(unittest.TestCase):
                      lease_owner="github-stage5", lease_expires_at="2026-11-28T00:45:00Z")
         state = step(state, "STAGE_5", "RUNNING", "PASS",
                      receipt_path="stage5-receipt.json", output_sha256="2" * 64)
-        self.assertEqual(state["overall_status"], "REVIEW_READY")
+        self.assertEqual(state["overall_status"], "RUNNING")
         state = step(state, "STAGE_6", "READY", "RUNNING",
                      lease_owner="github-stage6", lease_expires_at="2026-11-28T01:00:00Z")
         self.assertEqual(state["overall_status"], "RUNNING")
         state = step(state, "STAGE_6", "RUNNING", "PASS",
                      receipt_path="stage6-delivery-receipt.json", output_sha256="3" * 64)
-        self.assertEqual(state["overall_status"], "AWAITING_APPROVAL")
+        self.assertEqual(state["overall_status"], "DELIVERED")
+        self.assertEqual(state["last_passed_stage"], "STAGE_6")
+
+    def test_stage6_delivered_with_notes_is_a_valid_terminal_status(self):
+        state = step(self.state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
+        state = step(state, "STAGE_2", "SUBMITTED", "PASS",
+                     receipt_path="stage2-receipt.json", output_sha256="d" * 64)
+        state = step(state, "STAGE_3", "READY", "RUNNING",
+                     lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_3", "RUNNING", "PASS",
+                     receipt_path="stage3-receipt.json", output_sha256="e" * 64)
+        state = step(state, "STAGE_4", "READY", "RUNNING",
+                     lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_4", "RUNNING", "PASS",
+                     receipt_path="stage4-receipt.json", output_sha256="f" * 64)
+        state = step(state, "STAGE_5", "READY", "RUNNING",
+                     lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_5", "RUNNING", "PASS",
+                     receipt_path="stage5-receipt.json", output_sha256="1" * 64)
+        state = step(state, "STAGE_6", "READY", "RUNNING",
+                     lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_6", "RUNNING", "DELIVERED_WITH_NOTES",
+                     receipt_path="stage6-delivery-receipt.json", output_sha256="2" * 64)
+        self.assertEqual(state["stages"]["STAGE_6"]["status"], "DELIVERED_WITH_NOTES")
+        self.assertEqual(state["overall_status"], "DELIVERED_WITH_NOTES")
         self.assertEqual(state["last_passed_stage"], "STAGE_6")
 
     def test_rejects_stale_state_version(self):
@@ -157,6 +193,8 @@ class RunStateTests(unittest.TestCase):
             new_status="READY", recovery=True)
         self.assertEqual(recovered["stages"]["STAGE_1"]["status"], "PASS")
         self.assertEqual(recovered["stages"]["STAGE_2"]["status"], "READY")
+        self.assertEqual(recovered["stages"]["STAGE_2"]["error_code"], "WORKER_INTERRUPTED")
+        self.assertEqual(len(recovered["stages"]["STAGE_2"]["attempt_history"]), 3)
 
     def test_recovery_from_unvalidated_submitted_stage2_requires_explicit_flag(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
@@ -175,15 +213,39 @@ class RunStateTests(unittest.TestCase):
         self.assertIsNone(item["output_sha256"])
         self.assertIsNone(item["receipt_path"])
 
-    def test_partial_stage_is_terminal_and_cannot_be_reopened(self):
+    def test_delivered_with_notes_stage_is_terminal_and_cannot_be_reopened(self):
         state = step(self.state, "STAGE_2", "READY", "RUNNING",
                      lease_owner="worker", lease_expires_at="2026-11-28T00:15:00Z")
         state = step(state, "STAGE_2", "RUNNING", "SUBMITTED", output_sha256="c" * 64)
-        state = step(state, "STAGE_2", "SUBMITTED", "PARTIAL",
+        state = step(state, "STAGE_2", "SUBMITTED", "DELIVERED_WITH_NOTES",
                      receipt_path="stage2-receipt.json", output_sha256="d" * 64)
         with self.assertRaisesRegex(ValueError, "Illegal stage transition"):
             transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
-                expected_status="PARTIAL", new_status="READY", recovery=True)
+                expected_status="DELIVERED_WITH_NOTES", new_status="READY", recovery=True)
+
+    def test_two_failures_then_success_preserves_both_failure_records(self):
+        state = step(self.state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-1", lease_expires_at="2026-11-28T00:15:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "FAILED", error_code="ATTEMPT_1_FAILED", reason="first failure")
+        state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+            expected_status="FAILED", new_status="READY", recovery=True)
+        state = step(state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-2", lease_expires_at="2026-11-28T00:30:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "FAILED", error_code="ATTEMPT_2_FAILED", reason="second failure")
+        state = transition_state(state, stage="STAGE_2", expected_version=state["state_version"],
+            expected_status="FAILED", new_status="READY", recovery=True)
+        state = step(state, "STAGE_2", "READY", "RUNNING",
+                     lease_owner="worker-3", lease_expires_at="2026-11-28T00:45:00Z")
+        state = step(state, "STAGE_2", "RUNNING", "PASS",
+                     receipt_path="stage2-receipt.json", output_sha256="f" * 64)
+        item = state["stages"]["STAGE_2"]
+        failures = [event for event in item["attempt_history"] if event["to_status"] == "FAILED"]
+        self.assertEqual([event["error_code"] for event in failures],
+                         ["ATTEMPT_1_FAILED", "ATTEMPT_2_FAILED"])
+        self.assertEqual([event["reason"] for event in failures],
+                         ["first failure", "second failure"])
+        self.assertEqual(item["error_code"], "ATTEMPT_2_FAILED")
+        self.assertEqual(item["status"], "PASS")
 
     def test_rejects_more_than_one_running_stage(self):
         state = dict(self.state)

@@ -461,7 +461,12 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
                 "checked_at_tw": source.get("verified_at_tw") or source.get("read_at_taipei") or source.get("read_at"),
                 "source_record_updated_at_tw": source.get("checked_at_tw"),
                 **verification,
-                "notes": source.get("note") if verification["verification_status"] in ("VERIFIED", "BACKUP_VERIFIED", "CLOSED") and verification.get("evidence_status") != "MARKET_CLOSED_UNVERIFIED" else "待擷取來源歷史資料列並逐項核對；目前僅有 Fixture 內來源中繼資料。",
+                "notes": (
+                    f"核准備援來源：{observation.get('source_type') or observation.get('source_role') or 'approved backup'}（{observation.get('evidence_source_url') or observation.get('source_url')}）"
+                    if verification["verification_status"] == "BACKUP_VERIFIED"
+                    else source.get("note") if verification["verification_status"] in ("VERIFIED", "CLOSED") and verification.get("evidence_status") != "MARKET_CLOSED_UNVERIFIED"
+                    else "待確認：來源資料列未完成核實。"
+                ),
             })
     for name, display in (data.get("sectors") or {}).items():
         source = (data.get("sector_sources") or {}).get(name) or {}
@@ -478,7 +483,12 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
             "checked_at_tw": source.get("verified_at_tw") or source.get("read_at_taipei") or source.get("read_at"),
             "source_record_updated_at_tw": source.get("checked_at_tw"),
             **verification,
-            "notes": source.get("note") if verification["verification_status"] == "VERIFIED" else "待擷取來源歷史資料列並逐項核對；目前僅有 Fixture 內來源中繼資料。",
+            "notes": (
+                f"核准備援來源：{source.get('name') or observation.get('source_role') or 'approved backup'}（{observation.get('evidence_source_url') or observation.get('source_url')}）"
+                if verification["verification_status"] == "BACKUP_VERIFIED"
+                else source.get("note") if verification["verification_status"] == "VERIFIED"
+                else "待確認：來源資料列未完成核實。"
+            ),
         })
     rows.sort(key=lambda row: (row["group"], row["name"]))
     if len(rows) != 44:
@@ -518,7 +528,7 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
     )
     # PASS means all 44 rows have complete, date-matched evidence. Screenshot-backed rows
     # are accepted as supplied but are not misreported as independently page-reconciled.
-    status = "PASS" if verified_count == 44 and observation_hash_missing_count == 0 else "PARTIAL" if verified_count else "PENDING"
+    status = "PASS" if pending_count == 0 and observation_hash_missing_count == 0 else "DELIVERED_WITH_NOTES"
     return {
         "schema_version": "1.2",
         "status": status,
@@ -545,7 +555,7 @@ def build_manifest(data: dict, report_date: str, browser_observations: dict | No
         "observation_record_hash_missing_count": observation_hash_missing_count,
         "raw_response_sha256_saved_count": raw_response_saved_count,
         "rows": rows,
-        "warning": f"本次來源欄位觀察：{verified_count} 項已核實、{closed_count} 項休市、{pending_count} 項待核實；其中 {screenshot_row_count} 項含使用者截圖欄位（{screenshot_field_count} 欄），{historical_page_only_row_count} 項完全由歷史頁核實；舊 Fixture 觀察紀錄不納入驗證。",
+        "warning": f"本次來源欄位觀察：{verified_count} 項已核實、{closed_count} 項休市、{pending_count} 項待確認；其中 {screenshot_row_count} 項含使用者截圖欄位（{screenshot_field_count} 欄），{historical_page_only_row_count} 項完全由歷史頁核實；舊 Fixture 觀察紀錄不納入驗證。",
     }
 
 

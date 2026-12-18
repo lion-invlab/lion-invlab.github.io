@@ -138,7 +138,7 @@ class Box44IntegrationTests(unittest.TestCase):
         self.assertEqual(nikkei["verification_status"], "VERIFIED")
         self.assertEqual(nikkei["verified_close"], 60632.73)
         self.assertEqual(move["verification_status"], "PENDING_CURRENT_RUN_BROWSER_OBSERVATION")
-        self.assertEqual(manifest["status"], "PARTIAL")
+        self.assertEqual(manifest["status"], "DELIVERED_WITH_NOTES")
         self.assertTrue(all(row["browser_observation_record"]["provenance"] == "CURRENT_BOX_BROWSER_DIRECT_OBSERVATION" for row in verified))
         self.assertTrue(all(row["browser_observation_record"]["web_reader_ref"] is None for row in verified))
 

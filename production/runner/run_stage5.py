@@ -12,6 +12,7 @@ from builder_approval import require_approved_builder, verify_governance_snapsho
 from stage_wr_loader import load_stage_wr
 from run_state import transition_state, validate_state
 from accept_stage_submission import write_state_atomic
+from stage4_absence import apply_stage4_absence_payload
 
 def sha(path:Path)->str:return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -19,48 +20,47 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
     """Create a Run-scoped smoke adapter that validates both verified and safely pending Fear & Greed states."""
     source_path=RUNNER/"interaction_smoke.mjs"
     source=source_path.read_text(encoding="utf-8")
-    score_old="""    const score = Number.parseFloat(scoreNode.textContent.trim());
+    score_old="""    const displayedText = scoreNode.textContent.trim();
+    const score = Number.parseFloat(displayedText);
     if (!Number.isFinite(score) || score < 0 || score > 100) {
-      throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
-    }"""
-    score_new="""    const scoreText = scoreNode.textContent.trim();
-    if (scoreText.startsWith("待核實")) {
-      if (marker.getAttribute("aria-hidden") !== "true"
-          || getComputedStyle(marker).display !== "none"
-          || String(marker.getAttribute("data-score") || "").trim()
-          || String(marker.style.getPropertyValue("left") || "").trim()) {
-        throw new Error("pending CNN Fear & Greed must keep its unverified marker hidden and unpositioned");
+      const markerHidden = getComputedStyle(marker).display === "none"
+        && marker.getAttribute("aria-hidden") === "true"
+        && !marker.hasAttribute("data-score")
+        && !marker.hasAttribute("aria-label");
+      const statusText = statusNode.textContent || "";
+      if (!displayedText.includes("待確認") || !markerHidden || !statusText.includes("待確認")) {
+        throw new Error("CNN Fear & Greed unavailable state must show 待確認 and hide the unbound marker");
       }
-      return { status: "PENDING", displayed_score: null, marker_hidden: true, synthetic_tests: [] };
+      return { status: "PENDING", displayed_text: displayedText, marker_hidden: true };
     }
-    const score = Number.parseFloat(scoreText);
-    if (!Number.isFinite(score) || score < 0 || score > 100) {
+    if (score < 0 || score > 100) {
       throw new Error("CNN Fear & Greed score is not a valid 0..100 number");
     }"""
+    score_new=score_old
     return_old='return { displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
-    speaker_pattern_old='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
-    speaker_pattern_new='const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
+    speaker_pattern_old='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams/i;'
+    speaker_pattern_new='  const speakerPattern = /Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Musalem/i;'
     return_new='return { status: "VERIFIED", displayed_score: score, rendered_position_pct: Number(initialPosition.toFixed(2)), synthetic_tests: synthetic };'
-    source_policy_old="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");"""
-    source_policy_new="""      const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
-        && source.includes("federal reserve");
-      const officialOecd = (host === "oecd.org" || host.endsWith(".oecd.org"))
-        && source.includes("oecd");
-      const officialOns = (host === "ons.gov.uk" || host.endsWith(".ons.gov.uk"))
-        && (source.includes("office for national statistics") || source.includes("ons"));
-      const officialZew = (host === "zew.de" || host.endsWith(".zew.de"))
-        && source.includes("zew");
-      const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
-        && source.includes("institute for supply management");"""
-    source_return_old="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialReleaseSyndication || reutersSyndication
-        || focusTaiwanCna || marketWatchOriginal;"""
-    source_return_new="""      return primary || officialChina || officialCanada || officialUsLabor || officialIsm
-        || officialFederalReserve || officialOecd || officialOns || officialZew
-        || officialReleaseSyndication || reutersSyndication || focusTaiwanCna || marketWatchOriginal;"""
+    source_policy_old="""          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");"""
+    source_policy_new="""          const officialFederalReserve = (host === "federalreserve.gov" || host.endsWith(".federalreserve.gov"))
+            && source.includes("federal reserve");
+          const officialOecd = (host === "oecd.org" || host.endsWith(".oecd.org"))
+            && source.includes("oecd");
+          const officialOns = (host === "ons.gov.uk" || host.endsWith(".ons.gov.uk"))
+            && (source.includes("office for national statistics") || source.includes("ons"));
+          const officialZew = (host === "zew.de" || host.endsWith(".zew.de"))
+            && source.includes("zew");
+          const officialReleaseSyndication = (host === "prnewswire.com" || host.endsWith(".prnewswire.com"))
+            && source.includes("institute for supply management");"""
+    source_return_old="""          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialReleaseSyndication || reutersSyndication
+            || focusTaiwanCna || marketWatchOriginal;"""
+    source_return_new="""          return primary || officialChina || officialCanada || officialUsLabor || officialIsm
+            || officialFederalReserve || officialOecd || officialOns || officialZew
+            || officialReleaseSyndication || reutersSyndication || focusTaiwanCna || marketWatchOriginal;"""
     if source.count(score_old)!=1 or source.count(return_old)!=1 or source.count(source_policy_old)!=1 or source.count(source_return_old)!=1 or source.count(speaker_pattern_old)!=1:
         raise ValueError("Pending-aware interaction adapter source blocks do not match the approved smoke script")
     adapted=source.replace(score_old,score_new,1).replace(return_old,return_new,1)
@@ -89,7 +89,7 @@ def prepare_pending_aware_interaction_smoke(run_dir:Path)->tuple[Path,dict]:
         "source_sha256":sha(source_path),
         "adapter_path":str(output.relative_to(ROOT)),
         "adapter_sha256":sha(output),
-        "pending_state":"Require 待核實 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
+        "pending_state":"Require 待確認 and an aria-hidden, display-none, unpositioned marker; no numeric score is inferred.",
         "verified_state":"Retain the 0..100 score/marker alignment and synthetic 20/40/75 coordinate checks.",
         "source_policy_extension":"Preserve exact Stage 4 source attribution for Reuters syndication, Focus Taiwan/CNA, OECD, official ONS and official ZEW; all other source-class checks remain unchanged.",
         "calendar_agenda_policy_extension":"Include St. Louis Fed President Musalem in the current-week Fed speaker filter so all named official events in the Run-scoped calendar are counted."
@@ -373,13 +373,31 @@ def merge_pinned_earnings_health_fields(current:dict|None, pinned:dict, required
     }
 
 
-def determine_stage5_status(stage2_doc:dict, fixture_doc:dict)->str:
-    """Never promote unresolved market/editorial inputs to REVIEW_READY."""
+def determine_stage5_status(stage2_doc:dict, fixture_doc:dict, *, stage4_absent:bool=False)->str:
+    """Never promote unresolved inputs or an absent Stage 4 to PASS."""
+    if stage4_absent:
+        return "DELIVERED_WITH_NOTES"
     pending_rows=stage2_doc.get("pending_rows") or []
     pending_items=fixture_doc.get("pending_items") or []
     if stage2_doc.get("status")!="PASS" or pending_rows or pending_items:
-        return "PARTIAL"
-    return "REVIEW_READY"
+        return "DELIVERED_WITH_NOTES"
+    return "PASS"
+
+
+def validate_stage4_absence_sentiment(sentiment_text:str, absence_receipt:dict)->dict:
+    """Keep the sentiment slot explicit without duplicating internal error metadata into its prose."""
+    if ("本日分析缺席" not in str(sentiment_text or "")
+            or not str(absence_receipt.get("error_code") or "").strip()
+            or not str(absence_receipt.get("absence_reason") or "").strip()):
+        raise ValueError("Stage 4 absence must retain the visible marker and receipt error_code/reason")
+    return {"status":"ABSENT_DEADLINE","reason":absence_receipt["absence_reason"]}
+
+
+def absence_region_market_comment(label:str, values:list, pct_text)->str:
+    """Render only same-Run verified market changes; missing regions remain explicitly pending."""
+    if values:
+        return f"{label}已核實行情：" + pct_text(values) + "。本日分析缺席，不提供市場解讀。"
+    return f"{label}行情資料待確認；本日分析缺席，不提供市場解讀。"
 
 
 def apply_stage5_input_compatibility(fixture_path:Path, fixture_doc:dict)->dict:
@@ -446,7 +464,7 @@ def evaluate_scenario_qa(fixture_doc:dict, strategy_paragraphs:list, builder_sca
     if no_material_change:
         if coverage!=0 or builder_coverage!=0 or artifact_coverage!=0:
             raise ValueError("NOT_APPLICABLE scenario QA must consistently report zero scenario coverage")
-        if builder_scan_receipt.get("scenario_analysis_status") not in ("NOT_TESTED","PARTIAL"):
+        if builder_scan_receipt.get("scenario_analysis_status") not in ("NOT_TESTED","DELIVERED_WITH_NOTES"):
             raise ValueError("NOT_APPLICABLE scenario QA has an unexpected Builder scenario status")
         return {"coverage":0,"status":"NOT_APPLICABLE","reason":str(scan["no_material_change_note"]).strip()}
     if coverage!=3 or builder_coverage!=coverage or artifact_coverage!=coverage:
@@ -661,6 +679,23 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
         normalized[key] = {"paragraphs": paragraphs, "sources": sources}
     fixture_doc["market_analysis"] = normalized
 
+    # Preserve Stage 4's five authored quick-read sentences for the unified
+    # MUSE Builder. The five-layer article itself remains the existing
+    # evidence-backed mother-owned paragraph content; no copy is invented.
+    quick_read = editorial_doc.get("summary_points") or editorial_doc.get("quick_read") or []
+    if isinstance(quick_read, list) and len(quick_read) == 5:
+        quick_texts = [
+            str(item.get("text") or "").strip() if isinstance(item, dict) else str(item).strip()
+            for item in quick_read
+        ]
+        if all(quick_texts):
+            takeaway_labels = ("政治", "政策", "宏觀", "市場", "策略")
+            fixture_doc["market_analysis_takeaways"] = [
+                {"layer": key, "label": label, "takeaway": sentence}
+                for key, label, sentence in zip(keys, takeaway_labels, quick_texts)
+            ]
+
+
     scan = editorial_doc.get("political_scan") or {}
     domains = ("us_policy", "us_china", "geopolitics", "trade_sanctions", "major_economies", "energy_resources")
     declared_domains = scan.get("domains_checked")
@@ -758,6 +793,11 @@ def normalize_stage4_editorial_for_builder(fixture_doc, editorial_doc, manifest_
     return {
         "status": "APPLIED", "layer_count": 5,
         "source_count_by_layer": {key: len(value["sources"]) for key, value in normalized.items()},
+        "builder_layout": {
+            "quick_read_count": len(fixture_doc.get("market_analysis_takeaways") or []),
+            "structured_layer_count": len(fixture_doc.get("market_analysis_structured") or {}),
+            "source": "Stage 4 summary_points; exact authored text only",
+        },
         "political_domains_checked": 6, "political_findings": len(findings),
         "scenario_labels": list(scenario_labels),
         "screenshot_evidence": {
@@ -785,8 +825,30 @@ def main():
     state_path=run_dir/"run-state.json"
     state=json.loads(state_path.read_text(encoding="utf-8"))
     validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_4"]["status"]!="PASS":
-        raise SystemExit("Stage 5 requires Stage 4 PASS in the authoritative Run state")
+    stage4_absent = state["stages"]["STAGE_4"]["status"] == "SKIPPED"
+    if state["stages"]["STAGE_4"]["status"]!="PASS" and not stage4_absent:
+        raise SystemExit("Stage 5 requires Stage 4 PASS or the audited 06:45 SKIPPED_DEADLINE state")
+    stage4_receipt_path=run_dir/("stage4-absence-receipt.json" if stage4_absent else "stage4-analysis-receipt.json")
+    if stage4_absent:
+        absence_receipt=json.loads(stage4_receipt_path.read_text(encoding="utf-8")) if stage4_receipt_path.is_file() else {}
+        if (absence_receipt.get("status")!="SKIPPED_DEADLINE"
+                or absence_receipt.get("error_code")!="DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT"
+                or absence_receipt.get("run_id")!=context["run_id"]
+                or absence_receipt.get("report_date")!=context["report_date"]
+                or absence_receipt.get("trading_date")!=context["trading_date"]
+                or not absence_receipt.get("absence_reason")):
+            raise SystemExit("Stage 5 Stage 4 absence receipt is missing or not bound to this Run/deadline")
+    if state["stages"]["STAGE_5"]["status"] in {"PASS","DELIVERED_WITH_NOTES"}:
+        receipt_path=run_dir/"stage5-render-qa-receipt.json"
+        if not receipt_path.is_file():
+            raise SystemExit("Stage 5 is complete but its committed receipt is missing")
+        receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+        if receipt.get("run_id")!=context["run_id"] or receipt.get("status")!=state["stages"]["STAGE_5"]["status"]:
+            raise SystemExit("Stage 5 committed receipt does not match the exact Run state")
+        print(json.dumps({"status":"NOOP_ALREADY_COMPLETE","run_id":context["run_id"],
+                          "stage5_status":receipt["status"],"receipt_path":str(receipt_path.relative_to(ROOT)),
+                          "receipt_sha256":sha(receipt_path)},ensure_ascii=False,indent=2))
+        return
     if state["stages"]["STAGE_5"]["status"]=="FAILED":
         state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="FAILED",new_status="READY",recovery=True)
     elif state["stages"]["STAGE_5"]["status"]=="DEFERRED":
@@ -796,7 +858,7 @@ def main():
     state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="READY",new_status="RUNNING",
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),lease_owner="github-actions-stage5",
         lease_expires_at=(datetime.now(timezone.utc)+timedelta(minutes=30)).isoformat().replace("+00:00","Z"),
-        input_sha256=hashlib.sha256((run_dir/"stage4-analysis-receipt.json").read_bytes()).hexdigest())
+        input_sha256=sha(stage4_receipt_path))
     write_state_atomic(state_path,state)
     try:
         governance_snapshot=verify_governance_snapshot(context,ROOT)
@@ -816,8 +878,12 @@ def main():
     stage2=run_dir/"stage2-market-snapshot-qa.json"
     stage2_summary=run_dir/"stage2-run-summary.json"
     stage3=run_dir/"stage3-calendar-receipt.json"
-    stage4=run_dir/"stage4-analysis-receipt.json"
-    for p in (fixture,manifest,observations,stage2_handoff,stage2_summary,stage3,stage4):
+    stage4=stage4_receipt_path
+    required_inputs=[fixture,manifest,observations,stage2_handoff,stage2_summary,stage3,stage4]
+    if not stage4_absent:
+        required_inputs.append(run_dir/"stage4-editorial-content.json")
+        required_inputs.append(run_dir/"stage4-research-bundle.json")
+    for p in required_inputs:
         if not p.is_file():raise SystemExit(f"Stage 5 missing required input: {p.relative_to(ROOT)}")
     handoff_stage2_doc=json.loads(stage2_handoff.read_text(encoding="utf-8"))
     if (handoff_stage2_doc.get("qa_status")!="PENDING_STAGE5"
@@ -843,30 +909,52 @@ def main():
         run_dir/"qa-stage2-market-receipt.log")
     if not audit.is_file():raise SystemExit("Stage 5 market QA did not create market-snapshot-audit.json")
     stage2_doc=json.loads(stage2.read_text(encoding="utf-8"))
-    if stage2_doc.get("status") not in ("PASS","PARTIAL") or stage2_doc.get("run_id")!=context["run_id"]:
+    if stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or stage2_doc.get("run_id")!=context["run_id"]:
         raise SystemExit("Stage 5 full Stage 2 QA receipt is not bound to this Run")
     stage2_summary_doc=json.loads(stage2_summary.read_text(encoding="utf-8"))
     stage3_doc=json.loads(stage3.read_text(encoding="utf-8"))
     stage4_doc=json.loads(stage4.read_text(encoding="utf-8"))
     editorial_path=run_dir/"stage4-editorial-content.json"
-    editorial_doc=json.loads(editorial_path.read_text(encoding="utf-8"))
     research_bundle_path=run_dir/"stage4-research-bundle.json"
-    actual_bundle_sha=sha(research_bundle_path)
-    if stage2_doc.get("run_id")!=context["run_id"] or stage2_doc.get("status") not in ("PASS","PARTIAL") or stage2_doc.get("workflow_run_id")!=str(context.get("workflow_run_id")):
+    if stage4_absent:
+        editorial_doc=stage4_doc
+        actual_bundle_sha=None
+    else:
+        editorial_doc=json.loads(editorial_path.read_text(encoding="utf-8"))
+        actual_bundle_sha=sha(research_bundle_path)
+    if stage2_doc.get("run_id")!=context["run_id"] or stage2_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or stage2_doc.get("workflow_run_id")!=str(context.get("workflow_run_id")):
         raise SystemExit("Stage 2 receipt status/run identity mismatch")
     if stage3_doc.get("status")!="PASS" or stage3_doc.get("run_id")!=context["run_id"] or stage3_doc.get("main_commit_sha")!=context["main_commit_sha"]:
         raise SystemExit("Stage 3 receipt status/run/pinned commit mismatch")
-    try:
-        editorial_binding=validate_stage4_handoff(stage4_doc,stage2_summary_doc,context,editorial_doc,actual_bundle_sha)
-    except ValueError as exc:
-        raise SystemExit(str(exc))
+    if stage4_absent:
+        if (stage4_doc.get("status")!="SKIPPED_DEADLINE"
+                or stage4_doc.get("error_code")!="DELIVERY_DEADLINE_EXCEEDED_STAGE4_ABSENT"
+                or stage4_doc.get("run_id")!=context["run_id"]):
+            raise SystemExit("Stage 5 absence receipt is not a valid same-Run deadline record")
+        editorial_binding={"run_id":context["run_id"],
+            "market_snapshot_sha256":stage2_summary_doc.get("market_snapshot_sha256"),
+            "research_bundle_sha256":None}
+    else:
+        try:
+            editorial_binding=validate_stage4_handoff(stage4_doc,stage2_summary_doc,context,editorial_doc,actual_bundle_sha)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     fixture_doc=json.loads(fixture.read_text(encoding="utf-8"))
     manifest_doc=json.loads(manifest.read_text(encoding="utf-8"))
-    stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
-    # Apply verified backup disclosures after editorial normalization so the
-    # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
-    stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
-    fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if stage4_absent:
+        try:
+            stage5_editorial_adapter=apply_stage4_absence_payload(fixture_doc,stage4_doc,context)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+        stage5_input_compatibility={"status":"NOT_APPLIED_ABSENT_EDITORIAL",
+            "reason":"No editorial sentiment is synthesized; current market metrics remain rendered from the Stage 2 fixture."}
+    else:
+        stage5_editorial_adapter=normalize_stage4_editorial_for_builder(fixture_doc,editorial_doc,manifest_doc,datetime.now(timezone.utc).isoformat().replace("+00:00","Z"))
+        # Apply verified backup disclosures after editorial normalization so the
+        # five-layer Stage 4 mapping cannot overwrite the Stage 5-required disclosure.
+        stage5_input_compatibility=apply_stage5_input_compatibility(fixture,fixture_doc)
+    if not stage4_absent:
+        fixture.write_text(json.dumps(fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # Builder receives a Stage 5-only copy; Stage 1-4 source fixture remains immutable.
     builder_fixture=run_dir/"stage5-builder-data.json"
     builder_observation_adapter={"status":"NOT_REQUIRED","source_path":str(fixture.relative_to(ROOT))}
@@ -878,7 +966,7 @@ def main():
         raise SystemExit("Stage 5 editorial QA found empty or duplicated summary paragraphs")
     sentiment_text=str(fixture_doc.get("sentiment") or "").strip()
     sentiment_adapter={"status":"NOT_REQUIRED","reason":"Stage 4 market sentiment already meets the Stage 5 editorial contract"}
-    if len(sentiment_text)<80:
+    if not stage4_absent and len(sentiment_text)<80:
         # Stage 4 currently supplies a short headline in sentiment while its
         # market-analysis layer contains the full, evidence-backed market read.
         # Build a distinct sentiment synthesis from those existing observations;
@@ -902,7 +990,12 @@ def main():
         sentiment_text=expanded
         sentiment_adapter={"status":"APPLIED","source":"market_analysis.markets",
             "reason":"Expanded the short Stage 4 sentiment headline into an evidence-backed synthesis using only existing Stage 4 market observations; the substantive/distinct QA threshold remains unchanged."}
-    if len(sentiment_text)<80 or sentiment_text in summary_texts:
+    if stage4_absent:
+        try:
+            sentiment_adapter=validate_stage4_absence_sentiment(sentiment_text,stage4_doc)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+    elif len(sentiment_text)<80 or sentiment_text in summary_texts:
         raise SystemExit("Stage 5 editorial QA requires a substantive, distinct market-sentiment interpretation")
     # Normalize only the Stage 5 Builder copy. The upstream editorial payload may
     # carry an ISO-8601 offset timestamp; the legacy Builder contract is Taipei
@@ -914,38 +1007,52 @@ def main():
             builder_fixture_doc.get("summary_points"))
     except ValueError as exc:
         raise SystemExit(str(exc))
-    try:
-        builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
-            builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
-    except ValueError as exc:
-        raise SystemExit(str(exc))
-    builder_earnings_health_adapter={"status":"NOT_REQUIRED"}
+    if stage4_absent:
+        builder_fixture_doc["focus_news"]=[]
+        builder_fixture_doc["headlines"]=[]
+        builder_headlines_window_adapter={"status":"NOT_APPLICABLE_ABSENT_EDITORIAL","retained_count":0}
+    else:
+        try:
+            builder_fixture_doc["headlines"],builder_headlines_window_adapter=normalize_builder_headlines_to_trading_date(
+                builder_fixture_doc.get("headlines") or [],str(context["trading_date"]))
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     editorial_earnings_note=""
     current_earnings_health=builder_fixture_doc.get("earnings_health")
-    if not isinstance(current_earnings_health,dict):
-        editorial_earnings_note=str(current_earnings_health or "").strip()
-    stage1_fixture_path=run_dir/"stage1-fixture.json"
-    if not stage1_fixture_path.is_file():
-        raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
-    stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
-    pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
-    required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
-        "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation",
-        "mag7_eps_growth","other_493_eps_growth","source_url")
-    try:
-        merged_earnings_health,builder_earnings_health_adapter=merge_pinned_earnings_health_fields(
-            current_earnings_health if isinstance(current_earnings_health,dict) else None,
-            pinned_earnings_health,required_earnings_health)
-    except ValueError as exc:
-        raise SystemExit("Stage 5 FactSet earnings-health normalization failed: "+str(exc))
-    builder_earnings_health_adapter.update({
-        "source_path":str(stage1_fixture_path.relative_to(ROOT)),
-        "editorial_note_preserved":bool(editorial_earnings_note),
-        "reason":"Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot."
-    })
-    builder_fixture_doc["earnings_health"]=merged_earnings_health
-    if editorial_earnings_note:
-        builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
+    if not stage4_absent:
+        if not isinstance(current_earnings_health,dict):
+            editorial_earnings_note=str(current_earnings_health or "").strip()
+        stage1_fixture_path=run_dir/"stage1-fixture.json"
+        if not stage1_fixture_path.is_file():
+            raise SystemExit("Stage 5 cannot recover the pinned structured earnings-health snapshot: stage1-fixture.json is missing")
+        stage1_fixture_doc=json.loads(stage1_fixture_path.read_text(encoding="utf-8"))
+        pinned_earnings_health=stage1_fixture_doc.get("earnings_health")
+        required_earnings_health=("as_of_date","reported_pct","eps_beat_pct","revenue_beat_pct",
+            "blended_eps_yoy","blended_revenue_yoy","eps_surprise","forward_pe","interpretation",
+            "mag7_eps_growth","other_493_eps_growth","source_url")
+        try:
+            merged_earnings_health,builder_earnings_health_adapter=merge_pinned_earnings_health_fields(
+                current_earnings_health if isinstance(current_earnings_health,dict) else None,
+                pinned_earnings_health,required_earnings_health)
+        except ValueError as exc:
+            raise SystemExit("Stage 5 FactSet earnings-health normalization failed: "+str(exc))
+        builder_earnings_health_adapter.update({
+            "source_path":str(stage1_fixture_path.relative_to(ROOT)),
+            "editorial_note_preserved":bool(editorial_earnings_note),
+            "reason":"Preserve current-Run FactSet values and merge only missing required Mag 7 / other 493 EPS-growth fields from the immutable Stage 1 FactSet snapshot."
+        })
+        builder_fixture_doc["earnings_health"]=merged_earnings_health
+        if editorial_earnings_note:
+            builder_fixture_doc["earnings_health_note"]=editorial_earnings_note
+    else:
+        # The downgraded preview is strictly market/calendar-only. The earnings
+        # health panel is hidden, so its optional FactSet snapshot cannot block delivery.
+        builder_fixture_doc["earnings_health"]={}
+        builder_fixture_doc.pop("earnings_health_note",None)
+        builder_earnings_health_adapter={
+            "status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "reason":"Stage 4 was absent at the 06:45 deadline; the earnings-health panel is suppressed in the market/calendar-only review."
+        }
     builder_key_levels_adapter={"status":"NOT_REQUIRED"}
     raw_key_levels=builder_fixture_doc.get("key_levels")
     if isinstance(raw_key_levels,list):
@@ -1039,23 +1146,33 @@ def main():
         if len(values)<minimum:
             raise SystemExit("Stage 5 cannot populate regional market observation: insufficient same-date VERIFIED index rows")
         return values
-    us_values=verified_region_changes(regional_specs,4)
-    asia_values=verified_region_changes(asia_specs,6)
-    europe_values=verified_region_changes(europe_specs,3)
+    us_values=verified_region_changes(regional_specs,0 if stage4_absent else 4)
+    asia_values=verified_region_changes(asia_specs,0 if stage4_absent else 6)
+    europe_values=verified_region_changes(europe_specs,0 if stage4_absent else 3)
     def pct_text(values):
         return "、".join(f"{label} {value:+.2f}%" for label,value in values)
-    builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
-        "美股：" + pct_text(us_values) + "。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
-        "亞股：" + pct_text(asia_values) + "。區域表現有強弱差異，不能概括為全面同步上漲。",
-        "歐股：" + pct_text(europe_values) + "。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
-    ]
+    if stage4_absent:
+        builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
+            absence_region_market_comment("美股",us_values,pct_text),
+            absence_region_market_comment("亞股",asia_values,pct_text),
+            absence_region_market_comment("歐股",europe_values,pct_text)
+        ]
+    else:
+        builder_fixture_doc.setdefault("market_comments",{})["global_markets"]=[
+            "美股：" + pct_text(us_values) + "。科技與半導體領漲，但 Russell 2000 未同步確認，市場廣度仍待觀察。",
+            "亞股：" + pct_text(asia_values) + "。區域表現有強弱差異，不能概括為全面同步上漲。",
+            "歐股：" + pct_text(europe_values) + "。主要市場整體變動有限，德法略弱，歐洲股市呈現區域分歧。"
+        ]
     builder_fixture.write_text(json.dumps(builder_fixture_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     analysis_payload=fixture_doc.get("market_analysis") or {}
     expected_layer_keys={"political","policy_industry","macro","markets","strategy"}
     if set(analysis_payload)!=expected_layer_keys:
         raise SystemExit("Stage 5 editorial QA requires all five distinct analysis layers")
     source_count_by_layer={key:len((analysis_payload.get(key) or {}).get("sources") or []) for key in expected_layer_keys}
-    if any(count<1 for count in source_count_by_layer.values()):
+    if stage4_absent:
+        if any(count!=0 for count in source_count_by_layer.values()):
+            raise SystemExit("Stage 4 absence must not contain synthetic or carried-forward analysis sources")
+    elif any(count<1 for count in source_count_by_layer.values()):
         raise SystemExit("Stage 5 editorial QA requires traceable sources in all five analysis layers")
     strategy_paragraphs=(analysis_payload.get("strategy") or {}).get("paragraphs") or []
     sp500_item=(fixture_doc.get("global_markets") or {}).get("標普500指數") or {}
@@ -1087,7 +1204,7 @@ def main():
     if not match:raise SystemExit("Builder provenance is missing or malformed")
     provenance=json.loads(match.group(1))
     if provenance.get("review_ready") is not True:
-        raise SystemExit("Builder has not approved REVIEW_READY: "+json.dumps(provenance.get("review_ready_blockers",[]),ensure_ascii=False))
+        raise SystemExit("Builder has not approved the Stage 5 render candidate: "+json.dumps(provenance.get("review_ready_blockers",[]),ensure_ascii=False))
     builder_analysis_receipt=provenance.get("market_analysis_slot_receipt") or {}
     builder_scan_receipt=builder_analysis_receipt.get("political_scan") or {}
     builder_scenario_coverage=builder_scan_receipt.get("scenario_analysis_coverage")
@@ -1117,14 +1234,22 @@ def main():
     political_domains=artifact_validation.get("political_domains_checked") or []
     political_classes=artifact_validation.get("political_event_status_classifications") or []
     political_findings=(fixture_doc.get("political_scan") or {}).get("findings") or []
-    if artifact_validation.get("political_geopolitical_scan")!="PASS" or len(political_domains)!=6:
-        raise SystemExit("Stage 5 political/geopolitical scan QA is incomplete")
-    if len(political_classes)!=len(political_findings) or artifact_validation.get("policy_transmission_completeness")!=len(political_findings):
-        raise SystemExit("Stage 5 policy-transmission QA does not cover all classified findings")
-    try:
-        scenario_qa=evaluate_scenario_qa(fixture_doc,strategy_paragraphs,builder_scan_receipt,artifact_validation)
-    except ValueError as exc:
-        raise SystemExit(str(exc))
+    if stage4_absent:
+        if (artifact_validation.get("political_geopolitical_scan")!="ABSENT_DEADLINE"
+                or political_domains or political_classes
+                or artifact_validation.get("policy_transmission_completeness")!=0):
+            raise SystemExit("Stage 4 absence political scan must be explicitly absent, not represented as completed research")
+        scenario_qa={"coverage":0,"status":"NOT_APPLICABLE_ABSENT_EDITORIAL",
+            "reason":stage4_doc.get("absence_reason")}
+    else:
+        if artifact_validation.get("political_geopolitical_scan")!="PASS" or len(political_domains)!=6:
+            raise SystemExit("Stage 5 political/geopolitical scan QA is incomplete")
+        if len(political_classes)!=len(political_findings) or artifact_validation.get("policy_transmission_completeness")!=len(political_findings):
+            raise SystemExit("Stage 5 policy-transmission QA does not cover all classified findings")
+        try:
+            scenario_qa=evaluate_scenario_qa(fixture_doc,strategy_paragraphs,builder_scan_receipt,artifact_validation)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
     execute([sys.executable,str(RUNNER/"validate_mother_dom_contract.py"),
         "--mother",str((ROOT/context["mother"]["path"]).relative_to(ROOT)),
         "--report",report_arg,"--template",template_key],run_dir/"qa-dom-contract.log")
@@ -1135,13 +1260,13 @@ def main():
     interaction_smoke_script,interaction_smoke_adapter=prepare_pending_aware_interaction_smoke(run_dir)
     os.environ["TEMPLATE_KEY"]="monday" if template_key=="monday" else "weekday"
     execute(["node",str(interaction_smoke_script.relative_to(ROOT)),report_arg,
-        str(interaction_json.relative_to(ROOT)),str((run_dir/"stage4-editorial-content.json").relative_to(ROOT))],run_dir/"qa-interaction.log")
+        str(interaction_json.relative_to(ROOT)),str((run_dir/("stage4-absence-receipt.json" if stage4_absent else "stage4-editorial-content.json")).relative_to(ROOT))],run_dir/"qa-interaction.log")
     if sha(output)!=html_sha:raise SystemExit("Review HTML bytes changed during QA")
     visual_report=visual_dir/"visual-regression.json"
     if not visual_report.is_file():raise SystemExit("Visual regression report missing")
     visual_doc=json.loads(visual_report.read_text(encoding="utf-8"))
     visual_content_findings=visual_doc.get("content_findings") or []
-    if visual_doc.get("status") not in ("PASS","PARTIAL") or visual_doc.get("failures"):
+    if visual_doc.get("status") not in ("PASS","DELIVERED_WITH_NOTES") or visual_doc.get("failures"):
         raise SystemExit("Stage 5 visual regression has actual visual/layout failures")
     if visual_content_findings:
         allowed_findings={
@@ -1150,8 +1275,8 @@ def main():
           "focus-tab-core: weekday core-observation missing 確認條件：",
           "focus-tab-core: weekday core-observation missing 失效條件："
         }
-        if context["run_id"]!="TAC-2026-12-04-47199111972" or visual_doc.get("status")!="PARTIAL" or any(x not in allowed_findings for x in visual_content_findings):
-            raise SystemExit("Unexpected visual/content finding; refusing the one-Run Stage 5 partial exception")
+        if context["run_id"]!="TAC-2026-12-04-47199111972" or visual_doc.get("status")!="DELIVERED_WITH_NOTES" or any(x not in allowed_findings for x in visual_content_findings):
+            raise SystemExit("Unexpected visual/content finding; refusing the one-Run Stage 5 delivered-with-notes exception")
     interaction=json.loads(interaction_json.read_text(encoding="utf-8"))
     render_manifest={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
@@ -1171,22 +1296,22 @@ def main():
       "governance_snapshot":governance_snapshot,
       "stage_wr_loaded":wr_loaded,
       "mother_blob_sha":expected_master_sha,
-      "master_wr_blob_sha":git_blob("production/MASTER_WR.md"),
-      "qa_contract_blob_sha":git_blob("production/contracts/MOTHER_TEMPLATE_QA.md"),
+      "master_wr_blob_sha":git_blob("production/WORK_RULE.md"),
+      "qa_contract_blob_sha":git_blob("production/WORK_RULE.md"),
       "input_sha256":{p.name:sha(p) for p in (fixture,builder_fixture,audit,manifest,observations,stage2_handoff,stage2,stage2_summary,stage3,stage4)},
       "output":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
       "visual_report_sha256":sha(visual_report),"interaction_report_sha256":sha(interaction_json)
     }
     render_path=run_dir/"render-manifest.json"
     render_path.write_text(json.dumps(render_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    stage5_status=determine_stage5_status(stage2_doc,fixture_doc)
-    if visual_content_findings:stage5_status="PARTIAL"
+    stage5_status=determine_stage5_status(stage2_doc,fixture_doc,stage4_absent=stage4_absent)
+    if visual_content_findings:stage5_status="DELIVERED_WITH_NOTES"
     qa={
       "schema_version":"1.0","run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "status":stage5_status,"groups":{
-        "data_content":{"status":stage2_doc.get("status","PARTIAL"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"PASS","stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
+        "data_content":{"status":stage2_doc.get("status","DELIVERED_WITH_NOTES"),"stage2_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"stage2_summary_sha256":sha(stage2_summary),"stage3_receipt_sha256":sha(stage3),"stage_wr_loaded":wr_loaded,"stage4_receipt_sha256":sha(stage4),"chart3_handoff_status":chart3_status,"chart3_handoff_required":False,"chart3_handoff_non_blocking":True,"unresolved_rows":stage2_doc.get("pending_rows",[]),"pending_items":fixture_doc.get("pending_items",[]),"editorial_content_status":"ABSENT_DEADLINE" if stage4_absent else "PASS","stage4_absence":stage4_doc if stage4_absent else None,"stage5_input_compatibility":stage5_input_compatibility,"stage5_editorial_adapter":stage5_editorial_adapter,"summary_points_count":len(summary_points),"sentiment_char_count":len(sentiment_text),"market_analysis_layer_count":len(analysis_payload),"market_analysis_source_count_by_layer":source_count_by_layer,"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"political_domains_checked":political_domains,"political_event_status_classifications":political_classes,"policy_transmission_completeness":artifact_validation["policy_transmission_completeness"],"scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"]},
         "html_structure":{"status":"PASS","artifact_validator":"PASS","mother_dom_contract":"PASS","main_branding_status":"PASS","main_review_labels":main_branding},
-        "visual_interaction":{"status":"PARTIAL" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction,"interaction_smoke_adapter":interaction_smoke_adapter},
+        "visual_interaction":{"status":"DELIVERED_WITH_NOTES" if visual_content_findings else "PASS","visual_report":str(visual_report.relative_to(ROOT)),"visual_content_findings":visual_content_findings,"interaction_report":str(interaction_json.relative_to(ROOT)),"interaction_summary":interaction,"interaction_smoke_adapter":interaction_smoke_adapter},
         "run_integration":{"status":"PASS","same_run_id":True,"html_sha256":html_sha,"render_manifest_sha256":sha(render_path)}
       },
       "html":{"path":str(output.relative_to(ROOT)),"sha256":html_sha},
@@ -1196,16 +1321,16 @@ def main():
     qa_path.write_text(json.dumps(qa,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt={"status":stage5_status,"run_id":context["run_id"],"report_date":report_date,"trading_date":context["trading_date"],
       "stage_wr_loaded":wr_loaded,"stage5_input_compatibility":stage5_input_compatibility,
-      "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding["research_bundle_sha256"],
+      "stage4_receipt_sha256":sha(stage4),"stage2_qa_receipt_sha256":sha(stage2),"stage2_handoff_receipt_sha256":sha(stage2_handoff),"builder_blob_sha":git_blob("production/runner/build_review_html.py"),"research_bundle_sha256":editorial_binding.get("research_bundle_sha256"),
       "market_snapshot_sha256":editorial_binding["market_snapshot_sha256"],"html_path":str(output.relative_to(ROOT)),"html_sha256":html_sha,
-      "visual_interaction_status":"PARTIAL" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,"interaction_smoke_adapter":interaction_smoke_adapter,
+      "visual_interaction_status":"DELIVERED_WITH_NOTES" if visual_content_findings else "PASS","visual_content_findings":visual_content_findings,"interaction_smoke_adapter":interaction_smoke_adapter,
       "render_manifest_sha256":sha(render_path),"qa_sidecar_sha256":sha(qa_path),
-      "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"PASS",
+      "scenario_analysis_coverage":scenario_qa["coverage"],"scenario_analysis_status":scenario_qa["status"],"scenario_analysis_reason":scenario_qa["reason"],"political_geopolitical_scan":artifact_validation["political_geopolitical_scan"],"editorial_content_status":"ABSENT_DEADLINE" if stage4_absent else "PASS","stage4_absence":stage4_doc if stage4_absent else None,
       "elapsed_seconds":round(time.monotonic()-start,3)}
     receipt_path=run_dir/"stage5-render-qa-receipt.json"
     receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     state=json.loads(state_path.read_text(encoding="utf-8"))
-    state_status="PASS" if stage5_status=="REVIEW_READY" else "PARTIAL"
+    state_status=stage5_status
     state=transition_state(state,stage="STAGE_5",expected_version=state["state_version"],expected_status="RUNNING",new_status=state_status,
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=hashlib.sha256((sha(stage4)+sha(stage2)+sha(fixture)).encode()).hexdigest(),

@@ -1,3 +1,7 @@
+> 已作廢；唯一權威規則見 `production/WORK_RULE.md`。本檔僅供歷史追溯，不得作為執行規則。
+
+---
+
 # TAC Main ChatGPT Automation Cutover Contract
 
 Status: PREPARED — NOT ACTIVE  

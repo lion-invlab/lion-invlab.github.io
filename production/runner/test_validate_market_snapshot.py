@@ -86,8 +86,8 @@ def main():
 
     pending_commodity = copy.deepcopy(base)
     pending_row = pending_commodity["energy"]["WTI原油期貨"]
-    pending_row["display"] = "待核實"
-    pending_row["change_display"] = "待核實"
+    pending_row["display"] = "待確認"
+    pending_row["change_display"] = "待確認"
     pending_row["source"]["verification_status"] = "PENDING"
     # Pending quotes must not fail solely because the current-run contract header was unreadable.
     pending_row.pop("contract_label", None)
@@ -104,8 +104,8 @@ def main():
                  "pending display cannot retain verified source status")
 
     pending_sector = copy.deepcopy(base)
-    pending_sector["sectors"]["XLK"] = "待核實"
-    pending_sector["sector_sources"]["XLK"]["change_display"] = "待核實"
+    pending_sector["sectors"]["XLK"] = "待確認"
+    pending_sector["sector_sources"]["XLK"]["change_display"] = "待確認"
     pending_sector["sector_sources"]["XLK"]["verification_status"] = "PENDING"
     assert validate_market_snapshot(pending_sector, "2026-11-23")["status"] == "PASS"
 

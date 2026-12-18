@@ -7,7 +7,8 @@ the browser capture. The apply step writes only values returned by the current r
 """
 from __future__ import annotations
 import argparse, copy, hashlib, json, re
-from datetime import date
+from datetime import date, datetime, time, timezone, timedelta
+from zoneinfo import ZoneInfo
 from urllib.parse import urlparse
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
@@ -146,6 +147,52 @@ def blank_fixture(source, apply_screenshots=True):
         "report_date":data["report_date"],"trading_date":data["trading_date"]}
     return data
 
+
+def build_task_stage2(data, report_date=None, target_trading_date=None):
+    """Build the per-Run model task from the approved 44-row fixture catalogue."""
+    report_date = report_date or data.get("report_date")
+    target_trading_date = target_trading_date or data.get("trading_date")
+    if report_date != data.get("report_date") or target_trading_date != data.get("trading_date"):
+        raise ValueError("task-stage2 dates must match the Run fixture")
+    _assert_universe(data)
+    items = []
+    for group, name, item, source in _rows(data):
+        primary_urls = list(source.get("approved_primary_urls") or [source["url"]])
+        designated_url = primary_urls[0]
+        approved_backups = list(dict.fromkeys(
+            primary_urls[1:] + list(source.get("approved_backup_urls") or [])
+        ))
+        items.append({
+            "id": f"{group}:{name}",
+            "name": name,
+            "url": designated_url,
+            "approved_backup_urls": approved_backups,
+        })
+    if len(items) != 44:
+        raise ValueError(f"task-stage2 must contain exactly 44 items, got {len(items)}")
+    report_day = date.fromisoformat(report_date)
+    deadline_at_utc = datetime.combine(
+        report_day, time(6, 45), tzinfo=ZoneInfo("Asia/Taipei")
+    ).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return {
+        "schema_version": "1.0",
+        "report_date": report_date,
+        "target_trading_date": target_trading_date,
+        "deadline_at_utc": deadline_at_utc,
+        "items": items,
+        "fedwatch": {
+            "name": "Investing.com Fed Rate Monitor",
+            "url": "https://www.investing.com/central-banks/fed-rate-monitor",
+            "required_fields": ["target_meeting", "current_target_range", "probabilities", "updated_at_tw", "web_reader_ref", "web_line_start", "web_line_end"],
+            "unavailable_reason_field": "reason",
+        },
+        "rejected_items": [],
+        "repair_round": 0,
+        "model_output_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
+        "model_authored_fields": ["id", "close", "change_pct", "row_date", "row_text", "source_url"],
+        "program_generated_fields": ["captured_at"],
+    }
+
 def _get_observation_map(payload, data):
     if payload.get("report_date") != data.get("report_date") or payload.get("trading_date") != data.get("trading_date"):
         raise ValueError("Observation report/trading date does not match blank market input")
@@ -185,7 +232,17 @@ def populate_fixture(data, payload):
                 )
             )
         )
-        if observed_source_url != src.get("url") and not is_move_tradingview_backup:
+        is_approved_backup = (
+            observed_source_url in approved_backup_urls
+            and obs.get("source_role") in ("BACKUP_1", "BACKUP_2", "BACKUP", "SECONDARY")
+            and obs.get("evidence_source_url") == observed_source_url
+        )
+        is_approved_official_alternate = (
+            observed_source_url in (src.get("approved_primary_urls") or [])
+            and obs.get("source_role") == "PRIMARY"
+            and obs.get("evidence_source_url") == observed_source_url
+        )
+        if observed_source_url != src.get("url") and not is_move_tradingview_backup and not is_approved_backup and not is_approved_official_alternate:
             raise ValueError(f"{group}/{name}: observation source URL mismatch")
         target_date=obs.get("target_date")
         try:
@@ -260,15 +317,15 @@ def populate_fixture(data, payload):
             is_cfd="cfd" in str(src.get("quote_type") or "").lower()
             if group=="sectors":
                 if "change" not in screenshot_fields:
-                    out["sectors"][name]="待核實"
-                    src["change_display"]="待核實"
+                    out["sectors"][name]="待確認"
+                    src["change_display"]="待確認"
             else:
                 value_key="score" if is_fg else "close"
                 change_key="band" if is_fg else "change"
                 if value_key not in screenshot_fields or is_cfd:
-                    item["display"]="待核實"
+                    item["display"]="待確認"
                 if change_key not in screenshot_fields or is_cfd:
-                    item["change_display"]="待核實"
+                    item["change_display"]="待確認"
             src["verification_status"]="PENDING"
             src["read_status"]=obs.get("read_status") or obs.get("status") or "PENDING"
             src["source_page_fetched"]=bool(obs.get("source_page_fetched"))
@@ -378,7 +435,7 @@ def populate_fixture(data, payload):
                 src["cross_check"]={"status":"DATE_MAPPING_UNRESOLVED","note":"Official CNN current dashboard was unavailable; approved CNN provider-index backup used."}
         src.pop("_stage2_format",None)
         verified+=1
-    out["stage2_market_bootstrap"]={"status":"POPULATED" if not pending else "PARTIAL",
+    out["stage2_market_bootstrap"]={"status":"POPULATED" if not pending else "POPULATED_WITH_NOTES",
         "preexisting_market_values_used":False,"row_count":44,"verified_count":verified,
         "pending_count":len(pending),"pending_rows":pending,"report_date":out["report_date"],
         "trading_date":out["trading_date"],"observation_bundle_sha256":payload.get("bundle_sha256")}
@@ -388,10 +445,12 @@ def main():
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest="mode",required=True)
     b=sub.add_parser("blank"); b.add_argument("--data",required=True); b.add_argument("--output",required=True)
+    t=sub.add_parser("task"); t.add_argument("--data",required=True); t.add_argument("--output",required=True); t.add_argument("--report-date"); t.add_argument("--target-trading-date")
     a=sub.add_parser("apply"); a.add_argument("--data",required=True); a.add_argument("--observations",required=True); a.add_argument("--output",required=True)
     args=p.parse_args()
     source=json.loads(Path(args.data).read_text(encoding="utf-8"))
     if args.mode=="blank": result=blank_fixture(source)
+    elif args.mode=="task": result=build_task_stage2(source,args.report_date,args.target_trading_date)
     else:
         observation_path=Path(args.observations)
         payload=json.loads(observation_path.read_text(encoding="utf-8"))
@@ -400,6 +459,6 @@ def main():
     path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     summary=result.get("stage2_market_bootstrap",{})
-    print(json.dumps({"output":str(path),"status":summary.get("status"),"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
+    print(json.dumps({"output":str(path),"status":summary.get("status", "TASK_READY" if args.mode=="task" else None),"item_count":len(result.get("items", [])) if args.mode=="task" else 44,"verified_count":summary.get("verified_count",0),"pending_count":summary.get("pending_count",0),"preexisting_market_values_used":summary.get("preexisting_market_values_used")},ensure_ascii=False))
 
 if __name__=="__main__": main()

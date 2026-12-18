@@ -17,6 +17,26 @@ FEDWATCH_SOURCE_NAME = "Investing.com Fed Rate Monitor"
 def load(path:Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def completed_stage2_handoff(run_dir:Path,state:dict)->dict|None:
+    """Return a verified no-op result when this Run's Stage 2 is already committed."""
+    status=state["stages"]["STAGE_2"]["status"]
+    if status not in ("PASS","DELIVERED_WITH_NOTES"):
+        return None
+    receipt_path=run_dir/"stage2-market-snapshot-receipt.json"
+    summary_path=run_dir/"stage2-run-summary.json"
+    if not receipt_path.is_file() or not summary_path.is_file():
+        raise ValueError("Completed Stage 2 state is missing its committed receipt or summary")
+    receipt=load(receipt_path)
+    summary=load(summary_path)
+    if receipt.get("run_id")!=state["run_id"] or summary.get("run_id")!=state["run_id"]:
+        raise ValueError("Completed Stage 2 evidence belongs to a different Run")
+    if receipt.get("status")!=status or summary.get("status")!=status:
+        raise ValueError("Completed Stage 2 receipt/summary status differs from run-state")
+    return {"status":"NOOP_ALREADY_COMPLETE","run_id":state["run_id"],
+            "stage2_status":status,"receipt_path":str(receipt_path),
+            "receipt_sha256":hashlib.sha256(receipt_path.read_bytes()).hexdigest()}
+
+
 def run(cmd:list[str])->dict:
     proc=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True)
     if proc.returncode:
@@ -29,6 +49,51 @@ def run(cmd:list[str])->dict:
             try: return json.loads(lines[-1])
             except json.JSONDecodeError: pass
         return {"stdout":proc.stdout.strip()}
+
+def collect_schema_repair_errors(payload:dict,schema:dict)->tuple[dict,list]:
+    """Collect every schema violation as row-scoped or bundle-scoped repair data."""
+    import jsonschema
+    by_id={}
+    bundle_errors=[]
+    errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(payload),
+                  key=lambda e:[str(x) for x in e.absolute_path])
+    rows=(payload.get("observations_min") or []) if isinstance(payload,dict) else []
+    for error in errors:
+        path=list(error.absolute_path)
+        message=f"Schema: {'.'.join(str(x) for x in path) or '<root>'}: {error.message}"
+        if len(path)>=2 and path[0]=="observations_min" and isinstance(path[1],int):
+            index=path[1]
+            row=rows[index] if index<len(rows) else None
+            row_id=str(row.get("id") or "<missing-id>") if isinstance(row,dict) else "<invalid-row>"
+            by_id.setdefault(row_id,[]).append(message)
+        else:
+            bundle_errors.append(message)
+    return by_id,bundle_errors
+
+
+def merge_stage2_repair_errors(item_errors:list,schema_errors_by_id:dict,schema_bundle_errors:list)->list:
+    """Unify schema and factual failures into one deterministic repair list."""
+    merged={}
+    for item_error in item_errors:
+        merged.setdefault(item_error["id"],[]).extend(item_error.get("errors") or [])
+    for row_id,row_errors in schema_errors_by_id.items():
+        merged.setdefault(row_id,[]).extend(row_errors)
+    if schema_bundle_errors:
+        merged.setdefault("<bundle>",[]).extend(schema_bundle_errors)
+    return [{"id":row_id,"errors":list(dict.fromkeys(messages))} for row_id,messages in merged.items()]
+
+
+def stage2_retry_decision(item_errors:list,repair_round:int,deadline,now_utc)->tuple[bool,str]:
+    """Return the bounded repair state without turning deadline gaps into a fatal run."""
+    retry_open=bool(item_errors) and repair_round < 3 and now_utc < deadline
+    retry_status=(
+        "AUTO_RETRY_REQUIRED" if retry_open else
+        "DEADLINE_DELIVER_WITH_NOTES" if item_errors and now_utc >= deadline else
+        "REPAIR_LIMIT_DELIVER_WITH_NOTES" if item_errors else
+        "CLEAR"
+    )
+    return retry_open,retry_status
+
 
 def validate_fedwatch_observation(payload:dict,context:dict)->dict:
     """Validate the independent FedWatch snapshot without blocking the 44 market rows."""
@@ -125,65 +190,78 @@ def main():
         raise SystemExit("Stage 1 receipt Run ID does not match run-context")
     if stage1_receipt.get("report_date")!=context.get("report_date") or stage1_receipt.get("trading_date")!=context.get("trading_date"):
         raise SystemExit("Stage 1 receipt dates do not match run-context")
-    # Same-Run retries always rebuild the mutable Stage 2 working fixture from
-    # the exact blank-first Stage 1 fixture; partial prior writes are discarded.
-    fixture_path.write_bytes(stage1_fixture_path.read_bytes())
     if context.get("run_id")!=run_dir.name:
         raise SystemExit("Run ID does not match run directory")
+    state_path=run_dir/"run-state.json"
+    state=load(state_path)
+    validate_state(state,expected_run_id=context["run_id"])
+    completed=completed_stage2_handoff(run_dir,state)
+    if completed:
+        print(json.dumps(completed,ensure_ascii=False,indent=2))
+        return
+    if state["stages"]["STAGE_2"]["status"]!="SUBMITTED":
+        raise SystemExit(f"Stage 2 requires SUBMITTED input or an already-complete receipt; found {state['stages']['STAGE_2']['status']}")
+    # Only an uncommitted submitted attempt may rebuild its mutable working fixture.
+    fixture_path.write_bytes(stage1_fixture_path.read_bytes())
     report_date=context["report_date"]
+    from stage2_market_fixture_bootstrap import build_task_stage2
+    task_path=run_dir/"task-stage2.json"
+    task=build_task_stage2(load(stage1_fixture_path), report_date, context["trading_date"])
+    if task_path.is_file():
+        previous_task=load(task_path)
+        if previous_task.get("report_date")==report_date and previous_task.get("target_trading_date")==context["trading_date"]:
+            task["rejected_items"]=previous_task.get("rejected_items", [])
+            task["repair_round"]=min(int(previous_task.get("repair_round", 0)), 3)
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     observations_path=run_dir/"market-history-browser-observations.json"
     audit_path=run_dir/"market-snapshot-audit.json"
     manifest_path=run_dir/"market-source-verification-manifest.json"
     receipt_path=run_dir/"stage2-market-snapshot-receipt.json"
     started=time.monotonic()
-    # Import the observation only after Stage 1 is committed. The shared
-    # report/trading anchors bind the Run; each row carries its own actual
-    # market-session target_date and the worker supplies Stage 1 SHA bindings.
+    # Import the minimal observation only after Stage 1 is committed.
+    # Run dates and Stage 1 SHA bindings are generated from task/context.
     web_bundle=run_dir/"market-history-web-observations.json"
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; date-global fallback is prohibited.")
     web_payload=load(web_bundle)
-    if web_payload.get("report_date")!=report_date or web_payload.get("trading_date")!=context.get("trading_date"):
-        raise SystemExit("Run-scoped observations do not match this Run's report/trading dates")
+    # Run dates and Run identity are program-owned; the model submits only observations_min and fedwatch_min.
     from datetime import datetime, timezone, date
-    captured=datetime.fromisoformat(str(web_payload.get("captured_at_utc","")).replace("Z","+00:00"))
-    age=(datetime.now(timezone.utc)-captured).total_seconds()
-    if age < -300 or age > 24*3600:
-        raise SystemExit("Run-scoped observations are outside the 24-hour freshness window")
-    state_path=run_dir/"run-state.json"
-    state=load(state_path)
-    validate_state(state,expected_run_id=context["run_id"])
-    if state["stages"]["STAGE_2"]["status"]!="SUBMITTED":
-        raise SystemExit("Stage 2 worker must submit the Run-scoped bundle before GitHub validation")
+    captured=datetime.now(timezone.utc)
     web_bundle_sha256=hashlib.sha256(web_bundle.read_bytes()).hexdigest()
     cnn_observation=run_dir/"cnn-fear-greed-observation.json"
     if not web_bundle.is_file():
         raise SystemExit("Missing Run-scoped market-history-web-observations.json; Stage 2 is blocked.")
     web_payload=load(web_bundle)
-    # Enforce the Observation JSON schema (2026-12-16 repair): vocabulary
-    # drift between worker, schema and validator previously went undetected
-    # until a value hit an exact-match check mid-production. Report every
-    # violation at once so one repair pass fixes the whole bundle.
+    # Validate only the minimal model contract. Report schema errors together;
+    # factual errors are isolated per item by the normalizer.
     schema_path=ROOT/"production/input/market-history-web-observations.schema.json"
+    schema_errors_by_id={}
+    schema_bundle_errors=[]
     if schema_path.is_file():
-        import jsonschema
         schema=load(schema_path)
-        errors=sorted(jsonschema.Draft202012Validator(schema).iter_errors(web_payload),
-                      key=lambda e: [str(x) for x in e.path])
-        if errors:
-            lines=[f"  {'.'.join(str(x) for x in e.path) or '<root>'}: {e.message}" for e in errors[:50]]
-            raise SystemExit("Stage 2 Observation schema validation failed "
-                             f"({len(errors)} violation(s)):\n" + "\n".join(lines))
+        schema_errors_by_id,schema_bundle_errors=collect_schema_repair_errors(web_payload,schema)
+    from validate_chatgpt_web_observations import normalize_minimal_bundle
+    internal_payload,item_errors=normalize_minimal_bundle(web_payload,load(stage1_fixture_path),task,context)
+    item_errors=merge_stage2_repair_errors(item_errors,schema_errors_by_id,schema_bundle_errors)
+    task["rejected_items"]=item_errors
+    task["repair_round"]=min(int(task.get("repair_round",0))+1,3) if item_errors else 0
+    deadline=datetime.fromisoformat(str(task["deadline_at_utc"]).replace("Z","+00:00"))
+    now_utc=datetime.now(timezone.utc)
+    retry_open,task["retry_status"]=stage2_retry_decision(item_errors,task["repair_round"],deadline,now_utc)
+    task_path.write_text(json.dumps(task,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    internal_bundle=run_dir/"market-history-web-observations-normalized.json"
+    internal_bundle.write_text(json.dumps(internal_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    web_payload=internal_payload
     fedwatch_observation=validate_fedwatch_observation(web_payload.get("fedwatch"),context)
     if not cnn_observation.is_file():
         cnn_observation.write_text(json.dumps({
             "schema_version":"1.0", "run_id":context["run_id"],
             "report_date":report_date, "trading_date":context["trading_date"],
-            "captured_at_utc":load(web_bundle)["captured_at_utc"], "observations":[]
+            "captured_at_utc":web_payload["captured_at_utc"], "observations":[]
         },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     run([sys.executable,str(RUNNER/"validate_chatgpt_web_observations.py"),
         "--data",str(fixture_path.relative_to(ROOT)),"--report-date",report_date,
-        "--input",str(web_bundle.relative_to(ROOT)),
+        "--input",str(internal_bundle.relative_to(ROOT)),
         "--cnn-observation",str(cnn_observation.relative_to(ROOT)),
         "--output",str(observations_path.relative_to(ROOT))])
     input_mode="RUN_SCOPED_BROWSER_OBSERVATIONS"
@@ -208,12 +286,17 @@ def main():
         "--run-id",str(context["run_id"]),"--workflow-run-id",str(context.get("workflow_run_id","LOCAL")),
         "--commit-sha",str(context.get("main_commit_sha","UNKNOWN")),"--branch","main","--handoff-only"])
     stage2_receipt_doc=load(receipt_path)
+    if item_errors:
+        stage2_receipt_doc["status"]="DELIVERED_WITH_NOTES"
+        stage2_receipt_doc["item_error_count"]=len(item_errors)
+        stage2_receipt_doc["item_errors"]=item_errors
     stage2_receipt_doc["stage_wr_loaded"]=wr_loaded
     stage2_receipt_doc["fedwatch_observation"]={key:fedwatch_observation.get(key) for key in ("status","target_meeting","current_target_range","updated_at_tw","observation_sha256")}
     receipt_path.write_text(json.dumps(stage2_receipt_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     receipt=stage2_receipt_doc
     handoff={
-      "status":receipt.get("status"),
+      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),
+      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
       "run_id":context["run_id"],
       "report_date":report_date,
       "trading_date":context["trading_date"],
@@ -234,12 +317,13 @@ def main():
         chart3["ledger_path"]=str(ledger_path.relative_to(ROOT))
     elapsed=round(time.monotonic()-started,3)
     observations=load(observations_path)
-    output_files=[fixture_path,observations_path,manifest_path,receipt_path]
+    output_files=[fixture_path,observations_path,manifest_path,receipt_path,task_path]
     if ledger_path.is_file() and chart3.get("status") in ("APPENDED","NOOP_IDENTICAL_OBSERVATION"):
         output_files.append(ledger_path)
     summary={
       "schema_version":"1.0","stage":"STAGE_2_MARKET","market_snapshot_sha256":market_snapshot_sha256,
-      "status":"PASS" if receipt.get("status")=="PASS" else "PARTIAL",
+      "status":"REPAIR_REQUIRED" if retry_open else receipt.get("status"),
+      "repair_required":retry_open,"repair_round":task["repair_round"],"deadline_at_utc":task["deadline_at_utc"],
       "run_id":context["run_id"],"stage1_fixture_sha256":stage1_fixture_sha256,
       "stage_wr_loaded":wr_loaded,
       "fedwatch_status":fedwatch_observation["status"],
@@ -249,6 +333,7 @@ def main():
       "input_mode":input_mode,"concurrency":args.concurrency,"timeout_ms":args.timeout_ms,"elapsed_seconds":elapsed,
       "stage2_handoff":handoff,
       "web_observation_bundle_sha256":hashlib.sha256(web_bundle.read_bytes()).hexdigest(),
+      "task_stage2_path":str(task_path.relative_to(ROOT)),"item_errors":item_errors,
       "cnn_observation_sha256":hashlib.sha256(cnn_observation.read_bytes()).hexdigest() if cnn_observation.is_file() else None,
       "historical_page_read_count":observations.get("historical_page_read_count"),
       "screenshot_only_count":observations.get("screenshot_only_count"),
@@ -262,7 +347,13 @@ def main():
     summary_path=run_dir/"stage2-run-summary.json"
     summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     state=load(state_path)
-    stage2_status="PASS" if summary["status"]=="PASS" else "PARTIAL"
+    if summary["status"] == "REPAIR_REQUIRED":
+        summary["run_state"]={"state_version":state["state_version"],"stage2_status":state["stages"]["STAGE_2"]["status"],"next_stage":state["current_stage"]}
+        summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
+        summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print(json.dumps(summary,ensure_ascii=False,indent=2))
+        return
+    stage2_status=summary["status"]
     state=transition_state(state,stage="STAGE_2",expected_version=state["state_version"],expected_status="SUBMITTED",new_status=stage2_status,
         now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         input_sha256=web_bundle_sha256,output_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
@@ -272,7 +363,7 @@ def main():
     summary["outputs"]["run-state.json"]={"path":str(state_path.relative_to(ROOT)),"sha256":hashlib.sha256(state_path.read_bytes()).hexdigest()}
     summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False,indent=2))
-    if summary["status"] not in ("PASS","PARTIAL"):
+    if summary["status"] not in ("PASS","DELIVERED_WITH_NOTES"):
         raise SystemExit("Stage 2 did not produce a valid handoff")
 
 if __name__=="__main__": main()

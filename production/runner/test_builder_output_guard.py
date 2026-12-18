@@ -146,7 +146,7 @@ class BuilderOutputGuardTests(unittest.TestCase):
         self.assertIn("完整分布", disclosure)
         self.assertIn("未取得可驗證機率資料", disclosure)
         self.assertTrue(fed.select_one(".fc-split-bar").has_attr("hidden"))
-        self.assertEqual([x.get_text(strip=True) for x in fed.select(".fc-prob strong")], ["待核實", "待核實"])
+        self.assertEqual([x.get_text(strip=True) for x in fed.select(".fc-prob strong")], ["待確認", "待確認"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -10,13 +10,15 @@ on:
     branches: [main]
     paths:
       - "production/MASTER_WR.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
+      - "production/CHATGPT_TASK_CARD.md"
       - "production/runner/**"
       - "production/stages/**"
       - "production/contracts/**"
       - "production/config/**"
       - "production/templates/**"
       - "production/input/*.schema.json"
-      - "production/input/STAGE4_README.md"
       - ".github/workflows/tac-production.yml"
   push:
     branches: [main, "refactor/**"]
@@ -24,13 +26,15 @@ on:
       # Push events validate Main code and contracts only; production delivery is one scheduled / recover workflow run.
       # Run-scoped Stage artifacts are consumed by the active capture and delivery jobs, not push triggers.
       - "production/MASTER_WR.md"
+      - "production/WORK_RULE.md"
+      - "production/WORK_RULE_RULE_MAP.md"
+      - "production/CHATGPT_TASK_CARD.md"
       - "production/runner/**"
       - "production/stages/**"
       - "production/contracts/**"
       - "production/config/**"
       - "production/templates/**"
       - "production/input/*.schema.json"
-      - "production/input/STAGE4_README.md"
       - ".github/workflows/tac-production.yml"
   workflow_dispatch:
     inputs:
@@ -63,7 +67,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: tac-main-production-${{ github.ref }}
+  # PR/push validation runs are isolated per commit so a newer pending
+  # validation cannot replace the acceptance run for the preceding SHA.
+  # Scheduled/manual production runs retain the serialized production group.
+  group: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && format('tac-main-validation-{0}-{1}', github.ref, github.sha) || format('tac-main-production-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -151,6 +158,15 @@ jobs:
             echo "Playwright Chromium restored from cache."
           fi
 
+      - name: Set up Node for absence fixture browser QA
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Node Playwright for absence fixture browser QA
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
       - name: Compile main production modules
         env:
           PYTHONPATH: production/runner
@@ -195,6 +211,7 @@ jobs:
             test_stage2_fedwatch \
             test_stage3_calendar_projection \
             test_prepare_stage4_research_bundle \
+            test_stage4_editorial_min \
             test_stage2_market_fixture_bootstrap \
             test_stage2_screenshot_inputs \
             test_validate_chatgpt_web_observations \
@@ -219,6 +236,7 @@ jobs:
           python -m unittest -v \
             test_builder_output_guard \
             test_builder_calendar_panel_preservation \
+            test_builder_calendar_time_precision \
             test_earnings_card_dom_preservation \
             test_earnings_health_dom_preservation \
             test_earnings_judgment_engine \
@@ -231,6 +249,7 @@ jobs:
             test_stage56_handoff \
             test_stage5_editorial_adapter \
             test_stage5_scenario_qa \
+            test_stage4_absence \
             test_build_stage2_receipt \
             test_validate_market_snapshot
           python production/runner/test_validate_market_snapshot.py
@@ -247,12 +266,24 @@ jobs:
         run: |
           python production/runner/validate_mother_dom_contract.py \
             --mother production/templates/monday-mother-template.html \
-            --report production/runs/candidate-validation/2026-11-23-candidate.html \
+            --report production/runs/candidate-validation/fixtures/2026-11-23-normal-candidate.html \
             --template monday
+          python production/runner/validate_mother_dom_contract.py \
+            --mother production/templates/weekday-mother-template.html \
+            --report production/runs/candidate-validation/fixtures/2026-11-20-normal-candidate.html \
+            --template weekdays
           python production/runner/validate_mother_dom_contract.py \
             --mother production/templates/weekday-mother-template.html \
             --report production/runs/candidate-validation/2026-11-20-candidate.html \
             --template weekdays
+          python production/runner/validate_mother_dom_contract.py \
+            --mother production/templates/monday-mother-template.html \
+            --report production/runs/candidate-validation/2026-11-23-candidate.html \
+            --template monday
+          node production/runner/visual_regression.mjs production/runs/candidate-validation/2026-11-20-candidate.html weekdays 2026-11-20 production/runs/candidate-validation/visual-absence-weekdays
+          node production/runner/visual_regression.mjs production/runs/candidate-validation/2026-11-23-candidate.html monday 2026-11-23 production/runs/candidate-validation/visual-absence-monday
+          node production/runner/interaction_smoke.mjs production/runs/candidate-validation/2026-11-20-candidate.html production/runs/candidate-validation/interaction-absence-weekdays.json production/runs/candidate-validation/2026-11-20-absence-receipt.json
+          TEMPLATE_KEY=monday node production/runner/interaction_smoke.mjs production/runs/candidate-validation/2026-11-23-candidate.html production/runs/candidate-validation/interaction-absence-monday.json production/runs/candidate-validation/2026-11-23-absence-receipt.json
 
       - name: Upload main production validation evidence
         if: always()
@@ -356,8 +387,8 @@ jobs:
               required=('STAGE_1','STAGE_3','STAGE_4')
               bad={name:stages[name]['status'] for name in required if stages[name]['status']!='PASS'}
               if bad: raise SystemExit(f'Stage 5-6 continuation requires Stage 1, 3, 4 PASS: {bad}')
-              if stages['STAGE_2']['status'] not in ('PASS','PARTIAL'):
-                  raise SystemExit("Stage 5 continuation requires Stage 2 PASS or PARTIAL: " + str(stages["STAGE_2"]["status"]))
+              if stages['STAGE_2']['status'] not in ('PASS','DELIVERED_WITH_NOTES'):
+                  raise SystemExit("Stage 5 continuation requires Stage 2 PASS or DELIVERED_WITH_NOTES: " + str(stages["STAGE_2"]["status"]))
               if any(item['status']=='RUNNING' for item in stages.values()):
                   raise SystemExit('Cannot continue while a stage is RUNNING.')
               if stages['STAGE_6']['status']=='PASS':
@@ -405,8 +436,6 @@ jobs:
               raise SystemExit("Invalid report_date; expected YYYY-MM-DD.")
           matches=[]
           for context_path in Path("production/runs").glob("TAC-*/run-context.json"):
-              # Legacy Run directories may contain a directory with this reserved name.
-              # Only actual files are authoritative Run contexts.
               if not context_path.is_file():
                   continue
               context=json.loads(context_path.read_text(encoding="utf-8"))
@@ -425,10 +454,8 @@ jobs:
                   if not state_path.is_file():
                       raise SystemExit(f"Existing same-workflow Run {same.name} has no authoritative run-state; refusing overwrite.")
                   validate_state(json.loads(state_path.read_text(encoding="utf-8")),expected_run_id=stable_id)
-                  print("")
+                  print("__RESUME_EXISTING__")
                   sys.exit(0)
-              # A later Run explicitly supersedes its predecessor. Superseded
-              # Runs remain immutable evidence and must never be selected for recovery.
               superseded_ids=set()
               for run_dir in matches:
                   context=json.loads((run_dir/"run-context.json").read_text(encoding="utf-8"))
@@ -444,48 +471,58 @@ jobs:
               if mode not in ("new","recover","rerun"):
                   raise SystemExit(f"A stateful Run already exists for {target}; choose new, recover, or rerun explicitly.")
               if mode == "new":
-                  # A new production attempt always receives a fresh workflow-scoped Run ID.
-                  # Preserve the latest active prior Run as immutable evidence; Stage 1
-                  # creates a blank-first fixture and never copies its market/calendar/news data.
                   if len(stateful)>1:
                       raise SystemExit(f"New Run requires at most one unsuperseded prior Run; found {len(stateful)}.")
                   prior=stateful[0]
+                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
+                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
+                  if prior_state.get("overall_status")=="RUNNING" or any(
+                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
+                  ):
+                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
+                  supersedes=prior.name
               elif mode == "recover":
                   eligible=[]
                   for candidate in stateful:
                       state=json.loads((candidate/"run-state.json").read_text(encoding="utf-8"))
                       validate_state(state,expected_run_id=candidate.name)
-                      if state.get("overall_status") not in ("RUNNING","PARTIAL","FAILED"):
+                      if state.get("overall_status") not in ("RUNNING","FAILED"):
                           continue
                       stages=state.get("stages") or {}
-                      if stages.get("STAGE_5",{}).get("status") in ("PASS","PARTIAL") or stages.get("STAGE_6",{}).get("status")=="PASS":
+                      if stages.get("STAGE_5",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES") or stages.get("STAGE_6",{}).get("status") in ("PASS","DELIVERED_WITH_NOTES"):
                           continue
                       preview=[Path("preview")/f"{target}-review.html",Path("preview")/f"{target}-review.qa.json",Path("preview")/f"{target}-review.delivery.json"]
-                      if any(path.exists() for path in preview):
+                      delivered_files=[Path("preview/main")/f"{target}-review.html",Path("preview/main")/f"{target}-review.qa.json",Path("preview/main")/f"{target}-review.delivery.json"]
+                      if any(path.exists() for path in preview+delivered_files):
                           continue
                       eligible.append(candidate)
                   if len(eligible)!=1:
                       raise SystemExit(f"Recovery requires exactly one valid unfinished Run with run-state; found {len(eligible)}.")
                   prior=eligible[0]
-                  delivered_files=[
-                      Path("preview/main")/f"{target}-review.html",
-                      Path("preview/main")/f"{target}-review.qa.json",
-                      Path("preview/main")/f"{target}-review.delivery.json"
-                  ]
                   if ((prior/"stage5-render-qa-receipt.json").exists()
-                      or (prior/"stage6-delivery-receipt.json").exists()
-                      or any(path.exists() for path in delivered_files)):
-                      raise SystemExit(f"Prior Run {prior.name} has Stage 5/6 or Preview evidence; recover is prohibited.")
+                      or (prior/"stage6-delivery-receipt.json").exists()):
+                      raise SystemExit(f"Prior Run {prior.name} has Stage 5/6 evidence; recover is prohibited.")
+                  supersedes=prior.name
               else:
                   if len(stateful)!=1:
                       raise SystemExit(f"Explicit rerun requires exactly one stateful prior Run; found {len(stateful)}.")
                   prior=stateful[0]
-              supersedes=prior.name
+                  prior_state=json.loads((prior/"run-state.json").read_text(encoding="utf-8"))
+                  active_statuses={"READY","RUNNING","SUBMITTED","DEFERRED"}
+                  if prior_state.get("overall_status")=="RUNNING" or any(
+                      stage.get("status") in active_statuses for stage in prior_state.get("stages",{}).values()
+                  ):
+                      raise SystemExit(f"UNFINISHED_RUN_MUST_BE_RECOVERED: {prior.name}; supersession is forbidden.")
+                  supersedes=prior.name
           print(supersedes)
           PY
           )"
           RUN_ID="TAC-$REPORT_DATE-$GITHUB_RUN_ID"
           RESUME_EXISTING=false
+          if [ "$SUPERSEDES_RUN_ID" = "__RESUME_EXISTING__" ]; then
+            SUPERSEDES_RUN_ID=""
+            RESUME_EXISTING=true
+          fi
           if [ "$DISPATCH_MODE" = "recover" ] && [ -n "$SUPERSEDES_RUN_ID" ]; then
             RUN_ID="$SUPERSEDES_RUN_ID"
             RESUME_EXISTING=true
@@ -547,13 +584,13 @@ jobs:
           git merge --ff-only origin/main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json"
+          git add -- "$RUN_DIR/run-context.json" "$RUN_DIR/stage1-fixture.json" "$RUN_DIR/report-data.json" "$RUN_DIR/stage1-receipt.json" "$RUN_DIR/run-state.json" "$RUN_DIR/task-stage2.json"
           if git diff --cached --quiet; then
             echo "Stage 1 Run already exists and is unchanged; no duplicate handoff commit."
             exit 0
           fi
           mapfile -t STAGED < <(git diff --cached --name-only)
-          test "${#STAGED[@]}" -eq 5
+          test "${#STAGED[@]}" -eq 6
           for path in "${STAGED[@]}"; do
             [[ "$path" == "$RUN_DIR/"* ]] || { echo "Unexpected Stage 1 path: $path" >&2; exit 1; }
           done
@@ -656,7 +693,7 @@ jobs:
             echo "Playwright Chromium restored from cache."
           fi
       - name: Wait for exact Run-scoped Stage 2 worker handoff
-        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' }}
+        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -675,12 +712,18 @@ jobs:
               FOUND=true
               break
             fi
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 worker handoff missing at 06:45 Asia/Taipei."
+              exit 1
+            fi
             sleep 30
           done
           test "$FOUND" = true || { echo "::error::Stage 2 worker did not publish the exact Run-scoped observation bundle within 75 minutes."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$RUN_DIR/run-state.json"
+          git add -- "$RUN_DIR/run-state.json" "$CONTENT_FILE"
+          if [ -f "$RUN_DIR/task-stage4.json" ]; then git add -- "$RUN_DIR/task-stage4.json"; fi
           if [ -d "$RUN_DIR/stage4-revisions" ]; then
             git add -- "$RUN_DIR/stage4-revisions"
           fi
@@ -698,11 +741,57 @@ jobs:
             git fetch origin main
             git merge --ff-only origin/main
           fi
-      - name: Stage 2 — validate and freeze 44 market indicators
-        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'PARTIAL' }}
+      - name: Stage 2 — validate, repair up to three rounds, then freeze
+        if: ${{ steps.run-state.outputs.stage2_status != 'PASS' && steps.run-state.outputs.stage2_status != 'DELIVERED_WITH_NOTES' }}
+        timeout-minutes: 100
         run: |
           set -euo pipefail
-          python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+          for round in 1 2 3; do
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              STAGE2_STATUS="$(jq -r '.stages.STAGE_2.status' "$RUN_DIR/run-state.json")"
+              if [ "$STAGE2_STATUS" != "SUBMITTED" ]; then
+                echo "::error::DELIVERY_DEADLINE_EXCEEDED: Stage 2 input was not submitted by 06:45 Asia/Taipei."
+                exit 1
+              fi
+            fi
+            python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+            test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
+            test -s "$RUN_DIR/stage2-run-summary.json"
+            status="$(python -c 'import json,os; print(json.load(open(os.environ["RUN_DIR"]+"/stage2-run-summary.json"))["status"])')"
+            if [ "$status" != "REPAIR_REQUIRED" ]; then break; fi
+
+            # Publish all item-level errors so the same Stage 2 worker can repair
+            # only rejected IDs in this wake; the formal schedule is unchanged.
+            baseline_sha="$(sha256sum "$RUN_DIR/market-history-web-observations.json" | awk '{print $1}')"
+            git add -- "$RUN_DIR/task-stage2.json" "$RUN_DIR/stage2-run-summary.json"
+            git diff --cached --quiet && { echo "::error::Repair list did not produce a task-card update."; exit 1; }
+            git commit -m "chore(tac): publish Stage 2 item repair list $RUN_ID"
+            pushed=false
+            for push_attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then pushed=true; break; fi
+            done
+            test "$pushed" = true
+
+            deadline_epoch="$(python -c 'import datetime,json,os; d=json.load(open(os.environ["RUN_DIR"]+"/task-stage2.json"))["deadline_at_utc"]; print(int(datetime.datetime.fromisoformat(d.replace("Z","+00:00")).timestamp()))')"
+            updated=false
+            while [ "$(date -u +%s)" -lt "$deadline_epoch" ]; do
+              git fetch origin main
+              remote_sha="$(git show "origin/main:$RUN_DIR/market-history-web-observations.json" | sha256sum | awk '{print $1}')"
+              if [ "$remote_sha" != "$baseline_sha" ]; then
+                git merge --ff-only origin/main
+                updated=true
+                break
+              fi
+              sleep 15
+            done
+            if [ "$updated" != true ]; then
+              python production/runner/run_stage2.py --run-dir "$RUN_DIR" --concurrency 4
+              break
+            fi
+          done
           test -s "$RUN_DIR/stage2-market-snapshot-receipt.json"
           test -s "$RUN_DIR/stage2-run-summary.json"
       - name: Persist Stage 2 snapshot and optional Chart 3 increment
@@ -732,7 +821,7 @@ jobs:
           if { [ "$CHART3_STATUS" = "APPENDED" ] || [ "$CHART3_STATUS" = "NOOP_IDENTICAL_OBSERVATION" ] || [ "$CHART3_STATUS" = "PASS" ]; } && [ -f "$LEDGER" ]; then git add -- "$LEDGER"; fi
           mapfile -t STAGED < <(git diff --cached --name-only)
           if [ "${#STAGED[@]}" -eq 0 ]; then
-            echo "Stage 2 already PASS/PARTIAL; no new snapshot or Chart 3 increment to persist."
+            echo "Stage 2 already delivered; no new snapshot or Chart 3 increment to persist."
             exit 0
           fi
           for file in "${STAGED[@]}"; do
@@ -772,7 +861,7 @@ jobs:
           stage2=json.loads((run/"stage2-market-snapshot-receipt.json").read_text())
           summary=json.loads((run/"stage2-run-summary.json").read_text())
           stage3=json.loads((run/"stage3-calendar-receipt.json").read_text())
-          wr_path=Path("production/stages/STAGE_4_NEWS_ANALYSIS.md")
+          wr_path=Path("production/WORK_RULE.md")
           wr_bytes=wr_path.read_bytes()
           wr_text=wr_bytes.decode("utf-8")
           receipt={"schema_version":"1.0","status":"AWAITING_EDITORIAL_INPUT",
@@ -845,8 +934,13 @@ jobs:
           git fetch origin main || true
           git merge --ff-only origin/main || true
           if [ -s "$RUN_DIR/run-state.json" ]; then
+            ERROR_CODE="WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}"
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              ERROR_CODE="DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}"
+            fi
             python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
-              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+              --error-code "$ERROR_CODE" || true
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- "$RUN_DIR/run-state.json" || true
@@ -971,10 +1065,19 @@ jobs:
           CONTENT_FILE="$RUN_DIR/stage4-editorial-content.json"
           test -s "$RUN_DIR/run-context.json"
           READY=false
+          ABSENCE_MODE=false
+          REJECTED_SHA=""
           # 2026-12-16 recovery: idempotent editorial worker wakes have a 60-minute acceptance window.
           for attempt in $(seq 1 120); do
             git fetch origin main
             git merge --ff-only origin/main
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ] && [ ! -s "$CONTENT_FILE" ]; then
+              python production/runner/prepare_stage4_absence.py --run-dir "$RUN_DIR"
+              ABSENCE_MODE=true
+              READY=true
+              break
+            fi
             if [ -s "$CONTENT_FILE" ]; then
               read -r STAGE4_STATUS ACCEPTED_SHA < <(python - "$RUN_DIR/run-state.json" <<'PY'
           import json,sys
@@ -984,6 +1087,7 @@ jobs:
           PY
           )
               CONTENT_SHA="$(sha256sum "$CONTENT_FILE" | awk '{print $1}')"
+              if [ "$REJECTED_SHA" = "$CONTENT_SHA" ]; then sleep 30; continue; fi
               if [ "$STAGE4_STATUS" != "PASS" ] || [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                 if [ "$STAGE4_STATUS" = "PASS" ] && [ "$ACCEPTED_SHA" != "$CONTENT_SHA" ]; then
                   echo "Stage 4 editorial SHA changed after PASS; using the approved same-Run amendment path."
@@ -1012,7 +1116,28 @@ jobs:
           os.replace(temp,path)
           PY
                 fi
-                python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4
+                if ! python production/runner/accept_stage_submission.py --run-dir "$RUN_DIR" --stage STAGE_4; then
+                  REJECTED_SHA="$CONTENT_SHA"
+                  test -s "$RUN_DIR/task-stage4.json"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- "$RUN_DIR/task-stage4.json"
+                  git commit -m "chore(tac): publish complete Stage 4 repair list $RUN_ID"
+                  git fetch origin main
+                  git rebase origin/main
+                  PUSHED=false
+                  for attempt in 1 2 3 4 5; do
+                    if git push origin HEAD:main; then PUSHED=true; break; fi
+                    git fetch origin main
+                    git rebase origin/main
+                  done
+                  test "$PUSHED" = true
+                  git fetch origin main
+                  git merge --ff-only origin/main
+                  ROUND="$(python -c 'import json,os; print(json.load(open(os.environ["RUN_DIR"]+"/task-stage4.json"))["repair_round"])')"
+                  if [ "$ROUND" -ge 3 ]; then echo "::error::Stage 4 reached the three-round repair cap."; exit 1; fi
+                  continue
+                fi
               else
                 echo "Stage 4 PASS and editorial SHA match; preserving its accepted receipt."
               fi
@@ -1021,7 +1146,30 @@ jobs:
             fi
             sleep 30
           done
-          test "$READY" = true || { echo "::error::Stage 4 worker did not publish the exact Run-scoped editorial artifact within 60 minutes."; exit 1; }
+          if [ "$ABSENCE_MODE" = true ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "$RUN_DIR/run-state.json" "$RUN_DIR/stage4-absence-receipt.json"
+            git commit -m "chore(tac): record Stage 4 06:45 absence $RUN_ID"
+            git fetch origin main
+            git rebase origin/main
+            PUSHED=false
+            for attempt in 1 2 3 4 5; do
+              if git push origin HEAD:main; then PUSHED=true; break; fi
+              git fetch origin main
+              git rebase origin/main
+            done
+            test "$PUSHED" = true
+            echo "stage4_status=SKIPPED" >> "$GITHUB_OUTPUT"
+            echo "stage5_status=READY" >> "$GITHUB_OUTPUT"
+            echo "stage6_status=NOT_STARTED" >> "$GITHUB_OUTPUT"
+            echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+            echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
+            echo "RUN_DIR=$RUN_DIR" >> "$GITHUB_ENV"
+            echo "Stage 4 absent at 06:45; continue with explicit market/calendar-only preview mode."
+            exit 0
+          fi
+                    test "$READY" = true || { echo "::error::Stage 4 worker did not publish the exact Run-scoped editorial artifact within 60 minutes."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$RUN_DIR/run-state.json"
@@ -1063,7 +1211,7 @@ jobs:
           else:
               assert state["stages"]["STAGE_4"]["input_sha256"]==digest
               assert (run_dir/"stage4-analysis-receipt.json").is_file()
-          if state["stages"]["STAGE_5"]["status"] in ("PASS","PARTIAL"):
+          if state["stages"]["STAGE_5"]["status"] in ("PASS","DELIVERED_WITH_NOTES"):
               assert (run_dir/"stage5-render-qa-receipt.json").is_file()
           if state["stages"]["STAGE_6"]["status"]=="PASS":
               assert (run_dir/"stage6-delivery-receipt.json").is_file()
@@ -1082,7 +1230,7 @@ jobs:
           echo "RUN_DIR=$RUN_DIR" >> "$GITHUB_ENV"
       - name: Stage 4 — validate and merge current editorial research
         id: stage4
-        if: ${{ steps.resolve.outputs.stage4_status != 'PASS' }}
+        if: ${{ steps.resolve.outputs.stage4_status != 'PASS' && steps.resolve.outputs.stage4_status != 'SKIPPED' }}
         run: |
           set -euo pipefail
           python production/runner/run_stage4.py --run-dir "$RUN_DIR" --content "$CONTENT_FILE"
@@ -1112,7 +1260,7 @@ jobs:
           git merge --ff-only origin/main
       - name: Stage 5 — build exact mother and run full QA
         id: stage5
-        if: ${{ steps.resolve.outputs.stage5_status != 'PASS' && steps.resolve.outputs.stage5_status != 'PARTIAL' }}
+        if: ${{ steps.resolve.outputs.stage5_status != 'PASS' && steps.resolve.outputs.stage5_status != 'DELIVERED_WITH_NOTES' }}
         run: |
           set -euo pipefail
           python production/runner/run_stage5.py --run-dir "$RUN_DIR"
@@ -1145,7 +1293,7 @@ jobs:
           git merge --ff-only origin/main
       - name: Stage 6 — deliver three preview files and verify Pages
         id: stage6
-        if: ${{ (steps.resolve.outputs.stage5_status == 'PASS' || steps.resolve.outputs.stage5_status == 'PARTIAL' || steps.stage5.outputs.status == 'REVIEW_READY' || steps.stage5.outputs.status == 'PARTIAL') && steps.resolve.outputs.stage6_status != 'PASS' }}
+        if: ${{ (steps.resolve.outputs.stage5_status == 'PASS' || steps.resolve.outputs.stage5_status == 'DELIVERED_WITH_NOTES' || steps.stage5.outputs.status == 'PASS' || steps.stage5.outputs.status == 'DELIVERED_WITH_NOTES') && steps.resolve.outputs.stage6_status != 'PASS' && steps.resolve.outputs.stage6_status != 'DELIVERED_WITH_NOTES' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python production/runner/run_stage6.py --run-dir "$RUN_DIR"
@@ -1180,8 +1328,13 @@ jobs:
           git fetch origin main || true
           git merge --ff-only origin/main || true
           if [ -s "$RUN_DIR/run-state.json" ]; then
+            ERROR_CODE="WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}"
+            NOW_TAIPEI="$(TZ=Asia/Taipei date +%H%M | sed 's/^0//')"
+            if [ "$NOW_TAIPEI" -ge 645 ]; then
+              ERROR_CODE="DELIVERY_DEADLINE_EXCEEDED_${{ github.job }}_${{ github.run_id }}"
+            fi
             python production/runner/record_stage_failure.py --run-dir "$RUN_DIR" \
-              --error-code "WORKFLOW_JOB_FAILED_${{ github.job }}_${{ github.run_id }}" || true
+              --error-code "$ERROR_CODE" || true
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- "$RUN_DIR/run-state.json" || true

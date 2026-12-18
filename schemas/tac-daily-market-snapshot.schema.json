@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lion-invlab.github.io/schemas/tac-daily-market-snapshot.schema.json",
   "title": "TAC Daily Market Snapshot",
-  "description": "Normalized market-data contract for TAC daily report ingestion. This schema does not define or change source priority; source selection remains governed by TAC_WORK_RULES.md.",
+  "description": "Normalized market-data contract for TAC daily report ingestion. Source selection is governed by production/WORK_RULE.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -62,6 +62,13 @@
         "wr_content_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "wr_path": {
+          "type": "string",
+          "enum": [
+            "production/WORK_RULE.md",
+            "TAC_WORK_RULES.md"
+          ]
         }
       }
     },

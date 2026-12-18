@@ -12,7 +12,7 @@ def main():
     assert result["row_count"]==44
     assert result["verified_count"]==0
     assert result["pending_count"]==44
-    assert result["status"]=="PENDING"
+    assert result["status"]=="DELIVERED_WITH_NOTES"
     # Preserve operationally distinct failures even though none is a verified quote.
     failure_observations = {
         ("global_markets", "道瓊工業指數"): {
@@ -131,7 +131,7 @@ def main():
     assert closed_manifest["verified_count"] == 0
     assert closed_manifest["closed_count"] == 1
     assert closed_manifest["pending_count"] == 43
-    assert closed_manifest["status"] == "PENDING"
+    assert closed_manifest["status"] == "DELIVERED_WITH_NOTES"
     closed_render = copy.deepcopy(closed_data)
     closed_overlay = apply_market_source_verification_manifest(closed_render, closed_manifest)
     assert closed_render["global_markets"]["日經225"]["display"] == "-"
@@ -272,7 +272,7 @@ def main():
     assert close_price_manifest["verified_count"] == 44
     assert close_price_manifest["pending_count"] == 0
 
-    # One closed exchange plus 43 verified quotes is PARTIAL, never PASS.
+    # One closed exchange plus 43 verified quotes is fully accounted and PASS.
     partial_data = copy.deepcopy(closed_data)
     partial_data["global_markets"]["日經225"]["display"] = "-"
     partial_data["global_markets"]["日經225"]["change_display"] = "休市"
@@ -288,7 +288,7 @@ def main():
     assert partial["verified_count"] == 43
     assert partial["closed_count"] == 1
     assert partial["pending_count"] == 0
-    assert partial["status"] == "PARTIAL"
+    assert partial["status"] == "PASS"
     assert partial["displayed_values_independently_reconciled"] is True
 
     positive = build_manifest(data, "2026-11-23", synthetic_observations)
@@ -369,10 +369,14 @@ def main():
         "previous_close_target_date": None,
         "source_timestamp_utc": None,
         "raw_response_sha256": None,
+        "source_role": "BACKUP_1",
+        "evidence_source_url": cnn_source["url"],
     })
     backup_manifest = build_manifest(cnn_data, "2026-11-23", backup_observations)
     backup_row = next(r for r in backup_manifest["rows"] if r["group"] == "risk" and r["name"] == "fear_greed")
     assert backup_row["verification_status"] == "BACKUP_VERIFIED"
+    assert "核准備援來源" in backup_row["notes"]
+    assert backup_row["evidence_source_role"] == "BACKUP_1"
     assert backup_row["browser_observation_record"]["expected_source_raw_value"] == "17"
 
     print("PASS: synthetic test-only current-run observation bundle exercises the positive manifest path")

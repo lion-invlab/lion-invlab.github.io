@@ -54,6 +54,7 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 const contentFindings = [];
 const oneRunCoreObservationPartial = reportPath.includes("production/runs/TAC-2026-12-04-47199111972/review.html");
+const absenceMode = /data-editorial-absence=["']ABSENT_DEADLINE["']/i.test(reportHtml);
 const snapshots = {};
 const fontAudits = [];
 async function load(page, file) {
@@ -111,12 +112,22 @@ try {
     for (const page of [masterPage, reportPage]) {
       const energyTab = page.locator('label[for="tac-assets-3"]');
       if (await energyTab.count() !== 1) throw new Error(`${v.name}: Energy tab label missing or duplicated`);
-      await energyTab.click();
-      await page.waitForFunction(() => {
-        const radio = document.querySelector("#tac-assets-3");
-        const panel = document.querySelector("#tac-assets-panel-3");
-        return !!radio?.checked && !!panel && getComputedStyle(panel).display !== "none";
-      });
+      if (v.width >= 1200 && page === reportPage) {
+        // Unified MUSE desktop layout deliberately shows all market panels in
+        // one grid and hides the tab strip; the energy panel is already visible.
+        await page.waitForFunction(() => {
+          const panel = document.querySelector("#tac-assets-panel-3");
+          return !!panel && getComputedStyle(panel).display !== "none"
+            && panel.getBoundingClientRect().width > 0;
+        });
+      } else {
+        await energyTab.click();
+        await page.waitForFunction(() => {
+          const radio = document.querySelector("#tac-assets-3");
+          const panel = document.querySelector("#tac-assets-panel-3");
+          return !!radio?.checked && !!panel && getComputedStyle(panel).display !== "none";
+        });
+      }
     }
     const energyAudit = await reportPage.evaluate(() => {
       const panel = document.querySelector("#tac-assets-panel-3");
@@ -125,31 +136,84 @@ try {
       const invalid = [];
       const measured = rows.map((row, index) => {
         const children = [...row.children];
-        if (children.length !== 3 || !children[0].matches("b") ||
-            !children[1].classList.contains("r") || !children[2].classList.contains("r")) {
-          invalid.push(`row ${index + 1}: expected label, price and change as three direct children`);
-          return { index, child_count: children.length };
+        const labelNode = children[0];
+        const sparkNode = row.querySelector(":scope > .spark");
+        const priceNode = row.querySelector(":scope > span.r:not(.pct-box)");
+        const changeNode = row.querySelector(":scope > span.r.pct-box");
+        const expected = sparkNode
+          ? [labelNode, sparkNode, priceNode, changeNode]
+          : [labelNode, priceNode, changeNode];
+        if (children.length !== expected.length || !labelNode?.matches("b")
+            || expected.some((node, position) => !node || children[position] !== node)) {
+          invalid.push(`row ${index + 1}: expected label, optional sparkline, close and change as ordered direct children`);
+          return { index, child_count: children.length, has_sparkline: !!sparkNode };
         }
         const box = node => {
           const r = node.getBoundingClientRect();
           return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
         };
-        const rowBox = box(row), label = box(children[0]), price = box(children[1]), change = box(children[2]);
-        if (!(rowBox.width > 0 && label.width > 0 && price.width > 0 && change.width > 0)) invalid.push(`row ${index + 1}: zero-sized child`);
-        if (label.right > price.left + 1 || price.right > change.left + 1) invalid.push(`row ${index + 1}: label/price/change overlap`);
-        if (label.left < rowBox.left - 1 || change.right > rowBox.right + 1) invalid.push(`row ${index + 1}: child exceeds row bounds`);
-        // Energy quote alignment is measured by visual cell centers, not text top edges.
-        const centerY = box => (box.top + box.bottom) / 2;
-        if (Math.abs(centerY(label) - centerY(price)) > 3 || Math.abs(centerY(price) - centerY(change)) > 3) invalid.push(`row ${index + 1}: quote columns are vertically misaligned`);
-        return { index, text:row.innerText, row:rowBox, label, price, change };
+        const rowBox = box(row), label = box(labelNode), spark = sparkNode ? box(sparkNode) : null;
+        const price = box(priceNode), change = box(changeNode);
+        if (!(rowBox.width > 0 && label.width > 0 && price.width > 0 && change.width > 0)
+            || (sparkNode && !(spark.width > 0 && spark.height > 0))) {
+          invalid.push(`row ${index + 1}: zero-sized quote or sparkline child`);
+        }
+        if (label.left < rowBox.left - 1 || label.right > rowBox.right + 1
+            || price.left < rowBox.left - 1 || price.right > rowBox.right + 1
+            || change.left < rowBox.left - 1 || change.right > rowBox.right + 1
+            || (spark && (spark.left < rowBox.left - 1 || spark.right > rowBox.right + 1))) {
+          invalid.push(`row ${index + 1}: quote child exceeds row bounds`);
+        }
+        const centerY = value => (value.top + value.bottom) / 2;
+        const stackedCenter = (centerY(price) + centerY(change)) / 2;
+        if (innerWidth >= 1200) {
+          // Desktop: label / optional sparkline / close / change occupy stable columns.
+          if (label.right > (spark ? spark.left : price.left) + 1
+              || (spark && spark.right > price.left + 1)
+              || price.right > change.left + 1) {
+            invalid.push(`row ${index + 1}: desktop label/spark/price/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(price)) > 3
+              || Math.abs(centerY(price) - centerY(change)) > 3
+              || (spark && Math.abs(centerY(spark) - centerY(price)) > 3)) {
+            invalid.push(`row ${index + 1}: desktop quote columns are vertically misaligned`);
+          }
+        } else {
+          // Tablet/mobile: label and optional sparkline span two rows; close/change stack at right.
+          if (label.right > (spark ? spark.left : price.left) + 1
+              || (spark && spark.right > price.left + 1)) {
+            invalid.push(`row ${index + 1}: label/spark overlaps the stacked quote column`);
+          }
+          if (price.bottom > change.top + 1) invalid.push(`row ${index + 1}: stacked close/change values overlap vertically`);
+          if (Math.abs(price.right - change.right) > 2) invalid.push(`row ${index + 1}: stacked close/change right edges are misaligned`);
+          if (Math.abs(centerY(label) - stackedCenter) > 4
+              || (spark && Math.abs(centerY(spark) - stackedCenter) > 4)) {
+            invalid.push(`row ${index + 1}: label/spark is not vertically centered beside stacked quote values`);
+          }
+        }
+        return { index, text:row.innerText, row:rowBox, label, spark, price, change };
       });
+      if (innerWidth >= 1200 && measured.length > 1 && measured.every(row => row.price && row.change)) {
+        const priceLeft = measured[0].price.left, changeLeft = measured[0].change.left;
+        measured.forEach((row, index) => {
+          if (Math.abs(row.price.left - priceLeft) > 2) invalid.push(`row ${index + 1}: desktop close column does not align across sparkline/no-sparkline rows`);
+          if (Math.abs(row.change.left - changeLeft) > 2) invalid.push(`row ${index + 1}: desktop change column does not align across rows`);
+        });
+      }
       const gridDisplay = rows.map(row => getComputedStyle(row).display);
       if (!card) invalid.push("energy card missing");
       if (rows.length !== 2) invalid.push(`expected exactly WTI and Brent rows, found ${rows.length}`);
       if (gridDisplay.some(value => value !== "grid")) invalid.push(`energy quote rows are not CSS grid: ${gridDisplay.join(",")}`);
       const text = card?.innerText || "";
       if (!text.includes("WTI 原油期貨") || !text.includes("Brent 原油期貨")) invalid.push("WTI/Brent labels missing");
-      return { visible:!!card && card.getBoundingClientRect().width > 0, rows:measured, grid_display:gridDisplay, invalid, text };
+      return {
+        visible:!!card && card.getBoundingClientRect().width > 0,
+        rows:measured,
+        grid_display:gridDisplay,
+        sparkline_rows:measured.filter(row => row.spark).length,
+        invalid,
+        text
+      };
     });
     snapshots[v.name] = snapshots[v.name] || {};
     snapshots[v.name].energy_tab = energyAudit;
@@ -157,10 +221,120 @@ try {
       failures.push(`${v.name}: WTI/Brent energy tab QA FAIL: ${energyAudit.invalid.join("; ") || "energy panel not visible"}`);
     }
     await reportPage.locator("#tac-assets-panel-3").screenshot({ path:path.join(resolvedOutput, `${v.name}-energy-report.png`) });
+
+    // Audit the 11-sector ETF table as well as the commodity quote table.
+    if (v.width < 1200) {
+      await masterPage.locator('label[for="tac-assets-0"]').click();
+      await reportPage.locator('label[for="tac-assets-0"]').click();
+      await Promise.all([
+        masterPage.waitForFunction(() => !!document.querySelector("#tac-assets-0")?.checked
+          && getComputedStyle(document.querySelector("#tac-assets-panel-0")).display !== "none"),
+        reportPage.waitForFunction(() => !!document.querySelector("#tac-assets-0")?.checked
+          && getComputedStyle(document.querySelector("#tac-assets-panel-0")).display !== "none")
+      ]);
+    }
+    for (const page of [masterPage, reportPage]) {
+      await page.locator("#tac-assets-panel-0 details.sector-collapse").evaluate(node => { node.open = true; });
+    }
+    const sectorAudit = await reportPage.evaluate(() => {
+      const panel = document.querySelector("#tac-assets-panel-0");
+      const details = panel?.querySelector("details.sector-collapse");
+      const rows = [...(panel?.querySelectorAll(".sector-row") || [])];
+      const invalid = [];
+      const measured = rows.map((row, index) => {
+        const children = [...row.children];
+        const rankNode = children[0];
+        const labelNode = children[1];
+        const sparkNode = row.querySelector(":scope > .spark");
+        const changeNode = row.querySelector(":scope > span.r.pct-box") || row.querySelector(":scope > span.r");
+        const expected = sparkNode
+          ? [rankNode, labelNode, sparkNode, changeNode]
+          : [rankNode, labelNode, changeNode];
+        if (children.length !== expected.length || !rankNode?.matches(".rank")
+            || !labelNode?.matches(".sector-label")
+            || expected.some((node, position) => !node || children[position] !== node)) {
+          invalid.push(`row ${index + 1}: expected rank, label, optional sparkline and change in order`);
+          return { index, child_count:children.length, has_sparkline:!!sparkNode };
+        }
+        const box = node => {
+          const r = node.getBoundingClientRect();
+          return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
+        };
+        const rowBox = box(row), rank = box(rankNode), label = box(labelNode);
+        const spark = sparkNode ? box(sparkNode) : null, change = box(changeNode);
+        if (!(rowBox.width > 0 && label.width > 0 && change.width > 0)
+            || (sparkNode && !(spark.width > 0 && spark.height > 0))) {
+          invalid.push(`row ${index + 1}: zero-sized sector label/change/sparkline`);
+        }
+        if (label.left < rowBox.left - 1 || label.right > rowBox.right + 1
+            || change.left < rowBox.left - 1 || change.right > rowBox.right + 1
+            || (spark && (spark.left < rowBox.left - 1 || spark.right > rowBox.right + 1))) {
+          invalid.push(`row ${index + 1}: sector child exceeds row bounds`);
+        }
+        const centerY = value => (value.top + value.bottom) / 2;
+        if (innerWidth >= 1200) {
+          if (getComputedStyle(rankNode).display !== "none") invalid.push(`row ${index + 1}: desktop sector rank should be hidden`);
+          if (label.right > (spark ? spark.left : change.left) + 1
+              || (spark && spark.right > change.left + 1)) {
+            invalid.push(`row ${index + 1}: desktop sector label/spark/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(change)) > 4
+              || (spark && Math.abs(centerY(spark) - centerY(change)) > 4)) {
+            invalid.push(`row ${index + 1}: desktop sector columns are vertically misaligned`);
+          }
+        } else {
+          if (getComputedStyle(rankNode).display === "none" || rank.width <= 0) invalid.push(`row ${index + 1}: mobile sector rank is hidden`);
+          if (rank.right > label.left + 1 || label.right > (spark ? spark.left : change.left) + 1
+              || (spark && spark.right > change.left + 1)) {
+            invalid.push(`row ${index + 1}: mobile rank/label/spark/change columns overlap`);
+          }
+          if (Math.abs(centerY(label) - centerY(change)) > 5
+              || (spark && Math.abs(centerY(spark) - centerY(change)) > 5)) {
+            invalid.push(`row ${index + 1}: mobile sector label/spark is not vertically centered`);
+          }
+        }
+        return { index, text:row.innerText, row:rowBox, rank, label, spark, change };
+      });
+      if (measured.length > 1 && measured.every(row => row.change && row.row)) {
+        // Desktop sector ETFs are intentionally rendered in two columns.
+        // Compare change-box alignment within each visual column, not across columns.
+        const columns = new Map();
+        measured.forEach(row => {
+          const columnKey = Math.round(row.row.left / 4) * 4;
+          if (!columns.has(columnKey)) columns.set(columnKey, []);
+          columns.get(columnKey).push(row);
+        });
+        for (const columnRows of columns.values()) {
+          const changeRight = columnRows[0].change.right;
+          columnRows.forEach(row => {
+            if (Math.abs(row.change.right - changeRight) > 2) {
+              invalid.push("sector change boxes do not share a right edge within their column");
+            }
+          });
+        }
+      }
+      const gridDisplay = rows.map(row => getComputedStyle(row).display);
+      if (!panel || !details?.open || panel.getBoundingClientRect().width <= 0) invalid.push("sector panel/details not visible");
+      if (rows.length !== 11) invalid.push(`expected 11 sector rows, found ${rows.length}`);
+      if (gridDisplay.some(value => value !== "grid")) invalid.push(`sector rows are not CSS grid: ${gridDisplay.join(",")}`);
+      return {
+        visible:!!panel && !!details?.open && panel.getBoundingClientRect().width > 0,
+        rows:measured,
+        grid_display:gridDisplay,
+        sparkline_rows:measured.filter(row => row.spark).length,
+        invalid
+      };
+    });
+    snapshots[v.name].sector_tab = sectorAudit;
+    if (!sectorAudit.visible || sectorAudit.rows.length !== 11 || sectorAudit.sparkline_rows !== 1 || sectorAudit.invalid.length) {
+      failures.push(`${v.name}: 11-sector ETF table QA FAIL: ${sectorAudit.invalid.join("; ") || "sector panel not visible or sparkline fixture missing"}`);
+    }
+    await reportPage.locator("#tac-assets-panel-0").screenshot({ path:path.join(resolvedOutput, `${v.name}-sectors-report.png`) });
     const a = await inspect(masterPage), b = await inspect(reportPage);
     snapshots[v.name] = { ...(snapshots[v.name] || {}), master: a, report: b };
     const summaryHeadingAudit = await reportPage.evaluate(() => {
-      const summary = document.querySelector("#overview .card.bluf > .title");
+      const summary = document.querySelector(".tacd-dash article.card.bluf > .title")
+        || document.querySelector("#overview .card.bluf > .title");
       const reference = document.querySelector("#sentiment > .title");
       if (!summary || !reference) return { valid: false, reason: "summary/sentiment section heading missing" };
       const summarySize = getComputedStyle(summary).fontSize;
@@ -175,7 +349,8 @@ try {
       const node = document.querySelector("#tac-special-focus-cpi");
       if (!node) return { exists: false };
       const rect = node.getBoundingClientRect();
-      const summary = document.querySelector("#overview > section.grid.two > article.card.bluf");
+      const summary = document.querySelector(".tacd-dash article.card.bluf")
+        || document.querySelector("#overview > section.grid.two > article.card.bluf");
       const summaryRect = summary?.getBoundingClientRect();
       const bg = getComputedStyle(node).backgroundImage;
       return { exists: true, width: Math.round(rect.width), right: Math.round(rect.right),
@@ -186,7 +361,7 @@ try {
     // Special-focus sections are optional on ordinary report days; when present, validate them.
     if (specialAudit.exists && (!specialAudit.beforeSummary || specialAudit.width > v.width || specialAudit.right > v.width)) failures.push(`${v.name}: CPI special focus placement/overflow invalid`);
     if (specialAudit.exists && !["0.4%", "0.3%", "未公布", "Waller"].every(x => specialAudit.text.includes(x))) failures.push(`${v.name}: CPI special focus missing key data/analysis`);
-    const focusAudit = await reportPage.evaluate(({ reportDate, oneRunCoreObservationPartial }) => {
+    const focusAudit = await reportPage.evaluate(({ reportDate, oneRunCoreObservationPartial, absenceMode }) => {
       const levelsPanel = document.querySelector("#view .focus-levels");
       const levelsText = levelsPanel?.textContent || "";
       // Missing OHLC is a valid disclosed state: never require fabricated or stale pivot levels.
@@ -218,13 +393,37 @@ try {
         if (!visible) invalid.push(item.id + ": target panel is not visible after tab click");
         const contentForNeedles = item.id === "focus-tab-levels" && levelsPending ? levelsText : text;
         for (const needle of item.needles) if (!contentForNeedles.includes(needle)) invalid.push(item.id + ": missing expected content " + needle);
-        if (text.trim().length < (item.minLength || 0)) invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
+        if (absenceMode && item.id === "focus-tab-market") {
+          if (!text.includes("本日分析缺席") || !text.includes("僅行情與行事曆")) {
+            invalid.push(item.id + ": Stage 4 absence market tab is missing the explicit market/calendar-only marker");
+          }
+        } else if (!(absenceMode && item.id === "focus-tab-core")
+            && text.trim().length < (item.minLength || 0)) {
+          invalid.push(item.id + ": tab content is too short (" + text.trim().length + " chars)");
+        }
         if (item.id === "focus-tab-core") {
           // Monday uses the approved three-weekly-focus disclosure format.
           // Tue-Fri uses the weekday mother: one lead observation plus four
           // labeled follow-up slots, each with signal/confirmation/invalidation.
           const isWeekdayTemplate = !document.querySelector("#last-week-calendar");
-          if (isWeekdayTemplate) {
+          if (absenceMode) {
+            // Monday keeps the delivery-scope explanation inside a collapsed
+            // mother-owned disclosure. Inspect its DOM text without weakening
+            // the normal (non-absence) visible-content checks.
+            const absenceAuditText = panel.textContent || text;
+            if (!absenceAuditText.includes("本日分析缺席")) {
+              invalid.push(item.id + ": Stage 4 absence core observation is missing the explicit marker/error reason");
+            }
+            if (isWeekdayTemplate) {
+              const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
+              if (!absenceAuditText.includes("本日分析缺席：") || headings.length !== 5
+                  || headings.slice(1).some(x => x !== "分析缺席：")) {
+                invalid.push(item.id + ": weekday Stage 4 absence slots do not all show the explicit absence marker");
+              }
+            } else if (!absenceAuditText.includes("交付說明")) {
+              invalid.push(item.id + ": Monday Stage 4 absence disclosure is missing its delivery-scope marker");
+            }
+          } else if (isWeekdayTemplate) {
             const headings = [...panel.querySelectorAll(".callout > b")].map(node => node.textContent.trim());
             if (!text.includes("今日核心觀察：") || headings.length !== 5 || headings.slice(1).some(x => !x.endsWith("："))) {
               const finding = item.id + ": weekday core-observation lead/four labeled slots are incomplete";
@@ -259,7 +458,7 @@ try {
         results.push({ id: item.id, checked: input.checked, visible, text_length: text.length, needles: item.needles });
       }
       return { count: results.length, results, invalid, partialFindings };
-    }, { reportDate, oneRunCoreObservationPartial });
+    }, { reportDate, oneRunCoreObservationPartial, absenceMode });
     contentFindings.push(...focusAudit.partialFindings);
     const fedPanel = reportPage.locator(".fed-live-watch");
     const fedWatchText = await fedPanel.innerText().catch(() => "");
@@ -276,7 +475,7 @@ try {
       failures.push(`${v.name}: FedWatch must preserve the mother template's 2-card / 2-segment / 2-legend structure`);
     } else if (fedStructure.labels.some(x => !x) || fedStructure.values.some(x => !x)) {
       failures.push(`${v.name}: FedWatch card labels or probability values are empty`);
-    } else if (fedStructure.values.some(x => x.includes("待核實"))) {
+    } else if (fedStructure.values.some(x => /待確認|待核實/.test(x))) {
       const fullPanelText = await reportPage.locator("#fed").innerText().catch(() => "");
       if (!fedStructure.barHidden || !fullPanelText.includes("完整分布")) failures.push(`${v.name}: unsupported FedWatch scenarios must fail closed and preserve full distribution in the snapshot disclosure`);
     } else {
@@ -589,8 +788,46 @@ try {
         path: path.join(resolvedOutput, `${v.name}-economic-card-report.png`)
       });
     }
-    if (economicStyleDifferences.length) {
+    if (v.width < 1200 && economicStyleDifferences.length) {
       failures.push(v.name + ": 經濟卡片與核准母版樣式不一致：" + economicStyleDifferences.join("; "));
+    } else if (v.width >= 1200) {
+      // The MUSE desktop layer intentionally changes the desktop composition;
+      // component content/geometry is still tested below, but mother parity is
+      // only a valid baseline for tablet and mobile where the MUSE layer is off.
+      snapshots[v.name].economic_card_mother_parity.comparison = "SKIPPED_INTENTIONAL_MUSE_DESKTOP_LAYOUT";
+    }
+    if (v.width >= 1200) {
+      const desktopLayoutAudit = await reportPage.evaluate(() => {
+        const dashboard = document.querySelector(".tacd-dash");
+        const themeToggle = document.querySelector("#tac-theme-toggle");
+        const marketGrid = document.querySelector("#global-markets .tacd-mkt-grid");
+        const assetsGrid = document.querySelector("#industry-bonds-fx-commodities .tacd-mkt-grid");
+        const panels = [...document.querySelectorAll(
+          "#global-markets .tac-tab-panel, #industry-bonds-fx-commodities .tac-tab-panel"
+        )];
+        const hiddenPanels = panels.filter(panel => getComputedStyle(panel).display === "none").length;
+        const speedRead = document.querySelector(".muse-speed");
+        return {
+          dashboard: !!dashboard,
+          theme_toggle: !!themeToggle,
+          market_grid: !!marketGrid,
+          assets_grid: !!assetsGrid,
+          panel_count: panels.length,
+          hidden_panels: hiddenPanels,
+          speed_read_in_dashboard: !speedRead || !!dashboard?.contains(speedRead),
+          layout_error: window.__tacdDesktopLayoutError || null,
+          document_width: document.documentElement.scrollWidth,
+          viewport_width: innerWidth
+        };
+      });
+      snapshots[v.name].muse_desktop_layout = desktopLayoutAudit;
+      if (!desktopLayoutAudit.dashboard || !desktopLayoutAudit.theme_toggle
+          || !desktopLayoutAudit.market_grid || !desktopLayoutAudit.assets_grid
+          || desktopLayoutAudit.panel_count < 8 || desktopLayoutAudit.hidden_panels > 0
+          || !desktopLayoutAudit.speed_read_in_dashboard || desktopLayoutAudit.layout_error
+          || desktopLayoutAudit.document_width > desktopLayoutAudit.viewport_width + 2) {
+        failures.push(v.name + ": MUSE desktop layout QA FAIL: " + JSON.stringify(desktopLayoutAudit));
+      }
     }
 
     // Economic cards must be measured while their details and calendar status groups
@@ -703,21 +940,26 @@ try {
 
     if (a.documentWidth > v.width + 2) failures.push(`${v.name}: 母版本身橫向溢出 ${a.documentWidth}px`);
     if (b.documentWidth > v.width + 2) failures.push(`${v.name}: 審核版橫向溢出 ${b.documentWidth}px`);
-    for (const selector of selectors) {
-      const x = a.sections[selector], y = b.sections[selector];
-      if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
-      if (!x) continue;
-      const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
-      // Calendar parent-grid gap is content/state-dependent when status groups and
-      // disclosures are expanded for component QA. Its child economic/earnings cards
-      // have dedicated responsive geometry assertions above; comparing this shorthand
-      // against the empty mother shell creates a false failure without a card-layout defect.
-      if (!["#calendar", "#last-week-earnings"].includes(selector)) compareKeys.push("gap");
-      for (const key of compareKeys) {
-        if (x[key] !== y[key]) failures.push(`${v.name}: ${selector} ${key} 不同`);
-      }
-      if (Math.abs(x.x-y.x)>2 || Math.abs(x.width-y.width)>2) {
-        failures.push(`${v.name}: ${selector} 幾何差異 master=${x.x}/${x.width} report=${y.x}/${y.width}`);
+    if (v.width < 1200) {
+      for (const selector of selectors) {
+        const x = a.sections[selector], y = b.sections[selector];
+        if (!!x !== !!y) { failures.push(`${v.name}: ${selector} 存在性不同`); continue; }
+        if (!x) continue;
+        if (absenceMode && (selector === "#news-scan" || selector === "#sp500-earnings-health")) {
+          continue; // These mother-owned sections are intentionally suppressed in the market/calendar-only downgrade.
+        }
+        const compareKeys = ["display","position","gridTemplateColumns","padding","borderRadius","boxSizing"];
+        // Calendar parent-grid gap is content/state-dependent when status groups and
+        // disclosures are expanded for component QA. Its child economic/earnings cards
+        // have dedicated responsive geometry assertions above; comparing this shorthand
+        // against the empty mother shell creates a false failure without a card-layout defect.
+        if (!["#calendar", "#last-week-earnings"].includes(selector)) compareKeys.push("gap");
+        for (const key of compareKeys) {
+          if (x[key] !== y[key]) failures.push(`${v.name}: ${selector} ${key} 不同`);
+        }
+        if (Math.abs(x.x-y.x)>2 || Math.abs(x.width-y.width)>2) {
+          failures.push(`${v.name}: ${selector} 幾何差異 master=${x.x}/${x.width} report=${y.x}/${y.width}`);
+        }
       }
     }
     await masterPage.close(); await reportPage.close();
@@ -726,12 +968,12 @@ try {
   await browser.close();
 }
 fs.writeFileSync(path.join(resolvedOutput, "visual-regression.json"), JSON.stringify({
-  status: failures.length ? "FAIL" : (contentFindings.length ? "PARTIAL" : "PASS"),
+  status: failures.length ? "FAIL" : (contentFindings.length ? "DELIVERED_WITH_NOTES" : "PASS"),
   report_date: reportDate, report_path: reportPath, master_path: masterPath,
   master_blob_sha: gitBlobSha, template: templateKey, viewports, failures,
   content_findings: contentFindings, snapshots, font_audits: fontAudits,
   gap_comparison_exceptions: ["#calendar", "#last-week-earnings"],
   gap_exception_reason: "Expanded calendar parent-grid gaps are state/content-dependent; child economic and earnings components are separately checked for responsive geometry."
 }, null, 2));
-console.log(`視覺基準比對：${failures.length ? "FAIL" : (contentFindings.length ? "PARTIAL" : "PASS")}；視窗：${viewports.map(v => v.width).join(" / ")}；母版 SHA：${gitBlobSha}`);
+console.log(`視覺基準比對：${failures.length ? "FAIL" : (contentFindings.length ? "DELIVERED_WITH_NOTES" : "PASS")}；視窗：${viewports.map(v => v.width).join(" / ")}；母版 SHA：${gitBlobSha}`);
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }

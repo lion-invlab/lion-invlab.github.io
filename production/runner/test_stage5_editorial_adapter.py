@@ -51,6 +51,32 @@ class Stage5EditorialAdapterTests(unittest.TestCase):
         self.assertEqual(self.observations, observations_before)
         return fixture, receipt
 
+    def test_stage4_five_quick_read_sentences_reach_builder_without_synthetic_copy(self):
+        editorial = copy.deepcopy(self.editorial)
+        editorial["summary_points"] = [
+            {"label": f"速讀{i + 1}", "text": f"Stage 4 authored quick-read sentence {i + 1}."}
+            for i in range(5)
+        ]
+        fixture = copy.deepcopy(self.fixture)
+        fixture.pop("market_analysis_takeaways", None)
+        fixture.pop("market_analysis_structured", None)
+        receipt = normalize_stage4_editorial_for_builder(
+            fixture, editorial, self.manifest, CHECKED_AT, self.observations
+        )
+        takeaways = fixture.get("market_analysis_takeaways") or []
+        self.assertEqual(len(takeaways), 5)
+        self.assertEqual(
+            [item["takeaway"] for item in takeaways],
+            [item["text"] for item in editorial["summary_points"]],
+        )
+        self.assertEqual(
+            [item["layer"] for item in takeaways],
+            list(LAYERS),
+        )
+        self.assertNotIn("market_analysis_structured", fixture)
+        self.assertEqual(receipt["builder_layout"]["quick_read_count"], 5)
+        self.assertEqual(receipt["builder_layout"]["structured_layer_count"], 0)
+
     def test_same_run_identity_and_five_layer_original_text_are_preserved(self):
         self.assertEqual(self.editorial["run_id"], RUN_ID)
         self.assertEqual(self.editorial["report_date"], "2026-12-01")

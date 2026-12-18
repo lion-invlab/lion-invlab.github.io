@@ -67,9 +67,9 @@ class FearGreedMarkerTests(unittest.TestCase):
             '<div class="fg6-status"><span>Fear</span><i></i><b>恐懼</b></div>',
             "html.parser"
         ).div
-        self.assertEqual(apply_fear_greed_status(node, "待核實"), ("Unavailable", "待核實"))
+        self.assertEqual(apply_fear_greed_status(node, "待核實"), ("Unavailable", "待確認"))
         self.assertEqual(node.select_one("span").get_text(strip=True), "Unavailable")
-        self.assertEqual(node.select_one("b").get_text(strip=True), "待核實")
+        self.assertEqual(node.select_one("b").get_text(strip=True), "待確認")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

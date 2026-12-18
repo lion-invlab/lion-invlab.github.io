@@ -1,3 +1,7 @@
+> 已作廢／歷史文件；Main 唯一權威規則見 `production/WORK_RULE.md`。本檔僅供歷史追溯，不得作為現行執行規則。
+
+---
+
 # TAC 投資早報 R3｜main 重建 Phase 0 資產盤點與架構定案
 
 盤點日期：2026-11-26（Asia/Taipei）

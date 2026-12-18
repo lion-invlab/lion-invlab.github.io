@@ -16,9 +16,9 @@ sys.path.insert(0, str(ROOT / "production" / "runner"))
 from build_review_html import validate_political_scan
 MANIFEST_PATH = ROOT / "production/config/mother-template-manifest.json"
 BUILDER_PATH = ROOT / "production/runner/build_review_html.py"
-QA_CONTRACT_PATH = ROOT / "production/contracts/MOTHER_TEMPLATE_QA.md"
-ACTIVE_RULES_PATH = ROOT / "production/MASTER_WR.md"
-CANDIDATE_RULES_PATH = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
+QA_CONTRACT_PATH = ROOT / "production/WORK_RULE.md"
+ACTIVE_RULES_PATH = ROOT / "production/WORK_RULE.md"
+CANDIDATE_RULES_PATH = ROOT / "production/WORK_RULE.md"
 
 
 def git_blob_sha(raw: bytes) -> str:
@@ -140,9 +140,9 @@ def main():
     # Verify the exact rules and QA assets used by the immutable build commit.
     asset_specs = {
         "manifest": ("manifest_path", "manifest_blob_sha", "production/config/mother-template-manifest.json"),
-        "qa_contract": ("qa_contract_path", "qa_contract_blob_sha", "production/contracts/MOTHER_TEMPLATE_QA.md"),
-        "active_rules": ("active_rules_path", "active_rules_blob_sha", "production/MASTER_WR.md"),
-        "candidate_rules": ("candidate_rules_path", "candidate_rules_blob_sha", "production/reference/SIM-1.4_SOURCE_BASELINE.md"),
+        "qa_contract": ("qa_contract_path", "qa_contract_blob_sha", "production/WORK_RULE.md"),
+        "active_rules": ("active_rules_path", "active_rules_blob_sha", "production/WORK_RULE.md"),
+        "candidate_rules": ("candidate_rules_path", "candidate_rules_blob_sha", "production/WORK_RULE.md"),
     }
     asset_bytes = {}
     for label, (path_key, sha_key, expected_path) in asset_specs.items():
@@ -177,6 +177,8 @@ def main():
     if git_blob_sha(fixture_bytes) != provenance.get("fixture_blob_sha"):
         raise SystemExit("fixture provenance SHA does not match immutable build commit")
     fixture = json.loads(fixture_bytes)
+    editorial_absence = fixture.get("editorial_absence") or {}
+    absence_mode = editorial_absence.get("status") == "ABSENT_DEADLINE"
     # Fail closed when the same CNN Fear & Greed observation is rendered
     # consistently. A pending provider response may contain a diagnostic or
     # previous-close cross-check score; that value is not an approved current
@@ -205,7 +207,44 @@ def main():
         for node in soup.select('#market-analysis [data-analysis-layer="markets"] [data-analysis-content="markets"] > p')
         if "market-analysis-sources" not in node.get("class", [])
     ]
-    if fg_status == "VERIFIED":
+    if absence_mode:
+        if not editorial_absence.get("error_code") or not editorial_absence.get("reason"):
+            raise SystemExit("Stage 4 absence metadata must retain error_code and reason")
+        if "本日分析缺席，僅行情與行事曆" not in sentiment_text or "本日分析缺席" not in core_interpretation:
+            raise SystemExit("Stage 4 absence sentiment must be visibly marked absent")
+        if fg_status == "VERIFIED":
+            if (fg_source.get("read_method")=="CNN_OFFICIAL_PREVIOUS_CLOSE"
+                    or fg_source.get("quote_type")!="cnn_fear_greed_current_score"
+                    or fg_source.get("url") not in (fg_source.get("approved_primary_urls") or [])
+                    or fg_source.get("source_score_value") is None):
+                raise SystemExit("Stage 4 absence cannot weaken official CNN Fear & Greed source verification")
+            try:
+                canonical_fg=str(int(float(fg_source["source_score_value"])+0.5))
+            except (TypeError,ValueError):
+                raise SystemExit("CNN Fear & Greed source score is not numeric")
+            if canonical_fg!=fg_display or str(fg_marker.get("data-score","")).strip()!=fg_display:
+                raise SystemExit("current CNN Fear & Greed score/marker differs from its verified source")
+        elif fg_status == "BACKUP_VERIFIED":
+            backup_value=fg_source.get("backup_source_score_value")
+            if backup_value is None or str(fg_source.get("source_role","")).upper() not in ("BACKUP_1","BACKUP_2","BACKUP","SECONDARY"):
+                raise SystemExit("Stage 4 absence cannot weaken verified Fear & Greed backup identity")
+            try:
+                canonical_fg=str(int(float(backup_value)+0.5))
+            except (TypeError,ValueError):
+                raise SystemExit("CNN Fear & Greed backup source score is not numeric")
+            if canonical_fg!=fg_display or str(fg_marker.get("data-score","")).strip()!=fg_display:
+                raise SystemExit("verified Fear & Greed backup score/marker mismatch")
+        elif fg_status in ("PENDING","TOOL_READ_FAILURE","SOURCE_NO_DATA","DATE_MISMATCH"):
+            if (fg_display!="待確認" or fg_source.get("verified_at_tw")
+                    or fg_source.get("verification_status")!=fg_status
+                    or fg_source.get("source_score_value") is not None
+                    or fg_source.get("backup_source_score_value") is not None
+                    or str(fg_marker.get("data-score","")).strip()
+                    or fg_marker.get("aria-hidden")!="true"):
+                raise SystemExit("Stage 4 absence must preserve the unverified Fear & Greed pending state")
+        else:
+            raise SystemExit(f"unsupported CNN Fear & Greed verification status: {fg_status!r}")
+    elif fg_status == "VERIFIED":
         if fg_source.get("read_method")=="CNN_OFFICIAL_PREVIOUS_CLOSE":
             raise SystemExit("CNN previous_close must never be substituted for the current Fear & Greed dashboard score")
         if fg_source.get("quote_type")!="cnn_fear_greed_current_score" or fg_source.get("url") not in (fg_source.get("approved_primary_urls") or []):
@@ -276,27 +315,29 @@ def main():
         if not rendered_market_paragraphs or not any("Fear & Greed" in p and backup_name in p and "備援" in p and fg_display in p for p in rendered_market_paragraphs):
             raise SystemExit("rendered market analysis must identify the CNN Fear & Greed backup score")
     elif fg_status in ("PENDING","TOOL_READ_FAILURE","SOURCE_NO_DATA","DATE_MISMATCH"):
-        if fg_display != "待核實":
-            raise SystemExit("pending CNN Fear & Greed observation must remain visibly 待核實")
+        if fg_display != "待確認":
+            raise SystemExit("pending CNN Fear & Greed observation must remain visibly 待確認")
         if fg_source.get("verified_at_tw") or fg_source.get("verification_status") != fg_status:
             raise SystemExit("unresolved CNN Fear & Greed source carries contradictory verification metadata")
         if fg_source.get("source_score_value") is not None or fg_source.get("backup_source_score_value") is not None:
             raise SystemExit("unresolved CNN Fear & Greed must not retain an unverified numeric score")
-        if "待核實" not in str(fixture.get("sentiment", "")) or "不沿用" not in str(fixture.get("sentiment", "")):
+        if "待確認" not in str(fixture.get("sentiment", "")) or "不沿用" not in str(fixture.get("sentiment", "")):
             raise SystemExit("pending CNN Fear & Greed sentiment must explain the unverified value and reject stale carry-forward")
-        if not market_paragraphs or not any("Fear & Greed" in str(p) and ("未能核實" in str(p) or "待核實" in str(p)) for p in market_paragraphs):
+        if not market_paragraphs or not any("Fear & Greed" in str(p) and ("未能核實" in str(p) or "待確認" in str(p)) for p in market_paragraphs):
             raise SystemExit("pending CNN Fear & Greed market analysis must explicitly disclose the unavailable current observation")
         if str(fg_marker.get("data-score", "")).strip() or "none" not in str(fg_marker.get("style", "")).lower() or fg_marker.get("aria-hidden") != "true":
             raise SystemExit("pending CNN Fear & Greed marker must be hidden rather than positioned using an unverified score")
-        if "Fear & Greed" not in sentiment_text or "待核實" not in sentiment_text:
+        if "Fear & Greed" not in sentiment_text or "待確認" not in sentiment_text:
             raise SystemExit("rendered sentiment section must disclose pending CNN Fear & Greed status")
-        if "Fear & Greed" not in core_interpretation or "待核實" not in core_interpretation:
+        if "Fear & Greed" not in core_interpretation or "待確認" not in core_interpretation:
             raise SystemExit("rendered sentiment core-interpretation card must disclose pending CNN Fear & Greed status")
-        if not rendered_market_paragraphs or not any("Fear & Greed" in p and ("未能核實" in p or "待核實" in p) for p in rendered_market_paragraphs):
+        if not rendered_market_paragraphs or not any("Fear & Greed" in p and ("未能核實" in p or "待確認" in p) for p in rendered_market_paragraphs):
             raise SystemExit("rendered market analysis must disclose pending CNN Fear & Greed status")
     else:
         raise SystemExit(f"unsupported CNN Fear & Greed verification status: {fg_status!r}")
     political_scan_receipt = validate_political_scan(fixture)
+    if absence_mode and political_scan_receipt.get("status") != "ABSENT_DEADLINE":
+        raise SystemExit("Stage 4 absence political scan must not be represented as a completed scan")
     expected_layers = [
         ("political", "一、政治與地緣政治局勢"),
         ("policy_industry", "二、政策傳導與企業／產業鏈影響"),
@@ -311,6 +352,16 @@ def main():
         raise SystemExit("summary card exposes forbidden visible source disclosure")
     if provenance.get("summary_source_receipt") != {"visible_sources": False}:
         raise SystemExit("internal summary source-removal receipt missing or invalid")
+    if absence_mode:
+        banner=soup.select_one(".top-warning .editorial-absence-banner")
+        if banner is None or editorial_absence.get("display_text") not in banner.get_text(" ",strip=True):
+            raise SystemExit("top review warning is missing the Stage 4 absence banner")
+        for selector in ("#news-scan","#sp500-earnings-health"):
+            node=soup.select_one(selector)
+            if node is None or not node.has_attr("hidden"):
+                raise SystemExit(f"Stage 4 absence preview must hide non-market/non-calendar section {selector}")
+        if editorial_absence.get("display_text") not in summary_card.get_text(" ",strip=True):
+            raise SystemExit("summary card is missing the Stage 4 absence disclosure")
 
     # The focus panel must be fully refreshed; merely appending today's summary
     # while leaving old mother-template market text is not an acceptable review.
@@ -345,6 +396,8 @@ def main():
     actual_focus_text = re.sub(r"\s+", " ", focus_market.get_text(" ", strip=True)).strip()
     if actual_focus_text != expected_focus_text:
         raise SystemExit("rendered 盤面觀察重點 contains stale mother text or differs from the current fixture")
+    if absence_mode and editorial_absence.get("display_text") not in actual_focus_text:
+        raise SystemExit("Stage 4 absence focus panel does not show the exact absence marker")
 
     # Two approved cards must display the exact two-outcome FedWatch distribution,
     # including two hikes when that is what the market snapshot contains.
@@ -386,7 +439,12 @@ def main():
         raise SystemExit(f"five-layer market analysis order mismatch: {rendered_order}")
     for key, title in expected_layers:
         payload = analysis_payload[key]
-        if not isinstance(payload, dict) or not isinstance(payload.get("paragraphs"), list) or not payload["paragraphs"] or not isinstance(payload.get("sources"), list) or not payload["sources"]:
+        if not isinstance(payload, dict) or not isinstance(payload.get("paragraphs"), list) or not payload["paragraphs"] or not isinstance(payload.get("sources"), list):
+            raise SystemExit(f"fixture market_analysis.{key} lacks paragraphs or source evidence")
+        if absence_mode:
+            if payload["paragraphs"] != [editorial_absence.get("display_text")] or payload["sources"] != []:
+                raise SystemExit(f"Stage 4 absence market_analysis.{key} must contain only its exact marker and no sources")
+        elif not payload["sources"]:
             raise SystemExit(f"fixture market_analysis.{key} lacks paragraphs or source evidence")
         section = analysis_container.select_one(f'[data-analysis-layer="{key}"]')
         content = section.select_one(f'[data-analysis-content="{key}"]') if section else None
@@ -415,6 +473,8 @@ def main():
         ]
         if layer_receipt.get("source_count") != len(expected_sources) or layer_receipt.get("sources") != expected_sources:
             raise SystemExit(f"internal market_analysis.{key} source evidence receipt differs from fixture")
+        if absence_mode and layer_receipt.get("status") != "ABSENT_DEADLINE":
+            raise SystemExit(f"internal market_analysis.{key} absence receipt status missing")
     builder_bytes = git_show(build_commit, provenance["builder_path"])
     if git_blob_sha(builder_bytes) != provenance.get("builder_blob_sha"):
         raise SystemExit("builder provenance SHA does not match immutable build commit")
