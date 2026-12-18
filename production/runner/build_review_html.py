@@ -302,9 +302,12 @@ MUSE_SPARKLINE_CSS = """
 .sector-row.spark-sector>*:last-child{justify-self:end}
 .spark{display:flex;align-items:center}
 @media(max-width:700px){
-  .row.spark-row{grid-template-columns:minmax(118px,40%) 60px 1fr!important;column-gap:14px!important}
-  .sector-row.spark-sector{grid-template-columns:auto minmax(100px,36%) 60px 1fr!important;column-gap:14px!important}
-  .spark svg{width:60px;height:24px}
+  /* Keep the sparkline visible while reserving enough width for both quote values at 320px. */
+  .row.spark-row{grid-template-columns:minmax(58px,.7fr) 40px minmax(88px,1fr)!important;column-gap:4px!important}
+  .sector-row.pct-box-sector{grid-template-columns:22px minmax(58px,.8fr) minmax(64px,1fr)!important;column-gap:4px!important}
+  .sector-row.spark-sector{grid-template-columns:22px minmax(58px,.8fr) 40px minmax(64px,1fr)!important;column-gap:4px!important}
+  .sector-row.pct-box-sector>.sector-label{min-width:0!important;overflow-wrap:anywhere}
+  .spark svg{width:40px;height:24px;max-width:100%}
 }
 @media(min-width:1024px){
   body .row.spark-row{grid-template-columns:270px 320px 180px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
