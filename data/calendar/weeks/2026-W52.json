@@ -5,7 +5,7 @@
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
   "created_at": "2026-12-18T16:00:00+08:00",
-  "updated_at": "2026-12-18T16:00:00+08:00",
+  "updated_at": "2026-12-19T04:35:00+08:00",
   "source_report_date": "2026-12-21",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -1139,6 +1139,11 @@
     "wr_attestations": {
       "read_completed_at": "2026-12-18T16:00:00+08:00",
       "note": "比照 2026-W51 檔格式建立；wr_version 沿用 W51 之 5.20。"
+    },
+    "last_calendar_update": {
+      "at": "2026-12-19T04:35:00+08:00",
+      "by": "Muse (tac-calendar-update)",
+      "notes": "週六複核：經濟32項、財報3項（RFIL/PAYX/KBH）與獨立財報日曆一致，無漏列 notable reporters；Fed官方行事曆12/21–12/23無官員演講，媒體訪談待例行更新追蹤。內容無變更，僅更新複核紀錄。"
     }
   }
 }
