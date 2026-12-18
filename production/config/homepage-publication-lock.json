@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-18",
+  "report_date": "2026-12-21",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-18-review-muse.html",
-  "preview_git_blob_sha": "9897a803f5600f027754b63a8cbe87c7580598e2",
+  "preview_path": "preview/main/2026-12-21-review-muse.html",
+  "preview_git_blob_sha": "60ab9bc18be2a3d1d7f175d653db8c208ed9500f",
   "index_path": "index.html",
-  "index_git_blob_sha": "e157a493b7b2a3982ec97f02d54be26f58be7e4d",
-  "commit_marker": "[publish-tac-report:2026-12-18]",
+  "index_git_blob_sha": "3462ef5f045e3b770fa836586b23ccb42f7ecca8",
+  "commit_marker": "[publish-tac-report:2026-12-21]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-18",
-    "evidence": "User explicitly approved at 2026-12-18 06:03 Asia/Taipei: 「可以了」, after reviewing the 12/18 MUSE review version (preview/main/2026-12-18-review-muse.html, blob 9897a803) and being offered publish-to-homepage vs review-first options; user chose to review first at 05:52 then approved. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "approved_at": "2026-12-19",
+    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-17",
-    "git_blob_sha": "c6d3073a88947d4d8d3fb62b68ceffce56d5b77b",
-    "archived_path": "history/index_2026-12-17.html",
+    "report_date": "2026-12-18",
+    "git_blob_sha": "e157a493b7b2a3982ec97f02d54be26f58be7e4d",
+    "archived_path": "history/index_2026-12-18.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-18-review-muse.html (MUSE self-produced review version, trading date 2026-12-17) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, sidebar/footer review wording converted to formal, zero 審核版/正式首頁尚未更新 residue verified. history/index_2026-12-18.html is identical to the homepage. Preview retains its review badge. The formal 12/18 pipeline produced Run TAC-2026-12-18-50157862018 with no formal review version; per owner 2026-12-17 decision the Muse self-produced version is the production standard and the formal pipeline is cross-check only. Desktop professional layout (light/dark) and Christmas seasonal accent (12/18-12/25) first production day. Wording note: pivot is called 多空分水嶺 throughout."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-21-review-muse.html (MUSE self-produced Monday review version, trading date 2026-12-18) via the full release transformation (build_review_html.to_release_html): status label 週一審核版→週一正式版, top review badge and internal data-sync warning removed, sidebar/footer review wording converted to formal, zero 審核版/正式首頁尚未更新 residue verified. history/index_2026-12-21.html is identical to the homepage. Preview retains its review badge. Shadow run day 1: formal Run TAC-2026-12-21-50388768388 existed with no formal review version at production check; per owner decision the Muse self-produced version is the publication basis and the formal pipeline is cross-check only. FedWatch corrected after user CME screenshot catch: Investing.com hold 11.8%/hike 88.2% (2026-12-19 06:35 CST recheck). Core observation five points restored after Monday-template disclosure fix. NaNa-style summary first production use; Christmas seasonal accent retained. Wording note: pivot is called 多空分水嶺 throughout."
 }
