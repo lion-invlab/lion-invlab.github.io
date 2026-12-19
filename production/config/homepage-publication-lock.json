@@ -4,14 +4,14 @@
   "report_date": "2026-12-21",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-21-review-muse.html",
-  "preview_git_blob_sha": "acb5c7e901e437366ea8c8b08ef801db407aa0fe",
+  "preview_git_blob_sha": "efc76f4a9a391cde285b392a2c8b2d6008983180",
   "index_path": "index.html",
-  "index_git_blob_sha": "425f9eeb664d3af42e3f1ede6cd652f8b6b39ad0",
+  "index_git_blob_sha": "22bd3791ff64245fa58209ae6b3e9efc31d8b02b",
   "commit_marker": "[publish-tac-report:2026-12-21]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-19",
-    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Summary rewritten 2026-12-19 20:38 Asia/Taipei per owner approval 「就用這版更新 12/21 正式版」: new title 「可以躺平，枕頭底下記得放停損」, text-only edit, no Builder rerun, all other sections unchanged."
+    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Summary rewritten 2026-12-19 20:38 Asia/Taipei per owner approval 「就用這版更新 12/21 正式版」: new title 「大禮包提早派送 聖誕節前可以躺平了」, text-only edit, no Builder rerun, all other sections unchanged. Summary title changed again 2026-12-19 20:49 Asia/Taipei per owner instruction 「標題改一下」: title now 「大禮包提早派送 聖誕節前可以躺平了」, body unchanged, text-only edit."
   },
   "prior_homepage": {
     "report_date": "2026-12-18",
