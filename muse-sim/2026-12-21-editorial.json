@@ -1,165 +1,165 @@
 {
- "report_date": "2026-12-21",
- "trading_date": "2026-12-18",
- "run_id": "MUSE-SIM-2026-12-21",
- "summary_title": "四巫日大掃除，漲勢一半是搬家不是買家",
- "summary_points": [
-  {
-   "title": "定性",
-   "label": "定性",
-   "text": "週五美股連三漲，主因是AI反彈延續加上四巫到期與指數換倉的機械買盤，像百貨周年慶的人潮，有一半是來換貨、不是來消費。利好是VIX跌到17.39；反證立刻來：1月升息機率仍高達88.2%，天花板還在，美光、Nike財報後重挫逾6%，費半幾乎沒漲，追價的人沒跟上。"
+  "report_date": "2026-12-21",
+  "trading_date": "2026-12-18",
+  "run_id": "MUSE-SIM-2026-12-21",
+  "summary_title": "可以躺平，枕頭底下記得放停損",
+  "summary_points": [
+    {
+      "title": "定性",
+      "label": "定性",
+      "text": "週五連三漲，先搞清楚錢從哪來：史上最大四巫日，7.6 兆美元交割加指數換倉，空頭回補與做市商對沖硬把標普推上 7,300，負 Gamma 助推還沒消化完、延續到年底，年底前有人幫忙抬轎。但這是機械買盤，不是宏觀轉寬鬆：1 月升息機率仍 88.2%、Brent 站上 90 美元，美光、Nike 財報後重挫逾 6%，費半幾乎沒漲。VIX 兩天暴跌到 17.39，保險賣得太便宜，最容易賺的那段反彈已經過去。"
+    },
+    {
+      "title": "台股",
+      "label": "台股",
+      "text": "開高走低只小漲，成交爆出 1.02 兆，富時調整尾盤搬倉味道重，台積電收 2,125 元。週一量縮守住 38,437 才算穩，守不住，週五就是換倉煙火，別追。"
+    },
+    {
+      "title": "驗證",
+      "label": "驗證",
+      "text": "標普守多空分水嶺 7,264.88，跌破 7,200 結構轉弱先減碼；衝上 7,350 機械買盤退潮，接近壓力區保護利潤、不追高。12/23 GDP 與 PCE 若讓升息機率明顯回落，才放大部位。"
+    }
+  ],
+  "focus_news": [
+    {
+      "n": 1,
+      "published_at": "2026-12-19T05:11:00+08:00",
+      "source": "Yahoo Finance",
+      "title": "美股連三漲，AI反彈加換倉買盤撐盤",
+      "summary": "週五美股連續第三天上漲，延續週四AI反彈，加上四巫日到期與指數成分調整的換倉買盤。但美光、Nike財報後重挫拖累，費半僅小漲0.14%：指數漲、領漲股沒跟上，機械流量成分不低，週一量價是否延續才是驗證。",
+      "url": "https://www.msn.com/en-us/news/other/stock-market-today-dow-s-p-500-nasdaq-extend-gains-for-third-day-easing-december-losses/ar-AA2jSeEr"
+    },
+    {
+      "n": 2,
+      "published_at": "2026-12-18T18:43:00+08:00",
+      "source": "Reuters",
+      "title": "日銀升息至1.50%創31年新高，暗示續升",
+      "summary": "日銀以7比2升息1碼至1.50%，植田稱經濟與通膨若符合預期將繼續升息、但未給步調與終點。日本11月核心CPI年增2.6%略低於預期。市場反應平淡、日圓續弱至161.82，日經漲1.20%收60,482點：升息被當成可預期的事，不是套利平倉的引爆點。",
+      "url": "https://www.msn.com/en-us/money/economy/bank-of-japan-raises-rates-to-31-year-high-signals-more-hikes-as-yen-risks-mount/ar-AA2jS6Ji"
+    },
+    {
+      "n": 3,
+      "published_at": "2026-12-18T20:39:00+08:00",
+      "source": "Mint／Citigroup",
+      "title": "四巫日到期名目金額約7.6兆美元，歷來最大",
+      "summary": "週五為今年最後一次四巫日，Citigroup估計到期名目金額約7.6兆美元、較9月紀錄高約18%（SpotGamma口徑逾9兆）。名目金額不是實際現金流，但成交量放大、尾盤與成分股漲跌多為結算與換倉的機械流量，不等於方向表態。",
+      "url": "https://www.msn.com/en-in/money/topstories/wall-street-braces-for-record-9-trillion-options-expiry-what-does-this-mean-for-investors/ar-AA2jRAsQ"
+    },
+    {
+      "n": 4,
+      "published_at": "2026-12-18T14:44:00+08:00",
+      "source": "經濟日報",
+      "title": "台股開高走低小漲170點，成交爆量1.02兆元",
+      "summary": "台股週五盤中衝上39,409點後拉回，收38,437.38點漲0.44%，成交值1.0212兆元，台積電漲35元收2,125元。富時指數調整尾盤爆量、金融傳產撐盤；央行前日升息半碼未引發大跌，但開高走低顯示追價保守。",
+      "url": "https://money.udn.com/money/story/5607/9948429"
+    },
+    {
+      "n": 5,
+      "published_at": "2026-12-18T19:33:00+08:00",
+      "source": "CNBC",
+      "title": "油輪攻擊擴及荷莫茲以外，Brent站上90美元",
+      "summary": "伊朗相關油輪攻擊擴大，Brent期貨週五收90.39美元（Investing.com列）、週漲逾5%，美國釋出戰備儲油僅暫緩漲勢。油價站穩90美元上方是通膨變數加重的訊號，能源股受惠、航空運輸與高估值股承壓。",
+      "url": "https://www.msn.com/en-us/money/markets/brent-oil-holds-near-90-as-iranian-tanker-attacks-spread-beyond-strait-of-hormuz/ar-AA2jQJxv"
+    }
+  ],
+  "headlines": [
+    {
+      "n": 1,
+      "published_at": "2026-12-18T12:00:00+08:00",
+      "source": "Nasdaq／StockTitan",
+      "title": "Nasdaq-100與S&P 500成分調整，12/21開盤前生效",
+      "summary": "Nasdaq-100納入ANT、GM、HLT、KMB、MDLN，剔除ALNY、CRWV、DXCM、MCHP、ODFL；S&P 500納入LNG、ROIV，剔除ARE、MOS。週五收盤換倉流量不代表基本面表態，新成分週一開盤前生效。",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/nasdaq-announces-annual-reconstitution-nasdaq-010000347.html"
+    },
+    {
+      "n": 2,
+      "published_at": "2026-12-19T00:36:00+08:00",
+      "source": "Reuters",
+      "title": "密西根信心終值56.4，通膨預期3.5%不變",
+      "summary": "12月密西根消費者信心終值56.4高於初值55.7，1年通膨預期維持3.5%；同日11月領先指標月減0.5%、Q3經常帳逆差3,614億美元。信心修復、通膨預期沒降，Fed沒有轉鴿的數據理由。",
+      "url": "https://www.msn.com/en-us/news/other/us-consumer-sentiment-improves-in-december-but-inflation-concerns-remain/ar-AA2jSdBE"
+    },
+    {
+      "n": 3,
+      "published_at": "2026-12-18T21:30:00+08:00",
+      "source": "Investing.com經濟日曆",
+      "title": "英國零售優於預期，加拿大零售轉弱",
+      "summary": "英國11月零售月增0.3%、年增2.7%；加拿大10月零售月減1.0%、核心月減0.4%，均弱於預期。英格蘭銀行按兵後消費未熄火，加拿大則續弱。",
+      "url": "https://www.investing.com/economic-calendar"
+    },
+    {
+      "n": 4,
+      "published_at": "2026-12-18T22:15:00+08:00",
+      "source": "Carnival／PR Newswire",
+      "title": "嘉年華財報優於財測，股價漲約6.6%",
+      "summary": "Carnival Q4調整後EPS 0.24美元優於預期0.22美元，營收64.63億美元略低於預期；FY2027調整後EPS財測約2.50美元。郵輪需求與定價仍強。",
+      "url": "https://www.prnewswire.com/news-releases/carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income-302971393.html"
+    },
+    {
+      "n": 5,
+      "published_at": "2026-12-18T20:04:00+08:00",
+      "source": "AP",
+      "title": "Darden EPS低於預期，營收與財測撐股價漲約6%",
+      "summary": "Darden Q2調整後EPS 2.21美元低於預期2.26美元，營收32.9億美元高於預期，FY2027 EPS財測11.20至11.35美元。餐飲消費未明顯轉弱。",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/darden-restaurants-fiscal-q2-earnings-120444194.html"
+    },
+    {
+      "n": 6,
+      "published_at": "2026-12-19T05:19:00+08:00",
+      "source": "Investing.com",
+      "title": "美光、Nike財報後週五重挫逾6%",
+      "summary": "美光財報與財測創紀錄，週五仍跌6.46%；Nike跌6.44%、埃森哲展望受匯率拖累，Jabil上修財測大漲。好消息賣出顯示AI與消費的預期都已拉滿，判讀看股價反應。",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html"
+    },
+    {
+      "n": 7,
+      "published_at": "2026-12-19T00:00:00+08:00",
+      "source": "Federal Reserve",
+      "title": "Bowman圓桌談監管改革，未釋利率訊號",
+      "summary": "聯準會副主席Bowman在Policy Roundtable主談社區銀行監管改革，未談貨幣政策。12/21至27官方日曆無Fed官員演講、聽證或訪談預告，假期週利率訊號真空。",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm"
+    },
+    {
+      "n": 8,
+      "published_at": "2026-12-19T02:59:00+08:00",
+      "source": "鉅亨網",
+      "title": "美國出口黑名單新增47實體，台灣占12筆",
+      "summary": "美國BIS新增47個出口管制實體，台灣占10家企業加2名個人，涉先進運算品項轉供疑慮，同日生效。供應鏈合規成本再上升，留意被點名個股與訂單影響。",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E9%BB%91%E5%90%8D%E5%96%AE%E6%96%B0%E5%A2%9E47%E5%80%8B%E5%AF%A6%E9%AB%94-%E5%8F%B0%E7%81%A3%E5%8D%A012%E7%AD%86-%E4%B8%8A%E6%AB%83%E5%BE%B7%E6%99%89-%E5%84%AA%E5%BF%85%E9%81%94%E5%8F%B0%E7%81%A3%E5%85%A5%E5%88%97-185935529.html"
+    },
+    {
+      "n": 9,
+      "published_at": "2026-12-19T05:00:00+08:00",
+      "source": "Investing.com",
+      "title": "FedWatch升息機率維持高檔88.2%（更正）",
+      "summary": "Investing.com Fed Rate Monitor更正後複查（2026-12-19 06:35台北）顯示2027年1月維持利率機率11.8%、升息88.2%（上一日85.8%），Future Price 95.835；CME截圖維持17.3%、升息82.7%，方向一致。數據不支持轉鴿，12/23美國GDP與PCE是機率是否回落的驗證點。",
+      "url": "https://hk.investing.com/central-banks/fed-rate-monitor"
+    },
+    {
+      "n": 10,
+      "published_at": "2026-12-18T21:47:00+08:00",
+      "source": "The Crypto Times",
+      "title": "Anthropic分擔AI資料中心債息，融資模式再變",
+      "summary": "Anthropic同意分擔TeraWulf約52.5億美元AI資料中心債券部分利息，TeraWulf盤初漲9%。AI資本支出融資由巨頭擴展到模型公司分擔成本，支撐需求，也要留意槓桿累積。",
+      "url": "https://www.bing.com/news/search?q=Anthropic+stock+December+18+2026+shares+jump+AI+financing"
+    }
+  ],
+  "market_analysis": {
+    "political": "事件：▪️美國出口黑名單新增47實體｜台灣占12筆，涉先進運算品項轉供疑慮。 ▪️油輪攻擊擴及荷莫茲以外｜Brent站上90美元，週漲逾5%。 ▪️Anthropic分擔資料中心債息｜AI融資成本分擔成新模式。推論：▪️管制與能源同時加壓｜晶片供應鏈合規成本上升，油價給通膨添柴。應對：▪️避開被點名風險｜晶片守線分批，Brent站穩90美元上方能源與通膨曝險再評估。",
+    "policy_industry": "事件：▪️日銀升息至1.50%｜7比2通過、暗示續升，核心CPI年增2.6%。 ▪️美光Nike財報後重挫｜好消息賣出，預期拉滿。 ▪️嘉年華與Darden優於財測｜消費服務需求仍穩。推論：▪️升息可預期、財報看反應｜日銀未引發套利平倉，AI股價反應轉弱是警訊。應對：▪️台股分開看｜半導體防追高，金融傳產與有訂單者優先。",
+    "macro": "事件：▪️密西根信心56.4｜通膨預期3.5%不變，領先指標月減0.5%。 ▪️FedWatch升息機率仍88.2%｜維持僅11.8%，上一日85.8%。 ▪️英國零售強、加拿大弱｜全球消費分化。推論：▪️數據不支持轉鴿｜通膨預期不降、升息機率維持高檔，週五漲勢沒有利率面背書。應對：▪️看12/23數據｜GDP與PCE公布後機率若明顯回落才放大；維持高檔就守線不追。",
+    "markets": "事件：▪️美股連三漲｜通訊、能源、非必需消費領漲，醫療幾乎沒漲。 ▪️台股開高走低爆量｜成交1.02兆，富時調整尾盤搬倉。 ▪️歐股跟漲、深證獨跌｜STOXX漲1.13%，深證成指跌0.84%。推論：▪️機械流量放大漲幅｜四巫與換倉不等於方向表態。應對：▪️守線分批｜標普守7,264.88、SOX守10,083.17才加碼，跌回下方先停手。",
+    "strategy": "事件：▪️本週定調｜假期週無Fed行程，12/23美國GDP與PCE是最大數據。推論：▪️基準情境｜結算後量縮震盪，部位中性。 ▪️風險情境｜油價續衝或升息機率維持88.2%高檔，估值再壓。應對：▪️先做什麼｜不追開高，守線分批。 ▪️加碼條件｜標普守分水嶺、Brent回90美元下方、升息機率自88.2%明顯回落，三者齊備才放大。"
   },
-  {
-   "title": "台股",
-   "label": "台股",
-   "text": "台股開高走低只小漲，成交爆出1.02兆，富時調整尾盤搬倉味道重，台積電收2,125元。週一先看量縮守不守38,437點，守不住就把週五當換倉煙火，別追。"
-  },
-  {
-   "title": "驗證",
-   "label": "驗證",
-   "text": "週一驗證三件事：結算後量價是否延續、Brent守不守90美元、標普守不守多空分水嶺7,264.88。跌回分水嶺下方或油價續衝就減碼；守住且量縮不跌，才分批加。"
-  }
- ],
- "focus_news": [
-  {
-   "n": 1,
-   "published_at": "2026-12-19T05:11:00+08:00",
-   "source": "Yahoo Finance",
-   "title": "美股連三漲，AI反彈加換倉買盤撐盤",
-   "summary": "週五美股連續第三天上漲，延續週四AI反彈，加上四巫日到期與指數成分調整的換倉買盤。但美光、Nike財報後重挫拖累，費半僅小漲0.14%：指數漲、領漲股沒跟上，機械流量成分不低，週一量價是否延續才是驗證。",
-   "url": "https://www.msn.com/en-us/news/other/stock-market-today-dow-s-p-500-nasdaq-extend-gains-for-third-day-easing-december-losses/ar-AA2jSeEr"
-  },
-  {
-   "n": 2,
-   "published_at": "2026-12-18T18:43:00+08:00",
-   "source": "Reuters",
-   "title": "日銀升息至1.50%創31年新高，暗示續升",
-   "summary": "日銀以7比2升息1碼至1.50%，植田稱經濟與通膨若符合預期將繼續升息、但未給步調與終點。日本11月核心CPI年增2.6%略低於預期。市場反應平淡、日圓續弱至161.82，日經漲1.20%收60,482點：升息被當成可預期的事，不是套利平倉的引爆點。",
-   "url": "https://www.msn.com/en-us/money/economy/bank-of-japan-raises-rates-to-31-year-high-signals-more-hikes-as-yen-risks-mount/ar-AA2jS6Ji"
-  },
-  {
-   "n": 3,
-   "published_at": "2026-12-18T20:39:00+08:00",
-   "source": "Mint／Citigroup",
-   "title": "四巫日到期名目金額約7.6兆美元，歷來最大",
-   "summary": "週五為今年最後一次四巫日，Citigroup估計到期名目金額約7.6兆美元、較9月紀錄高約18%（SpotGamma口徑逾9兆）。名目金額不是實際現金流，但成交量放大、尾盤與成分股漲跌多為結算與換倉的機械流量，不等於方向表態。",
-   "url": "https://www.msn.com/en-in/money/topstories/wall-street-braces-for-record-9-trillion-options-expiry-what-does-this-mean-for-investors/ar-AA2jRAsQ"
-  },
-  {
-   "n": 4,
-   "published_at": "2026-12-18T14:44:00+08:00",
-   "source": "經濟日報",
-   "title": "台股開高走低小漲170點，成交爆量1.02兆元",
-   "summary": "台股週五盤中衝上39,409點後拉回，收38,437.38點漲0.44%，成交值1.0212兆元，台積電漲35元收2,125元。富時指數調整尾盤爆量、金融傳產撐盤；央行前日升息半碼未引發大跌，但開高走低顯示追價保守。",
-   "url": "https://money.udn.com/money/story/5607/9948429"
-  },
-  {
-   "n": 5,
-   "published_at": "2026-12-18T19:33:00+08:00",
-   "source": "CNBC",
-   "title": "油輪攻擊擴及荷莫茲以外，Brent站上90美元",
-   "summary": "伊朗相關油輪攻擊擴大，Brent期貨週五收90.39美元（Investing.com列）、週漲逾5%，美國釋出戰備儲油僅暫緩漲勢。油價站穩90美元上方是通膨變數加重的訊號，能源股受惠、航空運輸與高估值股承壓。",
-   "url": "https://www.msn.com/en-us/money/markets/brent-oil-holds-near-90-as-iranian-tanker-attacks-spread-beyond-strait-of-hormuz/ar-AA2jQJxv"
-  }
- ],
- "headlines": [
-  {
-   "n": 1,
-   "published_at": "2026-12-18T12:00:00+08:00",
-   "source": "Nasdaq／StockTitan",
-   "title": "Nasdaq-100與S&P 500成分調整，12/21開盤前生效",
-   "summary": "Nasdaq-100納入ANT、GM、HLT、KMB、MDLN，剔除ALNY、CRWV、DXCM、MCHP、ODFL；S&P 500納入LNG、ROIV，剔除ARE、MOS。週五收盤換倉流量不代表基本面表態，新成分週一開盤前生效。",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/nasdaq-announces-annual-reconstitution-nasdaq-010000347.html"
-  },
-  {
-   "n": 2,
-   "published_at": "2026-12-19T00:36:00+08:00",
-   "source": "Reuters",
-   "title": "密西根信心終值56.4，通膨預期3.5%不變",
-   "summary": "12月密西根消費者信心終值56.4高於初值55.7，1年通膨預期維持3.5%；同日11月領先指標月減0.5%、Q3經常帳逆差3,614億美元。信心修復、通膨預期沒降，Fed沒有轉鴿的數據理由。",
-   "url": "https://www.msn.com/en-us/news/other/us-consumer-sentiment-improves-in-december-but-inflation-concerns-remain/ar-AA2jSdBE"
-  },
-  {
-   "n": 3,
-   "published_at": "2026-12-18T21:30:00+08:00",
-   "source": "Investing.com經濟日曆",
-   "title": "英國零售優於預期，加拿大零售轉弱",
-   "summary": "英國11月零售月增0.3%、年增2.7%；加拿大10月零售月減1.0%、核心月減0.4%，均弱於預期。英格蘭銀行按兵後消費未熄火，加拿大則續弱。",
-   "url": "https://www.investing.com/economic-calendar"
-  },
-  {
-   "n": 4,
-   "published_at": "2026-12-18T22:15:00+08:00",
-   "source": "Carnival／PR Newswire",
-   "title": "嘉年華財報優於財測，股價漲約6.6%",
-   "summary": "Carnival Q4調整後EPS 0.24美元優於預期0.22美元，營收64.63億美元略低於預期；FY2027調整後EPS財測約2.50美元。郵輪需求與定價仍強。",
-   "url": "https://www.prnewswire.com/news-releases/carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income-302971393.html"
-  },
-  {
-   "n": 5,
-   "published_at": "2026-12-18T20:04:00+08:00",
-   "source": "AP",
-   "title": "Darden EPS低於預期，營收與財測撐股價漲約6%",
-   "summary": "Darden Q2調整後EPS 2.21美元低於預期2.26美元，營收32.9億美元高於預期，FY2027 EPS財測11.20至11.35美元。餐飲消費未明顯轉弱。",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/darden-restaurants-fiscal-q2-earnings-120444194.html"
-  },
-  {
-   "n": 6,
-   "published_at": "2026-12-19T05:19:00+08:00",
-   "source": "Investing.com",
-   "title": "美光、Nike財報後週五重挫逾6%",
-   "summary": "美光財報與財測創紀錄，週五仍跌6.46%；Nike跌6.44%、埃森哲展望受匯率拖累，Jabil上修財測大漲。好消息賣出顯示AI與消費的預期都已拉滿，判讀看股價反應。",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html"
-  },
-  {
-   "n": 7,
-   "published_at": "2026-12-19T00:00:00+08:00",
-   "source": "Federal Reserve",
-   "title": "Bowman圓桌談監管改革，未釋利率訊號",
-   "summary": "聯準會副主席Bowman在Policy Roundtable主談社區銀行監管改革，未談貨幣政策。12/21至27官方日曆無Fed官員演講、聽證或訪談預告，假期週利率訊號真空。",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm"
-  },
-  {
-   "n": 8,
-   "published_at": "2026-12-19T02:59:00+08:00",
-   "source": "鉅亨網",
-   "title": "美國出口黑名單新增47實體，台灣占12筆",
-   "summary": "美國BIS新增47個出口管制實體，台灣占10家企業加2名個人，涉先進運算品項轉供疑慮，同日生效。供應鏈合規成本再上升，留意被點名個股與訂單影響。",
-   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E9%BB%91%E5%90%8D%E5%96%AE%E6%96%B0%E5%A2%9E47%E5%80%8B%E5%AF%A6%E9%AB%94-%E5%8F%B0%E7%81%A3%E5%8D%A012%E7%AD%86-%E4%B8%8A%E6%AB%83%E5%BE%B7%E6%99%89-%E5%84%AA%E5%BF%85%E9%81%94%E5%8F%B0%E7%81%A3%E5%85%A5%E5%88%97-185935529.html"
-  },
-  {
-   "n": 9,
-   "published_at": "2026-12-19T05:00:00+08:00",
-   "source": "Investing.com",
-   "title": "FedWatch升息機率維持高檔88.2%（更正）",
-   "summary": "Investing.com Fed Rate Monitor更正後複查（2026-12-19 06:35台北）顯示2027年1月維持利率機率11.8%、升息88.2%（上一日85.8%），Future Price 95.835；CME截圖維持17.3%、升息82.7%，方向一致。數據不支持轉鴿，12/23美國GDP與PCE是機率是否回落的驗證點。",
-   "url": "https://hk.investing.com/central-banks/fed-rate-monitor"
-  },
-  {
-   "n": 10,
-   "published_at": "2026-12-18T21:47:00+08:00",
-   "source": "The Crypto Times",
-   "title": "Anthropic分擔AI資料中心債息，融資模式再變",
-   "summary": "Anthropic同意分擔TeraWulf約52.5億美元AI資料中心債券部分利息，TeraWulf盤初漲9%。AI資本支出融資由巨頭擴展到模型公司分擔成本，支撐需求，也要留意槓桿累積。",
-   "url": "https://www.bing.com/news/search?q=Anthropic+stock+December+18+2026+shares+jump+AI+financing"
-  }
- ],
- "market_analysis": {
-  "political": "事件：▪️美國出口黑名單新增47實體｜台灣占12筆，涉先進運算品項轉供疑慮。 ▪️油輪攻擊擴及荷莫茲以外｜Brent站上90美元，週漲逾5%。 ▪️Anthropic分擔資料中心債息｜AI融資成本分擔成新模式。推論：▪️管制與能源同時加壓｜晶片供應鏈合規成本上升，油價給通膨添柴。應對：▪️避開被點名風險｜晶片守線分批，Brent站穩90美元上方能源與通膨曝險再評估。",
-  "policy_industry": "事件：▪️日銀升息至1.50%｜7比2通過、暗示續升，核心CPI年增2.6%。 ▪️美光Nike財報後重挫｜好消息賣出，預期拉滿。 ▪️嘉年華與Darden優於財測｜消費服務需求仍穩。推論：▪️升息可預期、財報看反應｜日銀未引發套利平倉，AI股價反應轉弱是警訊。應對：▪️台股分開看｜半導體防追高，金融傳產與有訂單者優先。",
-  "macro": "事件：▪️密西根信心56.4｜通膨預期3.5%不變，領先指標月減0.5%。 ▪️FedWatch升息機率仍88.2%｜維持僅11.8%，上一日85.8%。 ▪️英國零售強、加拿大弱｜全球消費分化。推論：▪️數據不支持轉鴿｜通膨預期不降、升息機率維持高檔，週五漲勢沒有利率面背書。應對：▪️看12/23數據｜GDP與PCE公布後機率若明顯回落才放大；維持高檔就守線不追。",
-  "markets": "事件：▪️美股連三漲｜通訊、能源、非必需消費領漲，醫療幾乎沒漲。 ▪️台股開高走低爆量｜成交1.02兆，富時調整尾盤搬倉。 ▪️歐股跟漲、深證獨跌｜STOXX漲1.13%，深證成指跌0.84%。推論：▪️機械流量放大漲幅｜四巫與換倉不等於方向表態。應對：▪️守線分批｜標普守7,264.88、SOX守10,083.17才加碼，跌回下方先停手。",
-  "strategy": "事件：▪️本週定調｜假期週無Fed行程，12/23美國GDP與PCE是最大數據。推論：▪️基準情境｜結算後量縮震盪，部位中性。 ▪️風險情境｜油價續衝或升息機率維持88.2%高檔，估值再壓。應對：▪️先做什麼｜不追開高，守線分批。 ▪️加碼條件｜標普守分水嶺、Brent回90美元下方、升息機率自88.2%明顯回落，三者齊備才放大。"
- },
- "market_analysis_takeaways": [
-  "政治：黑名單與油價同時加壓。",
-  "政策產業：日銀升息可預期，財報看反應。",
-  "宏觀：數據不支持轉鴿，升息機率仍88.2%。",
-  "市場：機械流量放大漲幅。",
-  "策略：守線分批，不追開高。"
- ],
- "sentiment": "恐懼貪婪指數41（Fear，CNN前收43、系列已修訂）、VIX 17.39（-14.67%）。情緒由恐懼修復中，波動明顯降溫；但費半沒跟漲、財報後重挫，信心還沒全面回來。修復條件：標普守多空分水嶺7,264.88、升息機率自88.2%回落。",
- "calendar_note": "本週（W52）重點：12/21中國LPR、台灣外銷訂單，12/23美國Q3 GDP與PCE，12/24美股提前收盤、12/25休市。Fed官員12/21-27無公開行程預告（官方日曆查證）。財報RFIL、PAYX、KBH。",
- "observations": "44項行情以Investing.com Historical Data Dec 18列直讀為準（MOVE用TradingView備援、恐懼貪婪用CNN）；影子運行第1日，正式Run存在但檢查時無正式審核版，自製版為發布依據。",
- "outlook": "週一驗證結算後量價、Brent 90美元、標普多空分水嶺7,264.88。"
+  "market_analysis_takeaways": [
+    "政治：黑名單與油價同時加壓。",
+    "政策產業：日銀升息可預期，財報看反應。",
+    "宏觀：數據不支持轉鴿，升息機率仍88.2%。",
+    "市場：機械流量放大漲幅。",
+    "策略：守線分批，不追開高。"
+  ],
+  "sentiment": "恐懼貪婪指數41（Fear，CNN前收43、系列已修訂）、VIX 17.39（-14.67%）。情緒由恐懼修復中，波動明顯降溫；但費半沒跟漲、財報後重挫，信心還沒全面回來。修復條件：標普守多空分水嶺7,264.88、升息機率自88.2%回落。",
+  "calendar_note": "本週（W52）重點：12/21中國LPR、台灣外銷訂單，12/23美國Q3 GDP與PCE，12/24美股提前收盤、12/25休市。Fed官員12/21-27無公開行程預告（官方日曆查證）。財報RFIL、PAYX、KBH。",
+  "observations": "44項行情以Investing.com Historical Data Dec 18列直讀為準（MOVE用TradingView備援、恐懼貪婪用CNN）；影子運行第1日，正式Run存在但檢查時無正式審核版，自製版為發布依據。",
+  "outlook": "週一驗證結算後量價、Brent 90美元、標普多空分水嶺7,264.88。"
 }
