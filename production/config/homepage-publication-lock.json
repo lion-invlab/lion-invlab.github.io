@@ -4,14 +4,14 @@
   "report_date": "2026-12-21",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-21-review-muse.html",
-  "preview_git_blob_sha": "11975d862bebc2aaae5f5d574314fd09e20d5ee4",
+  "preview_git_blob_sha": "76a13d8c42a7dcf8be0ea788241b76de6176e44d",
   "index_path": "index.html",
-  "index_git_blob_sha": "b19ca2fc9721e63c3e67ff0a7e6f39a591437e6c",
+  "index_git_blob_sha": "06e1a73693aea9353a776830a22949ffde023a49",
   "commit_marker": "[publish-tac-report:2026-12-21]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-19",
-    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Summary rewritten 2026-12-19 20:38 Asia/Taipei per owner approval 「就用這版更新 12/21 正式版」: new title 「大禮包提早派送 聖誕節前可以躺平了」, text-only edit, no Builder rerun, all other sections unchanged. Summary title changed again 2026-12-19 20:49 Asia/Taipei per owner instruction 「標題改一下」: title now 「大禮包提早派送 聖誕節前可以躺平了」, body unchanged, text-only edit. Gamma wording corrected 2026-12-20 14:45 Asia/Taipei per owner approval: negative gamma described as a stuck-throttle accelerator (buys more as price rises, sells more as it falls) instead of 「有人幫忙抬轎」, and the 7,350 flip point restated as the estimated 7,330–7,360 flip zone; title, key-level ladder and all other sections unchanged, text-only edit, no Builder rerun."
+    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Summary rewritten 2026-12-19 20:38 Asia/Taipei per owner approval 「就用這版更新 12/21 正式版」: new title 「大禮包提早派送 聖誕節前可以躺平了」, text-only edit, no Builder rerun, all other sections unchanged. Summary title changed again 2026-12-19 20:49 Asia/Taipei per owner instruction 「標題改一下」: title now 「大禮包提早派送 聖誕節前可以躺平了」, body unchanged, text-only edit. Gamma wording corrected 2026-12-20 14:45 Asia/Taipei per owner approval: negative gamma described as a stuck-throttle accelerator (buys more as price rises, sells more as it falls) instead of 「有人幫忙抬轎」, and the 7,350 flip point restated as the estimated 7,330–7,360 flip zone; title, key-level ladder and all other sections unchanged, text-only edit, no Builder rerun. Desktop layout CSS fix 2026-12-21 per owner screenshot report (sector ETF right-column % boxes overflowed the card edge): shrinkable grid tracks and three-column sector rows in Builder and published pages, content verbatim unchanged, CSS only."
   },
   "prior_homepage": {
     "report_date": "2026-12-18",
