@@ -8,9 +8,8 @@
 :root{--bg:#f3f4f6;--card:#fff;--ink:#17191d;--muted:#737981;--line:#e1e4e8;--red:#c62828;--green:#16834c;--black:#202328;--blue:#1264a3;--col-rank:40px;--col-ticker:76px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
-/* No overflow-x on html/body: a non-visible overflow ancestor breaks
-   position:sticky frozen columns in iOS Safari (offset from scroll edge).
-   Page width is sealed per-element below instead. */
+/* No overflow-x on html/body: page width is sealed per-element below
+   instead, so the whole page never shifts sideways on mobile. */
 html,body{max-width:100%}
 .grid>*,.card,.controls>*,.topin>*,.updatebar>*{min-width:0;max-width:100%}
 img,svg,input,select,button{max-width:100%}
@@ -34,15 +33,19 @@ nav a{color:#5f646b;text-decoration:none;font-size:12px;font-weight:850;padding:
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .controls input,.controls select,.controls button{height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font:inherit;font-size:12px}
 .controls input{min-width:min(230px,100%);max-width:100%}.controls select,.controls button{max-width:100%}.controls button{font-weight:850}.controls button.active{background:var(--black);color:#fff}
-.tablewrap{width:100%;overflow-x:auto;overflow-y:auto;max-width:100%;max-height:720px;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tablewrap{--sx:0px;width:100%;overflow-x:auto;overflow-y:auto;max-width:100%;max-height:720px;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:11px}
 th{position:sticky;top:0;background:#fafafa;color:var(--muted);padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;z-index:2}
 th:first-child,td:first-child{text-align:left}
 td{padding:8px 6px;border-bottom:1px solid #eee;text-align:right;background:#fff}
-/* Native sticky columns: avoid scroll-event transforms that can lag during iOS Safari scrolling. */
+/* Frozen columns via JS transform: position:sticky left offset proved
+   unreliable on the user's iPhone across three attempts, so the first two
+   columns translateX by the container's scrollLeft (CSS var --sx, updated
+   once per frame on the container only). Header cells keep sticky top:0
+   for vertical freeze and also translateX. Trade-off: during fast
+   horizontal scrolling the frozen columns may lag a frame behind. */
 /* All column widths are fixed px (company absorbs desktop extra width via
-   calc) so fixed-layout never redistributes width into the frozen columns;
-   frozen widths and sticky offsets share the same variables. */
+   calc) so fixed-layout never redistributes width into the frozen columns. */
 .constituent-table{width:1066px;min-width:100%;table-layout:fixed}
 .constituent-table col.col-rank{width:var(--col-rank)}
 .constituent-table col.col-ticker{width:var(--col-ticker)}
@@ -54,19 +57,21 @@ td{padding:8px 6px;border-bottom:1px solid #eee;text-align:right;background:#fff
 .constituent-table col.col-drawdown{width:84px}
 .constituent-table col.col-ratio{width:84px}
 .constituent-table th:first-child,.constituent-table td:first-child{
-  position:sticky;left:0;width:var(--col-rank);min-width:var(--col-rank);max-width:var(--col-rank);
+  width:var(--col-rank);min-width:var(--col-rank);max-width:var(--col-rank);
   overflow:hidden;white-space:nowrap;
-  background:#fff;background-clip:padding-box;z-index:4
+  background:#fff;background-clip:padding-box;z-index:4;
+  transform:translateX(var(--sx,0px))
 }
 .constituent-table th:nth-child(2),.constituent-table td:nth-child(2){
-  position:sticky;left:var(--col-rank);width:var(--col-ticker);min-width:var(--col-ticker);max-width:var(--col-ticker);
+  width:var(--col-ticker);min-width:var(--col-ticker);max-width:var(--col-ticker);
   overflow:hidden;white-space:nowrap;
-  background:#fff;background-clip:padding-box;z-index:4;box-shadow:2px 0 4px rgba(0,0,0,.08)
+  background:#fff;background-clip:padding-box;z-index:4;box-shadow:2px 0 4px rgba(0,0,0,.08);
+  transform:translateX(var(--sx,0px))
 }
+.constituent-table td:first-child,.constituent-table td:nth-child(2){position:relative;background:#fff}
 .constituent-table th:first-child,.constituent-table th:nth-child(2){
-  top:0;background:#fafafa;z-index:7
+  position:sticky;top:0;background:#fafafa;z-index:7
 }
-.constituent-table td:first-child,.constituent-table td:nth-child(2){background:#fff}
 .constituent-table th:nth-child(2),.constituent-table td:nth-child(2){text-align:left}
 .constituent-table th:nth-child(3),.constituent-table td:nth-child(3){text-align:left}
 .ticker{color:var(--blue);font-weight:950}.company{font-weight:800;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.pos{color:var(--red);font-weight:900}.neg{color:var(--green);font-weight:900}
@@ -425,6 +430,23 @@ function heatClass(field,value,sortedByField){
   if(pr>=0.50)return "heat-1";
   return "";
 }
+/* Frozen columns: mirror container scrollLeft into --sx (one style write
+   per animation frame on the container, never per cell). */
+let frozenRaf=0;
+function syncFrozenColumns(){
+  const w=document.getElementById("constituentTableWrap");
+  if(w)w.style.setProperty("--sx",w.scrollLeft+"px");
+}
+function scheduleFrozenSync(){
+  if(frozenRaf)return;
+  frozenRaf=requestAnimationFrame(()=>{frozenRaf=0;syncFrozenColumns();});
+}
+(function(){
+  const w=document.getElementById("constituentTableWrap");
+  if(!w)return;
+  syncFrozenColumns();
+  w.addEventListener("scroll",scheduleFrozenSync,{passive:true});
+})();
 function renderTable(){
   const valid=validStocks();
   let q=search.value.toLowerCase().trim(),z=sector.value;
@@ -453,6 +475,7 @@ function renderTable(){
       +'<br><button type="button" id="emptyClear">清除篩選</button></div></td></tr>';
     const b=document.getElementById("emptyClear");
     if(b)b.onclick=clearFilters;
+    syncFrozenColumns();requestAnimationFrame(syncFrozenColumns);
     return;
   }
   const sortedByField={};
@@ -470,6 +493,7 @@ function renderTable(){
     '<td>'+(isNum(x.vol_ratio_20d_90d)?Number(x.vol_ratio_20d_90d).toFixed(2):"—")+
     '</td></tr>').join("");
   document.querySelectorAll("#body tr").forEach(r=>r.onclick=()=>openProfile(r.dataset.t));
+  syncFrozenColumns();requestAnimationFrame(syncFrozenColumns);
 }
 function clearFilters(){
   search.value="";
@@ -643,7 +667,7 @@ document.querySelectorAll("th.sortable").forEach(th=>th.addEventListener("click"
 dir.onclick=e=>{desc=!desc;e.target.textContent=desc?"由高至低":"由低至高";renderTable()};
 init();
 
-// Frozen columns are handled by native CSS position:sticky; no scroll listener needed.
+// Frozen columns: JS transform via --sx (see syncFrozenColumns above).
 
 // V5 review controls: 20D / 30D / 60D / 90D, default 90D; Top 40 only.
 function renderTop40ByPeriod(){
