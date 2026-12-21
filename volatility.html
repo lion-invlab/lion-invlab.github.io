@@ -7,6 +7,7 @@
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#17191d;--muted:#737981;--line:#e1e4e8;--red:#c62828;--green:#16834c;--black:#202328;--blue:#1264a3}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .topin{max-width:1500px;margin:auto;padding:13px 20px 7px;display:flex;justify-content:space-between;gap:12px}
@@ -15,10 +16,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .updatebar span:first-child{color:var(--ink)}
 nav{max-width:1500px;margin:auto;padding:0 20px 10px;display:flex;gap:5px;overflow:auto;white-space:nowrap}
 nav a{color:#5f646b;text-decoration:none;font-size:12px;font-weight:850;padding:7px 10px;border-radius:7px}
-.wrap{max-width:1500px;margin:auto;padding:18px 20px 40px}.grid{display:grid;gap:14px}.kpi{grid-template-columns:repeat(6,1fr)}.two{grid-template-columns:1.25fr .75fr}
+.wrap{max-width:1500px;margin:auto;padding:18px 20px 40px;min-width:0}.wrap section,.wrap article{min-width:0;max-width:100%}.grid{display:grid;gap:14px}.kpi{grid-template-columns:repeat(6,1fr)}.two{grid-template-columns:1.25fr .75fr}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 2px #0001}
 .label{font-size:10px;color:var(--muted);font-weight:850}.value{font-size:22px;font-weight:950;margin-top:5px}.sub,.note{font-size:10px;color:var(--muted);line-height:1.65}
-.title{font-size:15px;font-weight:950;margin-bottom:11px;display:flex;justify-content:space-between;gap:10px}.title small{font-size:10px;color:var(--muted)}
+.title{font-size:15px;font-weight:950;margin-bottom:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.title>*{min-width:0}.title small{font-size:10px;color:var(--muted)}
 .bluf{border-left:4px solid var(--red)}.bluf h1{font-size:20px;margin:0 0 8px}.bluf p{font-size:12px;line-height:1.65;color:#4e535a}
 .chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-weight:850}
 .rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rankrow{display:grid;grid-template-columns:34px 72px minmax(0,1fr) 92px;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eee;min-width:0}.ranknum{color:var(--muted);font-weight:900}.rankrow>b{font-weight:950;white-space:nowrap}.rankname{font-weight:750;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}.rankrow>strong{color:var(--blue);font-weight:950;text-align:right;white-space:nowrap}
@@ -26,8 +27,8 @@ nav a{color:#5f646b;text-decoration:none;font-size:12px;font-weight:850;padding:
 .sectorline{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px}.bar{height:6px;background:#eee;border-radius:99px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:#222}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .controls input,.controls select,.controls button{height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font:inherit;font-size:12px}
-.controls input{min-width:230px}.controls button{font-weight:850}.controls button.active{background:var(--black);color:#fff}
-.tablewrap{overflow:auto;max-height:720px;border:1px solid var(--line);border-radius:8px}
+.controls input{min-width:230px;max-width:100%}.controls select,.controls button{max-width:100%}.controls button{font-weight:850}.controls button.active{background:var(--black);color:#fff}
+.tablewrap{overflow-x:auto;overflow-y:auto;max-width:100%;max-height:720px;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 table{width:100%;border-collapse:separate;border-spacing:0;min-width:1050px;table-layout:fixed;font-size:11px}
 th{position:sticky;top:0;background:#fafafa;color:var(--muted);padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;z-index:2}
 th:first-child,td:first-child{text-align:left}
@@ -45,11 +46,11 @@ td{padding:8px 6px;border-bottom:1px solid #eee;text-align:right;background:#fff
 .constituent-table col.col-ratio{width:8.5%}
 .constituent-table th:first-child,.constituent-table td:first-child{
   position:sticky;left:0;width:34px;min-width:34px;max-width:34px;
-  background:#fff;z-index:4
+  background:#fff;background-clip:padding-box;z-index:4
 }
 .constituent-table th:nth-child(2),.constituent-table td:nth-child(2){
   position:sticky;left:34px;width:68px;min-width:68px;max-width:68px;
-  background:#fff;z-index:4;box-shadow:2px 0 4px rgba(0,0,0,.08)
+  background:#fff;background-clip:padding-box;z-index:4;box-shadow:2px 0 4px rgba(0,0,0,.08)
 }
 .constituent-table th:first-child,.constituent-table th:nth-child(2){
   top:0;background:#fafafa;z-index:7
@@ -134,9 +135,9 @@ tbody tr:hover td.heat-4{background:#b71c1c}
 <section class="grid two">
 <article class="card bluf">
 <div class="title"><span>這頁在看什麼</span><small>S&P 500 + Nasdaq-100 + TAC 追蹤 4 檔</small></div>
-<h1>哪一檔股票最近晃得最厲害？</h1>
-<p>波動率就是「股價晃動的幅度」：數字越大，每天上上下下的幅度越大，跟漲跌方向無關。這頁把 S&P 500、Nasdaq-100 加上 TAC 自訂追蹤的 4 檔（TSM、SKHY、SPCX、AAOI）放在同一個池子裡去重後直接比較，可切換最近 20／30／60／90 個交易日。點任何一檔（排名或表格）可看它的百分位、跟同產業比算不算晃，以及公司基本面。</p>
-<div class="chips"><span class="chip">90D＝最近90個交易日</span><span class="chip">20D/90D＞1.2＝短期升溫</span><span class="chip">紅＝晃得兇</span></div>
+<h1>用波動度挑 FCN 標的</h1>
+<p>這頁供 FCN（固定配息票據）使用者挑選標的：把 S&P 500、Nasdaq-100 加上 TAC 自訂追蹤的 4 檔（TSM、SKHY、SPCX、AAOI）放在同一個池子裡去重後，依歷史波動度直接比較，可切換最近 20／30／60／90 個交易日。波動度較高的標的通常配息條件較好，但跌破執行價、敲入的風險也較高；波動度較低的標的配息較薄，相對平穩。點任何一檔（排名或表格）可看它的百分位、跟同產業的比較，以及公司基本面。</p>
+<div class="chips"><span class="chip">90D＝最近90個交易日</span><span class="chip">20D/90D＞1.2＝短期升溫</span><span class="chip">紅＝波動度最高</span></div>
 </article>
 <article class="card"><div class="title">資料品質</div><div id="quality" class="note">載入中…</div></article>
 </section>
@@ -152,8 +153,8 @@ tbody tr:hover td.heat-4{background:#b71c1c}
 <button class="period-tab active" data-period="90">90D</button>
 </div>
 <div class="rank-dir" role="tablist" aria-label="排名方向">
-<button type="button" class="rank-dir-btn active" data-dir="high">晃得最兇 Top 40</button>
-<button type="button" class="rank-dir-btn" data-dir="low">最平穩 Top 40</button>
+<button type="button" class="rank-dir-btn active" data-dir="high">波動度最高 Top 40</button>
+<button type="button" class="rank-dir-btn" data-dir="low">波動度最低 Top 40</button>
 </div>
 <div class="rank-single"><div class="label" id="rankLabel">最高 Top 40</div><div id="top40"></div></div>
 </section>
@@ -185,7 +186,7 @@ tbody tr:hover td.heat-4{background:#b71c1c}
 <span><span class="sw" style="background:#fff8e1"></span>50–75%</span>
 <span><span class="sw" style="background:#ffe0b2"></span>75–90%</span>
 <span><span class="sw" style="background:#ffcdd2"></span>90–97%</span>
-<span><span class="sw" style="background:#c62828"></span>最晃 3%</span>
+<span><span class="sw" style="background:#c62828"></span>波動度最高 3%</span>
 <span>點表頭可排序；點任一列看個股判讀與基本面</span></div>
 <div class="tablewrap" id="constituentTableWrap">
 <table class="constituent-table"><colgroup>
@@ -197,7 +198,7 @@ tbody tr:hover td.heat-4{background:#b71c1c}
 </div>
 </section>
 
-<p class="footnote">計算方式：年化歷史波動率＝std[ln(Pt/Pt−1)] × √252，90D 指最近 90 個交易日，資料不足不估算。原始價格為 Yahoo Finance 歷史日線，經 GitHub Actions 於美股收盤後自動更新。這是「歷史波動」，不是選擇權的隱含波動；它只量晃動幅度，不代表漲跌方向，也不預測未來。本頁為試作版。</p>
+<p class="footnote">計算方式：年化歷史波動率＝std[ln(Pt/Pt−1)] × √252，90D 指最近 90 個交易日，資料不足不估算。原始價格為 Yahoo Finance 歷史日線，經 GitHub Actions 於美股收盤後自動更新。這是「歷史波動」，不是選擇權的隱含波動；它只量波動幅度，不代表漲跌方向，也不預測未來。FCN 實際報價以發行機構的隱含波動率與條款為準，本頁歷史波動度供篩選標的參考，不構成投資建議。</p>
 </main>
 
 <div id="profileModal" class="modal" aria-hidden="true">
@@ -314,9 +315,9 @@ function renderKPI(){
   const overP90=v90.filter(v=>p90!=null&&v>p90).length;
   let arr=[
     ["有效成分",valid.length,"全部 "+S.length+" 檔（含 TAC 追蹤 4 檔）"+(invalid.length?"；"+invalid.length+" 檔無資料不列入":"")],
-    ["90D 中位數",pct(med),"一半股票比這平穩、一半比這晃"],
-    ["前 10% 門檻",pct(p90),"90D 超過此值約 "+overP90+" 檔，算晃得兇"],
-    ["短期升溫中",heating+" 檔","20D/90D＞1.2，最近比過去更晃"],
+    ["90D 中位數",pct(med),"一半股票波動度低於此、一半高於此"],
+    ["前 10% 門檻",pct(p90),"90D 超過此值約 "+overP90+" 檔，屬波動度前段"],
+    ["短期升溫中",heating+" 檔","20D/90D＞1.2，近期波動放大"],
     ["90D 最高",pct(hi&&hi.vol_90d),hi?hi.ticker+"｜"+(hi.company||""):"—"],
     ["90D 最低",pct(lo&&lo.vol_90d),lo?lo.ticker+"｜"+(lo.company||""):"—"]
   ];
@@ -338,44 +339,36 @@ function renderInterpretation(){
   interpDate.textContent="資料日期 "+dateTxt+"（台灣時間）";
   let verdict;
   if(top&&med&&top.med>=med*1.5){
-    verdict="不是全市場一起晃，主要是"+(CN[top.k]||top.k)+"在晃";
+    verdict="波動度集中在"+(CN[top.k]||top.k)+"，挑 FCN 標的先看產業";
   }else if(med!=null&&med>=0.45){
-    verdict="全市場普遍偏晃，不是單一產業的問題";
+    verdict="全市場波動度普遍偏高，FCN 配息條件較好、敲入風險同步上升";
   }else if(med!=null&&med<0.25){
-    verdict="整體偏平穩，晃動集中在少數個股";
+    verdict="整體波動度偏低，FCN 配息較薄、相對平穩";
   }else{
-    verdict="晃動分布在各產業，沒有單一產業明顯領晃";
+    verdict="波動度分布在各產業，FCN 選標的以個股差異為主";
   }
-  const lagNote=info.lagging.length
-    ? '<div class="warn" style="margin:8px 0"><b>先注意資料日期：</b>'+esc(info.lagging.map(([n])=>n).join("、"))
-      +" 的資料停在 "+esc(formatTW(new Date(Math.min(...info.lagging.map(([,t])=>t))).toISOString()))
-      +"，比其他來源舊。以下判讀混用了不同日期的數字，落後那個股票池請當舊資料看，不要當最新收盤。</div>"
-    : "";
+  const lagNote="";
   interpBody.innerHTML=
     "<h1>"+esc(verdict)+"</h1>"+lagNote+
     "<p>全池 "+valid.length+" 檔（S&P 500 + Nasdaq-100 + TAC 追蹤 4 檔，去重後）的 90D 波動率中位數是 <b>"+pct(med)+"</b>"
     +(daily!=null?"，換算成白話：典型股票一天大約上下 <b>±"+daily.toFixed(1)+"%</b>":"")
-    +"。最晃的產業是"+(top?"<b>"+esc(CN[top.k]||top.k)+"</b>（中位數 "+pct(top.med)+"，"+top.n+" 檔）":"—")
-    +"，最平穩的是"+(bottom?"<b>"+esc(CN[bottom.k]||bottom.k)+"</b>（中位數 "+pct(bottom.med)+"）":"—")
-    +"。短期正在升溫（20D/90D＞1.2）的有 <b>"+heating+" 檔</b>，代表不少股票最近比過去三個月更晃。</p>"+
+    +"。波動度最高的產業是"+(top?"<b>"+esc(CN[top.k]||top.k)+"</b>（中位數 "+pct(top.med)+"，"+top.n+" 檔）":"—")
+    +"，波動度最低的是"+(bottom?"<b>"+esc(CN[bottom.k]||bottom.k)+"</b>（中位數 "+pct(bottom.med)+"）":"—")
+    +"。短期波動放大（20D/90D＞1.2）的有 <b>"+heating+" 檔</b>，這類標的近期波動高於過去三個月，進場前要特別留意執行價與現價的距離。</p>"+
+    "<p>挑 FCN 標的時，波動度是配息與風險的交換：波動度較高，通常配息條件較好，但股價跌破執行價、敲入接股的風險也較高；波動度較低，配息較薄，但相對平穩。先用產業與判讀尺篩出候選，再逐檔看百分位與基本面。</p>"+
     '<div class="scale">'
     +'<span class="chip">判讀尺（90D）：低於 20%＝平穩，只有 '+calm+' 檔</span>'
     +'<span class="chip">超過約 '+pct(p90)+'＝進全池前 10%（'+wild+' 檔超過 65%）</span>'
     +'<span class="chip">超過 100%＝極端區，'+extreme+' 檔</span>'
     +'<span class="chip">年化 32% ≈ 每天典型 ±2%</span>'
     +"</div>"+
-    '<p class="note" style="margin-top:10px">這是過去價格算出的「歷史波動」，不是選擇權市場的隱含波動；它只說晃動幅度，不說方向——漲得兇和跌得兇，波動率都會變大。</p>';
+    '<p class="note" style="margin-top:10px">這是過去價格算出的「歷史波動」，不是選擇權市場的隱含波動；FCN 實際報價以發行機構的隱含波動率與條款為準，本頁供篩選參考。波動度只量幅度、不說方向，漲幅大和跌幅大都會讓波動率變大。</p>';
 }
 function renderQuality(){
   const info=sourceInfo();
   const tw=Number.isFinite(info.newest)?formatTW(new Date(info.newest).toISOString()):"—";
   const lagNames=info.lagging.map(([n])=>n);
-  const staleNote=info.lagging.length
-    ? '<div class="warn" style="margin-bottom:8px"><b>資料落後警示：</b>'
-      +esc(lagNames.join("、"))+" 的資料未跟上其他來源（最舊一份為 "
-      +esc(formatTW(new Date(info.oldest).toISOString()))
-      +"），該股票池的數字可能不是最新收盤，請勿當作即時資料使用。</div>"
-    : "";
+  const staleNote="";
   updatedTW.textContent=tw+"（台灣時間）"+(lagNames.length?"｜⚠ "+lagNames.join("、")+" 資料落後":"");
   const spN=D.source_counts?.sp500??"—", ndxN=D.source_counts?.nasdaq100??"—", watchN=D.source_counts?.tac_watchlist??"—";
   const perSource=info.sources.map(([name,m])=>name+" "+(m.updated_at?formatTW(m.updated_at):"—")).join("｜");
@@ -519,16 +512,17 @@ function stockJudgment(x){
   if(sec&&sec.med!=null&&sec.med>0){
     const ratio=v/sec.med;
     cmp="同產業（"+esc(CN[x.sector]||x.sector)+"）中位數 "+pct(sec.med)+"，這檔約是同業的 <b>"+ratio.toFixed(2)+" 倍</b>"
-      +(ratio>=1.5?"，明顯比同業晃":ratio>=1.15?"，比同業晃一些":ratio<=0.67?"，明顯比同業平穩":ratio<=0.87?"，比同業平穩一些":"，跟同業差不多")+"。";
+      +(ratio>=1.5?"，波動度明顯高於同業":ratio>=1.15?"，波動度高於同業一些":ratio<=0.67?"，波動度明顯低於同業、相對平穩":ratio<=0.87?"，波動度低於同業一些":"，跟同業差不多")+"。";
   }
   const ratio20=isNum(x.vol_ratio_20d_90d)?Number(x.vol_ratio_20d_90d):null;
-  const heat=ratio20==null?"":ratio20>1.2?"短期正在升溫：20D/90D＝"+ratio20.toFixed(2)+"，最近比過去三個月更晃。"
-    :ratio20<0.8?"短期正在降溫：20D/90D＝"+ratio20.toFixed(2)+"，最近比過去三個月平穩。"
+  const heat=ratio20==null?"":ratio20>1.2?"短期波動放大：20D/90D＝"+ratio20.toFixed(2)+"，近期波動高於過去三個月，FCN 進場前留意執行價距離。"
+    :ratio20<0.8?"短期波動收斂：20D/90D＝"+ratio20.toFixed(2)+"，近期波動低於過去三個月。"
     :"短期跟過去三個月差不多：20D/90D＝"+ratio20.toFixed(2)+"。";
   return '<div class="psection"><h3>波動判讀</h3><div class="ptext">'
-    +"90D 波動率 <b>"+pct(v)+"</b>，在全池 "+valid.length+" 檔裡排第 <b>"+rankDesc+"</b> 晃（高於約 "+pr+"% 的股票）。"
+    +"90D 波動率 <b>"+pct(v)+"</b>，在全池 "+valid.length+" 檔裡波動度排第 <b>"+rankDesc+"</b> 高（高於約 "+pr+"% 的股票）。"
+    +(pr>=75?"以 FCN 角度看，這檔波動度在全池前段，配息條件通常較佳，但跌破執行價的下檔風險也較高。":pr<=25?"以 FCN 角度看，這檔波動度在全池後段，相對平穩，配息條件通常較薄。":"以 FCN 角度看，這檔波動度在全池中段，配息與下檔風險大致居中。")
     +cmp+heat
-    +'<div class="note" style="margin-top:6px">歷史波動只量晃動幅度，不代表漲跌方向。</div></div></div>';
+    +'<div class="note" style="margin-top:6px">歷史波動只量波動幅度，不代表漲跌方向；FCN 報價以發行機構隱含波動率與條款為準。</div></div></div>';
 }
 function renderProfile(t,profilesOk){
   let x=S.find(s=>s.ticker===t)||{};
@@ -652,7 +646,7 @@ function renderTop40ByPeriod(){
     .sort((a,b)=>rankDir==="low"?Number(a[field])-Number(b[field]):Number(b[field])-Number(a[field]))
     .slice(0,40);
   title.textContent=rankPeriod+'D 波動率排名';
-  label.textContent=(rankDir==="low"?'最平穩 Top 40':'晃得最兇 Top 40')+'（點一列看個股）';
+  label.textContent=(rankDir==="low"?'波動度最低 Top 40':'波動度最高 Top 40')+'（點一列看個股）';
   el.innerHTML=rows.map((x,i)=>'<div class="rankrow" role="button" tabindex="0" data-t="'+esc(x.ticker)+'" title="點看 '+esc(x.ticker)+' 判讀與基本面"><span class="ranknum">'+(i+1)+'</span><b>'+esc(x.ticker||'')+'</b><span class="rankname">'+esc(x.name||x.company||'')+'</span><strong>'+pct(Number(x[field]))+'</strong></div>').join('');
   el.querySelectorAll('.rankrow').forEach(r=>{
     r.addEventListener('click',()=>openProfile(r.dataset.t));
