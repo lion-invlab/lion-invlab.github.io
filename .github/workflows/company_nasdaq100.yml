@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
@@ -37,3 +38,17 @@ jobs:
           git add data/nasdaq100_volatility.json
           git diff --cached --quiet || git commit -m "Update Nasdaq-100 volatility data"
           git push
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="[volatility] Nasdaq-100 資料更新失敗"
+          body="排程更新失敗，波動率頁該股票池資料可能已落後。Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
