@@ -29,7 +29,25 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--muted);f
 @media(max-width:800px){.filter-grid{grid-template-columns:1fr 1fr}.fund-table-wrap{display:block}.fund-table{min-width:1080px}}
 @media(max-width:520px){.filter-grid{grid-template-columns:1fr}.filter-picker{font-size:13px}.fund-table-wrap{margin-left:-2px;margin-right:-2px}.fund-table{min-width:1080px}}
 </style>
-</head>
+<style>
+.countdown{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#7f1d1d,#b91c1c 55%,#d97706);color:#fff;border-radius:16px;padding:16px 18px;margin:12px 0}
+.countdown .cd-days{font-size:52px;font-weight:950;line-height:1;white-space:nowrap}
+.countdown .cd-days small{font-size:16px;font-weight:800}
+.countdown .cd-main{font-size:17px;font-weight:900}
+.countdown .cd-sub{font-size:13px;opacity:.92;margin-top:3px;line-height:1.5}
+.heat{display:inline-block;min-width:52px;text-align:center;padding:2px 8px;border-radius:999px;font-weight:900}
+.heat-0{background:#eef2f7;color:#64748b}.heat-1{background:#fdeeda;color:#92400e}
+.heat-2{background:#fbd9a8;color:#7c2d12}.heat-3{background:#f6a45c;color:#fff}
+.heat-4{background:#e4572e;color:#fff}.heat-5{background:#b91c1c;color:#fff}
+.calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.calc-row label{font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:5px}
+.calc-row select,.calc-row input{font:inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;max-width:100%}
+.calc-row select{min-width:min(420px,86vw)}
+.calc-out{font-size:15px;font-weight:900;color:#b91c1c;white-space:nowrap;padding-bottom:9px}
+.calc-total{font-size:18px;font-weight:950;margin-top:8px}
+.calc-btn{font:inherit;font-weight:900;padding:9px 14px;border-radius:10px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;cursor:pointer}
+@media(max-width:640px){.countdown .cd-days{font-size:40px}.countdown{gap:12px;padding:14px}}
+</style></head>
 <body>
 <header class="top">
 <div class="topin"><div class="logo"><i>TAC</i> 投資早報</div><div class="status">2027 Q1｜基金配息基準日 Dashboard（預覽版）</div></div>
@@ -45,7 +63,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--muted);f
 <section class="grid two">
 <article class="card hero">
 <div class="title hero-title">2027 Q1 精選基金｜基準日即將來「息」 <small>預覽版｜Q1 替換 Q4</small></div>
-<div class="title" style="margin-top:10px;margin-bottom:6px"><span>Q1 配息基準日查證狀態</span><small>2026/12/21 查證</small></div>
+<div class="countdown" id="cdBox"><div class="cd-days" id="cdDays">—</div><div><div class="cd-main" id="cdMain">下一個 Q1 配息基準日</div><div class="cd-sub" id="cdSub">計算中…</div></div></div><div class="title" style="margin-top:10px;margin-bottom:6px"><span>Q1 配息基準日查證狀態</span><small>2026/12/21 查證</small></div>
 <div class="upcoming-list">
 <div class="up-item"><span class="light red"></span><span class="up-date">官方公布</span><span class="up-name">PIMCO 收益增長、富達全球動能多元</span><span class="up-days red">2 檔</span></div>
 <div class="up-item"><span class="light yellow"></span><span class="up-date">規則推估</span><span class="up-name">PIMCO 多元收益、貝萊德 2 檔、聯博 2 檔、滙豐 2 檔、摩根亞洲高息</span><span class="up-days yellow">8 檔</span></div>
@@ -74,6 +92,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--muted);f
 </section>
 
 <div style="height:14px"></div><section class="card"><div class="title"><span>2027 Q1 配息基準日時間軸</span><small>2026/12/21 查證｜官方公布與推估分開標示</small></div><div class="timeline"><div class="month"><b>1 月</b><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/27</span><span class="days yellow">依規則推估</span></div><span class="name">PIMCO 多元收益債券基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">01/27</span><span class="days red">官方已公布</span></div><span class="name">PIMCO 收益增長基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/28</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德全球智慧數據股票入息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/28</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德世界金融基金 B10</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/28</span><span class="days yellow">依規則推估</span></div><span class="name">聯博國際醫療基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/28</span><span class="days yellow">依規則推估</span></div><span class="name">聯博美國成長股票基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/28</span><span class="days yellow">依規則推估</span></div><span class="name">摩根亞洲股票高息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">01/29</span><span class="days red">官方已公布</span></div><span class="name">富達全球動能多元基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/29</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐超核心多重資產基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">01/29</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐全球基礎建設收益基金</span></div></div></div><div class="month"><b>2 月</b><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/24</span><span class="days yellow">依規則推估</span></div><span class="name">PIMCO 多元收益債券基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">02/24</span><span class="days red">官方已公布</span></div><span class="name">PIMCO 收益增長基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/25</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德全球智慧數據股票入息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/25</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德世界金融基金 B10</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/25</span><span class="days yellow">依規則推估</span></div><span class="name">聯博國際醫療基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/25</span><span class="days yellow">依規則推估</span></div><span class="name">聯博美國成長股票基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/25</span><span class="days yellow">依規則推估</span></div><span class="name">摩根亞洲股票高息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">02/26</span><span class="days red">官方已公布</span></div><span class="name">富達全球動能多元基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/26</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐超核心多重資產基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">02/26</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐全球基礎建設收益基金</span></div></div></div><div class="month"><b>3 月</b><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/24</span><span class="days yellow">依規則推估</span></div><span class="name">PIMCO 多元收益債券基金（含 E 級季配）</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">03/24</span><span class="days red">官方已公布</span></div><span class="name">PIMCO 收益增長基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/30</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德全球智慧數據股票入息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/30</span><span class="days yellow">依規則推估</span></div><span class="name">貝萊德世界金融基金 B10</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/30</span><span class="days yellow">依規則推估</span></div><span class="name">聯博國際醫療基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/30</span><span class="days yellow">依規則推估</span></div><span class="name">聯博美國成長股票基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/30</span><span class="days yellow">依規則推估</span></div><span class="name">摩根亞洲股票高息基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot red"></span><span class="date">03/31</span><span class="days red">官方已公布</span></div><span class="name">富達全球動能多元基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/31</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐超核心多重資產基金</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot yellow"></span><span class="date">03/31</span><span class="days yellow">依規則推估</span></div><span class="name">滙豐全球基礎建設收益基金</span></div></div></div><div class="month"><b>尚未公布／不配息</b><div class="event"><div class="event-row"><div class="event-top"><span class="dot green"></span><span class="date">—</span><span class="days green">尚未公布</span></div><span class="name">施羅德環球收息債券基金（2027 行事曆未公布）</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot green"></span><span class="date">—</span><span class="days green">尚未公布</span></div><span class="name">安聯AI收益成長基金（2027 行事曆未公布）</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot green"></span><span class="date">—</span><span class="days green">尚未公布</span></div><span class="name">安聯AI人工智慧基金（2027 行事曆未公布）</span></div></div><div class="event"><div class="event-row"><div class="event-top"><span class="dot green"></span><span class="date">—</span><span class="days green">尚未公布</span></div><span class="name">安聯台灣科技基金（累積、不配息）</span></div></div></div></div><div class="legend">推估依據：貝萊德／聯博／摩根香港系列為每月倒數第二個營業日，滙豐境內與富達為每月最後營業日，PIMCO 多元收益依同系列（收益增長）官方日曆；實際日期以各基金公司 2027 行事曆與當月公告為準。富達 A 股美元年配基準日在 2027/7/30，不在 Q1。</div></section>
+<div style="height:14px"></div><section class="card" id="fund-calc"><div class="title"><span>配息試算機</span><small>試作｜以最近一次年化配息率估算</small></div><div id="calcRows"></div><button class="calc-btn" id="calcAdd" type="button">＋ 再加一檔（最多 5 檔）</button><div class="calc-total" id="calcTotal"></div><div class="legend">金額以該級別計價幣別計算（例：美元級別填美元金額）；月配顯示每月約領，季配／年配顯示每期與每月平均。配息率會隨淨值與息值變動，試算僅供參考，不構成投資建議。</div></section>
 <div style="height:14px"></div>
 <section class="card" id="fund-filter">
 <div class="title"><span>精選基金代號&amp;配息速查</span><small>完整基金級別資料庫</small></div>
@@ -123,7 +142,7 @@ function closeFundPicker(){$f("fundModal").classList.remove("show");document.bod
 function applyFundFilters(){
  const src=fundRows.filter(r=>(!fundActive.main?.length||fundActive.main.includes(r[1]))&&(!fundActive.type?.length||fundActive.type.includes(r[0]))&&(!fundActive.risk?.length||fundActive.risk.includes("RR"+r[6]))&&(!fundActive.currency?.length||fundActive.currency.includes(r[3]))&&(!fundActive.code?.length||fundActive.code.includes(r[4]))&&(!fundActive.channel?.length||fundActive.channel.includes(r[5]))&&(!fundActive.dist?.length||fundActive.dist.includes(r[7])));
  $f("fundCount").textContent=src.length+" 個基金級別";
- $f("fundTable").innerHTML='<table class="fund-table"><thead><tr><th>基金類型</th><th>主基金</th><th>基金級別</th><th>計價幣別</th><th>基金代號</th><th>境內外／前後收</th><th>風險等級</th><th>是否配息</th><th>年化配息率</th><th>MoneyDJ</th><th>ISIN</th></tr></thead><tbody>'+src.map(r=>'<tr><td>'+escF(r[0])+'</td><td><b>'+escF(fundFriendly[r[1]]||r[1])+'</b></td><td>'+escF(r[2])+'</td><td>'+escF(r[3])+'</td><td class="fund-code">'+escF(r[4])+'</td><td>'+escF(r[5])+'</td><td>RR'+escF(r[6])+'</td><td class="fund-dist">'+escF(r[7])+'</td><td>'+escF(r[8]||"—")+'</td><td>'+(r[9]?'<a target="_blank" href="'+escF(r[9])+'">查看</a>':"—")+'</td><td class="fund-isin">'+escF(r[10])+'</td></tr>').join("")+'</tbody></table>';
+ $f("fundTable").innerHTML='<table class="fund-table"><thead><tr><th>基金類型</th><th>主基金</th><th>基金級別</th><th>計價幣別</th><th>基金代號</th><th>境內外／前後收</th><th>風險等級</th><th>是否配息</th><th>年化配息率</th><th>MoneyDJ</th><th>ISIN</th></tr></thead><tbody>'+src.map(r=>'<tr><td>'+escF(r[0])+'</td><td><b>'+escF(fundFriendly[r[1]]||r[1])+'</b></td><td>'+escF(r[2])+'</td><td>'+escF(r[3])+'</td><td class="fund-code">'+escF(r[4])+'</td><td>'+escF(r[5])+'</td><td>RR'+escF(r[6])+'</td><td class="fund-dist">'+escF(r[7])+'</td><td>'+(r[8]?'<span class="heat heat-'+(parseFloat(r[8])>=12?5:parseFloat(r[8])>=10?4:parseFloat(r[8])>=8?3:parseFloat(r[8])>=6?2:parseFloat(r[8])>=4?1:0)+'">'+escF(r[8])+'%</span>':"—")+'</td><td>'+(r[9]?'<a target="_blank" href="'+escF(r[9])+'">查看</a>':"—")+'</td><td class="fund-isin">'+escF(r[10])+'</td></tr>').join("")+'</tbody></table>';
 }
 document.addEventListener("DOMContentLoaded",()=>{
  $f("fundModalOptions").addEventListener("change",()=>{const key=$f("fundModal").dataset.key;const vals=fundUnique(key);fundPending=[...$f("fundModalOptions").querySelectorAll("input:checked")].map(x=>vals[+x.dataset.i]);syncFundModal(vals);});
@@ -222,4 +241,50 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 <style id="tac-residual-fix-2026-12-17">/* Residual fix 2026-12-17: desktop permanent sidebar duplicates old header nav; hide it >=1100px, keep on mobile. */@media(min-width:1100px){header.top nav.nav{display:none!important}}</style>
-</body></html>
+<script>
+(function(){
+var EV=[["2027-01-27","PIMCO 多元收益、PIMCO 收益增長"],["2027-01-28","貝萊德 2 檔、聯博 2 檔、摩根亞洲高息"],["2027-01-29","富達全球動能多元、滙豐 2 檔"],
+["2027-02-24","PIMCO 多元收益、PIMCO 收益增長"],["2027-02-25","貝萊德 2 檔、聯博 2 檔、摩根亞洲高息"],["2027-02-26","富達全球動能多元、滙豐 2 檔"],
+["2027-03-24","PIMCO 多元收益（含 E 級季配）、PIMCO 收益增長"],["2027-03-30","貝萊德 2 檔、聯博 2 檔、摩根亞洲高息"],["2027-03-31","富達全球動能多元、滙豐 2 檔"]];
+var today=new Date();today.setHours(0,0,0,0);
+var nxt=null,nxt2=null;
+for(var i=0;i<EV.length;i++){var d=new Date(EV[i][0]+"T00:00:00");if(d>=today){nxt=[d,EV[i][1]];if(EV[i+1])nxt2=[new Date(EV[i+1][0]+"T00:00:00"),EV[i+1][1]];break;}}
+var cd=document.getElementById("cdDays"),cm=document.getElementById("cdMain"),cs=document.getElementById("cdSub");
+function fmt(d){return (d.getMonth()+1)+"/"+d.getDate()+"（"+"日一二三四五六"[d.getDay()]+"）";}
+if(nxt){var days=Math.round((nxt[0]-today)/86400000);
+ cd.innerHTML=(days===0?"今天":days+"<small> 天</small>");
+ cm.textContent="下一個 Q1 基準日："+fmt(nxt[0]);
+ cs.textContent=nxt[1]+"。須在基準日前（含當日）持有才領得到該期配息。"+(nxt2?"再下一個是 "+fmt(nxt2[0])+"："+nxt2[1]+"。":"")+"（施羅德與安聯 2027 行事曆未公布，未列入倒數）";
+}else{cd.textContent="—";cm.textContent="Q1 基準日已全數過去";cs.textContent="下一季時間軸公布後更新。";}
+// 試算機
+var rowsEl=document.getElementById("calcRows"),totalEl=document.getElementById("calcTotal");
+var dist=FUND_ROWS.filter(function(r){return r[7]!=="無"&&r[8];});
+function fmtN(n){return n.toLocaleString("zh-TW",{maximumFractionDigits:0});}
+function calcRow(){
+ var div=document.createElement("div");div.className="calc-row";
+ var opts=dist.map(function(r,i){return '<option value="'+i+'">'+r[4]+"｜"+r[2]+"（"+r[3]+"・"+r[7]+"配・"+r[8]+"%）</option>";}).join("");
+ div.innerHTML='<label>基金級別<select>'+opts+'</select></label><label>投入金額（計價幣別）<input type="number" min="0" step="1000" value="100000"></label><div class="calc-out"></div>';
+ div.querySelector("select").addEventListener("change",calcAll);
+ div.querySelector("input").addEventListener("input",calcAll);
+ rowsEl.appendChild(div);calcAll();
+}
+function calcAll(){
+ var monthlyByCcy={};
+ rowsEl.querySelectorAll(".calc-row").forEach(function(div){
+  var r=dist[+div.querySelector("select").value];
+  var amt=parseFloat(div.querySelector("input").value)||0;
+  var rate=parseFloat(r[8])/100,per=r[7]==="月"?12:r[7]==="季"?4:1;
+  var each=amt*rate/per,monthly=amt*rate/12;
+  monthlyByCcy[r[3]]=(monthlyByCcy[r[3]]||0)+monthly;
+  div.querySelector(".calc-out").textContent=r[7]==="月"?("每月約領 "+fmtN(each)+" "+r[3]):("每"+r[7]+"約領 "+fmtN(each)+" "+r[3]+"（每月平均 "+fmtN(monthly)+"）");
+ });
+ var parts=Object.keys(monthlyByCcy).map(function(c){return fmtN(monthlyByCcy[c])+" "+c;});
+ totalEl.textContent=parts.length?("合計每月平均約領："+parts.join(" ＋ ")):"";
+}
+document.getElementById("calcAdd").addEventListener("click",function(){
+ if(rowsEl.children.length>=5)return;calcRow();
+ if(rowsEl.children.length>=5)this.style.display="none";
+});
+calcRow();
+})();
+</script></body></html>
