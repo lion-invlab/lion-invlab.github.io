@@ -5,8 +5,8 @@
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
   "created_at": "2026-12-18T16:00:00+08:00",
-  "updated_at": "2026-12-19T04:35:00+08:00",
-  "source_report_date": "2026-12-21",
+  "updated_at": "2026-12-22T04:35:00+08:00",
+  "source_report_date": "2026-12-22",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -21,51 +21,25 @@
         "importance_basis_source": "LPR 是否續按兵不動，反映中國貨幣寬鬆空間與人民幣利率壓力。",
         "previous": "一年期 3.00%；五年期 3.50%",
         "forecast": "一年期 3.00%；五年期 3.50%（Reuters 調查 26 家機構全數預期不變）",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "LPR 是否續按兵不動，反映中國貨幣寬鬆空間與人民幣利率壓力。",
+        "actual": "一年期 3.00%；五年期以上 3.50%（連續第 19 個月不變，符合市場預期）",
+        "status": "released",
+        "impact_judgment": "12 月 LPR 一年期與五年期以上連續第 19 個月維持不變，符合 Reuters 調查全數預期；年底前未再寬鬆，房貸與企業貸款定價基準不變。",
         "source": {
-          "name": "Reuters — China seen holding lending rates for 19th month",
-          "url": "https://www.reuters.com/markets/asia/china-seen-holding-lending-rates-19th-month-fed-tightening-looms-2026-12-18/",
-          "publisher": "Reuters",
-          "published_at": "2026-12-18",
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/21 公布；01:15 GMT 換算台北 09:15。Reuters 調查全數預期一年期 3.00%、五年期 3.50% 不變。",
-          "secondary_refs": []
+          "name": "中國人民銀行授權全國銀行間同業拆借中心 — 2026年12月21日 LPR 公布（新華社／Reuters 報導）",
+          "url": "https://caijing.chinadaily.com.cn/a/202612/21/WS6b28c7a8e4b0e14252fd289a.html",
+          "publisher": "Xinhua / National Interbank Funding Center",
+          "published_at": "2026-12-21",
+          "observed_at": "2026-12-22T04:35:00+08:00",
+          "notes": "一年期 LPR 3.0%、五年期以上 3.5%，均與上月持平，連續第 19 個月不變。",
+          "secondary_refs": [
+            "https://www.thestandard.com.hk/finance/article/351928/China-holds-lending-benchmarks-in-December-for-19th-successive-month"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "time_known": true,
         "data_unit": "%",
         "data_reference": "China Loan Prime Rate December 2026"
-      },
-      {
-        "id": "w52-tw-export-orders-202611",
-        "event_date": "2026-12-21T16:00:00+08:00",
-        "region": "台灣",
-        "event_name": "台灣 11 月外銷訂單",
-        "importance_stars": 5,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "AI 與伺服器訂單動能是否延續，直接牽動台股電子供應鏈與出口展望。",
-        "previous": "10 月 1,238.2 億美元，年增 78.3%（歷年單月新高）",
-        "forecast": "經濟部預估 11 月 1,150–1,187 億美元，年增 57.6%–62.7%",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "AI 與伺服器訂單動能是否延續，直接牽動台股電子供應鏈與出口展望。",
-        "source": {
-          "name": "經濟部統計處 — Release Calendar",
-          "url": "https://www.moea.gov.tw/MNS/dos_e/content/Content.aspx?menu_id=6747",
-          "publisher": "Ministry of Economic Affairs, Taiwan",
-          "published_at": null,
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "官方發布日曆：11 月外銷訂單 12/21 公布（MoneyDJ 週預告誤列 12/22，以經濟部官方日曆為準）；通常 16:00 發布。前值與預估區間為經濟部 11/20 公布之 10 月數據與 11 月展望。",
-          "secondary_refs": []
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "time_known": true,
-        "data_unit": "億美元",
-        "data_reference": "Taiwan Export Orders November 2026"
       },
       {
         "id": "w52-us-chicago-fed-cfnai-202611",
@@ -75,19 +49,21 @@
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "綜合景氣動能指標，正值代表成長高於長期趨勢。",
-        "previous": "-0.06（10 月）",
+        "previous": "-0.06（10 月初值，後上修至 0.00）",
         "forecast": "0.2",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "綜合景氣動能指標，正值代表成長高於長期趨勢。",
+        "actual": "-0.15（11 月；10 月由 -0.06 上修至 0.00；三個月均值 -0.05）",
+        "status": "released",
+        "impact_judgment": "11 月 CFNAI 降至 -0.15，低於市場預期且為一年來最低，生產與就業分項拖累，三個月均值 -0.05 連續第二個月為負，顯示美國經濟活動低於歷史趨勢。",
         "source": {
-          "name": "MoneyDJ — 下週全球重要經濟數據預告",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0f95fbac-5cbb-48cd-9b16-b6d470f7e117",
-          "publisher": "MoneyDJ",
-          "published_at": "2026-12-18",
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/21 美國公布；08:30 ET 換算台北 21:30。前值 -0.06、預估 0.2 為行事曆彙整值，公布後以芝加哥 Fed 官方為準。",
-          "secondary_refs": []
+          "name": "Federal Reserve Bank of Chicago — Chicago Fed National Activity Index, November 2026（Dow Jones／Morningstar 報導）",
+          "url": "https://www.morningstar.com/news/dow-jones/202612213226/chicago-fed-index-shows-economic-growth-receding-in-november",
+          "publisher": "Federal Reserve Bank of Chicago",
+          "published_at": "2026-12-21",
+          "observed_at": "2026-12-22T04:35:00+08:00",
+          "notes": "11 月 CFNAI -0.15，10 月由 -0.06 上修至 0.00；三個月均值由 -0.02（上修後）降至 -0.05；生產分項貢獻 -0.12、就業 -0.02。",
+          "secondary_refs": [
+            "https://www.haver.com/articles/chicago-fed-national-activity-index-down-to-a-one-year-low-in-november"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -103,19 +79,21 @@
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "歐元區消費意願初值，反映 ECB 升息後家庭信心變化。",
-        "previous": null,
+        "previous": "-16.9（11 月）",
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "歐元區消費意願初值，反映 ECB 升息後家庭信心變化。",
+        "actual": "-16.1（12 月初值，較 11 月 -16.9 上升 0.8 點；歐盟整體 -15.6）",
+        "status": "released",
+        "impact_judgment": "歐元區 12 月消費者信心初值升至 -16.1，連續第二個月改善且優於市場共識（約 -16.6 至 -17.2），但仍遠低於長期平均，家庭信心偏弱未改。",
         "source": {
-          "name": "MoneyDJ — 下週全球重要經濟數據預告",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0f95fbac-5cbb-48cd-9b16-b6d470f7e117",
-          "publisher": "MoneyDJ",
-          "published_at": "2026-12-18",
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/21 歐元區公布初值；16:00 CET 換算台北 23:00。前值與共識未取得可靠來源，維持 null，公布後回填。",
-          "secondary_refs": []
+          "name": "European Commission (DG ECFIN) — Flash consumer confidence indicator, December 2026（WSJ 報導）",
+          "url": "https://www.wsj.com/economy/central-banking/eurozone-consumer-mood-brightens-slightly-24333601",
+          "publisher": "European Commission",
+          "published_at": "2026-12-21",
+          "observed_at": "2026-12-22T04:35:00+08:00",
+          "notes": "歐元區 12 月初值 -16.1（11 月 -16.9）；歐盟 -15.6（11 月 -16.5）；完整調查 2027/1/7 公布。",
+          "secondary_refs": [
+            "https://edgeconsultancykw.com/euro-area-consumer-confidence-flash-december-2026/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -204,6 +182,37 @@
         "time_known": true,
         "data_unit": "%",
         "data_reference": "UK GDP Q3 2026 quarterly national accounts"
+      },
+      {
+        "id": "w52-tw-export-orders-202611",
+        "event_date": "2026-12-22T16:00:00+08:00",
+        "region": "台灣",
+        "event_name": "台灣 11 月外銷訂單",
+        "importance_stars": 5,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "AI 與伺服器訂單動能是否延續，直接牽動台股電子供應鏈與出口展望。",
+        "previous": "10 月 1,238.2 億美元，年增 78.3%（歷年單月新高）",
+        "forecast": "經濟部預估 11 月 1,150–1,187 億美元，年增 57.6%–62.7%",
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "經濟部 12/22 下午發布 11 月外銷訂單（原週檔誤列 12/21，2026-12-22 例行更新依聯合新聞網／天下雜誌週預告修正）；預估 1,150–1,187 億美元、年增 57.6%–62.7%，連續第四個月逾千億美元並呈連 22 紅，全年可望突破 1.1 兆美元。",
+        "source": {
+          "name": "經濟部統計處 — Release Calendar",
+          "url": "https://www.moea.gov.tw/MNS/dos_e/content/Content.aspx?menu_id=6747",
+          "publisher": "Ministry of Economic Affairs, Taiwan",
+          "published_at": null,
+          "observed_at": "2026-12-22T04:35:00+08:00",
+          "notes": "官方發布日曆：11 月外銷訂單 12/21 公布（MoneyDJ 週預告誤列 12/22，以經濟部官方日曆為準）；通常 16:00 發布。前值與預估區間為經濟部 11/20 公布之 10 月數據與 11 月展望。",
+          "secondary_refs": [
+            "https://udn.com/news/story/7238/9950783?from=udn_ch2cate6644sub7238_pulldownmenu_v2",
+            "https://www.cw.com.tw/article/5145872"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "time_known": true,
+        "data_unit": "億美元",
+        "data_reference": "Taiwan Export Orders November 2026"
       },
       {
         "id": "w52-tw-unemployment-202611",
@@ -596,6 +605,37 @@
         "data_reference": "US Durable Goods Orders November 2026"
       },
       {
+        "id": "w52-us-jobless-claims-20261224",
+        "event_date": "2026-12-23T21:30:00+08:00",
+        "region": "美國",
+        "event_name": "美國初領及續領失業救濟金人數（截至 12/19 當週）",
+        "importance_stars": 4,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "假期週勞動市場即時指標，初領是否續處低檔。",
+        "previous": "初領 18.1 萬人；續領 168.3 萬人",
+        "forecast": "初領 18.8 萬人；續領 169.5 萬人（行事曆共識）",
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "因 12/24 聯邦政府辦公室關閉，美國勞工部本週初領失業救濟金提前至美東 12/23 08:30（台北 12/23 21:30）公布（原週檔列 12/24，2026-12-22 例行更新依勞工部公布時程修正）；與 GDP、PCE、耐久財訂單同批公布。",
+        "source": {
+          "name": "TraderInput — US economic calendar",
+          "url": "http://Traderinput.com/terminal/macro/calendar/",
+          "publisher": "U.S. Department of Labor schedule summary",
+          "published_at": null,
+          "observed_at": "2026-12-22T04:35:00+08:00",
+          "notes": "12/24 08:30 ET 換算台北 21:30 公布（聖誕夜照常發布）。",
+          "secondary_refs": [
+            "https://www.financecalendar.com/weekly-jobless-claims/",
+            "https://thekstate.com/frontier/financial-frontier-daily/financial-frontier-daily-2026-12-20"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "time_known": true,
+        "data_unit": "人",
+        "data_reference": "US Initial Jobless Claims week ending December 19 2026"
+      },
+      {
         "id": "w52-us-new-home-sales-202611",
         "event_date": "2026-12-23T23:00:00+08:00",
         "region": "美國",
@@ -730,34 +770,6 @@
         "time_known": true,
         "data_unit": "%",
         "data_reference": "Japan Corporate Service Price Index November 2026"
-      },
-      {
-        "id": "w52-us-jobless-claims-20261224",
-        "event_date": "2026-12-24T21:30:00+08:00",
-        "region": "美國",
-        "event_name": "美國初領及續領失業救濟金人數（截至 12/19 當週）",
-        "importance_stars": 4,
-        "importance_basis": "major_event_assessment",
-        "importance_basis_source": "假期週勞動市場即時指標，初領是否續處低檔。",
-        "previous": "初領 18.1 萬人；續領 168.3 萬人",
-        "forecast": "初領 18.8 萬人；續領 169.5 萬人（行事曆共識）",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "假期週勞動市場即時指標，初領是否續處低檔。",
-        "source": {
-          "name": "TraderInput — US economic calendar",
-          "url": "http://Traderinput.com/terminal/macro/calendar/",
-          "publisher": "U.S. Department of Labor schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/24 08:30 ET 換算台北 21:30 公布（聖誕夜照常發布）。",
-          "secondary_refs": []
-        },
-        "previous_applicable": true,
-        "forecast_applicable": true,
-        "time_known": true,
-        "data_unit": "人",
-        "data_reference": "US Initial Jobless Claims week ending December 19 2026"
       },
       {
         "id": "w52-us-market-closed-christmas-20261225",
@@ -1130,7 +1142,7 @@
       "https://investor.kbhome.com/company-news/news-releases/press-release-details/2026/KB-HOME-TO-RELEASE-2026-FOURTH-QUARTER-AND-FULL-YEAR-EARNINGS-ON-DECEMBER-22-2026/default.aspx"
     ],
     "pending": [
-      "Fed 官員行程（含媒體訪談）W52 目前無已確認場次；12/19 04:35 例行更新與每日生產前再複查理事會與地區聯準銀行公開日程，有新增再補入。",
+      "Fed 官員行程（含媒體訪談）W52 目前無已確認場次；2026-12-22 已複查理事會官方日曆（12/21–12/27 無演講／聽證），每日例行更新再追蹤地區聯準銀行與媒體訪談，有新增再補入。",
       "植田和男 12/24 經團連談話開始時刻未公布，time_known=false，確認後回填。",
       "歐元區消費者信心、泰國央行決策等未取得可靠共識者 forecast 維持 null，不以彙整網站猜值；公布後回填 actual。",
       "財報共識為彙整行事曆值，例行更新以 Yahoo Finance Average Estimate 第一順位再核 EPS／營收與口徑。",
@@ -1141,9 +1153,9 @@
       "note": "比照 2026-W51 檔格式建立；wr_version 沿用 W51 之 5.20。"
     },
     "last_calendar_update": {
-      "at": "2026-12-19T04:35:00+08:00",
+      "at": "2026-12-22T04:35:00+08:00",
       "by": "Muse (tac-calendar-update)",
-      "notes": "週六複核：經濟32項、財報3項（RFIL/PAYX/KBH）與獨立財報日曆一致，無漏列 notable reporters；Fed官方行事曆12/21–12/23無官員演講，媒體訪談待例行更新追蹤。內容無變更，僅更新複核紀錄。"
+      "notes": "12/22 例行更新：回填 12/21 已公布三項實際值——中國 12 月 LPR 一年期 3.00%／五年期以上 3.50%（連 19 月不變）、美國 11 月 CFNAI -0.15（10 月上修至 0.00）、歐元區 12 月消費者信心初值 -16.1（11 月 -16.9）。修正兩處日期：台灣 11 月外銷訂單經濟部 12/22 16:00 發布（原誤列 12/21）；美國初領失業救濟金因 12/24 聯邦辦公室關閉提前至美東 12/23 08:30（台北 12/23 21:30，原列 12/24）。RFIL 12/21 美股盤後財報於台北 12/22 清晨公布、本次更新時尚未釋出，實際值待早報生產時回填；PAYX（12/22 盤前）／KBH（12/22 盤後）未公布。Fed 官員行程複查理事會 12 月官方日曆：12/21–12/27 無演講／聽證（最後一場 Bowman 12/18），媒體訪談亦未查到已確認場次。財報完整性複核：本週市值 20 億美元以上僅 PAYX／KBH，RFIL 為小型股，Ennis（EBF）等小型股未收錄，維持三家。"
     }
   }
 }
