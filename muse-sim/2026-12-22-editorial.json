@@ -1,0 +1,165 @@
+{
+ "report_date": "2026-12-22",
+ "trading_date": "2026-12-21",
+ "run_id": "MUSE-SIM-2026-12-22",
+ "summary_title": "聖誕老人提前上班，枕頭底下還是那張升息單",
+ "summary_points": [
+  {
+   "title": "定性",
+   "label": "定性",
+   "text": "週一美股連四漲，主因是年末買盤回流加Alphabet、Meta領軍的大型科技反彈，像聖誕老人提前來派禮物。利好是VIX跌到17.01、升息機率自88.2%小降到85.8%；反證立刻來：費半跌0.67%、Anthropic納入首日重挫、10年期殖利率站上5.027%，禮物是派了，帳單還在枕頭底下。"
+  },
+  {
+   "title": "台股",
+   "label": "台股",
+   "text": "台股週一大漲2.82%收39,520點，外資買超472億元、台積電收2,195元，昨日劇本的「結算後量價延續」先兌現一半。今日看外銷訂單與量能，守住39,000點才算站穩，爆量長黑就先收手。"
+  },
+  {
+   "title": "驗證",
+   "label": "驗證",
+   "text": "明日驗證三件事：標普守不守多空分水嶺7,343.12、週三GDP與PCE後升息機率是否自85.8%明顯回落、油價是否續衝。跌回分水嶺下方或機率再升就減碼；守住且機率回落，才分批加。"
+  }
+ ],
+ "focus_news": [
+  {
+   "n": 1,
+   "published_at": "2026-12-22T05:06:00+08:00",
+   "source": "Reuters／Investing.com",
+   "title": "美股連四漲，Alphabet與Meta領軍大型科技",
+   "summary": "週一美股連續第四天上漲，標普收7,346.49點漲0.62%、那指漲0.52%，主因是年末買盤回流加上大型科技反彈延續，Alphabet漲2.70%、Meta漲1.88%、博通漲約2.4%，輝達僅小漲。反證是費半跌0.67%、必需消費跌2.11%，漲勢集中在權值科技，廣度有限。",
+   "url": "https://www.investing.com/news/stock-market-news/wall-st-futures-edge-up-as-chips-megacaps-fuel-yearend-rally-hopes-5097760"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-22T05:20:00+08:00",
+   "source": "鉅亨網",
+   "title": "荷姆茲再傳船隻遇襲，油價守高檔",
+   "summary": "荷姆茲、阿曼外海與紅海再傳船隻遇襲，胡塞攻擊沙國吉贊港，IMO稱已有15艘船遇襲、8名海員死亡。Brent期貨週一收88.74美元（3月合約序列，2月合約結算報導約90.61美元），WTI收81.79美元；IEA估2027年供應過剩每日250萬桶，限制漲幅。地緣溢價是通膨與Fed路徑的上行風險。",
+   "url": "https://news.cnyes.com/news/id/6700979"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-22T01:00:00+08:00",
+   "source": "鉅亨網",
+   "title": "美眾院對中晶片管制案表決在即",
+   "summary": "參院已通過的對中晶片設備與技術管制案，眾院辯論結束，預計台北12/22清晨表決，05:25截點前尚無結果報導。若成法將擴大對中國AI晶片供應鏈限制，衝擊設備股與台系供應鏈，也要留意北京以稀土等反制的風險。",
+   "url": "https://news.cnyes.com/news/id/6700925"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-22T00:13:00+08:00",
+   "source": "鉅亨網",
+   "title": "Anthropic納入那指100首日重挫",
+   "summary": "Anthropic週一盤中一度跌約11%，收盤跌約4.24%至148.50美元，六連漲止步，與同日大型科技多數上漲形成對比。AI新股估值與籌碼鬆動，是AI交易擁擠度的溫度計；費半同日跌0.67%，半導體沒有跟上指數。",
+   "url": "https://news.cnyes.com/news/id/6700928"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-21T19:03:00+08:00",
+   "source": "Reuters／Investing.com",
+   "title": "Fed點陣圖存廢未定，Warsh改造溝通",
+   "summary": "主席Warsh表示2027年Fed溝通方式將有改變，外部工作小組即將就經濟預測摘要、點陣圖與記者會提出建議；12月點陣圖顯示官員預期再升息2至3次。點陣圖若弱化或取消，利率預期將更依賴數據與主席訊號，波動來源改變。",
+   "url": "https://www.investing.com/news/economy-news/fate-of-feds-rateprojection-chart-uncertain-as-warsh-retools-public-communications-5097795"
+  }
+ ],
+ "headlines": [
+  {
+   "n": 1,
+   "published_at": "2026-12-21T15:14:00+08:00",
+   "source": "鉅亨網",
+   "title": "台股大漲1,083點收39,520點，外資買超472億元",
+   "summary": "台股週一收39,520.69點漲2.82%，收復月線，成交7,249.96億元。主因是美股科技反彈與台指期夜盤大漲帶動外資回補，台積電漲3.29%收2,195元，電子權值全數收紅；三大法人合計買超602.88億元，新台幣升值收33.032元。",
+   "url": "https://news.cnyes.com/news/id/6700388"
+  },
+  {
+   "n": 2,
+   "published_at": "2026-12-22T04:01:00+08:00",
+   "source": "Reuters／Investing.com",
+   "title": "美元回落，10年期美債殖利率站上5.03%",
+   "summary": "美元指數週一跌0.14%至105.875，結束連週漲勢稍作喘息；但10年期美債殖利率升至5.027%、2年期4.860%，殖利率在5%上方仍壓抑估值。FedWatch 1月升息機率85.8%，較前一日88.2%小幅回落，維持機率升至14.2%。",
+   "url": "https://www.investing.com/news/economy-news/dollar-off-highs-but-supported-as-traders-prepare-to-stand-down-for-holidays-5097373"
+  },
+  {
+   "n": 3,
+   "published_at": "2026-12-22T05:24:00+08:00",
+   "source": "Investing.com",
+   "title": "金銀下跌，市場等週三PCE",
+   "summary": "黃金期貨週一跌1.55%至3,634.25美元，白銀跌3.20%至42.176美元，油漲金跌顯示市場交易的是鷹派Fed與實質利率，不是全面避險。交易員等週三11月PCE判斷Fed線索。",
+   "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-as-traders-await-us-inflation-data-assess-dollar-strength-5097375"
+  },
+  {
+   "n": 4,
+   "published_at": "2026-12-21T21:30:00+08:00",
+   "source": "Investing.com經濟日曆",
+   "title": "中國LPR連19個月不變，美國CFNAI轉負",
+   "summary": "中國12月一年期LPR維持3.00%、五年期以上3.50%，連19個月不變且符合預期，北京未以LPR寬鬆救內需。美國11月芝加哥Fed全國活動指數降至-0.15，低於預期、為一年來最低；歐元區12月消費者信心初值-16.1，較11月回升。",
+   "url": "https://www.investing.com/economic-calendar"
+  },
+  {
+   "n": 5,
+   "published_at": "2026-12-21T19:38:00+08:00",
+   "source": "Investing.com",
+   "title": "歐元區債殖利率上升，ECB升息押注升溫",
+   "summary": "風險偏好回升與ECB明年升息預期推升歐元區公債殖利率，歐股週一跟漲，DAX漲1.26%、STOXX漲0.52%。歐洲金融條件同步收緊，壓抑歐股估值並支撐歐元，歐元兌美元升至1.0698。",
+   "url": "https://www.investing.com/news/economy-news/eurozone-bond-yields-rise-amid-ecb-rate-hike-bets-renewed-risk-appetite-5097894"
+  },
+  {
+   "n": 6,
+   "published_at": "2026-12-21T15:15:00+08:00",
+   "source": "Reuters／Investing.com",
+   "title": "前日銀官員：日銀明年升至2.0%後暫停",
+   "summary": "前日銀政策委員預期日銀2027年把政策利率升至2.0%後暫停。日經週一漲1.58%收61,438.76點，美元兌日圓161.69大致持平，套利部位仍未平倉；日圓與日本公債殖利率是亞洲資金流向的關鍵變數。",
+   "url": "https://www.investing.com/news/economy-news/boj-to-raise-rates-to-20-next-year-then-pause-excentral-bank-policymaker-says-5097568"
+  },
+  {
+   "n": 7,
+   "published_at": "2026-12-22T05:10:00+08:00",
+   "source": "鉅亨網",
+   "title": "環球晶看明年展望超預期",
+   "summary": "環球晶董事長徐秀蘭稱明年營運展望優於預期，矽晶圓復甦訊號有利台股半導體鏈；國票金明年股利配發率恐難維持9成，牽動存股資金。台股週一已大漲2.82%，今日看量能是否延續與外銷訂單數據。",
+   "url": "https://news.cnyes.com/news/id/6700810"
+  },
+  {
+   "n": 8,
+   "published_at": "2026-12-22T03:00:00+08:00",
+   "source": "鉅亨網",
+   "title": "Evercore看標普明年7,900點",
+   "summary": "Evercore預估標普2027年目標7,900點、約再漲8%，但警告Fed若升息將添震盪。華爾街年末展望普遍偏多，風險在利率而非獲利；目前1月升息機率仍有85.8%。",
+   "url": "https://news.cnyes.com/news/id/6700994"
+  },
+  {
+   "n": 9,
+   "published_at": "2026-12-22T02:29:00+08:00",
+   "source": "Reuters／Investing.com",
+   "title": "紐約聯準調查：跳槽要求薪資創新高",
+   "summary": "紐約聯準調查顯示勞工接受新工作所要求的最低薪資升至紀錄高點。薪資僵固支持Fed維持鷹派、延後寬鬆，與12月點陣圖再升息2至3次的方向一致。",
+   "url": "https://www.investing.com/news/economy-news/ny-fed-survey-finds-wage-needed-to-accept-new-job-at-record-high-5098719"
+  },
+  {
+   "n": 10,
+   "published_at": "2026-12-22T05:05:00+08:00",
+   "source": "RF Industries／ACCESS Newswire",
+   "title": "RF Industries財報符合預期，盤後股價下跌",
+   "summary": "RF Industries Q4營收2,490萬美元略高於預期2,480萬美元，Non-GAAP EPS 0.20美元與預期持平，GAAP EPS 0.46美元受一次性所得稅利益挹注；全年營收創新高，未給量化財測。盤後股價約跌5.8%，本業沒有驚喜。",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/rf-industries-reports-fourth-quarter-210500037.html"
+  }
+ ],
+ "market_analysis": {
+  "political": "事件：▪️眾院晶片管制案表決在即｜截點前無結果，成法將擴大對中限制。 ▪️荷姆茲再傳遇襲｜15艘船遇襲，油價守高檔。 ▪️Fed點陣圖存廢未定｜Warsh改造溝通，點陣圖顯示再升息2至3次。推論：▪️管制與能源同時加壓｜供應鏈合規成本與通膨風險一起上升。應對：▪️避開被點名風險｜晶片守線分批，油價續衝時能源與通膨曝險再評估。",
+  "policy_industry": "事件：▪️Anthropic納入首日重挫｜收跌約4.24%，費半跌0.67%。 ▪️Alphabet與Meta領漲｜分別漲2.70%與1.88%，通訊類股漲1.09%領漲。 ▪️RF Industries財報符合預期｜盤後約跌5.8%，本業無驚喜。推論：▪️大型科技撐盤、半導體沒跟上｜漲勢廣度有限，AI新股籌碼鬆動。應對：▪️分開看｜權值科技守線持有，半導體與AI新股防追高。",
+  "macro": "事件：▪️中國LPR連19月不變｜一年期3.00%、五年期3.50%。 ▪️美國CFNAI降至-0.15｜一年來最低，歐元區信心回升至-16.1。 ▪️FedWatch升息機率85.8%｜維持14.2%，較前一日小幅回落。推論：▪️數據略降溫但不支持轉鴿｜薪資僵固與點陣圖都在鷹派那邊。應對：▪️看週三數據｜GDP與PCE後機率明顯回落才放大，維持高檔就守線不追。",
+  "markets": "事件：▪️美股連四漲｜通訊、能源領漲，必需消費跌2.11%、房地產跌0.81%。 ▪️台股大漲2.82%｜外資買超472億元，台積電收2,195元。 ▪️亞歐股普遍上漲｜韓股漲2.72%、日經漲1.58%、DAX漲1.26%。推論：▪️年末買盤集中權值股｜防禦類股被調節，廣度不如指數好看。應對：▪️守線分批｜標普守7,343.12、SOX守10,082.50才加碼，跌回下方先停手。",
+  "strategy": "事件：▪️本週定調｜假期週無Fed行程，週三美國GDP與PCE是最大數據，週四美股提前收盤、週五休市。推論：▪️基準情境｜量縮震盪偏多，部位中性偏多。 ▪️風險情境｜油價續衝或升息機率維持85.8%高檔，估值再壓。應對：▪️先做什麼｜不追開高，守線分批。 ▪️加碼條件｜標普守分水嶺、升息機率明顯回落、油價不續衝，三者齊備才放大。"
+ },
+ "market_analysis_takeaways": [
+  "政治：晶片管制與油價同時加壓。",
+  "政策產業：大型科技撐盤，半導體沒跟上。",
+  "宏觀：數據略降溫，不支持轉鴿。",
+  "市場：年末買盤集中權值股。",
+  "策略：守線分批，不追開高。"
+ ],
+ "sentiment": "恐懼貪婪指數40（Fear，CNN前收38、系列已修訂）、VIX 17.01（-2.19%）。情緒仍在恐懼區但波動降溫，連四漲還沒把信心帶回貪婪；費半沒跟漲、必需消費重跌，廣度是缺口。修復條件：標普守多空分水嶺7,343.12、升息機率自85.8%回落。",
+ "calendar_note": "本週（W52）重點：12/22台灣外銷訂單與美國消費者信心，12/23美國Q3 GDP、PCE與耐久財，12/24美股提前收盤、12/25休市。Fed官員12/21-27無公開行程（官方日曆與媒體查證）。財報RFIL已公布，PAYX、KBH今日公布。",
+ "observations": "44項行情以Investing.com Historical Data Dec 21列直讀為準（MOVE用TradingView備援、恐懼貪婪用CNN）；日經表格多12/20列，漲跌幅以相對12/18收盤+1.58%計；Brent 12/20換月至3月合約。Muse為唯一生產負責方。",
+ "outlook": "明日驗證標普多空分水嶺7,343.12、週三GDP與PCE後升息機率、油價是否續衝。"
+}
