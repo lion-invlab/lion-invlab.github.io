@@ -175,7 +175,8 @@ const SECTOR_FALLBACK={
  MELI:"Consumer Discretionary",NBIS:"Information Technology",SHOP:"Information Technology",
  CCEP:"Consumer Staples",PDD:"Consumer Discretionary",RKLB:"Industrials",
  ARM:"Information Technology",TRI:"Industrials",FER:"Industrials",
- ALAB:"Information Technology",CRWV:"Information Technology",SPCX:"Industrials"
+ ALAB:"Information Technology",CRWV:"Information Technology",SPCX:"Industrials",
+ ANT:"Information Technology",MDLN:"Health Care"
 };
 function normalizeSector(value,ticker){
  const s=String(value??"").trim();
@@ -252,13 +253,31 @@ function renderKPI(){
 }
 
 function renderQuality(){
-  const metas=[D.meta_sp500||{},D.meta_nasdaq100||{},D.meta_watchlist||{}];
-  const dates=metas.map(m=>m.updated_at).filter(Boolean).sort().reverse();
-  const tw=dates.length?formatTW(dates[0]):"—";
-  updatedTW.textContent=tw+"（台灣時間）";
+  const sources=[
+    ["S&P 500",D.meta_sp500||{}],
+    ["Nasdaq-100",D.meta_nasdaq100||{}],
+    ["TAC 追蹤清單",D.meta_watchlist||{}]
+  ];
+  const stamps=sources.map(([name,m])=>[name,m.updated_at?Date.parse(m.updated_at):NaN])
+    .filter(([,t])=>Number.isFinite(t));
+  const newest=stamps.length?Math.max(...stamps.map(([,t])=>t)):NaN;
+  const oldest=stamps.length?Math.min(...stamps.map(([,t])=>t)):NaN;
+  const tw=Number.isFinite(newest)?formatTW(new Date(newest).toISOString()):"—";
+  // Sources normally refresh the same morning. If one lags the others by
+  // more than 20 hours its update pipeline has likely failed: say so on
+  // the page instead of only showing the newest timestamp.
+  const lagging=stamps.filter(([,t])=>newest-t>20*3600*1000).map(([name])=>name);
+  const staleNote=lagging.length
+    ? '<div class="warn" style="margin-bottom:8px"><b>資料落後警示：</b>'
+      +esc(lagging.join("、"))+" 的資料未跟上其他來源（最舊一份為 "
+      +esc(formatTW(new Date(oldest).toISOString()))
+      +"），該股票池的數字可能不是最新收盤，請勿當作即時資料使用。</div>"
+    : "";
+  updatedTW.textContent=tw+"（台灣時間）"+(lagging.length?"｜⚠ "+lagging.join("、")+" 資料落後":"");
   const spN=D.source_counts?.sp500??"—", ndxN=D.source_counts?.nasdaq100??"—", watchN=D.source_counts?.tac_watchlist??"—";
-  quality.innerHTML=
-    "<b>更新：</b>"+esc(tw)+"<br>"+
+  const perSource=sources.map(([name,m])=>name+" "+(m.updated_at?formatTW(m.updated_at):"—")).join("｜");
+  quality.innerHTML=staleNote+
+    "<b>各來源更新：</b>"+esc(perSource)+"<br>"+
     "<b>股票池：</b>S&P 500 + Nasdaq-100 + TAC 自訂追蹤，重複股票去重<br>"+
     "<b>來源：</b>S&P 500 "+spN+" 檔｜Nasdaq-100 "+ndxN+" 檔｜TAC Watchlist "+watchN+" 檔<br>"+
     "<b>型態：</b><span class=\"pos\">Actual｜非 Demo</span><br>"+

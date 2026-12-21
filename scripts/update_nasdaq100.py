@@ -66,7 +66,44 @@ NON_SP500_SECTOR_OVERRIDES = {
     "ALAB": "Information Technology",
     "CRWV": "Information Technology",
     "SPCX": "Industrials",
+    # Added in the 2026 annual reconstitution (effective 2026-12-21).
+    # GM / HLT / KMB also joined but are in the S&P 500 dataset, so their
+    # sectors come from load_sector_map() and need no override here.
+    "ANT": "Information Technology",
+    "MDLN": "Health Care",
 }
+
+# Yahoo Finance sector names -> canonical GICS sector names. Used only as a
+# fallback for a newly added constituent that is in neither the S&P 500
+# dataset nor the reviewed overrides above, so an index reconstitution
+# cannot silently freeze the whole update until someone edits this file.
+YAHOO_SECTOR_TO_GICS = {
+    "Basic Materials": "Materials",
+    "Communication Services": "Communication Services",
+    "Consumer Cyclical": "Consumer Discretionary",
+    "Consumer Defensive": "Consumer Staples",
+    "Energy": "Energy",
+    "Financial Services": "Financials",
+    "Healthcare": "Health Care",
+    "Industrials": "Industrials",
+    "Real Estate": "Real Estate",
+    "Technology": "Information Technology",
+    "Utilities": "Utilities",
+}
+
+
+def fetch_sector_fallback(ticker):
+    """Best-effort GICS sector for a constituent missing from every map."""
+    try:
+        info = yf.Ticker(ticker).info or {}
+    except Exception as exc:
+        print(f"  sector fallback lookup failed for {ticker}: {exc}")
+        return None
+    sector = YAHOO_SECTOR_TO_GICS.get(str(info.get("sector", "")).strip())
+    if sector in VALID_GICS_SECTORS:
+        print(f"  sector fallback: {ticker} -> {sector} (Yahoo Finance)")
+        return sector
+    return None
 
 
 def load_sector_map():
@@ -354,8 +391,16 @@ def main():
     constituents = download_official_constituents()
     sector_map = load_sector_map()
 
-    # Fail before downloading/writing if any newly added constituent lacks a
-    # reviewed sector mapping. Never publish null/unknown sector values.
+    # Resolve sectors for newly added constituents (e.g. after an index
+    # reconstitution) from Yahoo Finance before giving up, so one unmapped
+    # ticker cannot freeze the entire update. Still fail rather than
+    # publish null/unknown sector values if the fallback also misses.
+    for row in constituents:
+        ticker = row["ticker"]
+        if sector_map.get(ticker) not in VALID_GICS_SECTORS:
+            fallback = fetch_sector_fallback(row["yahoo_ticker"])
+            if fallback:
+                sector_map[ticker] = fallback
     missing_sector = [
         row["ticker"] for row in constituents
         if sector_map.get(row["ticker"]) not in VALID_GICS_SECTORS
