@@ -1145,6 +1145,45 @@ nav.nav a{flex:none}
 #tac-theme-toggle{flex:none;margin-left:auto}
 .tacd-ticker+#tac-theme-toggle{margin-left:14px}
 }
+/* Desktop two-column overflow sweep (owner screenshots 2026-12-21 #2):
+   general market rows squeezed the name track (fr remainder after maxed
+   spark/price caps), breadth line clipped, earnings EPS/revenue boxes
+   trapped in half of a two-column details grid. All tracks shrinkable,
+   name guaranteed a floor, spark absorbs the squeeze, numbers nowrap. */
+@media (min-width:1200px){
+html body .tacd-mkt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html body .tacd-mkt-grid article.card{min-width:0!important}
+html body .tacd-mkt-grid .tacd-thead,
+html body .tacd-mkt-grid .row{grid-template-columns:minmax(118px,1.4fr) minmax(48px,.8fr) minmax(70px,.8fr) 76px!important;gap:8px!important}
+html body .tacd-mkt-grid .row>*{min-width:0!important}
+html body .tacd-mkt-grid .row b{min-width:0!important;overflow-wrap:anywhere!important;line-height:1.35!important}
+html body .tacd-mkt-grid .row .spark{grid-column:2!important;grid-row:1!important;width:auto!important;max-width:118px!important;min-width:0!important;overflow:hidden!important}
+html body .tacd-mkt-grid .row .spark svg{width:100%!important;max-width:118px!important;height:30px!important;display:block!important}
+html body .tacd-mkt-grid .row .r{white-space:nowrap!important;overflow:hidden!important}
+html body .tacd-mkt-grid .row .pct-box{grid-column:4!important;grid-row:1!important;white-space:nowrap!important;min-width:0!important;width:100%!important;max-width:76px!important;box-sizing:border-box!important}
+html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(118px,1.4fr) minmax(56px,.9fr) 76px!important;gap:8px!important}
+html body .tacd-mkt-grid .sector-list .sector-row .pct-box{white-space:nowrap!important;min-width:0!important;width:100%!important;max-width:76px!important;box-sizing:border-box!important}
+html body .tacd-breadth{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.6!important;max-width:100%!important}
+html body .tacd-panel-title{flex-wrap:wrap!important;gap:2px 12px!important}
+html body .tacd-mkt-grid .tab-panel-meta{overflow-wrap:anywhere!important}
+html body .tacd-heat{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body .tacd-heat a{min-width:0!important;overflow-wrap:anywhere!important}
+/* earnings: details single column, EPS/revenue span full card width */
+html body .tacd-acc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html body .tacd-acc-grid>*{min-width:0!important}
+html body .earnings-accordion-details{grid-template-columns:minmax(0,1fr)!important}
+html body .earnings-accordion-details>*{min-width:0!important}
+html body .earnings-results-grid{grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html body .earnings-actual-card{min-width:0!important;overflow-wrap:normal!important}
+html body .earnings-actual-line strong{white-space:nowrap!important;overflow-wrap:normal!important}
+html body .earnings-actual-note,html body .earnings-detail-value{overflow-wrap:anywhere!important}
+/* calendar two-column grids: shrinkable tracks, long values wrap */
+html body .tacd-econ-grid,html body main.wrap #calendar .econ-event-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html body .tacd-econ-grid>*,html body main.wrap #calendar .econ-event-list>*{min-width:0!important}
+html body .econ-value,html body .econ-name{overflow-wrap:anywhere!important}
+html body .econ-primary-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body .econ-primary-grid>*{min-width:0!important}
+}
 """
 
 MUSE_DESKTOP_DARK_CSS = r"""/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1200px only. */
