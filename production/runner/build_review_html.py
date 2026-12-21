@@ -630,11 +630,11 @@ main[id],main [id]{scroll-margin-top:calc(var(--tac-header-h) + 12px)!important}
 # (incl. theme toggle) stays pinned, fund-countdown notice becomes a
 # bottom-right corner card instead of a centre modal covering the
 # dashboard, and the sidebar history date picker is prefilled with
-# today like every other page. Desktop-only (>=1200px); mobile layout
+# today like every other page. Desktop-only (>=1024px); mobile layout
 # untouched. Static toolbar pages carry the matching navy sidebar.
 MUSE_UNIFY_FIX = """
 <style id="tac-unify-fix">
-@media (min-width:1200px){
+@media (min-width:1024px){
 header.top{position:fixed!important;left:208px!important;right:0!important;top:0!important;z-index:1000!important}
 body{padding-top:var(--tac-fixed-header-h,0px)!important}
 #tac-side-tools .tac-side-link.active{background:#b8202f!important;border-color:#b8202f!important;color:#fff!important}
@@ -678,7 +678,7 @@ body{padding-top:var(--tac-fixed-header-h,0px)!important}
 </style>
 <script id="tac-unify-fix-js">
 (function(){
-  var mq=window.matchMedia('(min-width:1200px)');
+  var mq=window.matchMedia('(min-width:1024px)');
   var header=document.querySelector('header.top');
   function measure(){
     if(!header||!mq.matches)return;
@@ -824,21 +824,21 @@ def apply_nav_position_fix(soup):
 
 
 # Desktop professional layout + light/dark themes (owner-approved
-# 2026-12-17: "兩版都做，加深淺切換鈕"). At >=1200px the page is
+# 2026-12-17: "兩版都做，加深淺切換鈕"). At >=1024px the page is
 # restructured in the browser into a decision dashboard (summary +
 # five-sentence read + watchlist | sentiment / FedWatch bar;
 # key-level ladder card removed 2026-12-17 by owner decision), two-column market tables with breadth lines, an 11-sector
 # heatmap, two-column news, deep-analysis TOC and three-column earnings
 # cards, in Microsoft JhengHei-first typography. Two colour themes
 # (light morning-report default, dark terminal) share the one layout;
-# the toggle persists the reader choice in localStorage. Below 1200px
+# the toggle persists the reader choice in localStorage. Below 1024px
 # nothing changes: the restructure is fully reversible on resize and
 # the dark stylesheet is media-scoped to desktop widths. Every added
 # component is derived from the rendered page data; missing data
 # (FedWatch pending, no key levels, holiday closes) skips that
 # component instead of inventing values.
-MUSE_DESKTOP_CSS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17) — >=1200px only, mobile untouched. Light theme variables; dark theme overrides in tac-desktop-dark-css. */
-@media (min-width:1200px){
+MUSE_DESKTOP_CSS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17) — >=1024px only, mobile untouched. Light theme variables; dark theme overrides in tac-desktop-dark-css. */
+@media (min-width:1024px){
 :root{--p-navy:#0b1f3a;--p-navy2:#132e52;--p-gold:#c9a227;--p-gold-d:#9a7b14;
 --p-ink:#17202b;--p-mut:#5b6b7c;--p-line:#dde3ea;--p-bg:#edf0f4;
 --p-up:#b03a2e;--p-down:#1a7f4b;--p-up-bg:#fbeeec;--p-down-bg:#e8f5ee;
@@ -1066,12 +1066,12 @@ body{background:#fff!important}
 main.wrap{max-width:none!important}
 }
 
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body .tacd-mkt-grid .sector-row{border:0!important;border-bottom:1px solid #edf0f4!important;margin:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
 html body .tacd-mkt-grid .sector-list{gap:0 36px!important}
 .tacd-ticker{font-size:11.5px}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main.wrap #sentiment.card .sent .sbox .label,
 html body main.wrap #sentiment.card .sent .sbox .label-en,
 html body main.wrap #sentiment.card .sent .sbox .label-zh,
@@ -1084,15 +1084,15 @@ html body main.wrap #sentiment.card .sent .sbox summary{color:var(--p-mut)!impor
 #tac-side-tools .tac-history-mini{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important}
 #tac-side-tools .tac-history-mini input{background:#fff!important;color:#17202b!important}
 }
-@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk3{display:none}}
-@media (min-width:1200px){
+@media (min-width:1024px) and (max-width:1649px){.tacd-ticker .tk3{display:none}}
+@media (min-width:1024px){
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main.wrap #calendar h2,html body main.wrap #earnings h2{color:var(--p-navy)!important}
 .tacd-econ-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 body .tacd-econ-grid .econ-event{margin:0!important;border:1px solid var(--p-line)!important;border-radius:6px!important;padding:14px 18px!important;background:#fbfcfe!important}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main.wrap #calendar .econ-event-list{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 18px}
 html body main.wrap #calendar .econ-event{margin:0!important}
 html body main.wrap #calendar .card>.title,html body main.wrap #earnings .card>.title{
@@ -1100,13 +1100,13 @@ font-family:var(--p-sans)!important;font-size:23px!important;font-weight:800!imp
 html body main.wrap #calendar .card>.title small,html body main.wrap #earnings .card>.title small{
 font-family:var(--p-sans)!important;font-size:12px!important;color:var(--p-mut)!important;letter-spacing:.05em!important}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body .tacd-mkt-grid .row .pct-box,html body .tacd-mkt-grid .sector-row .pct-box{grid-column:4!important;grid-row:1!important}
 html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{grid-column:2!important;grid-row:1!important}
 }
 /* Sector rows carry no price column: three shrinkable tracks so the % box
    never overflows the right column (owner screenshot 2026-12-21). */
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(0,1.25fr) minmax(0,118px) 80px!important;min-width:0!important;max-width:none!important}
 html body .tacd-mkt-grid .sector-list .sector-row>*{min-width:0!important}
 html body .tacd-mkt-grid .sector-list .sector-row .sector-label{grid-column:1!important;grid-row:1!important;overflow:hidden}
@@ -1117,7 +1117,7 @@ html body .tacd-mkt-grid .row,html body .tacd-mkt-grid .sector-row{min-width:0!i
 html body .tacd-mkt-grid .row>*{min-width:0!important}
 }
 
-@media (min-width:1200px){
+@media (min-width:1024px){
 /* theme toggle (desktop only) */
 #tac-theme-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding:5px 13px;
 border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#d7e0ec;
@@ -1130,15 +1130,15 @@ article.bluf .title{color:var(--p-up)!important}
 .tacd-fed .seg-hold{background:#7d8ea3}
 .tacd-fed .seg-hike{background:var(--p-up)}
 }
-@media (max-width:1199px){#tac-theme-toggle{display:none!important}}
-@media (min-width:1200px) and (max-width:1649px){.tacd-ticker .tk2{display:none}}
-@media (min-width:1200px) and (max-width:1319px){.tacd-ticker{display:none}}
-@media (min-width:1200px) and (max-width:1499px){nav.nav a{padding:10px 7px!important}}
+@media (max-width:1023px){#tac-theme-toggle{display:none!important}}
+@media (min-width:1024px) and (max-width:1649px){.tacd-ticker .tk2{display:none}}
+@media (min-width:1024px) and (max-width:1319px){.tacd-ticker{display:none}}
+@media (min-width:1024px) and (max-width:1499px){nav.nav a{padding:10px 7px!important}}
 @media print{#tac-theme-toggle{display:none!important}}
-@media (min-width:1200px){
+@media (min-width:1024px){
 .tacd-fed-meet{font-size:18px;font-weight:700;color:var(--p-navy)}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 nav.nav{display:flex!important}
 nav.nav a{flex:none}
 .tacd-ticker{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1150,7 +1150,7 @@ nav.nav a{flex:none}
    spark/price caps), breadth line clipped, earnings EPS/revenue boxes
    trapped in half of a two-column details grid. All tracks shrinkable,
    name guaranteed a floor, spark absorbs the squeeze, numbers nowrap. */
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body .tacd-mkt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 html body .tacd-mkt-grid article.card{min-width:0!important}
 html body .tacd-mkt-grid .tacd-thead,
@@ -1184,10 +1184,26 @@ html body .econ-value,html body .econ-name{overflow-wrap:anywhere!important}
 html body .econ-primary-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 html body .econ-primary-grid>*{min-width:0!important}
 }
+
+/* narrow desktop 1024-1199px (owner screenshot 2026-12-21: viewport fell
+   between sidebar >=1100px and desktop >=1200px and dropped to mobile
+   layout; desktop breakpoint lowered to 1024px). Tighter padding/nav so
+   two-column market rows and earnings boxes keep the overflow fixes. */
+@media (min-width:1024px) and (max-width:1199px){
+html body main.wrap{padding:20px 18px 44px!important}
+html body nav.nav{padding:0 14px!important;flex-wrap:wrap!important;row-gap:0!important}
+html body nav.nav a{padding:8px 5px!important;font-size:12.5px!important}
+html body .tacd-dash{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)!important;gap:16px!important}
+html body .tacd-mkt-grid{gap:14px!important}
+}
+@media (min-width:1024px) and (max-width:1099px){
+/* sidebar is still a drawer here; fixed header spans full width */
+html body header.top{left:0!important}
+}
 """
 
-MUSE_DESKTOP_DARK_CSS = r"""/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1200px only. */
-@media (min-width:1200px){
+MUSE_DESKTOP_DARK_CSS = r"""/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1024px only. */
+@media (min-width:1024px){
 :root{
 --p-panel:#121b2a;--p-panel2:#0e1624;--p-panel3:#18263c;
 --p-navy:#e6edf7;            /* headings / strong text on dark */
@@ -1295,7 +1311,7 @@ footer.footer{background:#0c1322!important;color:#7e93b1!important;border-top:1p
 }
 
 /* ---- source-page inner surfaces (high specificity, dark terminal) ---- */
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main#overview.wrap a{color:var(--p-navy2)}
 html body main#overview.wrap a:hover{color:var(--p-gold)}
 html body main#overview.wrap .tacd-heat a{color:#fff}
@@ -1353,11 +1369,11 @@ html body main#overview.wrap .muse-speed li{color:#c9d6e8}
 }
 
 /* checked tab labels (class added by tacd-dark.js) */
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main#overview.wrap label.tacd-tab-on{background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!important}
 }
 
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main#overview.wrap p{color:#b9c9de!important}
 html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
 html body main#overview.wrap :is(#news-scan,#calendar,#earnings,#fed,#view) label.tacd-tab-on,
@@ -1372,7 +1388,7 @@ html body main#overview.wrap #fed .fc-fomc-weekly-event-date{color:#ff9a8a!impor
 html body main#overview.wrap #fed .fc-fomc-weekly-event{border-color:var(--p-line)!important;background:transparent!important}
 }
 
-@media (min-width:1200px){
+@media (min-width:1024px){
 #tac-theme-toggle{border-color:#3a4f6e;color:#dbe5f2}
 #tac-theme-toggle:hover{border-color:var(--p-gold);color:#fff}
 html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
@@ -1380,14 +1396,14 @@ html body main#overview.wrap article.bluf .title{color:var(--p-gold)!important}
 .tacd-fed .seg-hold{background:#46586e}
 .tacd-fed .seg-hike{background:#c93b31}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
 .tacd-fed-meet{color:#fff}
 }
 /* ---- dark surface completion (owner screenshot 2026-12-17 16:18):
    Fed FOMC/statement/press cards and every remaining light surface go
    dark panel + light text; light theme untouched (this sheet only
    applies when the dark theme toggle enables it). ---- */
-@media (min-width:1200px){
+@media (min-width:1024px){
 html body main#overview.wrap #fed .fc-fomc>div,
 html body main#overview.wrap #fed .fc-fomc-meeting,
 html body main#overview.wrap #fed .fc-fomc-press,
@@ -1461,13 +1477,13 @@ background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!import
 """
 
 MUSE_DESKTOP_JS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17).
-   Restructures the report DOM only at >=1200px; fully reversible when the
-   viewport crosses back below 1200px (matchMedia listener, no reload).
+   Restructures the report DOM only at >=1024px; fully reversible when the
+   viewport crosses back below 1024px (matchMedia listener, no reload).
    Every added element is derived from the page's own rendered data;
    missing data simply skips that component. Mobile DOM is untouched. */
 (function(){
 'use strict';
-var MQ=window.matchMedia('(min-width:1200px)');
+var MQ=window.matchMedia('(min-width:1024px)');
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var state=null;
@@ -1883,12 +1899,12 @@ MUSE_DESKTOP_THEME_INIT = """<script id="tac-desktop-theme-init">
 
 
 def apply_desktop_layout(soup):
-    """Inject the >=1200px desktop layout, themes and toggle.
+    """Inject the >=1024px desktop layout, themes and toggle.
 
     The dark stylesheet ships disabled; the head init script enables it
     before first paint when the reader previously chose dark, so there
     is no light flash. The toggle button lives in the nav but is
-    display:none below 1200px, keeping the phone layout untouched.
+    display:none below 1024px, keeping the phone layout untouched.
     """
     if soup.find(id="tac-desktop-css") is not None:
         return False
@@ -2040,7 +2056,7 @@ html[data-tac-theme="dark"] header.top::after{
 .tacd-meta span.season-pill .ico-tree{color:#E3C87E;line-height:0;display:inline-flex}
 
 /* --- desktop: eyebrows, summary card, sidebar tree --- */
-@media (min-width:1200px){
+@media (min-width:1024px){
   header.top{border-bottom-color:transparent!important}
   html[data-tac-theme] body main#overview.wrap p.tacd-eyebrow,html[data-tac-theme] body p.tacd-eyebrow{color:#7A1F2B!important;display:flex;align-items:center;gap:8px}
   .season-eyebrow-ico{display:inline-flex;line-height:0;color:#C9A44C;flex:none}
@@ -2064,7 +2080,7 @@ html[data-tac-theme="dark"] header.top::after{
 }
 
 /* --- mobile: same components, smaller; layout untouched --- */
-@media (max-width:1199.98px){
+@media (max-width:1023.98px){
   .season-flake{display:none}
   .season-pill-mobile{display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:2px;
     font-size:11px;font-weight:700;letter-spacing:.12em;color:#F3E9CF;
@@ -2229,7 +2245,7 @@ MUSE_SEASONAL_CHRISTMAS_JS = r"""/* TAC seasonal accent v3 — Christmas, refine
       if ((ok && n > 4) || ++n > 40) clearInterval(t);
     }, 150);
     /* The desktop layout rebuilds its meta row when the viewport
-       crosses 1200px, which drops the season pill; re-add the accent
+       crosses 1024px, which drops the season pill; re-add the accent
        components after a resize settles. All adders are idempotent. */
     var rt = null;
     window.addEventListener('resize', function () {
