@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-21",
+  "report_date": "2026-12-22",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-21-review-muse.html",
-  "preview_git_blob_sha": "0422ec8f50862efbb775a13460efd76e0b2dfb43",
+  "preview_path": "preview/main/2026-12-22-review-muse.html",
+  "preview_git_blob_sha": "be2953723731d474c582118277a0009e2bf227ed",
   "index_path": "index.html",
-  "index_git_blob_sha": "b8883cd90de6cd2e9f2aaedbe3c9872501ceb4ca",
-  "commit_marker": "[publish-tac-report:2026-12-21]",
+  "index_git_blob_sha": "a01fdf8b51884feed51f3e9f53331d7618f0035b",
+  "commit_marker": "[publish-tac-report:2026-12-22]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-19",
-    "evidence": "User explicitly approved at 2026-12-19 07:14 Asia/Taipei: 「核准發布到首頁」, after reviewing the corrected 12/21 MUSE review version (preview/main/2026-12-21-review-muse.html, blob 60ab9bc1) with FedWatch corrected to hold 11.8%/hike 88.2% and core observation five points restored and verified live. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Summary rewritten 2026-12-19 20:38 Asia/Taipei per owner approval 「就用這版更新 12/21 正式版」: new title 「大禮包提早派送 聖誕節前可以躺平了」, text-only edit, no Builder rerun, all other sections unchanged. Summary title changed again 2026-12-19 20:49 Asia/Taipei per owner instruction 「標題改一下」: title now 「大禮包提早派送 聖誕節前可以躺平了」, body unchanged, text-only edit. Gamma wording corrected 2026-12-20 14:45 Asia/Taipei per owner approval: negative gamma described as a stuck-throttle accelerator (buys more as price rises, sells more as it falls) instead of 「有人幫忙抬轎」, and the 7,350 flip point restated as the estimated 7,330–7,360 flip zone; title, key-level ladder and all other sections unchanged, text-only edit, no Builder rerun. Desktop layout CSS fix 2026-12-21 per owner screenshot report (sector ETF right-column % boxes overflowed the card edge): shrinkable grid tracks and three-column sector rows in Builder and published pages, content verbatim unchanged, CSS only. Desktop overflow sweep #2 2026-12-21 per owner screenshots (energy/metals name overlapped by sparkline, breadth line clipped, % box cut; earnings EPS/revenue boxes too narrow splitting numbers): shrinkable fr tracks with name floor, breadth wraps, earnings details single column with EPS/revenue full width, calendar/heatmap/accordion grids minmax(0,1fr); Builder and published pages, content verbatim unchanged, CSS only, mobile untouched. Desktop breakpoint fix 2026-12-21 per owner screenshot (viewport 1100-1199px fell between sidebar >=1100px and desktop >=1200px, dropping to mobile layout): desktop professional layout breakpoint lowered 1200px->1024px in Builder CSS/JS and published pages, narrow-desktop 1024-1199px padding/nav/dashboard tweaks, header full width below sidebar breakpoint; content verbatim unchanged, CSS/JS breakpoint only, mobile <1024px untouched. Desktop bonds name/sparkline overlap fix 2026-12-21 per owner report (US Treasury yield names overlapped sparkline at 1100-1199px): market-row name track floor raised 118px->152px, spark/price tracks shrink further, name nowrap removed on desktop so long names wrap instead of overlapping; Builder and published pages, content verbatim unchanged, CSS only, mobile untouched. Uniform desktop sparkline width 2026-12-21 per owner report (chart widths differed across market cards): fixed spark track per width tier (64px at 1024-1199px, 84px at 1200-1439px, 118px at >=1440px) identical across global/sectors/bonds/fx/energy/metals, name track absorbs remainder and wraps; Builder and published pages, content verbatim unchanged, CSS only, mobile untouched. Desktop masthead compacted 2026-12-21 per owner screenshot (empty navy band under nav): title/meta/nav rows compressed, narrow-desktop nav single line, garland kept tight under nav; CSS-only, content verbatim, Builder synced."
+    "approved_at": "2026-12-22",
+    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-18",
-    "git_blob_sha": "e157a493b7b2a3982ec97f02d54be26f58be7e4d",
-    "archived_path": "history/index_2026-12-18.html",
+    "report_date": "2026-12-21",
+    "git_blob_sha": "b8883cd90de6cd2e9f2aaedbe3c9872501ceb4ca",
+    "archived_path": "history/index_2026-12-21.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-21-review-muse.html (MUSE self-produced Monday review version, trading date 2026-12-18) via the full release transformation (build_review_html.to_release_html): status label 週一審核版→週一正式版, top review badge and internal data-sync warning removed, sidebar/footer review wording converted to formal, zero 審核版/正式首頁尚未更新 residue verified. history/index_2026-12-21.html is identical to the homepage. Preview retains its review badge. Shadow run day 1: formal Run TAC-2026-12-21-50388768388 existed with no formal review version at production check; per owner decision the Muse self-produced version is the publication basis and the formal pipeline is cross-check only. FedWatch corrected after user CME screenshot catch: Investing.com hold 11.8%/hike 88.2% (2026-12-19 06:35 CST recheck). Core observation five points restored after Monday-template disclosure fix. NaNa-style summary first production use; Christmas seasonal accent retained. Wording note: pivot is called 多空分水嶺 throughout. Summary text updated 2026-12-19 evening (owner-approved rewrite adding negative-gamma fuel, key-level ladder 7,264.88/7,200/7,350 and VIX divergence); index, history copy and preview carry the identical new summary block; lock blob SHAs updated to match."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-22-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-21) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
