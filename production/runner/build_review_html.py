@@ -317,12 +317,14 @@ MUSE_SPARKLINE_CSS = """
   .spark svg{width:60px;height:24px}
 }
 @media(min-width:1024px){
-  body .row.spark-row{grid-template-columns:270px 320px 180px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .row.spark-row{grid-template-columns:minmax(0,270px) minmax(0,320px) minmax(88px,180px)!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
   body .row.spark-row:hover{background:#faf7f5}
-  body .row.spark-row .spark svg{width:320px!important;height:46px!important}
-  body .sector-row.spark-sector{grid-template-columns:auto 250px 320px 140px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
+  body .row.spark-row .spark{min-width:0;overflow:hidden}
+  body .row.spark-row .spark svg{width:320px!important;max-width:100%!important;height:46px!important}
+  body .sector-row.spark-sector{grid-template-columns:auto minmax(0,250px) minmax(0,320px) 96px!important;column-gap:26px!important;max-width:980px;margin:0 auto;padding:12px 18px!important;border-radius:12px}
   body .sector-row.spark-sector:hover{background:#faf7f5}
-  body .sector-row.spark-sector .spark svg{width:320px!important;height:46px!important}
+  body .sector-row.spark-sector .spark{min-width:0;overflow:hidden}
+  body .sector-row.spark-sector .spark svg{width:320px!important;max-width:100%!important;height:46px!important}
 }
 """
 
@@ -961,12 +963,12 @@ display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2p
 .tacd-breadth{font-size:12.5px;color:var(--p-mut);padding:6px 0 2px}
 .tacd-breadth .u{color:var(--p-up);font-weight:700}.tacd-breadth .d{color:var(--p-down);font-weight:700}
 .tab-panel-meta{font-size:11.5px!important;color:#8a97a8!important;padding:0 0 8px!important;text-align:left!important}
-.tacd-thead{display:grid;grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px;padding-left:10px;padding-right:10px;gap:10px;
+.tacd-thead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,118px) minmax(0,104px) 80px;padding-left:10px;padding-right:10px;gap:10px;
 font-size:11px;letter-spacing:.14em;color:#8a97a8;padding:8px 10px 7px;
 border-bottom:2px solid var(--p-navy);text-transform:uppercase}
 .tacd-thead span:nth-child(3),.tacd-thead span:nth-child(4){text-align:right}
 html body .tacd-mkt-grid .row,html body .tacd-mkt-grid .sector-row{display:grid!important;
-grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important;grid-template-areas:none!important;grid-template-rows:auto!important;
+grid-template-columns:minmax(0,1.25fr) minmax(0,118px) minmax(0,104px) 80px!important;grid-template-areas:none!important;grid-template-rows:auto!important;
 gap:10px!important;align-items:center!important;padding:7px 10px!important;
 border-bottom:1px solid #edf0f4!important;background:transparent!important;border-radius:0!important}
 .row:hover,.sector-row:hover{background:#f4f7fb!important}
@@ -983,10 +985,10 @@ padding:3px 0!important;border-radius:999px!important;border:0!important;font-si
 .pct-box.down{background:var(--p-down-bg)!important;color:var(--p-down)!important}
 .sector-row .rank{display:none!important}
 .sector-label small{display:block;font-size:11px;color:#8a97a8}
-.sector-row{grid-template-columns:minmax(118px,1.25fr) 118px 104px 80px!important}
+.sector-row{grid-template-columns:minmax(0,1.25fr) minmax(0,118px) minmax(0,104px) 80px!important}
 .sector-row .r,.sector-row .pct-box-sector{grid-column:4}
 details.sector-collapse>summary{display:none!important}
-.sector-list{display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px}
+.sector-list{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
 
 /* heatmap */
 .tacd-heat{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
@@ -1101,6 +1103,18 @@ font-family:var(--p-sans)!important;font-size:12px!important;color:var(--p-mut)!
 @media (min-width:1200px){
 html body .tacd-mkt-grid .row .pct-box,html body .tacd-mkt-grid .sector-row .pct-box{grid-column:4!important;grid-row:1!important}
 html body .tacd-mkt-grid .row .spark,html body .tacd-mkt-grid .sector-row .spark{grid-column:2!important;grid-row:1!important}
+}
+/* Sector rows carry no price column: three shrinkable tracks so the % box
+   never overflows the right column (owner screenshot 2026-12-21). */
+@media (min-width:1200px){
+html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(0,1.25fr) minmax(0,118px) 80px!important;min-width:0!important;max-width:none!important}
+html body .tacd-mkt-grid .sector-list .sector-row>*{min-width:0!important}
+html body .tacd-mkt-grid .sector-list .sector-row .sector-label{grid-column:1!important;grid-row:1!important;overflow:hidden}
+html body .tacd-mkt-grid .sector-list .sector-row .spark{grid-column:2!important;width:auto!important;max-width:118px!important}
+html body .tacd-mkt-grid .sector-list .sector-row .spark svg{width:100%!important;max-width:118px!important}
+html body .tacd-mkt-grid .sector-list .sector-row .pct-box{grid-column:3!important;grid-row:1!important}
+html body .tacd-mkt-grid .row,html body .tacd-mkt-grid .sector-row{min-width:0!important}
+html body .tacd-mkt-grid .row>*{min-width:0!important}
 }
 
 @media (min-width:1200px){
