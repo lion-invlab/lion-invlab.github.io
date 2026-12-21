@@ -2359,6 +2359,43 @@ html body .tacd-mkt-grid{gap:14px!important}
 /* sidebar is still a drawer here; fixed header spans full width */
 html body header.top{left:0!important}
 }
+
+/* Uniform sparkline width across all desktop market groups (owner
+   2026-12-21: charts looked wide in some cards, narrow in others because
+   the spark track was an fr share). Fixed spark track per width tier,
+   identical for global/sectors/bonds/fx/energy/metals; name absorbs the
+   remainder and wraps instead of overlapping. */
+@media (min-width:1024px){
+html body .tacd-mkt-grid .tacd-thead,
+html body .tacd-mkt-grid .row{grid-template-columns:minmax(0,1fr) 64px 72px 72px!important;gap:6px!important}
+html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(0,1fr) 64px 72px!important;gap:6px!important}
+html body .tacd-mkt-grid .row .spark,
+html body .tacd-mkt-grid .sector-list .sector-row .spark{width:64px!important;max-width:64px!important;min-width:64px!important}
+html body .tacd-mkt-grid .row .spark svg,
+html body .tacd-mkt-grid .sector-list .sector-row .spark svg{width:64px!important;max-width:64px!important;height:30px!important}
+html body .tacd-mkt-grid .row .pct-box,
+html body .tacd-mkt-grid .sector-list .sector-row .pct-box{max-width:72px!important}
+}
+@media (min-width:1200px){
+html body .tacd-mkt-grid .tacd-thead,
+html body .tacd-mkt-grid .row{grid-template-columns:minmax(0,1fr) 84px 80px 76px!important;gap:8px!important}
+html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(0,1fr) 84px 76px!important;gap:8px!important}
+html body .tacd-mkt-grid .row .spark,
+html body .tacd-mkt-grid .sector-list .sector-row .spark{width:84px!important;max-width:84px!important;min-width:84px!important}
+html body .tacd-mkt-grid .row .spark svg,
+html body .tacd-mkt-grid .sector-list .sector-row .spark svg{width:84px!important;max-width:84px!important}
+html body .tacd-mkt-grid .row .pct-box,
+html body .tacd-mkt-grid .sector-list .sector-row .pct-box{max-width:76px!important}
+}
+@media (min-width:1440px){
+html body .tacd-mkt-grid .tacd-thead,
+html body .tacd-mkt-grid .row{grid-template-columns:minmax(0,1fr) 118px 88px 76px!important}
+html body .tacd-mkt-grid .sector-list .sector-row{grid-template-columns:minmax(0,1fr) 118px 76px!important}
+html body .tacd-mkt-grid .row .spark,
+html body .tacd-mkt-grid .sector-list .sector-row .spark{width:118px!important;max-width:118px!important;min-width:118px!important}
+html body .tacd-mkt-grid .row .spark svg,
+html body .tacd-mkt-grid .sector-list .sector-row .spark svg{width:118px!important;max-width:118px!important}
+}
 </style><style disabled="" id="tac-desktop-dark-css">/* TAC desktop dark terminal theme (owner-approved 2026-12-17). Loaded after the light layout CSS and toggled via the style element disabled flag; same layout/content/font, dark variable set + surface overrides. >=1024px only. */
 @media (min-width:1024px){
 :root{
