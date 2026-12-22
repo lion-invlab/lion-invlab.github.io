@@ -4,14 +4,14 @@
   "report_date": "2026-12-22",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-22-review-muse.html",
-  "preview_git_blob_sha": "fd5a4deacbeffb50f4f7c07d546f3a609900a3ae",
+  "preview_git_blob_sha": "20c6b632362293af88bcae7ac497d3e8876b1b96",
   "index_path": "index.html",
-  "index_git_blob_sha": "c2218c03a19cc7c29081b030b7c5f66acf125ea9",
+  "index_git_blob_sha": "e853dabf138ae78034913782e4bb91c620d1d051",
   "commit_marker": "[publish-tac-report:2026-12-22]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-22",
-    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Desktop econ-calendar small-card field layout fix 2026-12-22 per owner screenshot report (\"小卡欄位\"): the desktop CSS set .econ-primary-grid to three columns without resetting the base grid-template-areas (\"prev actual\"/\"forecast actual\"), so prev/forecast stacked in track 1, actual stretched down track 2 and track 3 stayed empty, shredding long values in ~110-150px fields. Fixed in Builder and published pages: prev/forecast side by side, actual full width below, areas reset, econ-value overflow-wrap break-word; content verbatim unchanged, CSS only, mobile untouched."
+    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Desktop econ-calendar small-card field layout fix 2026-12-22 per owner screenshot report (\"小卡欄位\"): the desktop CSS set .econ-primary-grid to three columns without resetting the base grid-template-areas (\"prev actual\"/\"forecast actual\"), so prev/forecast stacked in track 1, actual stretched down track 2 and track 3 stayed empty, shredding long values in ~110-150px fields. Fixed in Builder and published pages: prev/forecast side by side, actual full width below, areas reset, econ-value overflow-wrap break-word; content verbatim unchanged, CSS only, mobile untouched. Desktop dark-theme earnings EPS/revenue cell fix 2026-12-22 per owner screenshot: published-tab white-card rules out-specified the generic dark override, leaving EPS/revenue cells white with pale dark-theme text (~1.2:1). Dark sheet now out-specifies them (dark panel, readable title/values/badge/note, incl. inline status badge), plus residual low-contrast sweep (detail-field label, Fed weekly-event impact/source, small muted labels); content verbatim unchanged, CSS only, light theme and mobile untouched."
   },
   "prior_homepage": {
     "report_date": "2026-12-21",
