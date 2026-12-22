@@ -4,14 +4,14 @@
   "report_date": "2026-12-22",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-22-review-muse.html",
-  "preview_git_blob_sha": "be2953723731d474c582118277a0009e2bf227ed",
+  "preview_git_blob_sha": "fd5a4deacbeffb50f4f7c07d546f3a609900a3ae",
   "index_path": "index.html",
-  "index_git_blob_sha": "a01fdf8b51884feed51f3e9f53331d7618f0035b",
+  "index_git_blob_sha": "c2218c03a19cc7c29081b030b7c5f66acf125ea9",
   "commit_marker": "[publish-tac-report:2026-12-22]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-22",
-    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Desktop econ-calendar small-card field layout fix 2026-12-22 per owner screenshot report (\"小卡欄位\"): the desktop CSS set .econ-primary-grid to three columns without resetting the base grid-template-areas (\"prev actual\"/\"forecast actual\"), so prev/forecast stacked in track 1, actual stretched down track 2 and track 3 stayed empty, shredding long values in ~110-150px fields. Fixed in Builder and published pages: prev/forecast side by side, actual full width below, areas reset, econ-value overflow-wrap break-word; content verbatim unchanged, CSS only, mobile untouched."
   },
   "prior_homepage": {
     "report_date": "2026-12-21",

@@ -2488,11 +2488,20 @@ html body .earnings-results-grid{grid-column:1/-1!important;grid-template-column
 html body .earnings-actual-card{min-width:0!important;overflow-wrap:normal!important}
 html body .earnings-actual-line strong{white-space:nowrap!important;overflow-wrap:normal!important}
 html body .earnings-actual-note,html body .earnings-detail-value{overflow-wrap:anywhere!important}
-/* calendar two-column grids: shrinkable tracks, long values wrap */
+/* calendar two-column grids: shrinkable tracks, long values wrap.
+   Econ event fields (desktop): prev/forecast side by side, actual full
+   width below. A desktop econ card is only ~390-520px wide, so three
+   equal columns leave ~110-150px per field and shred long values;
+   two columns give ~170-235px and the actual (usually longest) the
+   full card width. Grid areas MUST be reset here: the base template
+   areas "prev actual"/"forecast actual" otherwise keep mapping the
+   fields into the first two tracks and leave the last track empty
+   (owner screenshot 2026-12-22). */
 html body .tacd-econ-grid,html body main.wrap #calendar .econ-event-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 html body .tacd-econ-grid>*,html body main.wrap #calendar .econ-event-list>*{min-width:0!important}
-html body .econ-value,html body .econ-name{overflow-wrap:anywhere!important}
-html body .econ-primary-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body .econ-value{overflow-wrap:break-word!important}
+html body .econ-name{overflow-wrap:anywhere!important}
+html body .econ-primary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;grid-template-areas:"prev forecast" "actual actual"!important}
 html body .econ-primary-grid>*{min-width:0!important}
 }
 
