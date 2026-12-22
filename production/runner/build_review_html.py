@@ -1546,6 +1546,55 @@ background:#1b2a42!important;color:#f0d98c!important;border-color:#3a4f6e!import
 #tac-side-tools .tac-side-link,#tac-side-tools .tac-side-icon,#tac-side-tools .tac-side-close,
 #tac-side-tools .tac-side-open{background:transparent!important;color:#d7e0ec!important}
 }
+
+/* ---- dark earnings EPS/revenue cells + residual low-contrast sweep
+   (owner screenshot 2026-12-22): published-tab rules
+   (#earnings .calendar-status-group:nth-child(3) ..., #last-week-earnings ...)
+   set a white card background with higher specificity than the generic
+   dark .earnings-actual-card override, so EPS/revenue cells stayed white
+   while dark text rules turned the values pale (contrast ~1.2:1).
+   Out-specify them here; also cover the inline (in-line) status badge,
+   which had no dark rule, the detail-field label, Fed weekly-event
+   inline-styled impact/source text, and small muted labels measured
+   below 4.5:1 on dark panels in the 2026-12-22 contrast audit. ---- */
+@media (min-width:1024px){
+html body main#overview.wrap .earnings-actual-card,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-card{
+background:var(--p-panel3)!important;border:1px solid var(--p-line)!important;
+box-shadow:none!important;color:#dbe5f2!important}
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-card.beat{border-top:3px solid #35c98a!important}
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-card.miss{border-top:3px solid #d9b84a!important}
+html body main#overview.wrap .earnings-actual-card-title,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-card-title{color:#fff!important}
+html body main#overview.wrap .earnings-actual-line,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-line{border-bottom-color:#2b3d5c!important}
+html body main#overview.wrap .earnings-actual-line span,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-line span{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-actual-line strong,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-line strong{color:#e6edf7!important}
+html body main#overview.wrap .earnings-actual-note,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-note{color:var(--p-mut)!important}
+html body main#overview.wrap .earnings-actual-status.beat,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-status.beat{background:rgba(53,201,138,.16)!important;color:#4ade9e!important}
+html body main#overview.wrap .earnings-actual-status.miss,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-status.miss{background:rgba(217,184,74,.16)!important;color:#f0d98c!important}
+html body main#overview.wrap .earnings-actual-status.pending,
+html body main#overview.wrap .earnings-actual-status.inline,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-status.pending,
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-actual-status.inline{background:#1b2a42!important;color:#a9c6ea!important}
+html body main#overview.wrap :is(#earnings .calendar-status-group:nth-child(3),#last-week-earnings) .earnings-detail-field.wide label{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event-impact,
+html body main#overview.wrap #fed .fc-fomc-weekly-events-empty{color:#a9bcd4!important}
+html body main#overview.wrap #fed .fc-fomc-weekly-event-source{color:#8fc3ec!important}
+html body main#overview.wrap .instrument-en,
+html body main#overview.wrap .earnings-company-sub,
+html body main#overview.wrap .earnings-us-date,
+html body main#overview.wrap .earnings-tw-date,
+html body main#overview.wrap .source,
+html body main#overview.wrap .source-details>summary{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-source{color:var(--p-mut)!important}
+html body main#overview.wrap #fed .fc-source a{color:#8fc3ec!important}
+}
 """
 
 MUSE_DESKTOP_JS = r"""/* TAC desktop professional layout (owner-approved 2026-12-17).
