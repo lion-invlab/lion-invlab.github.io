@@ -201,110 +201,175 @@ def clean_company_name(value):
     return name.strip()
 
 
-def download_official_constituents():
-    """
-    Retrieve the Nasdaq-100 security list from Nasdaq's own API endpoint.
+# Announced constituent changes, applied on top of whichever list we get.
+# The Nasdaq API (api.nasdaq.com) hangs / times out from datacenter IPs
+# (GitHub Actions and other cloud runners), which froze this update for
+# three consecutive runs in Dec 2026 even though the script itself was
+# fine. When the API is unreachable we fall back to the previous output's
+# constituent list and apply these announced changes, so prices keep
+# updating instead of the whole pool freezing. Each entry:
+# (effective_date, removals, additions[(ticker, company), ...])
+ANNOUNCED_CHANGES = [
+    (date(2026, 10, 9), ["WBD"], [("MRNA", "Moderna, Inc.")]),
+    (
+        date(2026, 12, 21),
+        ["ALNY", "CRWV", "DXCM", "MCHP", "ODFL"],
+        [
+            ("ANT", "Anthropic"),
+            ("GM", "General Motors"),
+            ("HLT", "Hilton Worldwide"),
+            ("KMB", "Kimberly-Clark"),
+            ("MDLN", "Medline"),
+        ],
+    ),
+]
 
-    The public Nasdaq weighting page is dynamically rendered, so the old
-    HTML-table parser could see zero rows inside GitHub Actions. The
-    api.nasdaq.com endpoint returns the component list as JSON and is hosted
-    on Nasdaq's own domain.
+CONSTITUENT_SOURCE = "Nasdaq Global Indexes - NDX Weighting"
 
-    Nasdaq announced on 2026-10-01 that MRNA will replace WBD effective
-    before market open on 2026-10-09. We apply that announced effective-date
-    change locally so the pipeline does not wait for a stale API snapshot.
-    """
-    print("Loading Nasdaq-100 constituents from Nasdaq...")
 
-    response = requests.get(
-        CONSTITUENTS_URL,
-        headers={
-            "User-Agent": UA,
-            "Accept": "application/json, text/plain, */*",
-            "Referer": OFFICIAL_WEIGHTING_URL,
-        },
-        timeout=30,
-    )
-    response.raise_for_status()
+def apply_announced_changes(constituents):
+    """Apply effective announced additions/removals to a constituent list."""
+    today = date.today()
+    result = list(constituents)
+    for effective, removals, additions in ANNOUNCED_CHANGES:
+        if today < effective:
+            continue
+        result = [x for x in result if x["ticker"] not in removals]
+        have = {x["ticker"] for x in result}
+        for ticker, company in additions:
+            if ticker not in have:
+                result.append(
+                    {
+                        "ticker": ticker,
+                        "yahoo_ticker": yahoo_symbol(ticker),
+                        "company": company,
+                    }
+                )
+    return result
 
-    payload = response.json()
-    rows = (
-        payload.get("data", {})
-        .get("data", {})
-        .get("rows", [])
-    )
 
-    if not rows:
-        raise RuntimeError(
-            "Nasdaq API returned no constituent rows; "
-            "refusing to write potentially incorrect data."
-        )
-
-    api_date = payload.get("data", {}).get("date")
-
+def fallback_previous_constituents():
+    """Previous output's constituents, or None if unavailable/unusable."""
+    try:
+        with open(OUTPUT_FILE, encoding="utf-8") as f:
+            prev = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"  fallback list unavailable: {exc}")
+        return None
     constituents = []
     seen = set()
-
-    for row in rows:
-        symbol = str(row.get("symbol", "")).strip().upper()
-        company = clean_company_name(row.get("companyName", ""))
-
-        if not symbol or not company:
+    for stock in prev.get("stocks", []):
+        ticker = str(stock.get("ticker", "")).strip().upper()
+        company = str(stock.get("company", "")).strip()
+        if not ticker or not company or ticker in seen:
             continue
-
-        yahoo_ticker = yahoo_symbol(symbol)
-
-        if yahoo_ticker in seen:
-            continue
-
-        seen.add(yahoo_ticker)
+        seen.add(ticker)
         constituents.append(
             {
-                "ticker": symbol,
-                "yahoo_ticker": yahoo_ticker,
+                "ticker": ticker,
+                "yahoo_ticker": yahoo_symbol(ticker),
                 "company": company,
             }
         )
+    if not (95 <= len(constituents) <= 110):
+        print(f"  fallback list count implausible: {len(constituents)}")
+        return None
+    print(
+        "  using previous constituent list "
+        f"({len(constituents)} securities, prev updated "
+        f"{prev.get('meta', {}).get('updated_at')})"
+    )
+    return constituents
 
-    # Nasdaq's API may temporarily lag the live GIW page. The latest
-    # announced constituent change is effective 2026-10-09.
-    effective_date = date(2026, 10, 9)
 
-    symbols = {x["ticker"] for x in constituents}
+def download_official_constituents():
+    """
+    Retrieve the Nasdaq-100 security list from Nasdaq's own API endpoint,
+    retrying transient failures. If the API stays unreachable (it hangs
+    from datacenter IPs), fall back to the previous output's list with
+    announced changes applied, rather than freezing the whole update.
+    Only fail if neither source yields a plausible list.
+    """
+    global CONSTITUENT_SOURCE
+    print("Loading Nasdaq-100 constituents from Nasdaq...")
 
-    if date.today() >= effective_date:
-        constituents = [
-            x for x in constituents
-            if x["ticker"] != "WBD"
-        ]
+    payload = None
+    last_exc = None
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(
+                CONSTITUENTS_URL,
+                headers={
+                    "User-Agent": UA,
+                    "Accept": "application/json, text/plain, */*",
+                    "Referer": OFFICIAL_WEIGHTING_URL,
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            break
+        except Exception as exc:  # timeout, HTTP error, bad JSON
+            last_exc = exc
+            print(f"  Nasdaq API attempt {attempt}/3 failed: {exc}")
+            if attempt < 3:
+                time.sleep(5 * attempt)
 
-        if "MRNA" not in symbols:
+    constituents = []
+    if payload is not None:
+        rows = (
+            payload.get("data", {})
+            .get("data", {})
+            .get("rows", [])
+        )
+        seen = set()
+        for row in rows:
+            symbol = str(row.get("symbol", "")).strip().upper()
+            company = clean_company_name(row.get("companyName", ""))
+            if not symbol or not company:
+                continue
+            yahoo_ticker = yahoo_symbol(symbol)
+            if yahoo_ticker in seen:
+                continue
+            seen.add(yahoo_ticker)
             constituents.append(
                 {
-                    "ticker": "MRNA",
-                    "yahoo_ticker": "MRNA",
-                    "company": "Moderna, Inc.",
+                    "ticker": symbol,
+                    "yahoo_ticker": yahoo_ticker,
+                    "company": company,
                 }
             )
+        print(f"Nasdaq API snapshot date: {payload.get('data', {}).get('date')}")
 
-    # The Nasdaq-100 can have more than 100 securities because multiple
-    # share classes can be represented. Nasdaq's current fact sheet reports
-    # 101 securities. Refuse obviously broken responses.
+    if not (95 <= len(constituents) <= 110):
+        print(
+            f"Nasdaq API list unusable ({len(constituents)} rows"
+            + (f", last error: {last_exc}" if last_exc else "")
+            + "); trying previous list fallback."
+        )
+        fallback = fallback_previous_constituents()
+        if fallback is None:
+            raise RuntimeError(
+                "Nasdaq API unreachable and no usable previous "
+                "constituent list; refusing to guess."
+            ) from last_exc
+        constituents = fallback
+        CONSTITUENT_SOURCE = (
+            "Previous output constituent list + announced changes "
+            "(Nasdaq API unreachable)"
+        )
+
+    constituents = apply_announced_changes(constituents)
+
     if not (95 <= len(constituents) <= 110):
         raise RuntimeError(
             f"Unexpected Nasdaq-100 constituent count: {len(constituents)}. "
             "Refusing to write potentially incorrect data."
         )
 
-    print(
-        f"Nasdaq API snapshot date: {api_date}; "
-        f"constituent securities after announced changes: {len(constituents)}"
-    )
-
-    if date.today() < effective_date:
-        print("Scheduled change: MRNA replaces WBD effective 2026-10-09.")
-
+    print(f"Constituent securities: {len(constituents)}")
     return constituents
+
 
 def download_prices(tickers):
     print(f"Downloading {len(tickers)} tickers from Yahoo Finance...")
@@ -401,16 +466,29 @@ def main():
             fallback = fetch_sector_fallback(row["yahoo_ticker"])
             if fallback:
                 sector_map[ticker] = fallback
+    # A single constituent with no verifiable sector must not freeze the
+    # whole pool, and its sector must not be guessed: exclude just that
+    # name, log it, and record it in meta. Only fail if so many are
+    # missing that the list itself is suspect.
     missing_sector = [
         row["ticker"] for row in constituents
         if sector_map.get(row["ticker"]) not in VALID_GICS_SECTORS
     ]
     if missing_sector:
-        raise RuntimeError(
-            "Missing GICS sector mapping for: "
+        print(
+            "WARNING: excluding constituents with no verifiable GICS "
+            "sector (add to NON_SP500_SECTOR_OVERRIDES): "
             + ", ".join(missing_sector)
-            + ". Update NON_SP500_SECTOR_OVERRIDES before publishing."
         )
+        constituents = [
+            row for row in constituents
+            if row["ticker"] not in missing_sector
+        ]
+        if len(constituents) < 95:
+            raise RuntimeError(
+                "Too many constituents missing sector mapping: "
+                + ", ".join(missing_sector)
+            )
 
     tickers = [row["yahoo_ticker"] for row in constituents]
 
@@ -529,6 +607,14 @@ def main():
 
     valid_count = len(valid_records)
 
+    # Never overwrite good data with a mostly-empty file (e.g. Yahoo
+    # outage): a handful of invalid names is normal, half the pool is not.
+    if results and valid_count < len(results) * 0.5:
+        raise RuntimeError(
+            f"Only {valid_count}/{len(results)} valid price series; "
+            "refusing to overwrite previous data."
+        )
+
     data_quality = {
         "constituent_count": len(results),
         "valid_count": valid_count,
@@ -548,9 +634,8 @@ def main():
             "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
             "windows": [90, 60, 30, 20],
             "price_source": "Yahoo Finance historical daily data",
-            "constituent_source": (
-                "Nasdaq Global Indexes - NDX Weighting"
-            ),
+            "constituent_source": CONSTITUENT_SOURCE,
+            "excluded_missing_sector": missing_sector,
             "constituent_url": CONSTITUENTS_URL,
             "official_weighting_page": OFFICIAL_WEIGHTING_URL,
             "data_type": "actual",
