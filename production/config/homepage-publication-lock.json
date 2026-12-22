@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-23",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-22-review-muse.html",
-  "preview_git_blob_sha": "20c6b632362293af88bcae7ac497d3e8876b1b96",
+  "preview_path": "preview/main/2026-12-23-review-muse.html",
+  "preview_git_blob_sha": "e5887c23ed5ccc7f65adbaa611d6e881d554391f",
   "index_path": "index.html",
-  "index_git_blob_sha": "e853dabf138ae78034913782e4bb91c620d1d051",
-  "commit_marker": "[publish-tac-report:2026-12-22]",
+  "index_git_blob_sha": "a11671ab08edd7a30150a307c14211f60eccbd08",
+  "commit_marker": "[publish-tac-report:2026-12-23]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-22",
-    "evidence": "User explicitly approved at 2026-12-22 06:21 Asia/Taipei: 「核准發布 12/22 早報到首頁」, after reviewing the 12/22 MUSE review version (preview/main/2026-12-22-review-muse.html, blob be295372). Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Desktop econ-calendar small-card field layout fix 2026-12-22 per owner screenshot report (\"小卡欄位\"): the desktop CSS set .econ-primary-grid to three columns without resetting the base grid-template-areas (\"prev actual\"/\"forecast actual\"), so prev/forecast stacked in track 1, actual stretched down track 2 and track 3 stayed empty, shredding long values in ~110-150px fields. Fixed in Builder and published pages: prev/forecast side by side, actual full width below, areas reset, econ-value overflow-wrap break-word; content verbatim unchanged, CSS only, mobile untouched. Desktop dark-theme earnings EPS/revenue cell fix 2026-12-22 per owner screenshot: published-tab white-card rules out-specified the generic dark override, leaving EPS/revenue cells white with pale dark-theme text (~1.2:1). Dark sheet now out-specifies them (dark panel, readable title/values/badge/note, incl. inline status badge), plus residual low-contrast sweep (detail-field label, Fed weekly-event impact/source, small muted labels); content verbatim unchanged, CSS only, light theme and mobile untouched."
+    "approved_at": "2026-12-23",
+    "evidence": "User explicitly approved at 2026-12-23 06:05 Asia/Taipei: 「核准發布 12/23 早報到首頁」, after reviewing the 12/23 MUSE review version (preview/main/2026-12-23-review-muse.html, blob e5887c23) including the revised summary title 「晶片股被一紙法案打回原形，連四漲先喊卡」 and the replacement news item 「標普降輝達信評至AA-，展望負面」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-21",
-    "git_blob_sha": "b8883cd90de6cd2e9f2aaedbe3c9872501ceb4ca",
-    "archived_path": "history/index_2026-12-21.html",
+    "report_date": "2026-12-22",
+    "git_blob_sha": "e853dabf138ae78034913782e4bb91c620d1d051",
+    "archived_path": "history/index_2026-12-22.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-22-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-21) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-23-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-22) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
