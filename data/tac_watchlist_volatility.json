@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TAC Custom Watchlist Historical Volatility",
-    "updated_at": "2026-12-22T02:39:24.391613+00:00",
+    "updated_at": "2026-12-23T01:15:47.683456+00:00",
     "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
     "windows": [
       90,
@@ -44,7 +44,7 @@
       "max_drawdown_90d": -0.3445893205063647,
       "vol_ratio_20d_90d": 1.3399042942701642,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SKHY",
@@ -95,7 +95,7 @@
       "max_drawdown_90d": -0.7952095071447564,
       "vol_ratio_20d_90d": 0.9453041402142522,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     }
   ]
 }

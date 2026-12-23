@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "S&P 500 90D Historical Volatility",
-    "updated_at": "2026-12-22T02:39:21.527922+00:00",
+    "updated_at": "2026-12-23T01:15:44.832274+00:00",
     "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
     "windows": [
       90,
@@ -16,20 +16,20 @@
   },
   "summary": {
     "constituents": 503,
-    "valid": 502,
-    "average_vol_90d": 0.3659385178479082,
-    "median_vol_90d": 0.32162367569644346,
+    "valid": 501,
+    "average_vol_90d": 0.36623212075985745,
+    "median_vol_90d": 0.3216845583001503,
     "max_vol_90d": 1.9548108860643618,
     "min_vol_90d": 0.13366065921619918,
-    "median_return_90d": -0.027384609724104225,
-    "positive_90d": 207,
+    "median_return_90d": -0.027793002296945812,
+    "positive_90d": 206,
     "negative_90d": 295
   },
   "data_quality": {
     "constituent_count": 503,
-    "valid_count": 502,
-    "missing_count": 1,
-    "coverage": 0.9980119284294234
+    "valid_count": 501,
+    "missing_count": 2,
+    "coverage": 0.9960238568588469
   },
   "stocks": [
     {
@@ -38,15 +38,15 @@
       "company": "3M",
       "sector": "Industrials",
       "price": 185.22999572753906,
-      "vol_90d": 0.28233684392888964,
+      "vol_90d": 0.2823368636789003,
       "vol_60d": 0.3183466253044854,
       "vol_30d": 0.24310763793022233,
       "vol_20d": 0.27518189725528497,
       "return_90d": 0.022848629734386394,
       "max_drawdown_90d": -0.12039284587612609,
-      "vol_ratio_20d_90d": 0.9746581190961859,
+      "vol_ratio_20d_90d": 0.9746580509169619,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AOS",
@@ -62,7 +62,7 @@
       "max_drawdown_90d": -0.13260190297729535,
       "vol_ratio_20d_90d": 1.0108626711062083,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ABT",
@@ -78,7 +78,7 @@
       "max_drawdown_90d": -0.1712521962537622,
       "vol_ratio_20d_90d": 1.0521362952438227,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ABBV",
@@ -94,7 +94,7 @@
       "max_drawdown_90d": -0.0657719464509392,
       "vol_ratio_20d_90d": 1.0638629712522067,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ACN",
@@ -110,7 +110,7 @@
       "max_drawdown_90d": -0.19301556504648587,
       "vol_ratio_20d_90d": 0.9403584785314456,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ADBE",
@@ -126,7 +126,7 @@
       "max_drawdown_90d": -0.3233375821060829,
       "vol_ratio_20d_90d": 0.9697600356775913,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMD",
@@ -142,7 +142,7 @@
       "max_drawdown_90d": -0.377290498385494,
       "vol_ratio_20d_90d": 1.0726828252071967,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AFL",
@@ -158,7 +158,7 @@
       "max_drawdown_90d": -0.12540197023979727,
       "vol_ratio_20d_90d": 1.2629151710126698,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "A",
@@ -174,7 +174,7 @@
       "max_drawdown_90d": -0.09987426850450065,
       "vol_ratio_20d_90d": 1.048323507074841,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APD",
@@ -190,7 +190,7 @@
       "max_drawdown_90d": -0.12897441400555298,
       "vol_ratio_20d_90d": 1.27844397147182,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ABNB",
@@ -206,7 +206,7 @@
       "max_drawdown_90d": -0.21480313999446354,
       "vol_ratio_20d_90d": 0.8062346920090594,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AKAM",
@@ -222,7 +222,7 @@
       "max_drawdown_90d": -0.3787214001987942,
       "vol_ratio_20d_90d": 0.8409591519566131,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ALB",
@@ -230,15 +230,15 @@
       "company": "Albemarle Corporation",
       "sector": "Materials",
       "price": 84.23999786376953,
-      "vol_90d": 0.4285314652374664,
+      "vol_90d": 0.42853154647487857,
       "vol_60d": 0.3954085620853501,
       "vol_30d": 0.4363070545429809,
       "vol_20d": 0.42334856916424285,
       "return_90d": -0.34895988111174947,
-      "max_drawdown_90d": -0.46227826365671165,
-      "vol_ratio_20d_90d": 0.9879054480390338,
+      "max_drawdown_90d": -0.46227832141527136,
+      "vol_ratio_20d_90d": 0.9879052607602145,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ARE",
@@ -254,7 +254,7 @@
       "max_drawdown_90d": -0.32526282314612787,
       "vol_ratio_20d_90d": 1.0270857784989411,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ALGN",
@@ -270,7 +270,7 @@
       "max_drawdown_90d": -0.22855883845023017,
       "vol_ratio_20d_90d": 0.9647879614082456,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ALLE",
@@ -278,15 +278,15 @@
       "company": "Allegion",
       "sector": "Industrials",
       "price": 180.44000244140625,
-      "vol_90d": 0.2849776841659761,
+      "vol_90d": 0.284977665204411,
       "vol_60d": 0.3179599913665046,
       "vol_30d": 0.2151873731404779,
       "vol_20d": 0.21695150121036427,
       "return_90d": 0.09125378618032531,
       "max_drawdown_90d": -0.10817482738118367,
-      "vol_ratio_20d_90d": 0.761292947710277,
+      "vol_ratio_20d_90d": 0.7612929983644424,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LNT",
@@ -302,7 +302,7 @@
       "max_drawdown_90d": -0.1046741928771373,
       "vol_ratio_20d_90d": 0.8643907763271843,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ALL",
@@ -318,7 +318,7 @@
       "max_drawdown_90d": -0.15677848023952246,
       "vol_ratio_20d_90d": 0.9726648588127687,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GOOGL",
@@ -326,15 +326,15 @@
       "company": "Alphabet Inc. (Class A)",
       "sector": "Communication Services",
       "price": 290.1600036621094,
-      "vol_90d": 0.3823359661825899,
+      "vol_90d": 0.3823359361066024,
       "vol_60d": 0.43936215474376894,
       "vol_30d": 0.4333061491095201,
       "vol_20d": 0.4646008296097825,
-      "return_90d": -0.16107375917976197,
+      "return_90d": -0.16107368515788167,
       "max_drawdown_90d": -0.25973305149384085,
-      "vol_ratio_20d_90d": 1.2151638106363916,
+      "vol_ratio_20d_90d": 1.2151639062257624,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GOOG",
@@ -350,7 +350,7 @@
       "max_drawdown_90d": -0.2614861984739123,
       "vol_ratio_20d_90d": 1.223894061076622,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MO",
@@ -366,7 +366,7 @@
       "max_drawdown_90d": -0.07126641792222554,
       "vol_ratio_20d_90d": 1.066597194666712,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMZN",
@@ -382,7 +382,7 @@
       "max_drawdown_90d": -0.097886826893406,
       "vol_ratio_20d_90d": 0.9826167005063088,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMCR",
@@ -390,15 +390,15 @@
       "company": "Amcor",
       "sector": "Materials",
       "price": 40.599998474121094,
-      "vol_90d": 0.2677147843948389,
+      "vol_90d": 0.26771476740502037,
       "vol_60d": 0.2871256071984985,
       "vol_30d": 0.2520109974693583,
       "vol_20d": 0.2833870744282328,
       "return_90d": -0.09873824746798032,
       "max_drawdown_90d": -0.16991424472987493,
-      "vol_ratio_20d_90d": 1.0585409956675371,
+      "vol_ratio_20d_90d": 1.0585410628450769,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AEE",
@@ -406,15 +406,15 @@
       "company": "Ameren",
       "sector": "Utilities",
       "price": 107.18000030517578,
-      "vol_90d": 0.16639343815237492,
+      "vol_90d": 0.16639341486837372,
       "vol_60d": 0.17872369143389924,
       "vol_30d": 0.17350418441471527,
       "vol_20d": 0.18464047444432688,
       "return_90d": -0.004219431713919919,
       "max_drawdown_90d": -0.08963234444703583,
-      "vol_ratio_20d_90d": 1.1096619944546264,
+      "vol_ratio_20d_90d": 1.109662149733435,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AEP",
@@ -430,7 +430,7 @@
       "max_drawdown_90d": -0.07122030845237359,
       "vol_ratio_20d_90d": 1.1721183652722966,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AXP",
@@ -446,7 +446,7 @@
       "max_drawdown_90d": -0.15622266947752195,
       "vol_ratio_20d_90d": 1.1754354634677129,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AIG",
@@ -462,7 +462,7 @@
       "max_drawdown_90d": -0.12284708461442162,
       "vol_ratio_20d_90d": 1.0844119984567837,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMT",
@@ -478,7 +478,7 @@
       "max_drawdown_90d": -0.08830517303732233,
       "vol_ratio_20d_90d": 0.7948151210170051,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AWK",
@@ -494,7 +494,7 @@
       "max_drawdown_90d": -0.095890457227219,
       "vol_ratio_20d_90d": 0.9022961902721234,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMP",
@@ -510,7 +510,7 @@
       "max_drawdown_90d": -0.1995715968266829,
       "vol_ratio_20d_90d": 0.8684271694479532,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AME",
@@ -526,7 +526,7 @@
       "max_drawdown_90d": -0.12877673079986218,
       "vol_ratio_20d_90d": 1.1033805490840978,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AMGN",
@@ -534,15 +534,15 @@
       "company": "Amgen",
       "sector": "Health Care",
       "price": 470.1300048828125,
-      "vol_90d": 0.3262330354763927,
+      "vol_90d": 0.3262330345003002,
       "vol_60d": 0.2802838918485611,
       "vol_30d": 0.27307142647772487,
       "vol_20d": 0.30268024747688776,
       "return_90d": 0.13825563060899682,
       "max_drawdown_90d": -0.15417001080421644,
-      "vol_ratio_20d_90d": 0.9278037922642899,
+      "vol_ratio_20d_90d": 0.9278037950402881,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APH",
@@ -558,7 +558,7 @@
       "max_drawdown_90d": -0.21327015278847816,
       "vol_ratio_20d_90d": 1.226641717522463,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ADI",
@@ -566,15 +566,15 @@
       "company": "Analog Devices",
       "sector": "Information Technology",
       "price": 368.2200012207031,
-      "vol_90d": 0.6059055788254349,
+      "vol_90d": 0.6059055827908095,
       "vol_60d": 0.7099350574855097,
       "vol_30d": 0.8859323341899855,
       "vol_20d": 0.9760441680961359,
       "return_90d": -0.027976944383174107,
       "max_drawdown_90d": -0.27771876836389797,
-      "vol_ratio_20d_90d": 1.610884933570384,
+      "vol_ratio_20d_90d": 1.61088492302788,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AON",
@@ -590,7 +590,7 @@
       "max_drawdown_90d": -0.2496518486464122,
       "vol_ratio_20d_90d": 0.6992811737021221,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APA",
@@ -606,7 +606,7 @@
       "max_drawdown_90d": -0.279628938718282,
       "vol_ratio_20d_90d": 1.1330342151159427,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APO",
@@ -622,23 +622,23 @@
       "max_drawdown_90d": -0.2555515985918786,
       "vol_ratio_20d_90d": 1.193233630224078,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AAPL",
       "yahoo_ticker": "AAPL",
       "company": "Apple Inc.",
       "sector": "Information Technology",
-      "price": 342.010009765625,
-      "vol_90d": 0.21884369535450504,
-      "vol_60d": 0.22474163612818093,
-      "vol_30d": 0.21773251272144944,
-      "vol_20d": 0.2260792862808413,
-      "return_90d": 0.12124051979131911,
-      "max_drawdown_90d": -0.08916717927923401,
-      "vol_ratio_20d_90d": 1.033062825568794,
-      "valid": true,
-      "price_days": 251
+      "price": null,
+      "vol_90d": null,
+      "vol_60d": null,
+      "vol_30d": null,
+      "vol_20d": null,
+      "return_90d": null,
+      "max_drawdown_90d": null,
+      "vol_ratio_20d_90d": null,
+      "valid": false,
+      "price_days": 0
     },
     {
       "ticker": "AMAT",
@@ -646,15 +646,15 @@
       "company": "Applied Materials",
       "sector": "Information Technology",
       "price": 317.75,
-      "vol_90d": 0.7145786944835859,
+      "vol_90d": 0.7145787370435175,
       "vol_60d": 0.8035369713930413,
       "vol_30d": 0.9046482965325374,
       "vol_20d": 0.8882564156871295,
       "return_90d": -0.40403137308414305,
       "max_drawdown_90d": -0.4641751255445902,
-      "vol_ratio_20d_90d": 1.2430491176749365,
+      "vol_ratio_20d_90d": 1.2430490436395887,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APP",
@@ -670,7 +670,7 @@
       "max_drawdown_90d": -0.3163594821799398,
       "vol_ratio_20d_90d": 0.8627379700266632,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "APTV",
@@ -686,7 +686,7 @@
       "max_drawdown_90d": -0.3171463320588708,
       "vol_ratio_20d_90d": 1.1566253094246837,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ACGL",
@@ -702,7 +702,7 @@
       "max_drawdown_90d": -0.10884660259048529,
       "vol_ratio_20d_90d": 0.9108468038393044,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ADM",
@@ -718,7 +718,7 @@
       "max_drawdown_90d": -0.3042482939789206,
       "vol_ratio_20d_90d": 0.8658721241509909,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ARES",
@@ -734,7 +734,7 @@
       "max_drawdown_90d": -0.24084036929183872,
       "vol_ratio_20d_90d": 1.1739794057682436,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ANET",
@@ -750,7 +750,7 @@
       "max_drawdown_90d": -0.2656639308467248,
       "vol_ratio_20d_90d": 0.9609869191108253,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AJG",
@@ -758,15 +758,15 @@
       "company": "Arthur J. Gallagher & Co.",
       "sector": "Financials",
       "price": 280.3999938964844,
-      "vol_90d": 0.31382882900231196,
+      "vol_90d": 0.31382882456748606,
       "vol_60d": 0.30347553947544714,
       "vol_30d": 0.24407064635041353,
       "vol_20d": 0.2667675625806009,
       "return_90d": 0.11178997621451248,
       "max_drawdown_90d": -0.16646140212839833,
-      "vol_ratio_20d_90d": 0.85004160844202,
+      "vol_ratio_20d_90d": 0.850041620454258,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AIZ",
@@ -782,7 +782,7 @@
       "max_drawdown_90d": -0.09649925861352848,
       "vol_ratio_20d_90d": 0.9053471819377522,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "T",
@@ -798,7 +798,7 @@
       "max_drawdown_90d": -0.21654176274822357,
       "vol_ratio_20d_90d": 0.6696977970748555,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ATO",
@@ -814,7 +814,7 @@
       "max_drawdown_90d": -0.08246992824917732,
       "vol_ratio_20d_90d": 1.0058892605475032,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ADSK",
@@ -830,7 +830,7 @@
       "max_drawdown_90d": -0.24909452746418626,
       "vol_ratio_20d_90d": 0.919209128025886,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ADP",
@@ -838,15 +838,15 @@
       "company": "Automatic Data Processing",
       "sector": "Industrials",
       "price": 307.760009765625,
-      "vol_90d": 0.2363404892269947,
+      "vol_90d": 0.2363405680659254,
       "vol_60d": 0.23935701324660888,
       "vol_30d": 0.1992603077932366,
       "vol_20d": 0.21975309220804434,
       "return_90d": 0.1280487225127973,
       "max_drawdown_90d": -0.09792306107386384,
-      "vol_ratio_20d_90d": 0.9298156779094298,
+      "vol_ratio_20d_90d": 0.929815367739769,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AZO",
@@ -862,7 +862,7 @@
       "max_drawdown_90d": -0.1402395524941863,
       "vol_ratio_20d_90d": 1.3488416222145425,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AVY",
@@ -870,15 +870,15 @@
       "company": "Avery Dennison",
       "sector": "Materials",
       "price": 172.4600067138672,
-      "vol_90d": 0.21499004548894948,
+      "vol_90d": 0.21499001441427495,
       "vol_60d": 0.21709941959057794,
       "vol_30d": 0.21118608618105522,
       "vol_20d": 0.2293159908314173,
-      "return_90d": -0.03116616339164302,
+      "return_90d": -0.031166246439844225,
       "max_drawdown_90d": -0.10479896375029862,
-      "vol_ratio_20d_90d": 1.066635389140397,
+      "vol_ratio_20d_90d": 1.0666355433119648,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AXON",
@@ -894,7 +894,7 @@
       "max_drawdown_90d": -0.5491234159423397,
       "vol_ratio_20d_90d": 0.8310738343177706,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BKR",
@@ -910,7 +910,7 @@
       "max_drawdown_90d": -0.3246832607485468,
       "vol_ratio_20d_90d": 0.9398210057261059,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BALL",
@@ -926,7 +926,7 @@
       "max_drawdown_90d": -0.1274677588364902,
       "vol_ratio_20d_90d": 0.8278525806142201,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BAC",
@@ -942,7 +942,7 @@
       "max_drawdown_90d": -0.3062953767614237,
       "vol_ratio_20d_90d": 0.9441266639094806,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BAX",
@@ -958,7 +958,7 @@
       "max_drawdown_90d": -0.15679125162652452,
       "vol_ratio_20d_90d": 0.9203329981480968,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BDX",
@@ -974,7 +974,7 @@
       "max_drawdown_90d": -0.07572712287807004,
       "vol_ratio_20d_90d": 0.9923654894750606,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BRK.B",
@@ -990,7 +990,7 @@
       "max_drawdown_90d": -0.0652511253787934,
       "vol_ratio_20d_90d": 0.9813066327575767,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BBY",
@@ -1006,7 +1006,7 @@
       "max_drawdown_90d": -0.13514834050505597,
       "vol_ratio_20d_90d": 0.833490991567435,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BIIB",
@@ -1022,7 +1022,7 @@
       "max_drawdown_90d": -0.06137810839809765,
       "vol_ratio_20d_90d": 1.6809300308069133,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BLK",
@@ -1038,7 +1038,7 @@
       "max_drawdown_90d": -0.1303024100035497,
       "vol_ratio_20d_90d": 0.9818742898444599,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BX",
@@ -1054,7 +1054,7 @@
       "max_drawdown_90d": -0.2887088193321754,
       "vol_ratio_20d_90d": 0.972551674512387,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "XYZ",
@@ -1070,7 +1070,7 @@
       "max_drawdown_90d": -0.21341457111016304,
       "vol_ratio_20d_90d": 0.7735977878594641,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BE",
@@ -1086,7 +1086,7 @@
       "max_drawdown_90d": -0.5185949016928084,
       "vol_ratio_20d_90d": 1.1849290591047168,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BNY",
@@ -1102,7 +1102,7 @@
       "max_drawdown_90d": -0.19055654352170637,
       "vol_ratio_20d_90d": 1.3114213069937826,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BA",
@@ -1118,7 +1118,7 @@
       "max_drawdown_90d": -0.3517935021545868,
       "vol_ratio_20d_90d": 1.0376886620027372,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BKNG",
@@ -1126,15 +1126,15 @@
       "company": "Booking Holdings",
       "sector": "Consumer Discretionary",
       "price": 151.25,
-      "vol_90d": 0.371343941738392,
+      "vol_90d": 0.37134394734567033,
       "vol_60d": 0.36300623218056144,
       "vol_30d": 0.30653718290805604,
       "vol_20d": 0.3089532113669423,
       "return_90d": -0.2873509817552068,
-      "max_drawdown_90d": -0.32051653757532117,
-      "vol_ratio_20d_90d": 0.8319866749962941,
+      "max_drawdown_90d": -0.32051658632642754,
+      "vol_ratio_20d_90d": 0.8319866624333295,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BSX",
@@ -1150,7 +1150,7 @@
       "max_drawdown_90d": -0.2005382970020263,
       "vol_ratio_20d_90d": 0.7555279252054823,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BMY",
@@ -1166,7 +1166,7 @@
       "max_drawdown_90d": -0.2067312117261122,
       "vol_ratio_20d_90d": 1.3650539679678482,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "AVGO",
@@ -1182,7 +1182,7 @@
       "max_drawdown_90d": -0.30098882214440825,
       "vol_ratio_20d_90d": 1.038626097210776,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BR",
@@ -1198,7 +1198,7 @@
       "max_drawdown_90d": -0.14857608909928366,
       "vol_ratio_20d_90d": 1.0187735260427337,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BRO",
@@ -1214,7 +1214,7 @@
       "max_drawdown_90d": -0.19713217891895551,
       "vol_ratio_20d_90d": 0.9517528737264869,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BF.B",
@@ -1230,7 +1230,7 @@
       "max_drawdown_90d": -0.11653782976840155,
       "vol_ratio_20d_90d": 0.9155167298097862,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BG",
@@ -1246,7 +1246,7 @@
       "max_drawdown_90d": -0.3203652291928968,
       "vol_ratio_20d_90d": 1.3195577333798785,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BXP",
@@ -1262,7 +1262,7 @@
       "max_drawdown_90d": -0.19087721381665523,
       "vol_ratio_20d_90d": 0.836541648233809,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CHRW",
@@ -1270,15 +1270,15 @@
       "company": "C.H. Robinson",
       "sector": "Industrials",
       "price": 144.14999389648438,
-      "vol_90d": 0.43041119430058505,
+      "vol_90d": 0.4304112210338144,
       "vol_60d": 0.49556574626394073,
       "vol_30d": 0.36071322348439716,
       "vol_20d": 0.3948225886294609,
       "return_90d": -0.026437435120400754,
       "max_drawdown_90d": -0.20992900496668876,
-      "vol_ratio_20d_90d": 0.9173148697283411,
+      "vol_ratio_20d_90d": 0.9173148127530868,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CDNS",
@@ -1294,7 +1294,7 @@
       "max_drawdown_90d": -0.21685441209248146,
       "vol_ratio_20d_90d": 1.0624144231651806,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CPT",
@@ -1302,15 +1302,15 @@
       "company": "Camden Property Trust",
       "sector": "Real Estate",
       "price": 97.7300033569336,
-      "vol_90d": 0.17790639546650505,
-      "vol_60d": 0.19102054988752695,
+      "vol_90d": 0.17790639060792282,
+      "vol_60d": 0.19102056772616652,
       "vol_30d": 0.14230165705303557,
       "vol_20d": 0.14755085902701146,
-      "return_90d": -0.09586698834216867,
-      "max_drawdown_90d": -0.12335849890537776,
-      "vol_ratio_20d_90d": 0.8293735514122722,
+      "return_90d": -0.09586692452657064,
+      "max_drawdown_90d": -0.123358437030188,
+      "vol_ratio_20d_90d": 0.8293735740622714,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COF",
@@ -1318,15 +1318,15 @@
       "company": "Capital One",
       "sector": "Financials",
       "price": 170.3699951171875,
-      "vol_90d": 0.22973690253146956,
+      "vol_90d": 0.22973691820044662,
       "vol_60d": 0.2239724762359924,
       "vol_30d": 0.2196583622455532,
       "vol_20d": 0.21915708833693676,
-      "return_90d": -0.2330087850400907,
+      "return_90d": -0.23300873235256947,
       "max_drawdown_90d": -0.2752569198724627,
-      "vol_ratio_20d_90d": 0.9539481290208326,
+      "vol_ratio_20d_90d": 0.9539480639577532,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CAH",
@@ -1342,7 +1342,7 @@
       "max_drawdown_90d": -0.11419491212614852,
       "vol_ratio_20d_90d": 1.063072082391465,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CCL",
@@ -1358,7 +1358,7 @@
       "max_drawdown_90d": -0.23328637576719768,
       "vol_ratio_20d_90d": 0.9157795560676605,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CARR",
@@ -1374,7 +1374,7 @@
       "max_drawdown_90d": -0.22177943724210802,
       "vol_ratio_20d_90d": 1.3075280539305252,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CVNA",
@@ -1390,7 +1390,7 @@
       "max_drawdown_90d": -0.25287048807686785,
       "vol_ratio_20d_90d": 0.6984070489236807,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CASY",
@@ -1406,7 +1406,7 @@
       "max_drawdown_90d": -0.32778933825204926,
       "vol_ratio_20d_90d": 0.7175997305702497,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CAT",
@@ -1422,7 +1422,7 @@
       "max_drawdown_90d": -0.41965182494485687,
       "vol_ratio_20d_90d": 1.0980225352522441,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CBOE",
@@ -1430,15 +1430,15 @@
       "company": "Cboe Global Markets",
       "sector": "Financials",
       "price": 368.1300048828125,
-      "vol_90d": 0.3641891896030063,
+      "vol_90d": 0.3641892699256711,
       "vol_60d": 0.3591538889115549,
       "vol_30d": 0.2814266379458385,
       "vol_20d": 0.28936456823664863,
-      "return_90d": 0.2626554874752227,
-      "max_drawdown_90d": -0.19107011832356557,
-      "vol_ratio_20d_90d": 0.794544639153287,
+      "return_90d": 0.2626553553095885,
+      "max_drawdown_90d": -0.19107019736780395,
+      "vol_ratio_20d_90d": 0.7945444639148931,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CBRE",
@@ -1454,7 +1454,7 @@
       "max_drawdown_90d": -0.21551560082450794,
       "vol_ratio_20d_90d": 0.9359870581133625,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CDW",
@@ -1470,7 +1470,7 @@
       "max_drawdown_90d": -0.16735967894932635,
       "vol_ratio_20d_90d": 1.0319710596321936,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COR",
@@ -1486,7 +1486,7 @@
       "max_drawdown_90d": -0.10963173865331977,
       "vol_ratio_20d_90d": 0.8644627441045771,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CNC",
@@ -1502,7 +1502,7 @@
       "max_drawdown_90d": -0.22536509126014292,
       "vol_ratio_20d_90d": 0.9452705701158935,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CNP",
@@ -1518,7 +1518,7 @@
       "max_drawdown_90d": -0.09775055610844652,
       "vol_ratio_20d_90d": 1.0977459291396254,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CF",
@@ -1534,7 +1534,7 @@
       "max_drawdown_90d": -0.2394048717333339,
       "vol_ratio_20d_90d": 0.952683875581141,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CRL",
@@ -1550,7 +1550,7 @@
       "max_drawdown_90d": -0.1677213934223707,
       "vol_ratio_20d_90d": 1.0188079822927305,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SCHW",
@@ -1566,7 +1566,7 @@
       "max_drawdown_90d": -0.22525294285149766,
       "vol_ratio_20d_90d": 1.0356949201457768,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CHTR",
@@ -1582,7 +1582,7 @@
       "max_drawdown_90d": -0.357237217584744,
       "vol_ratio_20d_90d": 1.1070451099624854,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CVX",
@@ -1598,7 +1598,7 @@
       "max_drawdown_90d": -0.18049599034329877,
       "vol_ratio_20d_90d": 1.1506639144769188,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CMG",
@@ -1614,7 +1614,7 @@
       "max_drawdown_90d": -0.28556593637794103,
       "vol_ratio_20d_90d": 1.0738249278289465,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CB",
@@ -1622,15 +1622,15 @@
       "company": "Chubb Limited",
       "sector": "Financials",
       "price": 355.3699951171875,
-      "vol_90d": 0.18033803718718228,
+      "vol_90d": 0.18033801401438082,
       "vol_60d": 0.19456519081439905,
       "vol_30d": 0.17837687254212484,
       "vol_20d": 0.1851281365261319,
       "return_90d": 0.0375580458443332,
       "max_drawdown_90d": -0.08347406163385873,
-      "vol_ratio_20d_90d": 1.0265617803856748,
+      "vol_ratio_20d_90d": 1.0265619122952585,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CHD",
@@ -1646,7 +1646,7 @@
       "max_drawdown_90d": -0.08671979064777047,
       "vol_ratio_20d_90d": 0.6229507207384365,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CIEN",
@@ -1662,7 +1662,7 @@
       "max_drawdown_90d": -0.4868265931554234,
       "vol_ratio_20d_90d": 1.0673257291730156,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CI",
@@ -1670,15 +1670,15 @@
       "company": "Cigna",
       "sector": "Health Care",
       "price": 260.6300048828125,
-      "vol_90d": 0.2601635096374897,
+      "vol_90d": 0.2601634511310984,
       "vol_60d": 0.2725110660314788,
       "vol_30d": 0.2647272708312803,
       "vol_20d": 0.2296332461893985,
       "return_90d": -0.051755529199159045,
       "max_drawdown_90d": -0.2122327762468077,
-      "vol_ratio_20d_90d": 0.8826497094437576,
+      "vol_ratio_20d_90d": 0.8826499079368552,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CINF",
@@ -1694,7 +1694,7 @@
       "max_drawdown_90d": -0.10615161825972685,
       "vol_ratio_20d_90d": 1.0776826570851485,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CTAS",
@@ -1710,7 +1710,7 @@
       "max_drawdown_90d": -0.07439727792013351,
       "vol_ratio_20d_90d": 1.0599996784395567,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CSCO",
@@ -1726,7 +1726,7 @@
       "max_drawdown_90d": -0.23439479806624908,
       "vol_ratio_20d_90d": 1.1096672445756828,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "C",
@@ -1742,7 +1742,7 @@
       "max_drawdown_90d": -0.24737764538284224,
       "vol_ratio_20d_90d": 1.0147627777375052,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CFG",
@@ -1758,7 +1758,7 @@
       "max_drawdown_90d": -0.2883644303156061,
       "vol_ratio_20d_90d": 1.1360012813839002,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CLX",
@@ -1774,7 +1774,7 @@
       "max_drawdown_90d": -0.2547729400794402,
       "vol_ratio_20d_90d": 0.9122710464777039,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CME",
@@ -1790,7 +1790,7 @@
       "max_drawdown_90d": -0.08113172425696702,
       "vol_ratio_20d_90d": 0.8162897869207091,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CMS",
@@ -1806,7 +1806,7 @@
       "max_drawdown_90d": -0.12324932627345542,
       "vol_ratio_20d_90d": 0.8911045506077908,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KO",
@@ -1822,7 +1822,7 @@
       "max_drawdown_90d": -0.06336457017483588,
       "vol_ratio_20d_90d": 0.8425618362889872,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CTSH",
@@ -1838,7 +1838,7 @@
       "max_drawdown_90d": -0.2321893325538017,
       "vol_ratio_20d_90d": 0.791988967866633,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COHR",
@@ -1854,7 +1854,7 @@
       "max_drawdown_90d": -0.5166562441865021,
       "vol_ratio_20d_90d": 1.0343772249921415,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COIN",
@@ -1870,7 +1870,7 @@
       "max_drawdown_90d": -0.5694534413815734,
       "vol_ratio_20d_90d": 1.1143495672586543,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CL",
@@ -1886,7 +1886,7 @@
       "max_drawdown_90d": -0.09329602411613191,
       "vol_ratio_20d_90d": 0.6920999411090876,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CMCSA",
@@ -1902,7 +1902,7 @@
       "max_drawdown_90d": -0.22863459052713297,
       "vol_ratio_20d_90d": 1.2444088831159617,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FIX",
@@ -1918,7 +1918,7 @@
       "max_drawdown_90d": -0.4870559953134823,
       "vol_ratio_20d_90d": 0.9142119204137894,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COP",
@@ -1934,7 +1934,7 @@
       "max_drawdown_90d": -0.1959388755757575,
       "vol_ratio_20d_90d": 1.0261847288977053,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ED",
@@ -1942,15 +1942,15 @@
       "company": "Consolidated Edison",
       "sector": "Utilities",
       "price": 114.75,
-      "vol_90d": 0.17774947031266672,
+      "vol_90d": 0.17774946570536762,
       "vol_60d": 0.1924216607379882,
       "vol_30d": 0.14504361006418195,
       "vol_20d": 0.14158249919997973,
       "return_90d": 0.07536892692845187,
       "max_drawdown_90d": -0.06705566191469525,
-      "vol_ratio_20d_90d": 0.7965283888100021,
+      "vol_ratio_20d_90d": 0.7965284094561657,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "STZ",
@@ -1966,7 +1966,7 @@
       "max_drawdown_90d": -0.18975420547063426,
       "vol_ratio_20d_90d": 0.816917737040529,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CEG",
@@ -1982,7 +1982,7 @@
       "max_drawdown_90d": -0.24675489845557397,
       "vol_ratio_20d_90d": 1.0491904207506928,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COO",
@@ -1998,7 +1998,7 @@
       "max_drawdown_90d": -0.3057474504469704,
       "vol_ratio_20d_90d": 0.8766916185388746,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CPRT",
@@ -2014,7 +2014,7 @@
       "max_drawdown_90d": -0.23478010321572407,
       "vol_ratio_20d_90d": 1.1472937550559432,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GLW",
@@ -2030,7 +2030,7 @@
       "max_drawdown_90d": -0.4528041400586432,
       "vol_ratio_20d_90d": 1.101060720864942,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CPAY",
@@ -2046,7 +2046,7 @@
       "max_drawdown_90d": -0.08616307255266586,
       "vol_ratio_20d_90d": 1.15979355265251,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CSGP",
@@ -2062,7 +2062,7 @@
       "max_drawdown_90d": -0.22313116155646107,
       "vol_ratio_20d_90d": 1.0747420198595319,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "COST",
@@ -2078,7 +2078,7 @@
       "max_drawdown_90d": -0.08436802125559295,
       "vol_ratio_20d_90d": 1.0065309676777787,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CRH",
@@ -2094,7 +2094,7 @@
       "max_drawdown_90d": -0.1861062493204625,
       "vol_ratio_20d_90d": 1.2596649371415416,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CRWD",
@@ -2110,7 +2110,7 @@
       "max_drawdown_90d": -0.2506275113037395,
       "vol_ratio_20d_90d": 1.122739743694356,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CCI",
@@ -2126,7 +2126,7 @@
       "max_drawdown_90d": -0.13174462247075702,
       "vol_ratio_20d_90d": 0.5938451274198333,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CSX",
@@ -2134,15 +2134,15 @@
       "company": "CSX Corporation",
       "sector": "Industrials",
       "price": 48.099998474121094,
-      "vol_90d": 0.23650653677251054,
+      "vol_90d": 0.2365065696531816,
       "vol_60d": 0.2595400905765283,
       "vol_30d": 0.23739492478826787,
       "vol_20d": 0.2264748719126041,
       "return_90d": -0.03543164060124393,
       "max_drawdown_90d": -0.11123767229317616,
-      "vol_ratio_20d_90d": 0.9575839847946543,
+      "vol_ratio_20d_90d": 0.9575838516651431,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CMI",
@@ -2158,7 +2158,7 @@
       "max_drawdown_90d": -0.364839576211757,
       "vol_ratio_20d_90d": 1.1960448379076798,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CVS",
@@ -2174,7 +2174,7 @@
       "max_drawdown_90d": -0.2080942754114169,
       "vol_ratio_20d_90d": 0.7689216483965245,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DHR",
@@ -2190,7 +2190,7 @@
       "max_drawdown_90d": -0.08549238848066532,
       "vol_ratio_20d_90d": 0.9748637693225413,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DRI",
@@ -2206,7 +2206,7 @@
       "max_drawdown_90d": -0.14324347327815812,
       "vol_ratio_20d_90d": 1.0564014192382247,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DDOG",
@@ -2222,7 +2222,7 @@
       "max_drawdown_90d": -0.46337724245812284,
       "vol_ratio_20d_90d": 1.0916615307524438,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DVA",
@@ -2238,7 +2238,7 @@
       "max_drawdown_90d": -0.2020840206132275,
       "vol_ratio_20d_90d": 0.8097862260794398,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DECK",
@@ -2254,7 +2254,7 @@
       "max_drawdown_90d": -0.21757773191600505,
       "vol_ratio_20d_90d": 1.1507315498952915,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DE",
@@ -2270,7 +2270,7 @@
       "max_drawdown_90d": -0.1466266222208732,
       "vol_ratio_20d_90d": 1.1017826982771814,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DELL",
@@ -2286,7 +2286,7 @@
       "max_drawdown_90d": -0.5268437967759461,
       "vol_ratio_20d_90d": 1.2100144915152018,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DAL",
@@ -2302,7 +2302,7 @@
       "max_drawdown_90d": -0.18037541892850495,
       "vol_ratio_20d_90d": 1.1442259353564233,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DVN",
@@ -2318,7 +2318,7 @@
       "max_drawdown_90d": -0.237890160234695,
       "vol_ratio_20d_90d": 0.8701797105943698,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DXCM",
@@ -2334,7 +2334,7 @@
       "max_drawdown_90d": -0.22525445361998842,
       "vol_ratio_20d_90d": 1.5990372204702106,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FANG",
@@ -2350,7 +2350,7 @@
       "max_drawdown_90d": -0.22832401547654035,
       "vol_ratio_20d_90d": 1.000098945024046,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DLR",
@@ -2358,15 +2358,15 @@
       "company": "Digital Realty",
       "sector": "Real Estate",
       "price": 172.4199981689453,
-      "vol_90d": 0.3220374572660888,
+      "vol_90d": 0.3220373966127839,
       "vol_60d": 0.34541554999932383,
       "vol_30d": 0.372456284381868,
       "vol_20d": 0.33484937689196265,
-      "return_90d": -0.11464304255758917,
-      "max_drawdown_90d": -0.19069115360572653,
-      "vol_ratio_20d_90d": 1.039783942323479,
+      "return_90d": -0.11464311192719212,
+      "max_drawdown_90d": -0.19069109100886739,
+      "vol_ratio_20d_90d": 1.0397841381589101,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DG",
@@ -2382,7 +2382,7 @@
       "max_drawdown_90d": -0.10719925579759093,
       "vol_ratio_20d_90d": 0.7796104519699595,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DLTR",
@@ -2398,7 +2398,7 @@
       "max_drawdown_90d": -0.18127971419032796,
       "vol_ratio_20d_90d": 1.160448140211425,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "D",
@@ -2406,15 +2406,15 @@
       "company": "Dominion Energy",
       "sector": "Utilities",
       "price": 65.4800033569336,
-      "vol_90d": 0.19464537843989213,
+      "vol_90d": 0.19464535157437263,
       "vol_60d": 0.21464577182950184,
       "vol_30d": 0.17317836790504215,
       "vol_20d": 0.2045489776647275,
       "return_90d": -0.025673461353068916,
       "max_drawdown_90d": -0.1145996319430026,
-      "vol_ratio_20d_90d": 1.050880217676957,
+      "vol_ratio_20d_90d": 1.0508803627225116,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DPZ",
@@ -2430,7 +2430,7 @@
       "max_drawdown_90d": -0.16225864738265472,
       "vol_ratio_20d_90d": 0.6375882645627498,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DASH",
@@ -2446,7 +2446,7 @@
       "max_drawdown_90d": -0.35592786552635447,
       "vol_ratio_20d_90d": 0.8971455551101957,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DOV",
@@ -2462,7 +2462,7 @@
       "max_drawdown_90d": -0.12380167545972331,
       "vol_ratio_20d_90d": 1.290132749055492,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DOW",
@@ -2470,15 +2470,15 @@
       "company": "Dow Inc.",
       "sector": "Materials",
       "price": 26.110000610351562,
-      "vol_90d": 0.32678935106767604,
+      "vol_90d": 0.32678929739828333,
       "vol_60d": 0.33580368635689095,
       "vol_30d": 0.345467210789465,
       "vol_20d": 0.32865829373029903,
       "return_90d": -0.11980565865306314,
       "max_drawdown_90d": -0.27021657829100854,
-      "vol_ratio_20d_90d": 1.0057191051560181,
+      "vol_ratio_20d_90d": 1.0057192703276872,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DHI",
@@ -2494,7 +2494,7 @@
       "max_drawdown_90d": -0.18374544712467689,
       "vol_ratio_20d_90d": 0.933112692838457,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DTE",
@@ -2510,7 +2510,7 @@
       "max_drawdown_90d": -0.13612956710946744,
       "vol_ratio_20d_90d": 0.85858387060676,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DUK",
@@ -2526,7 +2526,7 @@
       "max_drawdown_90d": -0.0867811462366388,
       "vol_ratio_20d_90d": 0.7747126282705975,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DD",
@@ -2534,15 +2534,15 @@
       "company": "DuPont",
       "sector": "Industrials",
       "price": 150.61000061035156,
-      "vol_90d": 0.3010350658106932,
+      "vol_90d": 0.3010350740803633,
       "vol_60d": 0.3333940829986711,
       "vol_30d": 0.3480229588397076,
       "vol_20d": 0.3435111316909868,
       "return_90d": 0.05379531720643227,
       "max_drawdown_90d": -0.14647321493373977,
-      "vol_ratio_20d_90d": 1.1411000601072991,
+      "vol_ratio_20d_90d": 1.1411000287603836,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ETN",
@@ -2558,7 +2558,7 @@
       "max_drawdown_90d": -0.3252508711347105,
       "vol_ratio_20d_90d": 1.0957371375148621,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EBAY",
@@ -2574,7 +2574,7 @@
       "max_drawdown_90d": -0.20625845354229977,
       "vol_ratio_20d_90d": 1.1361728063606467,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ECHO",
@@ -2590,7 +2590,7 @@
       "max_drawdown_90d": -0.19105223527481496,
       "vol_ratio_20d_90d": 0.7760758403698723,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ECL",
@@ -2598,15 +2598,15 @@
       "company": "Ecolab",
       "sector": "Materials",
       "price": 303.3900146484375,
-      "vol_90d": 0.20098694109781762,
+      "vol_90d": 0.20098692475711835,
       "vol_60d": 0.21411504085523927,
       "vol_30d": 0.21419407151985467,
       "vol_20d": 0.22453872721767124,
       "return_90d": 0.1041577328206098,
-      "max_drawdown_90d": -0.0702827629737045,
-      "vol_ratio_20d_90d": 1.1171806784620464,
+      "max_drawdown_90d": -0.07028266480949663,
+      "vol_ratio_20d_90d": 1.117180769291405,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EIX",
@@ -2622,7 +2622,7 @@
       "max_drawdown_90d": -0.3117143209140124,
       "vol_ratio_20d_90d": 0.4279255234706779,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EW",
@@ -2638,7 +2638,7 @@
       "max_drawdown_90d": -0.08988763952329804,
       "vol_ratio_20d_90d": 0.804320141544213,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ELV",
@@ -2646,15 +2646,15 @@
       "company": "Elevance Health",
       "sector": "Health Care",
       "price": 378.8699951171875,
-      "vol_90d": 0.31203213268022023,
+      "vol_90d": 0.3120321032150912,
       "vol_60d": 0.3392787847019125,
       "vol_30d": 0.3930524100194451,
       "vol_20d": 0.3203370978574031,
       "return_90d": -0.04018956833002829,
       "max_drawdown_90d": -0.19806250355455413,
-      "vol_ratio_20d_90d": 1.0266157369942859,
+      "vol_ratio_20d_90d": 1.0266158339374043,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EME",
@@ -2670,7 +2670,7 @@
       "max_drawdown_90d": -0.30943529758102206,
       "vol_ratio_20d_90d": 1.0011552942366153,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EMR",
@@ -2686,7 +2686,7 @@
       "max_drawdown_90d": -0.11674497928005234,
       "vol_ratio_20d_90d": 1.3109881484710888,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ETR",
@@ -2702,7 +2702,7 @@
       "max_drawdown_90d": -0.10142648265969334,
       "vol_ratio_20d_90d": 1.325019891282028,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EOG",
@@ -2718,7 +2718,7 @@
       "max_drawdown_90d": -0.1890177271666832,
       "vol_ratio_20d_90d": 1.030550851982624,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EQT",
@@ -2734,7 +2734,7 @@
       "max_drawdown_90d": -0.1893915782517045,
       "vol_ratio_20d_90d": 1.1537963964971854,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EFX",
@@ -2750,7 +2750,7 @@
       "max_drawdown_90d": -0.2928295680383711,
       "vol_ratio_20d_90d": 0.7619538072135392,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EQIX",
@@ -2758,15 +2758,15 @@
       "company": "Equinix",
       "sector": "Real Estate",
       "price": 1055.02001953125,
-      "vol_90d": 0.3039730643269509,
+      "vol_90d": 0.30397302866588277,
       "vol_60d": 0.32455223283497947,
       "vol_30d": 0.3200425537400324,
       "vol_20d": 0.2857043244834491,
-      "return_90d": -0.007829022002492914,
+      "return_90d": -0.00782913590213119,
       "max_drawdown_90d": -0.1315019632208566,
-      "vol_ratio_20d_90d": 0.939900135941479,
+      "vol_ratio_20d_90d": 0.9399002462073238,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ERIE",
@@ -2782,7 +2782,7 @@
       "max_drawdown_90d": -0.18493149901664419,
       "vol_ratio_20d_90d": 0.7750619613676262,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ESS",
@@ -2798,7 +2798,7 @@
       "max_drawdown_90d": -0.10113644781987408,
       "vol_ratio_20d_90d": 0.8540608608859436,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EL",
@@ -2814,7 +2814,7 @@
       "max_drawdown_90d": -0.14794881409318783,
       "vol_ratio_20d_90d": 0.865435814069314,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EG",
@@ -2822,15 +2822,15 @@
       "company": "Everest Group",
       "sector": "Financials",
       "price": 391.1700134277344,
-      "vol_90d": 0.2140116022620619,
+      "vol_90d": 0.21401158019099625,
       "vol_60d": 0.22995712945390992,
       "vol_30d": 0.2032285150201504,
       "vol_20d": 0.204864153398996,
       "return_90d": 0.0796111201000147,
       "max_drawdown_90d": -0.11375559655265233,
-      "vol_ratio_20d_90d": 0.9572572292044959,
+      "vol_ratio_20d_90d": 0.9572573279266637,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EVRG",
@@ -2846,7 +2846,7 @@
       "max_drawdown_90d": -0.08746885377123836,
       "vol_ratio_20d_90d": 1.1224371033832503,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "P",
@@ -2862,7 +2862,7 @@
       "max_drawdown_90d": -0.4135821982804627,
       "vol_ratio_20d_90d": 0.9852382360173881,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ES",
@@ -2870,15 +2870,15 @@
       "company": "Eversource Energy",
       "sector": "Utilities",
       "price": 68.8499984741211,
-      "vol_90d": 0.1914062023562994,
+      "vol_90d": 0.191406235938578,
       "vol_60d": 0.19180465739751418,
       "vol_30d": 0.15555848028966077,
       "vol_20d": 0.15168900138298214,
       "return_90d": -0.02430293930633365,
-      "max_drawdown_90d": -0.11518798336077296,
-      "vol_ratio_20d_90d": 0.7924978371422657,
+      "max_drawdown_90d": -0.11518788788106116,
+      "vol_ratio_20d_90d": 0.7924976980982946,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EXC",
@@ -2886,15 +2886,15 @@
       "company": "Exelon",
       "sector": "Utilities",
       "price": 43.380001068115234,
-      "vol_90d": 0.17747216581000308,
+      "vol_90d": 0.17747216133371863,
       "vol_60d": 0.18366234622609884,
       "vol_30d": 0.13636838148973546,
       "vol_20d": 0.1410466959360162,
-      "return_90d": -0.03082690907200447,
-      "max_drawdown_90d": -0.11507262836559085,
-      "vol_ratio_20d_90d": 0.7947539000961819,
+      "return_90d": -0.03082682647329693,
+      "max_drawdown_90d": -0.11507255337438949,
+      "vol_ratio_20d_90d": 0.7947539201418301,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EXE",
@@ -2910,7 +2910,7 @@
       "max_drawdown_90d": -0.19260150169425838,
       "vol_ratio_20d_90d": 1.1637528867838765,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EXPE",
@@ -2926,7 +2926,7 @@
       "max_drawdown_90d": -0.3228460318287313,
       "vol_ratio_20d_90d": 0.787978441831216,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EXPD",
@@ -2942,7 +2942,7 @@
       "max_drawdown_90d": -0.09642210090587322,
       "vol_ratio_20d_90d": 0.9481810350002968,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "EXR",
@@ -2950,15 +2950,15 @@
       "company": "Extra Space Storage",
       "sector": "Real Estate",
       "price": 155.1999969482422,
-      "vol_90d": 0.18519638779235642,
+      "vol_90d": 0.18519632962386637,
       "vol_60d": 0.19142318570884503,
       "vol_30d": 0.1429238465143753,
       "vol_20d": 0.16244033735187707,
       "return_90d": 0.062096911037052616,
       "max_drawdown_90d": -0.10939585016052289,
-      "vol_ratio_20d_90d": 0.8771247608458023,
+      "vol_ratio_20d_90d": 0.8771250363427466,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "XOM",
@@ -2974,7 +2974,7 @@
       "max_drawdown_90d": -0.21198650817522835,
       "vol_ratio_20d_90d": 1.071451056374809,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FFIV",
@@ -2990,7 +2990,7 @@
       "max_drawdown_90d": -0.36646312497897193,
       "vol_ratio_20d_90d": 1.09647161192731,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FDS",
@@ -3006,7 +3006,7 @@
       "max_drawdown_90d": -0.17171100308365672,
       "vol_ratio_20d_90d": 0.9089836671968399,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FICO",
@@ -3022,7 +3022,7 @@
       "max_drawdown_90d": -0.49476839306832776,
       "vol_ratio_20d_90d": 0.54346586016058,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FAST",
@@ -3038,7 +3038,7 @@
       "max_drawdown_90d": -0.08892886938895284,
       "vol_ratio_20d_90d": 1.0824462838631217,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FRT",
@@ -3054,7 +3054,7 @@
       "max_drawdown_90d": -0.10922330915793643,
       "vol_ratio_20d_90d": 0.9789654036833659,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FDX",
@@ -3070,7 +3070,7 @@
       "max_drawdown_90d": -0.1730148538262375,
       "vol_ratio_20d_90d": 1.0321523183568286,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FDXF",
@@ -3094,15 +3094,15 @@
       "company": "Ferguson Enterprises",
       "sector": "Industrials",
       "price": 238.86000061035156,
-      "vol_90d": 0.3383837054969807,
+      "vol_90d": 0.33838370241484855,
       "vol_60d": 0.3821607447960361,
       "vol_30d": 0.46180373965552773,
       "vol_20d": 0.3666046384159744,
       "return_90d": -0.03024023748132909,
       "max_drawdown_90d": -0.1332445053976662,
-      "vol_ratio_20d_90d": 1.083399207646674,
+      "vol_ratio_20d_90d": 1.0833992175147011,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FIS",
@@ -3110,15 +3110,15 @@
       "company": "Fidelity National Information Services",
       "sector": "Financials",
       "price": 24.549999237060547,
-      "vol_90d": 0.5915295645196657,
+      "vol_90d": 0.5915295462655307,
       "vol_60d": 0.6951341006802046,
       "vol_30d": 0.4780697751675462,
       "vol_20d": 0.40609326986248306,
       "return_90d": -0.4262418142770651,
       "max_drawdown_90d": -0.4748535055038352,
-      "vol_ratio_20d_90d": 0.6865139026351781,
+      "vol_ratio_20d_90d": 0.6865139238204554,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FITB",
@@ -3134,7 +3134,7 @@
       "max_drawdown_90d": -0.2233626913879838,
       "vol_ratio_20d_90d": 1.0835500714370818,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FSLR",
@@ -3150,7 +3150,7 @@
       "max_drawdown_90d": -0.3900071030895057,
       "vol_ratio_20d_90d": 0.9169116791243241,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FE",
@@ -3166,7 +3166,7 @@
       "max_drawdown_90d": -0.09278783972529403,
       "vol_ratio_20d_90d": 0.9261412716986058,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FISV",
@@ -3182,7 +3182,7 @@
       "max_drawdown_90d": -0.26729266702970966,
       "vol_ratio_20d_90d": 0.9927699744299663,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FLEX",
@@ -3198,7 +3198,7 @@
       "max_drawdown_90d": -0.4904615548940805,
       "vol_ratio_20d_90d": 1.1332745208663828,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "F",
@@ -3214,7 +3214,7 @@
       "max_drawdown_90d": -0.2267135016488614,
       "vol_ratio_20d_90d": 1.3374494053229387,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FTNT",
@@ -3230,7 +3230,7 @@
       "max_drawdown_90d": -0.3897817903060815,
       "vol_ratio_20d_90d": 0.9937632797445524,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FTV",
@@ -3238,15 +3238,15 @@
       "company": "Fortive",
       "sector": "Industrials",
       "price": 64.37999725341797,
-      "vol_90d": 0.24890518324214808,
+      "vol_90d": 0.24890522838322737,
       "vol_60d": 0.26017612215862684,
       "vol_30d": 0.24611378976124532,
       "vol_20d": 0.2528022658034555,
       "return_90d": 0.043952339325475265,
       "max_drawdown_90d": -0.11703029589236458,
-      "vol_ratio_20d_90d": 1.015656895973581,
+      "vol_ratio_20d_90d": 1.015656711775568,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FOXA",
@@ -3262,7 +3262,7 @@
       "max_drawdown_90d": -0.1248296559057468,
       "vol_ratio_20d_90d": 0.7642750619253019,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FOX",
@@ -3278,7 +3278,7 @@
       "max_drawdown_90d": -0.11961813658008724,
       "vol_ratio_20d_90d": 0.8040287084469687,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "BEN",
@@ -3294,7 +3294,7 @@
       "max_drawdown_90d": -0.17603304473694192,
       "vol_ratio_20d_90d": 1.1166460757301886,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "FCX",
@@ -3310,7 +3310,7 @@
       "max_drawdown_90d": -0.42323491077461595,
       "vol_ratio_20d_90d": 1.0253832402354266,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GRMN",
@@ -3326,7 +3326,7 @@
       "max_drawdown_90d": -0.14149647269078514,
       "vol_ratio_20d_90d": 0.9149580474774229,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IT",
@@ -3342,7 +3342,7 @@
       "max_drawdown_90d": -0.2817733351779307,
       "vol_ratio_20d_90d": 0.6996352453598779,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GE",
@@ -3358,7 +3358,7 @@
       "max_drawdown_90d": -0.2373180942298616,
       "vol_ratio_20d_90d": 1.0746436272208184,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GEHC",
@@ -3374,7 +3374,7 @@
       "max_drawdown_90d": -0.15143008871768737,
       "vol_ratio_20d_90d": 0.8831834896902774,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GEV",
@@ -3390,7 +3390,7 @@
       "max_drawdown_90d": -0.3648464455512791,
       "vol_ratio_20d_90d": 1.1732252252460809,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GEN",
@@ -3398,15 +3398,15 @@
       "company": "Gen Digital",
       "sector": "Information Technology",
       "price": 32.2599983215332,
-      "vol_90d": 0.5024288353019928,
+      "vol_90d": 0.5024288508552072,
       "vol_60d": 0.4516125217579617,
       "vol_30d": 0.3386718838006914,
       "vol_20d": 0.3228786667237981,
-      "return_90d": 0.10030422819619322,
+      "return_90d": 0.10030415661626191,
       "max_drawdown_90d": -0.3361986486362064,
-      "vol_ratio_20d_90d": 0.6426356212810254,
+      "vol_ratio_20d_90d": 0.6426356013875627,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GNRC",
@@ -3422,7 +3422,7 @@
       "max_drawdown_90d": -0.23388459162151798,
       "vol_ratio_20d_90d": 0.9956086313078434,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GD",
@@ -3438,7 +3438,7 @@
       "max_drawdown_90d": -0.17471832222335348,
       "vol_ratio_20d_90d": 1.0133987987176125,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GIS",
@@ -3454,7 +3454,7 @@
       "max_drawdown_90d": -0.26597016829985654,
       "vol_ratio_20d_90d": 0.7397521965072833,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GM",
@@ -3470,7 +3470,7 @@
       "max_drawdown_90d": -0.14843665594716993,
       "vol_ratio_20d_90d": 1.0513715029502926,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GPC",
@@ -3478,15 +3478,15 @@
       "company": "Genuine Parts Company",
       "sector": "Consumer Discretionary",
       "price": 116.80999755859375,
-      "vol_90d": 0.2637039052967251,
+      "vol_90d": 0.26370394401071406,
       "vol_60d": 0.2873623807772902,
       "vol_30d": 0.2836533113697107,
       "vol_20d": 0.30013189344095637,
       "return_90d": -0.12266824485514838,
       "max_drawdown_90d": -0.17946179653956462,
-      "vol_ratio_20d_90d": 1.1381397370783786,
+      "vol_ratio_20d_90d": 1.1381395699897543,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GILD",
@@ -3502,7 +3502,7 @@
       "max_drawdown_90d": -0.12935425073560858,
       "vol_ratio_20d_90d": 1.0628926459720527,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GPN",
@@ -3518,7 +3518,7 @@
       "max_drawdown_90d": -0.17787184528075384,
       "vol_ratio_20d_90d": 0.688709254782517,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GL",
@@ -3534,7 +3534,7 @@
       "max_drawdown_90d": -0.23383308320076324,
       "vol_ratio_20d_90d": 1.021691726759016,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GDDY",
@@ -3550,7 +3550,7 @@
       "max_drawdown_90d": -0.18290043888071983,
       "vol_ratio_20d_90d": 0.740457016454155,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GS",
@@ -3558,15 +3558,15 @@
       "company": "Goldman Sachs",
       "sector": "Financials",
       "price": 820.7000122070312,
-      "vol_90d": 0.32340069078486355,
+      "vol_90d": 0.32340069284304035,
       "vol_60d": 0.3441209404436586,
       "vol_30d": 0.3838026570848411,
       "vol_20d": 0.3162601984745316,
       "return_90d": -0.2043149202643173,
       "max_drawdown_90d": -0.2613366866975876,
-      "vol_ratio_20d_90d": 0.9779206027884397,
+      "vol_ratio_20d_90d": 0.9779205965647874,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HAL",
@@ -3582,7 +3582,7 @@
       "max_drawdown_90d": -0.28437698703839565,
       "vol_ratio_20d_90d": 1.28663400982627,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HIG",
@@ -3598,7 +3598,7 @@
       "max_drawdown_90d": -0.12599996166578586,
       "vol_ratio_20d_90d": 0.9600277522411987,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HAS",
@@ -3606,15 +3606,15 @@
       "company": "Hasbro",
       "sector": "Consumer Discretionary",
       "price": 105.06999969482422,
-      "vol_90d": 0.3218215038236776,
+      "vol_90d": 0.3218214953959871,
       "vol_60d": 0.3723316742559372,
       "vol_30d": 0.34064125931259576,
       "vol_20d": 0.36990238014863863,
       "return_90d": 0.10122272298310131,
       "max_drawdown_90d": -0.14775713853767614,
-      "vol_ratio_20d_90d": 1.1494023107644915,
+      "vol_ratio_20d_90d": 1.149402340864429,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HCA",
@@ -3622,15 +3622,15 @@
       "company": "HCA Healthcare",
       "sector": "Health Care",
       "price": 492.42999267578125,
-      "vol_90d": 0.33987952589922693,
+      "vol_90d": 0.3398795086128801,
       "vol_60d": 0.3585786991918032,
       "vol_30d": 0.33639144878750477,
       "vol_20d": 0.29455371937196845,
-      "return_90d": 0.20013045586664635,
+      "return_90d": 0.2001303666055021,
       "max_drawdown_90d": -0.10719446589654136,
-      "vol_ratio_20d_90d": 0.8666415506867059,
+      "vol_ratio_20d_90d": 0.8666415947642865,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DOC",
@@ -3638,15 +3638,15 @@
       "company": "Healthpeak Properties",
       "sector": "Real Estate",
       "price": 20.34000015258789,
-      "vol_90d": 0.227824125613444,
+      "vol_90d": 0.2278241206155991,
       "vol_60d": 0.25660120455515756,
       "vol_30d": 0.2278966323913206,
       "vol_20d": 0.24925865079960263,
       "return_90d": 0.002719675068222349,
       "max_drawdown_90d": -0.14160482629109672,
-      "vol_ratio_20d_90d": 1.0940836495188715,
+      "vol_ratio_20d_90d": 1.0940836735201072,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HSIC",
@@ -3662,7 +3662,7 @@
       "max_drawdown_90d": -0.09200969132944425,
       "vol_ratio_20d_90d": 0.9766101194606035,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HSY",
@@ -3678,7 +3678,7 @@
       "max_drawdown_90d": -0.17021161286120523,
       "vol_ratio_20d_90d": 1.1076628014084977,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HPE",
@@ -3694,7 +3694,7 @@
       "max_drawdown_90d": -0.4528995382982127,
       "vol_ratio_20d_90d": 1.3153525400402024,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HLT",
@@ -3710,7 +3710,7 @@
       "max_drawdown_90d": -0.0957555181676546,
       "vol_ratio_20d_90d": 0.803715446909735,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HD",
@@ -3726,7 +3726,7 @@
       "max_drawdown_90d": -0.17739800748823187,
       "vol_ratio_20d_90d": 0.8196464863851939,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HONA",
@@ -3758,7 +3758,7 @@
       "max_drawdown_90d": -0.13925456516519386,
       "vol_ratio_20d_90d": 1.2186239833189654,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HRL",
@@ -3774,7 +3774,7 @@
       "max_drawdown_90d": -0.24692092878185778,
       "vol_ratio_20d_90d": 1.31279931752903,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HST",
@@ -3790,7 +3790,7 @@
       "max_drawdown_90d": -0.09345080340941303,
       "vol_ratio_20d_90d": 0.9336916675568963,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HWM",
@@ -3806,7 +3806,7 @@
       "max_drawdown_90d": -0.36473602436346597,
       "vol_ratio_20d_90d": 0.7832007226817047,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HPQ",
@@ -3822,7 +3822,7 @@
       "max_drawdown_90d": -0.22168932869859315,
       "vol_ratio_20d_90d": 1.1717266988516193,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HUBB",
@@ -3830,15 +3830,15 @@
       "company": "Hubbell Incorporated",
       "sector": "Industrials",
       "price": 440.1099853515625,
-      "vol_90d": 0.3414932349514843,
+      "vol_90d": 0.3414932083441115,
       "vol_60d": 0.37696611250354806,
       "vol_30d": 0.4040150620567197,
       "vol_20d": 0.4413222686596496,
       "return_90d": -0.12635497595488643,
       "max_drawdown_90d": -0.20821514854909795,
-      "vol_ratio_20d_90d": 1.2923309263281537,
+      "vol_ratio_20d_90d": 1.292331027019851,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HUM",
@@ -3854,7 +3854,7 @@
       "max_drawdown_90d": -0.17615176151761514,
       "vol_ratio_20d_90d": 0.7338835790795424,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HBAN",
@@ -3862,15 +3862,15 @@
       "company": "Huntington Bancshares",
       "sector": "Financials",
       "price": 13.34000015258789,
-      "vol_90d": 0.26194846100849895,
+      "vol_90d": 0.26194830787340123,
       "vol_60d": 0.2660676048751776,
       "vol_30d": 0.33010176213815356,
       "vol_20d": 0.35833514458410487,
       "return_90d": -0.23276982410205627,
-      "max_drawdown_90d": -0.28941679587144187,
-      "vol_ratio_20d_90d": 1.3679604881224274,
+      "max_drawdown_90d": -0.28941671870333663,
+      "vol_ratio_20d_90d": 1.3679612878327394,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HII",
@@ -3878,15 +3878,15 @@
       "company": "Huntington Ingalls Industries",
       "sector": "Industrials",
       "price": 317.9800109863281,
-      "vol_90d": 0.3557023167317589,
+      "vol_90d": 0.3557023232932667,
       "vol_60d": 0.40612314772694375,
       "vol_30d": 0.3302803679120528,
       "vol_20d": 0.282240422744603,
-      "return_90d": -0.014689115410493003,
+      "return_90d": -0.014689208584927393,
       "max_drawdown_90d": -0.21195944955761814,
-      "vol_ratio_20d_90d": 0.793473670168545,
+      "vol_ratio_20d_90d": 0.7934736555316328,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IBM",
@@ -3902,7 +3902,7 @@
       "max_drawdown_90d": -0.1271952774008287,
       "vol_ratio_20d_90d": 1.2944200259692382,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IEX",
@@ -3918,7 +3918,7 @@
       "max_drawdown_90d": -0.0846808082833933,
       "vol_ratio_20d_90d": 1.1719032049622211,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IDXX",
@@ -3934,7 +3934,7 @@
       "max_drawdown_90d": -0.1097666048237077,
       "vol_ratio_20d_90d": 0.5249251744152547,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ITW",
@@ -3950,7 +3950,7 @@
       "max_drawdown_90d": -0.11008425040740277,
       "vol_ratio_20d_90d": 1.0515137651400166,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ILMN",
@@ -3966,7 +3966,7 @@
       "max_drawdown_90d": -0.3434573675599051,
       "vol_ratio_20d_90d": 0.7507331838837769,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "INCY",
@@ -3982,7 +3982,7 @@
       "max_drawdown_90d": -0.16265801939225977,
       "vol_ratio_20d_90d": 1.3000023076432154,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IR",
@@ -3998,7 +3998,7 @@
       "max_drawdown_90d": -0.15234923897726493,
       "vol_ratio_20d_90d": 1.162017777544131,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PODD",
@@ -4014,7 +4014,7 @@
       "max_drawdown_90d": -0.19930916578661861,
       "vol_ratio_20d_90d": 0.9700050687320543,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "INTC",
@@ -4030,7 +4030,7 @@
       "max_drawdown_90d": -0.5974566369025054,
       "vol_ratio_20d_90d": 1.009898865857818,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IBKR",
@@ -4046,7 +4046,7 @@
       "max_drawdown_90d": -0.274320706378098,
       "vol_ratio_20d_90d": 1.0357430214129848,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ICE",
@@ -4054,15 +4054,15 @@
       "company": "Intercontinental Exchange",
       "sector": "Financials",
       "price": 177.5,
-      "vol_90d": 0.23444665276223522,
+      "vol_90d": 0.23444666043090337,
       "vol_60d": 0.2435013447988643,
       "vol_30d": 0.20742344773280036,
       "vol_20d": 0.183194588613627,
       "return_90d": 0.15060265334235545,
       "max_drawdown_90d": -0.084699627137369,
-      "vol_ratio_20d_90d": 0.7813913589946381,
+      "vol_ratio_20d_90d": 0.7813913334356004,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IFF",
@@ -4070,15 +4070,15 @@
       "company": "International Flavors & Fragrances",
       "sector": "Materials",
       "price": 79.08000183105469,
-      "vol_90d": 0.25728278982866964,
+      "vol_90d": 0.257282849519579,
       "vol_60d": 0.2817903620452182,
       "vol_30d": 0.2649048821253775,
       "vol_20d": 0.2746822184519076,
       "return_90d": -0.04999438621639696,
       "max_drawdown_90d": -0.1759483479251298,
-      "vol_ratio_20d_90d": 1.0676276428548703,
+      "vol_ratio_20d_90d": 1.0676273951599113,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IP",
@@ -4094,7 +4094,7 @@
       "max_drawdown_90d": -0.29691801206306023,
       "vol_ratio_20d_90d": 1.3885248052001549,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "INTU",
@@ -4110,7 +4110,7 @@
       "max_drawdown_90d": -0.27543794738978733,
       "vol_ratio_20d_90d": 0.527458275389637,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ISRG",
@@ -4126,7 +4126,7 @@
       "max_drawdown_90d": -0.17934036581719848,
       "vol_ratio_20d_90d": 1.0204725598114086,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IVZ",
@@ -4134,15 +4134,15 @@
       "company": "Invesco",
       "sector": "Financials",
       "price": 27.899999618530273,
-      "vol_90d": 0.3519770778937866,
+      "vol_90d": 0.351977071155668,
       "vol_60d": 0.39480077161593635,
       "vol_30d": 0.4147103113542394,
       "vol_20d": 0.3834659052471465,
-      "return_90d": -0.12545344917318668,
+      "return_90d": -0.1254535014599456,
       "max_drawdown_90d": -0.205044440533921,
-      "vol_ratio_20d_90d": 1.0894627216686594,
+      "vol_ratio_20d_90d": 1.0894627425249301,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "INVH",
@@ -4158,7 +4158,7 @@
       "max_drawdown_90d": -0.1414534583154866,
       "vol_ratio_20d_90d": 0.9625908417421302,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IQV",
@@ -4174,7 +4174,7 @@
       "max_drawdown_90d": -0.12006006509892653,
       "vol_ratio_20d_90d": 0.956482388412359,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "IRM",
@@ -4190,7 +4190,7 @@
       "max_drawdown_90d": -0.20937751825215412,
       "vol_ratio_20d_90d": 0.9111498335299449,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JBHT",
@@ -4206,7 +4206,7 @@
       "max_drawdown_90d": -0.25421091799739015,
       "vol_ratio_20d_90d": 0.8410144662792715,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JBL",
@@ -4214,15 +4214,15 @@
       "company": "Jabil",
       "sector": "Information Technology",
       "price": 311.4599914550781,
-      "vol_90d": 0.6360292862478459,
+      "vol_90d": 0.6360292927303549,
       "vol_60d": 0.7162056070468645,
       "vol_30d": 0.8005913726352932,
       "vol_20d": 0.8698387335611675,
-      "return_90d": -0.15858794365743856,
-      "max_drawdown_90d": -0.39008023898068156,
-      "vol_ratio_20d_90d": 1.3676079897085296,
+      "return_90d": -0.1585880130264049,
+      "max_drawdown_90d": -0.3900802892646096,
+      "vol_ratio_20d_90d": 1.3676079757696573,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JKHY",
@@ -4238,7 +4238,7 @@
       "max_drawdown_90d": -0.20047870237906873,
       "vol_ratio_20d_90d": 1.1855231827173254,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "J",
@@ -4254,7 +4254,7 @@
       "max_drawdown_90d": -0.11034799260294514,
       "vol_ratio_20d_90d": 1.1928714696280744,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JNJ",
@@ -4270,7 +4270,7 @@
       "max_drawdown_90d": -0.11047678038646369,
       "vol_ratio_20d_90d": 0.8901597445899802,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JCI",
@@ -4286,7 +4286,7 @@
       "max_drawdown_90d": -0.18002013827692342,
       "vol_ratio_20d_90d": 1.0148903415710806,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "JPM",
@@ -4302,7 +4302,7 @@
       "max_drawdown_90d": -0.19653453325462045,
       "vol_ratio_20d_90d": 1.09668021824366,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KDP",
@@ -4318,7 +4318,7 @@
       "max_drawdown_90d": -0.15555557550168508,
       "vol_ratio_20d_90d": 0.8086860389251204,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KEY",
@@ -4326,15 +4326,15 @@
       "company": "KeyCorp",
       "sector": "Financials",
       "price": 17.979999542236328,
-      "vol_90d": 0.2325874066530561,
+      "vol_90d": 0.23258741348077183,
       "vol_60d": 0.2349947858004213,
       "vol_30d": 0.25343052301441893,
       "vol_20d": 0.25271876723427794,
-      "return_90d": -0.20239190253351702,
-      "max_drawdown_90d": -0.24090506937454348,
-      "vol_ratio_20d_90d": 1.0865539578041352,
+      "return_90d": -0.20239183504660574,
+      "max_drawdown_90d": -0.2409051327210603,
+      "vol_ratio_20d_90d": 1.0865539259078196,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KEYS",
@@ -4350,7 +4350,7 @@
       "max_drawdown_90d": -0.32837670754473847,
       "vol_ratio_20d_90d": 1.0892367929692914,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KMB",
@@ -4366,7 +4366,7 @@
       "max_drawdown_90d": -0.1427490270681291,
       "vol_ratio_20d_90d": 0.6814753986046785,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KIM",
@@ -4374,15 +4374,15 @@
       "company": "Kimco Realty",
       "sector": "Real Estate",
       "price": 24.459999084472656,
-      "vol_90d": 0.17062582750869398,
+      "vol_90d": 0.17062583161857336,
       "vol_60d": 0.19003580640033346,
       "vol_30d": 0.13225883197142316,
       "vol_20d": 0.14563139085199464,
-      "return_90d": 0.026059286859862363,
+      "return_90d": 0.026059204764519173,
       "max_drawdown_90d": -0.09427280388889792,
-      "vol_ratio_20d_90d": 0.853513169596638,
+      "vol_ratio_20d_90d": 0.8535131490379915,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KMI",
@@ -4398,7 +4398,7 @@
       "max_drawdown_90d": -0.12210459695377052,
       "vol_ratio_20d_90d": 1.0105519648094583,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KKR",
@@ -4414,7 +4414,7 @@
       "max_drawdown_90d": -0.26090732904612546,
       "vol_ratio_20d_90d": 1.1075704442000474,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KLAC",
@@ -4430,7 +4430,7 @@
       "max_drawdown_90d": -0.3924369565525565,
       "vol_ratio_20d_90d": 1.2681016890514094,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KHC",
@@ -4446,7 +4446,7 @@
       "max_drawdown_90d": -0.15502055641353585,
       "vol_ratio_20d_90d": 1.1297963886741422,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "KR",
@@ -4462,7 +4462,7 @@
       "max_drawdown_90d": -0.07405622946292134,
       "vol_ratio_20d_90d": 1.124094608883547,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LHX",
@@ -4470,15 +4470,15 @@
       "company": "L3Harris",
       "sector": "Industrials",
       "price": 272.30999755859375,
-      "vol_90d": 0.2845264260842983,
+      "vol_90d": 0.2845264828800612,
       "vol_60d": 0.30824239773043716,
       "vol_30d": 0.28118473603709976,
       "vol_20d": 0.2227194492719414,
-      "return_90d": -0.0470490899710293,
-      "max_drawdown_90d": -0.19556783978163716,
-      "vol_ratio_20d_90d": 0.7827724557505777,
+      "return_90d": -0.047049191742837504,
+      "max_drawdown_90d": -0.19556792470298512,
+      "vol_ratio_20d_90d": 0.7827722994974291,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LH",
@@ -4494,7 +4494,7 @@
       "max_drawdown_90d": -0.10228167820859557,
       "vol_ratio_20d_90d": 0.7233896277597381,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LRCX",
@@ -4502,15 +4502,15 @@
       "company": "Lam Research",
       "sector": "Information Technology",
       "price": 191.1300048828125,
-      "vol_90d": 0.7695537866014535,
+      "vol_90d": 0.7695536950429588,
       "vol_60d": 0.8553845910246581,
       "vol_30d": 0.9075622625470292,
       "vol_20d": 0.9125030476398984,
       "return_90d": -0.4313571156900524,
       "max_drawdown_90d": -0.506336021249054,
-      "vol_ratio_20d_90d": 1.1857560361956576,
+      "vol_ratio_20d_90d": 1.1857561772722822,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LVS",
@@ -4526,7 +4526,7 @@
       "max_drawdown_90d": -0.2697245047654001,
       "vol_ratio_20d_90d": 1.3683598675034678,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LDOS",
@@ -4542,7 +4542,7 @@
       "max_drawdown_90d": -0.2213875324268545,
       "vol_ratio_20d_90d": 1.0773267380971066,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LEN",
@@ -4558,7 +4558,7 @@
       "max_drawdown_90d": -0.31793036768731786,
       "vol_ratio_20d_90d": 0.9414209417860584,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LII",
@@ -4574,7 +4574,7 @@
       "max_drawdown_90d": -0.20987874238533144,
       "vol_ratio_20d_90d": 0.942200923439883,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LLY",
@@ -4590,7 +4590,7 @@
       "max_drawdown_90d": -0.12859093196607196,
       "vol_ratio_20d_90d": 0.7904833429332857,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LIN",
@@ -4606,7 +4606,7 @@
       "max_drawdown_90d": -0.08117252368328909,
       "vol_ratio_20d_90d": 1.2568759850660438,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LYV",
@@ -4622,7 +4622,7 @@
       "max_drawdown_90d": -0.1146662413270596,
       "vol_ratio_20d_90d": 0.9759092360340736,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LMT",
@@ -4638,7 +4638,7 @@
       "max_drawdown_90d": -0.17475878621454566,
       "vol_ratio_20d_90d": 0.8312271940042955,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "L",
@@ -4654,7 +4654,7 @@
       "max_drawdown_90d": -0.10179368656067356,
       "vol_ratio_20d_90d": 1.1087552647674537,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LOW",
@@ -4670,7 +4670,7 @@
       "max_drawdown_90d": -0.18409095017631216,
       "vol_ratio_20d_90d": 0.9259216600909086,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LULU",
@@ -4686,7 +4686,7 @@
       "max_drawdown_90d": -0.26747024486392235,
       "vol_ratio_20d_90d": 0.8499846567765705,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LITE",
@@ -4702,7 +4702,7 @@
       "max_drawdown_90d": -0.593665079738278,
       "vol_ratio_20d_90d": 0.9548115632033461,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LYB",
@@ -4718,7 +4718,7 @@
       "max_drawdown_90d": -0.338249923363135,
       "vol_ratio_20d_90d": 1.1034645075267506,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MTB",
@@ -4734,7 +4734,7 @@
       "max_drawdown_90d": -0.26387667381254987,
       "vol_ratio_20d_90d": 1.0912600011414766,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MPC",
@@ -4750,7 +4750,7 @@
       "max_drawdown_90d": -0.30661782390238046,
       "vol_ratio_20d_90d": 0.8900281875875696,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MAR",
@@ -4758,15 +4758,15 @@
       "company": "Marriott International",
       "sector": "Consumer Discretionary",
       "price": 401.1199951171875,
-      "vol_90d": 0.21389453414082935,
+      "vol_90d": 0.2138945490079167,
       "vol_60d": 0.22690818417186612,
       "vol_30d": 0.20813604478839542,
       "vol_20d": 0.2004130343673987,
-      "return_90d": 0.1421019754326296,
+      "return_90d": 0.14210207467235558,
       "max_drawdown_90d": -0.08720156933782486,
-      "vol_ratio_20d_90d": 0.9369712749903448,
+      "vol_ratio_20d_90d": 0.9369712098646374,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MRSH",
@@ -4782,7 +4782,7 @@
       "max_drawdown_90d": -0.13171012262381132,
       "vol_ratio_20d_90d": 0.8996372454803234,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MLM",
@@ -4798,7 +4798,7 @@
       "max_drawdown_90d": -0.13882400202929746,
       "vol_ratio_20d_90d": 1.1215045266627803,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MRVL",
@@ -4814,7 +4814,7 @@
       "max_drawdown_90d": -0.5738590764983212,
       "vol_ratio_20d_90d": 1.025483268678197,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MAS",
@@ -4822,15 +4822,15 @@
       "company": "Masco",
       "sector": "Industrials",
       "price": 77.23999786376953,
-      "vol_90d": 0.30393502918845694,
+      "vol_90d": 0.3039351004826439,
       "vol_60d": 0.3248697158144503,
       "vol_30d": 0.280887687017712,
       "vol_20d": 0.28335278832407285,
       "return_90d": 0.044194033180489534,
       "max_drawdown_90d": -0.12316617529247531,
-      "vol_ratio_20d_90d": 0.9322807873796543,
+      "vol_ratio_20d_90d": 0.93228056869415,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MA",
@@ -4846,7 +4846,7 @@
       "max_drawdown_90d": -0.0831194214341252,
       "vol_ratio_20d_90d": 0.8876632408259764,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MKC",
@@ -4862,7 +4862,7 @@
       "max_drawdown_90d": -0.21848442997130435,
       "vol_ratio_20d_90d": 0.8210551474953157,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MCD",
@@ -4870,15 +4870,15 @@
       "company": "McDonald's",
       "sector": "Consumer Discretionary",
       "price": 281.5400085449219,
-      "vol_90d": 0.2300204510851313,
+      "vol_90d": 0.2300203502706066,
       "vol_60d": 0.22638137046115192,
       "vol_30d": 0.18401608844489462,
       "vol_20d": 0.18463228475055876,
       "return_90d": 0.04874338972442116,
-      "max_drawdown_90d": -0.1477437597711838,
-      "vol_ratio_20d_90d": 0.8026776918293486,
+      "max_drawdown_90d": -0.14774366309373954,
+      "vol_ratio_20d_90d": 0.8026780436311343,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MCK",
@@ -4886,15 +4886,15 @@
       "company": "McKesson",
       "sector": "Health Care",
       "price": 1059.0400390625,
-      "vol_90d": 0.26303127635243695,
+      "vol_90d": 0.2630312597178805,
       "vol_60d": 0.2692481450622793,
       "vol_30d": 0.22109071992829518,
       "vol_20d": 0.22754559981021544,
       "return_90d": 0.23859522085445328,
       "max_drawdown_90d": -0.07674255750306491,
-      "vol_ratio_20d_90d": 0.8650895169794406,
+      "vol_ratio_20d_90d": 0.8650895716892132,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MDT",
@@ -4910,7 +4910,7 @@
       "max_drawdown_90d": -0.1438643159854498,
       "vol_ratio_20d_90d": 0.9969507011757562,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MRK",
@@ -4918,15 +4918,15 @@
       "company": "Merck & Co.",
       "sector": "Health Care",
       "price": 136.0800018310547,
-      "vol_90d": 0.34137631869787677,
+      "vol_90d": 0.3413763115269397,
       "vol_60d": 0.29925834293780734,
       "vol_30d": 0.2672585871763843,
       "vol_20d": 0.2449925444276114,
       "return_90d": 0.016270211986696426,
       "max_drawdown_90d": -0.1460917094053802,
-      "vol_ratio_20d_90d": 0.7176612172809607,
+      "vol_ratio_20d_90d": 0.7176612323561232,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "META",
@@ -4942,7 +4942,7 @@
       "max_drawdown_90d": -0.2787458964059303,
       "vol_ratio_20d_90d": 0.9560360481780626,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MET",
@@ -4958,7 +4958,7 @@
       "max_drawdown_90d": -0.1717296353951161,
       "vol_ratio_20d_90d": 1.4157426025016895,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MTD",
@@ -4974,7 +4974,7 @@
       "max_drawdown_90d": -0.10496523014753445,
       "vol_ratio_20d_90d": 1.1140725440725718,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MGM",
@@ -4990,7 +4990,7 @@
       "max_drawdown_90d": -0.3816326212853195,
       "vol_ratio_20d_90d": 0.8947944737459873,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MCHP",
@@ -4998,15 +4998,15 @@
       "company": "Microchip Technology",
       "sector": "Information Technology",
       "price": 64.93000030517578,
-      "vol_90d": 0.6064796930500183,
+      "vol_90d": 0.6064797039484424,
       "vol_60d": 0.702542505776582,
       "vol_30d": 0.7433792112394846,
       "vol_20d": 0.8354053774579886,
       "return_90d": -0.15225663165425363,
       "max_drawdown_90d": -0.3196711593080105,
-      "vol_ratio_20d_90d": 1.3774663637238884,
+      "vol_ratio_20d_90d": 1.3774663389708544,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MU",
@@ -5022,7 +5022,7 @@
       "max_drawdown_90d": -0.458165654325284,
       "vol_ratio_20d_90d": 1.3214172609721486,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MSFT",
@@ -5038,7 +5038,7 @@
       "max_drawdown_90d": -0.23876260222892898,
       "vol_ratio_20d_90d": 1.287846288249399,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MAA",
@@ -5054,7 +5054,7 @@
       "max_drawdown_90d": -0.14895683010568128,
       "vol_ratio_20d_90d": 0.8865319830806391,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MRNA",
@@ -5070,7 +5070,7 @@
       "max_drawdown_90d": -0.275092936802974,
       "vol_ratio_20d_90d": 0.3533229692567473,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MDLZ",
@@ -5086,7 +5086,7 @@
       "max_drawdown_90d": -0.09936933285542182,
       "vol_ratio_20d_90d": 0.756573065845518,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MPWR",
@@ -5102,7 +5102,7 @@
       "max_drawdown_90d": -0.2354634178812809,
       "vol_ratio_20d_90d": 1.3458133380793238,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MNST",
@@ -5118,7 +5118,7 @@
       "max_drawdown_90d": -0.14922321157596907,
       "vol_ratio_20d_90d": 1.0028623050316727,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MCO",
@@ -5134,7 +5134,7 @@
       "max_drawdown_90d": -0.1429070752672411,
       "vol_ratio_20d_90d": 1.0431410551232247,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MS",
@@ -5150,7 +5150,7 @@
       "max_drawdown_90d": -0.27097905403880695,
       "vol_ratio_20d_90d": 1.0292399953341251,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MOS",
@@ -5166,7 +5166,7 @@
       "max_drawdown_90d": -0.34352856874070004,
       "vol_ratio_20d_90d": 0.8541882096734943,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MSI",
@@ -5182,7 +5182,7 @@
       "max_drawdown_90d": -0.09346022718120317,
       "vol_ratio_20d_90d": 1.0247295378368952,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "MSCI",
@@ -5198,7 +5198,7 @@
       "max_drawdown_90d": -0.09178859942309836,
       "vol_ratio_20d_90d": 0.8103664035275822,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NDAQ",
@@ -5214,7 +5214,7 @@
       "max_drawdown_90d": -0.10465403438757359,
       "vol_ratio_20d_90d": 0.9522202480454918,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NTAP",
@@ -5230,7 +5230,7 @@
       "max_drawdown_90d": -0.34087298802544197,
       "vol_ratio_20d_90d": 1.2061405047974234,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NFLX",
@@ -5246,7 +5246,7 @@
       "max_drawdown_90d": -0.31427538691763157,
       "vol_ratio_20d_90d": 0.8992146118158147,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NEM",
@@ -5254,15 +5254,15 @@
       "company": "Newmont",
       "sector": "Materials",
       "price": 106.69000244140625,
-      "vol_90d": 0.46569621277145373,
+      "vol_90d": 0.46569617666856966,
       "vol_60d": 0.4873433690338989,
       "vol_30d": 0.5257620611241253,
       "vol_20d": 0.4646675433772097,
       "return_90d": -0.0612868332596499,
       "max_drawdown_90d": -0.2979348360373528,
-      "vol_ratio_20d_90d": 0.9977911149671538,
+      "vol_ratio_20d_90d": 0.9977911923204558,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NWSA",
@@ -5278,7 +5278,7 @@
       "max_drawdown_90d": -0.1941556188432666,
       "vol_ratio_20d_90d": 0.6198311677249008,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NWS",
@@ -5294,7 +5294,7 @@
       "max_drawdown_90d": -0.20855477998148664,
       "vol_ratio_20d_90d": 0.6497491627658515,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NEE",
@@ -5310,7 +5310,7 @@
       "max_drawdown_90d": -0.11786512326195664,
       "vol_ratio_20d_90d": 1.0704066048906198,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NKE",
@@ -5318,15 +5318,15 @@
       "company": "Nike, Inc.",
       "sector": "Consumer Discretionary",
       "price": 32.38999938964844,
-      "vol_90d": 0.37279622725207306,
+      "vol_90d": 0.3727962454725981,
       "vol_60d": 0.4135128056756403,
       "vol_30d": 0.47820696637933163,
       "vol_20d": 0.45331763100432954,
-      "return_90d": -0.1969962132062929,
-      "max_drawdown_90d": -0.21286289869927266,
-      "vol_ratio_20d_90d": 1.2159930757502286,
+      "return_90d": -0.19699613726388454,
+      "max_drawdown_90d": -0.21286282425742298,
+      "vol_ratio_20d_90d": 1.215993016318213,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NI",
@@ -5342,7 +5342,7 @@
       "max_drawdown_90d": -0.09446250914636845,
       "vol_ratio_20d_90d": 1.08878688882284,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NDSN",
@@ -5350,15 +5350,15 @@
       "company": "Nordson Corporation",
       "sector": "Industrials",
       "price": 328.1199951171875,
-      "vol_90d": 0.2932215328784405,
+      "vol_90d": 0.2932215448716294,
       "vol_60d": 0.2968359973950953,
       "vol_30d": 0.3260916503024588,
       "vol_20d": 0.33511718985244454,
       "return_90d": 0.06473840972673961,
       "max_drawdown_90d": -0.08136229959554186,
-      "vol_ratio_20d_90d": 1.142880560519314,
+      "vol_ratio_20d_90d": 1.142880513773832,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NSC",
@@ -5374,7 +5374,7 @@
       "max_drawdown_90d": -0.12459631996599707,
       "vol_ratio_20d_90d": 1.0205366688551551,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NTRS",
@@ -5382,15 +5382,15 @@
       "company": "Northern Trust",
       "sector": "Financials",
       "price": 153.9600067138672,
-      "vol_90d": 0.2501945604002053,
+      "vol_90d": 0.2501945888824504,
       "vol_60d": 0.2666141054719273,
       "vol_30d": 0.3035967572042855,
       "vol_20d": 0.32352253546421783,
       "return_90d": -0.18369733240122565,
       "max_drawdown_90d": -0.21033524993641728,
-      "vol_ratio_20d_90d": 1.2930838102423923,
+      "vol_ratio_20d_90d": 1.2930836630372502,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NOC",
@@ -5398,15 +5398,15 @@
       "company": "Northrop Grumman",
       "sector": "Industrials",
       "price": 566.8300170898438,
-      "vol_90d": 0.2775666745468821,
+      "vol_90d": 0.27756670014092344,
       "vol_60d": 0.28904931842362536,
       "vol_30d": 0.24295514387847503,
       "vol_20d": 0.25564974624091735,
       "return_90d": -0.004899669655093364,
       "max_drawdown_90d": -0.19269907413359888,
-      "vol_ratio_20d_90d": 0.9210390500165649,
+      "vol_ratio_20d_90d": 0.9210389650888287,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NCLH",
@@ -5422,7 +5422,7 @@
       "max_drawdown_90d": -0.2777493382817081,
       "vol_ratio_20d_90d": 1.1000529981457186,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NRG",
@@ -5438,7 +5438,7 @@
       "max_drawdown_90d": -0.3587588241760711,
       "vol_ratio_20d_90d": 0.9996045114818283,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NUE",
@@ -5454,7 +5454,7 @@
       "max_drawdown_90d": -0.14073114451351065,
       "vol_ratio_20d_90d": 1.173462636921297,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NVDA",
@@ -5462,15 +5462,15 @@
       "company": "Nvidia",
       "sector": "Information Technology",
       "price": 141.44000244140625,
-      "vol_90d": 0.7210885980189107,
+      "vol_90d": 0.7210885762114727,
       "vol_60d": 0.8398587521127947,
       "vol_30d": 1.1216562745234475,
       "vol_20d": 1.2175856330672274,
       "return_90d": -0.3705078693884636,
       "max_drawdown_90d": -0.5008755054838393,
-      "vol_ratio_20d_90d": 1.6885381857546664,
+      "vol_ratio_20d_90d": 1.6885382368200876,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NVR",
@@ -5486,7 +5486,7 @@
       "max_drawdown_90d": -0.24853661498296187,
       "vol_ratio_20d_90d": 1.179101985533544,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NXPI",
@@ -5494,15 +5494,15 @@
       "company": "NXP Semiconductors",
       "sector": "Information Technology",
       "price": 272.3500061035156,
-      "vol_90d": 0.49418166102519706,
+      "vol_90d": 0.49418158390445,
       "vol_60d": 0.5582918647818217,
       "vol_30d": 0.6688721284692325,
       "vol_20d": 0.7438615364096578,
       "return_90d": 0.18437074118748886,
       "max_drawdown_90d": -0.15797347485999857,
-      "vol_ratio_20d_90d": 1.5052390549388077,
+      "vol_ratio_20d_90d": 1.5052392898426652,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ORLY",
@@ -5518,7 +5518,7 @@
       "max_drawdown_90d": -0.11231771988973394,
       "vol_ratio_20d_90d": 1.1802816149633053,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "OXY",
@@ -5526,15 +5526,15 @@
       "company": "Occidental Petroleum",
       "sector": "Energy",
       "price": 50.97999954223633,
-      "vol_90d": 0.3115069340043519,
+      "vol_90d": 0.311506912708068,
       "vol_60d": 0.31801090970490986,
       "vol_30d": 0.3096385566960714,
       "vol_20d": 0.3025834807259541,
-      "return_90d": -0.10781813513502325,
+      "return_90d": -0.10781819469671217,
       "max_drawdown_90d": -0.25046659143202255,
-      "vol_ratio_20d_90d": 0.971353917668256,
+      "vol_ratio_20d_90d": 0.9713539840752214,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "OKTA",
@@ -5550,7 +5550,7 @@
       "max_drawdown_90d": -0.27329514111470865,
       "vol_ratio_20d_90d": 0.9605562249968681,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ODFL",
@@ -5558,15 +5558,15 @@
       "company": "Old Dominion",
       "sector": "Industrials",
       "price": 169.4600067138672,
-      "vol_90d": 0.32835851975931346,
+      "vol_90d": 0.3283585406854537,
       "vol_60d": 0.3502529225840186,
       "vol_30d": 0.33117615239953957,
       "vol_20d": 0.3420314492105166,
-      "return_90d": -0.21201239780161318,
-      "max_drawdown_90d": -0.24474837816856776,
-      "vol_ratio_20d_90d": 1.041640245732699,
+      "return_90d": -0.21201234189133544,
+      "max_drawdown_90d": -0.24474832458101403,
+      "vol_ratio_20d_90d": 1.0416401793494405,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "OMC",
@@ -5574,15 +5574,15 @@
       "company": "Omnicom Group",
       "sector": "Communication Services",
       "price": 87.5,
-      "vol_90d": 0.2886166815758575,
+      "vol_90d": 0.2886168161682053,
       "vol_60d": 0.28504859918800396,
       "vol_30d": 0.2700356737100736,
       "vol_20d": 0.28315663786341105,
-      "return_90d": 0.009876871945837529,
+      "return_90d": 0.00987678302186934,
       "max_drawdown_90d": -0.16362583103858586,
-      "vol_ratio_20d_90d": 0.9810820231088708,
+      "vol_ratio_20d_90d": 0.9810815655952214,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ON",
@@ -5598,7 +5598,7 @@
       "max_drawdown_90d": -0.29776384747079954,
       "vol_ratio_20d_90d": 1.2572284048996465,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "OKE",
@@ -5614,7 +5614,7 @@
       "max_drawdown_90d": -0.13268140027158337,
       "vol_ratio_20d_90d": 1.1575064538534723,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ORCL",
@@ -5630,7 +5630,7 @@
       "max_drawdown_90d": -0.4145298041852814,
       "vol_ratio_20d_90d": 1.1815643438224381,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "OTIS",
@@ -5646,7 +5646,7 @@
       "max_drawdown_90d": -0.14075474769064467,
       "vol_ratio_20d_90d": 1.0743340261704408,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PCAR",
@@ -5662,7 +5662,7 @@
       "max_drawdown_90d": -0.22223916061264548,
       "vol_ratio_20d_90d": 1.2970911068229514,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PKG",
@@ -5678,7 +5678,7 @@
       "max_drawdown_90d": -0.12138752588612778,
       "vol_ratio_20d_90d": 0.9706864954523294,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PLTR",
@@ -5694,7 +5694,7 @@
       "max_drawdown_90d": -0.31360916814893336,
       "vol_ratio_20d_90d": 1.0768915707313793,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PANW",
@@ -5710,7 +5710,7 @@
       "max_drawdown_90d": -0.26343738932735816,
       "vol_ratio_20d_90d": 0.9755767166201869,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PH",
@@ -5726,7 +5726,7 @@
       "max_drawdown_90d": -0.1732284339583655,
       "vol_ratio_20d_90d": 1.0687930705812965,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PAYX",
@@ -5742,7 +5742,7 @@
       "max_drawdown_90d": -0.22648024871382522,
       "vol_ratio_20d_90d": 0.7956291073203521,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PYPL",
@@ -5758,7 +5758,7 @@
       "max_drawdown_90d": -0.1605319139575636,
       "vol_ratio_20d_90d": 0.8252613548589703,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PNR",
@@ -5774,7 +5774,7 @@
       "max_drawdown_90d": -0.220726742496273,
       "vol_ratio_20d_90d": 0.7986183236043801,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PEP",
@@ -5790,7 +5790,7 @@
       "max_drawdown_90d": -0.13560662062385032,
       "vol_ratio_20d_90d": 0.9606603366589611,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PFE",
@@ -5806,7 +5806,7 @@
       "max_drawdown_90d": -0.15971661010659743,
       "vol_ratio_20d_90d": 1.3393667666043152,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PCG",
@@ -5822,7 +5822,7 @@
       "max_drawdown_90d": -0.3491286052457786,
       "vol_ratio_20d_90d": 0.6231093065097463,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PM",
@@ -5838,7 +5838,7 @@
       "max_drawdown_90d": -0.1617285041952281,
       "vol_ratio_20d_90d": 0.9966950528037934,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PSX",
@@ -5854,7 +5854,7 @@
       "max_drawdown_90d": -0.22254530465435773,
       "vol_ratio_20d_90d": 0.8258739468896007,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PNW",
@@ -5870,7 +5870,7 @@
       "max_drawdown_90d": -0.1026781712078213,
       "vol_ratio_20d_90d": 0.9715431742347269,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PNC",
@@ -5886,7 +5886,7 @@
       "max_drawdown_90d": -0.2522042927791003,
       "vol_ratio_20d_90d": 1.165015224337273,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PPG",
@@ -5902,7 +5902,7 @@
       "max_drawdown_90d": -0.10526868352048957,
       "vol_ratio_20d_90d": 1.0422103293760592,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PPL",
@@ -5918,7 +5918,7 @@
       "max_drawdown_90d": -0.10505520627685272,
       "vol_ratio_20d_90d": 1.0442776418080417,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PFG",
@@ -5934,7 +5934,7 @@
       "max_drawdown_90d": -0.23771236906436644,
       "vol_ratio_20d_90d": 1.5787407051116953,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PG",
@@ -5950,7 +5950,7 @@
       "max_drawdown_90d": -0.037938964655199414,
       "vol_ratio_20d_90d": 0.6608178144969932,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PGR",
@@ -5966,7 +5966,7 @@
       "max_drawdown_90d": -0.09713287839396134,
       "vol_ratio_20d_90d": 0.8890391637700557,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PLD",
@@ -5974,15 +5974,15 @@
       "company": "Prologis",
       "sector": "Real Estate",
       "price": 128.75999450683594,
-      "vol_90d": 0.18440768658700948,
+      "vol_90d": 0.1844075884494813,
       "vol_60d": 0.2034806572313356,
       "vol_30d": 0.1856175709137667,
       "vol_20d": 0.17391916935218227,
       "return_90d": -0.07313157270676973,
       "max_drawdown_90d": -0.13872362579545372,
-      "vol_ratio_20d_90d": 0.9431232101603401,
+      "vol_ratio_20d_90d": 0.9431237120690814,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PRU",
@@ -5998,7 +5998,7 @@
       "max_drawdown_90d": -0.17320545856730285,
       "vol_ratio_20d_90d": 1.2903194733973709,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PTC",
@@ -6014,7 +6014,7 @@
       "max_drawdown_90d": -0.19018556972594758,
       "vol_ratio_20d_90d": 0.07053792802682401,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PEG",
@@ -6030,7 +6030,7 @@
       "max_drawdown_90d": -0.11669961419116215,
       "vol_ratio_20d_90d": 0.9035824504208433,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PSA",
@@ -6038,15 +6038,15 @@
       "company": "Public Storage",
       "sector": "Real Estate",
       "price": 320.5899963378906,
-      "vol_90d": 0.19933938636596157,
+      "vol_90d": 0.19933940632262107,
       "vol_60d": 0.20027976917640453,
       "vol_30d": 0.15752194908867612,
       "vol_20d": 0.18171080084781877,
       "return_90d": -0.005536852934923009,
       "max_drawdown_90d": -0.13437023539931814,
-      "vol_ratio_20d_90d": 0.9115649654615723,
+      "vol_ratio_20d_90d": 0.9115648742011839,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PHM",
@@ -6062,7 +6062,7 @@
       "max_drawdown_90d": -0.17442928455273943,
       "vol_ratio_20d_90d": 1.0540717599798402,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "Q",
@@ -6078,7 +6078,7 @@
       "max_drawdown_90d": -0.27868362596793705,
       "vol_ratio_20d_90d": 1.2380956262597056,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "QCOM",
@@ -6094,7 +6094,7 @@
       "max_drawdown_90d": -0.27320594143694243,
       "vol_ratio_20d_90d": 1.2398264890687345,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "PWR",
@@ -6110,7 +6110,7 @@
       "max_drawdown_90d": -0.2951126750409747,
       "vol_ratio_20d_90d": 1.1305658686525952,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DGX",
@@ -6126,7 +6126,7 @@
       "max_drawdown_90d": -0.07898964809053466,
       "vol_ratio_20d_90d": 0.9235072640441913,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RL",
@@ -6142,7 +6142,7 @@
       "max_drawdown_90d": -0.14357709933599627,
       "vol_ratio_20d_90d": 1.099338586404483,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RJF",
@@ -6158,7 +6158,7 @@
       "max_drawdown_90d": -0.18373731644314506,
       "vol_ratio_20d_90d": 0.9277428155453417,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RDDT",
@@ -6174,7 +6174,7 @@
       "max_drawdown_90d": -0.5208602190705993,
       "vol_ratio_20d_90d": 0.4524541228672463,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "O",
@@ -6182,15 +6182,15 @@
       "company": "Realty Income",
       "sector": "Real Estate",
       "price": 58.22999954223633,
-      "vol_90d": 0.15863517728959586,
-      "vol_60d": 0.16788754422610333,
+      "vol_90d": 0.158635343564475,
+      "vol_60d": 0.1678876756906962,
       "vol_30d": 0.13758275747918236,
       "vol_20d": 0.15297043593699852,
-      "return_90d": -0.05758351137177109,
-      "max_drawdown_90d": -0.147539564531752,
-      "vol_ratio_20d_90d": 0.9642907616747823,
+      "return_90d": -0.05758356955516042,
+      "max_drawdown_90d": -0.1475396169780976,
+      "vol_ratio_20d_90d": 0.9642897509458599,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "REG",
@@ -6198,15 +6198,15 @@
       "company": "Regency Centers",
       "sector": "Real Estate",
       "price": 72.55999755859375,
-      "vol_90d": 0.15559539982449222,
+      "vol_90d": 0.15559546178370728,
       "vol_60d": 0.17600991757645215,
       "vol_30d": 0.16401485171288904,
       "vol_20d": 0.16965451792100686,
       "return_90d": -0.03596374392065993,
       "max_drawdown_90d": -0.0695163288185554,
-      "vol_ratio_20d_90d": 1.0903569007333955,
+      "vol_ratio_20d_90d": 1.090356466545554,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "REGN",
@@ -6214,15 +6214,15 @@
       "company": "Regeneron Pharmaceuticals",
       "sector": "Health Care",
       "price": 1029.8599853515625,
-      "vol_90d": 0.3563114552873154,
+      "vol_90d": 0.3563114517638989,
       "vol_60d": 0.3933340292846463,
       "vol_30d": 0.27768530162680927,
       "vol_20d": 0.2700959333395496,
-      "return_90d": 0.28058528027426455,
+      "return_90d": 0.28058537746366885,
       "max_drawdown_90d": -0.14736572105822632,
-      "vol_ratio_20d_90d": 0.7580332580712428,
+      "vol_ratio_20d_90d": 0.7580332655671199,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RF",
@@ -6230,15 +6230,15 @@
       "company": "Regions Financial Corporation",
       "sector": "Financials",
       "price": 24.09000015258789,
-      "vol_90d": 0.21423528825340576,
+      "vol_90d": 0.2142353220818162,
       "vol_60d": 0.21386733563289084,
       "vol_30d": 0.23705026078329045,
       "vol_20d": 0.24465874941227297,
       "return_90d": -0.2229827253112674,
       "max_drawdown_90d": -0.25251753760225193,
-      "vol_ratio_20d_90d": 1.1420095699774782,
+      "vol_ratio_20d_90d": 1.1420093896506855,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RSG",
@@ -6254,7 +6254,7 @@
       "max_drawdown_90d": -0.0835510798396627,
       "vol_ratio_20d_90d": 0.7807189777890707,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RMD",
@@ -6270,7 +6270,7 @@
       "max_drawdown_90d": -0.10315956784832014,
       "vol_ratio_20d_90d": 0.7462518835823098,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RVTY",
@@ -6286,7 +6286,7 @@
       "max_drawdown_90d": -0.12401977144399245,
       "vol_ratio_20d_90d": 0.8246051373463328,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "HOOD",
@@ -6302,7 +6302,7 @@
       "max_drawdown_90d": -0.5015234320040618,
       "vol_ratio_20d_90d": 1.0294910377948803,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RKT",
@@ -6318,7 +6318,7 @@
       "max_drawdown_90d": -0.299867037255376,
       "vol_ratio_20d_90d": 0.9302777520111639,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ROK",
@@ -6334,7 +6334,7 @@
       "max_drawdown_90d": -0.20198888410399962,
       "vol_ratio_20d_90d": 0.9447290428455545,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ROL",
@@ -6350,7 +6350,7 @@
       "max_drawdown_90d": -0.20316687384526533,
       "vol_ratio_20d_90d": 0.8661090734310285,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ROP",
@@ -6366,7 +6366,7 @@
       "max_drawdown_90d": -0.1801736484786951,
       "vol_ratio_20d_90d": 0.8053018005033568,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ROST",
@@ -6374,15 +6374,15 @@
       "company": "Ross Stores",
       "sector": "Consumer Discretionary",
       "price": 196.3000030517578,
-      "vol_90d": 0.30488024473225656,
+      "vol_90d": 0.3048802367471839,
       "vol_60d": 0.32548657925724156,
       "vol_30d": 0.3432563718405944,
       "vol_20d": 0.3204320104644251,
       "return_90d": -0.1952760004443751,
       "max_drawdown_90d": -0.22523573603737423,
-      "vol_ratio_20d_90d": 1.0510094241948211,
+      "vol_ratio_20d_90d": 1.0510094517216517,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RCL",
@@ -6398,7 +6398,7 @@
       "max_drawdown_90d": -0.25239271919893513,
       "vol_ratio_20d_90d": 0.9756623615996654,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "RTX",
@@ -6406,15 +6406,15 @@
       "company": "RTX Corporation",
       "sector": "Industrials",
       "price": 205.41000366210938,
-      "vol_90d": 0.23568168523382801,
+      "vol_90d": 0.2356816724601023,
       "vol_60d": 0.2482594204163372,
       "vol_30d": 0.23563144890657176,
       "vol_20d": 0.20747048027955015,
-      "return_90d": -0.0617149592958508,
+      "return_90d": -0.06171502469438783,
       "max_drawdown_90d": -0.2005854525336156,
-      "vol_ratio_20d_90d": 0.8802995450143334,
+      "vol_ratio_20d_90d": 0.8802995927257435,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SPGI",
@@ -6430,7 +6430,7 @@
       "max_drawdown_90d": -0.1427271346958534,
       "vol_ratio_20d_90d": 0.9987655093819878,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "CRM",
@@ -6438,15 +6438,15 @@
       "company": "Salesforce",
       "sector": "Information Technology",
       "price": 155.35000610351562,
-      "vol_90d": 0.5166396669302488,
+      "vol_90d": 0.5166396653392613,
       "vol_60d": 0.3963783520483296,
       "vol_30d": 0.4368138216642341,
       "vol_20d": 0.3903218220149149,
       "return_90d": -0.22500215805421608,
-      "max_drawdown_90d": -0.40981993888015433,
-      "vol_ratio_20d_90d": 0.7555010716349274,
+      "max_drawdown_90d": -0.40981987045624135,
+      "vol_ratio_20d_90d": 0.7555010739614865,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SNDK",
@@ -6462,7 +6462,7 @@
       "max_drawdown_90d": -0.6879345468602913,
       "vol_ratio_20d_90d": 1.1660599154736442,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SBAC",
@@ -6478,7 +6478,7 @@
       "max_drawdown_90d": -0.17491649018080435,
       "vol_ratio_20d_90d": 0.8866643810998263,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SLB",
@@ -6494,7 +6494,7 @@
       "max_drawdown_90d": -0.29686734608997845,
       "vol_ratio_20d_90d": 1.128503565608114,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "STX",
@@ -6510,7 +6510,7 @@
       "max_drawdown_90d": -0.5402282165625746,
       "vol_ratio_20d_90d": 1.1586561557800827,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SRE",
@@ -6518,15 +6518,15 @@
       "company": "Sempra",
       "sector": "Utilities",
       "price": 78.05000305175781,
-      "vol_90d": 0.2327408137296693,
+      "vol_90d": 0.23274084379281296,
       "vol_60d": 0.21394287210595883,
       "vol_30d": 0.2077797967343661,
       "vol_20d": 0.2329946212232644,
       "return_90d": -0.08255306799738205,
       "max_drawdown_90d": -0.12108402627273307,
-      "vol_ratio_20d_90d": 1.0010905156234862,
+      "vol_ratio_20d_90d": 1.0010903863125862,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "NOW",
@@ -6542,7 +6542,7 @@
       "max_drawdown_90d": -0.5247232016808473,
       "vol_ratio_20d_90d": 0.6243379320060448,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SN",
@@ -6558,7 +6558,7 @@
       "max_drawdown_90d": -0.16623456111755797,
       "vol_ratio_20d_90d": 0.9664490071802533,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SHW",
@@ -6574,7 +6574,7 @@
       "max_drawdown_90d": -0.12673738069234053,
       "vol_ratio_20d_90d": 0.9260992385391028,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SPG",
@@ -6590,7 +6590,7 @@
       "max_drawdown_90d": -0.10515828742436983,
       "vol_ratio_20d_90d": 0.9830355710797529,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SKYD",
@@ -6606,7 +6606,7 @@
       "max_drawdown_90d": -0.4434470719759558,
       "vol_ratio_20d_90d": 0.7489469632089331,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SWKS",
@@ -6622,7 +6622,7 @@
       "max_drawdown_90d": -0.19179873014167403,
       "vol_ratio_20d_90d": 1.0700858049616038,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SJM",
@@ -6630,15 +6630,15 @@
       "company": "J.M. Smucker Company (The)",
       "sector": "Consumer Staples",
       "price": 124.4800033569336,
-      "vol_90d": 0.26370299350254117,
+      "vol_90d": 0.2637030039146915,
       "vol_60d": 0.27111425406193085,
       "vol_30d": 0.24597482645922247,
       "vol_20d": 0.24682381715970486,
-      "return_90d": 0.05051969225065589,
+      "return_90d": 0.050519759889924964,
       "max_drawdown_90d": -0.12399872454467709,
-      "vol_ratio_20d_90d": 0.9359917150782224,
+      "vol_ratio_20d_90d": 0.9359916781211675,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SW",
@@ -6654,7 +6654,7 @@
       "max_drawdown_90d": -0.23627602439458406,
       "vol_ratio_20d_90d": 1.3559696963405519,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SNA",
@@ -6662,15 +6662,15 @@
       "company": "Snap-on",
       "sector": "Industrials",
       "price": 344.0299987792969,
-      "vol_90d": 0.16034764330118886,
+      "vol_90d": 0.1603476261789813,
       "vol_60d": 0.1829139189918938,
       "vol_30d": 0.1907766995625458,
       "vol_20d": 0.19754402916363398,
       "return_90d": -0.13785416126702654,
       "max_drawdown_90d": -0.16236302758770327,
-      "vol_ratio_20d_90d": 1.231973386678202,
+      "vol_ratio_20d_90d": 1.2319735182305334,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SOLV",
@@ -6686,7 +6686,7 @@
       "max_drawdown_90d": -0.12018607006629745,
       "vol_ratio_20d_90d": 0.96092046264921,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SO",
@@ -6694,15 +6694,15 @@
       "company": "Southern Company",
       "sector": "Utilities",
       "price": 92.13999938964844,
-      "vol_90d": 0.16548675032652743,
+      "vol_90d": 0.1654867503321205,
       "vol_60d": 0.1739582881412092,
       "vol_30d": 0.14907867505510325,
       "vol_20d": 0.13117184190809103,
-      "return_90d": 0.00939111026825512,
+      "return_90d": 0.009391194632972555,
       "max_drawdown_90d": -0.10770399129750918,
-      "vol_ratio_20d_90d": 0.7926425629198198,
+      "vol_ratio_20d_90d": 0.7926425628930303,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "LUV",
@@ -6710,15 +6710,15 @@
       "company": "Southwest Airlines",
       "sector": "Industrials",
       "price": 42.20000076293945,
-      "vol_90d": 0.37771922690408005,
+      "vol_90d": 0.3777192353738768,
       "vol_60d": 0.41409996984509656,
       "vol_30d": 0.4342850980155777,
       "vol_20d": 0.44074950925764594,
-      "return_90d": -0.05095675768235475,
-      "max_drawdown_90d": -0.16024061180880766,
-      "vol_ratio_20d_90d": 1.1668707279483344,
+      "return_90d": -0.050956839100196216,
+      "max_drawdown_90d": -0.1602406838512539,
+      "vol_ratio_20d_90d": 1.1668707017829791,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SWK",
@@ -6734,7 +6734,7 @@
       "max_drawdown_90d": -0.18792412749129372,
       "vol_ratio_20d_90d": 1.0311164666998962,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SBUX",
@@ -6750,7 +6750,7 @@
       "max_drawdown_90d": -0.16351737939836364,
       "vol_ratio_20d_90d": 0.9651518772350987,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "STT",
@@ -6766,7 +6766,7 @@
       "max_drawdown_90d": -0.22778500872201113,
       "vol_ratio_20d_90d": 1.089777496380749,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "STLD",
@@ -6782,7 +6782,7 @@
       "max_drawdown_90d": -0.21198954143504212,
       "vol_ratio_20d_90d": 1.062674914264003,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "STE",
@@ -6798,7 +6798,7 @@
       "max_drawdown_90d": -0.13560452699403336,
       "vol_ratio_20d_90d": 0.7341922590438901,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SYK",
@@ -6814,7 +6814,7 @@
       "max_drawdown_90d": -0.20915303115229422,
       "vol_ratio_20d_90d": 0.8009740631678922,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SMCI",
@@ -6830,7 +6830,7 @@
       "max_drawdown_90d": -0.5307075924107045,
       "vol_ratio_20d_90d": 1.1439012897933265,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SYF",
@@ -6846,7 +6846,7 @@
       "max_drawdown_90d": -0.2639485644527314,
       "vol_ratio_20d_90d": 1.086482249454766,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SNPS",
@@ -6862,7 +6862,7 @@
       "max_drawdown_90d": -0.2231808054788147,
       "vol_ratio_20d_90d": 1.0606398830584156,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SYY",
@@ -6878,7 +6878,7 @@
       "max_drawdown_90d": -0.1174228946887349,
       "vol_ratio_20d_90d": 0.9966023399222923,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TMUS",
@@ -6886,15 +6886,15 @@
       "company": "T-Mobile US",
       "sector": "Communication Services",
       "price": 168.5500030517578,
-      "vol_90d": 0.40730942780507745,
+      "vol_90d": 0.4073094374471279,
       "vol_60d": 0.4548660628637706,
       "vol_30d": 0.29377979294811524,
       "vol_20d": 0.2999076515578473,
       "return_90d": -0.0690551165972102,
       "max_drawdown_90d": -0.22061488540366359,
-      "vol_ratio_20d_90d": 0.7363140430458475,
+      "vol_ratio_20d_90d": 0.7363140256154213,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TROW",
@@ -6910,7 +6910,7 @@
       "max_drawdown_90d": -0.18015453285395644,
       "vol_ratio_20d_90d": 1.0721354562825658,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TTWO",
@@ -6926,7 +6926,7 @@
       "max_drawdown_90d": -0.22992508394805644,
       "vol_ratio_20d_90d": 1.2580460972413612,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TPR",
@@ -6942,7 +6942,7 @@
       "max_drawdown_90d": -0.16234384360740084,
       "vol_ratio_20d_90d": 1.0676451818232773,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TRGP",
@@ -6958,7 +6958,7 @@
       "max_drawdown_90d": -0.16000506511011092,
       "vol_ratio_20d_90d": 1.0240822069322864,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TGT",
@@ -6974,7 +6974,7 @@
       "max_drawdown_90d": -0.1287892677147856,
       "vol_ratio_20d_90d": 1.1169975510919028,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TEL",
@@ -6982,15 +6982,15 @@
       "company": "TE Connectivity",
       "sector": "Information Technology",
       "price": 217.94000244140625,
-      "vol_90d": 0.36825517675438035,
+      "vol_90d": 0.36825515219290045,
       "vol_60d": 0.39064510987573703,
       "vol_30d": 0.4267346463373728,
       "vol_20d": 0.4394807702819879,
       "return_90d": 0.02264122222776721,
       "max_drawdown_90d": -0.1137896036141911,
-      "vol_ratio_20d_90d": 1.1934136925252614,
+      "vol_ratio_20d_90d": 1.1934137721222644,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TDY",
@@ -7006,7 +7006,7 @@
       "max_drawdown_90d": -0.12940105406811397,
       "vol_ratio_20d_90d": 1.1077688873541844,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TER",
@@ -7014,15 +7014,15 @@
       "company": "Teradyne",
       "sector": "Information Technology",
       "price": 244.30999755859375,
-      "vol_90d": 0.8532464804509311,
+      "vol_90d": 0.8532464398602395,
       "vol_60d": 0.9179142731919584,
       "vol_30d": 1.0020159872161207,
       "vol_20d": 0.9834479523473691,
       "return_90d": -0.4042699265832662,
       "max_drawdown_90d": -0.5439604695119322,
-      "vol_ratio_20d_90d": 1.152595381146639,
+      "vol_ratio_20d_90d": 1.1525954359779766,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TSLA",
@@ -7038,7 +7038,7 @@
       "max_drawdown_90d": -0.18101990036883187,
       "vol_ratio_20d_90d": 1.2871056724614924,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TXN",
@@ -7054,7 +7054,7 @@
       "max_drawdown_90d": -0.17296550123871157,
       "vol_ratio_20d_90d": 1.521598166933836,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TPL",
@@ -7062,15 +7062,15 @@
       "company": "Texas Pacific Land Corporation",
       "sector": "Energy",
       "price": 276.1300048828125,
-      "vol_90d": 0.4532314135116531,
+      "vol_90d": 0.45323137764635657,
       "vol_60d": 0.47487036862192894,
       "vol_30d": 0.4165996159870228,
       "vol_20d": 0.44233847165513007,
       "return_90d": -0.20125923851768468,
-      "max_drawdown_90d": -0.34364621445428656,
-      "vol_ratio_20d_90d": 0.9759660483987107,
+      "max_drawdown_90d": -0.34364616204165566,
+      "vol_ratio_20d_90d": 0.9759661256292677,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TXT",
@@ -7078,15 +7078,15 @@
       "company": "Textron",
       "sector": "Industrials",
       "price": 80.2699966430664,
-      "vol_90d": 0.2956789062336297,
+      "vol_90d": 0.29567896813045885,
       "vol_60d": 0.334924870171682,
       "vol_30d": 0.2515428262060432,
       "vol_20d": 0.2517186876196466,
-      "return_90d": -0.08779942726649503,
+      "return_90d": -0.08779950635574774,
       "max_drawdown_90d": -0.1792309292840616,
-      "vol_ratio_20d_90d": 0.8513244682417485,
+      "vol_ratio_20d_90d": 0.8513242900272292,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TMO",
@@ -7102,7 +7102,7 @@
       "max_drawdown_90d": -0.0810616439109797,
       "vol_ratio_20d_90d": 1.1346201839916892,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TJX",
@@ -7118,7 +7118,7 @@
       "max_drawdown_90d": -0.2013523643976931,
       "vol_ratio_20d_90d": 1.019178317156422,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TKO",
@@ -7126,15 +7126,15 @@
       "company": "TKO Group Holdings",
       "sector": "Communication Services",
       "price": 220.39999389648438,
-      "vol_90d": 0.3253616131875983,
+      "vol_90d": 0.32536156065979477,
       "vol_60d": 0.3207669747791108,
       "vol_30d": 0.36634654372276004,
       "vol_20d": 0.3152372477935488,
       "return_90d": 0.11234940508264413,
       "max_drawdown_90d": -0.14754755675165543,
-      "vol_ratio_20d_90d": 0.9688827292966119,
+      "vol_ratio_20d_90d": 0.9688828857173076,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TSCO",
@@ -7150,7 +7150,7 @@
       "max_drawdown_90d": -0.15035917402588905,
       "vol_ratio_20d_90d": 1.166674418197797,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TT",
@@ -7158,15 +7158,15 @@
       "company": "Trane Technologies",
       "sector": "Industrials",
       "price": 395.7699890136719,
-      "vol_90d": 0.3134344203607459,
+      "vol_90d": 0.3134344159429374,
       "vol_60d": 0.3510968972111637,
       "vol_30d": 0.35891661917631323,
       "vol_20d": 0.359594568194446,
       "return_90d": -0.16751698928085745,
       "max_drawdown_90d": -0.19366259173575373,
-      "vol_ratio_20d_90d": 1.1472721080874662,
+      "vol_ratio_20d_90d": 1.147272124258085,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TDG",
@@ -7182,7 +7182,7 @@
       "max_drawdown_90d": -0.14391758384503506,
       "vol_ratio_20d_90d": 1.0526528251836855,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TRV",
@@ -7190,15 +7190,15 @@
       "company": "Travelers Companies (The)",
       "sector": "Financials",
       "price": 379.0799865722656,
-      "vol_90d": 0.19806675571741783,
+      "vol_90d": 0.19806677210037965,
       "vol_60d": 0.21057750308330628,
       "vol_30d": 0.20307067253726613,
       "vol_20d": 0.22962136546907247,
-      "return_90d": 0.031217130283084593,
+      "return_90d": 0.03121704467408737,
       "max_drawdown_90d": -0.08828754392988214,
-      "vol_ratio_20d_90d": 1.159313003524295,
+      "vol_ratio_20d_90d": 1.159312907632488,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TRMB",
@@ -7214,7 +7214,7 @@
       "max_drawdown_90d": -0.23116643761486388,
       "vol_ratio_20d_90d": 0.8785230849039694,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TFC",
@@ -7230,7 +7230,7 @@
       "max_drawdown_90d": -0.23363172933684506,
       "vol_ratio_20d_90d": 1.129163058517735,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TWLO",
@@ -7246,7 +7246,7 @@
       "max_drawdown_90d": -0.45069203197118324,
       "vol_ratio_20d_90d": 0.8276300444172707,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TYL",
@@ -7262,7 +7262,7 @@
       "max_drawdown_90d": -0.16613489354090571,
       "vol_ratio_20d_90d": 0.6487197749158394,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "TSN",
@@ -7270,15 +7270,15 @@
       "company": "Tyson Foods",
       "sector": "Consumer Staples",
       "price": 62.220001220703125,
-      "vol_90d": 0.2761599008993057,
+      "vol_90d": 0.2761599130390205,
       "vol_60d": 0.26927946881557985,
       "vol_30d": 0.30688241863834853,
       "vol_20d": 0.2015339518650045,
       "return_90d": 0.12298653030306572,
       "max_drawdown_90d": -0.1308451071729808,
-      "vol_ratio_20d_90d": 0.7297726831763618,
+      "vol_ratio_20d_90d": 0.7297726510962813,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "USB",
@@ -7294,7 +7294,7 @@
       "max_drawdown_90d": -0.22098211342837182,
       "vol_ratio_20d_90d": 1.149714635328189,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UBER",
@@ -7310,7 +7310,7 @@
       "max_drawdown_90d": -0.2830118020611234,
       "vol_ratio_20d_90d": 0.8764496677025707,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UDR",
@@ -7318,15 +7318,15 @@
       "company": "UDR, Inc.",
       "sector": "Real Estate",
       "price": 37.189998626708984,
-      "vol_90d": 0.17286495157635973,
-      "vol_60d": 0.18240640972814878,
-      "vol_30d": 0.13946133052898155,
+      "vol_90d": 0.17286498299599024,
+      "vol_60d": 0.18240657416011707,
+      "vol_30d": 0.13946122747178083,
       "vol_20d": 0.1344649323144608,
       "return_90d": 0.0001165367374371673,
       "max_drawdown_90d": -0.12980065566088228,
-      "vol_ratio_20d_90d": 0.7778611632275472,
+      "vol_ratio_20d_90d": 0.7778610218448917,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ULTA",
@@ -7342,7 +7342,7 @@
       "max_drawdown_90d": -0.11083411360586992,
       "vol_ratio_20d_90d": 1.2050881225807715,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UNP",
@@ -7358,7 +7358,7 @@
       "max_drawdown_90d": -0.12793363491467846,
       "vol_ratio_20d_90d": 0.9382269853682088,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UAL",
@@ -7374,7 +7374,7 @@
       "max_drawdown_90d": -0.24337158980099383,
       "vol_ratio_20d_90d": 1.25104985205884,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UPS",
@@ -7382,15 +7382,15 @@
       "company": "United Parcel Service",
       "sector": "Industrials",
       "price": 112.33999633789062,
-      "vol_90d": 0.2692155498612009,
+      "vol_90d": 0.2692155570851461,
       "vol_60d": 0.26864550937895637,
       "vol_30d": 0.2664308480415222,
       "vol_20d": 0.2660455280086306,
-      "return_90d": 0.0974139132495675,
+      "return_90d": 0.09741383146025462,
       "max_drawdown_90d": -0.12897426976340598,
-      "vol_ratio_20d_90d": 0.9882249674871878,
+      "vol_ratio_20d_90d": 0.9882249409698383,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "URI",
@@ -7406,7 +7406,7 @@
       "max_drawdown_90d": -0.18649453605428856,
       "vol_ratio_20d_90d": 1.282578781541987,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UNH",
@@ -7414,15 +7414,15 @@
       "company": "UnitedHealth Group",
       "sector": "Health Care",
       "price": 348.7300109863281,
-      "vol_90d": 0.32440175474049365,
+      "vol_90d": 0.3244017432980866,
       "vol_60d": 0.3743621994712368,
       "vol_30d": 0.45186059924721916,
       "vol_20d": 0.24458886902108232,
-      "return_90d": -0.1150715199126594,
+      "return_90d": -0.11507145138322927,
       "max_drawdown_90d": -0.22236344252900853,
-      "vol_ratio_20d_90d": 0.7539690074017696,
+      "vol_ratio_20d_90d": 0.7539690339960173,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "UHS",
@@ -7438,7 +7438,7 @@
       "max_drawdown_90d": -0.1196056253309884,
       "vol_ratio_20d_90d": 0.9871979580381457,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VLO",
@@ -7454,7 +7454,7 @@
       "max_drawdown_90d": -0.29492153384815833,
       "vol_ratio_20d_90d": 0.7870364640082733,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VEEV",
@@ -7470,7 +7470,7 @@
       "max_drawdown_90d": -0.18610696361725498,
       "vol_ratio_20d_90d": 0.65902840467768,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VTR",
@@ -7486,7 +7486,7 @@
       "max_drawdown_90d": -0.14183336602616525,
       "vol_ratio_20d_90d": 0.8185720537584585,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VLTO",
@@ -7502,7 +7502,7 @@
       "max_drawdown_90d": -0.06643360966399192,
       "vol_ratio_20d_90d": 0.8697208153707027,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VRSN",
@@ -7510,15 +7510,15 @@
       "company": "Verisign",
       "sector": "Information Technology",
       "price": 332.69000244140625,
-      "vol_90d": 0.22991083186036532,
+      "vol_90d": 0.22991095017507063,
       "vol_60d": 0.2095453409125939,
       "vol_30d": 0.23287713038330946,
       "vol_20d": 0.2659352302658725,
       "return_90d": 0.16505385399318073,
       "max_drawdown_90d": -0.09195931024882842,
-      "vol_ratio_20d_90d": 1.156688565362533,
+      "vol_ratio_20d_90d": 1.156687970117867,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VRSK",
@@ -7526,15 +7526,15 @@
       "company": "Verisk Analytics",
       "sector": "Industrials",
       "price": 206.69000244140625,
-      "vol_90d": 0.35771790898721845,
+      "vol_90d": 0.35771793836245114,
       "vol_60d": 0.34764508970482455,
       "vol_30d": 0.28028336073281024,
       "vol_20d": 0.2824662034734414,
       "return_90d": 0.1172117419750518,
       "max_drawdown_90d": -0.15761425828001807,
-      "vol_ratio_20d_90d": 0.7896339444484849,
+      "vol_ratio_20d_90d": 0.7896338796049912,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VZ",
@@ -7550,7 +7550,7 @@
       "max_drawdown_90d": -0.1779188617973103,
       "vol_ratio_20d_90d": 0.7630182380504722,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VRTX",
@@ -7566,7 +7566,7 @@
       "max_drawdown_90d": -0.13036780035742035,
       "vol_ratio_20d_90d": 1.3398265425054718,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VRT",
@@ -7582,7 +7582,7 @@
       "max_drawdown_90d": -0.4341111646859175,
       "vol_ratio_20d_90d": 1.0759514598804976,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VTRS",
@@ -7598,7 +7598,7 @@
       "max_drawdown_90d": -0.09178889716399852,
       "vol_ratio_20d_90d": 1.1743860497228364,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VICI",
@@ -7606,15 +7606,15 @@
       "company": "Vici Properties",
       "sector": "Real Estate",
       "price": 23.520000457763672,
-      "vol_90d": 0.1995296759381134,
+      "vol_90d": 0.19952964044893742,
       "vol_60d": 0.2158233512267094,
       "vol_30d": 0.16109029749506396,
       "vol_20d": 0.17554933827402666,
-      "return_90d": -0.07213056210754376,
+      "return_90d": -0.07213049228968438,
       "max_drawdown_90d": -0.14262247073145584,
-      "vol_ratio_20d_90d": 0.8798156838007167,
+      "vol_ratio_20d_90d": 0.8798158402884123,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "V",
@@ -7630,7 +7630,7 @@
       "max_drawdown_90d": -0.07777936907065885,
       "vol_ratio_20d_90d": 0.9326100833512019,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VST",
@@ -7646,7 +7646,7 @@
       "max_drawdown_90d": -0.32287668808132264,
       "vol_ratio_20d_90d": 0.8570217130130369,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VMRK",
@@ -7662,7 +7662,7 @@
       "max_drawdown_90d": -0.12254178849099173,
       "vol_ratio_20d_90d": 0.6609593594444433,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VMC",
@@ -7678,7 +7678,7 @@
       "max_drawdown_90d": -0.14599287912068848,
       "vol_ratio_20d_90d": 1.1635441626299705,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "VYLR",
@@ -7710,7 +7710,7 @@
       "max_drawdown_90d": -0.08316201559090708,
       "vol_ratio_20d_90d": 0.916325715013433,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "GWW",
@@ -7726,7 +7726,7 @@
       "max_drawdown_90d": -0.0966717985250436,
       "vol_ratio_20d_90d": 0.8205130110774134,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WAB",
@@ -7734,15 +7734,15 @@
       "company": "Wabtec",
       "sector": "Industrials",
       "price": 284.1499938964844,
-      "vol_90d": 0.2871090468123646,
+      "vol_90d": 0.2871090448431719,
       "vol_60d": 0.32808570886683414,
       "vol_30d": 0.3582006693215915,
       "vol_20d": 0.32967667649290433,
       "return_90d": -0.04441296224246516,
       "max_drawdown_90d": -0.11369429812593013,
-      "vol_ratio_20d_90d": 1.1482629340773058,
+      "vol_ratio_20d_90d": 1.1482629419528885,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WMT",
@@ -7758,7 +7758,7 @@
       "max_drawdown_90d": -0.110994704765777,
       "vol_ratio_20d_90d": 0.69370101178756,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "DIS",
@@ -7774,7 +7774,7 @@
       "max_drawdown_90d": -0.08916854667496832,
       "vol_ratio_20d_90d": 0.8769185076984644,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WM",
@@ -7782,15 +7782,15 @@
       "company": "Waste Management",
       "sector": "Industrials",
       "price": 235.4199981689453,
-      "vol_90d": 0.20233430645225514,
+      "vol_90d": 0.20233432969907938,
       "vol_60d": 0.2224619382292327,
       "vol_30d": 0.13248706479404154,
       "vol_20d": 0.13548453739682384,
       "return_90d": 0.05877062806772537,
       "max_drawdown_90d": -0.10451166638776233,
-      "vol_ratio_20d_90d": 0.6696073432747014,
+      "vol_ratio_20d_90d": 0.6696072663414185,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WAT",
@@ -7806,7 +7806,7 @@
       "max_drawdown_90d": -0.08252961966530403,
       "vol_ratio_20d_90d": 0.9842121628074914,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WEC",
@@ -7822,7 +7822,7 @@
       "max_drawdown_90d": -0.09248087840314967,
       "vol_ratio_20d_90d": 0.7182588589848036,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WFC",
@@ -7838,7 +7838,7 @@
       "max_drawdown_90d": -0.18413616924919196,
       "vol_ratio_20d_90d": 1.0380328054543655,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WELL",
@@ -7854,7 +7854,7 @@
       "max_drawdown_90d": -0.08461668938192402,
       "vol_ratio_20d_90d": 0.8472705530616668,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WST",
@@ -7870,7 +7870,7 @@
       "max_drawdown_90d": -0.13877449057629143,
       "vol_ratio_20d_90d": 1.2602001485781174,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WDC",
@@ -7878,15 +7878,15 @@
       "company": "Western Digital",
       "sector": "Information Technology",
       "price": 366.45001220703125,
-      "vol_90d": 0.8522106772140803,
+      "vol_90d": 0.8522106658341104,
       "vol_60d": 0.9623906194775452,
       "vol_30d": 0.9798651442815047,
       "vol_20d": 0.9648266245851554,
-      "return_90d": -0.24734295792414718,
+      "return_90d": -0.24734291074722436,
       "max_drawdown_90d": -0.512707203854437,
-      "vol_ratio_20d_90d": 1.1321456658337377,
+      "vol_ratio_20d_90d": 1.1321456809518113,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WY",
@@ -7894,15 +7894,15 @@
       "company": "Weyerhaeuser",
       "sector": "Real Estate",
       "price": 18.719999313354492,
-      "vol_90d": 0.2998970814352868,
+      "vol_90d": 0.2998971403938203,
       "vol_60d": 0.316616933421286,
       "vol_30d": 0.25644596186466123,
       "vol_20d": 0.2655178219131571,
       "return_90d": -0.23105728584129615,
       "max_drawdown_90d": -0.24899701124707496,
-      "vol_ratio_20d_90d": 0.8853631407228342,
+      "vol_ratio_20d_90d": 0.8853629666641142,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WSM",
@@ -7918,7 +7918,7 @@
       "max_drawdown_90d": -0.34700825911377664,
       "vol_ratio_20d_90d": 0.6836585083528359,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WMB",
@@ -7926,15 +7926,15 @@
       "company": "Williams Companies",
       "sector": "Energy",
       "price": 73.68000030517578,
-      "vol_90d": 0.3332055565917876,
+      "vol_90d": 0.3332055737740474,
       "vol_60d": 0.36075961209897445,
       "vol_30d": 0.30310492692220264,
       "vol_20d": 0.2967845753737771,
-      "return_90d": 0.023637808834648055,
-      "max_drawdown_90d": -0.1488152739721692,
-      "vol_ratio_20d_90d": 0.8906951564957541,
+      "return_90d": 0.02363791733549725,
+      "max_drawdown_90d": -0.1488151870700568,
+      "vol_ratio_20d_90d": 0.8906951105656833,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WTW",
@@ -7950,7 +7950,7 @@
       "max_drawdown_90d": -0.17727727465574405,
       "vol_ratio_20d_90d": 1.0264628251009171,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WDAY",
@@ -7966,7 +7966,7 @@
       "max_drawdown_90d": -0.23658272601067953,
       "vol_ratio_20d_90d": 0.797151187093539,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "WYNN",
@@ -7982,7 +7982,7 @@
       "max_drawdown_90d": -0.30557451549668424,
       "vol_ratio_20d_90d": 1.0197864819771536,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "XEL",
@@ -7998,7 +7998,7 @@
       "max_drawdown_90d": -0.11913706272033475,
       "vol_ratio_20d_90d": 1.0556199880492816,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "XYL",
@@ -8006,15 +8006,15 @@
       "company": "Xylem Inc.",
       "sector": "Industrials",
       "price": 96.11000061035156,
-      "vol_90d": 0.382864953166164,
+      "vol_90d": 0.38286495164312856,
       "vol_60d": 0.4316301099775051,
       "vol_30d": 0.2619695890987062,
       "vol_20d": 0.2824748299544352,
       "return_90d": -0.1945939663069447,
       "max_drawdown_90d": -0.26391473980382796,
-      "vol_ratio_20d_90d": 0.7377923406633687,
+      "vol_ratio_20d_90d": 0.737792343598304,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "YUM",
@@ -8030,7 +8030,7 @@
       "max_drawdown_90d": -0.1329240514830462,
       "vol_ratio_20d_90d": 0.755208862809489,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ZBRA",
@@ -8046,7 +8046,7 @@
       "max_drawdown_90d": -0.22882353253376764,
       "vol_ratio_20d_90d": 1.1494900317444936,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ZBH",
@@ -8062,7 +8062,7 @@
       "max_drawdown_90d": -0.12909853073575484,
       "vol_ratio_20d_90d": 0.8459025196631633,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "ZTS",
@@ -8078,7 +8078,7 @@
       "max_drawdown_90d": -0.14383402063460482,
       "vol_ratio_20d_90d": 0.8780752358965265,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     }
   ]
 }
