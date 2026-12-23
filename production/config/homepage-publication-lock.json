@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-23",
+  "report_date": "2026-12-24",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-23-review-muse.html",
-  "preview_git_blob_sha": "e5887c23ed5ccc7f65adbaa611d6e881d554391f",
+  "preview_path": "preview/main/2026-12-24-review-muse.html",
+  "preview_git_blob_sha": "920f11782af09a470061b40aa8161116cc3a1ab0",
   "index_path": "index.html",
-  "index_git_blob_sha": "a11671ab08edd7a30150a307c14211f60eccbd08",
-  "commit_marker": "[publish-tac-report:2026-12-23]",
+  "index_git_blob_sha": "a41d100e77379e95a89b4c93b6f42f0a10ac93c6",
+  "commit_marker": "[publish-tac-report:2026-12-24]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-23",
-    "evidence": "User explicitly approved at 2026-12-23 06:05 Asia/Taipei: 「核准發布 12/23 早報到首頁」, after reviewing the 12/23 MUSE review version (preview/main/2026-12-23-review-muse.html, blob e5887c23) including the revised summary title 「晶片股被一紙法案打回原形，連四漲先喊卡」 and the replacement news item 「標普降輝達信評至AA-，展望負面」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "approved_at": "2026-12-24",
+    "evidence": "User explicitly approved at 2026-12-24 06:21 Asia/Taipei: 「核准發布 12/24 早報到首頁」, after reviewing the revised 12/24 MUSE review version (preview/main/2026-12-24-review-muse.html, blob 920f1178) with the user-specified two-line summary title 「美中貿易休兵延長半年激勵尾盤走高／核心PCE創三年新高強化升息預期」, coherent professional summary rewrite (NaNa style retired per user decision) and 📌 comments rewritten cause→judgment→outlook without % restatement. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-22",
-    "git_blob_sha": "e853dabf138ae78034913782e4bb91c620d1d051",
-    "archived_path": "history/index_2026-12-22.html",
+    "report_date": "2026-12-23",
+    "git_blob_sha": "a11671ab08edd7a30150a307c14211f60eccbd08",
+    "archived_path": "history/index_2026-12-23.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-23-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-22) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-24-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-23) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
