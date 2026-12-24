@@ -5,8 +5,8 @@
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
   "created_at": "2026-12-18T16:00:00+08:00",
-  "updated_at": "2026-12-24T04:35:00+08:00",
-  "source_report_date": "2026-12-24",
+  "updated_at": "2026-12-25T04:35:00+08:00",
+  "source_report_date": "2026-12-25",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -716,18 +716,18 @@
         "importance_basis_source": "植田在 12 月升息後首場公開談話，2027 升息步調訊號受矚目。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "植田在 12 月升息後首場公開談話，2027 升息步調訊號受矚目。",
+        "actual": "植田表示 AI 發展是日銀判斷升息時機與步調的重要因素之一：全球 AI 需求推升日本出口與企業投資，記憶體晶片、銅價上漲與日圓貶值已推高企業間價格並傳導至個人電腦、平板等耐久財；同時警告 AI 投資若收益跟不上可能引發資產價格波動，中長期生產力提升則可能壓低通膨。基本立場仍為依經濟、物價與金融情勢升息並調整寬鬆程度，未給下次升息時點。",
+        "status": "released",
+        "impact_judgment": "12 月升息至 1.5% 後首場公開談話未給下次升息時點，但把 AI 需求造成的通膨壓力列為升息時機與步調的判斷因素，2027 年續升息預期維持；下一個觀察點為 12/28 會議意見摘要與 2027/1/21–22 日銀會議。",
         "source": {
-          "name": "SquawkNews — BoJ Governor Ueda to speak at Keidanren event on December 24",
-          "url": "https://squawknews.com/news/998006-boj-governor-ueda-to-speak-at-keidanren-event-on-december-24",
-          "publisher": "SquawkNews",
-          "published_at": null,
-          "observed_at": "2026-12-23T04:35:00+08:00",
-          "notes": "日本央行官方發布日程列 12/24 經團連評議員會談話、時刻 undecided（2026-12-23 複查 BOJ Release Schedule）；部分行事曆彙整列台北 12/24 09:05（日本 10:05），未經官方確認，time_known 維持 false、event_date 為日期錨點。",
+          "name": "Bank of Japan — Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy), December 24, 2026",
+          "url": "https://www.boj.or.jp/about/press/koen_2026/data/ko261224a1.pdf",
+          "publisher": "Bank of Japan",
+          "published_at": "2026-12-24",
+          "observed_at": "2026-12-25T04:35:00+08:00",
+          "notes": "日銀官方講稿 PDF；Reuters 報導交叉核對（Business Times 轉載）。開始時刻官方未公布，time_known 維持 false、event_date 為日期錨點。",
           "secondary_refs": [
-            "https://www.boj.or.jp/en/about/calendar/index.htm"
+            "https://www.businesstimes.com.sg/companies-markets/banking-finance/bank-japans-ueda-highlights-ai-key-factor-affecting-rate-hike-schedule"
           ]
         },
         "previous_applicable": false,
@@ -763,6 +763,36 @@
         "time_known": true
       },
       {
+        "id": "w52-kr-consumer-confidence-202612",
+        "event_date": "2026-12-24T05:00:00+08:00",
+        "region": "韓國",
+        "event_name": "韓國 12 月消費者信心指數（CCSI）",
+        "importance_stars": 3,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "韓國家庭信心與通膨預期，觀察韓國央行升息後內需壓力。",
+        "previous": "11 月 103.1",
+        "forecast": null,
+        "actual": "12 月綜合消費者信心指數（CCSI）102.0，月減 1.1 點，連續第三個月下滑、創 8 個月低點（9 月 106.6、10 月 105.4、11 月 103.1），仍高於長期平均 100；未來 12 個月通膨預期升至 2.7%（月增 0.1 個百分點），利率展望指數升 4 點至 128，房價展望指數大跌 12 點至 106。調查期間 12/9–16。",
+        "status": "released",
+        "impact_judgment": "信心連三月降至 8 個月低點，反映升息、通膨黏性與股市疲弱壓抑家庭情緒；通膨預期與利率展望同步上升，內需與房市展望轉弱。",
+        "source": {
+          "name": "Bank of Korea — Consumer Survey, December 2026 (via AJP / Yonhap reporting)",
+          "url": "https://m.ajupress.com/view/20261224084205394",
+          "publisher": "Bank of Korea",
+          "published_at": "2026-12-24",
+          "observed_at": "2026-12-25T04:35:00+08:00",
+          "notes": "韓國央行 12/24 06:00 首爾時間公布，換算台北 05:00；原 pending 次要事件，本次時刻與實際值確認後補入。",
+          "secondary_refs": [
+            "https://www.mk.co.kr/en/economy/12242570"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": false,
+        "time_known": true,
+        "data_unit": "index",
+        "data_reference": "South Korea Composite Consumer Sentiment Index December 2026"
+      },
+      {
         "id": "w52-jp-corporate-service-price-202611",
         "event_date": "2026-12-24T07:50:00+08:00",
         "region": "日本",
@@ -772,17 +802,19 @@
         "importance_basis_source": "服務業價格傳導，觀察日銀升息後通膨廣度。",
         "previous": "10 月 +4.2% y/y（扣除國際運輸 +3.2% y/y）",
         "forecast": "+4.0% y/y（行事曆共識）",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "服務業價格傳導，觀察日銀升息後通膨廣度。",
+        "actual": "11 月企業服務價格指數（速報，2020 年平均=100）116.8，年增 3.7%（10 月 +4.2%，為 36 年來最大增幅）、月減 0.1%；低於共識 +4.0%。扣除國際運輸年增 3.2%、與 10 月相同（月增 0.2%）；外航貨物輸送年增 77.2%（10 月 120.4%）放緩為整體增幅收窄主因。高人件費率服務年增 2.8%（10 月 2.7%）、勞動者派遣年增 3.9%，工資轉嫁未退。",
+        "status": "released",
+        "impact_judgment": "整體增幅放緩主要來自海運運費基期與月減，扣除國際運輸後仍持平 3.2%、高人件費率服務小幅加速，服務通膨廣度未明顯降溫，不改變日銀續升息方向。",
         "source": {
-          "name": "MoneyDJ — 下週全球重要經濟數據預告",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0f95fbac-5cbb-48cd-9b16-b6d470f7e117",
-          "publisher": "MoneyDJ / Bank of Japan",
-          "published_at": "2026-12-18",
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/24 日本公布 11 月企業服務價格指數；通常 08:50 JST 換算台北 07:50。",
-          "secondary_refs": []
+          "name": "Bank of Japan — Services Producer Price Index (November 2026, preliminary)",
+          "url": "https://www.boj.or.jp/statistics/pi/cspi_release/sppi2611.pdf",
+          "publisher": "Bank of Japan",
+          "published_at": "2026-12-24",
+          "observed_at": "2026-12-25T04:35:00+08:00",
+          "notes": "日銀官方速報 PDF（12/24 08:50 JST＝台北 07:50 公布）；Reuters 報導交叉核對。",
+          "secondary_refs": [
+            "https://www.ctee.com.tw/news/20261224701139-430701"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -852,8 +884,8 @@
         "importance_basis_source": "美股 12/24 提前於美東 13:00 收盤（台北 12/25 02:00），債市 14:00 ET 收盤；流動性偏低。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "美股 12/24 已於美東 13:00（台北 12/25 02:00）提前收盤，12/25 聖誕節全日休市。",
+        "status": "released",
         "impact_judgment": "美股 12/24 提前於美東 13:00 收盤（台北 12/25 02:00），債市 14:00 ET 收盤；流動性偏低。",
         "source": {
           "name": "NYSE holiday calendar summary",
@@ -1161,19 +1193,18 @@
       "https://investor.kbhome.com/company-news/news-releases/press-release-details/2026/KB-HOME-TO-RELEASE-2026-FOURTH-QUARTER-AND-FULL-YEAR-EARNINGS-ON-DECEMBER-22-2026/default.aspx"
     ],
     "pending": [
-      "Fed 官員行程（含媒體訪談）W52 目前無已確認場次；2026-12-24 已複查理事會官方日曆（12/21–12/27 無演講／聽證，12/24 聯邦政府辦公室關閉、下一個為 12/30 FOMC 紀錄）與媒體訊息，每日例行更新再追蹤，有新增再補入。",
-      "植田和男 12/24 經團連談話開始時刻 BOJ 官方仍標 undecided（部分行事曆猜測台北 09:05，未採用），time_known=false，確認後回填。",
-      "日本 11 月企業服務價格（12/24 07:50 台北）、12 月東京都 CPI 與 11 月失業率（12/25 07:30 台北）尚未公布，例行更新回填。",
-      "韓國 12 月消費者信心、德國 Ifo／GfK 等次要事件發布時刻未完全確認，未收錄，例行更新若確認再補。"
+      "Fed 官員行程（含媒體訪談）W52 無已確認場次；2026-12-25 已複查理事會官方 12 月日曆（12/24 聯邦政府辦公室關閉、12/25 聖誕節假期，下一個為 12/30 FOMC 紀錄）與媒體訊息，無新增演講／聽證／訪談。",
+      "日本 12 月東京都 CPI 與 11 月失業率（12/25 07:30 台北）尚未公布，例行更新回填；12/26–12/27 週末無排定經濟或財報事件。",
+      "德國 Ifo／GfK 等次要事件本週已於 12/17 前公布或時刻未確認，未收錄。"
     ],
     "wr_attestations": {
       "read_completed_at": "2026-12-18T16:00:00+08:00",
       "note": "比照 2026-W51 檔格式建立；wr_version 沿用 W51 之 5.20。"
     },
     "last_calendar_update": {
-      "at": "2026-12-24T04:35:00+08:00",
+      "at": "2026-12-25T04:35:00+08:00",
       "by": "Muse (tac-calendar-update)",
-      "notes": "12/24 例行更新：回填 12/23 已公布十三項經濟實際值——日本央行 10 月會議紀錄（一致同意持續升息、部分主張儘快升至中性）、新加坡 11 月整體 CPI +2.3%／核心 +1.9% 雙升且核心高於預期、泰國央行一致維持 1.00% 並上修成長預估、台灣 11 月工業生產指數 156.91 年增 29.38% 與製造業 161.41 年增 31.42% 雙創高、台灣 11 月批發年增 47.0%／零售年增 0.4%／餐飲年減 1.0% 及 M1B 年增 4.69%／M2 年增 6.10%、加拿大 10 月 GDP 月增 0.2% 與 11 月初步估計 -0.1%、美國 Q3 GDP 第三次估計維持年化 +4.3%、美國 11 月 PCE 年增 3.8%／核心年增 3.4% 與所得支出各月增 0.3%／0.4%、耐久財訂單月減 1.6% 與核心資本財月減 1.5%、初領失業金 18.1 萬人與續領 165.2 萬人、新屋銷售年率 56.2 萬戶月減 11.1% 創 2022 年 9 月以來最低、EIA 原油庫存週增 82.8 萬桶、加拿大央行 12/9 決策討論摘要（明確共識升息至 2.75%）。同步修正 PCE／耐久財／初領失業金共識與前值口徑（原行事曆共識與實際共識不符），並補日本企業服務價格前值與共識、東京都核心 CPI 共識 +3.2%（前值 +2.9%）、日本失業率共識 2.4%。財報回填 KBH（營收 US$1.542512B、GAAP 稀釋 EPS US$1.07，淨訂單年減 24%）。Fed 官員行程複查理事會官方日曆與媒體訊息：12/21–12/27 無已確認演講／聽證／訪談（12/24 聯邦政府辦公室關閉，下一個為 12/30 FOMC 紀錄）。植田 12/24 經團連談話 BOJ 官方時刻仍 undecided，time_known=false 維持。財報完整性複核：12/23–12/27 無新增主要財報（僅小型公司估計日期），本週維持 RFIL／PAYX／KBH 三家。"
+      "notes": "12/25 例行更新：回填 12/24 已公布三項——日本 11 月企業服務價格指數年增 3.7%（低於共識 4.0%，扣除國際運輸持平 3.2%、高人件費率服務 2.8%）、植田和男經團連談話（AI 為升息時機與步調判斷因素、未給下次升息時點，官方講稿為來源）、美股聖誕夜提前收盤已完成；補入原 pending 的韓國 12 月消費者信心指數 102.0（連三月降、8 個月低點，台北 12/24 05:00）。Fed 官員行程複查理事會官方日曆與媒體訊息：本週無已確認演講／聽證／訪談。財報完整性複核：12/24–12/27 無新增主要財報（僅小型公司估計日期），本週維持 RFIL／PAYX／KBH 三家且實際值已齊。東京都 CPI 與日本失業率 12/25 07:30 台北公布，待下次回填。"
     }
   }
 }
