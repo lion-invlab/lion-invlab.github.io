@@ -5424,8 +5424,10 @@ def main():
         le_template_html = str(le_template)  # freeze before removing the original card from the live list
         for old_card in le_list.find_all("details", class_="earnings-accordion", recursive=False):
             old_card.decompose()
-        for x in last_earn.get("events", []):
-            if int(x.get("stars") or 0) < 5 or x.get("status") != "released": continue
+        _lw_earn_events = last_earn.get("events", [])
+        _lw_min_stars = 5 if any(int(x.get("stars") or 0) >= 5 and x.get("status") == "released" for x in _lw_earn_events) else 4
+        for x in _lw_earn_events:
+            if int(x.get("stars") or 0) < _lw_min_stars or x.get("status") != "released": continue
             card = BeautifulSoup(le_template_html, "html.parser").find("details", class_="earnings-accordion")
             if card is None: raise ValueError("Frozen Monday retrospective earnings prototype could not be parsed")
             day, clock = dateparts(x.get("date", ""))
@@ -5440,12 +5442,12 @@ def main():
                 update_actual_results_grid(grid, x)
                 update_published_earnings_detail_fields(details, x, clock)
             le_list.append(card)
-        if not le_list.select("details.earnings-accordion"): raise ValueError("W45 has no verified five-star published earnings")
+        if not le_list.select("details.earnings-accordion"): raise ValueError("previous week has no verified published earnings")
         le_range=f"{last_earn.get('week_start','')[5:7]}/{last_earn.get('week_start','')[8:10]}～{last_earn.get('week_end','')[5:7]}/{last_earn.get('week_end','')[8:10]}"
         le_summary=le_details.select_one("summary")
         if le_summary: set_text(le_summary, f"展開上週財報行事曆（{le_range}）")
         le_heading=le.select_one(".calendar-status-heading.published")
-        if le_heading: set_text(le_heading, "上週已公布｜五星財報，依公布日期排序")
+        if le_heading: set_text(le_heading, "上週已公布｜五星財報，依公布日期排序" if _lw_min_stars >= 5 else "上週已公布｜假期週無五星財報，列四星代表性財報，依公布日期排序")
         le_source=le.select_one(".source")
         if le_source: set_text(le_source, f"排序依美國公司實際公布日期（{le_range.replace('～','→')}）；台灣時間另列。僅納入重要性五星的已公布代表性公司，非所有市場財報完整清單。EPS 及營收採 GAAP／非 GAAP 時已註明口徑；未能核實的欄位明確標示待核。")
 
