@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-25",
+  "report_date": "2026-12-28",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-25-review-muse.html",
-  "preview_git_blob_sha": "dda59a8d9c31d2d965474af5fbb5f4d04039aea5",
+  "preview_path": "preview/main/2026-12-28-review-muse.html",
+  "preview_git_blob_sha": "e965264fc986c9308c342cc46615ca5b48b28b3a",
   "index_path": "index.html",
-  "index_git_blob_sha": "5c1316a78f145cee11132b45aebb1905e0e73f3e",
-  "commit_marker": "[publish-tac-report:2026-12-25]",
+  "index_git_blob_sha": "2d8b802c9178ec3efeeb49e43004fc6f2649df58",
+  "commit_marker": "[publish-tac-report:2026-12-28]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-25",
-    "evidence": "User explicitly approved at 2026-12-25 05:55 Asia/Taipei: 「核准發布 12/25 早報到首頁」, after reviewing the 12/25 holiday-edition MUSE review version (preview/main/2026-12-25-review-muse.html, blob dda59a8d) with summary title 「晶片管制再轉硬費半收黑，台股量縮反彈站回三萬八」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "approved_at": "2026-12-26",
+    "evidence": "User explicitly approved at 2026-12-26 07:03 Asia/Taipei: 「核准發布 12/28 正式版」, after reviewing the 12/28 Monday MUSE review version (preview/main/2026-12-28-review-muse.html, blob e965264f) including quote-date label corrections across all 44 items and the FOMC minutes row (12/31 03:00 Taipei) added to the Fed card, with summary title 「北京警告必將反制，晶片管制成週一最大變數，台股守線等量能確認」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-24",
-    "git_blob_sha": "a41d100e77379e95a89b4c93b6f42f0a10ac93c6",
-    "archived_path": "history/index_2026-12-24.html",
+    "report_date": "2026-12-25",
+    "git_blob_sha": "5c1316a78f145cee11132b45aebb1905e0e73f3e",
+    "archived_path": "history/index_2026-12-25.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-25-review-muse.html (MUSE self-produced holiday-edition review version, trading date 2026-12-24 US early close; 12/25 Taiwan and US markets closed, published per owner holiday rule) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-28-review-muse.html (MUSE self-produced Monday review version, trading date 2026-12-24 US early close; 12/25 Taiwan and US markets closed, published per owner holiday rule) via the full release transformation (build_review_html.to_release_html): status label 週一審核版→週一正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
