@@ -35,18 +35,18 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
  <div class="meta"><span class="pill">判讀尺：近九年中位約 15%</span><span class="pill">10% 以下＝歷史低檔</span><span class="pill">17% 以上＝偏高</span><span class="pill">20% 以上＝極端</span></div>
 </header>
 <section class="card" style="margin-bottom:15px">
- <h2>現階段解讀（2026/12/15）</h2>
- <p class="desc" style="margin:6px 0 0"><b>現在的位置：</b>空頭比例約 9.9%，落在近九年約第 11 百分位，仍在歷史低檔——市場上押跌的部位很少，空頭偏輕。</p>
- <p class="desc" style="margin:8px 0 0"><b>方向的變化：</b>較前一期 9.4% 回升，空頭股數增加 6.25%。指數在高檔附近、空頭卻開始增加，比較像機構在高檔買保險（避險），不是恐慌性看空；但也代表有人開始覺得下檔風險變大。</p>
- <p class="desc" style="margin:8px 0 0"><b>對操作的含義：</b>空頭這麼輕，保護墊很薄——如果指數跌破支撐，靠空頭回補的買盤很少，跌勢容易加速；反過來若突破新高，軋空的燃料也有限，漲勢要靠真買盤。結論：目前不是空頭擁擠的危險訊號，但也不是可以放心追價的位置；下一期 12/15 結算（12/24 公布）若空頭續增且指數轉弱，才是避險升級的警訊。</p>
+ <h2>現階段解讀（2026/12/25）</h2>
+ <p class="desc" style="margin:6px 0 0"><b>現在的位置：</b>12/15 結算空頭比例約 10.5%，落在近九年約第 18 百分位，剛跨出 10% 的歷史低檔線，但離中位約 15% 還有一段——空頭仍偏輕，只是沒上期那麼輕。</p>
+ <p class="desc" style="margin:8px 0 0"><b>方向的變化：</b>連續第二期增加（9.4%→9.9%→約 10.5%）：空頭股數本期增加 3.5%，同時流通股數減少約 2.5%，兩邊一起把比例推高，不全是空頭加碼。結算日指數在低檔附近，比較像下跌過程中機構加買保險；結算後指數反彈約 7%，這批空頭目前站在逆風面。</p>
+ <p class="desc" style="margin:8px 0 0"><b>對操作的含義：</b>保護墊比上期厚一點、但仍薄——跌破支撐時回補買盤仍有限，突破續漲時軋空燃料略增。還不是空頭擁擠的危險訊號；下一期 12/31 結算（1/12 公布）若空頭續增且指數轉弱，才是避險升級的警訊。</p>
 </section>
 <section class="kpis">
  <div class="kpi"><div class="kpi-label">最新空頭未平倉比例</div><div class="kpi-value" id="latestRatio">—</div><div class="kpi-foot" id="latestRatioDate">—</div></div>
  <div class="kpi"><div class="kpi-label">最新 SPY NAV</div><div class="kpi-value" id="latestNav">—</div><div class="kpi-foot" id="latestNavDate">—</div></div>
- <div class="kpi"><div class="kpi-label">有效空單比例觀測</div><div class="kpi-value" id="validCount">—</div><div class="kpi-foot">共 210 筆歷史觀測；1 筆缺少同日分母</div></div>
+ <div class="kpi"><div class="kpi-label">有效空單比例觀測</div><div class="kpi-value" id="validCount">—</div><div class="kpi-foot">共 211 筆歷史觀測；1 筆缺少同日分母</div></div>
 </section>
 <section class="card">
- <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc"><b>重點：紅線方向跟藍線一不一致。</b>紅線是空頭比例（左軸），藍線是 SPY 價格（右軸）；最新比例約 9.9%（2026/11/30 結算），落在近九年約第 11 百分位，仍屬歷史低檔——空頭部位偏輕，但已較前一期回升。</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
+ <div class="card-head"><div><h2>SPY 空頭未平倉比例 × NAV</h2><div class="desc"><b>重點：紅線方向跟藍線一不一致。</b>紅線是空頭比例（左軸），藍線是 SPY 價格（右軸）；最新比例約 10.5%（2026/12/15 結算），落在近九年約第 18 百分位，剛跨出 10% 歷史低檔線——空頭部位仍偏輕，但已連續第二期回升。</div></div><div class="desc" id="dataAsOf">資料載入中…</div></div>
  <div class="controls" aria-label="時間範圍">
   <button data-range="1">近 1 年</button><button data-range="3">近 3 年</button><button data-range="5">近 5 年</button><button data-range="all" class="active">完整期間</button>
  </div>
@@ -74,9 +74,9 @@ header:after{content:"";position:absolute;width:250px;height:250px;border:1px so
 <details class="method" open>
  <summary>資料來源與計算方式</summary>
  <div class="method-body">
-  <p><strong>空頭未平倉比例</strong>＝Short Interest Shares ÷ Shares Outstanding × 100。空單資料取自 <a href="https://www.chartmill.com/stock/quote/SPY/ownership/short-interest" target="_blank" rel="noopener">ChartMill SPY Short Interest 歷史表</a>；分母採 State Street SPDR S&amp;P 500 ETF Trust 官方 NAV 歷史檔中與每筆 Settlement Date 完全相同日期的 Shares Outstanding。</p>
-  <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一筆可用交易日的原始 NAV 值呈現（2026/12 資料截至 12/04）；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
-  <p>空單資料涵蓋 2017/12/29–2026/11/30，共 211 筆；其中 210 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/04。</p>
+  <p><strong>空頭未平倉比例</strong>＝Short Interest Shares ÷ Shares Outstanding × 100。空單資料取自 FINRA 結算公布（歷史序列原取自 <a href="https://www.chartmill.com/stock/quote/SPY/ownership/short-interest" target="_blank" rel="noopener">ChartMill SPY Short Interest 歷史表</a>）；分母採 State Street SPDR S&amp;P 500 ETF Trust 官方 NAV 歷史檔中與每筆 Settlement Date 完全相同日期的 Shares Outstanding。</p>
+  <p><strong>NAV</strong>採 State Street 官方 NAV 歷史檔的每股淨值。為避免 2,244 個日資料點造成畫面過度密集，圖表以每月最後一筆可用交易日的原始 NAV 值呈現（2026/12 資料截至 12/23）；不插值、不推估。NAV 與空單比例各自依其實際觀測日期繪製。</p>
+  <p>空單資料涵蓋 2017/12/29–2026/12/15，共 212 筆；其中 211 筆有精確同日分母。2017/12/29 缺少同日分母，保留缺值，不計算比例。NAV 資料涵蓋 2018/01/02–2026/12/23。</p>
   <p>資料檔：<a href="../../data/spy-short-interest/spy-short-interest.json" target="_blank" rel="noopener">SPY Short Interest / NAV JSON</a>。</p>
  </div>
 </details>

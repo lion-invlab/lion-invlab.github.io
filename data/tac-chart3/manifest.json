@@ -9,10 +9,10 @@
       "series_id": "VIXCLS",
       "artifact_id": 13859041307,
       "artifact_sha256": "6d653f79661a8dbf169b402e27dbb84c4d606d9004332e97854fee98df5faf65",
-      "current_rows": 9643,
+      "current_rows": 9648,
       "current_span": {
         "first": "1990-01-02",
-        "last": "2026-12-17"
+        "last": "2026-12-24"
       },
       "initial_release_rows": 4153,
       "initial_release_span": {
@@ -48,10 +48,10 @@
       "series_id": "NFCI",
       "artifact_id": 13859024693,
       "artifact_sha256": "649cc2f38a07c7619e3bc1a33af332e33861defe06162ca990582797311019cb",
-      "current_rows": 2919,
+      "current_rows": 2920,
       "current_span": {
         "first": "1971-01-08",
-        "last": "2026-12-11"
+        "last": "2026-12-18"
       },
       "initial_release_rows": 810,
       "initial_release_span": {
@@ -87,10 +87,10 @@
       "series_id": "NFCICREDIT",
       "artifact_id": 13860389018,
       "artifact_sha256": "f326a81adc05e84a2d0f500127f417f3f40f7374985d9a49c5322d3fe9d97440",
-      "current_rows": 2919,
+      "current_rows": 2920,
       "current_span": {
         "first": "1971-01-08",
-        "last": "2026-12-11"
+        "last": "2026-12-18"
       },
       "initial_release_rows": 752,
       "initial_release_span": {
@@ -126,10 +126,10 @@
       "series_id": "STLFSI4",
       "artifact_id": 13858851611,
       "artifact_sha256": "ecdf384b5f3120e4869121fb05bb81e4546e29e499f4aad1e1382ed3ea5de599",
-      "current_rows": 1720,
+      "current_rows": 1721,
       "current_span": {
         "first": "1993-12-31",
-        "last": "2026-12-11"
+        "last": "2026-12-18"
       },
       "initial_release_rows": 212,
       "initial_release_span": {
@@ -3521,7 +3521,7 @@
     "forward_fill": false,
     "license_status": "review_required_before_redistribution"
   },
-  "last_incremental_at": "2026-12-18T01:11:57+00:00",
+  "last_incremental_at": "2026-12-25T00:52:44+00:00",
   "last_incremental_results": [
     {
       "series_id": "VIXCLS",
@@ -3603,11 +3603,11 @@
   "overall_status": "PASS",
   "chart_dataset": {
     "file": "chart3_market_stress.json",
-    "sha256": "a68f00d8fc5e475f93eda4addc0bbf58fc180ff235cf35649721a7ced54c24f6",
-    "bytes": 1497809,
+    "sha256": "0fdb6200c31c67059f974cabf250063de8e9cd9f3b300173397139a48e7942bd",
+    "bytes": 1498513,
     "qa_file": "chart3_market_stress_qa.json",
     "status": "PASS",
-    "generated_at": "2026-12-18T01:11:57+00:00"
+    "generated_at": "2026-12-25T00:52:44+00:00"
   },
   "source_branch": "simulation/tac-process-lab-2026-11-06",
   "deployment_branch": "main",
@@ -3661,15 +3661,15 @@
   },
   "sp500_data": {
     "path": "data/tac-chart3/sp500_daily_close_1927-2026.compact.json",
-    "git_blob_sha1": "5db518457527737e87a5ba4d2edad030ab7a83d3",
-    "dataset_sha256": "43dba003b7310d312cc40675d4fc98e025e3dd2d433bd55e1208d962d82e348f",
+    "git_blob_sha1": "179763d3d39e748f9d547153f51c3618a562257d",
+    "dataset_sha256": "896851897112570512c2ee660a00f59c7b78d20287f002eb9a4a26a7cee9af52",
     "start": "1927-12-30",
-    "end": "2026-12-07",
-    "rows": 24847,
+    "end": "2026-12-11",
+    "rows": 24851,
     "encoding": "zlib+base64",
     "long_history_source": "FJA pinned repository commit f50e4612d69cf14e4ac8a20b7a42d29f0f081825; repository README identifies SP500.csv source as Yahoo Finance.",
     "long_history_license": "Repository contains MIT LICENSE for repository contents; upstream Yahoo Finance data rights/terms are separate and remain unverified for redistribution.",
-    "recent_snapshot_source": "Validated recent compact baseline through 2026-12-07; appended only verified TAC daily-report S&P 500 cash-index observations through 2026-12-07.",
+    "recent_snapshot_source": "Validated recent compact baseline through 2026-12-07; 2026-12-08 to 2026-12-11 appended from FRED SP500 official daily closes (retrieved 2026-12-15). Manifest span/blob corrected 2026-12-25 to match the deployed compact file.",
     "merge_rule": "Use FJA observations strictly before 1993-12-31; retain validated recent compact observations and append only SHA-256-verified daily increments; no interpolation or forward-fill.",
     "boundary_overlap_date": "1993-12-31",
     "boundary_abs_difference_points": 0,
@@ -3734,9 +3734,9 @@
       "frequency": "daily close",
       "span": [
         "1990-01-02",
-        "2026-12-17"
+        "2026-12-24"
       ],
-      "valid_observations": 9341,
+      "valid_observations": 9346,
       "null_observations": 302,
       "source_missing_value_events": 305,
       "missing_event_resolution": "Three previously missing events were later revised to values; no interpolation or forward-fill.",
@@ -3751,9 +3751,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1971-01-08",
-        "2026-12-11"
+        "2026-12-18"
       ],
-      "valid_observations": 2919,
+      "valid_observations": 2920,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; confirm Chicago Fed series terms and public redistribution rights before release.",
       "attribution": "Federal Reserve Bank of Chicago, Chicago Fed National Financial Conditions Index [NFCI], retrieved via FRED.",
@@ -3766,9 +3766,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1971-01-08",
-        "2026-12-11"
+        "2026-12-18"
       ],
-      "valid_observations": 2919,
+      "valid_observations": 2920,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; confirm Chicago Fed series terms and public redistribution rights before release.",
       "methodology_note": "Component/subindex of NFCI; not an independent second risk confirmation.",
@@ -3782,9 +3782,9 @@
       "frequency": "weekly ending Friday",
       "span": [
         "1993-12-31",
-        "2026-12-11"
+        "2026-12-18"
       ],
-      "valid_observations": 1720,
+      "valid_observations": 1721,
       "null_observations": 0,
       "rights_status": "FRED page marks data copyrighted; verify the series-specific copyright label and public redistribution terms before release.",
       "attribution": "Federal Reserve Bank of St. Louis, St. Louis Fed Financial Stress Index [STLFSI4], retrieved via FRED.",
@@ -3793,9 +3793,9 @@
   ],
   "risk_data": {
     "path": "data/tac-chart3/chart3_market_stress.json",
-    "git_blob_sha1": "23cb7d07e8adc1cdd0741113e0944837af042c7a",
-    "note": "Updated 2026-12-18: FRED fredgraph.csv current-snapshot revision sync (2015+) plus new observations (weekly series through 2026-12-11; VIXCLS through 2026-12-16 from FRED and 2026-12-17 Cboe official close 20.38). Vintage/initial-release archive fields unchanged.",
-    "snapshot_identifier": "23cb7d07e8adc1cdd0741113e0944837af042c7a",
+    "git_blob_sha1": "81a00f7082ff9b9244ab5ebe406224fbe9f42dd9",
+    "note": "Updated 2026-12-25: FRED fredgraph.csv current-snapshot revision sync (2015+) plus new observations (weekly series through 2026-12-18; VIXCLS through 2026-12-23 from FRED and 2026-12-24 Cboe official close 14.82). Vintage/initial-release archive fields unchanged.",
+    "snapshot_identifier": "81a00f7082ff9b9244ab5ebe406224fbe9f42dd9",
     "identifier_type": "git_blob_sha1_of_chart3_market_stress_json"
   },
   "risk_data_notes": {
