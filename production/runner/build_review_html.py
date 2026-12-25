@@ -237,8 +237,17 @@ def populate_fed_weekly_agenda(soup, data):
         raise ValueError("Fed weekly agenda title slot changed unexpectedly")
     week_start = str(data.get("calendar", {}).get("week_start", ""))[:10]
     week_end = str(data.get("calendar", {}).get("week_end", ""))[:10]
+    # Fed section must include FOMC minutes releases, not only officials'
+    # agendas (user screenshot 2026-12-26: minutes in calendar but not rendered
+    # because the name matched no speaker). Minutes/policy events render as
+    # rows; the "no officials agenda" empty note stays unless an official
+    # actually has a session.
     speaker_pattern = re.compile(
-        r"Fed|Federal Reserve|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams",
+        r"Fed|Federal Reserve|FOMC|會議紀要|聯準會|Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams",
+        re.I,
+    )
+    officer_pattern = re.compile(
+        r"Waller|Bowman|Goolsbee|Barkin|Logan|Schmid|Jefferson|Barr|Daly|Hammack|Williams|Powell|Cook|Kugler|Musalem|Collins|Harker|Bostic|Kashkari|Mester|George|Evans|Rosengren|Kaplan|Bullard|Quarles|Clarida|Brainard",
         re.I,
     )
     records = [
@@ -285,7 +294,7 @@ def populate_fed_weekly_agenda(soup, data):
             link_slot.attrs.pop("href", None)
         listing.append(row)
         rendered_names.append(str(event.get("name", "")))
-    if records:
+    if any(officer_pattern.search(str(e.get("name", ""))) for e in records):
         empty.attrs["hidden"] = "hidden"
     else:
         empty.attrs.pop("hidden", None)

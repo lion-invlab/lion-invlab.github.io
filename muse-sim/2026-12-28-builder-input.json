@@ -4289,5 +4289,14 @@
         "prev_close": 42.753
       }
     }
-  }
+  },
+  "fed_weekly_events": [
+    {
+      "date": "2026-12-31T03:00:00+08:00",
+      "name": "美國 FOMC 12/8–9 會議紀要公布",
+      "impact": "台北 12/31 03:00（美東 12/30 14:00）公布；看升息後官員對再升息與 2027 年路徑的討論強度，直接影響利率定價。",
+      "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "officials_agenda": "本週尚無已核實的聯準會官員公開行程。"
+    }
+  ]
 }
