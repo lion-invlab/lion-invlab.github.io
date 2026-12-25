@@ -564,7 +564,7 @@
   },
   "bonds": {
     "2年期美債殖利率": {
-      "display": "4.856%",
+      "display": "4.856%（12/24）",
       "change_display": "-0.20%",
       "source": {
         "name": "Investing.com｜2年期美債殖利率歷史資料",
@@ -586,7 +586,7 @@
       "instrument_url": "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data"
     },
     "10年期美債殖利率": {
-      "display": "5.028%",
+      "display": "5.028%（12/24）",
       "change_display": "-0.01%",
       "source": {
         "name": "Investing.com｜10年期美債殖利率歷史資料",
@@ -608,7 +608,7 @@
       "instrument_url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
     },
     "30年期美債殖利率": {
-      "display": "5.432%",
+      "display": "5.432%（12/24）",
       "change_display": "+0.09%",
       "source": {
         "name": "Investing.com｜30年期美債殖利率歷史資料",
@@ -632,7 +632,7 @@
   },
   "fx": {
     "美元指數": {
-      "display": "105.76",
+      "display": "105.76（12/24）",
       "change_display": "-0.28%",
       "source": {
         "name": "Investing.com｜美元指數歷史資料",
@@ -674,7 +674,7 @@
       }
     },
     "歐元／美元": {
-      "display": "1.0704",
+      "display": "1.0704（12/24）",
       "change_display": "+0.26%",
       "source": {
         "name": "Investing.com｜歐元／美元歷史資料",
@@ -695,7 +695,7 @@
       }
     },
     "英鎊／美元": {
-      "display": "1.2792",
+      "display": "1.2792（12/24）",
       "change_display": "+0.30%",
       "source": {
         "name": "Investing.com｜英鎊／美元歷史資料",
@@ -716,7 +716,7 @@
       }
     },
     "澳幣／美元": {
-      "display": "0.6516",
+      "display": "0.6516（12/24）",
       "change_display": "+0.15%",
       "source": {
         "name": "Investing.com｜澳幣／美元歷史資料",
@@ -737,7 +737,7 @@
       }
     },
     "美元／日圓": {
-      "display": "161.95",
+      "display": "161.95（12/24）",
       "change_display": "+0.07%",
       "source": {
         "name": "Investing.com｜美元／日圓歷史資料",
@@ -760,7 +760,7 @@
   },
   "energy": {
     "WTI原油期貨": {
-      "display": "80.93",
+      "display": "80.93（12/24）",
       "change_display": "-0.44%",
       "instrument_url": "https://hk.investing.com/commodities/crude-oil-historical-data",
       "display_name": "WTI 原油期貨",
@@ -784,7 +784,7 @@
       }
     },
     "Brent原油期貨": {
-      "display": "88.22",
+      "display": "88.22（12/24）",
       "change_display": "-0.26%",
       "instrument_url": "https://hk.investing.com/commodities/brent-oil-historical-data",
       "display_name": "Brent 原油期貨",
@@ -810,7 +810,7 @@
   },
   "metals": {
     "黃金期貨 GC": {
-      "display": "3,646.70",
+      "display": "3,646.70（12/24）",
       "change_display": "+0.78%",
       "instrument_url": "https://hk.investing.com/commodities/gold-historical-data",
       "display_name": "黃金期貨",
@@ -834,7 +834,7 @@
       }
     },
     "白銀期貨 SI": {
-      "display": "42.753",
+      "display": "42.753（12/24）",
       "change_display": "+2.26%",
       "instrument_url": "https://hk.investing.com/commodities/silver-historical-data",
       "display_name": "白銀期貨",
@@ -860,7 +860,7 @@
   },
   "risk": {
     "vix": {
-      "display": "14.82",
+      "display": "14.82（12/24）",
       "change_display": "-5.48%",
       "source": {
         "name": "Investing.com HK｜CBOE Volatility Index 歷史資料",
@@ -881,7 +881,7 @@
       }
     },
     "move": {
-      "display": "82.73",
+      "display": "82.73（12/24）",
       "change_display": "-2.73%",
       "source": {
         "name": "Investing.com｜ICE BofAML MOVE",
@@ -903,7 +903,7 @@
       }
     },
     "fear_greed": {
-      "display": "54",
+      "display": "54（12/24）",
       "change_display": "+12.50%",
       "value": 54,
       "as_of": "2026-12-24",
@@ -1228,7 +1228,7 @@
     "FedWatch維持11.8%/升息88.2%（2026-12-26原頁逐欄核對，上一日欄同值、Future 95.830不變）",
     "Fed官員12/28-1/3官方日曆無公開行程（媒體複查一致，臨時訪談可能臨時宣布）",
     "週一12/28英澳加Boxing Day補假休市；DAX 12/24休市標示12/23收盤",
-    "12/25休市指數標註報價日期12/24（DAX標12/23收盤）；日經、上海、深證、新台幣12/25正常開市，不標日期",
+    "12/25休市項目標註報價日期12/24（44項全部適用：指數、類股區標題、美債、匯率、能源金屬、情緒；DAX標12/23收盤）；日經、上海、深證、新台幣12/25有報價，不標日期",
     "表格列修訂：FTSE、STOXX600、美元指數、Brent、WTI、黃金、白銀與12/25版頁首值有差，本版以2026-12-26直讀表格列為準",
     "W53行事曆由2026-12-26 04:35更新產出，推送狀態待行事曆排程確認"
   ],

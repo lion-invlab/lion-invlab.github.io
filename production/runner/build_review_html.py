@@ -22,6 +22,8 @@ STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date eviden
 # their actual last close date, e.g. （12/23）plus 休市). Markets that traded
 # normally on that day show no date suffix at all. Input producers must follow
 # this when composing display strings; do not annotate open markets.
+# Applies to ALL 44 items (indices, sector ETFs, bonds, FX, energy/metals,
+# sentiment), not only indices; sector rows may carry it in the section header.
 
 def sha_blob(text: str) -> str:
     b=text.encode("utf-8")
