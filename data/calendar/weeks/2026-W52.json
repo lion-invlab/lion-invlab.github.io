@@ -5,8 +5,8 @@
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
   "created_at": "2026-12-18T16:00:00+08:00",
-  "updated_at": "2026-12-25T04:35:00+08:00",
-  "source_report_date": "2026-12-25",
+  "updated_at": "2026-12-26T04:35:00+08:00",
+  "source_report_date": "2026-12-28",
   "wr_version": "5.20",
   "status": "incomplete",
   "events": {
@@ -832,8 +832,8 @@
         "importance_basis_source": "12/25 美股與債市全日休市，12/28 恢復正常交易；早報行情以休市呈現。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "美股 12/25 聖誕節全日休市（12/24 提前收盤），12/28 恢復正常交易。",
+        "status": "released",
         "impact_judgment": "12/25 美股與債市全日休市，12/28 恢復正常交易；早報行情以休市呈現。",
         "source": {
           "name": "NYSE holiday calendar summary",
@@ -858,8 +858,8 @@
         "importance_basis_source": "12/25 台股集中市場休市一日，交割順延次一營業日；12/24 與 12/28 照常開盤。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "台股 12/25 行憲紀念日休市一日，12/28 恢復交易。",
+        "status": "released",
         "impact_judgment": "12/25 台股集中市場休市一日，交割順延次一營業日；12/24 與 12/28 照常開盤。",
         "source": {
           "name": "臺灣證券交易所 — 市場開休市日期",
@@ -908,19 +908,21 @@
         "importance_stars": 4,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "全國 CPI 先行指標，檢驗日銀升息後通膨是否續高於目標。",
-        "previous": "11 月東京都整體 CPI +2.8% y/y、核心 CPI +2.9% y/y",
+        "previous": "11 月東京都整體 CPI +2.8% y/y、核心 CPI +2.8% y/y（修訂後，原公布 +2.9%）、核心核心 CPI +2.5% y/y",
         "forecast": "核心 CPI +3.2% y/y（行事曆共識）；整體 CPI 共識未取得",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "全國 CPI 先行指標，檢驗日銀升息後通膨是否續高於目標。",
+        "actual": "12 月東京都整體 CPI 年增 3.1%（11 月 +2.8%）；核心 CPI（扣除生鮮食品）年增 3.1%，低於共識 +3.2%，為 2025 年 6 月以來最快、連續第 4 個月高於日銀 2% 目標；核心核心 CPI（扣除生鮮食品與能源）年增 2.6%（11 月 +2.5%）。11 月核心 CPI 前值經修訂為 +2.8%（原公布 +2.9%）。",
+        "status": "released",
+        "impact_judgment": "東京都核心 CPI 升至 +3.1%，雖略低於共識，仍連續第 4 個月高於日銀 2% 目標，支持日銀 12/18 升息後續行緊縮的論述；全國 CPI 先行指標顯示通膨未退。",
         "source": {
-          "name": "Statistics Bureau schedule via TraderInput Japan",
-          "url": "http://Traderinput.com/terminal/macro/world/japan/",
-          "publisher": "Statistics Bureau of Japan schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/25 08:30 JST 換算台北 07:30 公布東京都區部 CPI 初值。",
-          "secondary_refs": []
+          "name": "Japan Times / NHK / Reuters — Tokyo-area December inflation",
+          "url": "https://www.japantimes.co.jp/business/2026/12/25/economy/tokyo-area-december-inflation/",
+          "publisher": "The Japan Times (Statistics Bureau of Japan data)",
+          "published_at": "2026-12-25",
+          "observed_at": "2026-12-26T04:35:00+08:00",
+          "notes": "12/25 08:30 JST（台北 07:30）公布初值；整體與核心 CPI 均 +3.1% y/y，核心核心 +2.6%。",
+          "secondary_refs": [
+            "https://www.nhk.or.jp/nhkworld/news/20261225de97773/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -938,23 +940,55 @@
         "importance_basis_source": "日本勞動市場緊俏程度與薪資通膨壓力。",
         "previous": "10 月失業率 2.4%",
         "forecast": "失業率 2.4%（行事曆共識，與 10 月相同）",
-        "actual": null,
-        "status": "upcoming",
-        "impact_judgment": "日本勞動市場緊俏程度與薪資通膨壓力。",
+        "actual": "11 月失業率（季調）2.5%，高於 10 月 2.4% 與共識 2.4%，為 8 月以來最高；有效求人倍率（季調）1.20 倍，高於 10 月 1.19 倍、為 2025 年 12 月以來最高。就業人數季調後減少 18 萬至 6,861 萬，失業人數增加 7 萬至 177 萬。",
+        "status": "released",
+        "impact_judgment": "失業率小幅升至 2.5%，但求人倍率同步升至 1.20 倍，勞動市場仍緊俏，薪資通膨壓力未明顯緩解。",
         "source": {
-          "name": "Statistics Bureau schedule via TraderInput Japan",
-          "url": "http://Traderinput.com/terminal/macro/world/japan/",
-          "publisher": "Statistics Bureau of Japan schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-18T16:00:00+08:00",
-          "notes": "12/25 08:30 JST 換算台北 07:30 公布勞動力調查。",
-          "secondary_refs": []
+          "name": "Jiji Press / Xinhua — Japan unemployment November 2026",
+          "url": "https://jen.jiji.com/business/economy/2026122500446/",
+          "publisher": "Jiji Press (Statistics Bureau of Japan / MHLW data)",
+          "published_at": "2026-12-25",
+          "observed_at": "2026-12-26T04:35:00+08:00",
+          "notes": "12/25 08:30 JST（台北 07:30）公布；失業率 2.5%、有效求人倍率 1.20 倍。",
+          "secondary_refs": [
+            "https://english.news.cn/20261225/8be743ee504a43c990d750a8103db9bd/c.html"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
         "time_known": true,
         "data_unit": "%",
         "data_reference": "Japan Labour Force Survey November 2026"
+      },
+      {
+        "id": "w52-cn-industrial-profits-202611",
+        "event_date": "2026-12-27T09:30:00+08:00",
+        "region": "中國",
+        "event_name": "中國 1–11 月規模以上工業企業利潤",
+        "importance_stars": 3,
+        "importance_basis": "major_event_assessment",
+        "importance_basis_source": "工業企業獲利動能與上游價格傳導，週末唯一重要亞洲數據。",
+        "previous": "1–10 月累計年增 +16.0%（10 月單月 +20.1%）",
+        "forecast": "1–11 月累計年增 +15.5%（行事曆共識）",
+        "actual": null,
+        "status": "upcoming",
+        "impact_judgment": "工業企業獲利動能與上游價格傳導，週末唯一重要亞洲數據。",
+        "source": {
+          "name": "National Bureau of Statistics of China schedule via economic calendar",
+          "url": "https://tradingeconomics.com/china/corporate-profits",
+          "publisher": "National Bureau of Statistics of China schedule summary",
+          "published_at": null,
+          "observed_at": "2026-12-26T04:35:00+08:00",
+          "notes": "國家統計局例行於每月 27 日 09:30（北京／台北同時間）公布，12/27 為週日照常公布。",
+          "secondary_refs": [
+            "https://for-ex.news/en/calendar/event/cn-industrial-profits-yoy/"
+          ]
+        },
+        "previous_applicable": true,
+        "forecast_applicable": true,
+        "time_known": true,
+        "data_unit": "%",
+        "data_reference": "China Industrial Profits Jan-Nov 2026"
       }
     ],
     "earnings": [
@@ -1193,18 +1227,17 @@
       "https://investor.kbhome.com/company-news/news-releases/press-release-details/2026/KB-HOME-TO-RELEASE-2026-FOURTH-QUARTER-AND-FULL-YEAR-EARNINGS-ON-DECEMBER-22-2026/default.aspx"
     ],
     "pending": [
-      "Fed 官員行程（含媒體訪談）W52 無已確認場次；2026-12-25 已複查理事會官方 12 月日曆（12/24 聯邦政府辦公室關閉、12/25 聖誕節假期，下一個為 12/30 FOMC 紀錄）與媒體訊息，無新增演講／聽證／訪談。",
-      "日本 12 月東京都 CPI 與 11 月失業率（12/25 07:30 台北）尚未公布，例行更新回填；12/26–12/27 週末無排定經濟或財報事件。",
-      "德國 Ifo／GfK 等次要事件本週已於 12/17 前公布或時刻未確認，未收錄。"
+      "中國 1–11 月工業企業利潤 12/27（日）09:30 台北公布，待例行更新回填；12/26–12/27 週末其餘無排定重大經濟或財報事件。",
+      "Fed 官員行程（含媒體訪談）W52 無已確認場次；2026-12-26 複查理事會官方 12 月日曆與媒體訊息，無新增演講／聽證／訪談。"
     ],
     "wr_attestations": {
       "read_completed_at": "2026-12-18T16:00:00+08:00",
       "note": "比照 2026-W51 檔格式建立；wr_version 沿用 W51 之 5.20。"
     },
     "last_calendar_update": {
-      "at": "2026-12-25T04:35:00+08:00",
+      "at": "2026-12-26T04:35:00+08:00",
       "by": "Muse (tac-calendar-update)",
-      "notes": "12/25 例行更新：回填 12/24 已公布三項——日本 11 月企業服務價格指數年增 3.7%（低於共識 4.0%，扣除國際運輸持平 3.2%、高人件費率服務 2.8%）、植田和男經團連談話（AI 為升息時機與步調判斷因素、未給下次升息時點，官方講稿為來源）、美股聖誕夜提前收盤已完成；補入原 pending 的韓國 12 月消費者信心指數 102.0（連三月降、8 個月低點，台北 12/24 05:00）。Fed 官員行程複查理事會官方日曆與媒體訊息：本週無已確認演講／聽證／訪談。財報完整性複核：12/24–12/27 無新增主要財報（僅小型公司估計日期），本週維持 RFIL／PAYX／KBH 三家且實際值已齊。東京都 CPI 與日本失業率 12/25 07:30 台北公布，待下次回填。"
+      "notes": "12/26（六）例行更新：回填 12/25 已公布三項——東京都 12 月核心 CPI +3.1% y/y（整體 +3.1%、核心核心 +2.6%，低於共識 +3.2% 但連 4 月高於日銀目標）、日本 11 月失業率 2.5%（求人倍率 1.20 倍）、美股聖誕節與台股行憲紀念日休市已完成；新增 12/27（日）09:30 中國 1–11 月工業企業利潤（週末唯一重要亞洲數據，共識累計年增 +15.5%）。Fed 行程複查：本週無已確認演講／聽證／訪談。財報完整性複核：本週維持 RFIL／PAYX／KBH 三家且實際值已齊，週末無財報。同批預抓下週 2026-W53（12/28–1/3）整週檔。"
     }
   }
 }
