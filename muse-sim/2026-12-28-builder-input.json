@@ -175,7 +175,7 @@
   ],
   "global_markets": {
     "道瓊工業指數": {
-      "display": "50,539.15",
+      "display": "50,539.15（12/24）",
       "change_display": "+0.86%",
       "source": {
         "name": "Investing.com｜道瓊工業指數歷史資料",
@@ -197,7 +197,7 @@
       "label": "道瓊工業指數"
     },
     "標普500指數": {
-      "display": "7,430.93",
+      "display": "7,430.93（12/24）",
       "change_display": "+0.71%",
       "source": {
         "name": "Investing.com｜標普500指數歷史資料",
@@ -219,7 +219,7 @@
       "label": "標普500指數"
     },
     "那斯達克綜合指數": {
-      "display": "25,187.15",
+      "display": "25,187.15（12/24）",
       "change_display": "+0.63%",
       "source": {
         "name": "Investing.com｜那斯達克綜合指數歷史資料",
@@ -241,7 +241,7 @@
       "label": "那斯達克綜合指數"
     },
     "羅素2000指數": {
-      "display": "2,701.40",
+      "display": "2,701.40（12/24）",
       "change_display": "+0.47%",
       "source": {
         "name": "Investing.com｜羅素2000指數歷史資料",
@@ -263,7 +263,7 @@
       "label": "羅素2000指數"
     },
     "費城半導體指數": {
-      "display": "9,743.30",
+      "display": "9,743.30（12/24）",
       "change_display": "-0.90%",
       "source": {
         "name": "Investing.com HK｜費城半導體指數歷史資料",
@@ -285,7 +285,7 @@
       "label": "費城半導體指數"
     },
     "日經225": {
-      "display": "60,245.04（12/25）",
+      "display": "60,245.04",
       "change_display": "-0.61%",
       "source": {
         "name": "Investing.com｜日經225歷史資料",
@@ -307,7 +307,7 @@
       "label": "日經225"
     },
     "韓國 KOSPI": {
-      "display": "5,246.43",
+      "display": "5,246.43（12/24）",
       "change_display": "+0.44%",
       "source": {
         "name": "Investing.com｜韓國 KOSPI歷史資料",
@@ -329,7 +329,7 @@
       "label": "韓國 KOSPI"
     },
     "台灣加權指數": {
-      "display": "38,040.02",
+      "display": "38,040.02（12/24）",
       "change_display": "+2.06%",
       "source": {
         "name": "Investing.com｜台灣加權指數歷史資料",
@@ -351,7 +351,7 @@
       "label": "台灣加權指數"
     },
     "新加坡海峽時報指數 STI": {
-      "display": "4,825.70",
+      "display": "4,825.70（12/24）",
       "change_display": "+0.41%",
       "source": {
         "name": "Investing.com｜新加坡海峽時報指數 STI歷史資料",
@@ -373,7 +373,7 @@
       "label": "新加坡海峽時報指數 STI"
     },
     "澳洲 S&P/ASX 200": {
-      "display": "9,026.90",
+      "display": "9,026.90（12/24）",
       "change_display": "+0.65%",
       "source": {
         "name": "Investing.com｜澳洲 S&P/ASX 200歷史資料",
@@ -395,7 +395,7 @@
       "label": "澳洲 S&P/ASX 200"
     },
     "上海綜合指數": {
-      "display": "3,582.00（12/25）",
+      "display": "3,582.00",
       "change_display": "-0.05%",
       "source": {
         "name": "Investing.com｜上海綜合指數歷史資料",
@@ -417,7 +417,7 @@
       "label": "上海綜合指數"
     },
     "深證成指": {
-      "display": "10,310.05（12/25）",
+      "display": "10,310.05",
       "change_display": "-1.60%",
       "source": {
         "name": "Investing.com｜深證成指歷史資料",
@@ -439,7 +439,7 @@
       "label": "深證成指"
     },
     "香港恆生指數": {
-      "display": "22,697.41",
+      "display": "22,697.41（12/24）",
       "change_display": "+0.46%",
       "source": {
         "name": "Investing.com｜香港恆生指數歷史資料",
@@ -461,7 +461,7 @@
       "label": "香港恆生指數"
     },
     "英國 FTSE 100": {
-      "display": "10,938.00",
+      "display": "10,938.00（12/24）",
       "change_display": "+0.28%",
       "source": {
         "name": "Investing.com｜英國 FTSE 100歷史資料",
@@ -505,7 +505,7 @@
       "label": "德國 DAX"
     },
     "法國 CAC 40": {
-      "display": "8,382.20",
+      "display": "8,382.20（12/24）",
       "change_display": "+0.32%",
       "source": {
         "name": "Investing.com｜法國 CAC 40歷史資料",
@@ -527,7 +527,7 @@
       "label": "法國 CAC 40"
     },
     "STOXX Europe 600": {
-      "display": "658.62",
+      "display": "658.62（12/24）",
       "change_display": "+0.24%",
       "source": {
         "name": "Investing.com｜STOXX Europe 600歷史資料",
@@ -653,7 +653,7 @@
       }
     },
     "美元／新台幣": {
-      "display": "33.00（12/25）",
+      "display": "33.00",
       "change_display": "-0.03%",
       "source": {
         "name": "Investing.com｜美元／新台幣歷史資料",
@@ -1228,7 +1228,7 @@
     "FedWatch維持11.8%/升息88.2%（2026-12-26原頁逐欄核對，上一日欄同值、Future 95.830不變）",
     "Fed官員12/28-1/3官方日曆無公開行程（媒體複查一致，臨時訪談可能臨時宣布）",
     "週一12/28英澳加Boxing Day補假休市；DAX 12/24休市標示12/23收盤",
-    "日經、上海、深證、新台幣採12/25列（當日照常交易）；其餘採12/24提前收盤列",
+    "12/25休市指數標註報價日期12/24（DAX標12/23收盤）；日經、上海、深證、新台幣12/25正常開市，不標日期",
     "表格列修訂：FTSE、STOXX600、美元指數、Brent、WTI、黃金、白銀與12/25版頁首值有差，本版以2026-12-26直讀表格列為準",
     "W53行事曆由2026-12-26 04:35更新產出，推送狀態待行事曆排程確認"
   ],

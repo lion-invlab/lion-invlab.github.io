@@ -16,6 +16,12 @@ QA_CONTRACT = ROOT / "production/contracts/MOTHER_TEMPLATE_QA.md"
 ACTIVE_RULES = ROOT / "production/MASTER_WR.md"
 CANDIDATE_RULES = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
 STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward."
+# Holiday quote-date annotation (user, 2026-12-26): only markets closed on the
+# latest calendar day carry a quote-date suffix in their display value, e.g.
+# "38,040.02（12/24）" when 12/25 was a holiday (DAX-style longer closures keep
+# their actual last close date, e.g. （12/23）plus 休市). Markets that traded
+# normally on that day show no date suffix at all. Input producers must follow
+# this when composing display strings; do not annotate open markets.
 
 def sha_blob(text: str) -> str:
     b=text.encode("utf-8")
