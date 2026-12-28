@@ -2997,10 +2997,10 @@ def earnings_metric_display(item, metric):
         else ("revenue_actual", "revenue_estimate")
     )
     actual_display = item.get(f"{metric}_actual_display") or (
-        str(item.get(actual_key)) if item.get(actual_key) is not None else "未取得"
+        str(item.get(actual_key)) if item.get(actual_key) is not None else "實際值待確認"
     )
     estimate_display = item.get(f"{metric}_estimate_display") or (
-        str(item.get(estimate_key)) if item.get(estimate_key) is not None else "未取得"
+        str(item.get(estimate_key)) if item.get(estimate_key) is not None else "待確認"
     )
     state = earnings_comparison_status(item, metric)
     status = earnings_status_label(item, metric, state)
@@ -3036,10 +3036,10 @@ def update_actual_results_grid(grid, item):
             else ("revenue_actual", "revenue_estimate")
         )
         actual_display = item.get(f"{metric}_actual_display") or (
-            str(item.get(actual_key)) if item.get(actual_key) is not None else "未取得"
+            str(item.get(actual_key)) if item.get(actual_key) is not None else "實際值待確認"
         )
         estimate_display = item.get(f"{metric}_estimate_display") or (
-            str(item.get(estimate_key)) if item.get(estimate_key) is not None else "未取得"
+            str(item.get(estimate_key)) if item.get(estimate_key) is not None else "待確認"
         )
         for line, caption, value in zip(
             lines, ("實際", "預期"), (actual_display, estimate_display)
