@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TAC Custom Watchlist Historical Volatility",
-    "updated_at": "2026-12-25T01:14:45.163994+00:00",
+    "updated_at": "2026-12-28T00:56:58.187681+00:00",
     "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
     "windows": [
       90,
@@ -17,10 +17,10 @@
   "summary": {
     "constituents": 4,
     "valid": 4,
-    "average_vol_90d": 0.7792995118205832,
-    "median_vol_90d": 0.7141910533278604,
-    "max_vol_90d": 1.1529968802828916,
-    "min_vol_90d": 0.5358190603437205
+    "average_vol_90d": 0.7678509622698466,
+    "median_vol_90d": 0.7068534806040628,
+    "max_vol_90d": 1.126003688448128,
+    "min_vol_90d": 0.5316931994231328
   },
   "data_quality": {
     "constituent_count": 4,
@@ -35,16 +35,16 @@
       "company": "Taiwan Semiconductor Manufacturing",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 349.8500061035156,
-      "vol_90d": 0.5358190603437205,
-      "vol_60d": 0.6248886880996315,
-      "vol_30d": 0.7146660945959716,
-      "vol_20d": 0.5319096204407892,
-      "return_90d": -0.18351398196476543,
+      "price": 348.1099853515625,
+      "vol_90d": 0.5316931994231328,
+      "vol_60d": 0.6248632645919582,
+      "vol_30d": 0.7013896850765416,
+      "vol_20d": 0.5270601335475594,
+      "return_90d": -0.15306630742660376,
       "max_drawdown_90d": -0.3445893205063647,
-      "vol_ratio_20d_90d": 0.9927038058324699,
+      "vol_ratio_20d_90d": 0.9912862043738757,
       "valid": true,
-      "price_days": 250
+      "price_days": 251
     },
     {
       "ticker": "SKHY",
@@ -52,16 +52,16 @@
       "company": "SK hynix",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 127.48999786376953,
-      "vol_90d": 0.8717316478624763,
-      "vol_60d": 0.9666206111895452,
-      "vol_30d": 1.0819230212765996,
-      "vol_20d": 0.8303087236262613,
-      "return_90d": -0.2560975946351175,
+      "price": 124.43000030517578,
+      "vol_90d": 0.8581480379317684,
+      "vol_60d": 0.9672098183457492,
+      "vol_30d": 1.0468786487956458,
+      "vol_20d": 0.8361739399168611,
+      "return_90d": -0.20042408296263292,
       "max_drawdown_90d": -0.47857827544268383,
-      "vol_ratio_20d_90d": 0.9524820231802003,
+      "vol_ratio_20d_90d": 0.9743935812428501,
       "valid": true,
-      "price_days": 117
+      "price_days": 118
     },
     {
       "ticker": "SPCX",
@@ -69,16 +69,16 @@
       "company": "ConvexityShares 1x SPIKES Futures ETF",
       "sector": "Other",
       "source_group": "TAC Watchlist",
-      "price": 154.91000366210938,
-      "vol_90d": 0.5566504587932444,
-      "vol_60d": 0.6178206973386471,
-      "vol_30d": 0.5074910506204756,
-      "vol_20d": 0.4137909458347273,
-      "return_90d": 0.05935860075345434,
+      "price": 155.14999389648438,
+      "vol_90d": 0.5555589232763573,
+      "vol_60d": 0.6174607628046649,
+      "vol_30d": 0.5013780166666469,
+      "vol_20d": 0.41484591301321316,
+      "return_90d": 0.08239150174634036,
       "max_drawdown_90d": -0.2809446017728491,
-      "vol_ratio_20d_90d": 0.7433586720323191,
+      "vol_ratio_20d_90d": 0.7467181168951402,
       "valid": true,
-      "price_days": 135
+      "price_days": 136
     },
     {
       "ticker": "AAOI",
@@ -86,16 +86,16 @@
       "company": "Applied Optoelectronics",
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
-      "price": 32.34000015258789,
-      "vol_90d": 1.1529968802828916,
-      "vol_60d": 1.2670747183064903,
-      "vol_30d": 1.2425611562960075,
-      "vol_20d": 0.9883750217081961,
-      "return_90d": -0.7912066609850524,
-      "max_drawdown_90d": -0.7956614388065812,
-      "vol_ratio_20d_90d": 0.8572226331312319,
+      "price": 32.189998626708984,
+      "vol_90d": 1.126003688448128,
+      "vol_60d": 1.2673765377992723,
+      "vol_30d": 1.1489733718991944,
+      "vol_20d": 0.9828565885555889,
+      "return_90d": -0.7550414905285432,
+      "max_drawdown_90d": -0.7591507591772771,
+      "vol_ratio_20d_90d": 0.8728715532985277,
       "valid": true,
-      "price_days": 250
+      "price_days": 251
     }
   ]
 }
