@@ -24,6 +24,13 @@ STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date eviden
 # this when composing display strings; do not annotate open markets.
 # Applies to ALL 44 items (indices, sector ETFs, bonds, FX, energy/metals,
 # sentiment), not only indices; sector rows may carry it in the section header.
+# Deep-analysis card length (user, 2026-12-29): every 事件/推論/應對 card in
+# 市場深度解析 carries about three lines on the phone layout (roughly 50-70
+# Chinese characters, 2-3 sentences: what happened, why it matters, what would
+# confirm or invalidate it), never a single short sentence. The 五句速讀 strip
+# stays one sentence per point. Input producers must follow this when composing
+# market_analysis_structured items; validate_market_analysis_layout warns on
+# cards under 40 characters so a one-line card is caught before delivery.
 
 def sha_blob(text: str) -> str:
     b=text.encode("utf-8")
@@ -4086,6 +4093,10 @@ def validate_market_analysis_layout(data, expected_keys):
     - data["market_analysis_takeaways"]: optional list of
       {"layer": key, "takeaway": one-sentence conclusion, "label": short label}.
       The speed-read strip renders only when all five layers have one.
+    Card length rule (user, 2026-12-29): each 事件/推論/應對 card is about
+    three lines on the phone layout (roughly 50-70 Chinese characters,
+    2-3 sentences), never one short sentence; 五句速讀 stays one sentence
+    per point. Cards under 40 characters emit a stderr warning.
     Absent keys mean plain paragraph rendering, exactly as before. Returns
     (structured, takeaways) as validated dicts keyed by layer; empty when
     the corresponding input is absent.
@@ -4130,6 +4141,10 @@ def validate_market_analysis_layout(data, expected_keys):
                             raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] tag is only allowed on 事件 items")
                         if tag not in ANALYSIS_EVENT_TAGS:
                             raise ValueError(f"market_analysis_structured.{key}[{g_index}].items[{i_index}] has unknown tag: {tag!r}")
+                    if len(text) < 40:
+                        print(f"WARN: deep-analysis card {sub!r} is only {len(text)} chars; "
+                              "user rule 2026-12-29 requires about three lines (50-70 chars)",
+                              file=sys.stderr)
                     clean_items.append({"sub": sub, "text": text, "tag": tag})
                 clean_groups.append({"group": label, "items": clean_items})
             structured[key] = clean_groups
