@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-29",
+  "report_date": "2026-12-30",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-29-review-muse.html",
-  "preview_git_blob_sha": "e7c1acc667b03b7e57f3f86dad5384253e051979",
+  "preview_path": "preview/main/2026-12-30-review-muse.html",
+  "preview_git_blob_sha": "77885b21ce955fc723a4df3f2d16f065ec7edd64",
   "index_path": "index.html",
-  "index_git_blob_sha": "5a614b2cd776ab535cfb39bb7fe349dde8ef376a",
-  "commit_marker": "[publish-tac-report:2026-12-29]",
+  "index_git_blob_sha": "7b6a34301b2f0c6477af6fedf0a111cc737bcc4c",
+  "commit_marker": "[publish-tac-report:2026-12-30]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-29",
-    "evidence": "User explicitly approved at 2026-12-29 06:43 Asia/Taipei: 「核准發布 12/29 正式版」, after reviewing the 12/29 MUSE review version (preview/main/2026-12-29-review-muse.html, blob 982e9cae) with summary title 「空襲與晶片法案壓盤，美股跌幅收斂、費半翻紅，守線等紀要」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Revision 2026-12-29 10:20 Asia/Taipei: user explicitly approved 「今天12/29正式版25張一起擴寫，同步Builder」; market deep-analysis 25 cards expanded to about three lines each per user ruling (cards were one sentence), summary/quotes/news/calendar/earnings/layout untouched; preview, index, history page and this lock updated in the same commit, blob SHAs above refreshed."
+    "approved_at": "2026-12-30",
+    "evidence": "User explicitly approved at 2026-12-30 06:01 Asia/Taipei: 「核准發布 12/30 正式版」, after reviewing the 12/30 MUSE review version (preview/main/2026-12-30-review-muse.html, blob 77885b21) with summary title 「亞股強彈、美股受殖利率與晶片管制壓抑收跌，台股站回三萬八看延續」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-28",
-    "git_blob_sha": "2d8b802c9178ec3efeeb49e43004fc6f2649df58",
-    "archived_path": "history/index_2026-12-28.html",
+    "report_date": "2026-12-29",
+    "git_blob_sha": "5a614b2cd776ab535cfb39bb7fe349dde8ef376a",
+    "archived_path": "history/index_2026-12-29.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-29-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-28) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated. 2026-12-29 revision: deep-analysis cards expanded only, approved by user at 10:20."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-30-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-29) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
