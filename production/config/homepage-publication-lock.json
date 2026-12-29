@@ -4,14 +4,14 @@
   "report_date": "2026-12-29",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2026-12-29-review-muse.html",
-  "preview_git_blob_sha": "982e9cae99a58c5c088a30f8174367a5505d9e15",
+  "preview_git_blob_sha": "e7c1acc667b03b7e57f3f86dad5384253e051979",
   "index_path": "index.html",
-  "index_git_blob_sha": "f41a5de470c9fa9a70af32dcd7d65185d270a876",
+  "index_git_blob_sha": "5a614b2cd776ab535cfb39bb7fe349dde8ef376a",
   "commit_marker": "[publish-tac-report:2026-12-29]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2026-12-29",
-    "evidence": "User explicitly approved at 2026-12-29 06:43 Asia/Taipei: 「核准發布 12/29 正式版」, after reviewing the 12/29 MUSE review version (preview/main/2026-12-29-review-muse.html, blob 982e9cae) with summary title 「空襲與晶片法案壓盤，美股跌幅收斂、費半翻紅，守線等紀要」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "evidence": "User explicitly approved at 2026-12-29 06:43 Asia/Taipei: 「核准發布 12/29 正式版」, after reviewing the 12/29 MUSE review version (preview/main/2026-12-29-review-muse.html, blob 982e9cae) with summary title 「空襲與晶片法案壓盤，美股跌幅收斂、費半翻紅，守線等紀要」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue. Revision 2026-12-29 10:20 Asia/Taipei: user explicitly approved 「今天12/29正式版25張一起擴寫，同步Builder」; market deep-analysis 25 cards expanded to about three lines each per user ruling (cards were one sentence), summary/quotes/news/calendar/earnings/layout untouched; preview, index, history page and this lock updated in the same commit, blob SHAs above refreshed."
   },
   "prior_homepage": {
     "report_date": "2026-12-28",
@@ -19,5 +19,5 @@
     "archived_path": "history/index_2026-12-28.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-29-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-28) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-29-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-28) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated. 2026-12-29 revision: deep-analysis cards expanded only, approved by user at 10:20."
 }
