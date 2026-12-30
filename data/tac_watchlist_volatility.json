@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TAC Custom Watchlist Historical Volatility",
-    "updated_at": "2026-12-29T03:37:40.630052+00:00",
+    "updated_at": "2026-12-30T01:51:35.606129+00:00",
     "calculation": "std(log(Pt/Pt-1)) * sqrt(252)",
     "windows": [
       90,
@@ -17,10 +17,10 @@
   "summary": {
     "constituents": 4,
     "valid": 4,
-    "average_vol_90d": 0.7665418317117513,
+    "average_vol_90d": 0.7665418365213439,
     "median_vol_90d": 0.7063000393127268,
     "max_vol_90d": 1.1218722236021934,
-    "min_vol_90d": 0.5316950246193581
+    "min_vol_90d": 0.5316950438577286
   },
   "data_quality": {
     "constituent_count": 4,
@@ -36,15 +36,15 @@
       "sector": "Information Technology",
       "source_group": "TAC Watchlist",
       "price": 348.0299987792969,
-      "vol_90d": 0.5316950246193581,
+      "vol_90d": 0.5316950438577286,
       "vol_60d": 0.6245056441863998,
       "vol_30d": 0.7003529813911586,
       "vol_20d": 0.5144817726186096,
       "return_90d": -0.1505485933928652,
       "max_drawdown_90d": -0.3445893205063647,
-      "vol_ratio_20d_90d": 0.967625704203135,
+      "vol_ratio_20d_90d": 0.9676256691914455,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     },
     {
       "ticker": "SKHY",
@@ -95,7 +95,7 @@
       "max_drawdown_90d": -0.7568377479406614,
       "vol_ratio_20d_90d": 0.800854172924924,
       "valid": true,
-      "price_days": 251
+      "price_days": 250
     }
   ]
 }
