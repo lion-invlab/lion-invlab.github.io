@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-30",
+  "report_date": "2026-12-31",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-30-review-muse.html",
-  "preview_git_blob_sha": "77885b21ce955fc723a4df3f2d16f065ec7edd64",
+  "preview_path": "preview/main/2026-12-31-review-muse.html",
+  "preview_git_blob_sha": "07274bcae66dab5c1491ba168a23113bed7aa1a8",
   "index_path": "index.html",
-  "index_git_blob_sha": "7b6a34301b2f0c6477af6fedf0a111cc737bcc4c",
-  "commit_marker": "[publish-tac-report:2026-12-30]",
+  "index_git_blob_sha": "3bfcc99cd76dee38d911a01bd7e5a9e78231187b",
+  "commit_marker": "[publish-tac-report:2026-12-31]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-30",
-    "evidence": "User explicitly approved at 2026-12-30 06:01 Asia/Taipei: 「核准發布 12/30 正式版」, after reviewing the 12/30 MUSE review version (preview/main/2026-12-30-review-muse.html, blob 77885b21) with summary title 「亞股強彈、美股受殖利率與晶片管制壓抑收跌，台股站回三萬八看延續」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "approved_at": "2026-12-31",
+    "evidence": "User explicitly approved at 2026-12-31 05:52 Asia/Taipei: 「核准發布 12/31 早報正式版」, after reviewing the 12/31 MUSE review version (preview/main/2026-12-31-review-muse.html, blob 07274bca) with summary title 「會議紀要偏鷹、美股連跌台股量縮續漲，年終先守部位等新年驗證」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-29",
-    "git_blob_sha": "5a614b2cd776ab535cfb39bb7fe349dde8ef376a",
-    "archived_path": "history/index_2026-12-29.html",
+    "report_date": "2026-12-30",
+    "git_blob_sha": "7b6a34301b2f0c6477af6fedf0a111cc737bcc4c",
+    "archived_path": "history/index_2026-12-30.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-30-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-29) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-31-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-30) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated."
 }
