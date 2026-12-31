@@ -5,7 +5,7 @@
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
   "created_at": "2026-12-26T04:35:00+08:00",
-  "updated_at": "2026-12-31T04:35:00+08:00",
+  "updated_at": "2027-01-01T04:35:00+08:00",
   "source_report_date": "2026-12-28",
   "wr_version": "5.20",
   "status": "incomplete",
@@ -653,8 +653,8 @@
         "importance_basis_source": "12/31 德國、日本、韓國休市；英國 12:30 GMT、法國／荷蘭 14:05 CET、香港上午盤提前收盤；美股全日正常交易、美債提前收盤（14:00 ET＝台北 1/1 03:00）；台股全日交易、年末封關。",
         "previous": null,
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "12/31 年末安排已確認：德國、日本、韓國休市；英國、法國／荷蘭、香港提前收盤；美股與台股全日交易（台股年末封關），美債提前收盤（14:00 ET＝台北 1/1 03:00）。",
+        "status": "released",
         "impact_judgment": "12/31 德國、日本、韓國休市；英國 12:30 GMT、法國／荷蘭 14:05 CET、香港上午盤提前收盤；美股全日正常交易、美債提前收盤（14:00 ET＝台北 1/1 03:00）；台股全日交易、年末封關。",
         "source": {
           "name": "Admiral Markets week ahead",
@@ -708,17 +708,20 @@
         "importance_basis_source": "韓國通膨與韓國央行政策路徑，新基期首公布須注意口徑。",
         "previous": "11 月新基期重算 +2.8% y/y（舊基期 +2.7%）",
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "12 月 CPI 指數 103.80（2025=100）、+2.9% y/y、+0.4% m/m，高於 11 月新基期重算 +2.8%，為四個月來首度回升並逼近 3%；核心通膨（扣除食品與能源，OECD 口徑；扣除農產品與石油的國內口徑同為）+3.0% y/y，連續第二個月高於整體 CPI，11 月核心為 +2.9%。加工食品 +4.0% y/y（2025 年 9 月以來最快）、個人服務 +3.6%（海外團體旅遊 +19.5%），石油產品漲幅由 11 月 +10.8% 放緩至 +7.8%（油價上限下調效應）；農畜水產品 -0.8%。2026 全年 CPI +2.7% y/y（指數 102.74），為三年來最高，政府估油價上限使全年通膨降低約 0.5 個百分點。韓國央行預期 1 月通膨約 3%、核心通膨將維持高檔一段時間。",
+        "status": "released",
         "impact_judgment": "韓國通膨與韓國央行政策路徑，新基期首公布須注意口徑。",
         "source": {
-          "name": "Statistics Korea via MK",
-          "url": "https://www.mk.co.kr/en/economy/12238403",
-          "publisher": "Maeil Business News (Statistics Korea data)",
-          "published_at": null,
-          "observed_at": "2026-12-26T04:35:00+08:00",
-          "notes": "12/31 08:00 KST（台北 07:00）公布，含 2026 全年 CPI；共識僅單一行事曆來源，不填。",
-          "secondary_refs": []
+          "name": "Yonhap — S. Korea's consumer prices up 2.7 pct in 2026 (Ministry of Data and Statistics data)",
+          "url": "https://en.yna.co.kr/view/AEN20261231001153320",
+          "publisher": "Yonhap News Agency (Ministry of Data and Statistics)",
+          "published_at": "2026-12-31",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "12/31 08:00 KST（台北 07:00）公布，含 2026 全年 CPI；新基期 2025=100，11 月值由舊基期 +2.7% 重算為 +2.8%。",
+          "secondary_refs": [
+            "https://en.sedaily.com/economy/2026/12/31/korea-inflation-rebounds-to-29-percent-after-four-months",
+            "https://news.sbs.co.kr/english/article.do?news_id=N1008917683"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": false,
@@ -736,18 +739,18 @@
         "importance_basis_source": "中國景氣榮枯線檢驗，製造業與服務業／建築業動能，影響亞股與原物料情緒。",
         "previous": "製造業 PMI 11 月 49.4；非製造業 PMI 49.7",
         "forecast": "製造業約 49.4–49.5；非製造業約 49.7（行事曆共識）",
-        "actual": null,
-        "status": "upcoming",
+        "actual": "12 月官方製造業 PMI 49.5（11 月 49.4，升 0.1 點），符合市場預期約 49.5，仍低於 50 榮枯線；非製造業商務活動指數 50.0（11 月 49.7，升 0.3 點），優於預期約 49.7、升至臨界點；綜合 PMI 產出指數 50.4（11 月 50.0）。製造業生產指數升至 51.2（11 月 50.5），新訂單指數降至 49.3（11 月 49.4），市場需求仍顯不足；高技術製造業 PMI 50.4、裝備製造業 50.2、大型企業 50.8 重返擴張。服務業商務活動指數 50.2（11 月 49.7）重返擴張，建築業降至 48.8（11 月 49.5）。",
+        "status": "released",
         "impact_judgment": "中國景氣榮枯線檢驗，製造業與服務業／建築業動能，影響亞股與原物料情緒。",
         "source": {
-          "name": "National Bureau of Statistics of China schedule via calendar",
-          "url": "https://www.financecalendar.com/china-pmi/",
-          "publisher": "National Bureau of Statistics of China schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-26T04:35:00+08:00",
-          "notes": "12/31 09:30（北京／台北同時間）公布。財新製造業 PMI 為 1/4 09:45，不在本週。",
+          "name": "國家統計局 — 2026年12月中國採購經理指數解讀",
+          "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261231_1966219.html",
+          "publisher": "國家統計局服務業調查中心／中國物流與採購聯合會",
+          "published_at": "2026-12-31T09:30:00+08:00",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "12/31 09:30（北京／台北同時間）公布。財新（RatingDog）製造業 PMI 為 1/4 09:45，不在本週。",
           "secondary_refs": [
-            "https://admiralmarkets.com/analytics/traders-blog/china-pmi-preview-31-december-2026"
+            "https://www.chinadailyhk.com/hk/article/645013"
           ]
         },
         "previous_applicable": true,
@@ -763,19 +766,21 @@
         "importance_stars": 3,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "勞動市場即時溫度，假期週數據波動較大須留意季調。",
-        "previous": "初領 18.1 萬人（截至 12/19 當週）；續領 165.2 萬人",
+        "previous": "初領修正後 18.2 萬人（截至 12/19 當週，原公布 18.1 萬）；續領修正後 163.8 萬人",
         "forecast": "初領約 18.5 萬人（行事曆共識）",
-        "actual": null,
-        "status": "upcoming",
+        "actual": "截至 12/26 當週季調初領失業救濟金 18.8 萬人，較前週修正後 18.2 萬人增加 6,000 人（前週由 18.1 萬上修至 18.2 萬），略高於行事曆共識約 18.5 萬、低於 Reuters 調查預期 19.0 萬，為三週高點；四週移動平均升至 186,250 人。截至 12/19 當週續領人數 163.7 萬人，較前週修正後 163.8 萬減少 1,000 人，為 2023 年 2 月以來最低；季調 insured unemployment rate 1.1% 持平。未季調初領 225,717 人、+2.6% w/w，較去年同期少約 17%。注意數據品質：Reuters 指約 18 州失業保險系統遭網路攻擊而停辦或縮減受理，密西西比連續第六週未申報、數州為估計值，假期週季調波動亦大，低位數字解讀須保留。",
+        "status": "released",
         "impact_judgment": "勞動市場即時溫度，假期週數據波動較大須留意季調。",
         "source": {
-          "name": "U.S. DOL schedule via calendar",
-          "url": "https://helious.io/calendar/2026-w53",
-          "publisher": "U.S. Department of Labor schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-26T04:35:00+08:00",
+          "name": "U.S. Department of Labor — Unemployment Insurance Weekly Claims (Dec 31, 2026)",
+          "url": "https://dol.gov/ui/data.pdf",
+          "publisher": "U.S. Department of Labor",
+          "published_at": "2026-12-31T08:30:00-05:00",
+          "observed_at": "2027-01-01T04:35:00+08:00",
           "notes": "12/31 08:30 ET（台北 21:30）公布。",
-          "secondary_refs": []
+          "secondary_refs": [
+            "https://www.reuters.com/world/us/us-weekly-jobless-claims-edged-up-last-week-2026-12-31/"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": true,
@@ -792,17 +797,19 @@
         "importance_basis_source": "天然氣供需與價格短線參考。",
         "previous": "前週減少 1,010 億立方英尺",
         "forecast": null,
-        "actual": null,
-        "status": "upcoming",
+        "actual": "截至 12/25 當週美國本土 48 州工作氣庫存減少 790 億立方英尺（79 Bcf）至 3,576 Bcf，減幅小於市場預期（WSJ 調查平均預估減少 90 Bcf、其他調查約 86–94 Bcf）與前週減少 101 Bcf，也小於五年平均同期減幅約 112 Bcf。庫存較去年同期高 196 Bcf（+5.8%）、較五年平均（3,316 Bcf）高 260 Bcf（+7.8%），五年平均溢價擴大；中西部減少 32 Bcf、東部 19 Bcf、南中部 10 Bcf。下次公布 2027/1/7。",
+        "status": "released",
         "impact_judgment": "天然氣供需與價格短線參考。",
         "source": {
-          "name": "EIA schedule via calendar",
-          "url": "https://helious.io/calendar/2026-w53",
-          "publisher": "U.S. EIA schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-26T04:35:00+08:00",
-          "notes": "12/31 10:30 ET（台北 23:30）公布。",
-          "secondary_refs": []
+          "name": "WSJ — U.S. Natural Gas Inventories Fall Less Than Expected (EIA data)",
+          "url": "https://www.wsj.com/finance/commodities-futures/u-s-natural-gas-futures-fall-ahead-of-storage-data-7a6b61e8",
+          "publisher": "The Wall Street Journal (EIA Weekly Natural Gas Storage Report)",
+          "published_at": "2026-12-31",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "12/31 10:30 ET（台北 23:30）公布，資料週截至 12/25。",
+          "secondary_refs": [
+            "https://quodd.econoday.com/byevent?fid=672385&year=2026&lid=0"
+          ]
         },
         "previous_applicable": true,
         "forecast_applicable": false,
@@ -896,21 +903,21 @@
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "全球半導體與 AI 供應鏈需求的最早月度檢驗，出口年增率為亞洲科技股情緒錨點。",
         "previous": "11 月貿易順差 486.5 億美元；出口 +100.3% y/y、進口 +42.4% y/y；12/1–20 出口 788.6 億美元、+83.5% y/y",
-        "forecast": null,
+        "forecast": "Reuters 調查：出口 +87.9% y/y、進口 +35.0% y/y、貿易順差約 530.5 億美元",
         "actual": null,
         "status": "upcoming",
         "impact_judgment": "全球半導體與 AI 供應鏈需求的最早月度檢驗，出口年增率為亞洲科技股情緒錨點。",
         "source": {
-          "name": "MOTIE schedule via calendar",
-          "url": "https://for-ex.news/en/calendar/country/KR/",
-          "publisher": "MOTIE schedule summary",
-          "published_at": null,
-          "observed_at": "2026-12-26T04:35:00+08:00",
-          "notes": "1/1 上午公布（行事曆列 09:00 KST＝台北 08:00，官方時刻待確認）；日期經 MoneyDJ、工商時報等多來源一致。共識未取得，不填。",
+          "name": "Reuters poll via AJOT — South Korea December exports seen rising 87.9%",
+          "url": "https://ajot.com/news/south-korea-december-exports-seen-rising-87.9-as-chip-boom-endures",
+          "publisher": "Reuters poll summary",
+          "published_at": "2026-12-29",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "官方 1/1 09:00 KST（台北 08:00）公布，時刻已由 Reuters 確認；1/1 04:35 更新時尚未公布。",
           "secondary_refs": []
         },
         "previous_applicable": true,
-        "forecast_applicable": false,
+        "forecast_applicable": true,
         "time_known": true,
         "data_reference": "Korea Trade Dec 2026"
       }
@@ -947,8 +954,8 @@
           "url": "https://www.marketbeat.com/earnings/next-week/",
           "publisher": "MarketBeat",
           "published_at": null,
-          "observed_at": "2026-12-31T04:35:00+08:00",
-          "notes": "估計日期、未經公司確認：原列 12/28 盤前，供應商估計已順延至 12/30 盤前（法說估 2027/1/8 16:00 ET）；12/31 複核未見公司公布，維持 upcoming 待確認。",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "估計日期、未經公司確認：原列 12/28 盤前，供應商估計一路順延（12/29、12/30、12/31 均有來源列示，另有來源列 1/12）；2027-01-01 複核未見公司公布或 SEC 財報申報，維持 upcoming 待確認，不以共識充數。",
           "secondary_refs": []
         },
         "consensus_source": {
@@ -981,7 +988,7 @@
         "revenue_consensus_snapshots": [],
         "timezone": "America/New_York",
         "release_status": "upcoming",
-        "earnings_commentary": "2026-12-30 複核：估計公布日 12/28 已過，公司未曾公告日期，截至 12/28–29 未見 SEC 財報申報或新聞稿（MarketBeat 估計日已順延至 12/29），估計日已過、公司尚未公布，實際值待確認，不以共識充數；逐日複核，公布後回填 GAAP EPS。",
+        "earnings_commentary": "2027-01-01 複核：估計公布日 12/28 已過，公司未曾公告日期，截至 12/31 美股收盤未見財報公布，估計日已過、公司尚未公布，實際值待確認，不以共識充數；逐日複核，公布後回填 GAAP EPS。",
         "eps_estimate_basis": null,
         "revenue_estimate_basis": null,
         "eps_estimate_period": "Q4 FY2026",
@@ -1068,9 +1075,9 @@
         "id": "w53-tayd-20261230",
         "ticker": "TAYD",
         "company": "Taylor Devices, Inc.",
-        "event_date": "2026-12-30",
+        "event_date": "2026-12-31",
         "session": "before_market",
-        "status": "upcoming",
+        "status": "released",
         "importance_stars": 2,
         "importance_basis": "major_event_assessment",
         "importance_basis_source": "年末假期週財報極少，本週僅小型股；列入以維持財報清單完整性。",
@@ -1079,25 +1086,27 @@
         "reporting_period": "Q2 FY2027",
         "time_known": true,
         "time_type": "session_only",
-        "eps_basis": null,
+        "eps_basis": "GAAP",
         "eps_estimate": 0.92,
-        "eps_actual": null,
+        "eps_actual": 0.2,
         "revenue_estimate": 0.014,
-        "revenue_actual": null,
+        "revenue_actual": 0.009439544,
         "eps_currency": "USD",
         "revenue_currency": "USD",
         "revenue_unit": "B",
         "eps_comparison_status": null,
         "revenue_comparison_status": null,
-        "financial_judgment": null,
+        "financial_judgment": "Q2 FY2027（截至 11/30）GAAP 營收 US$9.44M、年減 18.6%（去年同期 US$11.60M），淨利 US$0.65M（去年同期 US$2.01M），基本與稀釋 EPS 均為 US$0.20（去年同期 US$0.64）；共識 EPS 約 US$0.92、營收約 US$14.0M，實際明顯低於共識，但供應商共識口徑與覆蓋未完全證實，不強行 Beat/Miss 標籤。上半年營收 US$16.74M、淨利 US$1.11M、EPS US$0.34，均低於去年同期；Q2 營收較 Q1 的 US$7.3M 季增約 29%。未交訂單（backlog）11/30 達 US$53.1M，較去年同期 US$25.1M 逾倍，公司預期多數於 FY2027–28 認列。",
         "source": {
-          "name": "MarketBeat earnings report page (estimated date)",
-          "url": "https://www.marketbeat.com/earnings/reports/2026-12-30-taylor-devices-inc-stock/",
-          "publisher": "MarketBeat",
-          "published_at": null,
-          "observed_at": "2026-12-31T04:35:00+08:00",
-          "notes": "估計日期、未經公司確認：MarketBeat 依往年模式估 12/30 盤前公布（季末 11/30），法說估 12/31 09:30 ET（台北 12/31 22:30）；12/31 複核未見實際值公布，維持 upcoming 待確認。",
-          "secondary_refs": []
+          "name": "Taylor Devices Announces Fiscal Year 2027 Second Quarter and First Half Results",
+          "url": "https://www.prnewswire.com/news-releases/taylor-devices-announces-fiscal-year-2027-second-quarter-and-first-half-results-302977005.html",
+          "publisher": "Taylor Devices, Inc. / PR Newswire",
+          "published_at": "2026-12-31T08:17:00-05:00",
+          "observed_at": "2027-01-01T04:35:00+08:00",
+          "notes": "實際公布日為 12/31 美股盤前（08:17 ET，台北 12/31 21:17），非原估計 12/30；10-Q 同日申報。event_date 已修正、ID 保留。",
+          "secondary_refs": [
+            "https://www.morningstar.com/news/pr-newswire/20261231ny28366/taylor-devices-announces-fiscal-year-2027-second-quarter-and-first-half-results"
+          ]
         },
         "consensus_source": {
           "name": "MarketBeat / TradingView — TAYD estimates",
@@ -1128,8 +1137,8 @@
         "eps_consensus_snapshots": [],
         "revenue_consensus_snapshots": [],
         "timezone": "America/New_York",
-        "release_status": "upcoming",
-        "earnings_commentary": "2026-12-26 預抓：日期為供應商估計、未經公司公告確認；共識來源間有差異，公布後再核口徑。",
+        "release_status": "released",
+        "earnings_commentary": "2027-01-01 例行更新回填：公司 12/31 盤前公布 Q2 FY2027 財報。eps_actual 為 GAAP 基本與稀釋 EPS US$0.20，revenue_actual 為 US$9,439,544（0.009439544B）。共識口徑未完全證實，不強行 Beat/Miss。",
         "eps_estimate_basis": null,
         "revenue_estimate_basis": null,
         "eps_estimate_period": "Q2 FY2027",
@@ -1141,7 +1150,7 @@
     ]
   },
   "audit": {
-    "update_note": "Muse 2026-12-26（六）預抓 W53（12/28–1/3）：年末假期週，重要事件為台北 12/31 03:00 FOMC 會議紀要、12/31 09:30 中國官方 PMI、1/1 韓國 12 月進出口、12/28 16:00 台灣景氣燈號。台灣央行本週無理監事會議（Q4 會議 12/17 已升息半碼至 2.125%）；中國 LPR 每月 20 日公布、本週無；財新製造業 PMI 為 1/4 09:45，屬下週。美國本週無 CPI／非農／GDP／零售，消費者信心 12 月值已於 12/22 提前公布、勿重複建事件。Fed 官員行程查理事會官方 12 月日曆（Speeches 最後一場 12/18 Bowman、Testimony 最後 12/15）與地區聯準銀行行程彙整（下一場已排演講 1/13 Goolsbee），本週無已確認演講、聽證或媒體訪談，唯一 Fed 事件為 FOMC 紀要；媒體訪談常臨時宣布，例行更新再複查。財報交叉核對 MarketBeat／Nasdaq 系行事曆／Moments Market 三來源：本週無大型股財報，僅 AVXL（12/29 盤後，公司公告確認）、ENGN（12/28 估計）、TAYD（12/30 盤前估計）三家小型股；MSS／ELLO／NRT／RCON／DOGZ 為微型股供應商估計且日期衝突，不收錄；EBF 已於 12/21 公布、BHP 與 DRVN 為誤排，均排除；EPAC（1/5）、WS（1/6）、LW（1/7）屬下週 2027-W01。市場假期：12/28 英加休市、12/30 日韓封關與德國提前收盤、12/31 多地休市／提前收盤而美台全日交易、1/1 全球主要市場休市、1/2–1/3 週末。 2026-12-29 04:35 更新：回填 12/28 已公布實際值 9 項（日銀意見摘要、日本工業生產與零售、新加坡製造業、台灣景氣燈號、香港貿易、印度 IIP、美國商品貿易與存貨初估、達拉斯製造業）並確認英加休市；修正新加坡 10 月、印度 10 月修正值與達拉斯前值／共識；韓國 BSI 時刻確認為台北 12/29 05:00 並補前值；新增達拉斯服務業（12/29 23:30）與英國 Nationwide 房價（12/30 15:00，日期衝突已解）2 項，經濟事件增至 33 項。Fed 官員行程 12/29 再查：本週仍無已排定演講、聽證或媒體訪談，唯一 Fed 事件為台北 12/31 03:00 FOMC 紀要。財報再核：本週仍無大型股，ENGN 估計日已過但未見公布、維持待確認，AVXL 12/29 盤後、TAYD 12/30 盤前估計不變；ELLO／MSS／NRT 等微型股估計維持不收錄。台灣央行本週無理監事會議。 2026-12-30 04:35 更新：回填 12/29 已公布實際值 4 項（韓國 12 月 CBSI 100.7／製造業 100.8／ESI 97.7、美國 10 月 Case-Shiller 20 城 +2.4% y/y 與季調 +0.2% m/m、FHFA -0.6% m/m／+1.5% y/y 且 9 月上修至 +0.1%、達拉斯服務業一般商業活動 -3.5／營收 3.0／就業 8.4），並修正韓國 BSI 與 FHFA 前值。Fed 官員行程 12/30 再查理事會行事曆與地區聯準銀行彙整：本週（至 1/3）仍無已排定演講、聽證或媒體訪談，唯一 Fed 事件為台北 12/31 03:00 FOMC 12/8–9 會議紀要（12/30 14:00 ET）；下一場已排演講 1/13 Goolsbee。財報再核：本週無大型股，ENGN 估計日已過仍未公布、實際值待確認，AVXL 12/29 美股盤後（台北 12/30 05:30 法說，截點後）、TAYD 12/30 盤前估計不變；HUBG 12/31 為供應商誤排（下次財報估 2027/2/11）、BHP／DRVN 誤排與微型股估計維持不收錄。台灣央行本週無理監事會議（Q4 12/17 已升息半碼至 2.125%，2027 年會議 3/18、6/17、9/23、12/16）。本週剩餘重要事件：12/30 芝加哥 PMI 與 EIA 原油庫存、台北 12/31 03:00 FOMC 紀要、09:30 中國官方 PMI、21:30 美國初領失業救濟金、1/1 韓國 12 月進出口與全球元旦休市。",
+    "update_note": "Muse 2026-12-26（六）預抓 W53（12/28–1/3）：年末假期週，重要事件為台北 12/31 03:00 FOMC 會議紀要、12/31 09:30 中國官方 PMI、1/1 韓國 12 月進出口、12/28 16:00 台灣景氣燈號。台灣央行本週無理監事會議（Q4 會議 12/17 已升息半碼至 2.125%）；中國 LPR 每月 20 日公布、本週無；財新製造業 PMI 為 1/4 09:45，屬下週。美國本週無 CPI／非農／GDP／零售，消費者信心 12 月值已於 12/22 提前公布、勿重複建事件。Fed 官員行程查理事會官方 12 月日曆（Speeches 最後一場 12/18 Bowman、Testimony 最後 12/15）與地區聯準銀行行程彙整（下一場已排演講 1/13 Goolsbee），本週無已確認演講、聽證或媒體訪談，唯一 Fed 事件為 FOMC 紀要；媒體訪談常臨時宣布，例行更新再複查。財報交叉核對 MarketBeat／Nasdaq 系行事曆／Moments Market 三來源：本週無大型股財報，僅 AVXL（12/29 盤後，公司公告確認）、ENGN（12/28 估計）、TAYD（12/30 盤前估計）三家小型股；MSS／ELLO／NRT／RCON／DOGZ 為微型股供應商估計且日期衝突，不收錄；EBF 已於 12/21 公布、BHP 與 DRVN 為誤排，均排除；EPAC（1/5）、WS（1/6）、LW（1/7）屬下週 2027-W01。市場假期：12/28 英加休市、12/30 日韓封關與德國提前收盤、12/31 多地休市／提前收盤而美台全日交易、1/1 全球主要市場休市、1/2–1/3 週末。 2026-12-29 04:35 更新：回填 12/28 已公布實際值 9 項（日銀意見摘要、日本工業生產與零售、新加坡製造業、台灣景氣燈號、香港貿易、印度 IIP、美國商品貿易與存貨初估、達拉斯製造業）並確認英加休市；修正新加坡 10 月、印度 10 月修正值與達拉斯前值／共識；韓國 BSI 時刻確認為台北 12/29 05:00 並補前值；新增達拉斯服務業（12/29 23:30）與英國 Nationwide 房價（12/30 15:00，日期衝突已解）2 項，經濟事件增至 33 項。Fed 官員行程 12/29 再查：本週仍無已排定演講、聽證或媒體訪談，唯一 Fed 事件為台北 12/31 03:00 FOMC 紀要。財報再核：本週仍無大型股，ENGN 估計日已過但未見公布、維持待確認，AVXL 12/29 盤後、TAYD 12/30 盤前估計不變；ELLO／MSS／NRT 等微型股估計維持不收錄。台灣央行本週無理監事會議。 2026-12-30 04:35 更新：回填 12/29 已公布實際值 4 項（韓國 12 月 CBSI 100.7／製造業 100.8／ESI 97.7、美國 10 月 Case-Shiller 20 城 +2.4% y/y 與季調 +0.2% m/m、FHFA -0.6% m/m／+1.5% y/y 且 9 月上修至 +0.1%、達拉斯服務業一般商業活動 -3.5／營收 3.0／就業 8.4），並修正韓國 BSI 與 FHFA 前值。Fed 官員行程 12/30 再查理事會行事曆與地區聯準銀行彙整：本週（至 1/3）仍無已排定演講、聽證或媒體訪談，唯一 Fed 事件為台北 12/31 03:00 FOMC 12/8–9 會議紀要（12/30 14:00 ET）；下一場已排演講 1/13 Goolsbee。財報再核：本週無大型股，ENGN 估計日已過仍未公布、實際值待確認，AVXL 12/29 美股盤後（台北 12/30 05:30 法說，截點後）、TAYD 12/30 盤前估計不變；HUBG 12/31 為供應商誤排（下次財報估 2027/2/11）、BHP／DRVN 誤排與微型股估計維持不收錄。台灣央行本週無理監事會議（Q4 12/17 已升息半碼至 2.125%，2027 年會議 3/18、6/17、9/23、12/16）。本週剩餘重要事件：12/30 芝加哥 PMI 與 EIA 原油庫存、台北 12/31 03:00 FOMC 紀要、09:30 中國官方 PMI、21:30 美國初領失業救濟金、1/1 韓國 12 月進出口與全球元旦休市。 2027-01-01 04:35 更新：回填 12/31 已公布實際值 5 項（全球年末市場安排、韓國 12 月 CPI +2.9% y/y／核心 +3.0%／全年 +2.7%、中國官方製造業 PMI 49.5／非製造業 50.0／綜合 50.4、美國初領失業救濟金 18.8 萬並註明州系統網路攻擊的數據品質保留、EIA 天然氣庫存 -79 Bcf 至 3,576 Bcf），修正初領前值為修正後 18.2 萬／續領 163.8 萬。韓國 12 月進出口確認 1/1 09:00 KST（台北 08:00）公布並補 Reuters 調查預估（出口 +87.9%、進口 +35.0%、順差約 530.5 億美元），更新時尚未公布、維持 upcoming；1/1 全球／台股／美股元旦休市維持 upcoming（當日尚未結束），週六更新回填並預抓 2027-W01。Fed 官員行程 1/1 再查理事會行事曆與地區聯準銀行彙整（截至美東 12/31 12:35）：12/28–1/3 仍無已排定演講、聽證或媒體訪談，本週唯一 Fed 事件為已公布的 FOMC 紀要；下一場已排演講 1/13 Goolsbee，1/4 起 Barkin／Daly 等屬下週。財報：TAYD 實際於 12/31 盤前公布（非原估計 12/30），已修正日期並回填 GAAP EPS US$0.20／營收 US$9.44M；ENGN 估計日已過仍未公布、實際值待確認；交叉核對 Nasdaq 系行事曆與供應商清單，本週無大型股財報，12/31–1/1 其餘皆為微型股供應商估計且日期衝突（HUBG 誤排、NCPL／CVM／YCBD／HURC 等），維持不收錄。台灣央行本週無理監事會議（2027 年會議 3/18、6/17、9/23、12/16，央行 12/17 公告）。經濟事件維持 33 項、財報 3 家，ID 全數保留無新增。",
     "sources_used": [
       "https://www.federalreserve.gov/newsevents/2026-December.htm",
       "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=93868d45-41f1-448a-906c-4191c7bc00cb",
@@ -1159,21 +1168,28 @@
       "https://en.sedaily.com/economy/2026/12/29/korea-business-sentiment-posts-biggest-drop-in-two-years",
       "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
       "https://www.dallasfed.org/research/surveys/tssos/2026/2612/2612summ",
-      "https://waypointquant.com/calendar/fed-speakers"
+      "https://waypointquant.com/calendar/fed-speakers",
+      "https://en.yna.co.kr/view/AEN20261231001153320",
+      "https://www.stats.gov.cn/sj/sjjd/202612/t20261231_1966219.html",
+      "https://dol.gov/ui/data.pdf",
+      "https://www.wsj.com/finance/commodities-futures/u-s-natural-gas-futures-fall-ahead-of-storage-data-7a6b61e8",
+      "https://www.prnewswire.com/news-releases/taylor-devices-announces-fiscal-year-2027-second-quarter-and-first-half-results-302977005.html",
+      "https://ajot.com/news/south-korea-december-exports-seen-rising-87.9-as-chip-boom-endures"
     ],
     "pending": [
-      "Fed 官員媒體訪談常臨時宣布，本週截至 12/30 無公開排程，例行 04:35 更新再複查。",
-      "ENGN 估計公布日已過、未見公司公布，實際值待確認；AVXL 12/29 盤後公布（台北 12/30 清晨，05:25 截點前後），明日回填；TAYD 12/30 盤前為供應商估計。",
-      "韓國 1/1 貿易公布官方時刻待確認（暫列台北 08:00）；泰國 MPI 僅確認日期、time_known=false。"
+      "Fed 官員媒體訪談常臨時宣布，本週截至 2027-01-01 無公開排程，週六 04:35 更新再複查並預抓下週。",
+      "ENGN 估計公布日已過、未見公司公布，實際值待確認；AVXL、TAYD 已公布並回填。",
+      "韓國 12 月進出口 1/1 台北 08:00 公布，週六更新回填；1/1 元旦休市三項週六確認後標 released。",
+      "泰國 MPI 僅確認日期、time_known=false（已公布實際值）。"
     ],
     "wr_attestations": {
       "read_completed_at": "2026-12-26T04:35:00+08:00",
       "note": "比照 2026-W52 檔格式建立；wr_version 沿用 W52 之 5.20。"
     },
     "last_calendar_update": {
-      "at": "2026-12-30T04:35:00+08:00",
+      "at": "2027-01-01T04:35:00+08:00",
       "by": "Muse (tac-calendar-update)",
-      "notes": "12/30 回填 12/29 實際值 4 項（韓國 CBSI、Case-Shiller、FHFA、達拉斯服務業），經濟事件 33 項、財報 3 家（ENGN 待確認）；Fed 本週僅 FOMC 紀要、無官員行程；台灣央行本週無會議。"
+      "notes": "1/1 回填 12/31 實際值 5 項（年末市場安排、韓國 CPI、中國 PMI、初領失業救濟金、EIA 天然氣）與 TAYD 財報（12/31 盤前公布，EPS 0.20／營收 9.44M）；韓國進出口補共識、1/1 08:00 公布；ENGN 仍未公布待確認；Fed 本週僅 FOMC 紀要、無官員行程；台灣央行本週無會議。經濟 33 項、財報 3 家。"
     }
   }
 }
