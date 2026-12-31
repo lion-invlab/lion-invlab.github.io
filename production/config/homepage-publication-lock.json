@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "APPROVED_PUBLICATION",
-  "report_date": "2026-12-31",
+  "report_date": "2027-01-01",
   "timezone": "Asia/Taipei",
-  "preview_path": "preview/main/2026-12-31-review-muse.html",
-  "preview_git_blob_sha": "07274bcae66dab5c1491ba168a23113bed7aa1a8",
+  "preview_path": "preview/main/2027-01-01-review-muse.html",
+  "preview_git_blob_sha": "8090a2b7bfd77f5147c0a1782aa46c80d733b0fb",
   "index_path": "index.html",
-  "index_git_blob_sha": "13aacaaa37095569f226c50a53e76acb18af3084",
-  "commit_marker": "[publish-tac-report:2026-12-31]",
+  "index_git_blob_sha": "8f3da514b796a2caaa7e2f14d826c4f9de134022",
+  "commit_marker": "[publish-tac-report:2027-01-01]",
   "approval": {
     "approved_by_owner": true,
-    "approved_at": "2026-12-31",
-    "evidence": "User explicitly approved at 2026-12-31 05:52 Asia/Taipei: 「核准發布 12/31 早報正式版」, after reviewing the 12/31 MUSE review version (preview/main/2026-12-31-review-muse.html, blob 07274bca) with summary title 「會議紀要偏鷹、美股連跌台股量縮續漲，年終先守部位等新年驗證」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
+    "approved_at": "2027-01-01",
+    "evidence": "User explicitly approved at 2027-01-01 07:06 Asia/Taipei: 「核准發布 1/1 早報正式版」, after reviewing the 2027-01-01 MUSE review version (preview/main/2027-01-01-review-muse.html, blob 8090a2b7) with summary title 「伊朗緊張推升油價與殖利率，美股四連跌封關，台股失守三萬九跨年先降曝險」, including the Q1 fund popup/toolbar switch and sparkline backfill to 41/41 verified online before approval. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue."
   },
   "prior_homepage": {
-    "report_date": "2026-12-30",
-    "git_blob_sha": "7b6a34301b2f0c6477af6fedf0a111cc737bcc4c",
-    "archived_path": "history/index_2026-12-30.html",
-    "archive_matches_prior_homepage": true
+    "report_date": "2026-12-31",
+    "git_blob_sha": "13aacaaa37095569f226c50a53e76acb18af3084",
+    "archived_path": "history/index_2026-12-31.html",
+    "archive_matches_prior_homepage": false
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-31-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-30) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated. Post-publication popup switch 2027-01-01 per owner instruction 「彈出視窗應該換上Q1精選基金了」: fund popup data/title and toolbar fund item changed Q4→Q1 (fund-dividend-2027q1.html formalized) on homepage and 2027-01-01 review preview, Builder synced; report content unchanged, 2027-01-01 not published by this change. Sparkline backfill 2027-01-01 per owner screenshot: the five futures shapes (2Y via ZT=F inverted, WTI, Brent, gold, silver) missing at production were injected into homepage and 2027-01-01 review preview (41/41); history archive not retro-edited; report content and quotes unchanged."
+  "publication_scope": "index.html is derived from the approved preview/main/2027-01-01-review-muse.html (MUSE self-produced weekday holiday review version, trading date 2026-12-31) via the full release transformation (build_review_html.to_release_html): review badge and internal data-sync warning removed, footer/sidebar review wording converted, zero 審核版 residue verified, sparklines 41/41, toolbar and fund popup on 2027 Q1精選基金. history/index_2027-01-01.html matches the homepage release version. Muse is the sole producer; no formal pipeline Run is impersonated. Note: prior homepage (2026-12-31) received post-publication Q1 popup/toolbar switch and sparkline backfill, so its final blob 13aacaaa differs from the archived history/index_2026-12-31.html which was not retro-edited."
 }
