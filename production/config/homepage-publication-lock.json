@@ -6,7 +6,7 @@
   "preview_path": "preview/main/2026-12-31-review-muse.html",
   "preview_git_blob_sha": "07274bcae66dab5c1491ba168a23113bed7aa1a8",
   "index_path": "index.html",
-  "index_git_blob_sha": "60ee40a7d6b63fef082bcac5d8761e8ef23641f6",
+  "index_git_blob_sha": "13aacaaa37095569f226c50a53e76acb18af3084",
   "commit_marker": "[publish-tac-report:2026-12-31]",
   "approval": {
     "approved_by_owner": true,
@@ -19,5 +19,5 @@
     "archived_path": "history/index_2026-12-30.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2026-12-31-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-30) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated. Post-publication popup switch 2027-01-01 per owner instruction 「彈出視窗應該換上Q1精選基金了」: fund popup data/title and toolbar fund item changed Q4→Q1 (fund-dividend-2027q1.html formalized) on homepage and 2027-01-01 review preview, Builder synced; report content unchanged, 2027-01-01 not published by this change."
+  "publication_scope": "index.html is derived from the approved preview/main/2026-12-31-review-muse.html (MUSE self-produced weekday review version, trading date 2026-12-30) via the full release transformation (build_review_html.to_release_html): status label 週二至週五審核版→週二至週五正式版, top review badge and internal data-sync warning removed, footer review wording removed, zero 審核版 residue verified. Muse is the sole producer; no formal pipeline Run is impersonated. Post-publication popup switch 2027-01-01 per owner instruction 「彈出視窗應該換上Q1精選基金了」: fund popup data/title and toolbar fund item changed Q4→Q1 (fund-dividend-2027q1.html formalized) on homepage and 2027-01-01 review preview, Builder synced; report content unchanged, 2027-01-01 not published by this change. Sparkline backfill 2027-01-01 per owner screenshot: the five futures shapes (2Y via ZT=F inverted, WTI, Brent, gold, silver) missing at production were injected into homepage and 2027-01-01 review preview (41/41); history archive not retro-edited; report content and quotes unchanged."
 }

@@ -45,6 +45,10 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--muted);f
 .calc-out{font-size:15px;font-weight:900;color:#b91c1c;white-space:nowrap;padding-bottom:9px}
 .calc-total{font-size:18px;font-weight:950;margin-top:8px}
 .calc-btn{font:inherit;font-weight:900;padding:9px 14px;border-radius:10px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;cursor:pointer}
+/* 2027-01-01 使用者截圖：基準日一覽標籤欄太窄，「配息基準日」nowrap 溢出與清單重疊；加寬標籤欄並縮字級 */
+.up-item{grid-template-columns:18px 86px minmax(0,1fr) auto}
+.up-date{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){.up-item{grid-template-columns:14px 76px minmax(0,1fr) auto;gap:6px}.up-date{font-size:13px}.up-days{min-width:52px}}
 @media(max-width:640px){.countdown .cd-days{font-size:40px}.countdown{gap:12px;padding:14px}.calc-row label:first-child{flex:1 1 100%}.calc-row select{font-size:15px}}
 </style></head>
 <body>
