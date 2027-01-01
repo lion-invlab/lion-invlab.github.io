@@ -428,7 +428,8 @@ MUSE_PCT_BOX_CSS = """
 """
 
 PCT_BOX_CONTAINERS = ("#global-markets", "#bonds", "#fx",
-                      "#tac-assets-panel-3", "#tac-assets-panel-4")
+                      "#tac-assets-panel-3", "#tac-assets-panel-4",
+                      "#asia", "#tac-region-panel-2")  # Monday legacy region panels (duplicate rows)
 
 
 def apply_pct_boxes(soup):
@@ -437,6 +438,8 @@ def apply_pct_boxes(soup):
     for selector in PCT_BOX_CONTAINERS:
         container = soup.select_one(selector)
         if container is None:
+            if selector in ("#asia", "#tac-region-panel-2"):
+                continue  # weekday mother has no legacy region panels
             raise ValueError(f"pct-box container missing: {selector}")
         for row in container.select(".row"):
             changes = row.select("span.r")
@@ -531,6 +534,26 @@ def apply_sparklines(soup, data):
             rows[0]["class"] = list(rows[0].get("class", [])) + ["spark-row"]
             rows[0].select_one("span.r").insert_before(node)
             rendered += 1
+            if group == "global_markets":
+                # Monday mother duplicates 9 Asia/Europe rows in legacy
+                # #asia / #tac-region-panel-2 panels; give them the same
+                # shape so no visible quote row lacks a sparkline.
+                for legacy_sel in ("#asia", "#tac-region-panel-2"):
+                    legacy = soup.select_one(legacy_sel)
+                    if legacy is None:
+                        continue
+                    for cand in candidates:
+                        if not cand:
+                            continue
+                        normalized = "".join(str(cand).split())
+                        dup = [r for r in legacy.select(".row")
+                               if normalized in "".join(r.get_text(" ", strip=True).split())]
+                        if dup:
+                            dnode = _sparkline_svg(soup, entry, _row_is_up(dup[0]))
+                            if dnode is not None:
+                                dup[0]["class"] = list(dup[0].get("class", [])) + ["spark-row"]
+                                dup[0].select_one("span.r").insert_before(dnode)
+                            break
     if rendered == 0:
         raise ValueError("sparklines supplied but no chart rendered; check item keys")
     styles = soup.find_all("style")
@@ -1660,6 +1683,9 @@ html body main#overview.wrap .source,
 html body main#overview.wrap .source-details>summary{color:var(--p-mut)!important}
 html body main#overview.wrap #fed .fc-source{color:var(--p-mut)!important}
 html body main#overview.wrap #fed .fc-source a{color:#8fc3ec!important}
+html body main#overview.wrap .earnings-detail-line{border-bottom-color:#2b3d5c!important;color:#dbe5f2!important}
+html body main#overview.wrap .earnings-detail-line strong{color:#a9bcd4!important}
+html body main#overview.wrap .earnings-detail-line span{color:#dbe5f2!important}
 }
 """
 
@@ -2609,7 +2635,7 @@ def update_earnings_calendar_source_note(earnings_section, data, monday):
         stale_source_link.attrs.pop("href", None)
     set_text_preserving_child_elements(
         source_note,
-        f"本週財報期間：{data['earnings']['week_start']}～{data['earnings']['week_end']}（{data['earnings']['week_id']}）。各公司發布時間、預估與來源以個別財報卡所列資料為準；未取得可驗證共識者不填入數值。",
+        f"本週財報期間：{data['earnings']['week_start']}～{data['earnings']['week_end']}（{data['earnings']['week_id']}）。各公司發布時間、預估與來源以個別財報卡所列資料為準；無可驗證共識者不填入數值。",
     )
 
 
@@ -3214,8 +3240,8 @@ def update_upcoming_earnings_detail_fields(details, item, day, clock, session_la
             )
         )
     )
-    eps_est = item.get("eps_estimate_display") or (str(item.get("eps_estimate")) if item.get("eps_estimate") is not None else "預期資料尚未取得")
-    rev_est = item.get("revenue_estimate_display") or (str(item.get("revenue_estimate")) if item.get("revenue_estimate") is not None else "預期資料尚未取得")
+    eps_est = item.get("eps_estimate_display") or (str(item.get("eps_estimate")) if item.get("eps_estimate") is not None else "尚無共識預估")
+    rev_est = item.get("revenue_estimate_display") or (str(item.get("revenue_estimate")) if item.get("revenue_estimate") is not None else "尚無共識預估")
     eps_count = f"（{item['eps_analyst_count']} 位分析師）" if item.get("eps_analyst_count") is not None else "（分析師數未提供）"
     rev_count = f"（{item['revenue_analyst_count']} 位分析師）" if item.get("revenue_analyst_count") is not None else "（分析師數未提供）"
     eps_basis = item.get("eps_basis_display") or item.get("eps_basis") or "平台 EPS 預期口徑（細項未完整揭露）"
@@ -4809,9 +4835,9 @@ def main():
     # Region quote rows are separate DOM nodes from the U.S. market tab.
     region_rows = {
         "香港恆生指數":"香港恆生指數", "上海綜合指數":"上海綜合指數", "深證成指":"深證成指",
-        "日經 225":"日經 225", "韓國 KOSPI":"韓國 KOSPI", "台灣加權指數":"台灣加權指數",
+        "日經 225":"日經225", "日經225":"日經225", "韓國 KOSPI":"韓國 KOSPI", "韓國KOSPI":"韓國 KOSPI", "台灣加權指數":"台灣加權指數",
         "新加坡海峽時報指數 STI":"新加坡海峽時報指數 STI", "澳洲 S&P/ASX 200":"澳洲 S&P/ASX 200",
-        "英國 FTSE 100":"英國 FTSE 100", "德國 DAX":"德國 DAX", "法國 CAC 40":"法國 CAC 40",
+        "英國 FTSE 100":"英國 FTSE 100", "英國FTSE 100":"英國 FTSE 100", "德國 DAX":"德國 DAX", "德國DAX":"德國 DAX", "法國 CAC 40":"法國 CAC 40", "法國CAC 40":"法國 CAC 40",
         "STOXX Europe 600":"STOXX Europe 600",
     }
     # The two approved mothers expose regional quotes in different, SHA-locked DOM locations.
@@ -5499,7 +5525,12 @@ def main():
         for old_card in le_list.find_all("details", class_="earnings-accordion", recursive=False):
             old_card.decompose()
         _lw_earn_events = last_earn.get("events", [])
-        _lw_min_stars = 5 if any(int(x.get("stars") or 0) >= 5 and x.get("status") == "released" for x in _lw_earn_events) else 4
+        _lw_released_stars = [int(x.get("stars") or 0) for x in _lw_earn_events if x.get("status") == "released"]
+        # Holiday weeks may have no 4-5 star released earnings (2026-W53 max 3);
+        # list every released card instead of failing the build.
+        _lw_min_stars = 5 if any(v >= 5 for v in _lw_released_stars) else (1 if _lw_released_stars else 99)
+        if le_title and _lw_min_stars < 5:
+            set_text(le_title, f"{last_earn.get('week_start','')}～{last_earn.get('week_end','')}｜{last_earn.get('week_id','')}｜上週代表性財報（最高{max(_lw_released_stars)}星）")
         for x in _lw_earn_events:
             if int(x.get("stars") or 0) < _lw_min_stars or x.get("status") != "released": continue
             card = BeautifulSoup(le_template_html, "html.parser").find("details", class_="earnings-accordion")
