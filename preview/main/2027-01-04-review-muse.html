@@ -2789,17 +2789,78 @@ html body main#overview.wrap .earnings-detail-line span{color:#dbe5f2!important}
 <p><b>定性 ｜ </b><br/>週四美股收跌主因是伊朗緊張推升油價與殖利率、費半連三跌；假期川普改稱暫無迫近攻擊，但伊朗宣稱油輪觸雷未獲獨立核實，晶片法案1月2日生效、北京尚未公布反制。定性是地緣溢價未解除、利率定價仍緊，反證是韓國出口暴增、升息機率由93.0%降至90.6%。<br/><b>台股 ｜ </b><br/>台股封關收38,835點失守三萬九、外資賣超214.71億元，週一是2027年首個交易日。韓國半導體出口年增約258%與大摩看好台積電是支撐，但法案生效與外資未回流前不放大部位，先看三萬九能否收復與量能是否跟上。<br/><b>驗證 ｜ </b><br/>週一全球主要市場全開市（韓股延後1小時）。油價回落、標普站回多空分水嶺7,268.71、費半守住9,359.07、北京反制未落地，才分批加碼；若油輪事件證實擴大、油價續漲或反制落地，維持防禦並降低晶片曝險。</p>
 </article>
 <style id="tac-audio-player-css">
-.tac-audio-player{box-sizing:border-box;width:100%;max-width:100%;grid-column:1/-1;background:#fff;border:1px solid #e3ddd2;border-left:4px solid #b91c1c;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(28,39,51,.06);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
-.tac-audio-player .tac-audio-label{font-size:13px;font-weight:700;letter-spacing:.06em;color:#8c1d18;margin:0 0 8px;overflow-wrap:anywhere}
-.tac-audio-player audio{display:block;box-sizing:border-box;width:100%;max-width:100%;height:40px}
-html[data-tac-theme="dark"] .tac-audio-player{background:#16222d!important;border-color:#3a4f6e!important;border-left-color:#e0655f!important;box-shadow:none!important}
-html[data-tac-theme="dark"] .tac-audio-player .tac-audio-label{color:#f0a49e!important}
-@media print{.tac-audio-player{background:#fff!important;box-shadow:none!important}.tac-audio-player audio{display:none!important}.tac-audio-player .tac-audio-label{color:#8c1d18!important;margin:0!important}}
+.tac-audio-player{box-sizing:border-box;width:100%;max-width:100%;grid-column:1/-1;background:#fdfaf2;border:1px solid #e8dfca;border-top:4px double #8c1d18;border-radius:4px;padding:18px;margin:12px 0;box-shadow:0 1px 4px rgba(90,70,30,.08);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.tac-audio-player .tac-audio-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid #e8dfca;padding-bottom:10px;margin:0 0 14px}
+.tac-audio-player .tac-audio-kicker{font-size:13px;font-weight:800;letter-spacing:.35em;color:#8c1d18}
+.tac-audio-player .tac-audio-date{font-size:14px;color:#6b5d3f}
+.tac-audio-player .tac-audio-len{margin-left:auto;font-size:14px;color:#6b5d3f;white-space:nowrap}
+.tac-audio-player .tac-audio-main{display:flex;gap:18px;align-items:center}
+.tac-audio-player .tac-audio-play{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:2px solid #8c1d18;background:#fff;color:#b91c1c;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:inset 0 0 0 4px #fdfaf2,inset 0 0 0 5px #e8dfca;-webkit-tap-highlight-color:transparent}
+.tac-audio-player .tac-audio-play:active{transform:scale(.96)}
+.tac-audio-player .tac-audio-body{flex:1;min-width:0}
+.tac-audio-player .tac-audio-title{font-size:18px;font-weight:800;line-height:1.45;margin:0 0 6px;color:#2c2417;overflow-wrap:anywhere}
+.tac-audio-player .tac-audio-row{display:flex;align-items:center;gap:10px}
+.tac-audio-player .tac-audio-range{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;background:transparent;margin:0;cursor:pointer;--tac-track:#e8dfca;--tac-thumb:#8c1d18}
+.tac-audio-player .tac-audio-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--tac-track)}
+.tac-audio-player .tac-audio-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--tac-thumb);margin-top:-9px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tac-audio-player .tac-audio-range::-moz-range-track{height:6px;border-radius:3px;background:var(--tac-track)}
+.tac-audio-player .tac-audio-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--tac-thumb);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tac-audio-player .tac-audio-time{font-size:14px;color:#6b5d3f;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tac-audio-player audio{display:none}
+html[data-tac-theme="dark"] .tac-audio-player{background:#16222d!important;border-color:#3a4f6e!important;border-top-color:#e0655f!important;box-shadow:none!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-label{border-bottom-color:#33475e!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-kicker{color:#f0a49e!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-date,html[data-tac-theme="dark"] .tac-audio-player .tac-audio-len,html[data-tac-theme="dark"] .tac-audio-player .tac-audio-time{color:#b8c6d8!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-title{color:#eef3f8!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-play{background:#1d2f42!important;border-color:#e0655f!important;color:#ff8a80!important;box-shadow:inset 0 0 0 4px #16222d,inset 0 0 0 5px #33475e!important}
+html[data-tac-theme="dark"] .tac-audio-player .tac-audio-range{--tac-track:#33475e;--tac-thumb:#e0655f}
+@media (max-width:430px){.tac-audio-player{padding:16px 14px}.tac-audio-player .tac-audio-main{gap:14px}.tac-audio-player .tac-audio-title{font-size:16px}}
+@media print{.tac-audio-player{background:#fff!important;box-shadow:none!important}.tac-audio-player .tac-audio-main{display:none!important}.tac-audio-player .tac-audio-label{border-bottom:none!important;margin:0!important;padding-bottom:0!important}}
 </style>
-<section class="tac-audio-player" aria-label="語音版早報">
-  <p class="tac-audio-label">語音版｜2027/01/04｜約 2 分 45 秒</p>
-  <audio controls preload="none" src="../../audio/latest.mp3?v=2027-01-04">您的瀏覽器不支援音訊播放。</audio>
+<section class="tac-audio-player" aria-label="語音版早報" data-duration="165">
+  <p class="tac-audio-label"><span class="tac-audio-kicker">語音版</span><span class="tac-audio-date">2027/01/04（週一）</span><span class="tac-audio-len">約 2 分 45 秒</span></p>
+  <div class="tac-audio-main">
+    <button type="button" class="tac-audio-play" aria-label="播放或暫停語音版早報"></button>
+    <div class="tac-audio-body">
+      <p class="tac-audio-title">川普稱暫無迫近攻擊但油輪未核實，晶片法案生效，週一先守關鍵位不追價</p>
+      <div class="tac-audio-row"><input type="range" class="tac-audio-range" min="0" max="1000" value="0" aria-label="播放進度"><span class="tac-audio-time"><span class="tac-audio-cur">0:00</span> / <span class="tac-audio-dur">2:45</span></span></div>
+    </div>
+  </div>
+  <audio preload="none" src="../../audio/latest.mp3?v=2027-01-04">您的瀏覽器不支援音訊播放。</audio>
 </section>
+<script>
+(function(){
+  var p=document.querySelector('.tac-audio-player');
+  if(!p||p.getAttribute('data-tac-audio-init'))return;
+  p.setAttribute('data-tac-audio-init','1');
+  var audio=p.querySelector('audio'),btn=p.querySelector('.tac-audio-play'),
+      range=p.querySelector('.tac-audio-range'),cur=p.querySelector('.tac-audio-cur'),
+      dur=p.querySelector('.tac-audio-dur');
+  var PLAY='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
+  var PAUSE='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/></svg>';
+  function fmt(s){if(!isFinite(s)||s<0)s=0;s=Math.round(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  function total(){return (isFinite(audio.duration)&&audio.duration>0)?audio.duration:(parseFloat(p.getAttribute('data-duration'))||0);}
+  btn.innerHTML=PLAY;
+  dur.textContent=fmt(total());
+  btn.addEventListener('click',function(){
+    if(audio.paused)audio.play();else audio.pause();
+  });
+  range.addEventListener('input',function(){
+    var d=total();if(d>0)audio.currentTime=range.value/1000*d;
+  });
+  audio.addEventListener('play',function(){btn.innerHTML=PAUSE;});
+  audio.addEventListener('pause',function(){btn.innerHTML=PLAY;});
+  audio.addEventListener('ended',function(){btn.innerHTML=PLAY;});
+  function sync(){
+    var d=total(),t=audio.currentTime||0;
+    if(document.activeElement!==range)range.value=d?Math.round(t/d*1000):0;
+    cur.textContent=fmt(t);
+    dur.textContent=fmt(d);
+  }
+  audio.addEventListener('loadedmetadata',sync);
+  audio.addEventListener('timeupdate',sync);
+})();
+</script>
 </section><section aria-label="市場深度解析" class="card market-analysis" id="market-analysis">
 <div class="title">市場深度解析</div><div class="muse-speed"><h3>⏱ 五句速讀</h3><ol><li><b>政治：</b>暫無迫近攻擊，油輪未核實。</li><li><b>政策：</b>韓出口暴增，法案生效。</li><li><b>宏觀：</b>殖利率高檔，機率90.6%。</li><li><b>市場：</b>美股四連跌，台股失三萬九。</li><li><b>策略：</b>週一守關鍵位，不追價。</li></ol><p class="muse-speed-note">點開每一個標題，看該點的事件、推論與應對。</p></div>
 <details aria-labelledby="analysis-political-title" class="market-analysis-layer muse-layer" data-analysis-layer="political"><summary><span class="muse-t" id="analysis-political-title">一、政治與地緣政治局勢</span><span class="muse-take">暫無迫近攻擊，油輪未核實。</span></summary><div class="market-analysis-content muse-body" data-analysis-content="political"><h4>事件</h4><div class="muse-event"><b>▪️川普暫緩口風</b><p>川普跨年表示暫無迫近攻擊，但批伊朗行為不端，此前才與國安團隊研議大規模空襲。立即動武風險暫降，決策未定使威脅仍在，週一油價對任何新消息都敏感。</p></div><div class="muse-event"><b>▪️油輪觸雷宣稱 <span class="muse-tag watch">觀望</span></b><p>伊朗稱荷姆茲附近超級油輪觸雷爆炸，艘數說法不一且未獲獨立核實。即使未證實，航運保險與油價溢價也會先反應，不能當成已解除。</p></div><div class="muse-event"><b>▪️晶片法案生效 <span class="muse-tag watch">觀望</span></b><p>美國晶片管制法案1月2日成為法律，多項條款有緩衝與協調期，北京尚未公布正式反制。短期是政策風險定價，不是立即全面斷供。</p></div><h4>推論</h4><div class="muse-event"><b>▪️威脅未解除</b><p>降溫表態與觸雷宣稱互相抵銷，市場定價的是不確定性本身，假期低流動性使週一跳空風險高於平常。</p></div><h4>應對</h4><div class="muse-event"><b>▪️先守不追</b><p>油輪未證實、北京反制未落地前不放大部位；任一證實先降晶片與高估值曝險，兩者都降溫才分批加碼。</p></div></div></details>
