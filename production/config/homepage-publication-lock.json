@@ -4,14 +4,14 @@
   "report_date": "2027-01-04",
   "timezone": "Asia/Taipei",
   "preview_path": "preview/main/2027-01-04-review-muse.html",
-  "preview_git_blob_sha": "5668f2d81fd9ba8cdd4d1d4a7d60f8625febd8a7",
+  "preview_git_blob_sha": "2229bcb1d47346f6c8488b3c50776caaec269542",
   "index_path": "index.html",
-  "index_git_blob_sha": "da20b519aa457360a215035985b4d6429dea4bf0",
+  "index_git_blob_sha": "3b6aabe3a230fa32e5a6db9f654bea07b0629424",
   "commit_marker": "[publish-tac-report:2027-01-04]",
   "approval": {
     "approved_by_owner": true,
     "approved_at": "2027-01-02",
-    "evidence": "User explicitly approved at 2027-01-02 06:12 Asia/Taipei: 「核准發布 1/4 早報正式版」, after reviewing the 2027-01-04 MUSE Monday review version (preview/main/2027-01-04-review-muse.html) with baseline date 2027-01-01 and all 44 items shown as 休市 per his 06:03 correction, summary title 「川普稱暫無迫近攻擊但油輪未核實，晶片法案生效，週一先守關鍵位不追價」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue; homepage audio player src points to audio/latest.mp3?v=2027-01-04 (audio file upload blocked: GitHub connector write tools accept UTF-8 string content only, binary mp3 cannot be stored; awaiting owner decision on upload method), history page player block removed."
+    "evidence": "User explicitly approved at 2027-01-02 06:12 Asia/Taipei: 「核准發布 1/4 早報正式版」, after reviewing the 2027-01-04 MUSE Monday review version (preview/main/2027-01-04-review-muse.html) with baseline date 2027-01-01 and all 44 items shown as 休市 per his 06:03 correction, summary title 「川普稱暫無迫近攻擊但油輪未核實，晶片法案生效，週一先守關鍵位不追價」. Publication converts the approved preview via build_review_html.to_release_html with full review-badge/wording removal verified zero residue; homepage audio player src points to audio/latest.mp3?v=2027-01-04 (audio file upload blocked: GitHub connector write tools accept UTF-8 string content only, binary mp3 cannot be stored; awaiting owner decision on upload method), history page player block removed. Audio hosting decided 2027-01-02: owner chose other hosting; mp3 uploaded to Muse built-in storage (anyone-with-link, expires 2027-01-04 06:16 Asia/Taipei), player src in homepage and preview updated to the hosted URL in a marker commit; history page keeps no player."
   },
   "prior_homepage": {
     "report_date": "2027-01-01",
@@ -19,5 +19,5 @@
     "archived_path": "history/index_2027-01-01.html",
     "archive_matches_prior_homepage": true
   },
-  "publication_scope": "index.html is derived from the approved preview/main/2027-01-04-review-muse.html (MUSE self-produced Monday review version, baseline date 2027-01-01 New Year holiday, all 44 market items 休市, narrative cites 2026-12-31 closes) via the full release transformation (build_review_html.to_release_html): review badge and internal data-sync warning removed, footer/sidebar review wording converted to 週一正式版, zero 審核版 residue verified, toolbar and fund popup on 2027 Q1精選基金. history/index_2027-01-04.html matches the homepage release version except the audio player block is removed so it cannot play the latest day's audio. Muse is the sole producer; no formal pipeline Run is impersonated. Audio: player embedded pointing to audio/latest.mp3?v=2027-01-04 but the mp3 itself could not be uploaded through the GitHub connector (UTF-8 string content only; create_or_update_file content is stored as the literal string, base64 text would be stored as text), so the player has no file until the owner chooses an upload method."
+  "publication_scope": "index.html is derived from the approved preview/main/2027-01-04-review-muse.html (MUSE self-produced Monday review version, baseline date 2027-01-01 New Year holiday, all 44 market items 休市, narrative cites 2026-12-31 closes) via the full release transformation (build_review_html.to_release_html): review badge and internal data-sync warning removed, footer/sidebar review wording converted to 週一正式版, zero 審核版 residue verified, toolbar and fund popup on 2027 Q1精選基金. history/index_2027-01-04.html matches the homepage release version except the audio player block is removed so it cannot play the latest day's audio. Muse is the sole producer; no formal pipeline Run is impersonated. Audio: player embedded pointing to audio/latest.mp3?v=2027-01-04 but the mp3 itself could not be uploaded through the GitHub connector (UTF-8 string content only; create_or_update_file content is stored as the literal string, base64 text would be stored as text), so the player has no file until the owner chooses an upload method. Audio player now points to Muse built-in storage hosted mp3 (expires 2027-01-04 06:16 Asia/Taipei; Monday edition produced Saturday, so link expires Monday morning — re-upload needed for Monday daytime listening)."
 }
