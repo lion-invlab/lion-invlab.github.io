@@ -16,14 +16,16 @@ QA_CONTRACT = ROOT / "production/contracts/MOTHER_TEMPLATE_QA.md"
 ACTIVE_RULES = ROOT / "production/MASTER_WR.md"
 CANDIDATE_RULES = ROOT / "production/reference/SIM-1.4_SOURCE_BASELINE.md"
 STAGE2_BOOTSTRAP_NOTE = "Stage 2 must populate this row from current-date evidence; no prior numeric value or screenshot record is carried forward."
-# Holiday quote-date annotation (user, 2026-12-26): only markets closed on the
-# latest calendar day carry a quote-date suffix in their display value, e.g.
-# "38,040.02（12/24）" when 12/25 was a holiday (DAX-style longer closures keep
-# their actual last close date, e.g. （12/23）plus 休市). Markets that traded
-# normally on that day show no date suffix at all. Input producers must follow
-# this when composing display strings; do not annotate open markets.
-# Applies to ALL 44 items (indices, sector ETFs, bonds, FX, energy/metals,
-# sentiment), not only indices; sector rows may carry it in the section header.
+# Baseline-date / holiday rule (user, 2027-01-02, superseding the 2026-12-26
+# quote-date suffix): the quote baseline date is the previous calendar
+# session day (Monday edition: previous Friday; Tue-Fri: previous day),
+# NOT the last trading day. An item whose market was closed on the baseline
+# date shows only 休市 in the right-hand column: no last-close price, no
+# change-% box, no sparkline. Input convention: display="休市",
+# change_display="" (sectors: value "休市"; sentiment display="休市").
+# The section meta states the baseline date and, when it differs from the
+# last trading day, 休市 with the most recent close date, so narrative text
+# may still cite that close with its date. Applies to ALL 44 items.
 # Deep-analysis card length (user, 2026-12-29): every 事件/推論/應對 card in
 # 市場深度解析 carries about three lines on the phone layout (roughly 50-70
 # Chinese characters, 2-3 sentences: what happened, why it matters, what would
@@ -435,6 +437,7 @@ PCT_BOX_CONTAINERS = ("#global-markets", "#bonds", "#fx",
 def apply_pct_boxes(soup):
     """Always outline the change-% on the 41 quote rows (not sentiment)."""
     boxed = 0
+    closed_skipped = 0
     for selector in PCT_BOX_CONTAINERS:
         container = soup.select_one(selector)
         if container is None:
@@ -445,6 +448,9 @@ def apply_pct_boxes(soup):
             changes = row.select("span.r")
             if len(changes) < 2:
                 continue
+            if changes[0].get_text(strip=True) == "休市":
+                closed_skipped += 1
+                continue  # baseline-date closure: no price, no pct box
             row["class"] = list(row.get("class", [])) + ["pct-box-row"]
             changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
             boxed += 1
@@ -455,10 +461,13 @@ def apply_pct_boxes(soup):
         changes = row.select("span.r")
         if not changes:
             continue
+        if changes[-1].get_text(strip=True) == "休市":
+            closed_skipped += 1
+            continue  # baseline-date closure: no pct box
         row["class"] = list(row.get("class", [])) + ["pct-box-sector"]
         changes[-1]["class"] = list(changes[-1].get("class", [])) + ["pct-box"]
         boxed += 1
-    if boxed == 0:
+    if boxed == 0 and closed_skipped == 0:
         raise ValueError("pct-box found no quote rows")
     styles = soup.find_all("style")
     if not styles:
@@ -495,6 +504,8 @@ def apply_sparklines(soup, data):
             if panel is None:
                 raise ValueError("sparkline sector panel missing")
             for ticker, entry in entries.items():
+                if str(data.get("sectors", {}).get(ticker, "")).strip() == "休市":
+                    continue  # baseline-date closure: no sparkline
                 rows = [r for r in panel.select(".sector-row")
                         if re.search(rf"\b{re.escape(ticker)}\b",
                                      r.get_text(" ", strip=True))]
@@ -513,6 +524,8 @@ def apply_sparklines(soup, data):
         if container is None:
             raise ValueError(f"sparkline container missing: {group}")
         for label, entry in entries.items():
+            if str((data.get(group, {}).get(label, {}) or {}).get("display", "")).strip() == "休市":
+                continue  # baseline-date closure: no sparkline
             # Visible label may be the display_name (contract code moved to
             # the source disclosure), e.g. 黃金期貨 GC renders as 黃金期貨.
             record = data.get(group, {}).get(label, {})
@@ -554,7 +567,10 @@ def apply_sparklines(soup, data):
                                 dup[0]["class"] = list(dup[0].get("class", [])) + ["spark-row"]
                                 dup[0].select_one("span.r").insert_before(dnode)
                             break
-    if rendered == 0:
+    if rendered == 0 and not all(
+        str((data.get(g, {}).get(k, {}) or {}).get("display", "")).strip() == "休市"
+        if g != "sectors" else str(data.get("sectors", {}).get(k, "")).strip() == "休市"
+        for g, ents in sparklines.items() if not g.startswith("_") for k in ents):
         raise ValueError("sparklines supplied but no chart rendered; check item keys")
     styles = soup.find_all("style")
     if not styles:
@@ -4511,7 +4527,7 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
             if group == "sectors":
                 if name not in data.get("sectors", {}):
                     raise ValueError(f"closed sector missing from report fixture: {name}")
-                data["sectors"][name] = "-"
+                data["sectors"][name] = "休市"
                 sector_source = data.get("sector_sources", {}).get(name)
                 if not isinstance(sector_source, dict):
                     raise ValueError(f"closed sector source missing: {name}")
@@ -4520,8 +4536,8 @@ def apply_market_source_verification_manifest(data: dict, source_manifest: dict)
                 record = data.get(group, {}).get(name)
                 if not isinstance(record, dict):
                     raise ValueError(f"closed market row missing from report fixture: {group}/{name}")
-                record["display"] = "-"
-                record["change_display"] = "休市"
+                record["display"] = "休市"
+                record["change_display"] = ""
                 record["qa_status"] = "market_closed"
             continue
         if state != "PENDING_CURRENT_RUN_BROWSER_OBSERVATION":
@@ -4689,8 +4705,12 @@ def main():
     report_weekday="一二三四五六日"[report_date.weekday()]
     report_cutoff=str(data.get("report_cutoff_taipei") or f"{report_label} 05:25")
     previous_trade=data.get("trading_date","待核實")
+    # Quote baseline date (user, 2027-01-02): previous calendar session day
+    # (Monday: previous Friday; Tue-Fri: previous day), not last trading day.
+    baseline_date=str(data.get("baseline_date") or (report_date - timedelta(days=3 if monday else 1)).isoformat())
+    baseline_note=str(data.get("baseline_note") or (f"（休市，最近收盤 {previous_trade}）" if baseline_date != previous_trade else ""))
     key_levels_date_label = previous_trade[5:].replace("-", "/") if len(previous_trade) == 10 else previous_trade
-    report_context=f"週一版；美股行情採 {previous_trade} 正式收盤，其他市場依各自最近交易日核對。" if monday else f"週二至週五版；行情採 {previous_trade} 最近正式收盤。"
+    report_context=(f"週一版；行情資料基準 {baseline_date}{baseline_note}，休市市場右欄顯示休市，敘事引用最近收盤 {previous_trade}。" if monday else f"週二至週五版；行情資料基準 {baseline_date}{baseline_note}，休市市場右欄顯示休市。")
     soup=BeautifulSoup(raw,"html.parser")
     soup=BeautifulSoup(raw,"html.parser")
     # Remove a legacy hidden test meta tag whose stale text says key levels are unverified.
@@ -4827,11 +4847,11 @@ def main():
     ]:
         section = unique(soup, f"#{section_id}", section_label)
         for meta in section.select(".tab-panel-meta"):
-            set_text(meta, f"{section_label}｜報告基準日 {previous_trade}；各項報價均附資料日期與來源，來源不完整者不納入比較。" )
+            set_text(meta, f"{section_label}｜資料基準 {baseline_date}{baseline_note}；各項報價均附資料日期與來源，來源不完整者不納入比較。" )
         for detail in section.select("details.source-details"):
             body = detail.select_one(".source")
             if body:
-                set_text_preserving_child_elements(body, f"本區報告基準日：{previous_trade}。逐項來源與報價日期需以當次資料快照核對；若該項未附可核實來源，不沿用母版舊來源，該項不列入本次比較並列入待補資料清單。" )
+                set_text_preserving_child_elements(body, f"本區資料基準：{baseline_date}{baseline_note}。逐項來源與報價日期需以當次資料快照核對；若該項未附可核實來源，不沿用母版舊來源，該項不列入本次比較並列入待補資料清單。" )
     # Region quote rows are separate DOM nodes from the U.S. market tab.
     region_rows = {
         "香港恆生指數":"香港恆生指數", "上海綜合指數":"上海綜合指數", "深證成指":"深證成指",
@@ -4927,11 +4947,11 @@ def main():
         if meta_node:
             title_text = market_section.select_one(".tac-section-heading h2, .title")
             title_label = title_text.get_text(" ", strip=True) if title_text else "市場行情"
-            set_text(meta_node, f"{title_label}｜資料基準 {previous_trade}；各品項日期與交易型態依來源逐項列示。")
+            set_text(meta_node, f"{title_label}｜資料基準 {baseline_date}{baseline_note}；休市市場右欄顯示休市，各品項日期與交易型態依來源逐項列示。")
     # Refresh report masthead, status banner and footer for this report date.
     for node in soup.select(".top .status, header .status, .status"):
         if node.get_text(strip=True):
-            set_text(node, f"{report_label}（{report_weekday}）｜{'週一審核版' if monday else '週二至週五審核版'}；行情資料基準 {previous_trade}，各指標依項目日期與來源判讀")
+            set_text(node, f"{report_label}（{report_weekday}）｜{'週一審核版' if monday else '週二至週五審核版'}；行情資料基準 {baseline_date}{baseline_note}，各指標依項目日期與來源判讀")
     review_notice = "本頁為 Main 專用審核版，正式首頁尚未更新；正式發布須經使用者明確核准。"
     scope_note = (
         f"五項關鍵價位採 {key_levels_date_label} 同日現金指數 OHLC 人工覆核，依傳統多空分水嶺公式計算 S2/S1/P/R1/R2；"
@@ -4951,7 +4971,7 @@ def main():
         set_text(warning, f"Main 審核版｜報告日期 {report_iso}｜{scope_note}。{review_notice} 來源或日期不足的行情依其狀態標示，不得以待補資料冒充已核實。")
     footer = soup.select_one("footer.footer")
     if footer:
-        set_text(footer, f"TAC 投資早報｜{report_label}（{report_weekday}）審核版｜行情資料基準 {previous_trade}｜{scope_note}；{review_notice}。資訊整理，不構成投資建議。")
+        set_text(footer, f"TAC 投資早報｜{report_label}（{report_weekday}）審核版｜行情資料基準 {baseline_date}{baseline_note}｜{scope_note}；{review_notice}。資訊整理，不構成投資建議。")
     # Remove duplicate timezone suffix from preformatted window label.
     news_window_label = news_window_label.replace("（台灣時間）", "")
     # The three Today Focus tabs are updated atomically below; do not clear their approved DOM here.
@@ -4999,7 +5019,7 @@ def main():
     # Sector source list explicitly calls out every item without complete provenance.
     sector_meta = soup.select_one("#tac-assets-panel-0 .tab-panel-meta")
     if sector_meta:
-        set_text(sector_meta, f"11檔產業ETF單日漲跌幅｜{previous_trade}美股收盤｜所有列示項目均附可追溯來源與資料日期；缺漏者不納入排序" )
+        set_text(sector_meta, (f"11檔產業ETF｜資料基準 {baseline_date}{baseline_note}｜休市列右欄顯示休市" if all(str(v).strip()=="休市" for v in data.get("sectors",{}).values()) else f"11檔產業ETF單日漲跌幅｜{previous_trade}美股收盤｜所有列示項目均附可追溯來源與資料日期；缺漏者不納入排序") )
     sector_source = soup.select_one("#tac-assets-panel-0 details .source")
     if sector_source:
         sector_source.clear()
@@ -5016,7 +5036,9 @@ def main():
         rank_node=unique(row,".rank",f"ETF {ticker} rank")
         set_text(rank_node,str(rank))
         value_node=unique(row,"span.r",f"ETF {ticker} value")
-        if change is None:
+        if change is None and value_node.get_text(strip=True) == "休市":
+            value_node["class"]=["r","flat"]  # baseline-date closure
+        elif change is None:
             set_text(value_node,"待核實")
             value_node["class"]=["r","pending"]
         else:
@@ -5046,7 +5068,7 @@ def main():
     # The sector ETF panel also carries source prose and a dated heading; refresh both.
     sector_meta = sectors.select_one(".tab-panel-meta")
     if sector_meta:
-        set_text(sector_meta, f"11檔產業ETF單日漲跌幅｜{previous_trade}美股收盤｜已核實項目依單日漲跌幅降序；未核實項目列後")
+        set_text(sector_meta, (f"11檔產業ETF｜資料基準 {baseline_date}{baseline_note}｜休市列右欄顯示休市" if all(str(v).strip()=="休市" for v in data.get("sectors",{}).values()) else f"11檔產業ETF單日漲跌幅｜{previous_trade}美股收盤｜已核實項目依單日漲跌幅降序；未核實項目列後"))
     sector_source = sectors.select_one("details.sector-source .source") or sectors.select_one("details.source-details .source")
     if sector_source:
         sector_source.clear()
@@ -5066,7 +5088,7 @@ def main():
         if panel:
             region_meta = panel.select_one(".tab-panel-meta")
             if region_meta:
-                set_text(region_meta, f"{selector}｜市場報價資料基準 {previous_trade}；無逐項來源與日期者不納入本次比較。" )
+                set_text(region_meta, f"{selector}｜市場報價資料基準 {baseline_date}{baseline_note}；無逐項來源與日期者不納入本次比較。" )
     # Classify global market moves according to the report color convention (rise red, fall green).
     for row in gm.select(".row"):
         spans = row.select("span.r")
@@ -5613,7 +5635,12 @@ def main():
         date_node = fg.select_one(".fg6-date")
         if date_node:
             source_label = "CNN官方歷史讀值" if "FGScore" not in str(fg_source.get("name","")) else "FGScore｜CNN Provider Index備援"
-            set_text(date_node, f"{source_label}｜{fg_date}")
+            if str(fg_value).strip() == "休市":
+                set_text(date_node, f"資料基準 {baseline_date} 休市｜最近讀值 {fg_date}")
+                outof = fg.select_one(".fg6-outof")
+                if outof: outof["style"] = "display:none !important;"
+            else:
+                set_text(date_node, f"{source_label}｜{fg_date}")
         score = fg.select_one(".fg6-score-main")
         if score: set_leaf_text_preserving_dom(score, fg_value, "CNN Fear & Greed numeric score")
         marker = fg.select_one(".fg6-marker")
@@ -5625,7 +5652,14 @@ def main():
         status = fg.select_one(".fg6-status")
         if status is None:
             raise ValueError("CNN Fear & Greed status label missing from approved mother template")
-        band = apply_fear_greed_status(status, fg_record.get("value", fg_value))
+        if str(fg_value).strip() == "休市":
+            band = ("Closed", "休市")
+            for sel, txt in (("span", "Closed"), ("b", "休市")):
+                node = status.select_one(sel)
+                if node: set_text(node, txt)
+            status["aria-label"] = "Closed / 休市"
+        else:
+            band = apply_fear_greed_status(status, fg_record.get("value", fg_value))
         klass = fg.select_one(".fg6-class")
         if klass: set_text(klass, band[0])
         explanation = fg_source.get("note") or ""
@@ -5642,7 +5676,7 @@ def main():
             source_detail.append(explanation)
     # Refresh regional market tabs using the location registered for each approved mother.
     region_specs = [
-        (region_panel_specs[0][0], {"台灣加權指數":"台灣加權指數","香港恆生指數":"香港恆生指數","上海綜合指數":"上海綜合指數","深證成指":"深證成指","日經225":"日經 225","日經 225":"日經 225","韓國KOSPI":"韓國 KOSPI","韓國 KOSPI":"韓國 KOSPI"}, 0, f"亞洲市場｜{previous_trade}各市場當地正式收盤", [
+        (region_panel_specs[0][0], {"台灣加權指數":"台灣加權指數","香港恆生指數":"香港恆生指數","上海綜合指數":"上海綜合指數","深證成指":"深證成指","日經225":"日經 225","日經 225":"日經 225","韓國KOSPI":"韓國 KOSPI","韓國 KOSPI":"韓國 KOSPI"}, 0, f"亞洲市場｜資料基準 {baseline_date}{baseline_note}", [
             ("https://apnews.com/article/806f71d95105bc7efbc760b194dd8cad","AP市場報導"),
             ("https://www.investing.com/indices/japan-ni225-historical-data","Nikkei 225"),
             ("https://www.investing.com/indices/kospi-historical-data","KOSPI"),
@@ -5651,7 +5685,7 @@ def main():
             ("https://www.investing.com/indices/shanghai-composite-historical-data","Shanghai"),
             ("https://www.investing.com/indices/szse-component-historical-data","Shenzhen")
         ]),
-        (region_panel_specs[1][0], {"英國FTSE 100":"英國 FTSE 100","英國 FTSE100":"英國 FTSE 100","德國DAX":"德國 DAX","德國 DAX":"德國 DAX","法國CAC 40":"法國 CAC 40","法國 CAC 40":"法國 CAC 40","STOXX Europe 600":"STOXX Europe 600"}, 1, f"歐洲市場｜{previous_trade}各市場當地正式收盤", [
+        (region_panel_specs[1][0], {"英國FTSE 100":"英國 FTSE 100","英國 FTSE100":"英國 FTSE 100","德國DAX":"德國 DAX","德國 DAX":"德國 DAX","法國CAC 40":"法國 CAC 40","法國 CAC 40":"法國 CAC 40","STOXX Europe 600":"STOXX Europe 600"}, 1, f"歐洲市場｜資料基準 {baseline_date}{baseline_note}", [
             ("https://www.investing.com/indices/uk-100-historical-data","FTSE 100"),
             ("https://www.investing.com/indices/germany-30-historical-data","DAX"),
             ("https://www.investing.com/indices/france-40-historical-data","CAC 40"),
@@ -5932,6 +5966,10 @@ def main():
             # A current-run observation marked pending must stay visibly pending;
             # its saved fixture close is retained only as provenance and must not be
             # compared with (or leak back into) the displayed quote.
+            if record.get("display") == "休市":
+                # Baseline-date closure (2027-01-02): right column shows 休市;
+                # captured close stays in source provenance only.
+                continue
             if record.get("qa_status") == "source_observation_pending":
                 if record.get("display") != "待核實" or record.get("change_display") != "待核實":
                     raise ValueError(f"{panel_id}/{instrument}: pending source observation must render both quote and change as 待核實")
