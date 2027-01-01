@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>語音播放器試作｜四版挑選</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#1c2733;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;padding:20px 14px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:24px;margin:4px 0 6px}
+.sub{color:#5b6a7a;font-size:15px;line-height:1.6;margin:0 0 22px}
+.tag{display:inline-block;background:#b91c1c;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px;margin:26px 0 10px}
+.tag small{font-weight:400;opacity:.85}
+.desc{color:#5b6a7a;font-size:14px;margin:0 0 10px}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--track,#ddd6c8)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--thumb,#b91c1c);margin-top:-9px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--track,#ddd6c8)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--thumb,#b91c1c);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.time{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* A 大圓形播放鈕 */
+.va{background:#fff;border:1px solid #e3ddd2;border-left:5px solid #b91c1c;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(28,39,51,.07);display:flex;gap:18px;align-items:center}
+.va .play{flex:0 0 auto;width:72px;height:72px;border-radius:50%;border:none;background:linear-gradient(145deg,#d32f2f,#9f1717);box-shadow:0 6px 16px rgba(185,28,28,.35);display:flex;align-items:center;justify-content:center}
+.va .play:active{transform:scale(.96)}
+.va .body{flex:1;min-width:0}
+.va .ttl{font-size:18px;font-weight:800;margin:0 0 2px}
+.va .meta{color:#5b6a7a;font-size:14px;margin:0 0 4px}
+.va .row{display:flex;align-items:center;gap:10px}
+.va .row input{flex:1}
+.va .time{font-size:14px;color:#5b6a7a}
+
+/* B 整條卡片大按鈕 */
+.vb{background:linear-gradient(135deg,#fdfbf7,#f3ead9);border:1px solid #e0d3b8;border-radius:20px;padding:20px;box-shadow:0 2px 10px rgba(120,90,20,.10);cursor:pointer;user-select:none}
+.vb .top{display:flex;gap:16px;align-items:center}
+.vb .play{flex:0 0 auto;width:64px;height:64px;border-radius:18px;border:none;background:#1c2733;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(28,39,51,.3)}
+.vb .play:active{transform:scale(.96)}
+.vb .ttl{font-size:19px;font-weight:800;margin:0}
+.vb .meta{color:#7a6a45;font-size:14px;margin:2px 0 0}
+.vb .hint{margin-left:auto;color:#a08c5a;font-size:13px;white-space:nowrap}
+.vb .wave{display:flex;align-items:center;gap:3px;height:44px;margin:14px 2px 2px;overflow:hidden}
+.vb .wave i{flex:1;background:#d8c69a;border-radius:2px;min-width:2px}
+.vb .wave i.on{background:#b91c1c}
+.vb .row{display:flex;align-items:center;gap:10px}
+.vb .row input{flex:1;--thumb:#1c2733;--track:#e0d3b8}
+.vb .time{font-size:14px;color:#7a6a45}
+
+/* C 深色終端風 */
+.vc{background:#0b1f3a;border:1px solid #1e3a5f;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(11,31,58,.35);display:flex;gap:18px;align-items:center;color:#e8eef6}
+.vc .play{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:2px solid #d4af37;background:radial-gradient(circle at 35% 30%,#f3d67c,#c9a227);box-shadow:0 0 18px rgba(212,175,55,.45);display:flex;align-items:center;justify-content:center}
+.vc .play:active{transform:scale(.96)}
+.vc .body{flex:1;min-width:0}
+.vc .ttl{font-size:17px;font-weight:800;letter-spacing:.08em;margin:0 0 2px}
+.vc .ttl span{color:#d4af37}
+.vc .meta{color:#93a7c4;font-size:13px;letter-spacing:.1em;margin:0 0 4px}
+.vc .row{display:flex;align-items:center;gap:10px}
+.vc .row input{flex:1;--thumb:#d4af37;--track:#24466e}
+.vc .time{font-family:"SF Mono",Consolas,"Courier New",monospace;font-size:15px;color:#f3d67c}
+
+/* D 晨報紙感 */
+.vd{background:#fdfaf2;border:1px solid #e8dfca;border-top:4px double #8c1d18;border-radius:4px;padding:18px;box-shadow:0 1px 4px rgba(90,70,30,.08)}
+.vd .head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #e8dfca;padding-bottom:10px;margin-bottom:14px}
+.vd .head .k{font-size:13px;font-weight:800;letter-spacing:.35em;color:#8c1d18}
+.vd .head .d{font-size:14px;color:#6b5d3f}
+.vd .head .len{margin-left:auto;font-size:14px;color:#6b5d3f;white-space:nowrap}
+.vd .main{display:flex;gap:18px;align-items:center}
+.vd .play{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:2px solid #8c1d18;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #fdfaf2,inset 0 0 0 5px #e8dfca}
+.vd .play:active{transform:scale(.96)}
+.vd .body{flex:1;min-width:0}
+.vd .ttl{font-size:18px;font-weight:800;margin:0 0 6px;color:#2c2417}
+.vd .row{display:flex;align-items:center;gap:10px}
+.vd .row input{flex:1;--thumb:#8c1d18;--track:#e8dfca}
+.vd .time{font-size:14px;color:#6b5d3f}
+
+@media (max-width:430px){
+  .va,.vc{gap:14px;padding:16px 14px}
+  .va .ttl,.vd .ttl{font-size:16px}
+  .vb .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>語音播放器試作</h1>
+<p class="sub">四個版型，全部接 1/4 實際音檔（約 2 分 45 秒），每一版都可以真的按播放、拖進度。挑一版告訴我，或說想混搭哪幾處。</p>
+
+<p class="tag">A 版 <small>大圓形播放鈕</small></p>
+<p class="desc">72px 紅色圓鈕，標題＋進度條＋剩餘時間，最接近現行卡片的放大版。</p>
+<section class="player va" aria-label="A 版播放器">
+  <button class="play" aria-label="播放或暫停"></button>
+  <div class="body">
+    <p class="ttl">語音版早報</p>
+    <p class="meta">2027/01/04（週一）｜約 2 分 45 秒</p>
+    <div class="row"><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span class="time"><span class="cur">0:00</span> / -<span class="remain">2:45</span></span></div>
+  </div>
+  <audio preload="none" src="https://lion-invlab.github.io/audio/latest.mp3?v=2027-01-04"></audio>
+</section>
+
+<p class="tag">B 版 <small>整條卡片大按鈕</small></p>
+<p class="desc">整張卡片都能點（進度條除外），64px 深色方鈕＋波形裝飾，播放時波形跟著變紅。</p>
+<section class="player vb" aria-label="B 版播放器">
+  <div class="top">
+    <button class="play" aria-label="播放或暫停"></button>
+    <div><p class="ttl">語音版早報</p><p class="meta">2027/01/04（週一）｜約 2 分 45 秒</p></div>
+    <span class="hint">點卡片播放</span>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+  <div class="row"><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span class="time"><span class="cur">0:00</span> / <span class="dur">2:45</span></span></div>
+  <audio preload="none" src="https://lion-invlab.github.io/audio/latest.mp3?v=2027-01-04"></audio>
+</section>
+
+<p class="tag">C 版 <small>深色終端風</small></p>
+<p class="desc">navy 底＋金色 68px 圓鈕＋等寬數字時間，跟深色終端版早報同調。</p>
+<section class="player vc" aria-label="C 版播放器">
+  <button class="play" aria-label="播放或暫停"></button>
+  <div class="body">
+    <p class="ttl">語音版 <span>VOICE</span></p>
+    <p class="meta">2027/01/04 MON｜TAC MORNING</p>
+    <div class="row"><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span class="time"><span class="cur">0:00</span> / <span class="dur">2:45</span></span></div>
+  </div>
+  <audio preload="none" src="https://lion-invlab.github.io/audio/latest.mp3?v=2027-01-04"></audio>
+</section>
+
+<p class="tag">D 版 <small>晨報紙感</small></p>
+<p class="desc">米白紙面＋雙線報頭標籤，紅框白底 68px 圓鈕，細線進度。</p>
+<section class="player vd" aria-label="D 版播放器">
+  <div class="head"><span class="k">語音版</span><span class="d">2027 年 1 月 4 日 週一</span><span class="len">約 2 分 45 秒</span></div>
+  <div class="main">
+    <button class="play" aria-label="播放或暫停"></button>
+    <div class="body">
+      <p class="ttl">川普稱暫無迫近攻擊，週一先守關鍵位</p>
+      <div class="row"><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span class="time"><span class="cur">0:00</span> / <span class="dur">2:45</span></span></div>
+    </div>
+  </div>
+  <audio preload="none" src="https://lion-invlab.github.io/audio/latest.mp3?v=2027-01-04"></audio>
+</section>
+</div>
+
+<script>
+var ICON={
+ a:{play:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg>',
+    pause:'<svg width="30" height="30" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="#fff"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="#fff"/></svg>'},
+ b:{play:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#f3d67c"/></svg>',
+    pause:'<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="#f3d67c"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="#f3d67c"/></svg>'},
+ c:{play:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#0b1f3a"/></svg>',
+    pause:'<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="#0b1f3a"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="#0b1f3a"/></svg>'},
+ d:{play:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#b91c1c"/></svg>',
+    pause:'<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="#b91c1c"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="#b91c1c"/></svg>'}
+};
+function fmt(s){if(!isFinite(s)||s<0)s=0;s=Math.round(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+var players=[].slice.call(document.querySelectorAll('.player'));
+players.forEach(function(p){
+  var key=p.className.match(/v([abcd])/)[1];
+  var audio=p.querySelector('audio'),btn=p.querySelector('.play'),
+      range=p.querySelector('input[type=range]'),cur=p.querySelector('.cur'),
+      dur=p.querySelector('.dur'),remain=p.querySelector('.remain'),
+      wave=p.querySelector('.wave'),bars=[];
+  btn.innerHTML=ICON[key].play;
+  if(wave){for(var i=0;i<48;i++){var b=document.createElement('i');
+    b.style.height=(10+Math.round(30*Math.abs(Math.sin(i*1.7)*.6+Math.sin(i*.53)*.4)))+'px';
+    wave.appendChild(b);bars.push(b);}}
+  function toggle(){
+    if(audio.paused){players.forEach(function(o){var a=o.querySelector('audio');if(a!==audio&&!a.paused)a.pause();});audio.play();}
+    else audio.pause();
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();toggle();});
+  if(p.classList.contains('vb'))p.addEventListener('click',function(e){
+    if(e.target===range)return;toggle();});
+  range.addEventListener('click',function(e){e.stopPropagation();});
+  range.addEventListener('input',function(){
+    if(isFinite(audio.duration)&&audio.duration>0)audio.currentTime=range.value/1000*audio.duration;});
+  audio.addEventListener('play',function(){btn.innerHTML=ICON[key].pause;});
+  audio.addEventListener('pause',function(){btn.innerHTML=ICON[key].play;});
+  audio.addEventListener('ended',function(){btn.innerHTML=ICON[key].play;});
+  function sync(){
+    var d=audio.duration||165,t=audio.currentTime||0;
+    if(document.activeElement!==range)range.value=d?Math.round(t/d*1000):0;
+    cur.textContent=fmt(t);
+    if(dur)dur.textContent=fmt(d);
+    if(remain)remain.textContent=fmt(d-t);
+    if(bars.length){var n=Math.round(t/d*bars.length);
+      bars.forEach(function(b,i){b.classList.toggle('on',i<n);});}
+  }
+  audio.addEventListener('loadedmetadata',sync);
+  audio.addEventListener('timeupdate',sync);
+});
+</script>
+</body>
+</html>
